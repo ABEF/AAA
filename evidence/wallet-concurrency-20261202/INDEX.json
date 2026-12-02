@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "R11_isolated_four_worker_wallet_read_qualification_index",
+  "reviewed": "2026-12-02",
+  "AAA_source_baseline": "6c06cdb33373f5689ea2abd707ae6686511089b7",
+  "unchanged_website_revision": "f4e5dcbebf9e2683331526a624aaa6ca3d2ba7a7",
+  "source_generation_sha256": "e6b16f592bbd3a22d16e1a19217f559b36ee0278c10eb1a8e3b4a988fcd5922b",
+  "status": "PASS_FINITE_MIXED_FOUR_WORKER_AND_LOOPBACK_RECOVERY",
+  "product_fix": "Immutable bounded pool ownership retains quarantined supervisors and uncertain process/sender/temp resources. Only worker.py changes; no monetary or dispatch policy change.",
+  "new_ownership_methods": 3,
+  "new_pure_descriptor_schema_methods": 2,
+  "new_semantic_checkpoint_built_once": "CHECKPOINT_BUILD_REVIEW_R11.json",
+  "completed_preparation_reused_without_relabelling": true,
+  "normal": {
+    "requests": 4,
+    "NFTs_per_request": 1000,
+    "inventory_descriptors": 66,
+    "currency_slices": [
+      0,
+      4,
+      8
+    ],
+    "raw_financial_rows_returned_concurrently": "Three four-currency slices, not all66 rows/four complete35GET journeys.",
+    "actual_anchors": [
+      3458,
+      3459
+    ],
+    "total_elapsed_ms": 16215.69481678307,
+    "final_oldest_snapshot_age_ms": 22441.35284423828,
+    "charged_peak_bytes": 504582144,
+    "limit_bytes": 536870912,
+    "all_memory_events_zero": true,
+    "fifth_ServiceBusy_no_new_child": true,
+    "source": "ACTUAL_FOUR_WORKER_NORMAL_R11.json"
+  },
+  "secondary": {
+    "total_elapsed_ms": 41836.14996820688,
+    "final_oldest_snapshot_age_ms": 68268.39995384216,
+    "charged_peak_bytes": 343556096,
+    "all_memory_events_zero": true,
+    "same_client_active_limit": 2,
+    "actual_third_status": 429,
+    "disconnect_policy": "Bounded finish, not immediate cancellation.",
+    "hard_seconds": 30,
+    "actual_timeout_seconds": 31.010999163612723,
+    "same_timed_out_supervisor_recovery": "One direct stock WorkerClient read; all four pool slots independently healthy.",
+    "source": "ACTUAL_HTTP_TIMEOUT_RECOVERY_R11.json"
+  },
+  "full_history_seconds": 86400,
+  "view_limit_seconds": 120,
+  "limits_preserved": {
+    "financial_request_seconds": 25,
+    "worker_seconds": 30,
+    "each_lab_group_seconds": 60,
+    "each_group_memory_bytes": 536870912,
+    "API_logical_reads": 1024,
+    "API_POSTs": 2048,
+    "result_bytes": 1048576,
+    "canonical_entry_bytes": 65536,
+    "canonical_total_bytes": 8388608,
+    "gas_financial_authority_ownership_economic_and_signer_policies_unchanged": true
+  },
+  "financial_reference_reuse": "Published R10 C859 full raw proof retained; current source/config/state/no-new-income and all3238 retained timestamp values authenticate unchanged24h membership before reuse.",
+  "new_actor_profile": "Reader source generation R11; not a new contract/canonical/website wire profile.",
+  "original_failures": "PRESERVED_HARNESS_REFUSALS_R11.json; C861 pre-node marker refusal and C862 comparator/final-memory NONPASS remain unchanged.",
+  "remaining_scopes": [
+    "One actual owner/one physical main; controlled prices/randomness/synthetic depth and explicitly simulated history chronology.",
+    "Distinct-owner/rarity/residual/lineage compositions, real providers/markets/fees, TLS/proxy/Origin and sustained load/memory remain separately qualified.",
+    "Four complete wallet journeys/SLA and the user-deferred10/25/100-user capacity benchmark are not claimed.",
+    "Existing sites/services/Anvil8902/journals/signers/configurations and paused heartbeat are unchanged; no adoption or public signing/deployment/sealing."
+  ],
+  "verification_source_scope": "Exact copied source, not a runnable operating/recovery package. Pure schema test AST inputs retain their original relative layout; copies are not re-execution.",
+  "raw_config_checkpoint_DB_state_DTO_runtime_bodies_credentials_or_signer_data_included": false,
+  "source_inventory_is_not_execution_coverage": true,
+  "production_approved": false,
+  "files": {
+    "ACTUAL_FOUR_WORKER_NORMAL_R11.json": {
+      "bytes": 9170,
+      "sha256": "89ec34ec6d10598edc23493a9657cac07a4f0c23a20cb197e94b10e5abd56f37"
+    },
+    "ACTUAL_HTTP_TIMEOUT_RECOVERY_R11.json": {
+      "bytes": 6921,
+      "sha256": "1894b91e6c047f7b74df9764004bc8cc750a7ec56d410977b87f65003f4ee1fc"
+    },
+    "ANONYMOUS_CODE_INVENTORY_R11.json": {
+      "bytes": 33280,
+      "sha256": "daeadbebed24589cc930ebae861ffec7ed9c9d8981e977382ae1f75ca30a2e24"
+    },
+    "CAMPAIGN_METADATA_R11.json": {
+      "bytes": 3992,
+      "sha256": "508c694afc5d2fe65b984ff260baa00acab528d1ddaf946e5a256e737948bc94"
+    },
+    "CHECKPOINT_BUILD_REVIEW_R11.json": {
+      "bytes": 3111,
+      "sha256": "5485ac2efa0bf392aa6251a8733976d68fd95c3d559c4c459308c4a99b7375e0"
+    },
+    "FUNCTION_INVENTORY_R11.json": {
+      "bytes": 5074123,
+      "sha256": "8f760a191a1ee309675af361262e2ca6ef8fe9030c2358b4f80d188e7510c6d4"
+    },
+    "POOL_QUARANTINE_OWNERSHIP_FOCUSED.json": {
+      "bytes": 1166,
+      "sha256": "c201975cd0cbca90ac5159bb4b0bba1291ac3284339df99d5d7305813cd05081"
+    },
+    "PRESERVED_HARNESS_REFUSALS_R11.json": {
+      "bytes": 1842,
+      "sha256": "9c0d2560e47537f242d0d99b3515db0f37c8dccad87cdf4a6ba126b193442051"
+    },
+    "PUBLICATION_PRESERVATION_R11.json": {
+      "bytes": 1570,
+      "sha256": "85cc239d78e73f8a9f3de5f3233beddf28317186a013f25208ef60db6ec2af2f"
+    },
+    "SOURCE_DELTA_REVIEW_R11.json": {
+      "bytes": 936,
+      "sha256": "e171fa0ebe14a3b8cd27cf088fd2536e4f67d03d21abbbff3be5f920da54b68a"
+    },
+    "SOURCE_GENERATION_R11.json": {
+      "bytes": 16776,
+      "sha256": "e6b16f592bbd3a22d16e1a19217f559b36ee0278c10eb1a8e3b4a988fcd5922b"
+    },
+    "SOURCE_ONLY_STAGE_R11.json": {
+      "bytes": 869,
+      "sha256": "44e4947ca9bbab870d6b86cbf985cbd5072e15db49419b98a540c6f08064c7ac"
+    },
+    "verification/concurrency_assertions_r10.py": {
+      "bytes": 12075,
+      "sha256": "a06cfb5ae515cfb2c85d59024afced58d352e33e6261033210f2ebafe5e65717"
+    },
+    "verification/concurrency_secondary_r11.py": {
+      "bytes": 17400,
+      "sha256": "7b9a02d701be7fe41a3c57c441631944e824f81a34d3a8416cd6136d9fa04ec7"
+    },
+    "verification/concurrency_worker_r11.py": {
+      "bytes": 19317,
+      "sha256": "d7eb0ddcb305f1c0a88dc8f8b98fd1ba04fbd5bcdfa5fbd0fd67755d8cf86eaf"
+    },
+    "verification/DESCRIPTOR_SCHEMA_AST_INPUTS.json": {
+      "bytes": 1059,
+      "sha256": "1fe172324a242271e22b94d40e04b37a7f6ddae802f7982c158d0cdd0234ad66"
+    },
+    "verification/DESCRIPTOR_SCHEMA_CONTROLS.json": {
+      "bytes": 1152,
+      "sha256": "d37e49d8b23e6f89fda731df77e8282b79e90858a831d5017ab462717a4e6876"
+    },
+    "verification/normal_control_r11_c862.py": {
+      "bytes": 10266,
+      "sha256": "7bbad74fa20c1e2d2994e90d4e9b8c31507c99a9b871cc659b7e545ea9c493b1"
+    },
+    "verification/normal_control_r11_c863.py": {
+      "bytes": 12258,
+      "sha256": "69f4eadcac8bf47535cfea4a0475ea70e538b49cb6a844aa5ce4a90b48903dee"
+    },
+    "verification/retain_concurrency_group.py": {
+      "bytes": 1731,
+      "sha256": "eff97a0aff8fc6af9e2bd9aff9462d5fea13f6334e435ce9306c44baf3b85c47"
+    },
+    "verification/SOURCES.json": {
+      "bytes": 1020,
+      "sha256": "3d6e8d12895d5cf695159f58d001a44a1e531e92b8d2f563c118df890e453fc0"
+    },
+    "verification/test_concurrency_descriptor_schema.py": {
+      "bytes": 7181,
+      "sha256": "88113830cacc0213e3cb3ee038f666f67c996882cb1954927e8612a845004df3"
+    },
+    "verify/build_source10_maximum_manifest_r10.py": {
+      "bytes": 13875,
+      "sha256": "1827fe49b5391d651535ebad69422e1f5c6802292430b53dc198b5220765a41d"
+    }
+  }
+}

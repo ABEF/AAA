@@ -1,0 +1,74 @@
+{
+  "actual_combined_RESULT_sha256": "3dace20a7b9d734fd9aa7bade934e118306bbf5130cbe16ed70fd53209b4b5c1",
+  "capsule_sha256": "4b1d03ab553b0b5ea50c9691301d40f3ab0fdc859c5766fb1c6a0b5de06636a1",
+  "checkpoint_sha256": "0a0bf71fc32f5c3eb5b29682c67c399ddd1ef8b01cbbfe7ac97a22d6dcfedf3c",
+  "complete": true,
+  "complete_retained_timestamp_values_checked": 3238,
+  "controller_sha256": "4f754e57505a7074936b97520de74283e45a3c5c7db487d12743e7c82318cc81",
+  "driver_sha256": "c6fe7e5a47ec57fe4b599ab0c8cac342e04ebe01ed60be7ae324d733c3c23600",
+  "each_measurement_unit_seconds": 60,
+  "each_whole_group_memory_bytes": 536870912,
+  "existing_environment_preservation_scope": "Controllers target only the new owned c863 namespace and loopback endpoints; existing services/sites/Anvil8902/journals/signers and paused heartbeat are not targets or adopted.",
+  "external_stopped_reuse_inventory_sha256": "f89914a252f16ad1987b38235ef32377fb5f98ec5bb074766ef8cd8f19c38a55",
+  "freeze_sha256": "74edc7874baccaa09f5026b0ce505c89c4ff6647b89a44b7fdca7c0682c0d761",
+  "fresh_child_hard_seconds": 30,
+  "full_window_seconds": 86400,
+  "kind": "source_bound_actual_normal4_and_HTTP_timeout_campaign_metadata",
+  "limits_raised": false,
+  "measurement_records": {
+    "ACTUAL_FOUR_WORKER_NORMAL_R11.json": {
+      "bytes": 9170,
+      "sha256": "89ec34ec6d10598edc23493a9657cac07a4f0c23a20cb197e94b10e5abd56f37"
+    },
+    "ACTUAL_HTTP_TIMEOUT_RECOVERY_R11.json": {
+      "bytes": 6921,
+      "sha256": "1894b91e6c047f7b74df9764004bc8cc750a7ec56d410977b87f65003f4ee1fc"
+    }
+  },
+  "new_R11_checkpoint_built_once_then_reused": true,
+  "original_history_database_sha256": "7de67f3fb002ddf286340f01ab2d0e1472b06a0a385b8b6aa85e3d7825397026",
+  "owned_cleanup": [
+    {
+      "action": "stop-normal",
+      "local_capture_sha256": "12ab71c5b0a4ae59639baca5affe8a48c12bb0d47e90f03d7b071713659e43f3",
+      "result": {
+        "charged_memory_captured_through_producer_cleanup": true,
+        "stopped": true
+      }
+    },
+    {
+      "action": "stop-secondary",
+      "local_capture_sha256": "cfd46eec085deebedea545dfa57f8e39d15dad500fc1883b0c9b43b865aef380",
+      "result": {
+        "charged_memory_captured_through_producer_cleanup": true,
+        "stopped": true
+      }
+    },
+    {
+      "action": "stop",
+      "local_capture_sha256": "c16db4eac2c9869ff1baa42b36bc5e43ce03e367ff9366665ab0d9bec8287a27",
+      "result": {
+        "existing_services_changed": false,
+        "stopped": true
+      }
+    }
+  ],
+  "per_worker_projection_seconds": 25,
+  "production_approved": false,
+  "public_transactions": 0,
+  "raw_operational_inputs_or_DTOs_exported": false,
+  "reference_full_R10_RESULT_sha256": "f0a9414d79755123cbdeafae651e44d5c568b4113bd65e6378cfb95de26e3b05",
+  "schema": 1,
+  "scope_limits": [
+    "Single controlled owner, 1000 genuine normal F6 activations and 66 descriptors; not distinct-owner isolation.",
+    "Normal phase is one complete summary plus three distinct four-currency 1000-NFT aggregate slices across two fixed anchors; not four full 35-GET journeys or all 66 currencies simultaneously.",
+    "Secondary uses real direct loopback HTTP/default two-per-client admission, not proxy/Origin/external-provider qualification.",
+    "The timeout injects SIGSTOP only into an authenticated own fresh child, then exercises the unchanged stock 30-second timeout/cleanup and the exact supervisor recovery.",
+    "Synthetic market depth, controlled VRF, correlated control feeds, external genesis/native-ZZZ balance substitute and currency mocks remain fixture seams.",
+    "Finite local evidence does not establish sustained capacity, provider/finality, lineage, production adoption, or universal fault coverage."
+  ],
+  "source_generation_sha256": "e6b16f592bbd3a22d16e1a19217f559b36ee0278c10eb1a8e3b4a988fcd5922b",
+  "two_genuine_UTC_empty_anchors_same_account_state": true,
+  "unchanged_R10_static_catalogue_provenance_preserved": true,
+  "unchanged_suites_or_full35GET_journey_rerun": false
+}

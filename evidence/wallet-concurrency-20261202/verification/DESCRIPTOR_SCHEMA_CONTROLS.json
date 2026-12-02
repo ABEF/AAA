@@ -1,0 +1,19 @@
+{
+  "NEW_unique_methods": 2,
+  "RPC_calls": 0,
+  "application_imports": false,
+  "complete": true,
+  "errors": 0,
+  "failures": 0,
+  "old_methods_rerun": 0,
+  "remote_checks": 0,
+  "schema": 1,
+  "scope": "Actual old/new context and manifest AST expressions with66 synthetic descriptors; unchanged pure checker representation controls only. No financial, F6 or live workload qualification.",
+  "sources": {
+    "cache-wallet-maximum-20261201/reader/concurrency_assertions_r10.py": "a06cfb5ae515cfb2c85d59024afced58d352e33e6261033210f2ebafe5e65717",
+    "cache-wallet-maximum-20261201/reader/normal_control_r11_c862.py": "7bbad74fa20c1e2d2994e90d4e9b8c31507c99a9b871cc659b7e545ea9c493b1",
+    "cache-wallet-maximum-20261201/reader/normal_control_r11_c863.py": "69f4eadcac8bf47535cfea4a0475ea70e538b49cb6a844aa5ce4a90b48903dee",
+    "cache-wallet-maximum-20261201/reader/test_concurrency_descriptor_schema.py": "88113830cacc0213e3cb3ee038f666f67c996882cb1954927e8612a845004df3",
+    "cache-wallet-maximum-20261201/verify/build_source10_maximum_manifest_r10.py": "1827fe49b5391d651535ebad69422e1f5c6802292430b53dc198b5220765a41d"
+  }
+}

@@ -663,6 +663,31 @@ quarantined. No existing site, process, configuration or journal is adopted here
 One serial wallet journey does not qualify four simultaneous worst-case requests
 or sustained service memory. Qualify those separately under the same resource caps.
 
+The new reader R11 also retains an immutable, bounded tuple of the pool's
+original supervisors. A quarantined supervisor stays strongly owned even after
+it leaves the available queue, preserving uncertain child, sender and temporary
+resource references. It cannot return to circulation automatically. This is a
+worker-source change, so use a NEW matching reviewed checkpoint; preserve the
+R10 source, checkpoint and qualification unchanged. A runtime catalogue can be
+reused only when its own exact source/configuration/runtime identities still
+match; this does not make the old semantic checkpoint compatible.
+
+| Concurrent-read situation | Operator action / expected boundary |
+| --- | --- |
+| Four workers busy | Keep the configured four-slot pool. Further pool work refuses `service_busy`; it is not queued invisibly or retried automatically |
+| Same client has two active reads | Preserve the separate default two-active-per-client admission. A third request may return429; four internal workers do not authorize bypassing client limits |
+| Request times out | Keep the original25s financial work and30s supervisor envelope. Confirm the child is killed/reaped and sender cleanup finishes before the slot is reused |
+| Browser disconnects | The bounded read may finish before the failed response write releases its HTTP lease. Do not promise immediate cancellation; check eventual worker/lease cleanup |
+| Cleanup is uncertain | Preserve the quarantined supervisor/resources and diagnostic evidence. Do not clear private flags, force the slot back into the queue or delete its temporary directory |
+| Recover a quarantined service | Drain or stop the exact service and its owned child control group; confirm old children/senders are gone. Only then perform a separately authorised restart with the same reviewed release/configuration/checkpoint and inspect logs/health. Source publication alone does not authorise this |
+| Measure concurrency | Measure parent plus all children in the service's actual memory control group, retaining configured resource limits. Summed or occasional process RSS is a different observation; it is not proof of the group peak |
+
+The finite R11 Ubuntu mixed four-worker and HTTP/disconnect/stock-timeout
+rehearsals now pass under the existing limits. Use the [current review](../reports/CURRENT_REVIEW.md#four-worker-wallet-isolation-and-cleanup-r11) for exact workloads, charged group peaks and remaining scopes; this is not four complete wallet journeys or adoption approval.
+
+These are read-service procedures, separate from keeper transaction-journal
+recovery. There is no signing, transaction resend, journal repair or new authority.
+
 ### Candidate complete-wallet summary
 
 This separate read-only candidate reduces repeated ownership requests; it does

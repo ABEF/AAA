@@ -567,3 +567,7 @@ scripts/build-wallet-summary-batch.py -text whitespace=cr-at-eol
 tests_python/test_summary_batch.py -text whitespace=cr-at-eol
 tests_python/test_summary_batch_evm.py -text whitespace=cr-at-eol
 tests_python/test_wallet_summary_all.py -text whitespace=cr-at-eol
+
+# Keep the bounded pool-ownership regression and isolated concurrency evidence exact.
+tests_python/test_worker_pool_quarantine.py -text whitespace=cr-at-eol
+evidence/wallet-concurrency-20261202/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

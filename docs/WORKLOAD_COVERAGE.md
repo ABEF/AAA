@@ -17,8 +17,8 @@ changed behavior or genuinely missing partitions.
   authenticated compiler AST;511 bodyless declarations remain separately labelled.
 - Eight internal-only objects are included, beyond the public ABI catalogue.
 - 198 production Python files and2,241 named lexical definitions, including nested
-  helpers, are in the [current source-bound inventory](../evidence/wallet-1000-20261201/FUNCTION_INVENTORY_R10.json).
-  The separate [anonymous-code inventory](../evidence/wallet-1000-20261201/ANONYMOUS_CODE_INVENTORY_R10.json)
+  helpers, are in the [current source-bound inventory](../evidence/wallet-concurrency-20261202/FUNCTION_INVENTORY_R11.json).
+  The separate [anonymous-code inventory](../evidence/wallet-concurrency-20261202/ANONYMOUS_CODE_INVENTORY_R11.json)
   records283 Python lambdas. Earlier anonymous inventories remain historical.
   Inventory does not establish execution coverage.
 
@@ -40,7 +40,7 @@ running application modules, tests, RPC or signing. Preserve the unrelated dirty
 fork runner: its published HEAD blob is inventoried instead of adopting it.
 
 ```text
-python scripts/build-workload-inventory.py --check evidence/wallet-1000-20261201/FUNCTION_INVENTORY_R10.json
+python scripts/build-workload-inventory.py --check evidence/wallet-concurrency-20261202/FUNCTION_INVENTORY_R11.json
 ```
 
 Future F6 source/reference changes require reviewed trusted-pin/plan updates and

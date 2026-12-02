@@ -1,0 +1,24 @@
+{
+  "RPC_calls": 0,
+  "captured_at_UTC": "2026-12-02T20:15:39.465160+00:00",
+  "child_processes_spawned_by_tested_worker": 0,
+  "complete": true,
+  "elapsed_seconds": 0.6409999999996217,
+  "exit_code": 0,
+  "schema": 1,
+  "scope": "Actual WorkerPool constructor/dispatch with explicitly synthetic WorkerClients and real temporary resources/weakrefs; no financial, real child IPC, HTTP or Ubuntu qualification.",
+  "selected_NEW_methods": [
+    "test_new_poisoned_client_and_temp_resource_remain_owned",
+    "test_new_concurrent_poisoned_slots_preserve_both_resources",
+    "test_new_clean_error_and_healthy_result_return_same_slot"
+  ],
+  "source_sha256": {
+    "frontend_api/worker.py": "3d6f3371086409bb161c26eab0758ebc0da94d1e50a51e4893ccfece4a5a04a5",
+    "tests_python/test_worker_pool_quarantine.py": "c9d99ce9caa45e3b4441aeac7ca33cc9b0da85bd6bf6122367681c7503f0ab23"
+  },
+  "sources_unchanged": true,
+  "stderr_sha256": "a86feab6508c76f1a66b1627bb7979a67172723a0cc90c42fa9ac264eb390280",
+  "stdout_sha256": "c1fabed3275c0bf20f073c0297c77a501a4c67412d55e800795285c38aade4bc",
+  "unchanged_methods_rerun": 0,
+  "unique_NEW_methods": 3
+}

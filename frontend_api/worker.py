@@ -403,12 +403,18 @@ class WorkerPool:
             import gc
             gc.collect()
         self._available = queue.Queue(maxsize=workers)
+        clients = []
         for _ in range(workers):
             client = WorkerClient(config, activation_config, transaction_config=transaction_config,
                 **({'reuse_checkpoint_admission':True, '_pool_admission':admission}
                    if reuse_checkpoint_admission else {}))
             self._available.put_nowait(client)
+            clients.append(client)
             self.chain = client.chain
+        # Available leases are only an index. Keep every bounded supervisor
+        # strongly owned, including its uncertain child/sender/temp resources,
+        # when failed cleanup permanently removes it from that index.
+        self._clients = tuple(clients)
 
     def _dispatch(self, method, *args):
         try:

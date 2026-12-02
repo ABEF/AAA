@@ -1,0 +1,39 @@
+{
+  "application_checker_and_normal_producer_changed_for_these_fixture_fixes": false,
+  "c861": {
+    "actual_failure_sha256": "283245a1fd536db8e2c513f621575777bbef61f8ccdd7c10ba144c9e298312fb",
+    "campaign_started": false,
+    "cause": "Preparation and reuse both exclusively wrote REFRESH_STOP; the second write refused.",
+    "fixed_only_in_new_c862_namespace": true,
+    "node_started": false,
+    "stage": "reuse before node start"
+  },
+  "c862": {
+    "actual_RESULT_sha256": "6731655fedc46ce57ef678b069e827f4b6c4726161fb59b8dd883c63a6ff0caa",
+    "actual_unit_exit": {
+      "ActiveState": "failed",
+      "ExecMainCode": "1",
+      "ExecMainStatus": "1",
+      "LoadState": "loaded",
+      "SubState": "failed"
+    },
+    "cause": "Private context used four-field configuration asset rows; the reference hashes the actual three-field manifest descriptors. The unchanged checker correctly refused.",
+    "complete": false,
+    "complete_final_memory_qualification": false,
+    "fifth_ServiceBusy_observed": true,
+    "final_cgroup_files_available": false,
+    "financial_comparisons_completed": false,
+    "four_actual_children_and_leases_observed": true,
+    "observed_MemoryPeak_property_bytes": 498290688,
+    "owned_node_stopped": true,
+    "reason_sha256": "964e9983291cda5840ceb9f3d140b05c08ef6a9df4d32882dce4f39a8448013c"
+  },
+  "new_c863_corrections": [
+    "Project exactly address/symbol/decimals and run the unchanged pure checker on all descriptors/identity before requests.",
+    "Retain the group with a bounded wrapper until final charged peak/events are captured through child cleanup; preserve actual producer and unit exits."
+  ],
+  "original_files_repaired_relabelled_or_deleted": false,
+  "production_approved": false,
+  "raw_configuration_DB_checkpoint_context_reference_or_DTO_exported": false,
+  "schema": 1
+}

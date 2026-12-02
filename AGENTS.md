@@ -36,7 +36,7 @@ This is an undeployed production candidate; production is **NOT APPROVED**.
 
 ## 27 November F6 wallet-read follow-through
 
-Actual normal F6 review found a legitimate304131-gas LP component above the old250k helper allowance. The user explicitly approved500k LP reads and three NFTs/helper, retaining24M total,50k plain/1M royalty and all API/financial/transaction limits. Adopt matching Python/Solidity/artifact and a NEW reviewed source-bound checkpoint; never relabel the old artifact. Frozen protocol F6 sources stay unchanged. The current R10 reader source inventory is198Python/2241definitions/283lambdas,61/39/4 and1021ABI rows. Plan counts are207 top-level classes/105 subfamily partitions, obligations rather than executed tests.
+Actual normal F6 review found a legitimate304131-gas LP component above the old250k helper allowance. The user explicitly approved500k LP reads and three NFTs/helper, retaining24M total,50k plain/1M royalty and all API/financial/transaction limits. Adopt matching Python/Solidity/artifact and a NEW reviewed source-bound checkpoint; never relabel the old artifact. Frozen protocol F6 sources stay unchanged. The current R11 reader source inventory is198Python/2241definitions/283lambdas,61/39/4 and1021ABI rows. Plan counts are207 top-level classes/105 subfamily partitions, obligations rather than executed tests.
 
 Use [the current qualification](reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through) and [machine evidence](evidence/wallet-f6-20261127/INDEX.json). The affected1000-NFT/66-descriptor model fits individual requests, but17pages take121.438s without physicalHTTP; this does not qualify120s complete-wallet/provider performance. The old1000-NFT substitute-access fixture lacks genuine normal history. Raw states/DB/configuration/runtime binaries remain outside Git. Keep all original failures, source-specific scopes and current readiness limits. No existing site, service, Anvil8902, journal, signer or paused heartbeat adoption.
 
@@ -126,6 +126,33 @@ does not qualify real providers, four-way load/sustained memory,
 mixed-owner/rarity/residual/lineage or any source/checkpoint/service/site adoption.
 All owned C859 lab units/node stopped; existing environments stay unchanged.
 
+## 2 December R11 four-worker follow-through
+
+R11 is a reader source generation, not a new contract/website profile. Its129-file
+runtime changes only worker.py: an immutable bounded tuple owns all original
+supervisors so poisoned slots keep uncertain child/sender/temp resources after
+queue removal. Dispatch, four default workers and all resource/financial limits
+stay. Three NEW focused ownership methods pass with synthetic clients/real temp
+resources; this does not relabel old IPC evidence.
+Worker is a semantic source: NEW checkpoint0a0bf71f…/16,324,232B builds once in
+151.716296s/11676logical/23349POST and independently reviews1000NFT/65royalty/
+66descriptor rights. The prior catalogue retains its original R10 provenance,
+under exact unchanged five-source/configuration/runtime identities; no oldCP
+relabel or fresh Keccak claim. New source generation is e6b16f59… .
+Actual isolated mixed four-worker reads pass16.216s over two real anchors:
+one1000NFT summary+three1000NFT/four-currency slices, fifthServiceBusy, cleanup
+and recovery; actual whole-group peak504582144/536870912B, all memory.events0.
+Separate loopback HTTP2/third429/disconnect and stock30s own-child timeout/
+same-supervisor recovery pass41.836s; timeout31.011s, peak343556096B. Producer/
+wrapper/unit exits0; charged peaks captured through descendant cleanup; owned
+node/groups stopped. All86400/history,120s,25s/30s,request/cache/gas/queue limits
+remain. C861 pre-node marker refusal and C862 comparator/final-memory NONPASS
+are preserved. This is not four complete35GET wallet journeys, distinct-owner/
+residual/lineage/provider/TLS/sustained acceptance or rollout. See current review
+and evidence/wallet-concurrency-20261202/INDEX.json. Keep R10 published6c06cdb
+and its original full-view proof intact; existing environments/journals/signers
+and the paused heartbeat stay unchanged.
+
 ## Current implementation and required rights
 
 - Fresh normal Solidity is the reviewed `activation-final-six-20261118` build:
@@ -192,7 +219,7 @@ All owned C859 lab units/node stopped; existing environments stay unchanged.
 - Preserve source-specific failures/skips and distinguish new execution from exact
   reuse. Do not rerun unchanged contract/browser/keeper suites. Use focused affected
   checks; record actual method/source/fixture scopes without summing overlaps.
-- Current inventory is `evidence/wallet-1000-20261201/FUNCTION_INVENTORY_R10.json`.
+- Current inventory is `evidence/wallet-concurrency-20261202/FUNCTION_INVENTORY_R11.json`.
   Optional `wallet_read_batch:1` selects read profile2; omitted/zero remains profile1.
   Constructor-only fixed STATICCALL aggregation is read-only and outside the frozen
   protocol graph. Keep exact per-NFT accounting/full86400s/request/cache/gas bounds;

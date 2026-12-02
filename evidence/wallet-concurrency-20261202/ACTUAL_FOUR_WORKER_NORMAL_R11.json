@@ -1,0 +1,225 @@
+{
+  "actual_local_result_sha256": "a3242ae179f0ca69e409c90b46943e8e9b1c67a83baf815159e3d8f7019ac042",
+  "kind": "actual_isolated_Ubuntu_normal_qualification",
+  "measurement": {
+    "actual_unit_exit_status": {
+      "ActiveState": "active",
+      "ExecMainCode": "1",
+      "ExecMainStatus": "0",
+      "LoadState": "loaded",
+      "SubState": "exited"
+    },
+    "cgroup_memory": {
+      "MemoryPeak_property": "504582144",
+      "actual_MemoryMax": "536870912",
+      "all_producer_descendants_cleaned": true,
+      "available": true,
+      "cgroup_present": true,
+      "current_bytes": 10072064,
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "live_PIDs": [
+        425958
+      ],
+      "max_bytes": 536870912,
+      "peak_bytes": 504582144,
+      "wrapper_only_PID_at_capture": 425958
+    },
+    "complete": true,
+    "producer_completion": {
+      "actual_producer_returncode": 0,
+      "mode": "normal",
+      "producer_PID": 425961,
+      "producer_sha256": "d7eb0ddcb305f1c0a88dc8f8b98fd1ba04fbd5bcdfa5fbd0fd67755d8cf86eaf",
+      "producer_wait_completed": true,
+      "schema": 1,
+      "wrapper_PID": 425958
+    },
+    "result": {
+      "HTTP_calls": 0,
+      "all_original_slots_recovered": true,
+      "checker_sha256": "a06cfb5ae515cfb2c85d59024afced58d352e33e6261033210f2ebafe5e65717",
+      "complete": true,
+      "configuration_file_sha256": "eee1d02edfd456df2f9f20fceb69446642351f23645266d1ffecedc16d8fda62",
+      "context_sha256": "c1d3196ef93a56ec64c410c168ae2e3391f320300bf890dbf51ca6a4aa764787",
+      "current_context_isolation_verified": true,
+      "distinct_owner_qualification": false,
+      "eager_pool_construction_ms": 1240.7824639230967,
+      "fifth_overload": {
+        "HTTP_status_claimed": false,
+        "ServiceBusy": true,
+        "four_leases_held_before_attempt": true
+      },
+      "final_oldest_snapshot_age_ms": 22441.35284423828,
+      "four_children_and_four_distinct_locked_supervisors_observed": true,
+      "limits_overridden": false,
+      "mode": "normal",
+      "observed_concurrent_requests": 4,
+      "overload_fifth_fresh_child_spawned": false,
+      "plan_sha256": "b2b3de6def33072560552ba7685da83905437d556506ad9196f360aba0657baf",
+      "process_observation": {
+        "RSS_is_not_cgroup_charged_memory": true,
+        "RSS_may_double_count_shared_pages": true,
+        "actual_cgroup_limits_peak_and_events_required_from_controller": true,
+        "maximum_overlapped_fresh_spawn_children": 4,
+        "maximum_sum_sampled_RSS_bytes": 565862400,
+        "observed_fresh_spawn_children": [
+          {
+            "cmdline_sha256": "e383451800f8a0c684f16f388e25e800e960bb245953d578e236c2d2b93e0199",
+            "first_observed_seconds": 2.2037021350115538,
+            "last_observed_seconds": 15.485407864674926,
+            "pid": 426019,
+            "sampled_RSS_bytes": 69095424,
+            "start_ticks": "956010381"
+          },
+          {
+            "cmdline_sha256": "cf701628d9752303e0ad1c981b7766a44b355eaeb196e6805850d7a52daafe0f",
+            "first_observed_seconds": 2.2037021350115538,
+            "last_observed_seconds": 12.291268458589911,
+            "pid": 426020,
+            "sampled_RSS_bytes": 70500352,
+            "start_ticks": "956010381"
+          },
+          {
+            "cmdline_sha256": "cf701628d9752303e0ad1c981b7766a44b355eaeb196e6805850d7a52daafe0f",
+            "first_observed_seconds": 2.2037021350115538,
+            "last_observed_seconds": 15.517224242910743,
+            "pid": 426023,
+            "sampled_RSS_bytes": 30539776,
+            "start_ticks": "956010381"
+          },
+          {
+            "cmdline_sha256": "5c6e8b0198250d9a84eeef4e97584b36792dc637c994623273ef24df4a01c8de",
+            "first_observed_seconds": 2.2037021350115538,
+            "last_observed_seconds": 15.562682632356882,
+            "pid": 426022,
+            "sampled_RSS_bytes": 68980736,
+            "start_ticks": "956010381"
+          },
+          {
+            "cmdline_sha256": "09faeba10726eb1c2da5591bd105e06e665e222e2b1c292bcbf11962ae2164c9",
+            "first_observed_seconds": 15.702935814857483,
+            "last_observed_seconds": 16.15750666335225,
+            "pid": 426584,
+            "sampled_RSS_bytes": 28442624,
+            "start_ticks": "956011810"
+          }
+        ],
+        "sample_interval_seconds": 0.01,
+        "samples": 962
+      },
+      "production_approved": false,
+      "public_transactions": 0,
+      "reference_sha256": "f559f68c13fb8c8d0bd54f642566f50ce7d8e323db6a895116e3e25a5a6d225b",
+      "results": [
+        {
+          "asset_offset": null,
+          "block_hash": "0x3d0268daffb55edaccc374c0676dc3a8e1398c9fab3d0184a0c624507b317906",
+          "block_number": 3458,
+          "checked": {
+            "actual_LP_and_native_reference_equal": true,
+            "complete": true,
+            "inventory_sha256": "6c4ace1f6186ce4acc278090d10c1473b12d834bf81a830b61d6f7b526dcc148",
+            "kind": "summary",
+            "verified_NFTs": 1000
+          },
+          "complete": true,
+          "elapsed_ms": 11063.449518755078,
+          "kind": "summary",
+          "response_sha256": "b1edcdda333928aeb54f84952937111c86644d473779f0da2fb99928502d624d"
+        },
+        {
+          "asset_offset": 0,
+          "block_hash": "0x46a071af97e17fdcdfd5baeca2619b5dc86850f9cf13e9c89366030d64463be4",
+          "block_number": 3459,
+          "checked": {
+            "all_time_and_24h_raw_vectors_equal": true,
+            "asset_inventory_sha256": "29386f53ed3c999fc7023288d4980793a411674c19ba4928ab1b2e80cf3a2313",
+            "asset_offset": 0,
+            "complete": true,
+            "currency_count": 4,
+            "full_window_seconds": 86400,
+            "inventory_sha256": "6c4ace1f6186ce4acc278090d10c1473b12d834bf81a830b61d6f7b526dcc148",
+            "kind": "aggregate",
+            "verified_NFTs": 1000
+          },
+          "complete": true,
+          "elapsed_ms": 14324.683848768473,
+          "kind": "aggregate",
+          "response_sha256": "7bb5effa2d75174120a6d2a83c2c0f29941c3689caa774e7b0bed150ae2637bb"
+        },
+        {
+          "asset_offset": 4,
+          "block_hash": "0x3d0268daffb55edaccc374c0676dc3a8e1398c9fab3d0184a0c624507b317906",
+          "block_number": 3458,
+          "checked": {
+            "all_time_and_24h_raw_vectors_equal": true,
+            "asset_inventory_sha256": "29386f53ed3c999fc7023288d4980793a411674c19ba4928ab1b2e80cf3a2313",
+            "asset_offset": 4,
+            "complete": true,
+            "currency_count": 4,
+            "full_window_seconds": 86400,
+            "inventory_sha256": "6c4ace1f6186ce4acc278090d10c1473b12d834bf81a830b61d6f7b526dcc148",
+            "kind": "aggregate",
+            "verified_NFTs": 1000
+          },
+          "complete": true,
+          "elapsed_ms": 14272.531528025866,
+          "kind": "aggregate",
+          "response_sha256": "6c66c5d01539c7085b5948b9b508996e3e929921e81a71afe882f1a3a83bc286"
+        },
+        {
+          "asset_offset": 8,
+          "block_hash": "0x46a071af97e17fdcdfd5baeca2619b5dc86850f9cf13e9c89366030d64463be4",
+          "block_number": 3459,
+          "checked": {
+            "all_time_and_24h_raw_vectors_equal": true,
+            "asset_inventory_sha256": "29386f53ed3c999fc7023288d4980793a411674c19ba4928ab1b2e80cf3a2313",
+            "asset_offset": 8,
+            "complete": true,
+            "currency_count": 4,
+            "full_window_seconds": 86400,
+            "inventory_sha256": "6c4ace1f6186ce4acc278090d10c1473b12d834bf81a830b61d6f7b526dcc148",
+            "kind": "aggregate",
+            "verified_NFTs": 1000
+          },
+          "complete": true,
+          "elapsed_ms": 14289.081912487745,
+          "kind": "aggregate",
+          "response_sha256": "3642e37647018884d9fc0eb102cc4d3ab8a81f137833d09e3e4aba9c2fe6696e"
+        }
+      ],
+      "schema": 1,
+      "scope": "Actual four-worker same-owner/two-anchor/currency isolation and owned-process cleanup; not HTTP admission, distinct-owner, provider or user-capacity qualification",
+      "source_generation_sha256": "e6b16f592bbd3a22d16e1a19217f559b36ee0278c10eb1a8e3b4a988fcd5922b",
+      "temporary_request_directory_set_restored": true,
+      "total_elapsed_ms": 16215.69481678307,
+      "window_membership_proofs": [
+        {
+          "complete": true,
+          "event_window_membership_unchanged": true,
+          "full_window_seconds": 86400,
+          "timestamp_values_checked": 3238
+        },
+        {
+          "complete": true,
+          "event_window_membership_unchanged": true,
+          "full_window_seconds": 86400,
+          "timestamp_values_checked": 3238
+        }
+      ],
+      "worker_sha256": "d7eb0ddcb305f1c0a88dc8f8b98fd1ba04fbd5bcdfa5fbd0fd67755d8cf86eaf",
+      "workers": 4
+    }
+  },
+  "memory_note": "Peak/events captured with only the bounded wrapper alive after producer wait/reap; wrapper was then released with the original producer exit code and its own unit stopped.",
+  "production_approved": false,
+  "public_transactions": 0,
+  "schema": 1
+}

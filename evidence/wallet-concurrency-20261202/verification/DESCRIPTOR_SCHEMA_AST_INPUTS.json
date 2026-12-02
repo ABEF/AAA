@@ -1,0 +1,25 @@
+{
+  "RPC_calls": 0,
+  "application_or_controller_execution": false,
+  "complete": true,
+  "files": [
+    {
+      "bytes": 10266,
+      "published": "evidence/wallet-concurrency-20261202/verification/normal_control_r11_c862.py",
+      "sha256": "7bbad74fa20c1e2d2994e90d4e9b8c31507c99a9b871cc659b7e545ea9c493b1",
+      "source": "cache-wallet-maximum-20261201/reader/normal_control_r11_c862.py"
+    },
+    {
+      "bytes": 13875,
+      "published": "evidence/wallet-concurrency-20261202/verify/build_source10_maximum_manifest_r10.py",
+      "sha256": "1827fe49b5391d651535ebad69422e1f5c6802292430b53dc198b5220765a41d",
+      "source": "cache-wallet-maximum-20261201/verify/build_source10_maximum_manifest_r10.py"
+    }
+  ],
+  "raw_operational_data_copied": false,
+  "remote_checks": 0,
+  "schema": 1,
+  "scope": "Two exact PUBLIC source-only AST inputs for the existing descriptor-schema controls; relative layout preserved. No controller, manifest builder or test re-execution and no new qualification.",
+  "source_bytes_changed": false,
+  "tests_rerun": 0
+}

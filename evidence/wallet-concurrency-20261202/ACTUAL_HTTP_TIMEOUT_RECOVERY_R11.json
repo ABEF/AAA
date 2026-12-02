@@ -1,0 +1,168 @@
+{
+  "actual_local_result_sha256": "59636a0b5248afdda909ec084293aa96d3cc784e14c90ae751b6fc7169fdc68c",
+  "kind": "actual_isolated_Ubuntu_secondary_qualification",
+  "measurement": {
+    "actual_unit_exit_status": {
+      "ActiveState": "active",
+      "ExecMainCode": "1",
+      "ExecMainStatus": "0",
+      "LoadState": "loaded",
+      "SubState": "exited"
+    },
+    "cgroup_memory": {
+      "MemoryPeak_property": "343556096",
+      "actual_MemoryMax": "536870912",
+      "all_producer_descendants_cleaned": true,
+      "available": true,
+      "cgroup_present": true,
+      "current_bytes": 8122368,
+      "events": {
+        "high": 0,
+        "low": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_group_kill": 0,
+        "oom_kill": 0
+      },
+      "live_PIDs": [
+        426792
+      ],
+      "max_bytes": 536870912,
+      "peak_bytes": 343556096,
+      "wrapper_only_PID_at_capture": 426792
+    },
+    "complete": true,
+    "producer_completion": {
+      "actual_producer_returncode": 0,
+      "mode": "secondary",
+      "producer_PID": 426796,
+      "producer_sha256": "7b9a02d701be7fe41a3c57c441631944e824f81a34d3a8416cd6136d9fa04ec7",
+      "producer_wait_completed": true,
+      "schema": 1,
+      "wrapper_PID": 426792
+    },
+    "result": {
+      "HTTP_expected_200": 2,
+      "HTTP_expected_429": 1,
+      "HTTP_port": 19730,
+      "HTTP_requests": 4,
+      "all_four_supervisors_available": true,
+      "checker_sha256": "a06cfb5ae515cfb2c85d59024afced58d352e33e6261033210f2ebafe5e65717",
+      "complete": true,
+      "configuration_file_sha256": "eee1d02edfd456df2f9f20fceb69446642351f23645266d1ffecedc16d8fda62",
+      "context_sha256": "c1d3196ef93a56ec64c410c168ae2e3391f320300bf890dbf51ca6a4aa764787",
+      "disconnect": {
+        "actual_socket_closed": true,
+        "cancellation_or_resend_requested": false,
+        "policy": "Already admitted work may finish within its stock worker envelope"
+      },
+      "disconnected_HTTP_requests": 1,
+      "distinct_owner_qualification": false,
+      "final_oldest_snapshot_age_ms": 68268.39995384216,
+      "healthy_after_real_timeout": true,
+      "limits_overridden": false,
+      "mode": "secondary",
+      "normal_sha256": "d7eb0ddcb305f1c0a88dc8f8b98fd1ba04fbd5bcdfa5fbd0fd67755d8cf86eaf",
+      "plan_sha256": "b2b3de6def33072560552ba7685da83905437d556506ad9196f360aba0657baf",
+      "process_observation": {
+        "RSS_is_not_cgroup_charged_memory": true,
+        "RSS_may_double_count_shared_pages": true,
+        "actual_cgroup_limits_peak_and_events_required_from_controller": true,
+        "maximum_overlapped_fresh_spawn_children": 2,
+        "maximum_sum_sampled_RSS_bytes": 380207104,
+        "observed_fresh_spawn_children": [
+          {
+            "cmdline_sha256": "7f307698b4411a5c023a76910e90282ebcd3e2bf7cec126e6ab685875dd1b15d",
+            "first_observed_seconds": 1.605203939601779,
+            "last_observed_seconds": 8.931041102856398,
+            "pid": 426859,
+            "sampled_RSS_bytes": 32067584,
+            "start_ticks": "956012406"
+          },
+          {
+            "cmdline_sha256": "7e35f698e9c090182c48688dff0f372839a78ee8934ad30371b3e98afd697855",
+            "first_observed_seconds": 1.605203939601779,
+            "last_observed_seconds": 9.088722629472613,
+            "pid": 426858,
+            "sampled_RSS_bytes": 32583680,
+            "start_ticks": "956012406"
+          },
+          {
+            "cmdline_sha256": "705072c8310539ddc0c47863ab1448035508da15e7aba801a75e3217aaa066d2",
+            "first_observed_seconds": 9.214764723554254,
+            "last_observed_seconds": 9.719301763921976,
+            "pid": 427168,
+            "sampled_RSS_bytes": 31002624,
+            "start_ticks": "956013187"
+          },
+          {
+            "cmdline_sha256": "35a81962795f29570ce2649b184b6ffeac0b2124ea090d82daa08b1dc89c8b9b",
+            "first_observed_seconds": 10.219710161909461,
+            "last_observed_seconds": 41.101035146042705,
+            "pid": 427220,
+            "sampled_RSS_bytes": 393216,
+            "start_ticks": "956013288"
+          },
+          {
+            "cmdline_sha256": "35a81962795f29570ce2649b184b6ffeac0b2124ea090d82daa08b1dc89c8b9b",
+            "first_observed_seconds": 41.26962539553642,
+            "last_observed_seconds": 41.755791710689664,
+            "pid": 428433,
+            "sampled_RSS_bytes": 31920128,
+            "start_ticks": "956016389"
+          }
+        ],
+        "sample_interval_seconds": 0.01,
+        "samples": 3418
+      },
+      "production_approved": false,
+      "public_transactions": 0,
+      "recovery_scope": "Direct stock WorkerClient on the exact timed-out supervisor; no concurrent pool dispatch; four pool slots independently recovered",
+      "reference_sha256": "f559f68c13fb8c8d0bd54f642566f50ce7d8e323db6a895116e3e25a5a6d225b",
+      "same_client_overload": {
+        "active_before": 2,
+        "actual_status": 429,
+        "error": "client_busy",
+        "new_work_not_admitted": true
+      },
+      "same_timed_out_supervisor_stock_recovery": true,
+      "schema": 1,
+      "scope": "Real default same-client2 admission/429/disconnect bounded finish, then stock30s stopped-own-child cleanup and healthy reuse. Not proxy/Origin/provider or user-capacity qualification.",
+      "source_generation_sha256": "e6b16f592bbd3a22d16e1a19217f559b36ee0278c10eb1a8e3b4a988fcd5922b",
+      "surviving_HTTP_reply": {
+        "all_time_and_24h_raw_vectors_equal": true,
+        "asset_inventory_sha256": "29386f53ed3c999fc7023288d4980793a411674c19ba4928ab1b2e80cf3a2313",
+        "asset_offset": 4,
+        "complete": true,
+        "currency_count": 4,
+        "full_window_seconds": 86400,
+        "inventory_sha256": "6c4ace1f6186ce4acc278090d10c1473b12d834bf81a830b61d6f7b526dcc148",
+        "kind": "aggregate",
+        "verified_NFTs": 1000
+      },
+      "tempdirs_and_senders_settled": true,
+      "timeout": {
+        "HARD_SECONDS": 30,
+        "actual_elapsed_seconds": 31.010999163612723,
+        "actual_error": "deadline",
+        "harness_kill_or_resume_after_stop": false,
+        "stock_reaping_and_sender_cleanup_verified": true,
+        "tracked_stopped_child": {
+          "actual_state": "T",
+          "cgroup_sha256": "435bbfa1bda2d6bb0d9ed638114c6f2c5dadc854f71c9f9671b6c597bba8083e",
+          "parent_pid": 426796,
+          "pid": 427220,
+          "signal": "SIGSTOP",
+          "start_ticks": "956013288",
+          "stock_Process_start_used": true
+        }
+      },
+      "total_elapsed_ms": 41836.14996820688,
+      "worker_sha256": "7b9a02d701be7fe41a3c57c441631944e824f81a34d3a8416cd6136d9fa04ec7"
+    }
+  },
+  "memory_note": "Peak/events captured with only the bounded wrapper alive after producer wait/reap; wrapper was then released with the original producer exit code and its own unit stopped.",
+  "production_approved": false,
+  "public_transactions": 0,
+  "schema": 1
+}

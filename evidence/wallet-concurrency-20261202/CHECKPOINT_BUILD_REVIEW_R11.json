@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kind": "actual_R11_new_source_checkpoint_build_review_binding_and_exact_reuse_metadata",
+  "source_generation_sha256": "e6b16f592bbd3a22d16e1a19217f559b36ee0278c10eb1a8e3b4a988fcd5922b",
+  "checkpoint_metrics": {
+    "bytes": 16324232,
+    "elapsed_seconds": 151.716296,
+    "logical_calls": 11676,
+    "passed": true,
+    "physical_posts": 23349,
+    "schema": 2,
+    "sha256": "0a0bf71fc32f5c3eb5b29682c67c399ddd1ef8b01cbbfe7ac97a22d6dcfedf3c",
+    "stage": "actual_new1000_F6_prefix_checkpoint"
+  },
+  "review_metrics": {
+    "active_nfts": 1000,
+    "asset_descriptors": 66,
+    "literal_reference_bytes": 317347,
+    "literal_reference_sha256": "eba1b45252be06c46103d9a474da364b9adc3131f3f88c34d963fe8e0155c591",
+    "prefix_actual_elapsed_seconds": 1.388999691233039,
+    "prefix_actual_read_calls": {
+      "eth_call": 1070,
+      "eth_chainId": 2,
+      "eth_getBalance": 2,
+      "eth_getBlockByNumber": 3
+    },
+    "royalty_currencies": 65
+  },
+  "new_bound_configuration_sha256": "eee1d02edfd456df2f9f20fceb69446642351f23645266d1ffecedc16d8fda62",
+  "original_history_database_sha256": "7de67f3fb002ddf286340f01ab2d0e1472b06a0a385b8b6aa85e3d7825397026",
+  "source_controller_sha256": "9ebea4b6b1b7855eaa0b1ec2f99e2b12dfbebc09f84d8caac7c83683da390429",
+  "checkpoint_build_and_review_pipeline": {
+    "complete": true,
+    "concurrency_campaign_not_started": true,
+    "existing_environments_unchanged": true,
+    "new_R11_semantic_checkpoint_built_once": true,
+    "old_evidence_relabelled": false,
+    "schema": 1,
+    "unchanged_static_catalogue_reused_with_original_R10_provenance": true
+  },
+  "checkpoint_pipeline_RESULT_sha256": "36973f3ced1ed2aa58b632b0445b9494893f3eee8082d7e8f4ccbf32a70f3af8",
+  "stopped_reuse_inventory_sha256": "f89914a252f16ad1987b38235ef32377fb5f98ec5bb074766ef8cd8f19c38a55",
+  "stopped_reuse_inventory_files": 65,
+  "stopped_reuse_inventory_execution": {
+    "RPC_calls": 0,
+    "exit_code": 0,
+    "files": 65,
+    "public_source_bytes": 17029,
+    "public_source_sha256": "ddda5ad496e28b5d24af845100953b3355e5844559d913ac0fc4e4a4c9661c91",
+    "raw_operational_data_uploaded": false,
+    "remote_files_written": 0,
+    "reuse_inventory_sha256": "f89914a252f16ad1987b38235ef32377fb5f98ec5bb074766ef8cd8f19c38a55",
+    "schema": 1,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "f89914a252f16ad1987b38235ef32377fb5f98ec5bb074766ef8cd8f19c38a55"
+  },
+  "passed_checkpoint_review_binding_constructed_once_then_reused": true,
+  "full_86400_history_and_exact_units_preserved": true,
+  "old_R10_checkpoint_read_relabelled_or_copied": false,
+  "runtime_catalogue_reuse": "Original R10 index/bodies/Keccak evidence reused under unchanged five-source/configuration/runtime identities; no new Keccak proof is claimed.",
+  "RPC_calls_in_metadata_capture": 0,
+  "raw_configuration_DB_checkpoint_state_or_runtime_bodies_exported": false,
+  "actual_concurrency_or_service_adoption_claimed": false,
+  "production_approved": false
+}

@@ -1,6 +1,6 @@
 # Current project review
 
-Reviewed 2 December 2026; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the new R10 candidate changes three read-only Source10 modules locally without rollout. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
+Reviewed 2 December 2026; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
 This is the current cross-project assessment. [Findings](../docs/AUDIT_FINDINGS.md) owns defects, accepted trust and unresolved limits; [the task ledger](../docs/project-todo.json), [generated Todo](../TODO.md), [qualification sequence](../docs/ROADMAP.md) and [release checklist](../docs/RELEASE_CHECKLIST.md) retain their distinct roles. Technical instructions remain in their owning guides and the [operator manual](../docs/OPERATOR_MANUAL.md).
 
@@ -20,7 +20,7 @@ Default activation/growth minima remain $100/$5, subject to a higher pool minimu
 
 The selected contribution candidate is 32M gas with full 20% padding, maximum admitted estimate 26,666,666; backend decimal string and website integer must match. Keeper/manual maintenance remains 24M with full 25%; claims remain 12M with full 20%; historical defaults and source-specific evidence are not relabelled. All 13 controlled F6 cold cases fit their original 20M/full20% profile. In the expanded 1,000-NFT/64-ERC20-plus-ETH/two-LP fixture, 11/12 contributions fit 32M; the worst direct estimate remains 476,135 above admission. A separately paid preparation option does not remove that direct shortfall. Never substitute receipt/trace gas for a required fresh estimate.
 
-The current R10 reader source inventory records 198 Python files / 2,241 named definitions / 283 lambdas. Earlier V7/V8/R9 inventories retain their original source scopes. Frozen Solidity maps remain 61 project sources / 39 dependencies / four build controls and 1,021 ABI rows. The workload plan enumerates 207 top-level scenario classes plus 105 service subfamily partitions; the previous187 label was stale, not a missing test result; this is an obligation map, not dynamic full coverage. The [current source-bound inventory](../evidence/wallet-1000-20261201/FUNCTION_INVENTORY_R10.json) includes the wallet-read/bundle changes; [the current anonymous-code inventory](../evidence/wallet-1000-20261201/ANONYMOUS_CODE_INVENTORY_R10.json) binds its exact source and line locations without claiming execution coverage. Tight EIP-170/initcode headroom remains a constraint; source size gates are not real constructor/provider approval.
+The current R11 reader source inventory records 198 Python files / 2,241 named definitions / 283 lambdas. Earlier V7/V8/R9 inventories retain their original source scopes. Frozen Solidity maps remain 61 project sources / 39 dependencies / four build controls and 1,021 ABI rows. The workload plan enumerates 207 top-level scenario classes plus 105 service subfamily partitions; the previous187 label was stale, not a missing test result; this is an obligation map, not dynamic full coverage. The [current source-bound inventory](../evidence/wallet-concurrency-20261202/FUNCTION_INVENTORY_R11.json) includes the wallet-read/bundle changes; [the current anonymous-code inventory](../evidence/wallet-concurrency-20261202/ANONYMOUS_CODE_INVENTORY_R11.json) binds its exact source and line locations without claiming execution coverage. Tight EIP-170/initcode headroom remains a constraint; source size gates are not real constructor/provider approval.
 
 ## Maximum-wallet follow-through: CWR07
 
@@ -35,8 +35,9 @@ and three read-only Source10 consumer changes. [Machine evidence and exact
 scopes](../evidence/wallet-1000-20261201/INDEX.json).
 
 This closes the finite single-owner/one-main controlled-fixture maximum-view
-measurement, not the whole CWR07 release gate. Real-provider latency/quotas,
-four simultaneous worst-case requests, sustained memory, mixed-owner/rarity,
+measurement, not the whole CWR07 release gate. The R11 mixed four-worker and
+HTTP/timeout results below are separate new evidence. Real-provider latency/
+quotas, sustained or complete-wallet concurrent operation, mixed-owner/rarity,
 residual/lineage and matching site/service/checkpoint adoption remain separately
 qualified. Prices, randomness, depth and historical chronology are controlled test
 dependencies. Frozen protocol contracts, financial rights, full24h, request/cache/
@@ -233,6 +234,82 @@ fixture,121.438s model,32-NFT failures and moving-head proofs keep their origina
 scope; none is relabelled as the new maximum pass. Provider, lineage, residual,
 sustained operation, consumer/service adoption and production approval remain
 separate.
+
+## Four-worker wallet isolation and cleanup: R11
+
+**The isolated mixed four-worker and HTTP/timeout checks pass.** The new129-file
+R11 runtime changes only six lines in `frontend_api/worker.py`; the other128
+runtime files,26 website source files and frozen F6 protocol stay unchanged.
+The confirmed defect was pool ownership: a poisoned supervisor left the available
+queue without a pool-owned reference, allowing its temporary resource state to
+be finalized before uncertain cleanup was resolved. An immutable tuple now keeps
+exactly the original bounded supervisors until service teardown; no poisoned
+slot is automatically reused and no budget, permission or financial rule changes.
+Three NEW focused methods pass once, using synthetic clients, weak references
+and real temporary directories; they prove ownership and clean reuse, not real
+child IPC or financial behavior. Separate new descriptor-schema controls address
+the private fixture correction described below.
+
+Worker.py is explicitly checkpoint-semantic. A NEW schema2 checkpoint,
+16,324,232bytes/SHA`0a0bf71fc32f5c3eb5b29682c67c399ddd1ef8b01cbbfe7ac97a22d6dcfedf3c`,
+builds once in151.716296s with11,676logical reads/23,349POSTs. Independent review
+checks all1,000NFTs/65 royalty currencies/66 descriptors in1,077reads/1.389s,
+then binds that exact new artifact. The original database remains byte-exact.
+The static catalogue and its original R10 Keccak receipts are reused only after
+checking its five unchanged semantic sources, configuration identity and all31
+body SHAs. This is compatibility reuse, not a fresh Keccak run or relabelled CP.
+The [source-scoped evidence index](../evidence/wallet-concurrency-20261202/INDEX.json)
+binds current reader generation `e6b16f59…` and all retained provenance.
+
+Actual normal execution uses four distinct fresh children and supervisors over
+two genuine UTC anchors3458/3459: one1,000-NFT complete summary and three
+1,000-NFT/four-currency earnings slices(offsets0/4/8). All1,000 IDs,66-descriptor
+inventory, actual summary LP/native values, selected raw-unit all-time/24h vectors,
+canonical context and full86,400-second history checks pass. Old C859 financial
+references are reused only with exact source/state identity, no new income and
+proved unchanged window membership. These are four mixed requests, not four
+complete35-GET wallet journeys or concurrent return of all66 monetary rows.
+The fifth request raises ServiceBusy without another child. All slots, senders,
+children and temporary request directories settle before a real healthy request.
+
+The normal phase finishes in16.215695s; individual summary/aggregate calls take
+11.063/14.325/14.273/14.289s. Final oldest-anchor age is22.441s/120s. Actual kernel
+whole-group peak is504,582,144bytes(**481.207MiB/512MiB**), including the parent,
+children, private transfer and measurement wrapper. Every memory.events counter
+is zero. This is a true charged group peak through descendant cleanup, not sampled
+summed RSS. The remaining30.793MiB is finite observed headroom, not a service SLA.
+
+A separate actual loopback HTTP phase keeps the default two-active-per-client
+and eight-connection limits. Two reads are active; the third returns429/client_busy
+without another child. One real socket disconnects, the other financial reply
+matches exactly, and admission/workers/senders/temp directories recover. This
+proves bounded completion after disconnect, not immediate cancellation. A harness
+then stops one exact owned child immediately after stock spawn while it awaits
+private admission. The unchanged30s watchdog terminates/kills/reaps it in31.011s
+including cleanup; the sender settles and the exact timed-out supervisor performs
+a fresh stock read. That final call is direct WorkerClient recovery, with the
+four pool slots independently shown healthy; no FIFO rotation is fabricated.
+This phase finishes in41.836150s, final age68.268s/120s, charged peak343,556,096bytes
+(327.641MiB), with every memory.events counter zero. Both producers, wrappers and
+units exit0; peaks are captured while only the wrapper remains, then the owned
+groups/node stop. The original60s/512MiB lab and25s/30s/API/cache/gas limits stay.
+
+Original refusals remain NONPASS: C861 stopped before node/RPC startup because
+preparation and reuse both exclusively created REFRESH_STOP. C862 observed four
+children and overload refusal, but its private comparator received four-field
+configuration descriptors instead of three-field manifest descriptors; financial
+comparisons were not reached. Its live peak was below512MiB, but final cgroup
+files were unavailable, so it did not qualify memory. Fresh C863 fixes only the
+private marker/context mapping and lifecycle capture. Full configuration and live
+runtime-pin checks remain; the unchanged checker now validates all66 descriptor
+identities before requests. The bounded wrapper preserves the actual producer
+exit while retaining the group for final kernel evidence. No old output is repaired.
+
+This single-owner/one-main controlled F6 fixture does not establish distinct-wallet,
+residual/lineage, real-provider/TLS/proxy, sustained-load or whole concurrent-wallet
+acceptance. Randomness/feeds/depth and historical chronology retain their labelled
+test scope. Existing services/sites, Anvil8902, NFT/LP/balances, journals, public-null/
+Anvil-only signing and the paused heartbeat remain; production is NOT APPROVED.
 
 ## Card and history request-cost reduction
 

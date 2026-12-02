@@ -1,0 +1,29 @@
+{
+  "actual_frozen_capsule_sha256": "4b1d03ab553b0b5ea50c9691301d40f3ab0fdc859c5766fb1c6a0b5de06636a1",
+  "copied_exact_executed_bytes": true,
+  "files": {
+    "concurrency_assertions_r10.py": {
+      "bytes": 12075,
+      "sha256": "a06cfb5ae515cfb2c85d59024afced58d352e33e6261033210f2ebafe5e65717"
+    },
+    "concurrency_secondary_r11.py": {
+      "bytes": 17400,
+      "sha256": "7b9a02d701be7fe41a3c57c441631944e824f81a34d3a8416cd6136d9fa04ec7"
+    },
+    "concurrency_worker_r11.py": {
+      "bytes": 19317,
+      "sha256": "d7eb0ddcb305f1c0a88dc8f8b98fd1ba04fbd5bcdfa5fbd0fd67755d8cf86eaf"
+    },
+    "normal_control_r11_c863.py": {
+      "bytes": 12258,
+      "sha256": "69f4eadcac8bf47535cfea4a0475ea70e538b49cb6a844aa5ce4a90b48903dee"
+    },
+    "retain_concurrency_group.py": {
+      "bytes": 1731,
+      "sha256": "eff97a0aff8fc6af9e2bd9aff9462d5fea13f6334e435ce9306c44baf3b85c47"
+    }
+  },
+  "raw_operating_data_included": false,
+  "schema": 1,
+  "tools_are_verification_only_not_runtime_adoption": true
+}
