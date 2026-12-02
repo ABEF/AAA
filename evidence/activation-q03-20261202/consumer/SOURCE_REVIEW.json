@@ -1,0 +1,25 @@
+{
+  "EVM_or_RPC_used": false,
+  "files_sha256": {
+    "config/factory-code-storage-v7.json": "b0ce90256939cc02e727cf5e89fc2df9e649b2c6b97dd3e0073157ac0eef7a86",
+    "tests_python/test_factory_bitmap_v7.py": "088c42c2c7076243d01671bf343592d88b8748913714c205bc90ce785532fec9",
+    "zzz_ops/factory_code_v7.py": "497dfbf283d33e5640a68e06a2d13dc354ba3d15448861d579f5e9fc699c42bf",
+    "zzz_ops/production_observer_v15.py": "af4ef7f3b8c7c8bdf993ee5bbe9f4d052749165cb5ba954aaf4ba3262356c84f",
+    "zzz_ops/production_v15.py": "63a8ff00227af4578718bc5fddc5652aa17e6f2a00a8dead6e4942f6ec7bab7b"
+  },
+  "historical_files_unchanged": true,
+  "live_adoption": false,
+  "new_test_count": 7,
+  "new_test_methods": [
+    "test_exact_bitmap_creation_parts_and_complete_source_pins",
+    "test_historical_payloads_and_files_remain_exact_and_reject_bitmap_bytes",
+    "test_new_build_selection_preserves_f6_and_rejects_source_relabelling",
+    "test_corrupt_mixed_or_relabelled_artifacts_fail_exact_admission",
+    "test_explicit_typed_selector_and_balance_policy_remain_required",
+    "test_payload7_validation_and_expected_bindings_keep_policy_gates",
+    "test_payload7_observer_attempts_policy_read_and_preserves_unavailability"
+  ],
+  "schema": 1,
+  "stage": "source_review_before_first_focused_execution",
+  "tests_executed": false
+}

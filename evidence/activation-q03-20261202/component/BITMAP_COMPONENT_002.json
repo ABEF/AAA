@@ -1,0 +1,144 @@
+{
+  "EVM_service_started": false,
+  "actual_exit_code": 0,
+  "all22_compiler_metadata_source_bindings_match": true,
+  "compiled_test_artifact_sha256": "45e239dbf41b5ad5948e00dcb11b8d24288cd65ef686b0dd83cc476f05f07f6e",
+  "complete": true,
+  "component_test_gas_is_not_activation_transaction_gas": true,
+  "effective_default_profile": {
+    "chain_id": null,
+    "code_size_limit": null,
+    "evm_version": "cancun",
+    "ffi": false,
+    "fork_block_number": null,
+    "gas_limit": 1073741824,
+    "memory_limit": 134217728,
+    "optimizer": true,
+    "optimizer_details": {
+      "yul": false
+    },
+    "optimizer_runs": 1,
+    "via_ir": true
+  },
+  "elapsed_seconds": 17.40700000000288,
+  "exact_selection": {
+    "contract": "^RoyaltyCohortBitmap20261202Test$",
+    "methods": [
+      "testDenseAll1000OrdinalsMatchIndependentSortedReference",
+      "testSparseAll1000QueriesCrossEveryWordEdgeAndKeepFullWidthCoefficients",
+      "testDuplicateLatestNeverRewritesRoundAndBackwardsBoundariesRefuse",
+      "testEmptyMissingAndOutOfDomainOrdinalsRefuseWithoutGhostBoundary",
+      "testFaultCohortGapsChooseFirstEndAtOrAfterOrdinal",
+      "testProductionBooksDifferentialFaultRecoveryMixedUnitsAndClaims",
+      "testZeroRoundsAtDifferentUnitsKeepDistinctBirthMeaning",
+      "testFullWidthBirthCoefficientSurvivesActualRoundWrapAndClaims"
+    ],
+    "path": "test/RoyaltyCohortBitmap20261202.t.sol",
+    "unrelated_compile_skip_filters": 234
+  },
+  "existing_services_and_chain_state_changed": false,
+  "foundry_config_sha256": "1e1c1372260eff6f48d73f914c755a2ecb3feea6e7167769d25d407b43e01f72",
+  "methods": [
+    {
+      "component_test_gas_including_oracle_and_harness": 412085912,
+      "signature": "testDenseAll1000OrdinalsMatchIndependentSortedReference()",
+      "status": "Success"
+    },
+    {
+      "component_test_gas_including_oracle_and_harness": 578598,
+      "signature": "testDuplicateLatestNeverRewritesRoundAndBackwardsBoundariesRefuse()",
+      "status": "Success"
+    },
+    {
+      "component_test_gas_including_oracle_and_harness": 488375,
+      "signature": "testEmptyMissingAndOutOfDomainOrdinalsRefuseWithoutGhostBoundary()",
+      "status": "Success"
+    },
+    {
+      "component_test_gas_including_oracle_and_harness": 16827555,
+      "signature": "testFaultCohortGapsChooseFirstEndAtOrAfterOrdinal()",
+      "status": "Success"
+    },
+    {
+      "component_test_gas_including_oracle_and_harness": 1242057,
+      "signature": "testFullWidthBirthCoefficientSurvivesActualRoundWrapAndClaims()",
+      "status": "Success"
+    },
+    {
+      "component_test_gas_including_oracle_and_harness": 3118415,
+      "signature": "testProductionBooksDifferentialFaultRecoveryMixedUnitsAndClaims()",
+      "status": "Success"
+    },
+    {
+      "component_test_gas_including_oracle_and_harness": 17183166,
+      "signature": "testSparseAll1000QueriesCrossEveryWordEdgeAndKeepFullWidthCoefficients()",
+      "status": "Success"
+    },
+    {
+      "component_test_gas_including_oracle_and_harness": 1778482,
+      "signature": "testZeroRoundsAtDifferentUnitsKeepDistinctBirthMeaning()",
+      "status": "Success"
+    }
+  ],
+  "normal_profile_preserved": true,
+  "old_methods_executed": 0,
+  "oracle_scope": {
+    "dense_and_sparse_all1000_ordinals": true,
+    "fault_recovery_and_mixed_units_differential_claims": true,
+    "latest_duplicates_backwards_gaps_and_domain_refusal": true,
+    "word_edges_256_257_512_513_768_769_1000": true,
+    "zero_and_full_width_modulo_coefficients": true
+  },
+  "original_compile_refusal": {
+    "bytes": 1989,
+    "path": "evidence/activation-q03-20261202/component/BITMAP_COMPILE_001.json",
+    "sha256": "57847f08ca7b5b386c6500c33e118f1c6c4ef52cf613210fc745f953ec4a74fc"
+  },
+  "private_receipt_sha256": "e706880b2a040d70ed14b970a45faef11236212663c604ab789d10a6ff0e4e02",
+  "private_start_sha256": "dd1b1c93760deff2db44a5eae62d6fa960858d2151e85ddb815a90612fe4830a",
+  "public_RPC_or_transactions": 0,
+  "root_foundry_config_unchanged": true,
+  "runner_sha256": "8435faa2c7a56408a77808e09a5ea98d138b364d09cb533ed489d93963c42003",
+  "schema": 1,
+  "scope": "Production bitmap storage/allocator component only. Independent sorted-array successor and literal per-unit payout references. No full NFT/token/canonical handoff or32M transaction-gas qualification.",
+  "skipped_methods": 0,
+  "source_bytes_unchanged_through_execution": true,
+  "source_scope": "Fresh bitmap library candidate; source-specific component evidence.",
+  "sources_sha256": {
+    "lib/forge-std/src/Base.sol": "dc5e18050f154e4211ee58a58fdd395e5feb222ef61c76184791d7f6e5405516",
+    "lib/forge-std/src/StdAssertions.sol": "9795e71054414332c56673d60d0d868f657224a1c52ceb6c3884d7f667338095",
+    "lib/forge-std/src/StdChains.sol": "cdf1d76f68953a1e3be842b3a7043c0c9bca61cbff844f95cd677a4b5410bfb7",
+    "lib/forge-std/src/StdCheats.sol": "a0fe96a5e188c6721ca2242241a2eeb7ad3617dd75460268fa38acfd8e3e8aa2",
+    "lib/forge-std/src/StdConstants.sol": "ce159d02a0ed064cbf5abd717204f59036cfa4eb73b9d6e5d77c83d3fd215ea8",
+    "lib/forge-std/src/StdError.sol": "a10f8f4d12e7716942c3e20753f1ea0af0cc707ca58eaaa01da8246209ed8151",
+    "lib/forge-std/src/StdInvariant.sol": "71aada0625f02eebb94c495dec0b28a575f7343f734543bde662b10f0a3ba724",
+    "lib/forge-std/src/StdJson.sol": "4792802533e7d8315a2287ef246d8ffea13f38f5b8966bd9545b38050f243765",
+    "lib/forge-std/src/StdMath.sol": "473474e8608945a1c87a606ea85e6b605dcc3186d361796f60f36011964036da",
+    "lib/forge-std/src/StdStorage.sol": "6dfa28c0a86589e51ffe4af526c2930f34d9c1a34de7897ee99a8cea0fda62be",
+    "lib/forge-std/src/StdStyle.sol": "be2eea9cbe407894fd24ae1f824d03ca35ff5fe3ab684850e7190fbc098417df",
+    "lib/forge-std/src/StdToml.sol": "cbb859d5c18c322f8153128504ad513d41baa29905dd9aeb0c8369d06ad8acec",
+    "lib/forge-std/src/StdUtils.sol": "76caac7e205bb638728d078a5d3e46468190b763d2e98524d12f2041a65204f8",
+    "lib/forge-std/src/Test.sol": "cf5e7d5e176eac56f6514da12163ff7b9b6af57c255a399012d8b5b2459b8e9e",
+    "lib/forge-std/src/Vm.sol": "d03386284af495e27b9eb9f70a00c9736da6b0ed9f147b32859a1ac6b4c358a6",
+    "lib/forge-std/src/console.sol": "887089be32f2fbfe442d556112d2023d1037f43ea5c7d857b18c5ea3f74bfaba",
+    "lib/forge-std/src/console2.sol": "2398c4aa056416dbbae6167f3443678733a35413290be51060e15d4aebd78ff9",
+    "lib/forge-std/src/interfaces/IMulticall3.sol": "984896bb1275945047e9f81ea5c8c5dd331e511e9bd208b786b835f91d5bc055",
+    "lib/forge-std/src/safeconsole.sol": "9249257fdba10bf6feea3ac74698a24694c2c568137b9e7f5b9c549e305e2edb",
+    "node_modules/@uniswap/v4-core/src/libraries/BitMath.sol": "e8a45eb3d57f9427fc47bbb2543c1a6a5f394113b378123ac7ca9f113a7502b4",
+    "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644",
+    "test/RoyaltyCohortBitmap20261202.t.sol": "6cfcf157655cc11cafe538463d02218ee4f67f2b09e86098ef7c83b18af9f3bd"
+  },
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "a273aa2a49066eedde8058cd79eb707fad80bc378f25ac846fa6194fe7bc15f6",
+  "test_host_gas_or_size_limits_raised": false,
+  "test_sha256": "6cfcf157655cc11cafe538463d02218ee4f67f2b09e86098ef7c83b18af9f3bd",
+  "tool_sha256": {
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  },
+  "tool_versions": {
+    "forge": "1.4.4-v1.4.4 / 05794498bf47257b144e2e2789a1d5bf8566be0e",
+    "solc": "0.8.26+commit.8a97fa7a.Windows.msvc"
+  },
+  "unique_NEW_methods_executed": 8
+}

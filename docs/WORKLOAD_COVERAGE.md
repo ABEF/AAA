@@ -16,10 +16,10 @@ changed behavior or genuinely missing partitions.
 - 1,056 implemented project Solidity definitions and29 modifiers from the
   authenticated compiler AST;511 bodyless declarations remain separately labelled.
 - Eight internal-only objects are included, beyond the public ABI catalogue.
-- 198 production Python files and2,241 named lexical definitions, including nested
-  helpers, are in the [current source-bound inventory](../evidence/wallet-concurrency-20261202/FUNCTION_INVENTORY_R11.json).
-  The separate [anonymous-code inventory](../evidence/wallet-concurrency-20261202/ANONYMOUS_CODE_INVENTORY_R11.json)
-  records283 Python lambdas. Earlier anonymous inventories remain historical.
+- 199 production Python files and2,251 named lexical definitions, including nested
+  helpers, are in the [current bitmap source-bound inventory](../evidence/activation-q03-20261202/FUNCTION_INVENTORY_BITMAP.json).
+  The separate [anonymous-code inventory](../evidence/activation-q03-20261202/ANONYMOUS_CODE_INVENTORY_BITMAP.json)
+  records284 Python lambdas. Earlier anonymous inventories remain historical.
   Inventory does not establish execution coverage.
 
 The [historical published website scope](../reports/whole-workload-review-20261119/WEBSITE_SOURCE_SCOPE.json)
@@ -30,8 +30,8 @@ coverage is not browser/renderer/wallet execution; public configurations and
 Anvil-only signer remain unchanged.
 
 The optional constructor-only [read helper](../frontend_api/read_batch/WalletReadBatch.sol)
-is separately source/compiler/artifact pinned outside the unchanged F6 protocol
-graph. Its fixed STATICCALL selectors and bounded responses are part of the
+is separately source/compiler/artifact pinned outside the frozen F6 protocol
+graph; the newer bitmap release keeps a separately admitted graph. Its fixed STATICCALL selectors and bounded responses are part of the
 read-service obligation map, not another deployed protocol module.
 
 The inventory rejects unreviewed build/source/ABI drift and incomplete family
@@ -40,10 +40,10 @@ running application modules, tests, RPC or signing. Preserve the unrelated dirty
 fork runner: its published HEAD blob is inventoried instead of adopting it.
 
 ```text
-python scripts/build-workload-inventory.py --check evidence/wallet-concurrency-20261202/FUNCTION_INVENTORY_R11.json
+python scripts/build-workload-inventory.py --check evidence/activation-q03-20261202/FUNCTION_INVENTORY_BITMAP.json
 ```
 
-Future F6 source/reference changes require reviewed trusted-pin/plan updates and
+Future source/reference changes require reviewed trusted-pin/plan updates and
 new source-scoped evidence. Regenerate to a NEW output path, review the diff and
 retain the old evidence. No automatic approval or deployment follows.
 

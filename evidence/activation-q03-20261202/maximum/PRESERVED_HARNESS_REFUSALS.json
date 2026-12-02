@@ -1,0 +1,28 @@
+{
+  "future_CLI_filter_change_requires_bounded_singleton_list_before_execution": true,
+  "old_outputs_repaired_or_deleted": false,
+  "producer001": {
+    "START_sha256": "6e17effd6e92798cca9e16aeb776a1cd07b07da234a902e43fc07ea34ec701f6",
+    "cause": "Relative effective src was resolved against the parent working directory rather than the authenticated private tree.",
+    "probe_sha256": "c7ff7454bd0e55e5eaba15edf8656b3453e612e96d1eb4913259d09e9c0fb12b",
+    "selected_methods_executed": 0,
+    "stage": "configuration preflight before test/compiler campaign"
+  },
+  "producer002": {
+    "START_sha256": "43bf1bb19421da0c086b17a07a63377dd90cc3b672da6736172a0749a895670b",
+    "cause": "Exact end anchor on the bare name did not match the full test signature; raw tool output says no tests found.",
+    "original_Forge_exit_status_not_separately_recorded": true,
+    "raw_output_bytes": 76,
+    "raw_output_sha256": "9e1922b3a2d5e21d699be208c718f35a20d43fa537b5cb15feda9a0f972b75df",
+    "selected_methods_executed": 0,
+    "stage": "test selection; no case ran"
+  },
+  "producer003": {
+    "duplication_limit": "The derived fixture required code generation for both the original concrete maximum harness and the derived one. This added compile work, not execution of historical test methods.",
+    "exact_single_new_method_proved_after_execution": true,
+    "launched_before_subsequent_list_first_instruction": true,
+    "producer_elapsed_seconds": 721.4850000000006
+  },
+  "production_approved": false,
+  "schema": 1
+}

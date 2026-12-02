@@ -1,0 +1,1414 @@
+{
+  "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards": {
+    "baseline": [
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "_status",
+        "offset": 0,
+        "slot": "0",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalAssets",
+        "offset": 0,
+        "slot": "1",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "encoding": "dynamic_array",
+          "label": "address[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalAmounts",
+        "offset": 0,
+        "slot": "2",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "dynamic_array",
+          "label": "uint256[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalPrefunds",
+        "offset": 0,
+        "slot": "3",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "dynamic_array",
+          "label": "uint256[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalDelivered",
+        "offset": 0,
+        "slot": "4",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => bool)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "bool",
+            "numberOfBytes": "1"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalAccepted",
+        "offset": 0,
+        "slot": "5",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => bool)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "bool",
+            "numberOfBytes": "1"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalCursor",
+        "offset": 0,
+        "slot": "6",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalCaptured",
+        "offset": 0,
+        "slot": "7",
+        "type": {
+          "encoding": "inplace",
+          "label": "bool",
+          "numberOfBytes": "1"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "allocationBooks",
+        "offset": 0,
+        "slot": "8",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => mapping(uint256 => struct ExactRoyaltyAllocation.Book))",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "mapping",
+            "key": {
+              "encoding": "inplace",
+              "label": "uint256",
+              "numberOfBytes": "32"
+            },
+            "label": "mapping(uint256 => struct ExactRoyaltyAllocation.Book)",
+            "numberOfBytes": "32",
+            "value": {
+              "encoding": "inplace",
+              "label": "struct ExactRoyaltyAllocation.Book",
+              "members": [
+                {
+                  "label": "packed",
+                  "offset": 0,
+                  "slot": "0",
+                  "type": {
+                    "encoding": "inplace",
+                    "label": "uint256",
+                    "numberOfBytes": "32"
+                  }
+                },
+                {
+                  "label": "wideRounds",
+                  "offset": 0,
+                  "slot": "1",
+                  "type": {
+                    "encoding": "inplace",
+                    "label": "uint256",
+                    "numberOfBytes": "32"
+                  }
+                }
+              ],
+              "numberOfBytes": "64"
+            }
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "firstWeightOrdinal",
+        "offset": 0,
+        "slot": "9",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "inplace",
+          "label": "uint256[3]",
+          "numberOfBytes": "96"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "assetCapacity",
+        "offset": 0,
+        "slot": "12",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint8",
+          "numberOfBytes": "1"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "mintEnd",
+        "offset": 1,
+        "slot": "12",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint64",
+          "numberOfBytes": "8"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "mintEndRevision",
+        "offset": 9,
+        "slot": "12",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint64",
+          "numberOfBytes": "8"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "openingFinalized",
+        "offset": 17,
+        "slot": "12",
+        "type": {
+          "encoding": "inplace",
+          "label": "bool",
+          "numberOfBytes": "1"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalController",
+        "offset": 0,
+        "slot": "13",
+        "type": {
+          "encoding": "inplace",
+          "label": "address",
+          "numberOfBytes": "20"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "openingCount",
+        "offset": 0,
+        "slot": "14",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "openingWeight",
+        "offset": 0,
+        "slot": "15",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "assetStatus",
+        "offset": 0,
+        "slot": "16",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "openingPool",
+        "offset": 0,
+        "slot": "17",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "assets",
+        "offset": 0,
+        "slot": "18",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "encoding": "dynamic_array",
+          "label": "address[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "isAsset",
+        "offset": 0,
+        "slot": "19",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => bool)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "bool",
+            "numberOfBytes": "1"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "weightOf",
+        "offset": 0,
+        "slot": "20",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "totalWeight",
+        "offset": 0,
+        "slot": "21",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "ticketStart",
+        "offset": 0,
+        "slot": "22",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "liabilities",
+        "offset": 0,
+        "slot": "23",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "orphaned",
+        "offset": 0,
+        "slot": "24",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "accrued",
+        "offset": 0,
+        "slot": "25",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => mapping(address => uint256))",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "mapping",
+            "key": {
+              "encoding": "inplace",
+              "label": "address",
+              "numberOfBytes": "20"
+            },
+            "label": "mapping(address => uint256)",
+            "numberOfBytes": "32",
+            "value": {
+              "encoding": "inplace",
+              "label": "uint256",
+              "numberOfBytes": "32"
+            }
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "activationCount",
+        "offset": 0,
+        "slot": "26",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "activationOrdinal",
+        "offset": 0,
+        "slot": "27",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalNFTs",
+        "offset": 0,
+        "slot": "28",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalAssetTotal",
+        "offset": 0,
+        "slot": "29",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalWeight",
+        "offset": 0,
+        "slot": "30",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalPending",
+        "offset": 0,
+        "slot": "31",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "dynamic_array",
+          "label": "uint256[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalCutoffSettled",
+        "offset": 0,
+        "slot": "32",
+        "type": {
+          "encoding": "inplace",
+          "label": "bool",
+          "numberOfBytes": "1"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalSeen",
+        "offset": 0,
+        "slot": "33",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "inplace",
+          "label": "uint256[16]",
+          "numberOfBytes": "512"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalMaxOrdinal",
+        "offset": 0,
+        "slot": "49",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalImportedClaims",
+        "offset": 0,
+        "slot": "50",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "enrollment",
+        "offset": 0,
+        "slot": "51",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => struct ExactRoyaltyAllocation.Cohorts)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "struct ExactRoyaltyAllocation.Cohorts",
+            "members": [
+              {
+                "label": "roundsAt",
+                "offset": 0,
+                "slot": "0",
+                "type": {
+                  "encoding": "mapping",
+                  "key": {
+                    "encoding": "inplace",
+                    "label": "uint256",
+                    "numberOfBytes": "32"
+                  },
+                  "label": "mapping(uint256 => uint256)",
+                  "numberOfBytes": "32",
+                  "value": {
+                    "encoding": "inplace",
+                    "label": "uint256",
+                    "numberOfBytes": "32"
+                  }
+                }
+              },
+              {
+                "label": "ends",
+                "offset": 0,
+                "slot": "1",
+                "type": {
+                  "base": {
+                    "encoding": "inplace",
+                    "label": "uint16",
+                    "numberOfBytes": "2"
+                  },
+                  "encoding": "dynamic_array",
+                  "label": "uint16[]",
+                  "numberOfBytes": "32"
+                }
+              }
+            ],
+            "numberOfBytes": "64"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "counterPaid",
+        "offset": 0,
+        "slot": "52",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => mapping(address => uint256))",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "mapping",
+            "key": {
+              "encoding": "inplace",
+              "label": "address",
+              "numberOfBytes": "20"
+            },
+            "label": "mapping(address => uint256)",
+            "numberOfBytes": "32",
+            "value": {
+              "encoding": "inplace",
+              "label": "uint256",
+              "numberOfBytes": "32"
+            }
+          }
+        }
+      }
+    ],
+    "final": [
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "_status",
+        "offset": 0,
+        "slot": "0",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalAssets",
+        "offset": 0,
+        "slot": "1",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "encoding": "dynamic_array",
+          "label": "address[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalAmounts",
+        "offset": 0,
+        "slot": "2",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "dynamic_array",
+          "label": "uint256[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalPrefunds",
+        "offset": 0,
+        "slot": "3",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "dynamic_array",
+          "label": "uint256[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalDelivered",
+        "offset": 0,
+        "slot": "4",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => bool)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "bool",
+            "numberOfBytes": "1"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalAccepted",
+        "offset": 0,
+        "slot": "5",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => bool)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "bool",
+            "numberOfBytes": "1"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalCursor",
+        "offset": 0,
+        "slot": "6",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalCaptured",
+        "offset": 0,
+        "slot": "7",
+        "type": {
+          "encoding": "inplace",
+          "label": "bool",
+          "numberOfBytes": "1"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "allocationBooks",
+        "offset": 0,
+        "slot": "8",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => mapping(uint256 => struct ExactRoyaltyAllocation.Book))",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "mapping",
+            "key": {
+              "encoding": "inplace",
+              "label": "uint256",
+              "numberOfBytes": "32"
+            },
+            "label": "mapping(uint256 => struct ExactRoyaltyAllocation.Book)",
+            "numberOfBytes": "32",
+            "value": {
+              "encoding": "inplace",
+              "label": "struct ExactRoyaltyAllocation.Book",
+              "members": [
+                {
+                  "label": "packed",
+                  "offset": 0,
+                  "slot": "0",
+                  "type": {
+                    "encoding": "inplace",
+                    "label": "uint256",
+                    "numberOfBytes": "32"
+                  }
+                },
+                {
+                  "label": "wideRounds",
+                  "offset": 0,
+                  "slot": "1",
+                  "type": {
+                    "encoding": "inplace",
+                    "label": "uint256",
+                    "numberOfBytes": "32"
+                  }
+                }
+              ],
+              "numberOfBytes": "64"
+            }
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "firstWeightOrdinal",
+        "offset": 0,
+        "slot": "9",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "inplace",
+          "label": "uint256[3]",
+          "numberOfBytes": "96"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "assetCapacity",
+        "offset": 0,
+        "slot": "12",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint8",
+          "numberOfBytes": "1"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "mintEnd",
+        "offset": 1,
+        "slot": "12",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint64",
+          "numberOfBytes": "8"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "mintEndRevision",
+        "offset": 9,
+        "slot": "12",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint64",
+          "numberOfBytes": "8"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "openingFinalized",
+        "offset": 17,
+        "slot": "12",
+        "type": {
+          "encoding": "inplace",
+          "label": "bool",
+          "numberOfBytes": "1"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalController",
+        "offset": 0,
+        "slot": "13",
+        "type": {
+          "encoding": "inplace",
+          "label": "address",
+          "numberOfBytes": "20"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "openingCount",
+        "offset": 0,
+        "slot": "14",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "openingWeight",
+        "offset": 0,
+        "slot": "15",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "assetStatus",
+        "offset": 0,
+        "slot": "16",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "openingPool",
+        "offset": 0,
+        "slot": "17",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "assets",
+        "offset": 0,
+        "slot": "18",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "encoding": "dynamic_array",
+          "label": "address[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "isAsset",
+        "offset": 0,
+        "slot": "19",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => bool)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "bool",
+            "numberOfBytes": "1"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "weightOf",
+        "offset": 0,
+        "slot": "20",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "totalWeight",
+        "offset": 0,
+        "slot": "21",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "ticketStart",
+        "offset": 0,
+        "slot": "22",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "liabilities",
+        "offset": 0,
+        "slot": "23",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "orphaned",
+        "offset": 0,
+        "slot": "24",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "accrued",
+        "offset": 0,
+        "slot": "25",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => mapping(address => uint256))",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "mapping",
+            "key": {
+              "encoding": "inplace",
+              "label": "address",
+              "numberOfBytes": "20"
+            },
+            "label": "mapping(address => uint256)",
+            "numberOfBytes": "32",
+            "value": {
+              "encoding": "inplace",
+              "label": "uint256",
+              "numberOfBytes": "32"
+            }
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "activationCount",
+        "offset": 0,
+        "slot": "26",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "activationOrdinal",
+        "offset": 0,
+        "slot": "27",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalNFTs",
+        "offset": 0,
+        "slot": "28",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalAssetTotal",
+        "offset": 0,
+        "slot": "29",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalWeight",
+        "offset": 0,
+        "slot": "30",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalPending",
+        "offset": 0,
+        "slot": "31",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "dynamic_array",
+          "label": "uint256[]",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalCutoffSettled",
+        "offset": 0,
+        "slot": "32",
+        "type": {
+          "encoding": "inplace",
+          "label": "bool",
+          "numberOfBytes": "1"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalSeen",
+        "offset": 0,
+        "slot": "33",
+        "type": {
+          "base": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "encoding": "inplace",
+          "label": "uint256[16]",
+          "numberOfBytes": "512"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalMaxOrdinal",
+        "offset": 0,
+        "slot": "49",
+        "type": {
+          "encoding": "inplace",
+          "label": "uint256",
+          "numberOfBytes": "32"
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "canonicalImportedClaims",
+        "offset": 0,
+        "slot": "50",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => uint256)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "enrollment",
+        "offset": 0,
+        "slot": "51",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "address",
+            "numberOfBytes": "20"
+          },
+          "label": "mapping(address => struct ExactRoyaltyAllocation.Cohorts)",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "inplace",
+            "label": "struct ExactRoyaltyAllocation.Cohorts",
+            "members": [
+              {
+                "label": "roundsAt",
+                "offset": 0,
+                "slot": "0",
+                "type": {
+                  "encoding": "mapping",
+                  "key": {
+                    "encoding": "inplace",
+                    "label": "uint256",
+                    "numberOfBytes": "32"
+                  },
+                  "label": "mapping(uint256 => uint256)",
+                  "numberOfBytes": "32",
+                  "value": {
+                    "encoding": "inplace",
+                    "label": "uint256",
+                    "numberOfBytes": "32"
+                  }
+                }
+              },
+              {
+                "label": "ends",
+                "offset": 0,
+                "slot": "1",
+                "type": {
+                  "base": {
+                    "encoding": "inplace",
+                    "label": "uint256",
+                    "numberOfBytes": "32"
+                  },
+                  "encoding": "inplace",
+                  "label": "uint256[4]",
+                  "numberOfBytes": "128"
+                }
+              }
+            ],
+            "numberOfBytes": "160"
+          }
+        }
+      },
+      {
+        "contract": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+        "label": "counterPaid",
+        "offset": 0,
+        "slot": "52",
+        "type": {
+          "encoding": "mapping",
+          "key": {
+            "encoding": "inplace",
+            "label": "uint256",
+            "numberOfBytes": "32"
+          },
+          "label": "mapping(uint256 => mapping(address => uint256))",
+          "numberOfBytes": "32",
+          "value": {
+            "encoding": "mapping",
+            "key": {
+              "encoding": "inplace",
+              "label": "address",
+              "numberOfBytes": "20"
+            },
+            "label": "mapping(address => uint256)",
+            "numberOfBytes": "32",
+            "value": {
+              "encoding": "inplace",
+              "label": "uint256",
+              "numberOfBytes": "32"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "baseline_revision": "3e3f348e7c2d355d8159320f43207349bcef92c7",
+  "case": "max64-twolp-999-opening-zzz-allslow",
+  "original_verification": {
+    "path": "reports/maximum-workload-20261119/cold/initial/max64-twolp-999-opening-zzz-allslow/VERIFICATION.json",
+    "sha256": "81a2bf61f4c73076d01bf9b76a7feefd255c0858cb0ebf431fffb8a4789a719e",
+    "estimate": 27142801,
+    "full20percent": 32571362,
+    "cap": 32000000,
+    "financial_checks_passed_but_budget_failed": true
+  },
+  "authenticated_trace": {
+    "sha256": "9b39e60f41c416bb5e05cbde6c367f874d556a4aa90924a2a91fa1a707c8c7fa",
+    "record_index": 930,
+    "frames": 2383,
+    "trace_gas_is_not_estimate": 25910993,
+    "round_cohort_hotspot": "All64 ERC20 arrays have992 entries; the1000th activation opens64 new packed-array words alongside full-width round writes."
+  },
+  "code_unchanged_reuse": {
+    "oracle_and_execution_safeguards": true,
+    "exact_Book_credit_gross_rounds_preview_math": true,
+    "currency_read_sync_gas_and_funding_witnesses": true,
+    "incumbent_first_sync_order": true,
+    "claims_and_canonical_logical_rows": true,
+    "NFT_or_Vault_or_Entry_sources_changed": false
+  },
+  "unchanged_suites_rerun": 0,
+  "gas_profile": {
+    "contribution_cap": 32000000,
+    "padding_bps": 2000,
+    "maximum_estimate": 26666666,
+    "legacy_default": 12000000,
+    "maintenance_cap": 24000000,
+    "maintenance_padding_bps": 2500,
+    "claims_cap": 12000000,
+    "claims_padding_bps": 2000
+  },
+  "no_public_RPC_or_transactions": true,
+  "no_service_or_chain_adoption": true,
+  "production_approved": false
+}

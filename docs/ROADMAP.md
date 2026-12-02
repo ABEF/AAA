@@ -118,7 +118,7 @@ Owning Todo: [`host-services`](../TODO.md#task-host-services), [`deployment-init
 
 ### P06 — Maximum supported resource workloads
 
-Resolve the slow64-currency/two-LP opening-ZZZ refusal:27142801 estimate,32571362 padded; at least476135 estimated gas reduction is needed for32M/full20%. Until qualified, do not approve this state for currency-capacity expansion. Never substitute trace gas or reduce padding.
+The NEW bitmap/payload7 fixes the recorded slow64-currency/two-LP opening-ZZZ refusal:25,588,224 estimate,30,705,869 full20% padded within32M. Preserve the original F6 refusal and its source-specific evidence. Next qualify remaining order/fault/lifetime/full-real-graph and provider/complete-fee rectangles, then review matching runtime/checkpoint/configuration adoption; this single case does not approve every capacity expansion. Never substitute trace gas or reduce padding. See the [current Q03 scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
 
 Cover actual slow/failed currencies, full-width coefficient/carry spills and lifetime state, activation/rarity/claim order, large per-NFT and collection principal, and real Access/Registry omitted from the maximum-state producer.
 

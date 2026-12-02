@@ -10,7 +10,11 @@ old fractional campaign as current exact-unit proof or call aggregate test-body
 gas a cold transaction budget. New wallet pages have13 distinct new methods.
 No unchanged full suite is rerun for the documentation/evidence map. The normal verifier
 also checks the source/function inventory so future changes cannot silently leave
-the workload map stale.
+the workload map stale. Source-current bitmap uses the separate
+`activation-bitmap-20261202` normal build and explicit factory payload7; frozen
+F6 runtime/checkpoint evidence is not relabelled. Regenerate references from the
+new admitted compiler bundle; preserve the pinned compiler/settings and all gas
+budgets. Run only new or dependency-affected checks.
 
 Use Linux/Unix with Python3.11+ for full keeper/state-lock operation and tests:
 `fcntl` and Unix0600 semantics are required. Windows editing/publication and

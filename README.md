@@ -75,9 +75,12 @@ never automatically resends an uncertain transaction. Use the
 
 ## Release and operating boundaries
 
-The trusted normal Solidity build remains `activation-final-six-20261118`
-(payload6/allocation2, accounting7, custody5, mint2/canonicalV10). Older profiles,
-codecs, journals, checkpoints and served websites retain their original identities.
+The source-current normal Solidity build is `activation-bitmap-20261202`
+(explicit payload7/allocation2, accounting7, custody5, mint2/canonicalV10). Its
+royalty enrollment bitmap preserves logical rights and the public ABI. Frozen
+F6/payload6, journals, checkpoints and served sites keep their original identities.
+Use fresh source/runtime/factory pins; this is no deployment or service adoption.
+[Current scope](reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
 
 Final production-pool selection is deferred. The supplied native ETH/ZZZ pool
 remains an isolated test target, including explicitly synthetic liquidity;

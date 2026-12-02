@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "build_id": "activation-bitmap-20261202",
+  "compiler_binary_SHA_rechecked_after_admission": true,
+  "all_100_actual_source_hashes_rechecked": true,
+  "all_4_build_controls_rechecked": true,
+  "old_F6_record_unchanged": true,
+  "new_EVM_executions": 0,
+  "production_approved": false
+}

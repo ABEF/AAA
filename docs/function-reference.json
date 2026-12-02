@@ -58,7 +58,7 @@
       "src/interfaces/IZZZV3Route.sol": "c1b4a0ed7e2930f5138974b5646cdca6ee81095578c11d57cca4dc9c5a9ce507",
       "src/libraries/ExactAsset.sol": "c7ffed47230361f30eaba5d0b3ea87cbc6ab4018658da3c9f1395864f584edc4",
       "src/libraries/ExactLPAllocation.sol": "c61df39ae2bc2fa3af8126c9684c5842d14d5b385d8f9f6ae33a63eaca73a031",
-      "src/libraries/ExactRoyaltyAllocation.sol": "911d84afc1993168ae0a512175adba41158f2209a5e63d7b5085aca4c04988a9",
+      "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644",
       "src/libraries/ExactToken.sol": "a333ee44161447b40b815ca7965ac95676730bd4b9523060a65c4eb28058b5db",
       "src/libraries/ZZZArtwork.sol": "3be3048d60b601b35aa17affd822be78da4f40e70a6c9368cdff0cfa81d26606",
       "src/libraries/ZZZPriceMath.sol": "d797dd251f0564b166ad37d83ce8dede3bf8a73b58f28d4b694d51b3dc8a8c02",
@@ -107,10 +107,10 @@
       "node_modules/@uniswap/v4-periphery/src/libraries/LiquidityAmounts.sol": "dbfbef7aed94a6a56885124f0802b42adf7ee7bdd658f11fed40ffbb93fe6ba5"
     },
     "build_input_sha256": {
+      "foundry.toml": "1e1c1372260eff6f48d73f914c755a2ecb3feea6e7167769d25d407b43e01f72",
       "package-lock.json": "4f88f4ce04a06f93158e3def09b94414f2093745964e1996f207b180e8cc7a11",
-      "scripts/install-deps.sh": "e011138120640a9a93de13751282fbbf630055e51b1bbc583d76da281a38d0b7",
       "package.json": "932d4b2f7dd67c119223d3b7aaa667f3e7676320398c2aac0a1b56173973d083",
-      "foundry.toml": "1e1c1372260eff6f48d73f914c755a2ecb3feea6e7167769d25d407b43e01f72"
+      "scripts/install-deps.sh": "e011138120640a9a93de13751282fbbf630055e51b1bbc583d76da281a38d0b7"
     },
     "compiler_settings": {
       "evmVersion": "cancun",
@@ -255,9 +255,9 @@
       "runtime_bytes": 24576,
       "initcode_bytes": 49152
     },
-    "compiler_input_sha256": "418c6b8fb7e610b0ecacf1003f137cb23809bd9919af221265c863ce8426f67e",
-    "compiler_output_sha256": "4614afcbd97bd5d1ced6e68982559256045ef56ec67d632f971d8a590b6eb983",
-    "size_evidence_sha256": "4c321ea3783eaede93bdf39d8de77254b5cdf3e99ea4126d726134c8cd4ceac2",
+    "compiler_input_sha256": "3f749780be7db0bfd0e3828d3a8761f423220a94087ef05a21051c3f3bee04e1",
+    "compiler_output_sha256": "4f138f57851613554eda09521fca80d2e8b34cec6c77d01185b27eed67f4f2a4",
+    "size_evidence_sha256": "a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69",
     "unqualified_dynamic_constructors": [
       {
         "source": "src/ZZZNFT.sol",

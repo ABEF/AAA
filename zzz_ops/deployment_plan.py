@@ -31,7 +31,8 @@ Q03_BUILD_PROFILE='q03-allocation-20261117'
 INITIAL_ROYALTY_BUILD_PROFILE='royalty-rounds-initial-20261118'
 ROYALTY_BUILD_PROFILE='royalty-rounds-20261118'
 ACTIVATION_BUILD_PROFILE='activation-gas-20261118'
-DEFAULT_BUILD_PROFILE='activation-final-six-20261118'
+FINAL_SIX_BUILD_PROFILE='activation-final-six-20261118'
+DEFAULT_BUILD_PROFILE='activation-bitmap-20261202'
 TRUSTED_BUILDS={
  LEGACY_BUILD_PROFILE:{'directory':BUILD,'files':BUILD_PINS,
   'source_inventory':'source-manifest.json','source_key':'exact_source_sha256','gates':'production-size-gates.json'},
@@ -72,8 +73,11 @@ TRUSTED_BUILDS={
           'normal-size-evidence.json':'7b01c1ceb9229297c1c495398615eeebc9018f79853b44d9afc6b4af88c6dd8a',
           'START.json':'2ad777500ededadf1441ae322d0470e2f52b4bdb16f7b49f6f54031c6232b7a2'},
  'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json'},
- DEFAULT_BUILD_PROFILE:{'directory':'reports/activation-final-six-20261118/build/final',
+ FINAL_SIX_BUILD_PROFILE:{'directory':'reports/activation-final-six-20261118/build/final',
  'files':{'compiler-input.json.gz': '279eba80e69c65d9085196ff4bd0fd9753881363517686dd20b2cedc769a5b0c', 'compiler-output.json.gz': 'aceb5510485a5a0c28945cb4b4df71c66305dff7f1cb058435a464ff42df4a89', 'normal-size-evidence.json': '4c321ea3783eaede93bdf39d8de77254b5cdf3e99ea4126d726134c8cd4ceac2', 'START.json': 'de5303ec7485f4bd15b6b5adee6198d9858d276aefadc0b9a39a53bc5ff604d7'},
+ 'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json'},
+ DEFAULT_BUILD_PROFILE:{'directory':'evidence/activation-q03-20261202/build',
+ 'files':{'compiler-input.json.gz': '5937ca7e8b735d983ee70af06676675536ce6be016437af30a7459707a105189', 'compiler-output.json.gz': '7c2da047f9dd67cd9aaa08439b46062412cba2e283a2b51f47d2b6facefc1ebf', 'normal-size-evidence.json': 'a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69', 'START.json': '8f94c7e1fbc99d666e060c0c440067bc1de6d8fff0448c32783637b9fedb4173'},
  'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json'}}
 NATIVE={
  'pool_manager':'0x8366a39cc670b4001a1121b8f6a443a643e40951',

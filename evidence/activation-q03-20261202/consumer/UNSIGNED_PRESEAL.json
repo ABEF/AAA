@@ -1,0 +1,30 @@
+{
+  "EVM_or_RPC_used": false,
+  "all_setup_steps_blocked": true,
+  "build_profile": "activation-bitmap-20261202",
+  "configuration_inputs_complete": false,
+  "false_flags": {
+    "authority_verified": false,
+    "binding_addresses_verified": false,
+    "nonce_reserved": false,
+    "onchain_snapshot_verified": false,
+    "production_approved": false,
+    "ready_for_submission": false,
+    "rpc_performed": false,
+    "seal_prepared": false,
+    "signing_performed": false,
+    "simulation_performed": false,
+    "target_runtime_verified": false,
+    "transaction_submitted": false
+  },
+  "input_template_sha256": "8c3f08d48eb160c3543ed1f60a942e4b3764950b63bba1b67f32d5ee4463874e",
+  "input_unchanged": true,
+  "kind": "new_current_bitmap_template_unsigned_readiness_check",
+  "missing_input_count": 107,
+  "offline_only": true,
+  "result_manifest_sha256": "1225e8c82cbd230d7b36c281b5e31e6e0e37a9eadc8e294e7a79d5f5ed0fa172",
+  "schema": 1,
+  "scope": "New selected build on the public null-input preseal template; no real configuration, observed chain state, signing or live approval.",
+  "status": "blocked_preview_missing_inputs",
+  "test_suite_executed": false
+}

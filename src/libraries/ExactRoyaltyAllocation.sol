@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.26;
+import {BitMath} from "@uniswap/v4-core/src/libraries/BitMath.sol";
 
 /// @notice Exact royalty allocation with bounded enrollment cohorts.
 /// @dev Lifetime rounds/gross/paid debt are coefficients modulo2^256. Actual
@@ -11,7 +12,10 @@ library ExactRoyaltyAllocation {
     // uint256 round spill; other223 coefficient bits share the common word.
     // No initialized bit is needed: an all-zero book has zero gross exactly.
     struct Book { uint256 packed; uint256 wideRounds; }
-    struct Cohorts { mapping(uint256=>uint256) roundsAt; uint16[] ends; }
+    // Fresh bitmap layout: bit(end-1) marks an immutable enrollment boundary.
+    // Four words cover the 1000-NFT cap; rounds remain exact uint256 values.
+    // This is NOT an in-place interpretation of the old uint16[] layout.
+    struct Cohorts { mapping(uint256=>uint256) roundsAt; uint256[4] ends; }
     error InvalidAllocation();
 
     function credit(Book storage book,uint256 amount,uint256 weight,uint256 cursor,uint256 globalBefore)
@@ -57,38 +61,50 @@ library ExactRoyaltyAllocation {
     function enroll(Cohorts storage cohort,uint256 end,uint256 rounds) internal {
         if(end==0)return;
         if(end>1000)revert InvalidAllocation();
-        uint256 length=cohort.ends.length;
-        if(length!=0){
-            uint256 last;unchecked{last=cohort.ends[length-1];}
-            if(end==last)return;
-            if(end<last)revert InvalidAllocation();
+        uint256 index=(end-1)>>8;
+        uint256 mask=uint256(1)<<((end-1)&255);
+        if(cohort.ends[index]&~(mask-1)!=0){
+            if(cohort.ends[index]&~(mask-1)!=mask)revert InvalidAllocation();
+            for(uint256 i=index+1;i<4;++i)if(cohort.ends[i]!=0)revert InvalidAllocation();
+            return;
         }
+        for(uint256 i=index+1;i<4;++i)if(cohort.ends[i]!=0)revert InvalidAllocation();
         enrollValidated(cohort,end,rounds);
     }
     /// @dev The sole production caller proves end strictly increases in1..1000.
     function enrollValidated(Cohorts storage cohort,uint256 end,uint256 rounds) internal {
         // _enrollTo proves count increases strictly within1..1000. The latest
         // stored end equals that asset's eligibleCount; there is no other caller.
-        cohort.roundsAt[end]=rounds;
-        cohort.ends.push(uint16(end));
+        assembly ("memory-safe") {
+            mstore(0,end)
+            mstore(32,cohort.slot)
+            sstore(keccak256(0,64),rounds)
+            let bit:=sub(end,1)
+            let location:=add(add(cohort.slot,1),shr(8,bit))
+            sstore(location,or(sload(location),shl(and(bit,255),1)))
+        }
     }
     /// @notice First enrollment boundary at or after the NFT ordinal.
     /// Search is bounded by the1000-NFT cap, never by payment history.
     function birth(Cohorts storage cohort,uint256 ordinal) internal view returns(uint256 end,uint256 rounds){
-        if(ordinal==0)revert InvalidAllocation();
+        if(ordinal==0||ordinal>1000)revert InvalidAllocation();
         return birthActivated(cohort,ordinal);
     }
     /// @dev The sole production caller has returned for activationOrdinal==0.
     function birthActivated(Cohorts storage cohort,uint256 ordinal) internal view returns(uint256 end,uint256 rounds){
-        uint256 low;uint256 length=cohort.ends.length;uint256 high=length;
-        unchecked {
-            while(low<high){
-                uint256 middle=(low+high)>>1;
-                if(cohort.ends[middle]<ordinal)low=middle+1;else high=middle;
+        uint256 index;uint256 word;
+        assembly ("memory-safe") {
+            let bit:=sub(ordinal,1)
+            index:=shr(8,bit)
+            word:=and(sload(add(add(cohort.slot,1),index)),not(sub(shl(and(bit,255),1),1)))
+            for {} and(iszero(word),lt(index,3)) {} {
+                index:=add(index,1)
+                word:=sload(add(add(cohort.slot,1),index))
             }
         }
-        if(low==length)revert InvalidAllocation();
-        end=cohort.ends[low];rounds=cohort.roundsAt[end];
+        if(word==0)revert InvalidAllocation();
+        end=(index<<8)+BitMath.leastSignificantBit(word)+1;
+        rounds=cohort.roundsAt[end];
     }
     /// @notice Preview exactly the old raw-unit cyclic allocation.
     /// Validation and clipped future intervals are unchanged. The round identity

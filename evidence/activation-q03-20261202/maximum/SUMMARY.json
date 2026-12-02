@@ -1,0 +1,15 @@
+{
+  "case": "max64-twolp-999-opening-zzz-allslow",
+  "estimated_gas": 25588224,
+  "meets_32M_full20percent": true,
+  "normal_candidate": "activation-q03-20261202-normal-001",
+  "normal_result_sha256": "f805d5cfadef61c8fb87574df4cebd34642bbf311e2a18f671f5fc6490c4a149",
+  "one_new_candidate_case_only": true,
+  "owned_node_stopped": true,
+  "padded_gas": 30705869,
+  "production_approved": false,
+  "schema": 1,
+  "trace_gas_distinct_from_estimate": 24428153,
+  "unchanged_old_suites_executed": 0,
+  "verification_complete": true
+}

@@ -1132,10 +1132,13 @@ Read `Royalty.assetCapacity()` and `Royalty.assetCount()` and review the actual
 currencies before using the existing NFT capacity-increase procedure.
 
 Keep legacy12M defaults, selected contribution32M/full20%, keeper/manual24M/full25%,
-50,000 activation balance reads and1M isolated sync unchanged. Eleven of twelve
-controlled contributions fit; opening ZZZ/all-slow needs27,142,801 estimated /
-32,571,362 padded and must be refused. It is not approved by a successful bare32M
-call or its smaller trace gas. Do not skip a currency or discard headroom.
+50,000 activation balance reads and1M isolated sync unchanged. Original F6
+measured11/12 within32M; its opening-ZZZ refusal27,142,801/32,571,362 remains
+historical. NEW bitmap/payload7 fixes that exact cold case:25,588,224 estimate,
+30,705,869 full20% padded, margin1,294,131. Both paddedcall and financialtrace
+pass. This is one controlled source-specific case, not every currency/order or
+provider approval. Use NEW matching pins; do not skip currencies, adopt old
+packages or discard headroom. [Current Q03 scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
 Worst tested padded executable maintenance is18,911,824; three deliberate
 rejections are protection checks, not executable gas passes.
 
@@ -1490,16 +1493,16 @@ Historical payload4 cold Q03 estimates plus full20%: healthy pre-synced activati
 
 #### Bounded royalty reads and exact rounds
 
-Current [Factory6/allocation2 review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) preserves constant-size complete rounds and cursor updates. Enrollment is append-only, at most1,000 boundaries per currency; claims find their birth cohort within10 binary-search steps. Private round coefficients use223 compact bits with a full256-bit spill; count, weight and cursor use16-bit fields, proven within1,000 NFTs/3,000 tickets. These are storage encodings, not smaller monetary domains. No receipt queue or mandatory pre-sync worker is added. Failed reads protect the earlier cohort before waiting activations join. Original currencies, one-hour opening and recovery permissions remain.
+Current [Factory6/allocation2 review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) preserves constant-size complete rounds and cursor updates. Enrollment stays append-only and bounded to1,000 boundaries per currency. The newer source-current bitmap/payload7 searches at most four direct words and keeps each exact uint256 birth coefficient; the former ten-step array search belongs to frozen payload6. Private round coefficients use223 compact bits with a full256-bit spill; count, weight and cursor use16-bit fields, proven within1,000 NFTs/3,000 tickets. These are storage encodings, not smaller monetary domains. No receipt queue or mandatory pre-sync worker is added. Failed reads protect the earlier cohort before waiting activations join. Original currencies, one-hour opening and recovery permissions remain.
 
-Historical C08 qualification produced13 scenarios from one1,000-NFT method. At that source all actual20M calls/financial checks passed, but only5 fit full20% and8 activations were refused. Its estimates and outcomes remain in the [original scenario record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/royalty-rounds-20261118/FINAL_FULL_FLOW_REVIEW.md); they are not current Factory6 results. Prepare every exact transaction; capacity16 and a configured50k read ceiling are not universal activation gas approval.
+Historical C08 qualification produced13 scenarios from one1,000-NFT method. At that source all actual20M calls/financial checks passed, but only5 fit full20% and8 activations were refused. Its estimates and outcomes remain in the [original scenario record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/royalty-rounds-20261118/FINAL_FULL_FLOW_REVIEW.md); they are not the later Factory6 or bitmap/payload7 results. Prepare every exact transaction; capacity16 and a configured50k read ceiling are not universal activation gas approval.
 
 | Action | Exact inputs / reads | Verify |
 | --- | --- | --- |
 | Inspect read allowance | `ProtocolPolicy.royaltyBalanceGas()` | Fresh default50,000gas; activation-only ERC20 read |
 | Inspect complete allowance | `royaltySyncGas()`, `gasPolicy()`, `gasFingerprint()` | Original1M default/four-word tuple/revision |
 | Change read allowance | Governance `setRoyaltyBalanceGas(50000, REVIEW_HASH)` | Nonzero32-byte review;10,000-1,000,000gas; increments existing gas revision |
-| Review fresh consumer | Payload6 `royalty_read_policy` observation | Same canonical block, actual policy/cap/revision; no implicit adoption |
+| Review fresh consumer | Explicit payload7 and `royalty_read_policy` observation | New exact source/runtime/data pins; same block, actual cap/revision; no implicit adoption |
 
 Only the activation token `balanceOf` STATICCALL is capped. It copies one word and accepts ABI-compatible trailing data. A fully funded broken/expensive read defers its own new enrollment; it does not discard backing or grant newcomers earlier receipts. The complete-sync maximum stays1M. Funding is proved for the complete frame or independently for the configured read plus120k; other failed partial frames revert activation. Token revert bytes cannot forge the ledger's exact unavailable signal. Ordinary sync/claims/canonical balance reads keep their existing paths. A high maximum need not be entirely forwarded inside the complete frame; cheap reads still work. Raising limits/currency capacity requires cold healthy/faulted requalification, fresh exact estimate plus20% within the selected32M ceiling and separate fee review. Do not auto-change defaults or saved reviews.
 
@@ -1507,7 +1510,7 @@ Optional unsigned pre-seal input: `royalty_balance_policy:{"balanceGas":"50000",
 
 #### Activation gas reduction and fresh runtime pins
 
-The current [activation-final-six source review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) keeps public selectors, input types, monetary domains, permissions and economic checks. Pricing Basis, captured marks and asset list now share Oracle's transaction-only scope; each completed operation explicitly clears them. No manual clearing, pre-sync or extra holder transaction is required. LP carry uses MAX128 as the compact-low sentinel: values below it stay packed; MAX128 and larger values use the exact full-width spill. Operators never clamp, reset or choose this encoding. CanonicalV10 rows/checkpoints retain logical uint128 high/uint256 low, pending balances and exact LP-allocation1 semantics. Use fresh Factory6/source/runtime pins; never hot-copy older private slots or relabel deployments, journals or evidence.
+The historical [activation-final-six source review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) keeps public selectors, input types, monetary domains, permissions and economic checks. Pricing Basis, captured marks and asset list now share Oracle's transaction-only scope; each completed operation explicitly clears them. No manual clearing, pre-sync or extra holder transaction is required. LP carry uses MAX128 as the compact-low sentinel: values below it stay packed; MAX128 and larger values use the exact full-width spill. Operators never clamp, reset or choose this encoding. CanonicalV10 rows/checkpoints retain logical uint128 high/uint256 low, pending balances and exact LP-allocation1 semantics. For that frozen profile use its exact Factory6/source/runtime pins; the newer bitmap profile needs payload7. Never hot-copy older private slots or relabel deployments, journals or evidence.
 
 | Operator concern | Required action | Unchanged rule |
 | --- | --- | --- |
@@ -1517,11 +1520,39 @@ The current [activation-final-six source review](https://github.com/ABEF/AAA/blo
 | Upgrade local consumers | Review matching runtime/source identities and preserved history before adoption | No automatic DB/journal or live-site rewrite |
 | Failed gas review | Retain the explicit refusal and investigate that exact workload | No cap/headroom/default increase |
 
-The Oracle retains its canonical49-word transient format and every live source/control/mutable-boundary proof. Quote and hash codecs preserve exact bytes; the optional v4 feed keeps prices, ticks, fees, liquidity, source age and pins. All13 current cold calls and financial checks now pass20M with full20% headroom, closing the6 earlier tested refusals. Worst estimate16,460,899 pads to19,753,079. This is one affected1,000-NFT method with16 controlled ERC20 currencies plus ETH and one physical main LP, not13 new methods or universal maximum-state qualification. Real markets, providers/complete fees,64-currency/LP2 workloads, operations and independent approval remain open. These measurements retain their20M/full20% scope; the selected profile is now32M/full20%. The12M default,50k balance reads,1M sync and120k fallback funding proof remain unchanged. See the [current source and complete qualification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md); the [earlier Factory5 report](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-gas-20261118/REVIEW.md) retains its original scope.
+The Oracle retains its canonical49-word transient format and every live source/control/mutable-boundary proof. Quote and hash codecs preserve exact bytes; the optional v4 feed keeps prices, ticks, fees, liquidity, source age and pins. All13 original F6 cold calls and financial checks pass20M with full20% headroom, closing the6 earlier tested refusals. Worst estimate16,460,899 pads to19,753,079. This is one affected1,000-NFT method with16 controlled ERC20 currencies plus ETH and one physical main LP, not13 new methods or universal maximum-state qualification. Real markets, providers/complete fees,64-currency/LP2 workloads, operations and independent approval remain open. These measurements retain their20M/full20% scope; the selected profile is now32M/full20%. The12M default,50k balance reads,1M sync and120k fallback funding proof remain unchanged. See the [current source and complete qualification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md); the [earlier Factory5 report](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-gas-20261118/REVIEW.md) retains its original scope.
+
+#### Source-current bitmap enrollment and unsigned preparation
+
+Use the reviewed build ID `activation-bitmap-20261202` with explicit INTEGER
+`factory_payload_version:7` in a separately reviewed NEW consumer configuration.
+`CODE_STORAGE_VERSION()` stays2; allocation stays2, settlement4 and reporting5.
+These are not interchangeable byte identities. Never change an existing
+payload6 configuration, journal, checkpoint or evidence label to7 in place.
+
+The off-chain deployment/pre-seal planners now select this current source build.
+They remain unsigned: unknown authorities, feeds, venues, artwork, OpenSea/VRF,
+fees and other required inputs stay blocked. A null template is not calldata or
+an approval. The existing gas candidate file still records its original F6
+scope; the numerical choice remains32M/full20%, not a changed12M default.
+
+No operator call, token amount/decimal, review hash or holder action changes.
+The bitmap removes the enrollment-array length write and reduces word-boundary
+writes; presence bits distinguish a real zero-round birth from no enrollment.
+Full uint256 coefficients, old-cohort-first receipts, currency-fault isolation,
+one-hour opening and each original-currency payout remain. Raw F6 array storage
+cannot be hot-copied; use the authenticated logical canonical procedure when
+applicable. New source pins require a NEW reviewed runtime/catalogue/checkpoint
+and separate service adoption, never reuse of an old R11 package.
+
+Keep each fresh estimate, full20% padding, successful padded simulation and fee
+review. This optimisation is not universal gas qualification; sparse outage
+cohorts can cross bitmap-word boundaries differently. The single current review
+records actual measured cases and remaining workload/provider gates.
 
 #### Optional royalty synchronization before activation
 
-The [new F6 maximum-state rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/recommendations-execution-20261120/GAS_REVIEW.md) validates this OPTIONAL sequence at999 active NFTs, two LPs and64 slow ERC20 currencies plus ETH. Operator-paid `syncAll()` estimates5,893,025 (full25%7,366,282 within24M). After its successful receipt, the exact freshly prepared ZZZ activation estimates23,112,361 (full20%27,734,834 within32M). Combined actual gas is27,954,608 across TWO transactions; no total-gas saving is claimed. All65 old-cohort books and newcomer exclusion remain, with sampled incumbent claim checks. New receipts may restore the work; always repeat the fresh exact entry review. The unsynchronized cold case still refuses32M and needs476,135 less estimated gas. This does not create a required holder step or automatic worker.
+The [new F6 maximum-state rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/recommendations-execution-20261120/GAS_REVIEW.md) validates this OPTIONAL sequence at999 active NFTs, two LPs and64 slow ERC20 currencies plus ETH. Operator-paid `syncAll()` estimates5,893,025 (full25%7,366,282 within24M). After its successful receipt, the exact freshly prepared ZZZ activation estimates23,112,361 (full20%27,734,834 within32M). Combined actual gas is27,954,608 across TWO transactions; no total-gas saving is claimed. All65 old-cohort books and newcomer exclusion remain, with sampled incumbent claim checks. New receipts may restore the work; always repeat the fresh exact entry review. That original F6 unsynchronized case refused32M; the newer bitmap/payload7 now fits its direct cold path without this optional preparation. Keep the two source scopes separate. This does not create a required holder step or automatic worker.
 
 
 The historical [two-stage rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/launch-workload-20261117/REVIEW.md#tested-optional-workflow-synchronize-before-activation) moved allocation into a separate operator-paid transaction at its earlier source. Current Factory6 passes the13 controlled cold cases without making pre-sync a required step. Synchronization remains optional; it does not promise less total gas, a new worker or another required holder transaction.

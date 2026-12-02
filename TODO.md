@@ -922,14 +922,15 @@ Three required testing layers, with source-bound evidence.
 
 <a id="task-activation-gas-six-cases"></a>
 
-- [x] **[Fit the six remaining activation cases into20M](reports/CURRENT_REVIEW.md)** - Implemented. All13 controlled near1000-NFT cold scenarios, including all six earlier refusals, now pass exact accounting and20M with full20% headroom. Worst padded19,753,079; limits and entitlements unchanged. A new optional maximum-state syncAll then activation rehearsal fits separate24M/full25% and32M/full20% bounds; entry pads to27,734,834 with original royalty cohort and sampled incumbent protection. It shifts work to another operator-paid transaction, not a direct cold-gas fix;476,135 less estimated gas is still needed and new receipts can restore cost. See reports/recommendations-execution-20261120/GAS_REVIEW.md.
+- [x] **[Fit the six remaining activation cases into20M](reports/CURRENT_REVIEW.md)** - Implemented. All13 controlled near1000-NFT cold scenarios, including all six earlier refusals, now pass exact accounting and20M with full20% headroom. Worst padded19,753,079; limits and entitlements unchanged. A new optional maximum-state syncAll then activation rehearsal fits separate24M/full25% and32M/full20% bounds; entry pads to27,734,834 with original royalty cohort and sampled incumbent protection. That optional preparation shifts work, not total gas. A NEW bitmap/payload7 direct-cold fix now estimates25,588,224/full20%30,705,869 within32M, with exact rights and financial checks. This preserves the13-case F6/20M history; wider order/fault/full-graph/provider/fee and matching consumer adoption remain open. See reports/recommendations-execution-20261120/GAS_REVIEW.md.
 
   <details>
   <summary>Acceptance criteria</summary>
 
   - Retain the exact thirteen controlled full calls, sender/calldata/value/anchor and earlier baseline comparisons, unchanged entitlements/guards and original20M/full20% scope; do not relabel them as different-profile or universal workload acceptance.
-  - Keep selected32M/full20% and separately paid24M/full25% preparation explicit; optional sync shifts work and new receipts may recreate cost, so direct cold476,135-estimate shortfall remains a separate open Q03 boundary.
+  - Keep selected32M/full20% and separately paid24M/full25% preparation explicit. NEW bitmap/payload7 fixes only the recorded direct cold opening-ZZZ/all-slow case; preserve its original F6 refusal and all unknown rectangles. Optional sync stays optional and new receipts require a fresh exact estimate. Current scope: reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through.
   - Preserve original suites/reports/private states/environments; qualify actual independent prices/routes/assets/provider/complete fees,64-currency/two-LP/all-order gas and independent release approval separately.
+  - Before release, review the new bitmap source with current analyzer evidence; preserve the exact historical F6 Slither review and do not infer a green full CI run from targeted gas/component checks.
 
   </details>
 
@@ -1271,4 +1272,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `ec06d0c75500b4796cc7f19885684436183ddd60dd735b4bbc68096e587c668f`.
+Snapshot SHA-256: `7ab0015e31501271c173b80acdeefdd07be46b52706e8ecb397ad6aaf8805de6`.

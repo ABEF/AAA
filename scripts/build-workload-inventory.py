@@ -1,6 +1,6 @@
 """Build/check a source-pinned workload inventory; never infer test coverage.
 
-Reads the reviewed F6 compiler AST and function catalogue without compiling,
+Reads the reviewed current compiler AST and function catalogue without compiling,
 executing application modules, running tests, contacting RPC or signing.
 """
 from __future__ import annotations
@@ -20,10 +20,10 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD_ID = 'activation-final-six-20261118'
+BUILD_ID = 'activation-bitmap-20261202'
 # A caller-supplied plan is not a positive trust manifest. Future builds or
 # reference revisions require an explicit reviewed update to this allowlist.
-TRUSTED_INPUTS = {
+HISTORICAL_F6_INPUTS = {
     'trusted_build_record': {
         'path': 'reports/activation-final-six-20261118/build/final/normal-size-evidence.json',
         'sha256': '4c321ea3783eaede93bdf39d8de77254b5cdf3e99ea4126d726134c8cd4ceac2',
@@ -38,6 +38,14 @@ TRUSTED_INPUTS = {
         'decoded_sha256': '4614afcbd97bd5d1ced6e68982559256045ef56ec67d632f971d8a590b6eb983',
     },
 }
+# New source-bound admission; historical F6 pins above remain exact.
+TRUSTED_INPUTS = {'trusted_build_record': {'path': 'evidence/activation-q03-20261202/build/normal-size-evidence.json',
+                          'sha256': 'a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69'},
+ 'function_reference': {'path': 'docs/function-reference.json',
+                        'sha256': '47362482a8082b1368cc6ca28a3bbc39a36596c396d74fb6febc65c6a01613da'},
+ 'compiler_output': {'path': 'evidence/activation-q03-20261202/build/compiler-output.json.gz',
+                     'sha256': '7c2da047f9dd67cd9aaa08439b46062412cba2e283a2b51f47d2b6facefc1ebf',
+                     'decoded_sha256': '4f138f57851613554eda09521fca80d2e8b34cec6c77d01185b27eed67f4f2a4'}}
 PYTHON_COMPONENTS = ('frontend_api', 'keeper', 'indexer', 'zzz_ops', 'scripts')
 PRESERVED_HEAD_PYTHON = frozenset(('scripts/run-fork-checks.py',))
 MAX_PLAN_BYTES = 2 * 1024 * 1024
@@ -322,7 +330,7 @@ def build(plan_path):
     record = decode_json(build_data, 'trusted build record')
     require(record.get('candidate_build_id') == BUILD_ID and record.get('pass') is True and
             record.get('all_pass') is True and record.get('actual_filesystem_matches_compiler_input') is True,
-            'Build record is not the trusted admitted closed F6 graph')
+            'Build record is not the trusted admitted closed bitmap graph')
     maps = {}
     source_bytes = {}
     for key, count in (('source_sha256', 61), ('dependency_source_sha256', 39), ('build_input_sha256', 4)):

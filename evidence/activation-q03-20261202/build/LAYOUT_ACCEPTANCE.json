@@ -1,0 +1,21 @@
+{
+  "accepted_semantic_storage_deltas": [
+    {
+      "baseline_semantic_sha256": "fa76856d8b580a59fc9338196a4ace4b2de4c33f9d0c254a4a3f95a92e671574",
+      "final_semantic_sha256": "6214554e6c9a23c6a95df312e5ebc8d50e52a1ab5febc1fb0e9fa6a55c441e54",
+      "identical": false,
+      "identity": "src/ZZZRoyaltyRewards.sol:ZZZRoyaltyRewards",
+      "name": "ZZZRoyaltyRewards",
+      "path": "src/ZZZRoyaltyRewards.sol"
+    }
+  ],
+  "build_id": "activation-bitmap-20261202",
+  "compiler_input_sha256": "3f749780be7db0bfd0e3828d3a8761f423220a94087ef05a21051c3f3bee04e1",
+  "compiler_output_sha256": "4f138f57851613554eda09521fca80d2e8b34cec6c77d01185b27eed67f4f2a4",
+  "old_build_unchanged": true,
+  "public_ABI_identical": true,
+  "reviewed": true,
+  "rule": "Fresh bitmap cohort storage only. Preserve every uint256 round and exact logical canonical row; never reinterpret old array storage.",
+  "runtime_or_service_adoption": false,
+  "schema": 1
+}

@@ -155,7 +155,21 @@ and the paused heartbeat stay unchanged.
 
 ## Current implementation and required rights
 
-- Fresh normal Solidity is the reviewed `activation-final-six-20261118` build:
+- The new source-current `activation-bitmap-20261202` normal build retains all
+  F6 public ABI/logical rights, with explicit off-chain factory payload7 and
+  four-word royalty enrollment presence. Full uint256 birth rounds remain.
+  `CODE_STORAGE_VERSION` stays2 and allocation stays2; versions alone do not
+  identify private storage. Frozen F6/payload6, R11, old checkpoints/journals and
+  served environments retain their original bytes. Use NEW matching source,
+  runtime/catalogue/checkpoint/configuration review for any later adoption.
+  No raw array-to-bitmap storage reinterpretation is allowed. Current actual
+  gas/qualification scope lives in the sole review, not the build-size pass.
+  The current inventory is
+  `evidence/activation-q03-20261202/FUNCTION_INVENTORY_BITMAP.json`:
+  199 production Python / 2251 named definitions / 284 lambdas; 61/39/4 and
+  1021 ABI rows. Original reader and maximum-F6 evidence remain historical.
+
+- The frozen normal-F6 Solidity baseline is `activation-final-six-20261118`:
   factory payload6/allocation2, accounting7/LP-allocation1, custody5, portfolio2,
   maintenance3, confirmation3, compound4, emergency2, direct Entry3/review2,
   pricing2/ProtocolPolicy1, immediate governance2 and fee-intake1. Mint2/schema17
@@ -219,7 +233,7 @@ and the paused heartbeat stay unchanged.
 - Preserve source-specific failures/skips and distinguish new execution from exact
   reuse. Do not rerun unchanged contract/browser/keeper suites. Use focused affected
   checks; record actual method/source/fixture scopes without summing overlaps.
-- Current inventory is `evidence/wallet-concurrency-20261202/FUNCTION_INVENTORY_R11.json`.
+- The prior R11 inventory is `evidence/wallet-concurrency-20261202/FUNCTION_INVENTORY_R11.json`.
   Optional `wallet_read_batch:1` selects read profile2; omitted/zero remains profile1.
   Constructor-only fixed STATICCALL aggregation is read-only and outside the frozen
   protocol graph. Keep exact per-NFT accounting/full86400s/request/cache/gas bounds;

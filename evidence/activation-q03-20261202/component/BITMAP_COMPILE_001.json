@@ -1,0 +1,45 @@
+{
+  "EVM_service_started": false,
+  "actual_exit_code": 1,
+  "complete": false,
+  "corrected_test_sha256": "6cfcf157655cc11cafe538463d02218ee4f67f2b09e86098ef7c83b18af9f3bd",
+  "effective_default_profile": {
+    "chain_id": null,
+    "code_size_limit": null,
+    "evm_version": "cancun",
+    "ffi": false,
+    "fork_block_number": null,
+    "gas_limit": 1073741824,
+    "memory_limit": 134217728,
+    "optimizer": true,
+    "optimizer_details": {
+      "yul": false
+    },
+    "optimizer_runs": 1,
+    "via_ir": true
+  },
+  "existing_services_and_chain_state_changed": false,
+  "foundry_config_sha256": "1e1c1372260eff6f48d73f914c755a2ecb3feea6e7167769d25d407b43e01f72",
+  "known_cause": "Solidity0.8.26 reserves the test-only identifier reference.",
+  "normal_profile_preserved": true,
+  "original_private_receipt_sha256": "8b6c6ce3b2fd149dccbea3afa03af89cec2c950c7ccf308f122e91366ce2e879",
+  "original_test_sha256": "e1bd1a30c459672f42fa3903aad7ff93a113e90a4f45d74f202a784619bc9e1f",
+  "public_RPC_or_transactions": 0,
+  "resolution": "Eleven identifier-only substitutions reference to expectedModel; oracle and product semantics unchanged.",
+  "root_foundry_config_unchanged": true,
+  "schema": 1,
+  "scope": "Initial test-source compile refusal before execution; retained, not a product accounting failure.",
+  "source_scope": "Fresh bitmap library candidate; source-specific component evidence.",
+  "stderr_sha256": "604c0c37c5d79afc34229bebe77815c77446adecd595cf71257a30bec5a5b2a0",
+  "stdout_sha256": "d58f2469b6e31b4f1b0acb74c2899eb62f33ef0aade219bebd91ea11377f744b",
+  "test_host_gas_or_size_limits_raised": false,
+  "tool_sha256": {
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  },
+  "tool_versions": {
+    "forge": "1.4.4-v1.4.4 / 05794498bf47257b144e2e2789a1d5bf8566be0e",
+    "solc": "0.8.26+commit.8a97fa7a.Windows.msvc"
+  },
+  "unique_methods_executed": 0
+}

@@ -14,7 +14,7 @@ Production **NOT APPROVED**. Preserve old runtimes, wallets, journals and
 | Production inventory / read consumer | schema17/mint2; explicit backend flag2 adds V10 read/claims, default1 retains V9 |
 | LP geometry, custody and maintenance | portfolio2, custody5, maintenance3, confirmation3, compound4 |
 | Entry and pricing | direct Entry3, reviewedEntry2, pricing2, ProtocolPolicy1 |
-| Royalties | settlement4/reporting5; fresh allocation2/payload6 round books, original currencies and one-hour opening; payload5 stays historical |
+| Royalties | settlement4/reporting5; allocation2/payload7 bitmap cohorts, original currencies and one-hour opening; frozen payload6 array books and payload5 keep separate pins |
 
 Position remains the native eight-word principal record. Its equal shape is not
 runtime/accounting identity. LP custody is one logical share account per bucket,
@@ -115,6 +115,16 @@ These rows preserve inspection compatibility, not operating instructions for the
 fresh release. The explicit declared profile, exact code/configuration/dependency
 pins and chain/deployment identity select the codec. Never infer a generation
 from an eight-word tuple, failed getter, shared version suffix or website name.
+The newer `activation-bitmap-20261202` build selects explicit off-chain factory
+payload7 and the same FORMAT2 data carriers. Only the royalty cohort private
+representation changes: full uint256 roundsAt coefficients plus four direct
+boundary words replace the old dynamic uint16 array. Public ABI, normalized
+round books, scalar claims and flattened canonical records are identical. Use
+new exact code/source/factory pins and logical canonical transfer; copying old
+array slots would be invalid. The new reader/tool sources need a NEW matching
+runtime/catalogue/checkpoint before separate adoption. This does not upgrade
+F6 or R11 evidence.
+
 Historical journals, checkpoints, receipts and private storage remain unchanged.
 
 | Declared generation | Position and principal/canonical boundary | Other exact recorded capabilities |
@@ -125,7 +135,7 @@ Historical journals, checkpoints, receipts and private storage remain unchanged.
 | Accounting5 | Eight-word main/residual profile; custody4/emergency2, portfolio1, maintenance3/confirmation3/compound4; canonicalV5 retained only with both legs closed/parked. | Entry routing2/pricing2/review1, LP routing2, position-executor1/math1, governance2/fee1/execution-quality1; inventory schema7 has17modules/20helpers. Residual-exit1 requires matching actual binaries, not tuple compatibility. |
 | Accounting6 | Eight-word policy-aware profile; custody5/emergency2/residual-close1, portfolio2, maintenance3/confirmation3/compound4; ProtocolPolicy1. Canonical `ZZZ_CANONICAL_SAME_CHAIN_EXACT_ROYALTIES_V8`; older V6/V7 peers incompatible. | Direct Entry3/pricing2/review2, LP routing2/position1/math1. Inventory schema15 has17modules/18callable helpers plus2inert Factory children, with exact royalty4/recovery2/reporting5. Reinvest1/raw-exit1 require exact reviewed capability/runtime pins; schema14 and earlier do not gain them. |
 | Accounting7/source9 | Eight-word principal format with LP-allocation1 whole-unit books and exact raw LP V9 domain; source9/schema16/V9 consumer profile. | Explicit historical consumer; checkpoint1 remains accounting6-only. Matching checkpoint2 and original source/configuration pins are required. |
-| Accounting7/source10 | Current mint2/schema17/canonicalV10; exact LP V9 domain retained inside V10 plus original-recipient/phase mint records. | Current LP routing3/execution-price1;20callable helpers plus2inert Factory children. F6 explicitly selects factory payload6/allocation2/code-storage2; payload3/4/5 remain distinct historical inputs. |
+| Accounting7/source10 | Current mint2/schema17/canonicalV10; exact LP V9 domain retained inside V10 plus original-recipient/phase mint records. | Current LP routing3/execution-price1;20callable helpers plus2inert Factory children. Source-current bitmap selects factory payload7/allocation2/code-storage2; frozen F6 selects payload6. Payload3/4/5 remain distinct historical inputs. |
 
 Inventory schema, read API envelope, activation configuration, Entry routing,
 LP routing, accounting, custody, royalty settlement and canonical wire are

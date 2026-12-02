@@ -1,0 +1,19 @@
+{
+  "controller_argument_bytes": 32,
+  "creation_code_hash": "0x0fe43c7d41bad0f01ee843673f8f9a7667398aa049838475a972f46399e699d9",
+  "creation_length": 25453,
+  "parts": [
+    {
+      "data_length": 24573,
+      "index": 0,
+      "runtime_hash": "0x4914527bdc0304ecb2dec26c87d76347948e5db7afe8bbb6775f3fd859bf66c5",
+      "runtime_length": 24576
+    },
+    {
+      "data_length": 880,
+      "index": 1,
+      "runtime_hash": "0xed014ef9ede52a5f12c728d80407f63424f6136bf6e3d283926ef9a48377a300",
+      "runtime_length": 883
+    }
+  ]
+}

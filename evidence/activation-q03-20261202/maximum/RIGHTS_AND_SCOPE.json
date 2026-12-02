@@ -1,0 +1,47 @@
+{
+  "RPCs": 959,
+  "actual_assertions": [
+    "All999 incumbent NFT ownership, original LP shares, rarity weights and immutable ticket starts remain exact; entrant gets the NAV-priced new shares and total share supply is conserved.",
+    "For each of65 currencies, claimable views for every999 incumbent equal the independent prejoin allocation formula; their sum equals the full2996-unit receipt, and the newly activated NFT has zero entitlement to this earlier receipt.",
+    "Royalty accounted/liabilities equal the receipt; pending/opening/orphaned categories clear; eligibleCount1000/eligibleWeight1500 are checked.",
+    "ETH and fixed-ZZZ LP claimable view sums for all1000 NFTs equal liabilities; actual reward balances equal liabilities plus orphaned backing.",
+    "Both physical LP positions are Vault-owned and included in NAV; main ID/range/centre/rebalance clock and residual ID/liquidity/principal remain unchanged by activation.",
+    "Actual main placement and NAV/share issue meet the existing loss, input, idle, oracle and execution rules; temporary allowances and Entry balances clear.",
+    "Authenticated raw bitmap state has four words, full-width uint256 coefficient mapping, exact boundaries1..999 or8..999, highest boundary999, absent entrant1000, and unused bit positions1000..1023 zero.",
+    "Padded financial trace confirms65 exact prejoin-cohort allocations,64 deliberately slow correct balance reads, unchanged50k read/1M isolated sync caps, no deferred currency and the entrant activation event."
+  ],
+  "case": "max64-twolp-999-opening-zzz-allslow",
+  "claim_scope_note": "This gas case proves exact claimable rights and backing via full population view assertions. Separate component-model claim controls are not1000 actual NFT-holder payouts.",
+  "complete_Robinhood_network_fee_or_provider_acceptance": false,
+  "existing_Anvil8902_services_journals_signers_or_sites_targeted": false,
+  "fixture_seams": [
+    "Controlled Access/registry, ETH publications, VRF and Permit2; verified SeaDrop fixture installation bypasses live marketplace onboarding.",
+    "Synthetic6M external v4 depth and controlled trading; not target provider or production-market liquidity/fee qualification.",
+    "999 preexisting NFTs share one incumbent address; the entrant is a different controlled EOA. Not1000 independent-holder claim or smart-wallet qualification.",
+    "Only the changed all-slow opening-ZZZ maximum branch is rerun; historical other cases retain their original source scopes."
+  ],
+  "fresh_bitmap_population_not_old_array_state_reinterpretation": true,
+  "full1000_holder_payment_or_transfer_campaign_qualified": false,
+  "gas": {
+    "estimate_reduction": 1554577,
+    "full_padding_percent": 20,
+    "new_estimate": 25588224,
+    "new_padded_gas": 30705869,
+    "old_estimate": 27142801,
+    "remaining_padded_margin": 1294131,
+    "trace_gas_is_not_estimate": true,
+    "unchanged_cap": 32000000
+  },
+  "individual_holder_claim_transactions_executed_in_this_case": 0,
+  "owned_node_stopped": true,
+  "population": {
+    "active_after": 1000,
+    "minted": 1000,
+    "physical_LP_positions": 2,
+    "real_preexisting_Entry_activations": 999,
+    "royalty_assets_including_ETH": 65
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "schema": 1
+}

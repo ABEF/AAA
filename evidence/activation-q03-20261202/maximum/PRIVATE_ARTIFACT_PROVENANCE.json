@@ -1,0 +1,50 @@
+{
+  "additional_RPCs_tests_or_producer_runs_for_curation": 0,
+  "exact_RPC_records_gzip_bytes": 601326,
+  "exact_RPC_records_gzip_sha256": "e377ca70f425f179c4598bdf4f9f36edac0d150c69314181a4550a0700b55967",
+  "exact_RPC_records_kept_private_because_runtime_bodies_are_embedded": true,
+  "files": {
+    "PRESERVED_HARNESS_REFUSALS.json": {
+      "bytes": 1524,
+      "sha256": "d1fe293f5117c93b6d889527f050538f3a795e0a171d483dd5f544c9613d6ec9"
+    },
+    "PRODUCER_SOURCE_BINDING.json": {
+      "bytes": 33535,
+      "sha256": "c471e04c9ff32bd2b08c14ed02b566b217cc5e2a5589160d79b1bcc4d93dc370"
+    },
+    "RIGHTS_AND_SCOPE.json": {
+      "bytes": 3301,
+      "sha256": "deed2256fece8e37a7ace41d477b0f2106e29389ab722bbde73eeaf5c24cfa69"
+    },
+    "SANITIZED_RPC_FINANCIAL_TRACES.json.gz": {
+      "bytes": 207506,
+      "sha256": "4a8aeeaca396e45c1f5eedc05fae69bea1501a9b91fd6efd142516a7d7f367fd"
+    },
+    "SUMMARY.json": {
+      "bytes": 531,
+      "sha256": "ad00ce27cddaf9ff8d2834cae5a4e0e94feb1e315c32d42835fe3c2b3b896af6"
+    },
+    "VERIFICATION.json": {
+      "bytes": 125417,
+      "sha256": "08a1abdb76b0689a73fafea38cb8c5a8318e799473c0edee018210f1c9079246"
+    },
+    "verification/SOURCES.json": {
+      "bytes": 969,
+      "sha256": "21ecb961bab43b6b7b19ffa8d0d1560e1b77137ddec1573c205540b822518fc4"
+    }
+  },
+  "private_workspace_relative_paths": [
+    "cache-activation-q03-20261202/normal-001/",
+    "cache-activation-q03-20261202/producer-003/"
+  ],
+  "production_approved": false,
+  "public_sanitized_records_are_not_byte_exact": true,
+  "runtime_response_bodies_redacted": 114,
+  "schema": 1,
+  "unpublished_kinds": [
+    "17MB prestate export/genesis",
+    "raw compiler/runtime producer artifacts",
+    "raw unredacted RPC gzip",
+    "raw VM source output"
+  ]
+}

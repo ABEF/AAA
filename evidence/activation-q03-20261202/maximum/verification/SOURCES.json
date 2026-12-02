@@ -1,0 +1,26 @@
+{
+  "files": {
+    "Q03OpeningAllSlow20261202.t.sol": {
+      "bytes": 878,
+      "sha256": "6c6b6b799792262572b2a3af462819ba9632df50cb4043d3dee445d2957cb49d"
+    },
+    "check_one_case.py": {
+      "bytes": 9042,
+      "sha256": "a7af0d2bc4c9588debdd5bfb864d3dab486d8124d309e28340f4d1c3d116c945"
+    },
+    "compile_candidate.py": {
+      "bytes": 6316,
+      "sha256": "2f49537aa552de1d86f60c04721c7ada2d77cd4df6caaf3e739736b93a54fdfb"
+    },
+    "run_one_case_producer.py": {
+      "bytes": 7886,
+      "sha256": "00eeb017278e2133a94a80486d71a4eb541ad1c861f8a7b708a49796c6c3834f"
+    }
+  },
+  "historical_financial_helper_path": "reports/maximum-workload-20261119/tools/verify_contributions.py",
+  "historical_financial_helper_sha256": "2ba55e174bad8571d37f4e8a31c481fc9612278a5468f39aefc4925523db0cbb",
+  "historical_helper_file_modified": false,
+  "kind": "exact_new_verification_sources_not_an_adopted_CLI",
+  "schema": 1,
+  "signer_or_service_adoption": false
+}

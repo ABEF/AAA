@@ -1,5 +1,10 @@
 # Robinhood gas and RPC qualification
 
+The NEW source-current bitmap/payload7 Q03 case estimates25,588,224; full20%
+is30,705,869 within32M. The exact paddedcall and financialtrace pass. This is
+isolated local execution evidence, not Robinhood fees/provider approval; frozen
+F6 failures remain. Budgets/defaults and fee gates are unchanged. [Current scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
+
 [Current manual reference-venue measurements](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/manual-reference-swap-fix-20261115/REVIEW.md) use the fixed
 source and actual local CLI/receipts. Worst exact25% padded manual gas16,315,867/24M;
 this supersedes the earlier non-reference manual row only for these controlled

@@ -6,7 +6,7 @@ This is the current cross-project assessment. [Findings](../docs/AUDIT_FINDINGS.
 
 ## Source, architecture and financial rights
 
-The trusted normal Solidity build is `activation-final-six-20261118`: factory payload6/allocation2, accounting7/LP-allocation1, custody5, portfolio2, maintenance3, confirmation3, compound4, emergency2, LP-routing3/execution-price1, pricing2, direct Entry3/review2, governance2 and fee-intake1. Fresh mint2/schema17/reporting5 uses canonicalV10; earlier profiles, codecs, deployments, checkpoints and journals retain their original identities. Equal tuple length is not compatibility. Use [current identities](../docs/POSITION_V7.md) and [architecture](../docs/ARCHITECTURE.md).
+The source-current normal build is `activation-bitmap-20261202` with explicit factory payload7 and a royalty enrollment bitmap, described below. The frozen normal-F6 baseline is `activation-final-six-20261118`: factory payload6/allocation2, accounting7/LP-allocation1, custody5, portfolio2, maintenance3, confirmation3, compound4, emergency2, LP-routing3/execution-price1, pricing2, direct Entry3/review2, governance2 and fee-intake1. Fresh mint2/schema17/reporting5 uses canonicalV10; earlier profiles, codecs, deployments, checkpoints and journals retain their original identities. Equal tuple length is not compatibility. Use [current identities](../docs/POSITION_V7.md) and [architecture](../docs/ARCHITECTURE.md).
 
 There are 1,000 transferable NFTs with fixed draw quotas of 600 Commun, 300 Rare and 100 Legendary. Contributions and LP principal use native ETH and one fixed ZZZ. Ordinary holders cannot redeem principal. At most four logical historical buckets are admitted; each has one main or an optional main plus one residual in the same pool, both owned by the Vault. Entrants fund the main only and cannot consume incumbent/residual/compound backing. Replacement main/residual limits of 60%/40% are admission conditions, not continuously maintained allocations.
 
@@ -18,9 +18,86 @@ One human governance/operator and a separate restricted keeper key remain the se
 
 Default activation/growth minima remain $100/$5, subject to a higher pool minimum. Default contribution/conversion/maintenance loss limits remain 3%/1%/3%, bounded governance ceilings 10%, with gas separate. The default contribution floor is 97% actual marginal LP. Independent swap, spot, caller, NET, fee, funding, additional execution-loss and idle limits remain distinct.
 
-The selected contribution candidate is 32M gas with full 20% padding, maximum admitted estimate 26,666,666; backend decimal string and website integer must match. Keeper/manual maintenance remains 24M with full 25%; claims remain 12M with full 20%; historical defaults and source-specific evidence are not relabelled. All 13 controlled F6 cold cases fit their original 20M/full20% profile. In the expanded 1,000-NFT/64-ERC20-plus-ETH/two-LP fixture, 11/12 contributions fit 32M; the worst direct estimate remains 476,135 above admission. A separately paid preparation option does not remove that direct shortfall. Never substitute receipt/trace gas for a required fresh estimate.
+The selected contribution candidate is 32M gas with full 20% padding, maximum admitted estimate 26,666,666; backend decimal string and website integer must match. Keeper/manual maintenance remains 24M with full 25%; claims remain 12M with full 20%; historical defaults and source-specific evidence are not relabelled. All 13 controlled F6 cold cases retain their original 20M/full20% profile. Original expanded F6 measured11/12 within32M and one direct estimate476,135 above admission. The NEW bitmap source fixes that specific cold opening-ZZZ case at25,588,224 estimate/30,705,869 full20% padded; no old result is relabelled or unchanged suite rerun. Broader workload and provider qualification remain separate. Never substitute receipt/trace gas for a required fresh estimate.
 
-The current R11 reader source inventory records 198 Python files / 2,241 named definitions / 283 lambdas. Earlier V7/V8/R9 inventories retain their original source scopes. Frozen Solidity maps remain 61 project sources / 39 dependencies / four build controls and 1,021 ABI rows. The workload plan enumerates 207 top-level scenario classes plus 105 service subfamily partitions; the previous187 label was stale, not a missing test result; this is an obligation map, not dynamic full coverage. The [current source-bound inventory](../evidence/wallet-concurrency-20261202/FUNCTION_INVENTORY_R11.json) includes the wallet-read/bundle changes; [the current anonymous-code inventory](../evidence/wallet-concurrency-20261202/ANONYMOUS_CODE_INVENTORY_R11.json) binds its exact source and line locations without claiming execution coverage. Tight EIP-170/initcode headroom remains a constraint; source size gates are not real constructor/provider approval.
+The source-current bitmap inventory records199 Python files/2,251 named definitions/284 lambdas. The prior R11 reader inventory retains198/2,241/283 at its original source scope. Earlier V7/V8/R9 inventories retain their original source scopes. Solidity inventories retain61 project sources/39 dependencies/four build controls and1,021 ABI rows; the frozen F6 and new bitmap maps keep separate source pins. The workload plan enumerates 207 top-level scenario classes plus 105 service subfamily partitions; the previous187 label was stale, not a missing test result; this is an obligation map, not dynamic full coverage. The [current source-bound inventory](../evidence/activation-q03-20261202/FUNCTION_INVENTORY_BITMAP.json) includes the wallet-read/bundle changes; [the current anonymous-code inventory](../evidence/activation-q03-20261202/ANONYMOUS_CODE_INVENTORY_BITMAP.json) binds its exact source and line locations without claiming execution coverage. Tight EIP-170/initcode headroom remains a constraint; source size gates are not real constructor/provider approval.
+
+## Q03 activation bitmap follow-through
+
+The recorded direct cold maximum-state refusal is fixed for the NEW
+`activation-bitmap-20261202` source build, with explicit off-chain factory
+payload7. This is a separate fresh representation, not a relabelled F6 result.
+
+| Exact isolated case | Cold estimate | Full20% padded | 32M admission |
+| --- | ---: | ---: | --- |
+| Original F6 opening-ZZZ/all-slow | 27,142,801 | 32,571,362 | Refused; preserved |
+| New bitmap opening-ZZZ/all-slow | 25,588,224 | 30,705,869 | Pass; margin1,294,131 |
+
+The estimate falls1,554,577gas. The exact padded call and padded financial trace
+both pass; trace gas24,428,153 is recorded separately and was not substituted
+for the estimate. The case has1,000 genuinely minted NFTs,999 prior activations,
+64 slow ERC20 royalty currencies plus ETH, and two physical LP positions. It
+rebuilds the changed enrollment state in an isolated EVM; no old case method,
+contract/browser/keeper suite or existing chain is replayed. Saved original
+traces identify the hotspot:64 packed enrollment arrays all open a new word at
+the entrant. Controlled prices/VRF/SeaDrop/authority/registry and synthetic depth
+remain fixture seams, not production-market or real-provider qualification.
+
+The only Solidity change replaces the enrollment `uint16[]` with four direct
+presence words, using bit(end-1). The full uint256 `roundsAt` coefficients,
+normalized round books, credit/gross/paid arithmetic, old-cohort-first receipts,
+opening cutoff, fault deferral and checked monetary liabilities remain. The next
+set bit is the same first boundary at/after each activation ordinal. This avoids
+the array-length write and most repeated word allocations without requiring a
+nonzero full row for a zero-round birth. It does not coalesce different rarity
+units or erase old rights. Sparse fault cohorts can cross storage boundaries
+differently; no universal or every-workload gas reduction is claimed.
+
+All48 normal runtime/initcode/constructor gates pass, with identical public ABI
+and compiler/dependencies/settings. Royalty runtime is24,482bytes (80smaller;
+94spare); Vault remains24,544bytes (32spare). Actual creation/carrier bytes and
+the sole expected private cohort-layout delta are separately reviewed. The
+new source-owned payload7 artifact and typed selection/observation gates reject
+mixed or relabelled payloads; historical payloads3–6 and F6 build pins stay exact.
+The source-current unsigned planners select the new build; their null template
+still blocks107 missing inputs and every signing/deployment/sealing flag.
+
+Eight NEW production-library component methods pass: dense and sparse queries
+for every ordinal1–1000; word edges; zero/full-width coefficients; invalid
+ordering; deferred cohorts; mixed rarity/unit transitions; partial/repeated
+claims and an actual modulo2^256 round wrap. Expected births use an independent
+sorted-array/linear search; monetary expectations use an individual-unit walk.
+These are component proofs, not1,000 holder transactions or full canonical
+handoff execution. Seven NEW offline payload/build/observer methods pass once.
+The single NEW maximum producer and cold checker then verify the recorded
+65-currency incumbent/newcomer allocations, original read caps/funding, marginal
+LP/NAV shares, both LPs/reserves and unchanged custody. Any sampled claim
+controls retain their exact recorded scope; totals are not all-holder claim proof.
+
+The first component compile refusal and producer configuration/empty-selector
+refusals are preserved. No production limit was raised. Contribution remains
+32M/full20%, maintenance24M/full25%, claims12M/full20%; legacy defaults remain.
+No pre-sync transaction, skipped currency or additional holder step is required.
+Fresh estimates, padded simulation, actual fee review and admission still apply.
+
+The current inventory binds199 production Python files/2,251 named definitions/
+284 lambdas and the same61 project/39 dependency/four controls/1,021 ABI rows.
+This is an obligation map, not executed coverage. Build, component, consumer and
+maximum records are indexed in [machine evidence](../evidence/activation-q03-20261202/INDEX.json).
+Raw states, operational configuration and deployed-runtime captures stay private;
+sanitized RPC records are explicitly distinguished from their exact private hash.
+
+Q03/MW01 remains open for other maximum-state/order/currency/failure/full-graph
+rectangles and actual provider/complete fees. The new source also needs its own
+current analyzer review before release: the existing Slither review stays bound
+to frozen F6 and must not be relabelled; no new analyzer run or full CI result is
+claimed by this gas task. The larger fixture still uses its
+recorded controlled Access/registry seams. Existing F6 wallet/R11 performance,
+checkpoints, packages, sites, services, journals, Anvil8902 and the paused
+heartbeat keep their original identities. New bitmap consumers require NEW
+matching runtime/catalogue/checkpoint/configuration review and separate adoption.
+Public signing remains disabled/Anvil-only; no public transaction, deployment or
+seal is authorised or performed. **Production remains NOT APPROVED.**
 
 ## Maximum-wallet follow-through: CWR07
 

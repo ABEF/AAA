@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "kind": "source_bound_Q03_activation_gas_optimisation",
+  "source_baseline": "3e3f348e7c2d355d8159320f43207349bcef92c7",
+  "normal_build": "activation-bitmap-20261202",
+  "factory_payload": 7,
+  "result": {
+    "cold_estimate": 25588224,
+    "full_20_percent_padded": 30705869,
+    "budget": 32000000,
+    "remaining_margin": 1294131,
+    "original_estimate": 27142801,
+    "estimate_reduction": 1554577,
+    "exact_padded_call_and_financial_trace": true
+  },
+  "verification_scopes": {
+    "normal_size_gates": 48,
+    "new_component_methods": 8,
+    "new_offline_consumer_methods": 7,
+    "new_maximum_producer_methods": 1,
+    "unchanged_case_or_suite_methods_rerun": 0,
+    "inventory_is_dynamic_coverage": false,
+    "individual_claim_transactions_in_maximum_case": 0
+  },
+  "preserved": {
+    "entitlements_and_financial_guards": true,
+    "legacy_defaults_and_all_padding": true,
+    "old_F6_build_profiles_and_failures": true,
+    "Anvil8902_sites_services_journals_signers": true,
+    "desktop_heartbeat_paused": true
+  },
+  "raw_capture_rule": "Exact RPC gzip/state/configuration/deployed-runtime captures remain private. Public sanitized RPC trace explicitly redacts getCode bodies and retains original hashes. The normal compiler bundle is reviewed source-build evidence, not operational adoption.",
+  "open": [
+    "other maximum-state/order/fault/lifetime/full-real-graph cases",
+    "actual provider capacity and complete fees",
+    "new matching runtime/catalogue/checkpoint/configuration review and separate adoption",
+    "independent audit and release approval"
+  ],
+  "public_transactions_deployment_sealing": false,
+  "production_approved": false,
+  "files": {
+    "ANONYMOUS_CODE_INVENTORY_BITMAP.json": {
+      "bytes": 33541,
+      "sha256": "12f31a07274337c737dd54895645376197802ac56c510a2ce10b5b30cede42dc"
+    },
+    "BASELINE_REUSE.json": {
+      "bytes": 1606,
+      "sha256": "8f5830e09986c77abe02c814f136b44e7ee24e72efbc72fb5be2508908c82005"
+    },
+    "build/ABI_STORAGE_COMPARISON.json": {
+      "bytes": 95733,
+      "sha256": "6c12db3ac1a941a46e3ca9bb1d19e8660b0fa56a304daeb57f1c41fc0f7cf5c2"
+    },
+    "build/ADMISSION_RECHECK.json": {
+      "bytes": 305,
+      "sha256": "26a4c1f737d208db68bfdd484494bb9984fce59e1ed3c3374205bfd017c06dc5"
+    },
+    "build/ARTIFACTS.json": {
+      "bytes": 943,
+      "sha256": "876ed4b610b144b57d39f4a7fab02f70e4ec1f7b61d279c5497d4f0b6dd9084d"
+    },
+    "build/compiler-input.json.gz": {
+      "bytes": 200044,
+      "sha256": "5937ca7e8b735d983ee70af06676675536ce6be016437af30a7459707a105189"
+    },
+    "build/compiler-output.json.gz": {
+      "bytes": 3107776,
+      "sha256": "7c2da047f9dd67cd9aaa08439b46062412cba2e283a2b51f47d2b6facefc1ebf"
+    },
+    "build/LAYOUT_ACCEPTANCE.json": {
+      "bytes": 948,
+      "sha256": "1f08a81a5d6f01b687240b77044bc4962e85c6d86e24aa2f5f63370ab28d339e"
+    },
+    "build/normal-size-evidence.json": {
+      "bytes": 52290,
+      "sha256": "a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69"
+    },
+    "build/PRIVATE_LAYOUT_DIFFS.json": {
+      "bytes": 38731,
+      "sha256": "a4d3e41c23625adf59ed4873ee6eb731da971b54e4eccba7dc5a8f7f1674e23a"
+    },
+    "build/ROYALTY_CARRIER_EVIDENCE.json": {
+      "bytes": 535,
+      "sha256": "7dd886265904e3d0835df798cc7ee03c803d4e92deec85f5bc7c8e4182659d25"
+    },
+    "build/START.json": {
+      "bytes": 25299,
+      "sha256": "8f94c7e1fbc99d666e060c0c440067bc1de6d8fff0448c32783637b9fedb4173"
+    },
+    "component/BITMAP_COMPILE_001.json": {
+      "bytes": 1989,
+      "sha256": "57847f08ca7b5b386c6500c33e118f1c6c4ef52cf613210fc745f953ec4a74fc"
+    },
+    "component/BITMAP_COMPONENT_002.json": {
+      "bytes": 7572,
+      "sha256": "3cb2089603c18135987b39c5147671b87e31ea2ec138f173afbcf8b9d216b0c4"
+    },
+    "consumer/PAYLOAD7_TESTS.json": {
+      "bytes": 1837,
+      "sha256": "2e5180a18757e331cbf6fafc6516df13218837b8dc5a437fa79a2f55daf6becb"
+    },
+    "consumer/SOURCE_REVIEW.json": {
+      "bytes": 1323,
+      "sha256": "b048c4e7d8f48ef7040e4d74355d7496ab6936c510e3ecd2b0a3b58dcf5cfe02"
+    },
+    "consumer/UNSIGNED_PRESEAL.json": {
+      "bytes": 1167,
+      "sha256": "4ea8a28c64509c2d0001cb19865b9822f0c64c8383b79386ebd7540e461e0e68"
+    },
+    "FUNCTION_INVENTORY_BITMAP.json": {
+      "bytes": 5080187,
+      "sha256": "3487664cedb2de47816a8f73ea2e967abf82ac7d35da0b22fae4e7022ba0c50b"
+    },
+    "maximum/PRESERVED_HARNESS_REFUSALS.json": {
+      "bytes": 1524,
+      "sha256": "d1fe293f5117c93b6d889527f050538f3a795e0a171d483dd5f544c9613d6ec9"
+    },
+    "maximum/PRIVATE_ARTIFACT_PROVENANCE.json": {
+      "bytes": 1785,
+      "sha256": "363733e8d85da87d689422c26b8008023a8879e943ccc0863c9eb5e3e75c63a7"
+    },
+    "maximum/PRODUCER_SOURCE_BINDING.json": {
+      "bytes": 33535,
+      "sha256": "c471e04c9ff32bd2b08c14ed02b566b217cc5e2a5589160d79b1bcc4d93dc370"
+    },
+    "maximum/RIGHTS_AND_SCOPE.json": {
+      "bytes": 3301,
+      "sha256": "deed2256fece8e37a7ace41d477b0f2106e29389ab722bbde73eeaf5c24cfa69"
+    },
+    "maximum/SANITIZED_RPC_FINANCIAL_TRACES.json.gz": {
+      "bytes": 207506,
+      "sha256": "4a8aeeaca396e45c1f5eedc05fae69bea1501a9b91fd6efd142516a7d7f367fd"
+    },
+    "maximum/SUMMARY.json": {
+      "bytes": 531,
+      "sha256": "ad00ce27cddaf9ff8d2834cae5a4e0e94feb1e315c32d42835fe3c2b3b896af6"
+    },
+    "maximum/verification/check_one_case.py": {
+      "bytes": 9042,
+      "sha256": "a7af0d2bc4c9588debdd5bfb864d3dab486d8124d309e28340f4d1c3d116c945"
+    },
+    "maximum/verification/compile_candidate.py": {
+      "bytes": 6316,
+      "sha256": "2f49537aa552de1d86f60c04721c7ada2d77cd4df6caaf3e739736b93a54fdfb"
+    },
+    "maximum/verification/Q03OpeningAllSlow20261202.t.sol": {
+      "bytes": 878,
+      "sha256": "6c6b6b799792262572b2a3af462819ba9632df50cb4043d3dee445d2957cb49d"
+    },
+    "maximum/verification/run_one_case_producer.py": {
+      "bytes": 7886,
+      "sha256": "00eeb017278e2133a94a80486d71a4eb541ad1c861f8a7b708a49796c6c3834f"
+    },
+    "maximum/verification/SOURCES.json": {
+      "bytes": 969,
+      "sha256": "21ecb961bab43b6b7b19ffa8d0d1560e1b77137ddec1573c205540b822518fc4"
+    },
+    "maximum/VERIFICATION.json": {
+      "bytes": 125417,
+      "sha256": "08a1abdb76b0689a73fafea38cb8c5a8318e799473c0edee018210f1c9079246"
+    }
+  }
+}

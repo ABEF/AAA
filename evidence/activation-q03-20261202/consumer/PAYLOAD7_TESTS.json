@@ -1,0 +1,28 @@
+{
+  "EVM_or_RPC_used": false,
+  "elapsed_seconds": 6.188000000001921,
+  "exit_code": 0,
+  "kind": "new_payload7_offline_focused_tests",
+  "new_selected_method_count": 7,
+  "old_test_methods_executed": 0,
+  "pass": true,
+  "schema": 1,
+  "scope": "Actual admitted compiler/source/creation/artifact identity, historical3-6 coexistence, typed7/policy dispatch and source-current build trust; observer parent/read success/fault seams explicitly mocked; no deployment, live observer or gas proof.",
+  "source_after_sha256": {
+    "config/factory-code-storage-v7.json": "b0ce90256939cc02e727cf5e89fc2df9e649b2c6b97dd3e0073157ac0eef7a86",
+    "tests_python/test_factory_bitmap_v7.py": "088c42c2c7076243d01671bf343592d88b8748913714c205bc90ce785532fec9",
+    "zzz_ops/factory_code_v7.py": "497dfbf283d33e5640a68e06a2d13dc354ba3d15448861d579f5e9fc699c42bf",
+    "zzz_ops/production_observer_v15.py": "af4ef7f3b8c7c8bdf993ee5bbe9f4d052749165cb5ba954aaf4ba3262356c84f",
+    "zzz_ops/production_v15.py": "63a8ff00227af4578718bc5fddc5652aa17e6f2a00a8dead6e4942f6ec7bab7b"
+  },
+  "source_before_sha256": {
+    "config/factory-code-storage-v7.json": "b0ce90256939cc02e727cf5e89fc2df9e649b2c6b97dd3e0073157ac0eef7a86",
+    "tests_python/test_factory_bitmap_v7.py": "088c42c2c7076243d01671bf343592d88b8748913714c205bc90ce785532fec9",
+    "zzz_ops/factory_code_v7.py": "497dfbf283d33e5640a68e06a2d13dc354ba3d15448861d579f5e9fc699c42bf",
+    "zzz_ops/production_observer_v15.py": "af4ef7f3b8c7c8bdf993ee5bbe9f4d052749165cb5ba954aaf4ba3262356c84f",
+    "zzz_ops/production_v15.py": "63a8ff00227af4578718bc5fddc5652aa17e6f2a00a8dead6e4942f6ec7bab7b"
+  },
+  "sources_unchanged": true,
+  "stderr_sha256": "5ae6d7857fe4156c8c93594266c039ab0a2c63c4f8ed76fe6b5451db0e813d6e",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
