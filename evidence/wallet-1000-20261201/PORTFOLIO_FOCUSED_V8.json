@@ -1,0 +1,88 @@
+{
+  "actual_runs": [
+    {
+      "exit_code": 1,
+      "failure_scope": "NEW fixture setup used scalar-only RPC for constructor-based candidate build; production code unchanged",
+      "methods": {
+        "test_new_checkpoint_failure_or_seed_failure_never_falls_back_to_raw_history": "FAIL_FIXTURE",
+        "test_new_full16_prefetches_existing_helper_and_consumes_live_selected_money": "PASS",
+        "test_new_initial_and_final_checkpoint_reorg_and_final_expiry_refuse": "FAIL_FIXTURE",
+        "test_new_legacy_lineage_unseeded_and_nonoptin_paths_remain_raw": "PASS",
+        "test_new_real_seeded_summary_matches_raw_before_and_after_transfer_growth_and_claim": "FAIL_FIXTURE",
+        "test_new_unused_prefetched_getter_reverts_remain_isolated_without_scalar_retry": "PASS",
+        "test_new_used_failure_is_unavailable_not_zero_and_prefetched_contradictions_refuse": "PASS"
+      },
+      "tool_chunk": "8dc39b",
+      "unittest_seconds": 7.165
+    },
+    {
+      "exit_code": 1,
+      "failure_scope": "NEW fixture placeholder pool444 lacks the unchanged physical bucket geometry; production code unchanged",
+      "methods": {
+        "test_new_checkpoint_failure_or_seed_failure_never_falls_back_to_raw_history": "PASS",
+        "test_new_initial_and_final_checkpoint_reorg_and_final_expiry_refuse": "FAIL_FIXTURE",
+        "test_new_real_seeded_summary_matches_raw_before_and_after_transfer_growth_and_claim": "FAIL_FIXTURE"
+      },
+      "tool_chunk": "523b6b",
+      "unittest_seconds": 1.754
+    },
+    {
+      "exit_code": 0,
+      "fixture_correction": "Existing typed constructor fixture used for candidate creation; unchanged physical geometry explicitly seamed in raw-vs-seeded history tests, while actual custody and owner/status/share/LP/ETH views remain",
+      "methods": {
+        "test_new_initial_and_final_checkpoint_reorg_and_final_expiry_refuse": "PASS",
+        "test_new_real_seeded_summary_matches_raw_before_and_after_transfer_growth_and_claim": "PASS",
+        "test_new_reviewed_seed_cannot_bypass_before_or_at_creation_proof": "PASS"
+      },
+      "tool_chunk": "f808ce",
+      "unittest_seconds": 2.286
+    },
+    {
+      "exit_code": 0,
+      "methods": {
+        "test_new_final_current_reorg_and_independent_lp_outage_survive_prefetch": "PASS"
+      },
+      "tool_chunk": "814d4b",
+      "unittest_seconds": 0.874
+    }
+  ],
+  "adoption": false,
+  "complete": true,
+  "existing_test_bodies_executed": 0,
+  "final_test_body_sha256": {
+    "test_new_checkpoint_failure_or_seed_failure_never_falls_back_to_raw_history": "c7b732473d7a84f36b49f8a92bd8b07e873ff0876b02e29749e37c3438e8bfe9",
+    "test_new_final_current_reorg_and_independent_lp_outage_survive_prefetch": "09934b3e96e9888d24e3c7a4008214cce7022e52bd5161635d1bea98c624cc19",
+    "test_new_full16_prefetches_existing_helper_and_consumes_live_selected_money": "4c1ad7df001a6a1f04af1d734814db66038a4f1be56da4ee73fe10bb2c7e3192",
+    "test_new_initial_and_final_checkpoint_reorg_and_final_expiry_refuse": "a48e8c7ea5a49855c66a7a433d4adc675164a37adb231f764205b6f280516f76",
+    "test_new_legacy_lineage_unseeded_and_nonoptin_paths_remain_raw": "8e39ccb8982a120987a88c56e86a7fde99a1082c7e69fa7919d3f98966b2e947",
+    "test_new_real_seeded_summary_matches_raw_before_and_after_transfer_growth_and_claim": "35a4e89413175931f1bf43f711e9424d8cfde495cdddd533880ba1bb4d8c2864",
+    "test_new_reviewed_seed_cannot_bypass_before_or_at_creation_proof": "330c32fddb5b7bc5141adc36fea23c8927f1c2c9d63c30a85159b5473f979a5f",
+    "test_new_unused_prefetched_getter_reverts_remain_isolated_without_scalar_retry": "6b19d58e67e260fcc5989a5f98f384058893c30bb40b9bc76347dac0f958c424",
+    "test_new_used_failure_is_unavailable_not_zero_and_prefetched_contradictions_refuse": "127d9a460bec0ad70a627cf66b7aee51cde080740a25400ce0e12e98586ab749"
+  },
+  "final_test_file": {
+    "path": "tests_python/test_portfolio_reviewed_checkpoint.py",
+    "sha256": "beb67a7d22d5747c150c9e6c29850a2531916f7b3626a1942f90e896fed0b14b"
+  },
+  "independent_peer_review": {
+    "agent": "cwr07_independent",
+    "result": "PASS",
+    "source_sha256": "0c297f413352a8d17ffd6bd081716ec64419d6e7f6d74a051f84f52a157f1d3a",
+    "unchanged_per_NFT_monetary_loop_AST_verified": true
+  },
+  "product_source": {
+    "frontend_api/portfolio.py": "0c297f413352a8d17ffd6bd081716ec64419d6e7f6d74a051f84f52a157f1d3a"
+  },
+  "product_source_unchanged_between_test_runs": true,
+  "production_approved": false,
+  "receipt_kind": "Recorded actual functions.exec exec_command tool-result observations; raw stdout files were not captured for these local test runs. Tool chunk references identify the original preserved conversation results; this record is not a new execution.",
+  "reuse_notes": [
+    "The four composed/policy methods that passed the initial run have unchanged method and helper bodies; later fixture edits affect only the separate actual-SQLite fixture.",
+    "The successful seed/corruption test exits at seed/constructor failure before the later geometry-only fixture seam; its executed assertions remain unchanged.",
+    "Only previously failing NEW fixture methods and newly added methods were executed after corrections; unchanged passed methods were not rerun."
+  ],
+  "schema": 1,
+  "scope": "Nine NEW focused ownership-summary methods; no old TestCase body executed; synthetic typed/static-reader and real SQLite/checkpoint boundary only, not F6/provider/performance qualification",
+  "unchanged_contract_browser_keeper_suites_rerun": false,
+  "unique_NEW_methods_passed": 9
+}

@@ -30,6 +30,13 @@ MAX_RETAINED_BYTES = 8 * 1024 * 1024
 _RUNTIME_DIGEST_DOMAIN = 'popl_runtime_keccak256_v1'
 
 
+def require_independent_scope():
+    """Offline group jobs must not reset or discard an enclosing read cache."""
+    state = _current.get()
+    if state is not None and state.active:
+        raise RuntimeError('Offline account groups require an independent canonical scope')
+
+
 def _conflict():
     # An integrity contradiction must never become an isolated financial
     # availability error. Import at use time to avoid the Projection cycle.
@@ -48,6 +55,7 @@ class _State:
         self.transports = {}
         self.retained_bytes = 0
         self.active = True
+        self.account_group_active = False
 
 
 def _json_size(value, maximum):
@@ -83,6 +91,35 @@ def _key(transport, method, params):
     return id(transport), method, encoded
 
 
+def _flat_capture(method, params):
+    """Capture ordinary wire containers once; unusual inputs keep the old path.
+
+    Only exact built-in scalar values qualify. Neither a caller-owned nested
+    container nor a custom object's encoding/copy behavior enters this path.
+    _key still validates and serializes every complete captured wire input.
+    """
+    if (method not in ('eth_call', 'eth_getCode') or type(params) is not list or
+            len(params) != 2):
+        return None
+    first, original_block = params
+    if type(original_block) is not dict or len(original_block) > 2:
+        return None
+    block = original_block.copy()
+    if method == 'eth_getCode' and type(first) is str:
+        captured = [first, block]
+    elif method == 'eth_call' and type(first) is dict and len(first) <= 16:
+        captured = [first.copy(), block]
+    else:
+        return None
+    # Validate the copies, not a caller-owned map that can change between
+    # validation and copying. Unusual captures still use the original path.
+    if (len(block) > 2 or type(captured[0]) is dict and len(captured[0]) > 16 or
+            any(type(k) is not str or type(v) not in (str, int, bool, type(None))
+                for part in captured if type(part) is dict for k, v in part.items())):
+        return None
+    return captured
+
+
 class _CanonicalRPC:
     def __init__(self, rpc):
         self.inner = rpc
@@ -92,12 +129,15 @@ class _CanonicalRPC:
         if state is None or not state.active:
             return self.inner.call(method, params)
         checkpoint()
-        key = _key(self.inner, method, params)
-        if key is None or _json_size(key, MAX_ENTRY_BYTES) is None:
-            return self.inner.call(method, params)
-        # The lookup must use the same captured containers as a possible miss.
-        # Never bind a later captured query to an earlier caller-owned key.
-        captured = deepcopy(params)
+        captured = _flat_capture(method, params)
+        if captured is None:
+            key = _key(self.inner, method, params)
+            if key is None or _json_size(key, MAX_ENTRY_BYTES) is None:
+                return self.inner.call(method, params)
+            # Unusual wire values retain the original validation/copy order.
+            captured = deepcopy(params)
+        # Both lookup and miss use this same captured input. The ordinary flat
+        # case avoids serializing and measuring an uncaptured duplicate first.
         key = _key(self.inner, method, captured)
         key_bytes = None if key is None else _json_size(key, MAX_ENTRY_BYTES)
         if key_bytes is None:
@@ -147,6 +187,17 @@ def runtime_digest(projection, block, target, raw):
         _conflict()
 
     def calculate():
+        catalogue = getattr(projection, 'runtime_catalogue', None)
+        if catalogue is not None:
+            from frontend_api.runtime_catalogue import digest
+            try:
+                if getattr(projection, 'wallet_read_batch', 0) != 1 or getattr(projection, 'accounting_version', 0) != 7:
+                    raise ValueError('Exact runtime catalogue requires its reviewed read profile')
+                state = _current.get()
+                return digest(catalogue, target, raw, state=state if state is not None and state.active else None)
+            except (OSError, ValueError):
+                from frontend_api.service import ProjectionError
+                raise ProjectionError('Reviewed exact runtime catalogue is unavailable or differs') from None
         value = '0x'+keccak256(bytes.fromhex(raw[2:])).hex()
         checkpoint()
         return value
@@ -163,6 +214,10 @@ def runtime_digest(projection, block, target, raw):
         return calculate()
     if state.replies[key] != raw:
         _conflict()
+    if getattr(projection, 'runtime_catalogue', None) is not None:
+        # A catalogue is keyed by its reviewed address as well as exact bytes.
+        # Never let same-byte digest reuse bypass a missing target row.
+        return calculate()
     if getattr(projection, 'wallet_read_batch', 0) != 1:
         return calculate()
     # RPC keys start with a transport ID (an integer). This separate string
@@ -279,6 +334,44 @@ def cached(projection, block, target, data):
         checkpoint()
         return True, result
     return False, None
+
+
+@contextmanager
+def completed_account_group(projection):
+    """Release a finished account group's raw captures within the same request.
+
+    Callers must consume and authenticate every account proof before leaving.
+    Preexisting global/code captures and transport identities remain retained.
+    The outer cache, RPC counters and deadline are never reset. In particular,
+    a failed prefetched getter stays a failure throughout its account group.
+    """
+    if checkpoint() is None:
+        raise RuntimeError('Canonical account groups require an active request budget')
+    batch_rpc(projection)  # Requires the existing budgeted canonical scope.
+    state = _current.get()
+    if state.account_group_active:
+        raise RuntimeError('Canonical account groups cannot be nested')
+    replies, failures = set(state.replies), set(state.failures)
+    original_bytes = state.retained_bytes
+    state.account_group_active = True
+    try:
+        yield
+        checkpoint()
+    finally:
+        # No deadline check during cleanup: retain the original refusal/expiry.
+        released = 0
+        for key in set(state.replies) - replies:
+            value = state.replies.pop(key)
+            released += _json_size(key, MAX_ENTRY_BYTES) + _json_size(value, MAX_ENTRY_BYTES)
+        for key in state.failures - failures:
+            # Prefetch charges the encoded null even though it stores only a
+            # failure marker; release the same exact number of retained bytes.
+            released += _json_size(key, MAX_ENTRY_BYTES) + 4
+        state.failures.intersection_update(failures)
+        state.retained_bytes -= released
+        state.account_group_active = False
+        if state.retained_bytes != original_bytes:
+            raise RuntimeError('Canonical account-group retention accounting differs')
 
 
 def _projections(projections):

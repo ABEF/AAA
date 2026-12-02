@@ -1,0 +1,22 @@
+{
+  "kind": "transport_scoped_outcomes",
+  "first_attempt_preserved": true,
+  "first_receipt_sha256": "9676b5a9003836301bd136b940990f8eba33a5e040f67b7b3be6a6a437796900",
+  "first_attempt_actual_statuses": {
+    "test_new_bad_channel_or_preparation_never_falls_back_to_full_admission": "ok",
+    "test_new_early_child_exit_and_spawn_failure_close_unused_parent_reader": "ok",
+    "test_new_interrupted_reaping_or_sender_start_quarantines_and_releases_lock": "FAIL",
+    "test_new_interrupted_transfer_reaps_child_before_sender_join": "ERROR",
+    "test_new_large_transfer_occurs_after_tracked_spawn_and_releases_both_handles": "FAIL",
+    "test_new_nonreading_child_cannot_hold_sender_beyond_same_deadline": "FAIL",
+    "test_new_received_admission_reaches_real_projection_after_channel_close": "ok",
+    "test_new_uncertain_sender_cleanup_quarantines_before_lease_reuse": "FAIL"
+  },
+  "second_receipt_sha256": "4e047454e8593b4d4e2671c089f5a833182d35ac7ce8b957a5f5ea53c006203c",
+  "second_attempt_only_five_failed_or_error_and_one_NEW_early_cancel": true,
+  "unique_transport_methods_with_passing_evidence": 9,
+  "all_method_executions": 14,
+  "original_three_passed_methods_rerun": false,
+  "maximum_F6_or_Ubuntu_memory_or_120s_qualified": false,
+  "early_cancel_acceptance": "fully clean OR explicit quarantine/retained references/lock release/no lease reuse"
+}

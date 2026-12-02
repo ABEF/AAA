@@ -1,0 +1,37 @@
+{
+  "NEW_methods": {
+    "test_new_interrupted_reaping_or_sender_start_quarantines_and_releases_lock": "1fa36883b4e192afc5b3b3053a169d1d0480ffbde1a6d072bd3618637a05d2cb",
+    "test_new_interrupted_transfer_reaps_child_before_sender_join": "d2473b4ec5b183bcced34b1f9302e78c7af794673291a7a3c48e41a9b8705ed2",
+    "test_new_large_transfer_occurs_after_tracked_spawn_and_releases_both_handles": "c644a98d683f34f38b50e9bee16a475e11baecef0e6da03bc4a384700255dd71",
+    "test_new_nonreading_child_cannot_hold_sender_beyond_same_deadline": "da2a08e7801d6a52979b4ddf3c50a5eda490216869661bcc10a30f4fb6756d46",
+    "test_new_uncertain_sender_cleanup_quarantines_before_lease_reuse": "be97140c6af1b9bfbf6270b16ad6fa17155f697cf493636537251a22de93b370",
+    "test_new_very_early_cancel_is_clean_or_explicitly_quarantined_in_isolation": "c69639667197089888be4ed340fa384d64f4adc593efe38c17e20efadec01fac"
+  },
+  "adoption": false,
+  "complete": true,
+  "elapsed_seconds": 10.04700000000048,
+  "existing_environment_changes": false,
+  "exit_code": 0,
+  "kind": "actual_NEW_admission_transport_tests",
+  "old_test_bodies_executed": 0,
+  "production_approved": false,
+  "schema": 1,
+  "scope": "Disposable Python children, 8MB synthetic builtin IPC pressure, actual small real SQLite channel/Projection boundary; not normal F6/provider/1000NFT maximum memory or120s qualification",
+  "selected_NEW_method_count": 6,
+  "source_files_sha256": {
+    "frontend_api/checkpoint_admission.py": "fdcd7b5a99f36a60f2f6fc46f6db52704a38c9ef5c49c0dea0945fe9a21b3532",
+    "frontend_api/earnings.py": "ca05d757eb7434de6d1787e9a1e9413294df3434b1ce963339436112769e8856",
+    "frontend_api/earnings_checkpoint.py": "ae628d372121c63e88a9881d82639b1b636ea82ee084d5bfc749aee0fa32cbe2",
+    "frontend_api/server.py": "fb8d358740eede29cb5d18d1ade9b9c916e68a4b4987fc913135858c54405c87",
+    "frontend_api/service.py": "9e09bd129eab47cea954bf9c46a0a3ea6aa7c40ba7d96534e69b74ca30bac33a",
+    "frontend_api/worker.py": "2991493b709cf62c7debc491a781ec2c385ba52675e43a41517c8bf230234d64"
+  },
+  "source_files_unchanged": true,
+  "stderr_bytes": 1499,
+  "stderr_sha256": "fd0cfe7a9621e441bda0408e0b0a1472e62f1945005eb26015858d0c1d1422e3",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_file_sha256": "5f598b27dc85e06addb3b1a537c956d4d72439057287d86606f966d01819926e",
+  "test_file_unchanged": true,
+  "unchanged_suites_rerun": false
+}

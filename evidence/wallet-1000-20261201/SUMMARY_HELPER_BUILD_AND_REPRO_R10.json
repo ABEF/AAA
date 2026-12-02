@@ -1,0 +1,16 @@
+{
+  "artifact_bytes": 6608,
+  "artifact_sha256": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+  "build_and_check_both_passed": true,
+  "compiler": "0.8.26+commit.8a97fa7a",
+  "compiler_platform": "Windows reviewed executable",
+  "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+  "complete": true,
+  "creation_bytes": 2682,
+  "creation_sha256": "a04f8b360e0b903e5b337d5179d7cbd077f9a1f3d2c513dcef026b6fbd13cee3",
+  "normal_F6_graph_changed": false,
+  "public_transactions_signed_or_submitted": 0,
+  "receipt_basis": "Observed actual tool results for new producer build and separate reproducibility check; original stdout delivered by tool, not retained as a subprocess capture",
+  "schema": 1,
+  "source_sha256": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22"
+}

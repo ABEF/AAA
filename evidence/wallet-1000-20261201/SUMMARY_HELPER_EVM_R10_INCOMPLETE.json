@@ -1,0 +1,9 @@
+{
+  "complete": false,
+  "observed_UTC": "2026-12-02T17:23:08.570025+00:00",
+  "observed_output_directory_previously_empty": true,
+  "old_failed_output_rewritten": false,
+  "outcome": "No retained test completion or progress capture; no result inferred",
+  "schema": 1,
+  "test_execution_or_outcome_proven": false
+}

@@ -82,6 +82,7 @@ def handler(projection: Projection, preparer=None) -> type[BaseHTTPRequestHandle
             wallet = re.fullmatch(r'/v1/wallets/(0x[0-9a-fA-F]{40})/nfts', self.path)
             wallet_page = re.fullmatch(r'/v1/wallets/(0x[0-9a-fA-F]{40})/nfts/(0|[1-9][0-9]{0,15})/(0|[1-9][0-9]{0,2})', self.path)
             summary = re.fullmatch(r'/v1/wallets/(0x[0-9a-fA-F]{40})/summary/(0|[1-9][0-9]{0,15})/(0|[1-9][0-9]{0,2})', self.path)
+            summary_all = re.fullmatch(r'/v1/wallets/(0x[0-9a-fA-F]{40})/summary-all/(0|[1-9][0-9]{0,15})', self.path)
             wallet_earnings = re.fullmatch(r'/v1/wallets/(0x[0-9a-fA-F]{40})/earnings/(0|[1-9][0-9]{0,15})/(0|[1-9][0-9]{0,2})', self.path)
             wallet_view = re.fullmatch(r'/v1/wallets/(0x[0-9a-fA-F]{40})/view/(0|[1-9][0-9]{0,15})/(0|[1-9][0-9]{0,2})/(0|[1-9][0-9]{0,3})', self.path)
             aggregate = re.fullmatch(r'/v1/wallets/(0x[0-9a-fA-F]{40})/aggregate/(0|[1-9][0-9]{0,15})/(0|[1-9][0-9]{0,3})', self.path)
@@ -91,11 +92,11 @@ def handler(projection: Projection, preparer=None) -> type[BaseHTTPRequestHandle
             fixed = re.fullmatch(r'/v1/nfts/(0|[1-9][0-9]{0,77})(/earnings)?/at/(0|[1-9][0-9]{0,18})/(0x[0-9a-f]{64})', self.path)
             collection_earnings = self.path == '/v1/earnings'
             collection = re.fullmatch(r'/v1/collection/(0|[1-9][0-9]{0,15})/(0|[1-9][0-9]{0,2})', self.path)
-            if not match and not wallet and not wallet_page and not summary and not wallet_earnings and not wallet_view and not aggregate and not protocol and not readiness and not earned and not fixed and not collection_earnings and not collection:
+            if not match and not wallet and not wallet_page and not summary and not summary_all and not wallet_earnings and not wallet_view and not aggregate and not protocol and not readiness and not earned and not fixed and not collection_earnings and not collection:
                 self._json(404, {'error': 'unknown_endpoint'})
                 return
             try:
-                identifier = token_id((match or earned or fixed)[1]) if match or earned or fixed else address((wallet or wallet_page or summary or wallet_earnings or wallet_view or aggregate)[1]) if wallet or wallet_page or summary or wallet_earnings or wallet_view or aggregate else None
+                identifier = token_id((match or earned or fixed)[1]) if match or earned or fixed else address((wallet or wallet_page or summary or summary_all or wallet_earnings or wallet_view or aggregate)[1]) if wallet or wallet_page or summary or summary_all or wallet_earnings or wallet_view or aggregate else None
                 if fixed and (not 1 <= int(fixed[3]) < 1 << 63 or int(fixed[4], 16) == 0):
                     raise ValueError('Invalid fixed NFT snapshot')
                 cursor = wallet_page or summary or wallet_earnings or wallet_view
@@ -115,6 +116,8 @@ def handler(projection: Projection, preparer=None) -> type[BaseHTTPRequestHandle
                 if fixed:
                     method = projection.earnings_at if fixed[2] else projection.nft_at
                     result = method(identifier, int(fixed[3]), fixed[4])
+                elif summary_all:
+                    result = projection.wallet_summary_all(identifier,int(summary_all[2]))
                 elif aggregate:
                     result = projection.wallet_aggregate(identifier, int(aggregate[2]), int(aggregate[3]))
                 elif collection:
@@ -228,6 +231,8 @@ def main() -> None:
     parser.add_argument('--max-connections', type=int, default=8, choices=range(1, 33), help='Bounded HTTP connections (1-32)')
     parser.add_argument('--transaction-config',
                         help='Reviewed fee policy for opt-in unsigned mint/claim preparation; no signing')
+    parser.add_argument('--reuse-checkpoint-admission', action='store_true',
+                        help='Read-only exact7/read1: eagerly validate one immutable checkpoint per pool')
     add_arguments(parser)
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
@@ -238,7 +243,8 @@ def main() -> None:
         if not isinstance(config, dict) or args.transaction_config and not isinstance(transaction_config, dict):
             raise ValueError('Reviewed configuration must be a JSON object')
         from frontend_api.worker import WorkerPool
-        projection = WorkerPool(config, transaction_config=transaction_config, workers=args.workers)
+        projection = WorkerPool(config, transaction_config=transaction_config, workers=args.workers,
+            **({'reuse_checkpoint_admission':True} if args.reuse_checkpoint_admission else {}))
     except Exception:
         parser.exit(1, 'Invalid reviewed deployment/transaction configuration.\n')
     preparer = None

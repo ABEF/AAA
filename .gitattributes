@@ -520,6 +520,7 @@ frontend_api/lineage.py -text whitespace=cr-at-eol
 frontend_api/server.py -text whitespace=cr-at-eol
 frontend_api/worker.py -text whitespace=cr-at-eol
 config/nginx/popl-api-locations.conf -text whitespace=cr-at-eol
+config/nginx/popl-api-prefixed-locations.conf -text whitespace=cr-at-eol
 frontend_api/read_batch.py -text whitespace=cr-at-eol
 frontend_api/read_batch/** -text whitespace=cr-at-eol
 frontend_api/wallet_aggregate.py -text whitespace=cr-at-eol
@@ -542,3 +543,27 @@ keeper/compound_policy.py -text whitespace=cr-at-eol
 tests_python/test_runtime_digest_scope.py -text whitespace=cr-at-eol
 tests_python/test_fixed_nft_anchors.py -text whitespace=cr-at-eol
 evidence/wallet-moving-head-20261127/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# Source-scoped maximum-wallet read and checkpoint qualification.
+frontend_api/runtime_catalogue.py -text whitespace=cr-at-eol
+scripts/build-runtime-catalogue.py -text whitespace=cr-at-eol
+tests_python/test_canonical_flat_capture.py -text whitespace=cr-at-eol
+tests_python/test_wallet_cwr07.py -text whitespace=cr-at-eol
+tests_python/test_runtime_catalogue.py -text whitespace=cr-at-eol
+evidence/wallet-1000-20261201/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+tests_python/test_wallet_streaming_groups.py -text whitespace=cr-at-eol
+
+tests_python/test_portfolio_reviewed_checkpoint.py -text whitespace=cr-at-eol
+frontend_api/portfolio.py -text whitespace=cr-at-eol
+frontend_api/checkpoint_admission.py -text whitespace=cr-at-eol
+tests_python/test_checkpoint_admission_codec.py -text whitespace=cr-at-eol
+tests_python/test_checkpoint_admission_integration.py -text whitespace=cr-at-eol
+tests_python/test_checkpoint_admission_transport.py -text whitespace=cr-at-eol
+
+# Separate constructor-only complete-wallet summary source and scoped checks.
+frontend_api/summary_batch.py -text whitespace=cr-at-eol
+scripts/build-wallet-summary-batch.py -text whitespace=cr-at-eol
+tests_python/test_summary_batch.py -text whitespace=cr-at-eol
+tests_python/test_summary_batch_evm.py -text whitespace=cr-at-eol
+tests_python/test_wallet_summary_all.py -text whitespace=cr-at-eol

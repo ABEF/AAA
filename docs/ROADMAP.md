@@ -259,6 +259,16 @@ remains open; lower request counts alone do not close it.
 Rebuild/review/re-pin matching checkpoint semantic sources before separate
 backend/worker/Nginx/website adoption. Legacy wires and all limits remain.
 
+Actual maximum offline proof and the finite R10 complete-view journey now pass separately. The new explicitly selected complete summary retains every actual NFT proof, all17 earnings slices and eight fixed-block card/history pairs. Actual normal-F6 1,000NFTs/66descriptors finish35GETs in98.230088s, with independent raw/canonical proofs, full86400s and final age102.712s/120s. The NEW129-file runtime/catalogue/checkpoint and read-only consumer remain source candidates. Next qualify actual-provider capacity/failures, four concurrent worst-case requests and sustained memory, residual/mixed-owner/rarity/lineage compositions, then separately review matching service/site/checkpoint adoption. Preserve all earlier failures; no unchanged campaign or passed construction repeats. [Exact current scope](../reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07).
+
+The current CWR07 follow-through passes the finite complete normal1,000-NFT/66-
+descriptor wallet plus eight cards; provider/load/lineage/adoption remain open. Internal15-ID proof groups, invariant royalty
+arithmetic and bounded all-currency checkpoint groups preserve every NFT check.
+An optional source/config-bound exact-runtime catalogue requires an offline full
+Keccak check, independent review and a NEW checkpoint before separate adoption.
+Keep the original120s age,25s/1024/2048/1MiB request and8MiB cache limits. Current
+maximum proof and actual-provider/lineage/adoption acceptance remain distinct.
+
 Verify owner/chain/NFT/block/config/digest/count and contiguous complete assembly within reviewed freshness budgets or explicit incomplete/unavailable output. Preserve1024call/1MiB bounds and ingress rates. Final page alone is not a whole wallet.
 
 Qualify proxy/origin/TLS/firewall boundaries, malformed/oversized/slow input, tenant/concurrent isolation, disconnects, worker cleanup and bounded provider failure. Do not expose Python/RPC/Anvil or replace financial reads with stale demo caches.
@@ -271,18 +281,19 @@ refusal by approved500k reads/three-NFT helper groups within24M. The affected
 pages take121.438s before a real full-wallet HTTP journey. The80-GET count alone
 does not close P17. Current request-local raw/digest reuse completes the actual
 32-NFT/66-descriptor wallet plus eight cards in83.708s/36GETs with final
-independent accounting and freshness checks. Full normal1000-NFT/lineage/provider
-acceptance remains. CWR09 now binds both card reads to the same exact anchor;
+independent accounting and freshness checks. That source does not qualify the
+maximum or provider; the newer R10 finite maximum pass is recorded above.
+CWR09 now binds both card reads to the same exact anchor;
 the separate actual moving-head case completes84.262s with final age114.514s,
 only5.486s below120. Treat this as finite local evidence, not robust hosting. This finite local pass does not authorize rollout. Reuse the actual39-instance/32-NFT F6 fixture and current
 source-bound evidence; the older1000-NFT substitute-access fixture cannot supply
-normal deployment/history admission. Actual maximum-state/lineage/provider and
-120s complete-consumer acceptance remain explicit work.
+normal deployment/history admission. The newer R10 controlled maximum-view pass
+above does not close actual-provider, lineage or sustained-operation acceptance.
 
 The original33-GET/117.628-second timeout and incomplete output capture remain
 failed stages in the current review. The affected32-NFT composition now passes;
-next qualify maximum normalF6/lineage/provider and sustained moving-chain
-operation without wider budgets. The new fixed-block card capability addresses
+the newer R10 maximum pass leaves lineage/provider and sustained moving-chain
+operation open without wider budgets. The new fixed-block card capability addresses
 the specific two-request anchor race; install matching components only after review. A newly source-bound checkpoint separately passes
 3,098logical/6,194POST/4.86628s with exact rights. These finite checks do not
 approve deployment, consumer adoption or the whole P17 package.

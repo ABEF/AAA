@@ -1,0 +1,31 @@
+{
+  "F6_provider_or_full_wallet_qualification": false,
+  "complete": false,
+  "elapsed_seconds": 51.35899999999674,
+  "errors": 10,
+  "failures": 0,
+  "frozen_F6_graph_changed": false,
+  "kind": "NEW_fixed_summary_helper_actual_constructor_EVM_tests",
+  "old_Anvil8902_changed": false,
+  "old_test_bodies_executed": 0,
+  "prior_001_incomplete_harness_preserved": true,
+  "public_transactions_signed_or_submitted": 0,
+  "schema": 1,
+  "scope": "NEW tiny fixture runtimes on one owned ephemeral Anvil only; actual fixed STATICCALL getter/gas/status/constructor boundaries",
+  "selected_NEW_methods": [
+    "test_new_actual_all_ten_getters_and_child_gas_caps_are_correct_without_state",
+    "test_new_actual_constructor_refuses_bad_modules_ids_or_nonzero_value",
+    "test_new_actual_static_write_and_oversized_return_fail_without_partial_or_mutable_result"
+  ],
+  "skipped": 0,
+  "source_sha256": {
+    "frontend_api/read_batch/WalletSummaryBatch.json": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+    "frontend_api/read_batch/WalletSummaryBatch.sol": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22",
+    "frontend_api/summary_batch.py": "22380f82d9fecabeb155d5c643151f042bb636085b3e4d7be651def9dafd280d",
+    "scripts/build-wallet-summary-batch.py": "471484cdac4c29b743a2cdc1fed1a1b61cff63451259382880639cf0a3508b29",
+    "tests_python/test_summary_batch_evm.py": "a200b4467aba83db79a07fec85d9bba95022b8e8468f0841f669beb07ad3fadf"
+  },
+  "sources_unchanged": true,
+  "stderr_sha256": "281e2a5a8b90d9aa0201793b73f69de03919a73adeda64f6869a9509eb3be546",
+  "tests_run": 3
+}

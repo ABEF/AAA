@@ -463,7 +463,7 @@ moving-head results and remaining scope belong to the single current review.
 The same explicit `wallet_read_batch:1` now also scopes NFT-detail and earnings
 reads to the existing request-local canonical cache. This removes repeated raw
 getters at one exact block; every runtime/ABI/entitlement/price comparison still
-runs, and chain/head/header/final proofs remain live. There is no new flag,
+runs, and chain/head/header/final proofs remain live. These cache hooks require no additional flag and introduce no
 cross-request financial cache, larger request budget or relaxed120-second age.
 Omitted/zero keeps the prior path. These source changes require another NEW
 matching checkpoint, independently reviewed and explicitly pinned; the earlier
@@ -471,8 +471,8 @@ F6 fixture checkpoint retains its original source and must not be relabelled.
 Runtime fingerprints also reuse the Ethereum Keccak digest of identical actual
 code within that same request. Each target must first have its own exact
 canonical code reply, and each consumer still compares its own expected pin.
-Digest metadata counts against the existing64KiB-entry/8MiB-total cache; if it
-cannot fit, hashing runs normally. Expiry and scope cleanup still apply. The
+Without a catalogue, digest metadata counts against the existing64KiB-entry/8MiB-total
+cache; if it cannot fit, hashing runs normally. Expiry and scope cleanup still apply. The
 physical LP observer accepts this internal digest callback only from the
 read-only consumer; ordinary keeper callers retain the original default path.
 That helper's source hash changes without changing the source13/19 membership:
@@ -484,6 +484,69 @@ pass is not full1000-NFT/lineage/provider/moving-chain acceptance. Separate late
 NFT/earnings reads are the historical CWR09 gap; the new advertised fixed-block
 capability below binds both to the same captured anchor without loosening checks.
 All failed capture/source stages remain in the current review.
+
+### Optional reviewed exact-runtime catalogue
+
+This read-only compute option avoids repeatedly hashing the same reviewed
+runtime bodies. It is not a cache of prices, balances or financial results.
+Only accounting7 with integer `wallet_read_batch:1` accepts it; omission keeps
+ordinary Ethereum-Keccak hashing. The keeper's default hashing is unchanged.
+
+| Operator step | Inputs and example |
+| --- | --- |
+| Prepare | Review the exact read configuration, source release and each address/code hash. Preserve the running configuration, databases, checkpoint and original release. Use a fresh private output path |
+| Create candidate | `python scripts/build-runtime-catalogue.py --config /secure/new-api.json --output /archive/runtime-release.json` |
+| Optional observation block | Add `--block 12345`, replacing12345 with an actual confirmed decimal block at/after deployment. Omission selects the latest confirmation-safe block. This is a runtime observation, not the earnings checkpoint cutoff |
+| Check independently | `python scripts/build-runtime-catalogue.py --config /secure/new-api.json --check /archive/runtime-release.json --sha256 REVIEWED_64_LOWERCASE_HEX_DIGEST_WITHOUT_0x` |
+| Review and bind | Review the producer/checker evidence, original configuration pins and exact source identity. The digest is an off-chain SHA-256, not `reviewHash`. Generation or selecting a checksum does not approve the contents |
+| Keep the complete bundle | Preserve the index and sibling `/archive/runtime-release.json.bodies/` directory, including every `<body-sha256>.bin` file. Copy both without editing or renaming individual body files |
+| Prepare matching checkpoint | Add the reviewed object below to the NEW configuration, then build/review/pin a NEW checkpoint using matching source. Preserve the full86400-second raw suffix and old artifacts |
+| Adopt separately | Source publication and candidate generation authorize no service restart, site rollout, signer/configuration change, deployment or sealing |
+
+The producer uses read-only canonical code requests and confirms chain,
+block/hash and confirmation depth. Both producer and checker recompute each
+actual runtime's Ethereum Keccak against its reviewed configured pin. The
+checker is offline. Independently review that linkage; a matching file checksum
+alone is insufficient. Neither command approves or installs its output.
+
+```json
+"runtime_catalogue": {
+  "schema": 1,
+  "path": "/archive/runtime-release.json",
+  "sha256": "REVIEWED_64_LOWERCASE_HEX_DIGEST_WITHOUT_0x"
+}
+```
+
+Replace the placeholder with exactly64 lowercase hexadecimal characters,
+without`0x`. The configuration field is optional; integer schema1 and the
+exact7/read1 profile are required. The catalogue binds every other reviewed
+configuration field except root`rpc_urls`, its own`runtime_catalogue` pointer
+and`earnings_history.checkpoint`, avoiding circular artifact references. The
+ordinary projection identity still binds the selected configuration; checkpoint
+identity additionally binds the configured catalogue profile/SHA/configuration
+digest. Changing source or catalogue requires a NEW reviewed matching checkpoint,
+not an edited hash in an old checkpoint or runtime package.
+Adding asset descriptors or another bound configuration change likewise needs
+a newly reviewed catalogue/checkpoint; do not append rows to an existing bundle.
+
+The index is at most1MiB; each binary body is at most24,576 bytes. Identical bodies
+are stored once. Retained bodies, address rows, markers and ordinary raw replies
+share the unchanged64KiB-entry/8MiB-total request cache and clear on scope exit.
+Unscoped verification loads bounded temporary data without retaining results.
+Every consumer still reads its own target's live canonical code, verifies exact
+bytes and compares its own expected runtime pin. Chain/head/header, ownership,
+entitlement, full history, final canonicality/depth and120-second freshness checks
+remain. HTTP25s/1024RPC/2048POST/1MiB and all helper/financial limits stay.
+
+Configured missing, changed, malformed, incompatible or over-budget data rejects
+the operation; it does not silently use hashing or another catalogue instead.
+Restore the reviewed complete bundle or prepare/review a fresh candidate. The
+publisher exclusively creates body files, then publishes the index last; it
+never overwrites an index or repairs an existing/failed sidecar directory. Retain
+failed outputs and choose a new output name. After separately authorised adoption,
+rollback requires the matching old release/configuration/checkpoint together.
+See [checkpoint construction](EARNINGS_CHECKPOINTS.md#opt-in-bounded-canonical-reads-during-construction).
+
 
 ### Fixed-block card history
 
@@ -529,13 +592,126 @@ and pin a NEW source-matched checkpoint; keep the previous release/configuration
 checkpoint and database intact. This source change authorizes no service restart,
 site rollout, signing, deployment or sealing. See [route inputs](FRONTEND_API.md#fixed-block-nft-detail-and-earnings).
 
-For a NEW profile2 checkpoint, the offline builder now uses the existing bounded
-canonical cache only within that build. Keep the unchanged60s/4096logical/
-8192POST build defaults,64KiB-entry/8MiB retention and complete86400-second raw
-suffix. All per-NFT entitlement checks still run; chain/head/header/final checks
-stay live. This is separate from HTTP25s/1024RPC/2048POST/1MiB limits. Use matching
-builder/checkpoint/read-service source, preserve the old release and never
-reinterpret old seed bytes. Legacy flag0 construction is unchanged.
+For a NEW exact7/profile2 checkpoint, the offline builder uses independent
+15-NFT canonical-cache groups. Each group covers every admitted currency in
+at-most-four-currency slices with at most3 NFTs per helper; all per-NFT owner,
+ordinal, share, ticket, LP-component and paid/claimable checks still run.
+Completed groups release their replies, while all groups retain the same outer
+build budget. An enclosing canonical cache is refused rather than reset. Keep
+the unchanged60s/4096logical/8192POST defaults,64KiB-entry/8MiB retention and
+complete86400-second raw suffix. Explicit reviewed offline job budgets retain
+their existing bounds; no HTTP limit increases. Chain/head/header/final checks
+stay live. Use matching builder/checkpoint/read-service source, preserve the old
+release and never reinterpret old seed bytes. Legacy flag0 construction is unchanged.
+
+### New maximum-wallet candidate: bounded account groups
+
+With explicit exact7/read1, the new original-deployment aggregate completes each
+15-NFT group's owner, ordinal, shares, bucket, royalty weight, LP components and
+paid/claimable reconciliation before releasing only that group's temporary
+captures. Global/code captures and the same request budget remain; neither RPC
+counters nor the deadline restart. Historical lineage keeps its existing path.
+
+For original exact7/read1 summaries with a configured, reviewed checkpoint, the
+candidate uses its compact ownership/history prefix plus the verified raw suffix.
+Creation-before/at checks, canonical prefix/index validation, every returned live
+owner, custody/value/ETH entitlement and final freshness checks remain. Existing
+three-NFT helpers may prefetch the sixteen-ID summary page under unchanged caps;
+they do not authorize any transaction or replace the ordinary getter assertions.
+Default, legacy, lineage and unseeded summary paths retain their raw history.
+
+Before adoption, build and independently review NEW source-matched runtime and
+checkpoint artifacts. Do not edit an old checkpoint's source pins, raise the8MiB
+cache/25s request/120s complete-view limits, or use a failed partial probe as a
+complete wallet result. Follow the [current qualification](../reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07)
+for the actual scope and remaining provider/operating work. This source candidate
+does not restart services, alter existing journals, enable public signing or
+replace a live site.
+
+### Candidate R9: immutable checkpoint admission in fresh workers
+
+R9 names a new **reader source generation**, not the old website Source9 or
+canonicalV9. It leaves the frozen F6 contracts and Source10 consumer unchanged.
+The candidate is default-off and remains under qualification; the current review
+owns its actual performance and operating acceptance.
+
+| Operator step | Inputs or example | Boundary |
+| --- | --- | --- |
+| Prepare matching release | New reviewed reader source, exact runtime catalogue, original schema2 checkpoint and raw history | Never relabel a V7/V8 checkpoint |
+| Select read-only mode | Add `--reuse-checkpoint-admission` to `python3 -B -m frontend_api.server --config /secure/NEW_REVIEWED_READ_CONFIG.json` | Explicit exact7/read1, original deployment and configured reviewed checkpoint only |
+| Keep preparation separate | Omit activation/transaction preparation configuration on that listener | An incompatible flag refuses startup |
+| Verify before adoption | Review source/configuration pins, independent accounting, measured memory, real provider and complete120s journey | A successful build is not rollout approval |
+| Recover a changed artifact | Preserve the previous release, bytes and raw archive; build/review a new matching candidate before separately authorized restart | No in-place repair or automatic fallback |
+| Return to ordinary admission | Omit the flag with the same matching release/configuration/checkpoint | Full per-request admission may exceed120s; report incomplete data honestly |
+
+The parent fully validates the checkpoint before accepting requests and keeps a
+private immutable representation. Each operation still runs in a fresh killable
+worker. The child rechecks the bounded original file/hash, current source pins,
+parsed deployment identity, configuration, path and schema; raw suffixes, complete
+86400-second history, live runtime/ownership/accounting proofs and final canonical
+anchor/freshness checks remain. Each replay receives independent maps, with exact
+selection binding. NFTs and currencies first introduced after the checkpoint are
+proved from later history rather than treated as missing prefix funds.
+
+The private parent-to-child channel admits no HTTP/configuration-supplied prepared
+state, external pickle files or signing capability. It trusts the existing API
+parent and reviewed immutable artifact; a checksum is not an independent proof of
+economic state or protection against a compromised host. The original30s worker,
+25s/1024/2048/1MiB request,8MiB cache and120s view limits remain. A stuck transfer,
+failed child or uncertain cleanup must fail closed; an uncertain slot is
+quarantined. No existing site, process, configuration or journal is adopted here.
+One serial wallet journey does not qualify four simultaneous worst-case requests
+or sustained service memory. Qualify those separately under the same resource caps.
+
+### Candidate complete-wallet summary
+
+This separate read-only candidate reduces repeated ownership requests; it does
+not alter NFT rights, financial books, signing or the120-second view lifetime.
+Use the [current review](../reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07)
+for the exact measured scope and remaining qualification. Do not select it in an
+existing release/configuration without a NEW reviewed checkpoint.
+
+The isolated normal-F6 maximum journey now passes; its exact measurements and
+fixture limits live in the current review. Before any separately authorised
+adoption, pin the matching129-file R10 source, compiled helper, reviewed runtime
+catalogue and NEW checkpoint together with the Source10 consumer and selected
+ingress. Old source9/source10/canonical versions and old checkpoints are not
+upgraded by the reader name. Qualify actual provider/load/lineage separately;
+never assume the measured headroom is a service guarantee.
+
+| Step or read | Required inputs / example | Purpose |
+| --- | --- | --- |
+| Prepare new reader | Exact new source/helper artifact; accounting7/read1; integer `wallet_summary_batch:1`; original indexed history, no predecessors | Select complete summary |
+| Build and review | New runtime catalogue and checkpoint, with flag1 already bound; original raw history preserved | Authenticate matching release |
+| Select consumer | Source10 manifest `wallet_summary_profile:1`; public deployment remains null | Select unsigned consumer |
+| Match public path | Manifest `api_prefix:"/api"` selects `config/nginx/popl-api-prefixed-locations.conf`; separately qualify exact host/upstreams/common limits before authorised adoption | Match browser API prefix |
+| Check capability | GET `/v1/protocol`; require `complete_wallet_summary_profile:1`, `wallet_view_profile:2` | Capture confirmed anchor |
+| Read complete summary | GET `/v1/wallets/{owner}/summary-all/{block}`; owner is the full20-byte wallet address, block is the captured decimal number, no offset. Example `/v1/wallets/0x000000000000000000000000000000000000001e/summary-all/99` is illustrative only | Read all verified holdings |
+| Complete earnings | Existing `/aggregate/{block}/{asset_offset}`, offsets0/4/.../64 for66 descriptors; same owner/inventory/hash/configuration | Read every currency |
+| Read eight cards | Existing fixed block/hash NFT detail and earnings routes | Verify selected card history |
+| Handle failure | Preserve failed evidence; return unavailable and capture a new snapshot when needed. Never retry by changing limits or mixing anchors | Refuse incomplete totals |
+| Reproduce helper | `python scripts/build-wallet-summary-batch.py --solc /reviewed/solc.exe --check frontend_api/read_batch/WalletSummaryBatch.json`; exact reviewed Windows compiler SHA is required | Check fixed artifact |
+
+All1,000NFTs still receive actual owner/ordinal/status/custody/share/value and
+native-reward checks. The new helper processes at most3 at a time; completed15-ID
+groups share one unchanged request budget. It uses1M for the outer actual NFT
+valuation wrapper,500k for Rewards ETH and1M for Royalties ETH, within24M total;
+this does not raise the existing500k inner LP-component allowance or any holder
+transaction budget. LP and ETH totals can independently be unavailable. The
+remaining66-currency earnings and full86400-second history are separate proofs.
+Source9, old16-ID pages/helper, defaults and the shared browser signer remain.
+
+A restored lab can have correct historical books and an expired latest header.
+Freshness is checked during serving/review preparation as well as display.
+Confirm a fresh canonical header and matching indexer progress before those
+steps. Start only after bounded readiness proves the expected listening
+ports belong to the exact launch/PID/uid/inode; an active process is insufficient.
+Filter Linux socket metadata at the kernel query rather than reading a growing
+global connection table or increasing output caps. Only a separately authorised
+isolated lab may create a genuine forward-UTC empty head; production must wait
+for actual chain progress. Never backdate a
+capture, widen120s or bypass freshness to start the service. Checkpoint prefixes
+remain historical evidence, while display and unsigned reviews use fresh anchors.
 
 ### Existing profile1: combined NFT/currency pages
 
@@ -4270,8 +4446,10 @@ in `earnings_history.checkpoint` through a separately authorized API config/rest
 A served checkpoint must precede the complete24-hour window. Format1 preserves
 historical fractions/cohorts; format2 preserves whole-unit trees, pending funds,
 rounding phase, direct credits and royalty4 tickets. These formats support their
-explicit6/5/1 and7/5/1 profiles without predecessors and accelerate earnings only;
-other readers stay raw. Neither a printed digest nor a successful build approves
+explicit6/5/1 and7/5/1 profiles without predecessors. Earnings use their reviewed
+state; the new original-deployment exact7/read1 candidate also uses compact
+history for ownership summaries with live rights and final checks retained.
+Other readers keep their existing paths. Neither a printed digest nor a successful build approves
 its own historical completeness or installs it in a running service.
 
 On fault, preserve the artifact/config/WAL-consistent raw archive. A checkpoint

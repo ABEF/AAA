@@ -65,7 +65,7 @@ Explicit `wallet_view_profile:2` uses the shared read-only aggregate consumer:
 16-ID ownership/summary pages and four-currency complete-wallet earnings pages
 are separate axes. It requires backend `wallet_read_batch:1`, matching reviewed
 configuration/checkpoint sources and actual canonical creation-`eth_call`
-provider qualification. Omitted/0 retains profile1. No browser manifest key,
+provider qualification. Omitted/0 retains profile1. Aggregate profile2 alone adds no browser manifest key,
 deployed reader address, new runtime role or signing permission is introduced;
 the existing33 source10 browser pins and source9's29 remain distinct.
 
@@ -76,6 +76,28 @@ For1,000NFTs/66descriptors this removes the63*17 HTTP grid in favor of63+17 core
 wallet GETs; protocol/card requests are additional. Finite wire/model checks do
 not qualify actual full-normalF6/V10, provider/hosting or wall-clock freshness.
 The full86,400-second history and all existing limits remain.
+
+### Optional complete inventory summary
+
+Source10/schema5 can additionally select manifest `wallet_summary_profile:1`.
+It requires protocol `complete_wallet_summary_profile:1` together with existing
+`wallet_view_profile:2`, and a NEW reviewed backend/checkpoint configured with
+`wallet_summary_batch:1`. The explicit summary route covers all verified IDs,
+LP USD and funded ETH in one bounded response; every actual NFT proof remains.
+It replaces the63 ownership-summary requests for1,000NFTs, retaining all17
+four-currency earnings slices and eight fixed-block detail/history pairs:
+35 API GETs including protocol. This is a request count, not timing acceptance.
+
+Omission retains the original profile2 behavior, including ignoring an unused
+optional summary capability. An opted-in missing/unknown capability, malformed
+summary or failed route refuses; no downgrade or latest-state fallback. Source9
+rejects the new manifest selector. Exact IDs/digest/count/history/lifecycle,
+nullable independent raw totals, full86400s and final120s/canonical/identity checks
+remain. The three changed modules are read-only; signer, preparation, UI and
+public-null configurations stay. Reader generation R10 does not rename canonical
+V10. [Wire and budget details](FRONTEND_API.md#optional-complete-inventory-and-scalar-summary)
+and [current qualification](../reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07)
+own the acceptance scope; source publication adopts no live site or service.
 
 The27November follow-through uses a genuine32-activated-NFT/65-royalty-currency
 normal F6 fixture, rather than promoting the old controlled1000-NFT fixture.

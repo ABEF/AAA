@@ -225,7 +225,15 @@ bounded raw history, reviewed checkpoint2 for original deployments or checkpoint
 for a complete configured lineage. Raw trees/phase/direct credits and the full
 rolling-day suffix remain. The configuration object and public response fields
 are unchanged; missing/reorged peers, identities or suffix data fail closed. Other
-history/preparation consumers are not silently switched to checkpoints.
+history/preparation consumers are not silently switched to checkpoints. The new
+explicit exact7/read1 original-deployment summary path uses the configured,
+fully reviewed checkpoint's compact ownership/history section with original
+creation/prefix/suffix validation, live owner/custody/NAV/ETH and final checks.
+Unseeded/default/legacy/lineage summaries retain raw history. Full-wallet
+aggregates complete each15-NFT monetary proof group before releasing temporary
+captures within the SAME unchanged8MiB/25s/1024/2048 budget; final120s and full
+86400-second history remain. Both paths need NEW source-matched artifacts and
+separate operating adoption.
 
 The separate [offline history recovery tool](HISTORY_RECOVERY.md) snapshots/validates all current-profile raw databases and exact checkpoint/review bytes. It restores into new files only, preserves full24h and never installs API configuration or changes request limits. Its sanitized offline profile needs independent path/provider review before separately authorized service adoption.
 
@@ -561,6 +569,45 @@ LP uses currentLPValue; funded ETH combines LP and royalties. Missing values
 remain null. Historical earnings and unconverted source currencies are excluded.
 See [aggregation and recovery procedure](LOCAL_API_REHEARSAL.md#full-wallet-totals).
 
+## Optional complete inventory and scalar summary
+
+The new reader candidate accepts integer `wallet_summary_batch:1` only with
+accounting7, `wallet_read_batch:1`, original-deployment indexed earnings history
+and no predecessor configuration. Omitted/integer0 retains existing routes.
+It may be selected before constructing a NEW matching catalogue/checkpoint;
+without a reviewed matching checkpoint, neither the capability nor the route
+is available. A checkpoint built with flag0 cannot be relabelled flag1.
+
+With that configuration, `/v1/protocol` advertises
+`complete_wallet_summary_profile:1`. GET
+`/v1/wallets/{owner}/summary-all/{block-number}` returns schema1/kind
+`fixed_block_complete_wallet_summary`: all ordered IDs, digest/count,
+`verified_count==count`, complete history/lifecycle/provenance and nested
+`summary:{lp_usd_18,claimable_eth_wei}`. Each monetary field is independently
+nullable; no partial sum becomes a total. There are no NFT/currency cursors.
+The request still checks every actual owner/ordinal/status/custody/share, actual
+NFT LP valuation and both native claimable books, plus both physical positions
+when present. Fifteen-ID proof groups release only completed captures under one
+unchanged25s/1024/2048/1MiB request and8MiB cache budget.
+
+A separate pinned constructor-only STATICCALL helper handles at most3NFTs per
+24M read call: seven plain50k getters, the actual NFT valuation wrapper1M,
+Rewards ETH500k and Royalties ETH1M per NFT. Its1M outer NFT wrapper is distinct
+from the existing500k inner LP component. It does not deploy, sign, change frozen
+protocol contracts or replace actual values with derived shares of a total.
+The old helper/profile2 wire is unchanged. NEW matching source/checkpoint and
+provider/gas/workload review are required before separate adoption.
+
+Source10 consumers explicitly select manifest `wallet_summary_profile:1` and
+require that exact advertised capability with existing `wallet_view_profile:2`.
+Source9 does not accept the selector. The new route replaces ownership-summary
+pages only: all17 four-currency earnings slices for66 descriptors and eight
+fixed-block detail/history pairs remain. Every slice must match the complete ID
+inventory, block, configuration and lifecycle. Full86400-second history,
+120-second expiry, final canonical checks and one-active/one-second GET pacing
+remain. An opted-in capability or route failure never falls back to latest or
+the older paged route. Source publication does not adopt a site or service.
+
 ## Compact wallet view and bounded currencies
 
 Accounting7 with configured earnings history advertises `wallet_view_profile: 1`
@@ -607,8 +654,37 @@ publication upgrades no installed services or consumers.
 With the same explicit opt-in, single-NFT and earnings requests also reuse
 identical canonical raw replies. Runtime-digest reuse requires a retained exact
 code reply for that target/block/transport; all expected-pin comparisons remain.
-Digest metadata shares64KiB-entry/8MiB-total limits and request cleanup. Full
-capacity falls back to hashing; no cross-request trust or larger budget exists.
+Digest metadata shares64KiB-entry/8MiB-total limits and request cleanup. Without
+an exact-runtime catalogue, full capacity falls back to hashing; no cross-request
+trust or larger budget exists.
+
+### Optional reviewed exact-runtime catalogue
+
+Only accounting7 with integer `wallet_read_batch:1` accepts top-level
+`runtime_catalogue:{"schema":1,"path":"/secure/runtime/release.json","sha256":"REVIEWED_64_LOWERCASE_HEX_DIGEST_WITHOUT_0x"}`.
+The placeholder digest must be replaced with a reviewed bare64-character SHA-256.
+Omission keeps the existing pure Ethereum-Keccak path; this compute option adds
+no consumer capability, financial cache, signer permission or keeper adoption.
+
+The bounded index commits the source/configuration identity and exact
+address/expected-Keccak/body-SHA rows. Its sibling `release.json.bodies/` directory
+contains deduplicated binary runtimes; copy it with the index. The index is at
+most1MiB and each binary body at most24,576 bytes. Retained target rows, bodies,
+metadata and ordinary canonical replies share the existing64KiB-entry/8MiB-total
+request cache. They clear together; this adds no separate retention allowance.
+Unscoped verification loads bounded temporary data without retaining results.
+
+The offline producer and separate checker recompute every body's Ethereum Keccak
+against the reviewed configuration pins. An independently reviewed file SHA and
+NEW source-matched checkpoint bind the selected catalogue. A generated checksum
+alone proves neither correct runtimes nor approval. Every runtime consumer still
+reads its own target's code at the selected canonical block, checks exact bytes
+and compares its own expected pin. Head, chain, header, history, entitlement,
+expiry and final checks remain live. Missing, changed, malformed, incompatible or
+over-budget configured catalogue data fails closed; no hashing fallback bypasses
+that failure. See the [complete preparation procedure](OPERATOR_MANUAL.md#optional-reviewed-exact-runtime-catalogue).
+Adding asset descriptors or changing another bound configuration field requires
+a newly reviewed matching catalogue and checkpoint before separate adoption.
 
 ### Opt-in whole-wallet earnings profile2
 
@@ -645,6 +721,12 @@ failures reject the request. Clients must compare IDs/count/digest against the
 independently assembled ownership pages, complete every matching currency page,
 and recheck freshness/canonical identity after the final asynchronous result.
 Never combine mixed snapshots or display a partial currency total as complete.
+
+Aggregate proof groups align15 IDs with the three-NFT helper; this changes no
+16-ID ownership cursor or response coverage. Repeated current-snapshot prefetch
+is skipped only when projection, request transport, block and assets match.
+Every subsequent per-NFT reconciliation still runs. Shared royalty summaries
+contain currency-wide pending/cohort arithmetic, never a cached NFT payout.
 
 The fixed read helper uses constructor-only `eth_call` with no destination,
 zero sender/value and canonical blockHash; it is never deployed or broadcast.

@@ -1,0 +1,104 @@
+{
+  "execution_is_not_provider_or_full_journey_qualification": true,
+  "historical_test_bodies_selected": 0,
+  "kind": "new_affected_test_observations_only",
+  "methods": {
+    "tests_python/test_runtime_catalogue.py": {
+      "RuntimeCatalogueTests": [
+        "test_candidate_checker_recomputes_all_keccak_and_rejects_false_claimed_runtime",
+        "test_profile_and_config_binding_excludes_only_transport_and_review_pointers",
+        "test_each_target_has_own_live_code_and_own_expected_pin_and_fresh_scope",
+        "test_changed_live_code_missing_target_bad_sha_and_sources_fail_closed",
+        "test_catalogue_cache_quota_is_atomic_and_unchanged_default_still_hashes",
+        "test_same_file_in_other_projection_cannot_borrow_configuration_admission",
+        "test_checkpoint_identity_binds_opt_in_and_default_identity_stays_unchanged",
+        "test_catalogue_file_row_and_duplicate_key_bounds_are_enforced",
+        "test_body_dedup_and_exclusive_publication_preserve_existing_and_failed_bundles"
+      ]
+    },
+    "tests_python/test_wallet_cwr07.py": {
+      "CheckpointCWR07Tests": [
+        "test_grouped_checkpoint_reconciles_every_currency_and_releases_finished_cache",
+        "test_checkpoint_group_keeps_outer_budget_and_late_nft_proof_failure",
+        "test_checkpoint_group_does_not_reset_an_enclosing_canonical_cache"
+      ],
+      "WalletCWR07Tests": [
+        "test_prepared_pending_matches_literal_unit_allocation_and_legacy_default",
+        "test_context_is_bound_to_projection_rpc_block_and_replayed_shared_state",
+        "test_last_nft_actual_claimable_is_still_checked_after_shared_context_warms",
+        "test_invalid_opening_and_late_rpc_fault_remain_failures",
+        "test_current_aggregate_15_id_grouping_keeps_every_proof_and_1000_exact_accounts",
+        "test_aggregate_late_typed_proof_failure_is_not_skipped_or_retried"
+      ]
+    }
+  },
+  "observations": [
+    {
+      "actual_captured_metrics": {
+        "constructor_calls": 334,
+        "elapsed_seconds": 5.625,
+        "injected_no_http": true,
+        "logical_rpc": 561,
+        "nfts": 1000,
+        "response_bytes": 173175,
+        "selected_assets": 4
+      },
+      "command": "python -B -X utf8 -m unittest tests_python.test_wallet_cwr07 -v",
+      "new_methods": 6,
+      "outcome": "PASS",
+      "scope": "Aggregate and prepared royalty tests before subsequent catalogue integration; no old test bodies.",
+      "unittest_seconds": 10.819
+    },
+    {
+      "actual_captured_metrics": {
+        "constructor_calls": 102,
+        "groups": 2,
+        "injected_no_http": true,
+        "logical_rpc": 251,
+        "maximum_retained_bytes": 472860,
+        "nfts": 17,
+        "royalty_currencies": 65
+      },
+      "command": "python -B -X utf8 -m unittest tests_python.test_wallet_cwr07.CheckpointCWR07Tests -v",
+      "new_methods": 3,
+      "outcome": "PASS",
+      "scope": "Grouped offline checkpoint reconciliation before subsequent catalogue integration.",
+      "unittest_seconds": 3.639
+    },
+    {
+      "command": "python -B -X utf8 -m unittest tests_python.test_runtime_catalogue -v",
+      "new_methods": 8,
+      "outcome": "PASS",
+      "scope": "Earlier embedded-body prototype. Retained as original evidence; superseded by changed format, not counted as current format proof.",
+      "unittest_seconds": 0.264
+    },
+    {
+      "captured_unittest_conclusion": "Ran 9 tests in 0.238s\n\nOK",
+      "command": "python -B -X utf8 -m unittest tests_python.test_runtime_catalogue -v",
+      "new_methods": 9,
+      "outcome": "PASS",
+      "scope": "Final bounded index/deduplicated binary body format, with root marker-binding correction.",
+      "unittest_seconds": 0.238
+    }
+  ],
+  "pending": [
+    "Genuine 1000-NFT F6 / 66-descriptor / 8-card final HTTP journey and independent raw monetary proof",
+    "Actual approved provider and sustained/lineage acceptance",
+    "New reviewed catalogue/checkpoint/capsule source admission and separate adoption"
+  ],
+  "product_scope": "No frozen Solidity, default keeper hashing, signer, deployment, website rollout, service or journal adoption.",
+  "schema": 1,
+  "source_pin_timing_limit": "Earlier observations did not capture before/after source digests. These are final post-execution pins, not retrospective source attestations.",
+  "source_pins_observed_after_final_execution": {
+    "frontend_api/canonical_cache.py": "875ddd0ece6bae7d19cf2399f970358c956dbe2495d8f0ef97bdbc352de7d2d4",
+    "frontend_api/earnings.py": "bb113785ef5327bde196b15d92d9d7b17ba41575d0b436182190b33e5408a582",
+    "frontend_api/earnings_checkpoint.py": "d207ebf1dd42d5f3a67f7fdf8d7d939def003b6c542d3c40954ace16a998ef2c",
+    "frontend_api/earnings_checkpoint_build.py": "f0ae2f6aca59659cbf30c1e7b264afcb094da195026e923aca1bc656d3adb3a9",
+    "frontend_api/runtime_catalogue.py": "7906ef0861c016fc21a35aaaf25759ba447e4391be3c33c65ea810a991c38f92",
+    "frontend_api/service.py": "7e6245393b2523903bb3af456ecbc6b2590b8ccabb53d53a4d68f40e412c88a6",
+    "frontend_api/wallet_aggregate.py": "8672d0231e38ebead8ceec7a975d726d80081c963356ea7ee4491e2adf3f45cb",
+    "scripts/build-runtime-catalogue.py": "5f39928f29c858e0e42d20848e2931f0b9f74e393e74ffd0d2906f90a45af65c",
+    "tests_python/test_runtime_catalogue.py": "f49f0bb2b7d66baeeaf759b104410ff918c4080197ffd72f411801f5ef75ca27",
+    "tests_python/test_wallet_cwr07.py": "a36e1b0e93e44d9f2500e5ece810154da87c00d4c5596cd51165dd25232e4733"
+  }
+}

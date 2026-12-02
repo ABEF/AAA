@@ -1,0 +1,76 @@
+{
+  "EVM_negative_and_fault_constructor_cases_qualified": true,
+  "EVM_qualification_scope": "Tiny fixed fixtures only: nested CREATE negative carrier; original top-level failing-creation RPC availability still unqualified",
+  "EVM_test_source_sha256": "d1a303140dd8b788a197ac0a38ae71c2350b8bb6f146a93943333742588afb80",
+  "actual_EVM_all10_getters_gas_no_state_method_passed": true,
+  "actual_EVM_unique_methods_with_passes": 3,
+  "all_original_failures_and_incomplete_outputs_preserved": true,
+  "files": {
+    "frontend_api/earnings_checkpoint.py": {
+      "bytes": 33893,
+      "sha256": "d99beb126d9bd97b502aa7c31631d6ec98f6ae9cb21f6672c5919b6faca000d9"
+    },
+    "frontend_api/read_batch/WalletSummaryBatch.json": {
+      "bytes": 6608,
+      "sha256": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007"
+    },
+    "frontend_api/read_batch/WalletSummaryBatch.sol": {
+      "bytes": 4046,
+      "sha256": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22"
+    },
+    "frontend_api/summary_batch.py": {
+      "bytes": 8660,
+      "sha256": "22380f82d9fecabeb155d5c643151f042bb636085b3e4d7be651def9dafd280d"
+    },
+    "scripts/build-wallet-summary-batch.py": {
+      "bytes": 4271,
+      "sha256": "471484cdac4c29b743a2cdc1fed1a1b61cff63451259382880639cf0a3508b29"
+    }
+  },
+  "new_protocol_unique_methods_with_passes": 9,
+  "node_output_liveness_hazard_fixed_in_fixture_only": true,
+  "original_profile1_helper_changed": false,
+  "original_profile2_wire_changed": false,
+  "past_timeout_specific_cause_proven": false,
+  "prior001_EVM_execution_or_outcome_known": false,
+  "prior_source_review_sha256": "96b8dcc9f0b1c052477d4ed47eae2a08a4c4bc04877f0b106bfb929e84b667ef",
+  "production_or_provider_or_F6_qualified": false,
+  "receipts": [
+    {
+      "bytes": 1983,
+      "path": "cache-wallet-1000-20261201/summary-helper-protocol-001/RESULT.json",
+      "sha256": "c13d150dc10f0833c930f14ea7d593c4f63a28fbef37e271625417e4176a483f"
+    },
+    {
+      "bytes": 1679,
+      "path": "cache-wallet-1000-20261201/summary-helper-protocol-002/RESULT.json",
+      "sha256": "5c53ab385a346a6ea20e5dc697ea4578dd0d6dcd584fc854e2d888706f1a0e38"
+    },
+    {
+      "bytes": 325,
+      "path": "cache-wallet-1000-20261201/summary-helper-evm-001/INCOMPLETE.json",
+      "sha256": "5eed9c688c4f858e659d105762346131143cdde2bf88359fc5e9853cf6ca9d73"
+    },
+    {
+      "bytes": 1644,
+      "path": "cache-wallet-1000-20261201/summary-helper-evm-002/RESULT.json",
+      "sha256": "669e056ad3d76ca0696ab94f97996d2ba298ad7536ea98ae1621de93b73b6d1a"
+    },
+    {
+      "bytes": 1649,
+      "path": "cache-wallet-1000-20261201/summary-helper-evm-003/RESULT.json",
+      "sha256": "7795dac90fd7480f44f11404426f885e5a3d78c62e521ec2259421c0bca79d39"
+    },
+    {
+      "bytes": 843,
+      "path": "cache-wallet-1000-20261201/SUMMARY_HELPER_BUILD_CHECK.json",
+      "sha256": "ac9d64f52d6243f8cbf537285bb1e9d6cf7bb1e5e8054c187069e77c6da1bb1b"
+    },
+    {
+      "bytes": 1726,
+      "path": "cache-wallet-1000-20261201/summary-helper-evm-004/RESULT.json",
+      "sha256": "b84009690c6b31dd217a444fac81443b9f18d2812e271426311922c8afddd66c"
+    }
+  ],
+  "schema": 1
+}

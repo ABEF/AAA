@@ -1,0 +1,25 @@
+{
+  "RPC_calls": 0,
+  "application_imports": false,
+  "captured_at_UTC": "2026-12-02T18:19:06.768694+00:00",
+  "checkpoint_builds": 0,
+  "complete": true,
+  "elapsed_seconds": 0.28099999999994907,
+  "exit_code": 0,
+  "methods": [
+    "test_exact_typed_flag_domain",
+    "test_independent_identity_adds_only_required_flag"
+  ],
+  "old_methods_rerun": 0,
+  "schema": 1,
+  "scope": "Private reviewer typed summary selector and explicit identity key only; no financial engine or live maximum proof qualification.",
+  "sources": {
+    "cache-wallet-maximum-20261201\\verify\\review_maximum_checkpoint_r10.py": "cc8d9b4c1b7bad3ee7167b6705617ffc9e02a8fc4a9b491c9f8887b16b12f7f8",
+    "cache-wallet-maximum-20261201\\verify\\review_maximum_checkpoint_r10_v2.py": "97a14d9df32282eeb6b0e9a0b63657b77a37b468181d3352624e6df4d9d43a06",
+    "cache-wallet-maximum-20261201\\verify\\test_review_maximum_checkpoint_r10_v2.py": "f34e13ee0bb55356ec6a7f50b28257412ea5b081c60a711a35e719228dedea1b"
+  },
+  "sources_unchanged": true,
+  "stderr_sha256": "03eb4434a4e2713c39767e4005915a3735b3e9e704f34d52e29f75d93e22a543",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "unique_NEW_methods": 2
+}

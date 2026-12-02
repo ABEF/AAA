@@ -1,0 +1,39 @@
+{
+  "NEW_methods": {
+    "test_new_bad_channel_or_preparation_never_falls_back_to_full_admission": "15f5e8d780932eea38e09a13389260c314ad899c8ba2808d552f4d395c357d08",
+    "test_new_early_child_exit_and_spawn_failure_close_unused_parent_reader": "0d6869b006a7bd96191e7f070a857041cf92d5c1fe22a65c2f17805de650d8d6",
+    "test_new_interrupted_reaping_or_sender_start_quarantines_and_releases_lock": "67aa8ef62356128d40c2ca975b2e88607137c882ec99b56ffe1f972828e29baa",
+    "test_new_interrupted_transfer_reaps_child_before_sender_join": "fc434c93fdcbc53d5d8d820267fc03882cecb537f5c547057373724808fa98ea",
+    "test_new_large_transfer_occurs_after_tracked_spawn_and_releases_both_handles": "c644a98d683f34f38b50e9bee16a475e11baecef0e6da03bc4a384700255dd71",
+    "test_new_nonreading_child_cannot_hold_sender_beyond_same_deadline": "797f042a60593e8b68530babc15d89fd513d2fb879e7b315e3ee83026fb8b5f1",
+    "test_new_received_admission_reaches_real_projection_after_channel_close": "1a865f27b0e847c037def1c608dbeff30c7991c4176f3c32e85e4c6822442b7f",
+    "test_new_uncertain_sender_cleanup_quarantines_before_lease_reuse": "be97140c6af1b9bfbf6270b16ad6fa17155f697cf493636537251a22de93b370"
+  },
+  "adoption": false,
+  "complete": false,
+  "elapsed_seconds": 5.71900000000096,
+  "existing_environment_changes": false,
+  "exit_code": 1,
+  "kind": "actual_NEW_admission_transport_tests",
+  "old_test_bodies_executed": 0,
+  "production_approved": false,
+  "schema": 1,
+  "scope": "Disposable Python children, 8MB synthetic builtin IPC pressure, actual small real SQLite channel/Projection boundary; not normal F6/provider/1000NFT maximum memory or120s qualification",
+  "selected_NEW_method_count": 8,
+  "source_files_sha256": {
+    "frontend_api/checkpoint_admission.py": "fdcd7b5a99f36a60f2f6fc46f6db52704a38c9ef5c49c0dea0945fe9a21b3532",
+    "frontend_api/earnings.py": "ca05d757eb7434de6d1787e9a1e9413294df3434b1ce963339436112769e8856",
+    "frontend_api/earnings_checkpoint.py": "ae628d372121c63e88a9881d82639b1b636ea82ee084d5bfc749aee0fa32cbe2",
+    "frontend_api/server.py": "fb8d358740eede29cb5d18d1ade9b9c916e68a4b4987fc913135858c54405c87",
+    "frontend_api/service.py": "9e09bd129eab47cea954bf9c46a0a3ea6aa7c40ba7d96534e69b74ca30bac33a",
+    "frontend_api/worker.py": "2991493b709cf62c7debc491a781ec2c385ba52675e43a41517c8bf230234d64"
+  },
+  "source_files_unchanged": true,
+  "stderr_bytes": 8127,
+  "stderr_sha256": "568c2ba722525098308c2878d794bb42589ae91a2db91998a2f7ebbb1b08c462",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_file_sha256": "bc4a733b48c3e213e3e9dffaa7d254585ee6b535657aca2a1388fc5094ce2e61",
+  "test_file_unchanged": true,
+  "unchanged_suites_rerun": false
+}

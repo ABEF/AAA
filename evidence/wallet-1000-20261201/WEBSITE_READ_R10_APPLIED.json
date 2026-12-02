@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "applied_read_only_files": {
+    "deployment-api.js": "fa2eab92710b47bae20efa70a73386cceb20f8b0889d8a6482ae0c75b0678eac",
+    "deployment-wallet-view.js": "fe3ff11eb9434ba019b52300a7a64d12ecda6d967ef0dbd4830cf1f053bc4f5a",
+    "deployment-source10.js": "6e4fe742026257c3ecdcf2d7214c0d375bf71882f243b271185faaa37543b2a6"
+  },
+  "signer_and_null_configurations_preserved": true,
+  "build_rollout_or_services": false,
+  "transactions_signed_or_submitted": false
+}

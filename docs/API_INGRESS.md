@@ -98,12 +98,19 @@ workaround for failed public identity/origin checks. Restart to change policy.
 
 Candidate Nginx includes are under [config/nginx](../config/nginx):
 
-1. Copy the three reviewed files to `/etc/nginx/popl/`, owned by the administrator
-   and not writable by API users. Include `popl-api-http.conf` once in `http {}`.
-2. Include `popl-api-locations.conf` inside exactly one existing, reviewed TLS
-   website `server {}`. Preserve website routing. It exposes only the enumerated
-   `/v1` GET paths and the two exact preparation POST paths to fixed loopback ports.
-   Do not add a catch-all proxy, dynamic upstream or automatic retry.
+1. Copy the reviewed `popl-api-http.conf`, `popl-api-common.conf` and ONE selected
+   locations include to `/etc/nginx/popl/`, owned by the administrator and not
+   writable by API users. Include `popl-api-http.conf` once in `http {}`.
+2. For browser manifest `api_prefix:"/api"`, include
+   `popl-api-prefixed-locations.conf` inside exactly one reviewed TLS website
+   `server {}`. It accepts only the enumerated `/api/v1` GET paths and three exact
+   preparation POST paths, strips only the fixed `/api` prefix and forwards to
+   the original fixed loopback ports. Common limits/headers remain unchanged.
+   Preserve website routing. The original `popl-api-locations.conf` exposes root
+   `/v1` for independently reviewed root clients or an already-stripped topology;
+   it does not directly serve the browser's required nonempty prefix. Another
+   manifest prefix needs an explicitly reviewed literal adaptation, never a
+   catch-all proxy, dynamic upstream or automatic retry.
 3. Verify certificate renewal, exact host/default-host rejection, same-origin
    frontend configuration, firewall and localhost-only services. Keep header
    timeout at 5 seconds, header buffers bounded, keepalive/worker-connection limits
@@ -117,6 +124,13 @@ Candidate Nginx includes are under [config/nginx](../config/nginx):
    reload. Confirm startup JSON includes the intended worker/connection/client
    counts and `proxy_identity: true`. Verify protocol chain/configuration, exact
    unsigned drafts, expiry and no-store headers through the proxy.
+
+Verify the URL the actual consumer constructs, including its prefix, before a
+financial workload. A listening API/proxy does not prove correct path routing.
+Queries/trailing/unknown paths must not acquire another backend route; only the
+enumerated paths are proxied and the backend still validates the complete path.
+Remove unconfigured POST locations from the selected include as described above.
+The new source include adopts no running website or service.
 
 The edge permits two concurrent requests per IP, six total, and eight requests
 per second with an eight-request immediate burst; it does not queue excess work.

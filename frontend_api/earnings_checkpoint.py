@@ -22,9 +22,13 @@ MAX_BYTES = 32 * 1024 * 1024
 SOURCE_FILES = ('frontend_api/earnings_checkpoint.py', 'frontend_api/earnings_checkpoint_build.py',
     'frontend_api/earnings_replay.py', 'frontend_api/history.py', 'frontend_api/earnings.py',
     'frontend_api/service.py', 'frontend_api/wallet_earnings.py',
-    'frontend_api/wallet_view.py', 'frontend_api/canonical_cache.py',
+    'frontend_api/wallet_view.py', 'frontend_api/canonical_cache.py', 'frontend_api/runtime_catalogue.py',
+    'scripts/build-runtime-catalogue.py',
     'frontend_api/wallet_aggregate.py', 'frontend_api/read_batch.py',
+    'frontend_api/checkpoint_admission.py', 'frontend_api/worker.py', 'frontend_api/server.py',
     'frontend_api/read_batch/WalletReadBatch.sol', 'frontend_api/read_batch/WalletReadBatch.json',
+    'frontend_api/summary_batch.py', 'frontend_api/read_batch/WalletSummaryBatch.sol',
+    'frontend_api/read_batch/WalletSummaryBatch.json', 'scripts/build-wallet-summary-batch.py',
     'frontend_api/portfolio.py', 'frontend_api/earnings_prices.py', 'zzz_ops/abi.py',
     'zzz_ops/log_provenance.py')
 SHARED = ('mints', 'shares', 'supply', 'members', 'weights', 'activation_order',
@@ -62,6 +66,8 @@ def identity(engine):
     return dict(chain=p.chain, deployment_block=p.start, deployment_hash=p.start_hash,
         accounting=p.accounting_version, custody=5, fee_intake=1, royalty_settlement=royalty_profile(p),
         **({'lp_allocation':1} if version==2 else {}),
+        **({'runtime_catalogue':p.runtime_catalogue.identity()} if getattr(p,'runtime_catalogue',None) is not None else {}),
+        **({'wallet_summary_batch':1} if getattr(p,'wallet_summary_batch',0)==1 else {}),
         contracts={role:dict(address=c.address, code_hash=c.code_hash) for role,c in p.contracts.items()},
         extra={role:dict(address=c.address,code_hash=c.code_hash)
                for role,c in engine.profiles[p.contracts['access'].address].items()},
@@ -186,6 +192,10 @@ class Seed:
     payload: dict
     history: HistorySnapshot
     schema: int = 1
+    selection: tuple | None = None
+    tracked_assets: tuple | None = None
+    track_all: bool | None = None
+    history_only: bool = False
 
     def validate_history(self, h, db, target, timestamp, lp, royalties):
         expected=dict(start=h.start,parent=h.parent,contracts=h.contracts,
@@ -207,8 +217,14 @@ class Seed:
         return n
 
     def restore(self, model):
+        require(not self.history_only, 'History-only checkpoint seed cannot restore earnings')
         require(isinstance(model,Replay) and not model.minted and model.events==0,
                 'Checkpoint consumer is not a fresh earnings replay')
+        if self.track_all is not None:
+            selected = tuple(self.payload['shared']['mints']) if model.track_all else model.selected
+            tracked = None if model.tracked_assets is None else tuple(sorted(model.tracked_assets))
+            require(model.track_all is self.track_all and selected == self.selection and
+                    tracked == self.tracked_assets, 'Checkpoint seed selection differs from its consumer')
         if self.schema==2:
             from frontend_api.earnings_exact_lp import ExactReplay
             require(type(model) is ExactReplay, 'Checkpoint2 needs the exact LP allocation model')
@@ -245,12 +261,18 @@ class Seed:
 
 
 class Checkpoint:
-    def __init__(self, config, engine):
+    def __init__(self, config, engine, *, _admission=None, _prepare_admission=False):
         require(isinstance(config,dict) and set(config)=={'path','sha256'} and
                 isinstance(config['path'],str) and config['path'] and
                 isinstance(config['sha256'],str) and re.fullmatch('[0-9a-f]{64}',config['sha256']),
                 'Invalid reviewed earnings checkpoint configuration')
         self.digest=config['sha256']
+        require(type(_prepare_admission) is bool and
+                not (_prepare_admission and _admission is not None), 'Invalid private checkpoint admission mode')
+        self._admission = None
+        if _admission is not None:
+            self._accept_admission(config, engine, _admission)
+            return
         try:
             with Path(config['path']).open('rb') as f: raw=f.read(MAX_BYTES+1)
             require(len(raw)<=MAX_BYTES and hashlib.sha256(raw).hexdigest()==self.digest,
@@ -263,6 +285,7 @@ class Checkpoint:
             require(data['schema']==expected_schema,
                     f'Checkpoint{expected_schema} is required for accounting{engine.p.accounting_version}; historical schemas cannot be reinterpreted')
             require(data['sources']==source_identity(data['schema']), 'Earnings checkpoint semantic source changed')
+            validated_sources=tuple(sorted(data['sources'].items()))
             bound=decode(data['identity']);current=identity(engine)
             assets=bound.pop('assets');current_assets=current.pop('assets')
             require(encode(bound)==encode(current) and isinstance(assets,dict) and
@@ -276,6 +299,16 @@ class Checkpoint:
                     'Invalid earnings checkpoint anchor')
             _hash(anchor['hash'])
             payload=decode(data['state'])
+            pristine=None
+            if _prepare_admission:
+                require(expected_schema==2 and engine.p.accounting_version==7 and
+                        engine.p.wallet_read_batch==1 and engine.p.lineage is None,
+                        'Checkpoint admission requires original exact7/read1')
+                from frontend_api.checkpoint_admission import freeze
+                # The validation probe borrows shared maps. Freeze the pristine
+                # graph first, keep it private, and export only after ALL full
+                # validation and a final exact source comparison succeed.
+                pristine=(freeze(bound),freeze(anchor),freeze(payload))
             self._validate(payload,anchor,engine)
             require(data['previous_sha256'] is None or isinstance(data['previous_sha256'],str) and
                     re.fullmatch('[0-9a-f]{64}',data['previous_sha256']), 'Invalid previous checkpoint identity')
@@ -292,8 +325,54 @@ class Checkpoint:
             self._raw=raw
             self._history_raw=history_raw
             self.anchor=MappingProxyType(anchor)
+            if _prepare_admission:
+                require(tuple(sorted(source_identity(2).items()))==validated_sources,
+                        'Checkpoint admission source changed during eager validation')
+                self._admission = ('popl_private_checkpoint_admission_v1', 2, config['path'], self.digest,
+                        engine.p.identity, validated_sources, *pristine)
         except (OSError,UnicodeError,ValueError,KeyError,TypeError,AttributeError,RecursionError):
             raise HistoryError('Earnings checkpoint is unavailable or malformed') from None
+
+    def worker_admission(self):
+        require(self._admission is not None, 'No eagerly validated private checkpoint admission')
+        return self._admission
+
+    def _accept_admission(self, config, engine, admission):
+        try:
+            # Origin is the trusted eager parent factory/private spawn channel.
+            # A recomputable checksum would not authenticate a forged prototype.
+            # No HTTP, configuration or external serialization admits this data.
+            require(type(admission) is tuple and len(admission)==9,
+                    'Invalid private checkpoint admission envelope')
+            domain,version,path,digest,configuration,sources,bound,anchor,payload=admission
+            require(domain=='popl_private_checkpoint_admission_v1' and type(version) is int and version==2 and
+                    schema(engine)==2 and engine.p.accounting_version==7 and engine.p.wallet_read_batch==1 and
+                    engine.p.lineage is None and path==config['path'] and digest==self.digest and
+                    configuration==engine.p.identity and type(sources) is tuple and
+                    sources==tuple(sorted(source_identity(2).items())),
+                    'Private checkpoint admission binding changed')
+            # Every fresh child re-reads the exact original bytes. Equal SHA-256
+            # binds schema and semantic state to the parent's eager full review.
+            with Path(path).open('rb') as handle: raw=handle.read(MAX_BYTES+1)
+            require(len(raw)<=MAX_BYTES and hashlib.sha256(raw).hexdigest()==digest,
+                    'Private checkpoint bytes changed after eager admission')
+            from frontend_api.checkpoint_admission import thaw
+            admitted_bound=thaw(bound);current=identity(engine)
+            assets=admitted_bound.pop('assets');current_assets=current.pop('assets')
+            require(encode(admitted_bound)==encode(current) and isinstance(assets,dict) and
+                    all(encode(current_assets.get(a))==encode(d) for a,d in assets.items()),
+                    'Private checkpoint parsed deployment identity changed')
+            actual_anchor=thaw(anchor)
+            require(type(actual_anchor) is dict and set(actual_anchor)=={'number','hash','timestamp'} and
+                    type(actual_anchor['number']) is int and engine.p.start<=actual_anchor['number']<1<<63 and
+                    type(actual_anchor['timestamp']) is int and 0<=actual_anchor['timestamp']<1<<63,
+                    'Invalid private checkpoint anchor')
+            _hash(actual_anchor['hash'])
+            self._raw=raw
+            self._admission=admission
+            self.anchor=MappingProxyType(actual_anchor)
+        except (OSError,UnicodeError,ValueError,KeyError,TypeError,AttributeError,RecursionError):
+            raise HistoryError('Private checkpoint admission is unavailable or incompatible') from None
 
     @staticmethod
     def _validate(v, anchor, engine):
@@ -394,8 +473,26 @@ class Checkpoint:
         probe.begin(v['emitters'],v['lp_assets'],v['royalty_assets'],fee_intake_version=1,royalty_settlement_version=royalty_profile(engine.p))
         seed=Seed('',anchor,{},v,None,version);seed.restore(probe);probe.finish()
 
-    def seed(self, *, history_only=False):
+    def seed(self, *, history_only=False, consumer=None):
         require(type(history_only) is bool, 'Invalid checkpoint history-only selection')
+        if self._admission is not None:
+            from frontend_api.checkpoint_admission import thaw, thaw_payload
+            require(not (history_only and consumer is not None), 'History-only seed has an earnings consumer')
+            if consumer is not None:
+                from frontend_api.earnings_exact_lp import ExactReplay
+                require(type(consumer) is ExactReplay, 'Private checkpoint needs the exact LP consumer')
+            selected = None if consumer is None or consumer.track_all else consumer.selected
+            tracked = None if consumer is None or consumer.tracked_assets is None else tuple(sorted(consumer.tracked_assets))
+            payload=thaw_payload(self._admission[8],selected_ids=selected,
+                                 tracked_assets=tracked,history_only=history_only)
+            anchor=thaw(self._admission[7]);bound=thaw(self._admission[6])
+            h=payload['history']
+            history=HistorySnapshot(MappingProxyType(h['owners']),MappingProxyType(h['claims']),
+                MappingProxyType(h['provenance']),MappingProxyType(h['conversions']),MappingProxyType(h['lp_conversions']))
+            selection=(tuple(payload['shared']['mints']) if consumer.track_all else consumer.selected) if consumer is not None else None
+            return Seed(self.digest,anchor,bound,payload,history,2,selection,tracked,
+                        None if consumer is None else consumer.track_all,history_only)
+        require(consumer is None, 'Unprepared checkpoint cannot accept a prepared selection')
         data=_stored_json((self._history_raw if history_only else self._raw).decode('utf-8'))
         payload=decode(data['state']);anchor=decode(data['anchor']);bound=decode(data['identity'])
         h=payload['history']

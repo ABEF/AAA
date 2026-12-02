@@ -1,0 +1,29 @@
+{
+  "complete": true,
+  "elapsed_seconds": 0.4059999999990396,
+  "exit_code": 0,
+  "kind": "NEW_fixed_summary_helper_failed_protocol_methods",
+  "old_test_bodies_executed": 0,
+  "original_failure_preserved": true,
+  "schema": 1,
+  "scope": "Same new literal protocol fixture; only missing exact7 decoder attribute repaired in fixture, no product change",
+  "selected_NEW_methods": [
+    "test_new_account_groups_release_success_and_failure_entries_under_one_budget",
+    "test_new_all_ten_exact_getters_feed_ordinary_projection_decoders",
+    "test_new_every_failed_getter_is_remembered_without_retry_or_cross_metric_zero",
+    "test_new_fifteen_accounts_and_last_tail_split_without_extra_prefetch",
+    "test_new_inconsistent_or_noncanonical_ordinary_values_still_refuse"
+  ],
+  "selected_method_count": 5,
+  "source_sha256": {
+    "frontend_api/read_batch/WalletSummaryBatch.json": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+    "frontend_api/read_batch/WalletSummaryBatch.sol": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22",
+    "frontend_api/summary_batch.py": "22380f82d9fecabeb155d5c643151f042bb636085b3e4d7be651def9dafd280d",
+    "scripts/build-wallet-summary-batch.py": "471484cdac4c29b743a2cdc1fed1a1b61cff63451259382880639cf0a3508b29",
+    "tests_python/test_summary_batch.py": "30b924d25c7f60e53b3c7d03adf6e7f395e06b9ecfd62fc2a36662d2b2daac70"
+  },
+  "sources_unchanged": true,
+  "stderr_sha256": "9ad64c2668387760c87e2e9f0f8c5573712064c70ef621c91941e8d5ba63f3ab",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "unchanged_original_passes_rerun": 0
+}

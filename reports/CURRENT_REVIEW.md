@@ -1,6 +1,6 @@
 # Current project review
 
-Reviewed 27 November 2026; latest card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
+Reviewed 2 December 2026; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the new R10 candidate changes three read-only Source10 modules locally without rollout. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
 This is the current cross-project assessment. [Findings](../docs/AUDIT_FINDINGS.md) owns defects, accepted trust and unresolved limits; [the task ledger](../docs/project-todo.json), [generated Todo](../TODO.md), [qualification sequence](../docs/ROADMAP.md) and [release checklist](../docs/RELEASE_CHECKLIST.md) retain their distinct roles. Technical instructions remain in their owning guides and the [operator manual](../docs/OPERATOR_MANUAL.md).
 
@@ -20,7 +20,219 @@ Default activation/growth minima remain $100/$5, subject to a higher pool minimu
 
 The selected contribution candidate is 32M gas with full 20% padding, maximum admitted estimate 26,666,666; backend decimal string and website integer must match. Keeper/manual maintenance remains 24M with full 25%; claims remain 12M with full 20%; historical defaults and source-specific evidence are not relabelled. All 13 controlled F6 cold cases fit their original 20M/full20% profile. In the expanded 1,000-NFT/64-ERC20-plus-ETH/two-LP fixture, 11/12 contributions fit 32M; the worst direct estimate remains 476,135 above admission. A separately paid preparation option does not remove that direct shortfall. Never substitute receipt/trace gas for a required fresh estimate.
 
-The source inventory is 193 Python files / 2,174 named definitions / 282 lambdas. Frozen Solidity maps remain 61 project sources / 39 dependencies / four build controls and 1,021 ABI rows. The workload plan covers 187 scenario classes with service partitions; this is an obligation map, not dynamic full coverage. The [current source-bound inventory](../evidence/wallet-moving-head-20261127/FUNCTION_INVENTORY.json) includes the wallet-read/bundle changes; [the current anonymous-code inventory](../evidence/wallet-moving-head-20261127/ANONYMOUS_CODE_INVENTORY.json) binds its exact source and line locations without claiming execution coverage. Tight EIP-170/initcode headroom remains a constraint; source size gates are not real constructor/provider approval.
+The current R10 reader source inventory records 198 Python files / 2,241 named definitions / 283 lambdas. Earlier V7/V8/R9 inventories retain their original source scopes. Frozen Solidity maps remain 61 project sources / 39 dependencies / four build controls and 1,021 ABI rows. The workload plan enumerates 207 top-level scenario classes plus 105 service subfamily partitions; the previous187 label was stale, not a missing test result; this is an obligation map, not dynamic full coverage. The [current source-bound inventory](../evidence/wallet-1000-20261201/FUNCTION_INVENTORY_R10.json) includes the wallet-read/bundle changes; [the current anonymous-code inventory](../evidence/wallet-1000-20261201/ANONYMOUS_CODE_INVENTORY_R10.json) binds its exact source and line locations without claiming execution coverage. Tight EIP-170/initcode headroom remains a constraint; source size gates are not real constructor/provider approval.
+
+## Maximum-wallet follow-through: CWR07
+
+**The actual R10 isolated maximum journey passes:** 1,000 genuinely minted and
+activated normal-F6 NFTs, 66 financial descriptors and eight cards complete in
+**98.230088 seconds / 35 successful GETs / 1,181 client-and-independent RPC calls**.
+Final snapshot age is102.712s, leaving17.288s within the unchanged120s maximum.
+The measured journey includes final independent raw financial/canonical proofs,
+lossless bounded evidence capture and the complete86,400-second history. This
+uses the new129-file R10 reader generation, matching reviewed catalogue/checkpoint
+and three read-only Source10 consumer changes. [Machine evidence and exact
+scopes](../evidence/wallet-1000-20261201/INDEX.json).
+
+This closes the finite single-owner/one-main controlled-fixture maximum-view
+measurement, not the whole CWR07 release gate. Real-provider latency/quotas,
+four simultaneous worst-case requests, sustained memory, mixed-owner/rarity,
+residual/lineage and matching site/service/checkpoint adoption remain separately
+qualified. Prices, randomness, depth and historical chronology are controlled test
+dependencies. Frozen protocol contracts, financial rights, full24h, request/cache/
+gas/queue limits, existing environments and public-null/Anvil-only signing stay.
+
+The following source-specific history explains the changes and original failures;
+earlier timings are not measurements of the final R10 consumer.
+
+The new source candidate reduces aggregate helper calls from375 to334 per
+1,000-NFT earnings page by using15-ID internal groups (ownership pages remain16;
+each helper remains at most3NFTs/four currencies). A duplicate prefetch is skipped
+only for the exact initial projection/transport/block/currencies. Currency-wide
+cohort/GCD calculations are shared inside a request; every NFT's own actual
+claimable, earned, paid, ownership and replay checks remain.
+
+The offline checkpoint builder now verifies all currencies in independent15-NFT
+raw-cache groups, retaining one whole-job budget. It rejects an enclosing cache
+rather than resetting one, and releases completed groups without dropping a
+monetary assertion. Defaults remain60s/4096logical/8192POST, with the existing
+3600s/65536 ceilings. The new isolated maximum job selects600s/65536/65536;
+HTTP still has25s/1024/2048, full86400-second history and120-second maximum age.
+
+An optional source/configuration-bound runtime catalogue removes repeated Python
+Keccak computation without skipping a live canonical code read. An offline
+producer/checker recomputes Ethereum Keccak against reviewed address/code pins;
+separate review pins the index SHA and binary-body SHAs. Every reader compares
+its own actual code bytes and its own expected pin. The1MiB index,24576-byte
+bodies and64KiB entries retain the shared8MiB cache bound. Unknown/missing/changed
+catalogues fail closed; the default keeper and pure-hash paths remain. This is
+trusted reviewed static data, not a proof of log completeness or a financial
+cache. It requires a NEW reviewed checkpoint and separate adoption.
+
+Eighteen NEW aggregate/checkpoint/catalogue methods plus five affected wire-
+capture methods pass, with receipt scopes retained. The injected1,000-NFT/four-
+currency page uses334helpers/561logical calls/173175bytes and takes5.625s without
+physicalHTTP; it is not a real-provider performance result. The17-NFT/65-currency
+checkpoint composition uses251calls and472860 peak retained bytes. Historical
+contract/browser/keeper suites were not rerun. No safeguards, rights, public
+signing, live services or existing Anvil state changed.
+
+**Historical maximum qualification sequence.** The genuine normal-F6
+fixture now has1,000 actually minted/activated NFTs,65 royalty currencies plus
+fixed ZZZ (66 financial descriptors), full86400-second history, one owner and one
+physical main position. Randomness, prices and market depth are controlled test
+dependencies, and historical chronology is explicitly simulated.
+
+The V7 source-bound checkpoint passes in155.815709s with11,676 logical reads and
+23,349 POSTs under the selected600s/65,536/65,536 offline bounds. Independent
+review verifies the literal1,000-NFT shares, weights, exact LP units, royalty
+cohorts/cursors and eight historical card references. Passed catalogue,
+checkpoint, review and configuration artifacts are reused byte-exact, with
+separate provenance; they are not rerun or relabelled after source changes.
+
+The first actual consumer probe is NONPASS: protocol and ownership/summary
+complete, but the third GET (1,000-NFT/four-currency earnings) returns503.
+A direct same-budget diagnostic identifies the unchanged8MiB canonical-cache
+ceiling during initial prefetch, with673/1,024 logical reads and1,345/2,048 POSTs
+used after2.752s. This is not a25s or RPC-count exhaustion. No full97-GET campaign
+was launched against this known refusal. A separate profile identifies repeated
+raw ownership-history work and constructor cost; profiler times are not latency
+qualification.
+
+The follow-up source streams complete15-NFT identity/monetary proof groups before
+releasing their temporary replies, retaining global captures, transport identity
+and the same whole-request budget. Eight NEW focused group methods pass; earlier
+V7 methods retain their original source scopes. The guarded ownership-summary
+candidate uses the already reviewed checkpoint's compact history and existing
+bounded helper, with live owner/custody/value/claim and final checks retained.
+It requires a NEW matching catalogue/checkpoint and actual120s qualification.
+
+The NEW V8 source-matched catalogue and checkpoint now pass independently:
+93 runtime pins/31 distinct bodies, full Ethereum Keccak review, a16,323,466-byte
+checkpoint built in153.579074s with11,676 logical reads/23,349 POSTs, and1,077
+independent live review reads covering all1,000 NFTs and eight card references.
+The original raw database is unchanged. The first V8 consumer probe remains
+NONPASS: its first GET receives502 in7.14ms, before any API result. The lab
+controller did not wait for a listening API; process startup is not readiness.
+A new bounded OS-owned listener gate precedes the follow-up, reusing
+these exact passed artifacts. The502 alone does not establish an accounting
+defect, and the empty selected Nginx error log does not prove its precise cause.
+The failed probe and metadata-export formatting failures remain preserved;
+no full97-GET campaign ran against that refusal. All C851 units are stopped.
+
+The subsequent C852 reuse and owned-listener checks pass. All five sampled GETs
+return200: protocol1.522s, sixteen-ID ownership1.544s, the actual1,000-NFT/four-
+currency earnings page5.543s, one card detail2.133s and its history2.267s.
+Thus the original8MiB aggregate refusal is fixed. The sample takes13.089s, but
+does not pass final proof: the separate NFT valuation wrapper reports unavailable
+under the proof tool's500k allowance. Whether that wrapper needs more gas remains
+unverified; API200 alone is insufficient proof of every field. A diagnostic also
+finds a confirmed tool ABI error: `Strategy.validateExitPrice` returns one uint160
+word, not zero words. The corrected diagnostic reaches the stopped-node guard and
+sends no RPC; neither failed diagnostic qualifies a new gas allowance.
+
+Extrapolating the captured serial request costs gives about228s before final
+proofs, not an actual full-journey measurement. No unchanged HTTP sample or known
+over-budget97-GET campaign is rerun. All C852 services/node are stopped. Candidate
+reader generation **R9** therefore adds default-off eager immutable checkpoint
+admission and selected independent seed materialisation, retaining fresh workers,
+per-child file/source/parsed identity checks, all live proofs and full86400s.
+It is not old website Source9 or canonicalV9. Eleven NEW codec methods and ten
+NEW accounting/integration methods pass in their captured draft source scopes.
+Nine unique NEW transport methods have passing scoped evidence: three original
+passes are reused, while only the five failed/error controls and one NEW early-
+cancel control run after correcting Windows fixture faults. The original NONPASS
+is retained. Transfer begins after tracked spawn; uncertain sender/child cleanup
+quarantines the slot before reuse. These finite Windows controls do not establish
+actual Ubuntu maximum-memory or120s performance. Exact125-file R9 source staging
+passes without application execution/adoption. The subsequent NEW source-matched
+R9 catalogue/checkpoint passes in153.556955s with11,676 logical reads/23,349 POSTs;
+its independent1,077-read review covers all1,000 NFTs and eight card references.
+The immutable original history database remains unchanged. No existing release,
+checkpoint, site, service or journal is adopted.
+
+Actual isolated Ubuntu R9 admission/IPC measurements now pass. Profiled fresh-
+worker construction falls from2,092.093ms to26.233ms; profiler timings are not
+HTTP qualification. The actual four-client WorkerPool executes two **serial**
+requests in distinct fresh supervisors: a16-NFT view in948.644ms and a1,000-NFT/
+four-currency aggregate in4,604.375ms, including private-pipe transfer. Both
+children are reaped. Sampled summed RSS peaks at275,378,176bytes under the
+unchanged512MiB job limit; shared pages may be counted twice, and this is neither
+cgroup peak nor four-request concurrency evidence. A separate15-call NAV review
+confirms the actual NFT wrapper is available at1M gas and matches independently
+valued physical LP plus attributed balances/shares; the tool's500k **outer**
+wrapper allowance was insufficient. The approved500k **inner LP-component**
+allowance and every product limit remain unchanged. Completed transient units
+are authenticated against immutable launch receipts; unavailable OS exit status
+is reported unavailable, never invented as zero. All C853/C854 units are stopped.
+
+At the R9 source, full120s remains open: the measured63 ownership pages plus17 aggregate pages
+already forecast about138s before cards/final proofs. No known-over-budget97-GET
+campaign is rerun. The new explicit opt-in R10 complete-wallet summary retains
+every actual NFT valuation, ownership, custody, status, native reward and ordinal
+proof while grouping all1,000 NFTs in one bounded request. Existing earnings and
+eight-card checks remain; old16-ID routes keep their profiles. A separate pinned
+2,682-byte constructor-only helper uses fixed bounded STATICCALLs; it changes no
+frozen protocol contracts. Backend flag1 is bound before NEW catalogue/checkpoint
+construction, and Source10 requires its separate explicit manifest/capability.
+The compiled helper, backend and three read-only consumer modules pass34 unique
+NEW focused methods in separate scopes:9 helper-protocol,13 backend,3 tiny-fixture
+EVM and9 consumer controls. Original fixture refusals, incomplete capture and
+timeouts are preserved; only affected failed methods repeat. EVM node output
+now avoids undrained pipes; the nested CREATE negative carrier does not qualify
+provider availability for a failing top-level creation call. The
+[scope record](../evidence/wallet-1000-20261201/FOCUSED_SCOPES_R10.json) separates
+known method executions from unique passes and the prior unknown capture.
+
+Exact129-file R10/26-file website source-only staging passes; the unexecuted
+generation draft with a stale inherited ingress pin remains preserved. The
+matching R10 catalogue and16,324,232-byte checkpoint now pass:153.349416s,
+11,676 logical reads/23,349 POSTs, checkpoint SHA `a421f8917e79f453096613ff647360b2f2178fbe9e8af88ce2cb51429d9c4b3c`.
+The first independent reviewer refused because its expected identity omitted the
+required new flag. A NEW reviewer explicitly requires integer flag1 and includes
+that key; all financial/source assertions remain. Two NEW offline identity
+controls pass, followed by the actual corrected1,000-NFT independent review and
+checkpoint binding. The passed catalogue/checkpoint are reused byte for byte;
+no successful construction or unchanged suite is repeated.
+
+Serving preparation subsequently refuses before HTTP. Stopped diagnostics show
+ProjectionError and a restored latest header22,422.826s old, which cannot satisfy
+the unchanged120s snapshot rule; the original helper did not retain the exact
+exception message. The continuation must establish a genuine fresh head and
+indexed anchor before freshness-dependent preparation, retain startup age and
+then capture the real consumer snapshot. No timestamp, source, balance or guard
+is rewritten to pass. Fresh-head preparation subsequently passes. Its first
+protocol GET then refuses404 because the private ingress expects `/v1` while the
+Source10 manifest uses `/api/v1`. The corrected private exact allowlist strips
+only `/api`; the separately added public prefixed template retains the existing
+root template, common limits, fixed upstreams and three exact POST routes. This
+is source-only; production POST/Origin/provider/rollout remain unqualified.
+
+The affected five-GET probe then passes in11.304s with independent1,000-NFT
+financial proof and a conservative102.258s whole-journey forecast. Full startup
+next refuses before HTTP: the readiness helper reads a global Linux TCP table
+and exceeds its1MiB bound. A NEW kernel-filtered listener query checks only the
+owned ports/PIDs/inodes/identities within the original16KiB output and readiness
+time bounds. The full-only continuation authenticates and reuses the successful
+catalogue/checkpoint/review/binding/serving/manifest and historical micro forecast;
+it cannot repeat those passed stages. After new real-UTC head/indexer catch-up,
+the actual35-GET journey passes with the measurements above. Every final proof,
+capture and freshness check is inside120s, and its owned services/node stop.
+Original stale-head,404 and readiness failures remain failed evidence; no old
+head, failed readiness or successful micro is relabelled as a full run.
+Public-source staging itself runs no service or financial operation.
+[Sanitized actual R9 evidence](../evidence/wallet-1000-20261201/ACTUAL_ADMISSION_IPC_AND_NAV_R9.json)
+does not establish real-provider, lineage, residual, rollout or production approval.
+
+Original refusals remain: pruned historical transaction-body metadata, worker
+input permissions, bootstrap-versus-NFT creation metadata, a verifier's incorrect
+activation/share event-order assumption, a saved fee-basis alias, and a laboratory
+identifier replacement that changed a hash literal. Each is distinguished from
+production code and economic behavior. The old substitute Access/Registry
+fixture,121.438s model,32-NFT failures and moving-head proofs keep their original
+scope; none is relabelled as the new maximum pass. Provider, lineage, residual,
+sustained operation, consumer/service adoption and production approval remain
+separate.
 
 ## Card and history request-cost reduction
 
@@ -331,9 +543,10 @@ HTTP replies cannot be promoted to a full-wallet PASS. No third whole-journey
 attempt was made at that unchanged source and no freshness/timeout was raised.
 
 The later affected card/history source passes the32-NFT composition as recorded
-above. Remaining work is full normal1000-NFT/two-position/lineage workloads,
-moving-head card anchors and actual provider capacity. Existing consumers,
-services and public configuration are not upgraded by these finite results.
+above. The newer R10 maximum-view result and its remaining provider, two-position,
+lineage and operating scope are recorded in CWR07 above; this earlier source
+does not acquire that proof. Existing consumers, services and public configuration
+are not upgraded by these finite results.
 
 All new Node/API/proxy processes are confined to their owned Ubuntu lab. Node is
 the exact official v24.13.1 Linux/x64 binary checked against the HTTPS official

@@ -1,0 +1,33 @@
+{
+  "complete": false,
+  "contract_tests_executed": 0,
+  "elapsed_seconds": 0.48400000000037835,
+  "exit_code": 1,
+  "kind": "NEW_fixed_summary_helper_protocol_tests",
+  "old_test_bodies_executed": 0,
+  "provider_or_F6_qualification": false,
+  "schema": 1,
+  "scope": "New parser and literal fixed getter transcripts under ordinary Projection/cache/Budget; no EVM or real-provider proof",
+  "selected_NEW_methods": [
+    "test_new_artifact_and_all_resource_caps_are_explicit_and_separate",
+    "test_new_all_ten_exact_getters_feed_ordinary_projection_decoders",
+    "test_new_fifteen_accounts_and_last_tail_split_without_extra_prefetch",
+    "test_new_every_failed_getter_is_remembered_without_retry_or_cross_metric_zero",
+    "test_new_malformed_envelopes_statuses_or_last_getter_commit_no_partial_answers",
+    "test_new_failed_ordinal_forbids_fabricated_dependent_row",
+    "test_new_inconsistent_or_noncanonical_ordinary_values_still_refuse",
+    "test_new_inputs_fail_before_rpc_and_scope_or_total_budget_is_never_replaced",
+    "test_new_account_groups_release_success_and_failure_entries_under_one_budget"
+  ],
+  "selected_method_count": 9,
+  "source_sha256": {
+    "frontend_api/read_batch/WalletSummaryBatch.json": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+    "frontend_api/read_batch/WalletSummaryBatch.sol": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22",
+    "frontend_api/summary_batch.py": "22380f82d9fecabeb155d5c643151f042bb636085b3e4d7be651def9dafd280d",
+    "scripts/build-wallet-summary-batch.py": "471484cdac4c29b743a2cdc1fed1a1b61cff63451259382880639cf0a3508b29",
+    "tests_python/test_summary_batch.py": "19de54087305b0f37d8990ee605d66206a3ba7711a90dba4e9da68e29e626da6"
+  },
+  "sources_unchanged": true,
+  "stderr_sha256": "21d8a800b8577fb55cd439167b554746d9e301af0312bf92462eca96868ff433",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

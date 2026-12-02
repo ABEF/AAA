@@ -6,8 +6,54 @@ from zzz_ops.abi import address, keccak256
 from zzz_ops.work_budget import checkpoint
 
 
+def _royalty_paid_state(p, model, block, asset):
+    """Currency-wide inputs; NFT-specific payouts are reconciled separately."""
+    pending = p._uint('royalties', 'pending(address)', asset, block=block)
+    cohort = model.cohorts[asset]
+    if getattr(p, 'royalty_reporting', None) is not None and p.royalty_reporting.schema >= 4:
+        opened = int(p._call(p.contracts['royalties'].address, 'royaltiesOpen()', block=block)[0], 16)
+        require(opened in (0, 1), 'Invalid royalty opening state')
+        if not opened:
+            pending = 0
+        elif asset not in model.initial_royalty_allocations:
+            count = model.royalty_opening[1] if model.royalty_opening is not None else len(model.activation_order)
+            cohort = set(model.activation_order[:count])
+            pending += p._uint('royalties', 'openingPool(address)', asset, block=block)
+    weight = sum(model.weights[i] for i in cohort)
+    unit = allocation_unit(model.weights[i] for i in cohort) if royalty_profile(p) == 4 and weight else 1
+    return pending, cohort, weight, unit
+
+
+class _PaidRoyalties:
+    """Reuse only invariant royalty arithmetic in one aggregate request.
+
+    The aggregate constructs this after replay is complete. Its canonical RPC
+    wrapper belongs to that request; reusing the object for another snapshot,
+    projection or replay is rejected. No per-NFT balance or payment is cached.
+    """
+    def __init__(self, p, model, block):
+        self.p, self.rpc, self.block = p, p.rpc, dict(block)
+        self.shared = tuple(getattr(model, name) for name in
+                            ('cohorts', 'weights', 'activation_order', 'initial_royalty_allocations'))
+        self.opening = model.royalty_opening
+        self.rows = {}
+
+    def get(self, p, model, block, asset):
+        checkpoint()
+        require(p is self.p and p.rpc is self.rpc and block == self.block and
+                all(getattr(model, name) is expected for name, expected in zip(
+                    ('cohorts', 'weights', 'activation_order', 'initial_royalty_allocations'), self.shared)) and
+                model.royalty_opening == self.opening,
+                'Shared royalty payment context differs')
+        if asset not in self.rows:
+            pending, cohort, weight, unit = _royalty_paid_state(p, model, block, asset)
+            self.rows[asset] = pending, frozenset(cohort), weight, unit
+        return self.rows[asset]
+
+
 class Earnings:
-    def __init__(self, config, projection):
+    def __init__(self, config, projection, *, _checkpoint_admission=None,
+                 _prepare_checkpoint_admission=False):
         from frontend_api.service import _keys, _hash, Contract
         _keys(config, {'schema', 'deployments', 'prices'} | ({'checkpoint'} if 'checkpoint' in config else set()), 'earnings_history')
         if type(config['schema']) is not int or config['schema'] != 1 or projection.history is None:
@@ -42,7 +88,12 @@ class Earnings:
                 from frontend_api.earnings_checkpoint import Checkpoint
             else:
                 from frontend_api.earnings_checkpoint_v3 import LineageCheckpoint as Checkpoint
-            self.checkpoint = Checkpoint(config['checkpoint'], self)
+            if _checkpoint_admission is not None or _prepare_checkpoint_admission:
+                require(projection.lineage is None, 'Checkpoint admission does not support lineage')
+                self.checkpoint = Checkpoint(config['checkpoint'], self,
+                    _admission=_checkpoint_admission, _prepare_admission=_prepare_checkpoint_admission)
+            else:
+                self.checkpoint = Checkpoint(config['checkpoint'], self)
 
     def history_snapshot(self, p, header, block, lp, royalties, **kwargs):
         """Only earnings uses its explicitly reviewed checkpoint; other reads stay raw."""
@@ -51,7 +102,9 @@ class Earnings:
                 return self.checkpoint.snapshot(p,header,block,lp,royalties,**kwargs)
             require(p is self.p and p.lineage is None, 'Checkpoint lineage is unsupported')
             self.checkpoint.check_anchor(p)
-            kwargs['seed'] = self.checkpoint.seed(history_only=kwargs.get('consumer') is None)
+            kwargs['seed'] = self.checkpoint.seed(history_only=kwargs.get('consumer') is None,
+                **({'consumer':kwargs['consumer']} if getattr(self.checkpoint, '_admission', None) is not None
+                   and kwargs.get('consumer') is not None else {}))
         return p._history_snapshot(header,block,lp,royalties,**kwargs)
 
     def replay_start(self,epochs):
@@ -220,7 +273,7 @@ class Earnings:
         return result
 
     @staticmethod
-    def check_paid(p,model,financial,block,lp,royalties):
+    def check_paid(p,model,financial,block,lp,royalties, *, royalty_context=None):
         """Reconcile earned original currencies to current entitlement plus payouts."""
         claimed={a['asset']:a for a in financial['previously_claimed']['assets']}
         conversions={a['asset']:a for a in financial['royalty_conversions']['assets']}
@@ -237,23 +290,13 @@ class Earnings:
             paid=int(claimed[asset]['royalties_raw'])
             converted=int(conversions.get(asset,{}).get('source_converted_raw','0'))
             credited=int(financial['royalty_conversions']['total_eth_credited_raw']) if asset==ZERO else 0
-            pending=p._uint('royalties','pending(address)',asset,block=block)
-            cohort=model.cohorts[asset]
-            if getattr(p,'royalty_reporting',None) is not None and p.royalty_reporting.schema >= 4:
-                opened=int(p._call(p.contracts['royalties'].address,'royaltiesOpen()',block=block)[0],16)
-                require(opened in (0,1),'Invalid royalty opening state')
-                if not opened:
-                    pending=0
-                elif asset not in model.initial_royalty_allocations:
-                    count=model.royalty_opening[1] if model.royalty_opening is not None else len(model.activation_order)
-                    cohort=set(model.activation_order[:count])
-                    pending+=p._uint('royalties','openingPool(address)',asset,block=block)
-            weight=sum(model.weights[i] for i in cohort)
+            pending,cohort,weight,unit=(_royalty_paid_state(p,model,block,asset) if royalty_context is None else
+                                       royalty_context.get(p,model,block,asset))
             delta=pending*SCALE//weight if weight else 0
             scaled=model.scaled['royalties',asset]
             if royalty_profile(p) == 4:
                 extra=(ticket_amount(pending,weight,model.royalty_cursors[asset],model.ticket_offsets[model.nft_id],
-                       model.weights[model.nft_id],unit=allocation_unit(model.weights[i] for i in cohort))
+                       model.weights[model.nft_id],unit=unit)
                        if model.nft_id in cohort and weight else 0)
             else:
                 extra=(scaled%SCALE+delta*model.weights[model.nft_id])//SCALE if model.nft_id in cohort else 0

@@ -1,0 +1,28 @@
+{
+  "affected_verification_complete": true,
+  "files": {
+    "frontend_api/canonical_cache.py": "875ddd0ece6bae7d19cf2399f970358c956dbe2495d8f0ef97bdbc352de7d2d4",
+    "frontend_api/earnings.py": "bb113785ef5327bde196b15d92d9d7b17ba41575d0b436182190b33e5408a582",
+    "frontend_api/earnings_checkpoint.py": "d207ebf1dd42d5f3a67f7fdf8d7d939def003b6c542d3c40954ace16a998ef2c",
+    "frontend_api/earnings_checkpoint_build.py": "f0ae2f6aca59659cbf30c1e7b264afcb094da195026e923aca1bc656d3adb3a9",
+    "frontend_api/runtime_catalogue.py": "7906ef0861c016fc21a35aaaf25759ba447e4391be3c33c65ea810a991c38f92",
+    "frontend_api/service.py": "7e6245393b2523903bb3af456ecbc6b2590b8ccabb53d53a4d68f40e412c88a6",
+    "frontend_api/wallet_aggregate.py": "8672d0231e38ebead8ceec7a975d726d80081c963356ea7ee4491e2adf3f45cb",
+    "scripts/build-runtime-catalogue.py": "5f39928f29c858e0e42d20848e2931f0b9f74e393e74ffd0d2906f90a45af65c"
+  },
+  "historical_test_suites_rerun": 0,
+  "production_approved": false,
+  "reviewed_properties": [
+    "Same-source exact NFT payment and entitlement assertions retained",
+    "15 internal NFT groups retain three per fixed helper and 24M total",
+    "Offline groups retain one outer BuildBudget and release completed raw caches",
+    "Catalogue exact live code and each expected pin retained; separate offline Keccak check and reviewed SHA admission required",
+    "Catalogue metadata shares unchanged 8MiB cache and per-entry bound, default keeper/pure hash unchanged",
+    "All 86400 history, 120s snapshot and API/transaction/financial limits retained"
+  ],
+  "root_flat_final_methods": 5,
+  "schema": 1,
+  "scope": "New source candidate only; finite focused checks and independent static review, not complete-wallet/provider/adoption qualification",
+  "static_review_complete": true,
+  "verification_record_sha256": "ea0cedc3b6c9c458d04649fe404e11c007320e8a00c48bc5af0a7f80393bf185"
+}

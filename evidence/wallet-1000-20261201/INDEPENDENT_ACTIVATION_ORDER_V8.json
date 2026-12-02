@@ -1,0 +1,19 @@
+{
+  "actual_Vault_event_order": "Activated then SharesAdded in one transaction",
+  "canonical_full1000_cases": 1,
+  "complete": true,
+  "cursor_wrap_also_verified": true,
+  "production_approved": false,
+  "refused_cases": [
+    "early_share",
+    "missing_later_share",
+    "other_tx",
+    "double_activation",
+    "invalid_weight",
+    "zero_share",
+    "noncontiguous_tx"
+  ],
+  "review_source_sha256": "968dfb90103a200f9b4d8dc010e53680a3a3aa9979592e20e6e0269c896660b5",
+  "schema": 1,
+  "scope": "NEW literal event-order controls only; no app suite/contract/RPC execution"
+}

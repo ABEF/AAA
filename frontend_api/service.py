@@ -113,7 +113,11 @@ class Projection:
     """
 
     def __init__(self, config: dict[str, Any], rpc: Rpc | None = None,
-                 clock: Callable[[], float] = time.time):
+                 clock: Callable[[], float] = time.time, *,
+                 _checkpoint_admission=None, _prepare_checkpoint_admission=False):
+        if type(_prepare_checkpoint_admission) is not bool or (
+                _prepare_checkpoint_admission and _checkpoint_admission is not None):
+            raise ValueError('Invalid private checkpoint admission mode')
         expected = {'schema', 'chain_id', 'rpc_urls', 'deployment_block',
                     'deployment_block_hash', 'confirmations', 'max_block_age_seconds', 'contracts', 'assets'}
         if isinstance(config, dict) and 'accounting_version' in config:
@@ -138,6 +142,10 @@ class Projection:
             expected.add('earnings_history')
         if isinstance(config, dict) and 'wallet_read_batch' in config:
             expected.add('wallet_read_batch')
+        if isinstance(config, dict) and 'wallet_summary_batch' in config:
+            expected.add('wallet_summary_batch')
+        if isinstance(config, dict) and 'runtime_catalogue' in config:
+            expected.add('runtime_catalogue')
         _keys(config, expected, 'configuration')
         if type(config['schema']) is not int or config['schema'] != 2:
             raise ValueError('Unsupported frontend API configuration schema')
@@ -148,6 +156,11 @@ class Projection:
         if (type(self.wallet_read_batch) is not int or self.wallet_read_batch not in (0, 1) or
                 self.wallet_read_batch == 1 and (self.accounting_version != 7 or 'earnings_history' not in config)):
             raise ValueError('Wallet read batching requires explicit exact LP and earnings history')
+        self.wallet_summary_batch=config.get('wallet_summary_batch',0)
+        if (type(self.wallet_summary_batch) is not int or self.wallet_summary_batch not in (0,1) or
+                self.wallet_summary_batch==1 and (self.accounting_version!=7 or self.wallet_read_batch!=1 or
+                    'earnings_history' not in config or 'predecessors' in config)):
+            raise ValueError('Complete wallet summary requires explicit original exact7/read1 and earnings history')
         from zzz_ops.execution_price import version as execution_price_version
         self.execution_price_version = execution_price_version(config.get('execution_price_version', 0))
         if self.execution_price_version and self.accounting_version != 7:
@@ -236,6 +249,8 @@ class Projection:
                                    royalties=self.contracts['royalties'].address)
             if self.history.start > self.start:
                 raise ValueError('History must start no later than the deployment anchor')
+        from frontend_api.runtime_catalogue import configured as configured_runtime_catalogue
+        self.runtime_catalogue = configured_runtime_catalogue(config)
         self.identity = hashlib.sha256(json.dumps({k: v for k, v in config.items() if k != 'rpc_urls'},
                                                   sort_keys=True, separators=(',', ':')).encode()).hexdigest()
         self.lineage = None
@@ -243,9 +258,17 @@ class Projection:
             from frontend_api.lineage import Lineage
             self.lineage = Lineage(config['predecessors'], self, config)
         self.earnings_history = None
+        if _checkpoint_admission is not None or _prepare_checkpoint_admission:
+            if (self.accounting_version != 7 or self.wallet_read_batch != 1 or
+                    self.lineage is not None or
+                    not isinstance(config.get('earnings_history'), dict) or
+                    'checkpoint' not in config['earnings_history']):
+                raise ValueError('Checkpoint admission requires original exact7/read1 and a reviewed checkpoint')
         if 'earnings_history' in config:
             from frontend_api.earnings import Earnings
-            self.earnings_history = Earnings(config['earnings_history'], self)
+            self.earnings_history = Earnings(config['earnings_history'], self,
+                _checkpoint_admission=_checkpoint_admission,
+                _prepare_checkpoint_admission=_prepare_checkpoint_admission)
 
     def _header(self, tag: str) -> dict[str, Any]:
         raw = self.rpc.call('eth_getBlockByNumber', [tag, False])
@@ -456,6 +479,9 @@ class Projection:
             result['wallet_view_profile'] = 2 if self.wallet_read_batch == 1 else 1
             if self.history is not None:
                 result['fixed_block_nft_view_profile'] = 1
+            from frontend_api.portfolio import complete_engine
+            if complete_engine(self) is not None:
+                result['complete_wallet_summary_profile']=1
         return result
 
     def _admitted(self, block: dict[str, Any], *, asset_health=None,
@@ -781,6 +807,11 @@ class Projection:
     def wallet_summary(self, wallet_address, block_number, offset=0):
         from frontend_api.portfolio import read
         return read(self, wallet_address, block_number, offset)
+
+    @bounded_request
+    def wallet_summary_all(self,wallet_address,block_number):
+        from frontend_api.portfolio import read_all
+        return read_all(self,wallet_address,block_number)
 
     @bounded_request
     def wallet_earnings(self, wallet_address, block_number, offset=0):

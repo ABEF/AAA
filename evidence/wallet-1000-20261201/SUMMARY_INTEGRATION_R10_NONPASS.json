@@ -1,0 +1,84 @@
+{
+  "actual_utc": "2026-12-02T17:15:56.649920+00:00",
+  "complete": false,
+  "elapsed_seconds": 97.98355810000066,
+  "errors": 1,
+  "failures": 2,
+  "log_sha256": "2440114b7d09917048853328f64736b6722c274336a9e094c6cad9e3b4c0bfa0",
+  "methods": [
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_actual_nginx_template_allows_only_the_exact_summary_route_and_get",
+      "status": "PASS"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_bad_flags_incompatible_profiles_missing_cp_and_no_raw_fallback",
+      "status": "PASS"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_custody_denominator_and_physical_cache_span_all_1000_groups",
+      "status": "PASS"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_false_lp_values_bad_bool_and_malformed_abi_fail_as_expected",
+      "status": "PASS"
+    },
+    {
+      "kind": "KeyError",
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_flag_preparation_build_matching_checkpoint_and_native_suffix_rights",
+      "status": "ERROR"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_four_bucket_active_parked_exited_and_dormant_states_use_actual_views",
+      "status": "PASS"
+    },
+    {
+      "kind": "AssertionError",
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_full1000_last_group_identity_and_custody_corruption_refuse",
+      "status": "FAIL"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_lp_and_native_unavailability_are_independent_without_skipping_later_getters",
+      "status": "PASS"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_malformed_mint_count_and_same_checkpoint_different_flag_are_refused",
+      "status": "PASS"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_old_sixteen_wire_and_helper_remain_separate_and_unsupported_route_is_sanitized",
+      "status": "PASS"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_prior_outages_cannot_hide_final_dormant_native_or_lp_contradictions",
+      "status": "PASS"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_reorg_expiry_budget_corrupt_checkpoint_and_failed_seed_stay_closed",
+      "status": "PASS"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_sizes_and_actual_per_nft_floor_totals_use_one_complete_inventory",
+      "status": "PASS"
+    }
+  ],
+  "schema": 1,
+  "scope": "NEW summary integration only: injected fixed typed getter/parser/cache/actual custody; physical AMM geometry isolated; real SQLite checkpoint/suffix subset. Not normal F6/provider/gas/120s qualification.",
+  "skipped": 0,
+  "source_sha256": {
+    "config/nginx/popl-api-locations.conf": "d815ab1f8da309f03c95a9c80797916fae3576ecaf1d9fd44814147f7ab6454e",
+    "frontend_api/earnings_checkpoint.py": "d99beb126d9bd97b502aa7c31631d6ec98f6ae9cb21f6672c5919b6faca000d9",
+    "frontend_api/portfolio.py": "54325c976306367d8be404bc11aa7d15650fb05e8e3bbf62de4a58e4531889fc",
+    "frontend_api/read_batch/WalletSummaryBatch.json": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+    "frontend_api/read_batch/WalletSummaryBatch.sol": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22",
+    "frontend_api/server.py": "71544fa60d15b4a454b282e74096646dc10c956e76a3411fce2cc64eb1ded38d",
+    "frontend_api/service.py": "054fe15fd7c1f681691bf887d025895fbc0ca3fc923ef45862207616aa473d3f",
+    "frontend_api/summary_batch.py": "22380f82d9fecabeb155d5c643151f042bb636085b3e4d7be651def9dafd280d",
+    "frontend_api/worker.py": "c79c26d6c3a9392e8434c60668c5f2a8b6a4bf030e43d2c4dcc4c92bccaaedc3",
+    "scripts/build-wallet-summary-batch.py": "471484cdac4c29b743a2cdc1fed1a1b61cff63451259382880639cf0a3508b29",
+    "tests_python/test_wallet_summary_all.py": "154377531a21ca2758c705f49882c2f5f7b150a3bcbfda09c1ff6f0f853396fd"
+  },
+  "source_unchanged": true,
+  "tests_run": 13,
+  "unchanged_suites_rerun": false,
+  "unique_new_methods": 13
+}

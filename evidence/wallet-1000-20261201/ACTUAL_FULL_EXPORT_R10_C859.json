@@ -1,0 +1,73 @@
+{
+  "complete": true,
+  "coverage": "Wallet66-currency\u00d72period vectors and eightcard66-currency\u00d72period vectors from actual verified lossless capture.",
+  "descriptor_mapping": "Sanitized index/decimals/descriptor SHA; operating addresses omitted.",
+  "existing_environment_adoption": false,
+  "exports": {
+    "cards-a": {
+      "RPC_calls": 0,
+      "exit_code": 0,
+      "public_source_bytes": 14713,
+      "public_source_sha256": "4dcfbeb695485bcf798f8b2fdd229220bb904190149f3718acd62346e0cfdf32",
+      "raw_operational_data_uploaded": false,
+      "remote_files_written": 0,
+      "schema": 1,
+      "section": "cards-a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "74e29d7990c434da9bb9f969dc51d866e75a7b63c481f970934d99d5f5fc1a04"
+    },
+    "cards-b": {
+      "RPC_calls": 0,
+      "exit_code": 0,
+      "public_source_bytes": 14713,
+      "public_source_sha256": "4dcfbeb695485bcf798f8b2fdd229220bb904190149f3718acd62346e0cfdf32",
+      "raw_operational_data_uploaded": false,
+      "remote_files_written": 0,
+      "schema": 1,
+      "section": "cards-b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f86a92bd4dc89b2da2d50cfaf8ee8df02e3e4249027d2262645b8be60fc704da"
+    },
+    "summary": {
+      "RPC_calls": 0,
+      "exit_code": 0,
+      "public_source_bytes": 14713,
+      "public_source_sha256": "4dcfbeb695485bcf798f8b2fdd229220bb904190149f3718acd62346e0cfdf32",
+      "raw_operational_data_uploaded": false,
+      "remote_files_written": 0,
+      "schema": 1,
+      "section": "summary",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "91acb56ffefa8cfbaab859e883c137a3564762915d1edea57b3149b51558c1bf"
+    }
+  },
+  "files": {
+    "ACTUAL_FULL_CARD_VECTORS_R10_C859_1.json": {
+      "bytes": 19214,
+      "sha256": "74e29d7990c434da9bb9f969dc51d866e75a7b63c481f970934d99d5f5fc1a04"
+    },
+    "ACTUAL_FULL_CARD_VECTORS_R10_C859_2.json": {
+      "bytes": 19281,
+      "sha256": "f86a92bd4dc89b2da2d50cfaf8ee8df02e3e4249027d2262645b8be60fc704da"
+    },
+    "ACTUAL_FULL_WALLET_R10_C859.json": {
+      "bytes": 27725,
+      "sha256": "91acb56ffefa8cfbaab859e883c137a3564762915d1edea57b3149b51558c1bf"
+    }
+  },
+  "kind": "sanitized_actual_R10_C859_full35_qualification_exports",
+  "old_source_specific_failures_preserved": true,
+  "preservation_evidence_scope": "All five owned C859 units PID0 before/after export; exact source and evidence pins checked; no RPC or remote write. This is not a forensic snapshot of the entire host.",
+  "public_transactions": 0,
+  "raw_DTO_parts_operating_configuration_or_runtime_bodies_published": false,
+  "raw_unit_columns": [
+    "descriptor_index",
+    "lp_individual_raw",
+    "lp_collective_raw",
+    "royalties_raw"
+  ],
+  "schema": 1,
+  "scope": "Stopped isolated single-owner controlled F6 lab; actual full35GET+finalproof120 qualification, not production approval.",
+  "unchanged_tests_rerun": false,
+  "verification_sources_manifest_sha256": "58a5b3003796721a3470050b53df2d44204c265ca68549bacf49bf1263d7fa73"
+}

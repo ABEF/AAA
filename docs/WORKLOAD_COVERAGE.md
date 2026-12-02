@@ -16,10 +16,10 @@ changed behavior or genuinely missing partitions.
 - 1,056 implemented project Solidity definitions and29 modifiers from the
   authenticated compiler AST;511 bodyless declarations remain separately labelled.
 - Eight internal-only objects are included, beyond the public ABI catalogue.
-- 193 production Python files and2,174 named lexical definitions, including nested
-  helpers, are in the [current source-bound inventory](../evidence/wallet-moving-head-20261127/FUNCTION_INVENTORY.json).
-  The separate [anonymous-code inventory](../evidence/wallet-moving-head-20261127/ANONYMOUS_CODE_INVENTORY.json)
-  records282 Python lambdas. Earlier anonymous inventories remain historical.
+- 198 production Python files and2,241 named lexical definitions, including nested
+  helpers, are in the [current source-bound inventory](../evidence/wallet-1000-20261201/FUNCTION_INVENTORY_R10.json).
+  The separate [anonymous-code inventory](../evidence/wallet-1000-20261201/ANONYMOUS_CODE_INVENTORY_R10.json)
+  records283 Python lambdas. Earlier anonymous inventories remain historical.
   Inventory does not establish execution coverage.
 
 The [historical published website scope](../reports/whole-workload-review-20261119/WEBSITE_SOURCE_SCOPE.json)
@@ -40,7 +40,7 @@ running application modules, tests, RPC or signing. Preserve the unrelated dirty
 fork runner: its published HEAD blob is inventoried instead of adopting it.
 
 ```text
-python scripts/build-workload-inventory.py --check evidence/wallet-moving-head-20261127/FUNCTION_INVENTORY.json
+python scripts/build-workload-inventory.py --check evidence/wallet-1000-20261201/FUNCTION_INVENTORY_R10.json
 ```
 
 Future F6 source/reference changes require reviewed trusted-pin/plan updates and
@@ -68,16 +68,16 @@ retain the old evidence. No automatic approval or deployment follows.
 | canonical | 10 scenario classes; exact contract/source membership and cases in the plan. |
 | internal math | 6 scenario classes; exact contract/source membership and cases in the plan. |
 | shared types interfaces | 4 scenario classes; exact contract/source membership and cases in the plan. |
-| read wallet portfolio | 6 scenario classes; exact contract/source membership and cases in the plan. |
+| read wallet portfolio | 9 scenario classes; exact contract/source membership and cases in the plan. |
 | unsigned preparation | 6 scenario classes; exact contract/source membership and cases in the plan. |
 | history indexer | 6 scenario classes; exact contract/source membership and cases in the plan. |
-| keeper scheduler | 7 scenario classes; exact contract/source membership and cases in the plan. |
+| keeper scheduler | 24 scenario classes; exact contract/source membership and cases in the plan. |
 | http workers | 6 scenario classes; exact contract/source membership and cases in the plan. |
 | website wallet | 8 scenario classes; exact contract/source membership and cases in the plan. |
 | release operations | 6 scenario classes; exact contract/source membership and cases in the plan. |
 
-These187 top-level classes are expanded by21 service subfamilies with85 finer
-partitions. They are not272 executed tests. Cross relevant operations with:
+These207 top-level classes are expanded by21 service subfamilies with105 finer
+partitions. These are obligations, not312 executed tests. Cross relevant operations with:
 
 - All caller roles, unauthorized callers and changing authority/ownership.
 - Bootstrap, sealed/paused, pool flags, active/parked, terminal and canonical phases.

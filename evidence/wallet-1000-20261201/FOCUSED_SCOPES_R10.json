@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "source_scoped_NEW_method_outcomes_not_universal_coverage",
+  "backend": {
+    "unique_passed": 13,
+    "recorded_executions": 15,
+    "first11_passes_not_rerun": true,
+    "first_method_outcomes": {
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_actual_nginx_template_allows_only_the_exact_summary_route_and_get": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_bad_flags_incompatible_profiles_missing_cp_and_no_raw_fallback": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_custody_denominator_and_physical_cache_span_all_1000_groups": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_false_lp_values_bad_bool_and_malformed_abi_fail_as_expected": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_flag_preparation_build_matching_checkpoint_and_native_suffix_rights": "ERROR",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_four_bucket_active_parked_exited_and_dormant_states_use_actual_views": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_full1000_last_group_identity_and_custody_corruption_refuse": "FAIL",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_lp_and_native_unavailability_are_independent_without_skipping_later_getters": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_malformed_mint_count_and_same_checkpoint_different_flag_are_refused": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_old_sixteen_wire_and_helper_remain_separate_and_unsupported_route_is_sanitized": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_prior_outages_cannot_hide_final_dormant_native_or_lp_contradictions": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_reorg_expiry_budget_corrupt_checkpoint_and_failed_seed_stay_closed": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_sizes_and_actual_per_nft_floor_totals_use_one_complete_inventory": "PASS"
+    },
+    "failed_only_corrected_outcomes": {
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_flag_preparation_build_matching_checkpoint_and_native_suffix_rights": "PASS",
+      "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_full1000_last_group_identity_and_custody_corruption_refuse": "PASS"
+    },
+    "scope": "Injected parser/cache/portfolio/custody and small real SQLite/checkpoint/suffix; physical AMM geometry mocked there"
+  },
+  "helper_protocol": {
+    "unique_passed": 9,
+    "recorded_executions": 14,
+    "first4_passes_not_rerun": true,
+    "first_method_outcomes": {
+      "test_new_account_groups_release_success_and_failure_entries_under_one_budget": "ERROR",
+      "test_new_all_ten_exact_getters_feed_ordinary_projection_decoders": "ERROR",
+      "test_new_artifact_and_all_resource_caps_are_explicit_and_separate": "ok",
+      "test_new_every_failed_getter_is_remembered_without_retry_or_cross_metric_zero": "ERROR",
+      "test_new_failed_ordinal_forbids_fabricated_dependent_row": "ok",
+      "test_new_fifteen_accounts_and_last_tail_split_without_extra_prefetch": "ERROR",
+      "test_new_inconsistent_or_noncanonical_ordinary_values_still_refuse": "ERROR",
+      "test_new_inputs_fail_before_rpc_and_scope_or_total_budget_is_never_replaced": "ok",
+      "test_new_malformed_envelopes_statuses_or_last_getter_commit_no_partial_answers": "ok"
+    },
+    "failed_only_corrected_methods": [
+      "test_new_account_groups_release_success_and_failure_entries_under_one_budget",
+      "test_new_all_ten_exact_getters_feed_ordinary_projection_decoders",
+      "test_new_every_failed_getter_is_remembered_without_retry_or_cross_metric_zero",
+      "test_new_fifteen_accounts_and_last_tail_split_without_extra_prefetch",
+      "test_new_inconsistent_or_noncanonical_ordinary_values_still_refuse"
+    ]
+  },
+  "helper_EVM": {
+    "unique_passed": 3,
+    "recorded_executions": 7,
+    "first_positive_pass_not_rerun": true,
+    "prior001_method_execution_and_outcome": "unknown; preserved incomplete capture",
+    "progress": [
+      {
+        "attempt": 2,
+        "raw_progress_sha256": "d9d6a2392a0760e71283e397e6b7b3e10a8fda98873ee7685ada3066ffc7634e",
+        "method_outcomes": {
+          "tests_python.test_summary_batch_evm.WalletSummaryBatchEVMTests.test_new_actual_all_ten_getters_and_child_gas_caps_are_correct_without_state": "passed",
+          "tests_python.test_summary_batch_evm.WalletSummaryBatchEVMTests.test_new_actual_constructor_refuses_bad_modules_ids_or_nonzero_value": "error",
+          "tests_python.test_summary_batch_evm.WalletSummaryBatchEVMTests.test_new_actual_static_write_and_oversized_return_fail_without_partial_or_mutable_result": "error"
+        }
+      },
+      {
+        "attempt": 3,
+        "raw_progress_sha256": "737e38514a60665517f77a4cc9d3e94c2384a91cc9d12e982788e00ddeb4ea5b",
+        "method_outcomes": {
+          "tests_python.test_summary_batch_evm.WalletSummaryBatchEVMTests.test_new_actual_constructor_refuses_bad_modules_ids_or_nonzero_value": "error",
+          "tests_python.test_summary_batch_evm.WalletSummaryBatchEVMTests.test_new_actual_static_write_and_oversized_return_fail_without_partial_or_mutable_result": "error"
+        }
+      },
+      {
+        "attempt": 4,
+        "raw_progress_sha256": "87614ea0cca0008afe788a8ce40a46575c4f54f606e8cf6e5c77462c6a483e49",
+        "method_outcomes": {
+          "tests_python.test_summary_batch_evm.WalletSummaryBatchEVMTests.test_new_actual_constructor_refuses_bad_modules_ids_or_nonzero_value": "passed",
+          "tests_python.test_summary_batch_evm.WalletSummaryBatchEVMTests.test_new_actual_static_write_and_oversized_return_fail_without_partial_or_mutable_result": "passed"
+        }
+      }
+    ],
+    "scope": "New tiny fixture on owned ephemeral local node; nested CREATE negative carrier; original failing top-level creation RPC availability unqualified"
+  },
+  "frontend": {
+    "unique_passed": 9,
+    "recorded_executions": 9,
+    "scope": "Synthetic Source10 capability/wire/unit controls; actual provider/HTTP/120s excluded"
+  },
+  "unique_NEW_methods_with_scoped_passes": 34,
+  "known_recorded_method_executions": 45,
+  "additional_uncaptured_prior_EVM001_executions": "unknown, not counted as zero",
+  "old_unchanged_suites_rerun": false,
+  "full1000_F6_120s_or_provider_acceptance_from_these_checks": false
+}

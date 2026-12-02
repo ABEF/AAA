@@ -1,0 +1,33 @@
+{
+  "actual_capture_UTC": "2026-12-02T15:46:28.169347+00:00",
+  "all_globals_exact_LP_phase_and_zero_rows_preserved": true,
+  "codec_claims_no_authentication": true,
+  "complete": true,
+  "elapsed_seconds": 0.006,
+  "existing_prefix_missing_account_refuses": true,
+  "late_prefix_absent_NFT_and_currency_supported": true,
+  "method_AST_SHA256": {
+    "test_account_currency_selection_retains_all_globals_and_full_lp_state": "e9831c54414e716226ca86ec129b917107feaded7f4dd880a4c28ba85616875d",
+    "test_codec_is_not_authentication_of_economic_state_or_an_artifact_hash": "43867ad38f80de611cf6081cbbde31ccaf9f6661f46756038f83dedbbb0c2cb2",
+    "test_existing_node_depth_bounds_apply_without_a_new_budget": "c9d4563b1ab20ca8ac6c3c1befce442690f54c54dbf6f1f853e9d5da14a3b8ec",
+    "test_freeze_and_thaw_obey_cancellation_and_the_existing_outer_deadline": "78788b1879bed97c4d654e3bf95ff695cfa2c14484a620eac8b260d731cf964e",
+    "test_history_only_is_full_independent_history_without_financial_fields": "52f8215948ee32beb4cfac2ae91e3aaaded636925b19d2bc8b68f02dc1606a72",
+    "test_input_and_two_materialisations_share_no_mutable_container": "0344aa694326b3bfa482f949003bfde26bacf8d4a38527d925e8f605626c03b8",
+    "test_none_means_all_but_empty_selection_and_empty_assets_mean_none": "60a574160bd1d9754b399c08050e3d17626b743680f5f894e8c2f826f7e01d08",
+    "test_roundtrip_preserves_builtin_types_wide_phase_and_zero_rows": "68ece03207b632bff3719a7a88f5f7d7e971f683195606e4d56cae463a548baf",
+    "test_selection_rejects_missing_prefix_accounts_and_invalid_selector_shapes": "cf09563e0d5d4216e1dc4365ab0c8323a7cf9a90c37c4d3a2597c15ded43801e",
+    "test_suffix_only_new_nft_and_new_currency_have_no_invented_prefix_income": "8d4e547d15c0c59c9a24ba322527cc1183defcc5e85e64eef138d5580e399d6d",
+    "test_unsupported_classes_scalars_and_malformed_immutable_grammar_refuse": "77a58ff4ba83dd94be7e966d349228fd76eb8edc2c6964365c1779385ee4a84c"
+  },
+  "methods_passed": 11,
+  "no_mutable_aliases": true,
+  "no_new_budget_or_RPC": true,
+  "public_transactions_or_service_adoption": false,
+  "schema": 1,
+  "scope": "NEW pure closed-builtin codec methods only, no semantic admission/provider/full-journey acceptance",
+  "source_files": {
+    "frontend_api/checkpoint_admission.py": "fdcd7b5a99f36a60f2f6fc46f6db52704a38c9ef5c49c0dea0945fe9a21b3532",
+    "tests_python/test_checkpoint_admission_codec.py": "0a99482c5861d48c92f5da180f0ec294c5d5500f493db577c749b673c1aac3ef"
+  },
+  "unchanged_test_methods_rerun": false
+}

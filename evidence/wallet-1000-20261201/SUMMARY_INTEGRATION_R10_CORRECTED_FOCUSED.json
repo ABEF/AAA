@@ -1,0 +1,44 @@
+{
+  "actual_utc": "2026-12-02T17:19:27.899778+00:00",
+  "complete": true,
+  "elapsed_seconds": 67.58934840000074,
+  "errors": 0,
+  "failures": 0,
+  "log_sha256": "a330764c9678e7da78acbb720f87e6d7608b241402890d69409df21954866589",
+  "methods": [
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_flag_preparation_build_matching_checkpoint_and_native_suffix_rights",
+      "status": "PASS"
+    },
+    {
+      "method": "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_full1000_last_group_identity_and_custody_corruption_refuse",
+      "status": "PASS"
+    }
+  ],
+  "prior_nonpass_sha256": "daca29304f5232ac371a33fa34cb1909a7fd2df223f95e2930d3fabad002935d",
+  "prior_passed_methods_not_rerun": 11,
+  "production_qualification": false,
+  "schema": 1,
+  "scope": "ONLY two failed NEW methods after explicit fixture getter witnesses; product source unchanged. No old suites or eleven passed methods rerun.",
+  "selected_methods": [
+    "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_flag_preparation_build_matching_checkpoint_and_native_suffix_rights",
+    "tests_python.test_wallet_summary_all.CompleteWalletSummaryTests.test_new_full1000_last_group_identity_and_custody_corruption_refuse"
+  ],
+  "skipped": 0,
+  "source_sha256": {
+    "config/nginx/popl-api-locations.conf": "d815ab1f8da309f03c95a9c80797916fae3576ecaf1d9fd44814147f7ab6454e",
+    "frontend_api/earnings_checkpoint.py": "d99beb126d9bd97b502aa7c31631d6ec98f6ae9cb21f6672c5919b6faca000d9",
+    "frontend_api/portfolio.py": "54325c976306367d8be404bc11aa7d15650fb05e8e3bbf62de4a58e4531889fc",
+    "frontend_api/read_batch/WalletSummaryBatch.json": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+    "frontend_api/read_batch/WalletSummaryBatch.sol": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22",
+    "frontend_api/server.py": "71544fa60d15b4a454b282e74096646dc10c956e76a3411fce2cc64eb1ded38d",
+    "frontend_api/service.py": "054fe15fd7c1f681691bf887d025895fbc0ca3fc923ef45862207616aa473d3f",
+    "frontend_api/summary_batch.py": "22380f82d9fecabeb155d5c643151f042bb636085b3e4d7be651def9dafd280d",
+    "frontend_api/worker.py": "c79c26d6c3a9392e8434c60668c5f2a8b6a4bf030e43d2c4dcc4c92bccaaedc3",
+    "scripts/build-wallet-summary-batch.py": "471484cdac4c29b743a2cdc1fed1a1b61cff63451259382880639cf0a3508b29",
+    "tests_python/test_wallet_summary_all.py": "6a0b8fa27e1758ea41e30d50680ee550fd37572a39aa36482ad029dd2b66dd99"
+  },
+  "source_unchanged": true,
+  "tests_run": 2,
+  "unchanged_suites_rerun": false
+}

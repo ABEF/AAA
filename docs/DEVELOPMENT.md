@@ -29,6 +29,21 @@ published dependency. The full verifier checks HEAD first. This is a static
 repository-import check; dynamic imports, dependencies and runtime behavior still
 need their own checks. An unstaged working file does not repair a failing commit.
 
+For optional exact7/read1 wallet optimisation, package the matching
+`frontend_api/runtime_catalogue.py` and `scripts/build-runtime-catalogue.py`
+with the cache, service and checkpoint sources. The offline producer/checker
+must recompute actual Ethereum Keccak against reviewed configuration pins;
+a caller-selected file checksum or a successful generation is not source
+admission. The catalogue index and binary sidecars travel together. Its
+configuration/source identity requires a NEW independently reviewed checkpoint.
+Do not relabel old artifacts, journals or runtime packages. See the
+[operator procedure](OPERATOR_MANUAL.md#optional-reviewed-exact-runtime-catalogue)
+and [grouped checkpoint construction](EARNINGS_CHECKPOINTS.md#opt-in-bounded-canonical-reads-during-construction).
+Omitted configuration keeps ordinary hashing and keeper behaviour. No new
+financial cache, dependency or larger request/retention limit is introduced.
+Current maximum/provider/eight-card acceptance still needs its own complete
+source-scoped evidence; focused component tests do not establish that result.
+
 Package-local function/class/comprehension bindings do not count as initializer
 exports in that check. It remains syntactic, with dynamic exports/control flow
 outside runtime assurance. The narrow source consistency check now requires all

@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "kind": "CWR07_source_scoped_qualification_index",
+  "reviewed": "2026-12-02",
+  "AAA_source_baseline": "4bd22419fa89a330492eb0a8dd0047fa9014200c",
+  "website_source_baseline": "a0a4a4e0882ad7a18e38ae400f1f4feafadb295b",
+  "website_read_source_commit": "f4e5dcb",
+  "current_outcome": {
+    "status": "PASS_FINITE_ISOLATED_MAXIMUM_VIEW",
+    "reader_generation": "R10",
+    "source_generation_sha256": "b00db552d176b0e91401bafddb95e3f7f13d4f4c6c562d02cc5b6c7cd7eac540",
+    "actual_full_result_sha256": "f0a9414d79755123cbdeafae651e44d5c568b4113bd65e6378cfb95de26e3b05",
+    "NFTs": 1000,
+    "financial_descriptors": 66,
+    "eight_cards": 8,
+    "full_history_seconds": 86400,
+    "successful_GETs": 35,
+    "elapsed_seconds": 98.23008767900001,
+    "final_snapshot_age_seconds": 102.712,
+    "snapshot_limit_seconds": 120,
+    "final_age_margin_seconds": 17.288,
+    "client_and_independent_RPC_calls": 1181,
+    "RPC_count_is_not_backend_provider_total": true,
+    "all_final_independent_raw_canonical_capture_proofs_inside_time_limit": true,
+    "details": "ACTUAL_FULL_WALLET_R10_C859.json",
+    "full_original_unit_vectors": [
+      "ACTUAL_FULL_WALLET_R10_C859.json",
+      "ACTUAL_FULL_CARD_VECTORS_R10_C859_1.json",
+      "ACTUAL_FULL_CARD_VECTORS_R10_C859_2.json"
+    ]
+  },
+  "implemented_improvements": [
+    "Bounded15-ID proof groups, exact same-identity duplicate-prefetch elimination and request-local royalty arithmetic.",
+    "Reviewed static runtime catalogue keeps each live code reply and expected-pin comparison; no financial cache.",
+    "Default-off eager immutable checkpoint admission with fresh killable workers and independently restored history/state.",
+    "Default-off complete-wallet summary keeps actual per-NFT ownership/ordinal/status/custody/share/value/native-claim proofs.",
+    "Source10 explicit summary selector reduces63 ownership pages to1, preserving17 earnings slices and eight fixed-block card/history pairs.",
+    "Fixed prefixed ingress source template and bounded exact-port/PID/inode lab readiness; no live adoption."
+  ],
+  "reused_completed_work": {
+    "C855": "R10 catalogue/checkpoint153.349416s/11676logical/23349POST; exact original bytes retained.",
+    "C856": "Corrected NEW independent1000-NFT reviewer and checkpoint binding.",
+    "C857": "Successful fresh-head serving/manifest preparation; original404 retained.",
+    "C858": "Passed5GET/11.303710985s/300client-and-independentRPC; authenticated102.258015344s historical forecast only.",
+    "C859": "Fresh real-UTC canonical head/indexer catch-up, actual full35GET and final independent proofs; no completed phase reruns."
+  },
+  "focused_verification": {
+    "R10_unique_new_product_methods": 34,
+    "reviewer_unique_new_methods": 2,
+    "scope_record": "FOCUSED_SCOPES_R10.json",
+    "earlier_V7_V8_R9_scopes_remain_distinct": true,
+    "unknown_or_incomplete_captures_not_assumed_zero": true
+  },
+  "preserved_limits": {
+    "API_seconds": 25,
+    "API_logical_reads": 1024,
+    "API_POSTs": 2048,
+    "API_bytes": 1048576,
+    "canonical_entry_bytes": 65536,
+    "canonical_total_bytes": 8388608,
+    "helper_NFTs": 3,
+    "helper_call_gas": 24000000,
+    "inner_LP_component_gas": 500000,
+    "full_history_seconds": 86400,
+    "view_seconds": 120,
+    "holder_gas_financial_ownership_and_economic_rights_unchanged": true,
+    "old_profile_defaults_and_Anvil_only_signing_unchanged": true
+  },
+  "original_failures_retained": [
+    "V7 initial8MiB prefetch refusal and unexecuted over-budget full journey.",
+    "V8 unready listener502 and independent wrapper/ABI diagnostic refusals.",
+    "R9 Windows transport fixture and early-cancellation uncertainty; serial IPC is not four-way load.",
+    "R10 helper/backend fixture errors, EVM timeouts and unknown early capture; only failed affected methods repeated.",
+    "C855 private reviewer identity omission; C856 stale restored head before HTTP.",
+    "C857 exact API-prefix404 before financial routes.",
+    "C858 global Linux socket metadata exceeded old bound before full HTTP; original micro remains a pass, not a full journey."
+  ],
+  "qualification_limits": [
+    "One real owner/normal F6 one-main fixture; controlled feeds, randomness, synthetic depth and explicit simulated historical chronology.",
+    "One-confirmation lab canonicality is not production finality or independent market qualification.",
+    "Not real-provider latency/quotas/archive/failover/complete-fee acceptance.",
+    "Not four concurrent worst-case requests, sustained memory/load, mixed-owner/rarity, residual or maximum-lineage composition.",
+    "No existing site/service/configuration/checkpoint/journal/signer adoption; no public signing, transactions, deployment or sealing."
+  ],
+  "privacy": {
+    "raw_configuration_DB_checkpoint_state_DTO_parts_runtime_bodies_credentials_or_signer_data": false,
+    "safe_original_unit_vectors_use_descriptor_index_decimal_and_hash_instead_of_addresses": true
+  },
+  "source_inventory_is_not_execution_coverage": true,
+  "consumer_capture_1MiB_limit_is_not_a_source_inventory_file_size_limit": true,
+  "production_approved": false,
+  "files": {
+    "ACTUAL_ADMISSION_IPC_AND_NAV_R9.json": {
+      "bytes": 45846,
+      "sha256": "f8a09ebabfcc544e8d1f338226755a46e509c4c9850e19be29eec4f5114323b9"
+    },
+    "ACTUAL_AGGREGATE_V7_REFUSAL.json": {
+      "bytes": 2124,
+      "sha256": "7ed23e595bede236ce7aebe4d1dd701f37432b30d59805fb16e1e6303648f03d"
+    },
+    "ACTUAL_CONSUMER_V7_NONPASS.json": {
+      "bytes": 3124,
+      "sha256": "0a73a25e0a0667bee77571df4c66c8dcf2f5e22421c2ff02851fa99994bcd955"
+    },
+    "ACTUAL_FIVE_GETS_R10_AND_READINESS_REFUSAL.json": {
+      "bytes": 13630,
+      "sha256": "b7717c66b85e49cd187bb523a534e3f272132dda7dbf7500b90a184e0f75115d"
+    },
+    "ACTUAL_FIVE_GETS_V8_AND_PROOF_NONPASS.json": {
+      "bytes": 3875,
+      "sha256": "7ff7c1771b5f4a7c564d7a9477ac6c6d5d529749a6e31d109d834f6bfa0bc756"
+    },
+    "ACTUAL_FULL_CARD_VECTORS_R10_C859_1.json": {
+      "bytes": 19214,
+      "sha256": "74e29d7990c434da9bb9f969dc51d866e75a7b63c481f970934d99d5f5fc1a04"
+    },
+    "ACTUAL_FULL_CARD_VECTORS_R10_C859_2.json": {
+      "bytes": 19281,
+      "sha256": "f86a92bd4dc89b2da2d50cfaf8ee8df02e3e4249027d2262645b8be60fc704da"
+    },
+    "ACTUAL_FULL_EXPORT_R10_C859.json": {
+      "bytes": 3188,
+      "sha256": "e71e41beb03992a6f70ada8fda8d930e9af827866862973025aa9ee9feb63f32"
+    },
+    "ACTUAL_FULL_WALLET_R10_C859.json": {
+      "bytes": 27725,
+      "sha256": "91acb56ffefa8cfbaab859e883c137a3564762915d1edea57b3149b51558c1bf"
+    },
+    "ACTUAL_MAXIMUM_OFFLINE_V7.json": {
+      "bytes": 23834,
+      "sha256": "63cc6c2115d9c3f89aad9ec511e0f9aeee73c6b5665f804b864cbec46774ed38"
+    },
+    "ACTUAL_MAXIMUM_OFFLINE_V8_AND_GATEWAY_NONPASS.json": {
+      "bytes": 24098,
+      "sha256": "019dfb2585cab5058a59771c11c43048938d1f21d3bf1b943ff7b2bf90eda8a0"
+    },
+    "ACTUAL_OFFLINE_R10_AND_PRESERVED_REFUSALS.json": {
+      "bytes": 19092,
+      "sha256": "d18534bd5541fdbb954713c19d7889a087d167f08d0a8c5b69b4be398814d3b3"
+    },
+    "ACTUAL_OFFLINE_R9_AND_STOPPED_METADATA.json": {
+      "bytes": 23113,
+      "sha256": "e6639c2ecc9843dc31631464dd303e244a73f0598c872c2f559398cb474d855a"
+    },
+    "ADMISSION_INTEGRATION_R9_FOCUSED.json": {
+      "bytes": 3072,
+      "sha256": "47446a9150bfced2bff619d3e33ebcc7ba26d06dc56865568aa1b851b56f69e9"
+    },
+    "ADMISSION_TRANSPORT_R9_CORRECTED_FOCUSED.json": {
+      "bytes": 2493,
+      "sha256": "4e047454e8593b4d4e2671c089f5a833182d35ac7ce8b957a5f5ea53c006203c"
+    },
+    "ADMISSION_TRANSPORT_R9_NONPASS.json": {
+      "bytes": 2784,
+      "sha256": "9676b5a9003836301bd136b940990f8eba33a5e040f67b7b3be6a6a437796900"
+    },
+    "ANONYMOUS_CODE_INVENTORY.json": {
+      "bytes": 34599,
+      "sha256": "19ea460b845f341b497daf76be824cdbf9083e34f83e270c97886973c64134a2"
+    },
+    "ANONYMOUS_CODE_INVENTORY_R10.json": {
+      "bytes": 33273,
+      "sha256": "b66e1bd415465585f33edef0300e7391076d3057caf1b76964748b1878059aed"
+    },
+    "ANONYMOUS_CODE_INVENTORY_R9.json": {
+      "bytes": 32999,
+      "sha256": "647268ce48f66a2228ae13f1ab309017addc3716560c971f8ea274791733ecde"
+    },
+    "ANONYMOUS_CODE_INVENTORY_V8.json": {
+      "bytes": 34604,
+      "sha256": "a7858173c0b2f5eef9533e5806747bcb1fd373381947d0527cd23db8d423211a"
+    },
+    "CHECKPOINT_CODEC_R9_FOCUSED.json": {
+      "bytes": 2532,
+      "sha256": "91b227b53fb2dceedd2dafe4df3a0e4214078b70de10416cd173ca69278ed205"
+    },
+    "DOCUMENTATION_PUBLICATION_CHECKS_R10.json": {
+      "bytes": 1057,
+      "sha256": "b92616913ea2b66182dc31f48829422a7f031f194e9066b63d7f97040c1a93ba"
+    },
+    "FINAL_R10_SOURCE_REVIEW.json": {
+      "bytes": 6323,
+      "sha256": "634d8aef21a2e0b55a4e45b791034857269a10512b06e95d96cfe86ffe029413"
+    },
+    "FLAT_CAPTURE_SOURCE_V7.json": {
+      "bytes": 743,
+      "sha256": "45cbff3049919c207ffbc48b1f846b0d9dd43d40270109373c78eaf44d7ffb91"
+    },
+    "FOCUSED_SCOPES_R10.json": {
+      "bytes": 6765,
+      "sha256": "19ffbbefb3e0168a89f71986de7f212176d340e134fad7f887cec865444f03f8"
+    },
+    "FOCUSED_SOURCE_V7.json": {
+      "bytes": 5555,
+      "sha256": "ea0cedc3b6c9c458d04649fe404e11c007320e8a00c48bc5af0a7f80393bf185"
+    },
+    "FUNCTION_INVENTORY.json": {
+      "bytes": 5038200,
+      "sha256": "2e1d9f501027886621e840d2712f9320cf73c379d50c84e0acdb4993cf611a96"
+    },
+    "FUNCTION_INVENTORY_R10.json": {
+      "bytes": 5074123,
+      "sha256": "391c0ecc1afc099f86d875b881f28166a3940c1d32c1d06d5c42091586e05ad5"
+    },
+    "FUNCTION_INVENTORY_R9.json": {
+      "bytes": 5058045,
+      "sha256": "5dfcf836aaf5847d379346907f92515e7f5058deb9473b75fec46d7a7b923731"
+    },
+    "FUNCTION_INVENTORY_V8.json": {
+      "bytes": 5045231,
+      "sha256": "e6688ea35eeb768de8ddb891bafc75f3b46bf04cfd0ec637ad90fcfaa85ac969"
+    },
+    "INDEPENDENT_ACTIVATION_ORDER_V8.json": {
+      "bytes": 597,
+      "sha256": "0c64ebd156e3e6338a0d1432bfed45df1382781b6dccb61c60122393282a053f"
+    },
+    "INDEPENDENT_SOURCE_REVIEW_V7.json": {
+      "bytes": 1936,
+      "sha256": "59b75cfeeb446742ca10cccea791a14785b410b237d09caf5ad7516eac10bf32"
+    },
+    "INDEPENDENT_SOURCE_REVIEW_V8.json": {
+      "bytes": 1605,
+      "sha256": "53bcbf4ac016d33a78b26f409abb1550112f12196bf4a24486b1c4d66b70bdce"
+    },
+    "OWNERSHIP_VIEW_PROFILE_V7.json": {
+      "bytes": 10777,
+      "sha256": "299be2a9af9c0ca33fe22ff6ec8cc416eac62695948e18f5cb8b030fe9aac8bf"
+    },
+    "PORTFOLIO_FOCUSED_V8.json": {
+      "bytes": 5540,
+      "sha256": "acfbd5e61356fb3a969589350dbb6e8eb3a7fea16ce4a5d5fa07205490f7cb53"
+    },
+    "PRIOR_CWR07_ACCEPTANCE_NOTES.json": {
+      "bytes": 5907,
+      "sha256": "c376098b55c8c48b25311581f989eb24383c900f51124d3e4dde6032feb5236f"
+    },
+    "PRODUCT_FREEZE_R10.json": {
+      "bytes": 1843,
+      "sha256": "f37c7a860ea3113fe691e7e551ee1440d99251856b70e933a4e2ffc24487993d"
+    },
+    "PRODUCT_FREEZE_R9.json": {
+      "bytes": 1139,
+      "sha256": "2c95af1b46af40aca261000c360d0e7d5b83939ba769abd5ac49652ee362f18b"
+    },
+    "PUBLICATION_PRESERVATION_R10.json": {
+      "bytes": 1605,
+      "sha256": "351228c17d1843ff764ebd81007fe0ccfbd732a522f3c6bb25a3621b43a91978"
+    },
+    "REVIEWER_IDENTITY_R10_FOCUSED.json": {
+      "bytes": 1238,
+      "sha256": "6f06cf1ea8195072a36ea186ddb3152158fc11c891c1f7fc9a52f550d4f747d5"
+    },
+    "SERVING_BASIS_CONTROLS_V8.json": {
+      "bytes": 634,
+      "sha256": "f155cb9dcb9a3d36c490210f4d7b88f2d8d71b635fcc95c2ad75666908e1df9d"
+    },
+    "source10_complete_summary_r10.test.mjs": {
+      "bytes": 9853,
+      "sha256": "dde63752706265983f1e3af894a116d464188a9cadcafe7abb776d96bb0bb1b8"
+    },
+    "SOURCE10_SUMMARY_R10_FOCUSED.json": {
+      "bytes": 1889,
+      "sha256": "b1231eb58268c718213ea502626f5fbef0edd6e467a5aa36e9c1cf9db2b5a8cc"
+    },
+    "SOURCE10_SUMMARY_R10_REVIEW.json": {
+      "bytes": 2567,
+      "sha256": "da8ffadb1a0c23fe587d16ba5943db7908aebf2de85bd8e16b7563e307c241b7"
+    },
+    "SOURCE_DELTA_REVIEW_R10.json": {
+      "bytes": 2783,
+      "sha256": "20bbcff790d039fd4ba5b6c2104635cd423ba1468e6ee9212673db90938d307f"
+    },
+    "SOURCE_DELTA_REVIEW_R9.json": {
+      "bytes": 2043,
+      "sha256": "3a6331018217adf2cff8cbd27e915fd54c19fd30ee2bb74061fc918dbf9be157"
+    },
+    "SOURCE_GENERATION_R10.json": {
+      "bytes": 17712,
+      "sha256": "b00db552d176b0e91401bafddb95e3f7f13d4f4c6c562d02cc5b6c7cd7eac540"
+    },
+    "SOURCE_GENERATION_R10_UNEXECUTED_001.json": {
+      "bytes": 17712,
+      "sha256": "eb3ed70b3abff2d44bf3988dd8833ba5e7b868093b2212cd14a3df4825763394"
+    },
+    "SOURCE_GENERATION_R9.json": {
+      "bytes": 16493,
+      "sha256": "a95a8f4f852e61243f67b32977ea9f9c53e28fbcf3363d56bffe32ba6990ad32"
+    },
+    "SOURCE_GENERATION_V7.json": {
+      "bytes": 16507,
+      "sha256": "c9d9bad69db29c1aa7b9cfb5b01885e79fd393084b10cf22aef8fa04329b2086"
+    },
+    "SOURCE_GENERATION_V8.json": {
+      "bytes": 15992,
+      "sha256": "abb89480cdcea6923a8652c65113df6d779340512292bb1e62b7e9264947d622"
+    },
+    "SOURCE_ONLY_STAGE_R10.json": {
+      "bytes": 653,
+      "sha256": "d0ece0e55c07c4459253f5123b32754a01c9beff8109b6fca43bb76648e2e240"
+    },
+    "SOURCE_ONLY_STAGE_R9.json": {
+      "bytes": 598,
+      "sha256": "0df231ba4f5506ed0e3d67dc8231c138cd63be71e1e3031729392ea1b47a0d2f"
+    },
+    "SOURCE_ONLY_STAGE_V7.json": {
+      "bytes": 592,
+      "sha256": "d604d5db8bbbb9062749355789ccb002c49c1d5030d63512f4ba14a498017e6f"
+    },
+    "SOURCE_ONLY_STAGE_V8.json": {
+      "bytes": 598,
+      "sha256": "44595eb1bd250476dd5f44ae78e2ef04e71fb1b860e02ece191042158d56dec6"
+    },
+    "STREAMING_FOCUSED_V8.json": {
+      "bytes": 4239,
+      "sha256": "b226a3d750f17ba7fb672b497efed53693cc8695bea618f14f9a41841ac34ecb"
+    },
+    "SUMMARY_HELPER_BUILD_AND_REPRO_R10.json": {
+      "bytes": 843,
+      "sha256": "ac9d64f52d6243f8cbf537285bb1e9d6cf7bb1e5e8054c187069e77c6da1bb1b"
+    },
+    "SUMMARY_HELPER_EVM_R10_CORRECTED_FOCUSED.json": {
+      "bytes": 1726,
+      "sha256": "b84009690c6b31dd217a444fac81443b9f18d2812e271426311922c8afddd66c"
+    },
+    "SUMMARY_HELPER_EVM_R10_INCOMPLETE.json": {
+      "bytes": 325,
+      "sha256": "5eed9c688c4f858e659d105762346131143cdde2bf88359fc5e9853cf6ca9d73"
+    },
+    "SUMMARY_HELPER_EVM_R10_NONPASS_002.json": {
+      "bytes": 1644,
+      "sha256": "669e056ad3d76ca0696ab94f97996d2ba298ad7536ea98ae1621de93b73b6d1a"
+    },
+    "SUMMARY_HELPER_EVM_R10_NONPASS_003.json": {
+      "bytes": 1649,
+      "sha256": "7795dac90fd7480f44f11404426f885e5a3d78c62e521ec2259421c0bca79d39"
+    },
+    "SUMMARY_HELPER_R10_CORRECTED_FOCUSED.json": {
+      "bytes": 1679,
+      "sha256": "5c53ab385a346a6ea20e5dc697ea4578dd0d6dcd584fc854e2d888706f1a0e38"
+    },
+    "SUMMARY_HELPER_R10_NONPASS.json": {
+      "bytes": 1983,
+      "sha256": "c13d150dc10f0833c930f14ea7d593c4f63a28fbef37e271625417e4176a483f"
+    },
+    "SUMMARY_HELPER_REVIEW_R10.json": {
+      "bytes": 3177,
+      "sha256": "7b79303e63a0ac7b9575e2894e97a1559fa2a7db79258cd6e89d5a02ad8aa90c"
+    },
+    "SUMMARY_INTEGRATION_R10_CORRECTED_FOCUSED.json": {
+      "bytes": 2608,
+      "sha256": "2bed85ca06bbc189ee79e63a4936b100aa99fa763835718ccc37d875f7a933d7"
+    },
+    "SUMMARY_INTEGRATION_R10_NONPASS.json": {
+      "bytes": 4423,
+      "sha256": "daca29304f5232ac371a33fa34cb1909a7fd2df223f95e2930d3fabad002935d"
+    },
+    "TRANSPORT_SCOPES_R9.json": {
+      "bytes": 1384,
+      "sha256": "d983c569bad68b4091b8754a09d0af08ad08211c86e0d89638679d04fbad2495"
+    },
+    "verification/collect_full_c859.py": {
+      "bytes": 14713,
+      "sha256": "4dcfbeb695485bcf798f8b2fdd229220bb904190149f3718acd62346e0cfdf32"
+    },
+    "verification/collect_full_host_c859.py": {
+      "bytes": 2284,
+      "sha256": "63c7863490ddbe83c74bbbc97a13f5fc798bb0e0452729ab706d992378a5e8a3"
+    },
+    "verification/maximum_capture.mjs": {
+      "bytes": 4591,
+      "sha256": "2039c421808e6a69e870d0cce95b4290f24d81f609b5a6e97d616cee8de39cf8"
+    },
+    "verification/maximum_raw_proofs_r10.mjs": {
+      "bytes": 23257,
+      "sha256": "6f42190fca38e1426554ee2ceb77ccbbc3e80e174aa89b1429cfe31f9440a628"
+    },
+    "verification/micro_source10_r10_v2.mjs": {
+      "bytes": 16493,
+      "sha256": "848bfeaeddcfe6f00822f272541f1bc586045f6b6c4b7e10c829870ac22b3a25"
+    },
+    "verification/read_reuse_r10_micro.py": {
+      "bytes": 13555,
+      "sha256": "ebfd777f9603e8ca4401309c7d7673eddca56aded9ce6072e61126cd361db4e5"
+    },
+    "verification/read_services_ready_r10_v2.py": {
+      "bytes": 8515,
+      "sha256": "cc5176d8903a941c3b81230e8cec66a5329f02c8afa37c1f567b0d576d946455"
+    },
+    "verification/review_maximum_checkpoint_r10.py": {
+      "bytes": 26685,
+      "sha256": "cc8d9b4c1b7bad3ee7167b6705617ffc9e02a8fc4a9b491c9f8887b16b12f7f8"
+    },
+    "verification/review_maximum_checkpoint_r10_v2.py": {
+      "bytes": 26869,
+      "sha256": "97a14d9df32282eeb6b0e9a0b63657b77a37b468181d3352624e6df4d9d43a06"
+    },
+    "verification/source10_maximum_journey_r10.mjs": {
+      "bytes": 10242,
+      "sha256": "760a6ed8ef09f7ccf6e27b703a0ff8ab69dadb5f7dfcc0f89e8181ca3e094d9b"
+    },
+    "verification/SOURCES.json": {
+      "bytes": 2488,
+      "sha256": "58a5b3003796721a3470050b53df2d44204c265ca68549bacf49bf1263d7fa73"
+    },
+    "verification/test_review_maximum_checkpoint_r10_v2.py": {
+      "bytes": 3553,
+      "sha256": "f34e13ee0bb55356ec6a7f50b28257412ea5b081c60a711a35e719228dedea1b"
+    },
+    "WEBSITE_READ_R10_APPLIED.json": {
+      "bytes": 494,
+      "sha256": "7cfcbfa86b156c5150e9de115cc90bbc05b3ec37d164833f264cb0d16058693a"
+    },
+    "WORKLOAD_PLAN_R9.json": {
+      "bytes": 47107,
+      "sha256": "e30e3436696bbd24b29377122a81ecefe5aa257e99a70c7d5b7d3c2bc6049d98"
+    },
+    "WORKLOAD_PLAN_V8.json": {
+      "bytes": 45573,
+      "sha256": "830880b7b7ba42791c4782ca4a257c046e723395a46d4224e87584059ffe264e"
+    }
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "C855": {
+    "artifact_metadata": {
+      "root/work/base-001/RESULT.json": {
+        "bytes": 3827,
+        "sha256": "b8d55e4c814505aee0366a7c1da00786b4d0ee5a10eeb8228f30b517e6d45225"
+      },
+      "root/work/catalogue-bound-001/RESULT.json": {
+        "bytes": 766,
+        "sha256": "79c557e0a9fd6c800f6e5b222b121e250779abe816d121e336121e71b9c186e3"
+      },
+      "root/work/checkpoint-001/CHECKPOINT_CANDIDATE.json": {
+        "bytes": 16324232,
+        "sha256": "a421f8917e79f453096613ff647360b2f2178fbe9e8af88ce2cb51429d9c4b3c"
+      },
+      "root/work/checkpoint-001/RESULT.json": {
+        "bytes": 1599,
+        "sha256": "083064d6308f4b8bbc2611ba4967867cc8e9cc299bb36b2790d4a2c4a8e47181"
+      },
+      "root/work/job-check-catalogue-001/stdout.raw": {
+        "bytes": 243,
+        "sha256": "6dd3d0e9572b33ce2050fead7e1c84de13df9ee21d03719356fff4cc14db0b12"
+      },
+      "root/work/job-create-catalogue-001/stdout.raw": {
+        "bytes": 243,
+        "sha256": "6dd3d0e9572b33ce2050fead7e1c84de13df9ee21d03719356fff4cc14db0b12"
+      },
+      "root/work/job-review-checkpoint-001/FAILURE.json": {
+        "bytes": 361,
+        "sha256": "2755a34786c05ff849efb165bcd2394a061c68b2929e4178821457a5a3096ede"
+      },
+      "root/work/runtime-catalogue-001.json": {
+        "bytes": 21028,
+        "sha256": "962e5713a33abdb21483026eea9241b7d2f1126d490f563ae8cb9dafc85a025d"
+      }
+    },
+    "catalogue": {
+      "full_ethereum_Keccak_creator_and_checker_passed": true,
+      "target_row_count": null,
+      "target_row_count_reexported_in_local_receipts": false,
+      "unique_body_files_directly_counted": 31
+    },
+    "checkpoint": {
+      "bytes": 16324232,
+      "elapsed_seconds": 153.349416,
+      "logical_calls": 11676,
+      "passed": true,
+      "physical_posts": 23349,
+      "schema": 2,
+      "sha256": "a421f8917e79f453096613ff647360b2f2178fbe9e8af88ce2cb51429d9c4b3c",
+      "stage": "actual_new1000_F6_prefix_checkpoint"
+    },
+    "completed_jobs": {
+      "bind-catalogue": {
+        "OS_exit_status_available": false,
+        "complete": true,
+        "recorded_exit_code": 0
+      },
+      "check-catalogue": {
+        "OS_exit_status_available": false,
+        "complete": true,
+        "recorded_exit_code": 0
+      },
+      "checkpoint": {
+        "OS_exit_status_available": false,
+        "complete": true,
+        "recorded_exit_code": 0
+      },
+      "create-catalogue": {
+        "OS_exit_status_available": false,
+        "complete": true,
+        "recorded_exit_code": 0
+      },
+      "prepare-inputs": {
+        "OS_exit_status_available": false,
+        "complete": true,
+        "recorded_exit_code": 0
+      }
+    },
+    "confirmed_source_defect": "Private reviewer omitted wallet_summary_batch from expected checkpoint identity; new typed-flag reviewer corrects that identity only",
+    "original_refusal_exact_internal_message_available": false,
+    "preserved_private_reviewer_refusal": {
+      "child_complete": false,
+      "child_kind": "ValueError",
+      "kind": "ValueError",
+      "known_cause": "closed child phase refused",
+      "stderr_bytes": 119,
+      "stderr_sha256": "7ebfd85321fb4b46e347ab8af7532e61f5cc99e0bf47b0a7b6fa7b07b4f4e194",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "C856": {
+    "artifact_metadata": {
+      "root/work/binding-001/RESULT.json": {
+        "bytes": 606,
+        "sha256": "36d84383bd54ed353486e253514b02d89530d18cbacb444cf8c8e42ea1f6f9f7"
+      },
+      "root/work/checkpoint-review-001/INDEPENDENT_REVIEW.json": {
+        "bytes": 1465,
+        "sha256": "4ec927cb767aadcbdec2fcf93b169b18caec4df81ac8211deb3cefac8bad15b2"
+      },
+      "root/work/checkpoint-review-001/LITERAL_EXPECTATIONS.json": {
+        "bytes": 317347,
+        "sha256": "cb40043a4097ec36aff270f9c5e7673ca0f883259402f7d84e0abdb5bf6b177e"
+      },
+      "root/work/job-review-checkpoint-001/PINS.json": {
+        "bytes": 724,
+        "sha256": "82ba499b1eabd77d1a119b3a1d44952a526d70fdd4ab47ff302db7c30d0876ea"
+      }
+    },
+    "checks_verified_by_source_pinned_stopped_inventory": [
+      "all1000_literal_shares_weights_owners_and_raw_unit_accounts",
+      "independent_rational_LP_tree_traversal",
+      "independent_literal_rotating_ticket_allocation",
+      "independent_literal_currency_cohorts_ticket_offsets_and_cursor_chains",
+      "activation_then_shares_same_transaction_checked",
+      "only_exact_checkpoint_pointer_added_to_previously_reviewed_configuration",
+      "full86400_HTTP120_financial_limits_unchanged"
+    ],
+    "completed_jobs": {
+      "bind-checkpoint": {
+        "OS_exit_status_available": false,
+        "complete": true,
+        "recorded_exit_code": 0
+      },
+      "review-checkpoint": {
+        "OS_exit_status_available": false,
+        "complete": true,
+        "recorded_exit_code": 0
+      }
+    },
+    "corrected_reviewer_sha256": "97a14d9df32282eeb6b0e9a0b63657b77a37b468181d3352624e6df4d9d43a06",
+    "independent_review_complete": true,
+    "preserved_serving_refusal": {
+      "age_basis": "Retained restored-header timestamp and failure-capture clock; not a new RPC head observation",
+      "exact_original_exception_message_retained": false,
+      "fresh_head_records": 0,
+      "helper_kind": "ProjectionError",
+      "helper_stderr_sha256": "b5ae9d6bedc895b777a290af25438218256e039ae14699dddda2278f288832f5",
+      "outer_capture_absent": true,
+      "outer_kind": "ValueError",
+      "restored_header_age_at_failure_capture_seconds": 22422.82622694969,
+      "source_confirmed_prerequisite_gap": "Serving freshness validation ran before any new real-UTC empty head; retained restored head was older than120s"
+    },
+    "review_metrics": {
+      "active_nfts": 1000,
+      "asset_descriptors": 66,
+      "literal_reference_bytes": 317347,
+      "literal_reference_sha256": "cb40043a4097ec36aff270f9c5e7673ca0f883259402f7d84e0abdb5bf6b177e",
+      "prefix_actual_elapsed_seconds": 1.363299759104848,
+      "prefix_actual_read_calls": {
+        "eth_call": 1070,
+        "eth_chainId": 2,
+        "eth_getBalance": 2,
+        "eth_getBlockByNumber": 3
+      },
+      "royalty_currencies": 65
+    }
+  },
+  "C857": {
+    "artifact_metadata": {
+      "root/work/job-serving-inputs-001/RESULT.json": {
+        "bytes": 411,
+        "sha256": "74929c0db75f7e133381cc19e73be101672ae80f850db928378a7c06f4c93b9d"
+      },
+      "root/work/manifest-001/MANIFEST.json": {
+        "bytes": 1255662,
+        "sha256": "29c8b1bb70b1d002f2cbcd2a2903642c5b40006ea3acb8d497376e1d3d7aed0a"
+      },
+      "root/work/manifest-001/PREPARATION.json": {
+        "bytes": 3493,
+        "sha256": "e149cd4d8438562211c0d0b73497511dc222486959cdf351519fdc34b266c219"
+      },
+      "root/work/micro-001/REQUESTS.json": {
+        "bytes": 818,
+        "sha256": "3f4425608715dd3e8eb385158d7c18e87b5f4d0de9dc59d4132391ee9b25fba2"
+      },
+      "root/work/micro-001/RESULT.json": {
+        "bytes": 240,
+        "sha256": "f67a6061272887cfd1b2151eecebb8844c192c21f53fc4121b722b7226ded849"
+      },
+      "root/work/serving-inputs-001/RESULT.json": {
+        "bytes": 5149,
+        "sha256": "933973a16cf39996ecd968d700921500c515d772891ba2178a37802dcdbb1216"
+      }
+    },
+    "completed_jobs": {
+      "catchup": {
+        "OS_exit_status_available": false,
+        "complete": true,
+        "recorded_exit_code": 0
+      },
+      "serving-inputs": {
+        "OS_exit_status_available": false,
+        "complete": true,
+        "recorded_exit_code": 0
+      }
+    },
+    "preserved_prefix_refusal": {
+      "RPCs": 3,
+      "actual_API_GETs": 1,
+      "actual_API_status": 404,
+      "actual_requests_metadata": [
+        {
+          "headers_elapsed_ms": 2.266817000000003,
+          "kind": "API",
+          "started_ms": 60.86574300000001,
+          "status": 404
+        }
+      ],
+      "complete": false,
+      "confirmed_static_cause": "Manifest prepends literal /api; that private candidate exposed only root /v1",
+      "elapsed_ms": 63.896432000000004,
+      "full35_attempted": false,
+      "known_source_reason": "Actual probe response unavailable"
+    },
+    "serving_helper_sha256": "064e36326ab25624f0b77267c0ea94e46044c718b9cd399700b9e9f905f4abbb",
+    "serving_scope": "Previously passed constructors and typed read-only observations, not current activation qualification"
+  },
+  "cleanup": {
+    "855": {
+      "stop": {
+        "existing_services_changed": false,
+        "services": [],
+        "stopped": true
+      },
+      "stop-services": {
+        "existing_services_changed": false,
+        "services": [],
+        "stopped": true
+      }
+    },
+    "856": {
+      "stop": {
+        "existing_services_changed": false,
+        "services": [],
+        "stopped": true
+      },
+      "stop-services": {
+        "existing_services_changed": false,
+        "services": [],
+        "stopped": true
+      }
+    },
+    "857": {
+      "stop": {
+        "existing_services_changed": false,
+        "services": [],
+        "stopped": true
+      },
+      "stop-services": {
+        "existing_services_changed": false,
+        "services": [
+          {
+            "OS_exit_code": null,
+            "OS_exit_status_available": false,
+            "active_state": "inactive",
+            "kind": "proxy",
+            "load_state": "not-found",
+            "no_live_process": true,
+            "phase": "micro"
+          },
+          {
+            "OS_exit_code": null,
+            "OS_exit_status_available": false,
+            "active_state": "inactive",
+            "kind": "api",
+            "load_state": "not-found",
+            "no_live_process": true,
+            "phase": "micro"
+          }
+        ],
+        "stopped": true
+      }
+    },
+    "858": {
+      "stop": {
+        "existing_services_changed": false,
+        "services": [],
+        "stopped": true
+      },
+      "stop-services": {
+        "existing_services_changed": false,
+        "services": [
+          {
+            "OS_exit_code": null,
+            "OS_exit_status_available": false,
+            "cgroup_absent_or_empty": true,
+            "kind": "proxy",
+            "no_live_process": true,
+            "phase": "micro"
+          },
+          {
+            "OS_exit_code": null,
+            "OS_exit_status_available": false,
+            "cgroup_absent_or_empty": true,
+            "kind": "api",
+            "no_live_process": true,
+            "phase": "micro"
+          },
+          {
+            "OS_exit_code": null,
+            "OS_exit_status_available": false,
+            "active_state": "inactive",
+            "kind": "api",
+            "load_state": "not-found",
+            "no_live_process": true,
+            "phase": "full"
+          }
+        ],
+        "stopped": true
+      }
+    }
+  },
+  "complete": true,
+  "completed_phases_rerun_for_harness_repair": false,
+  "configuration_flag_bound_before_new_catalogue_and_checkpoint": {
+    "wallet_summary_batch": 1
+  },
+  "existing_environments_changed": false,
+  "fixture_scope": "Genuine normal F6 1000-NFT,65-royalty-currency/66-financial-descriptor isolated fixture; controlled feeds and synthetic depth",
+  "kind": "sanitized_R10_offline_successes_and_preserved_refusals",
+  "local_curation": {
+    "RPC_calls": 0,
+    "SSH_calls": 0,
+    "application_phases_executed": 0,
+    "credentials_or_endpoints_exported": false,
+    "existing_machine_outputs_only": true,
+    "human_docs_Todo_or_INDEX_edited": false,
+    "old_evidence_rewritten": false,
+    "raw_DTO_or_runtime_body_exported": false,
+    "raw_checkpoint_exported": false,
+    "raw_configuration_exported": false,
+    "raw_database_exported": false,
+    "tests_executed": 0
+  },
+  "local_source_receipts": {
+    "cache-wallet-maximum-20261201/reader/c855-r10-call-048/EXECUTION.json": {
+      "bytes": 633,
+      "sha256": "409a6319b930c1f7e6113766510105c5c6dc2396db8d1b0c02fa67c791d5ffe6"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-call-048/stdout.json": {
+      "bytes": 7046,
+      "sha256": "8b55ec8d2985e51f796b3d1c960d514991e6d215dfba1631c0d1cb7ddf9eeda4"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-pipeline-001/FAILURE.json": {
+      "bytes": 857,
+      "sha256": "f77b2c763febd1f5d65b501a4aa917554c4b4547b515f69fe179f8e3a80ae096"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-pipeline-001/FAILURE_CLEANUP_stop-services.json": {
+      "bytes": 71,
+      "sha256": "1b50faf2dfba213597141c0f7855914e69649ef6a688efb000378649b832031f"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-pipeline-001/FAILURE_CLEANUP_stop.json": {
+      "bytes": 55,
+      "sha256": "d9f72fe45b05ef113719b8399ba563cecf9b182596f5efacf321d6859b8a418a"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-reuse-inventory-001/EXECUTION.json": {
+      "bytes": 549,
+      "sha256": "d86bf66b53297fa9673b5c727f3765ac88e570e179f15839ec069b3c9ef946ca"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-reuse-inventory-001/stdout.json": {
+      "bytes": 13207,
+      "sha256": "4e12d74f47dfb713b21d017526d039f7f087ec3f1253fbc585e8b0be19b1ee34"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-call-010/EXECUTION.json": {
+      "bytes": 633,
+      "sha256": "be857c01ef0d9d5d5ecd2d13a2d16f13a3a5a8c93695248f85003237be1d9e48"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-call-010/stdout.json": {
+      "bytes": 4437,
+      "sha256": "0bd5c28c24039ac4921229b08182c6edfbc174d1612bb016e9fbb0c856f837ae"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-pipeline-001/FAILURE.json": {
+      "bytes": 865,
+      "sha256": "020d8ded2e5143f5bc17b9e6c1e2ecb92c64d13d30be92fc740c3cf48ec5d5a4"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-pipeline-001/FAILURE_CLEANUP_stop-services.json": {
+      "bytes": 71,
+      "sha256": "1b50faf2dfba213597141c0f7855914e69649ef6a688efb000378649b832031f"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-pipeline-001/FAILURE_CLEANUP_stop.json": {
+      "bytes": 55,
+      "sha256": "d9f72fe45b05ef113719b8399ba563cecf9b182596f5efacf321d6859b8a418a"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-reviewed-reuse-inventory-002/EXECUTION.json": {
+      "bytes": 591,
+      "sha256": "5e8c0b11b5167e566aedd72ff50adfa71e26368eafedc5fc0374fa3f267fd411"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-reviewed-reuse-inventory-002/stdout.json": {
+      "bytes": 18344,
+      "sha256": "78cbc9bd30f2aa787bf28eb303b84f0d6023baaf99c3dfeabffb3f6cee7a311b"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-serving-diagnostic-001/EXECUTION.json": {
+      "bytes": 459,
+      "sha256": "fc39cc7816cf505c4f27f0e3912e6899eaf82c755ef775444f72f10a8d818b6b"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-serving-diagnostic-001/stdout.json": {
+      "bytes": 1657,
+      "sha256": "e79cfcf5ae6bf5bc9b4eef75994e7ce7d03769fb994c07620b5010a6f64f30a0"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-micro-diagnostic-001/EXECUTION.json": {
+      "bytes": 320,
+      "sha256": "6549d7308e4ea34bb38419e99a498444afcf8aee49857324001f974dcbb5a406"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-micro-diagnostic-001/stdout.json": {
+      "bytes": 2572,
+      "sha256": "1b4e07cab0ddc232c4492e2a5337a79a115a1f23514563e27e03c087475c4bfe"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-call-014/EXECUTION.json": {
+      "bytes": 633,
+      "sha256": "3ca23aae84d42c4009f13f8cf385deb3d0ae0694c66e91d11b7668245d9d226d"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-call-014/stdout.json": {
+      "bytes": 3595,
+      "sha256": "763c5ffb232dc0bb445b620c4edc965327dd7f2ba185f5790d47388a0924e456"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-pipeline-001/FAILURE.json": {
+      "bytes": 833,
+      "sha256": "8cf93795b2c6d46e05bc8df5d1d754ce1ccc3d999dd9c85b81343c945ececa61"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-pipeline-001/FAILURE_CLEANUP_stop-services.json": {
+      "bytes": 911,
+      "sha256": "52104590c61bf116ca6ef3b7104364e3b3857ccaeacc62bcca1f48d6e8311a62"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-pipeline-001/FAILURE_CLEANUP_stop.json": {
+      "bytes": 55,
+      "sha256": "d9f72fe45b05ef113719b8399ba563cecf9b182596f5efacf321d6859b8a418a"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-serving-reuse-inventory-001/EXECUTION.json": {
+      "bytes": 549,
+      "sha256": "2a556f23c9a791614fffe6ceff7c5293efb27e342b0c467395b5cb946ddff417"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-serving-reuse-inventory-001/stdout.json": {
+      "bytes": 4694,
+      "sha256": "2bfb4e01ea8d2ba1b4c328b13f171184283de390c29f79ceca2a7e448830bf04"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-micro-reuse-inventory-001/EXECUTION.json": {
+      "bytes": 549,
+      "sha256": "0bb66ea26add00bd48d183b110b759d8bdbb6d0ca4e19d2a217d605263cff1e9"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-micro-reuse-inventory-001/stdout.json": {
+      "bytes": 4600,
+      "sha256": "33f48af7a93cbbe041922e7350f5f2c300fe88eb7bbbc04fbb94cca8278c079c"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-pipeline-001/FAILURE.json": {
+      "bytes": 189,
+      "sha256": "be38fd719815c65975586f2a4552cc472a2e01d1eaccc26dbc639951eb2eb154"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-pipeline-001/FAILURE_CLEANUP_stop-services.json": {
+      "bytes": 952,
+      "sha256": "64b400cc96bbe8d02488c66e43fd1972e39dcde70548974297fc5406f6ed1243"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-pipeline-001/FAILURE_CLEANUP_stop.json": {
+      "bytes": 55,
+      "sha256": "d9f72fe45b05ef113719b8399ba563cecf9b182596f5efacf321d6859b8a418a"
+    }
+  },
+  "old_checkpoint_or_evidence_relabelled": false,
+  "original_history_database_sha256": "7de67f3fb002ddf286340f01ab2d0e1472b06a0a385b8b6aa85e3d7825397026",
+  "preserved_pipeline_failures": {
+    "855": {
+      "complete": false,
+      "error_kind": "AssertionError",
+      "last_call": 48,
+      "original_reason_exported": false
+    },
+    "856": {
+      "complete": false,
+      "error_kind": "AssertionError",
+      "last_call": 10,
+      "original_reason_exported": false
+    },
+    "857": {
+      "complete": false,
+      "error_kind": "AssertionError",
+      "last_call": 14,
+      "original_reason_exported": false
+    },
+    "858": {
+      "complete": false,
+      "error_kind": "AssertionError",
+      "last_call": 16,
+      "original_reason_exported": false
+    }
+  },
+  "production_approved": false,
+  "qualification_limits": [
+    "Finite isolated fixture, not real provider or actual production market qualification",
+    "No complete35-GET wallet acceptance is established by these offline and five-GET records",
+    "Historical serving observations are not current activation, gas or fee qualification",
+    "No lineage, multi-position gas, sustained concurrency or production adoption acceptance"
+  ],
+  "schema": 1,
+  "source_files": 129,
+  "source_generation_sha256": "b00db552d176b0e91401bafddb95e3f7f13d4f4c6c562d02cc5b6c7cd7eac540",
+  "website_files": 26
+}

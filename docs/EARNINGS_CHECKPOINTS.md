@@ -29,17 +29,23 @@ or restoration codec for SeaDrop phase quotas and original-mint recipient books.
 
 ## Opt-in bounded canonical reads during construction
 
-With explicit `wallet_read_batch:1`, the offline builder now reuses successful
-identical canonical-block calls/code reads only within that one build job.
-Ordinary decoders, per-NFT paid/claimable checks and conservation comparisons
-still execute. Chain/head/header/final checks are not cached. Scope exit restores
-the original transports and clears replies on success or failure. Defaults stay
+With explicit `wallet_read_batch:1` and accounting7, the offline builder verifies
+at most15 NFTs per independent canonical-cache scope. Each group covers every
+admitted royalty currency in slices of at most4; each static helper still reads
+at most3 NFTs. Completed groups release their replies before the next group.
+The original owner/ordinal/share/ticket/LP-component and paid/claimable checks
+still execute for every NFT. Currency-wide pending/cohort arithmetic may be
+reused only after replay, inside that group's unchanged snapshot; each NFT's
+actual claimable balance is still compared. Chain/head/header/final checks are
+not cached. An enclosing canonical cache is refused rather than silently reset.
+Scope exit restores transports and clears replies on success or failure; all
+groups share the existing outer build budget. Defaults stay
 60s/4096 logical reads/8192 physical POSTs and64KiB per entry/8MiB total retention;
 HTTP25s/1024/2048/1MiB and all financial limits stay unchanged. Omitted/zero
 retains the earlier builder path.
 
-Actual normal F6 construction for32 activated NFTs/65 royalty currencies now
-passes with3,098 logical reads/6,194 POSTs in5.400401s and a566,584-byte schema2
+Earlier-source normal F6 construction for32 activated NFTs/65 royalty currencies
+passed with3,098 logical reads/6,194 POSTs in5.400401s and a566,584-byte schema2
 artifact. A separate original-event review reconciles allNFT rights and exact
 reserve units. This is a finite controlled Ubuntu proof with unchanged database
 bytes; full1000-NFT/lineage/provider/rollout qualification remains separate.
@@ -48,6 +54,28 @@ The builder is a semantic source: its change requires a NEW reviewed artifact
 and explicit new configuration pin. Preserve old artifacts/configuration and
 their matching release; do not edit the source map in an old checkpoint.
 [Current evidence and remaining qualification](../reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through).
+
+## Maximum-wallet source follow-through
+
+For new original-deployment exact7/read1 aggregates, each15-NFT group completes
+live owner/ordinal/share/bucket/weight/LP-component and paid/claimable checks
+before releasing that group's temporary captures. Global captures and transport
+identity remain. There is one unchanged outer request budget and deadline; this
+is not a new allowance per group. Existing lineage aggregation keeps its path.
+
+The same explicit original-deployment profile may use the configured, fully
+validated checkpoint's compact history section for ownership/LP summaries.
+It retains original creation-before/at RPC proofs, checkpoint canonical-anchor
+checks, exact indexed prefix/suffix identity and every selected live owner,
+custody, NAV and ETH claim check. The existing bounded helper may prefetch only
+the selected sixteen IDs. Final checkpoint and current-head checks still run.
+Default/legacy/lineage/unseeded summary paths remain raw; configured malformed
+or mismatched data is an error, never a fallback to an unverified total.
+
+These source changes require NEW reviewed matching runtime/checkpoint artifacts.
+The complete86400-second earnings suffix and all API/cache/helper limits remain.
+See the [current qualification](../reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07);
+an offline checkpoint pass is separate from the complete120s consumer result.
 
 ## Card-reader source follow-through
 
@@ -62,9 +90,26 @@ suffix, schema2 whole-unit books and all request/cache/resource limits remain.
 Runtime-digest reuse is likewise request-local: each target's exact canonical
 raw code must be retained before its actual-code digest may be shared. Expected
 pins are never cached as approvals. Digest metadata shares the unchanged cache
-limits and cleanup; cache misses or full capacity use ordinary hashing. The
+limits and cleanup; without a catalogue, misses or full capacity use ordinary hashing. The
 matching pure physical-observer helper is part of the runtime source closure;
 preserve old writer/checker releases and journals rather than rewriting pins.
+
+An optional reviewed exact-runtime catalogue replaces repeated runtime hashing
+with an exact comparison against independently checked static bytes. The offline
+producer and checker recompute Ethereum Keccak against every configured runtime
+pin; generation or a chosen SHA-256 is not approval. Its source-bound index,
+deduplicated binary bodies and conditional checkpoint identity are described in
+the [operator procedure](OPERATOR_MANUAL.md#optional-reviewed-exact-runtime-catalogue).
+The service still reads each target's actual canonical code and compares the
+result to that caller's expected pin. Configured catalogue failures reject;
+they do not fall back to another catalogue or silently hash around a mismatch.
+Omission retains the ordinary hashing path and keeper defaults are unchanged.
+Catalogue and raw-read retention share64KiB-entry/8MiB-total bounds. Enabling or
+changing it requires a NEW reviewed matching checkpoint, never an edited source
+map or reuse of an old artifact under new pins.
+Adding asset descriptors or other bound configuration also requires a matching
+new catalogue/checkpoint when this option is enabled; ordinary descriptor
+extension rules do not override catalogue identity.
 
 Fixed-block NFT/history source also requires a NEW source-matched checkpoint.
 It changes snapshot selection, not the replay engine or whole-unit books. The
@@ -145,7 +190,8 @@ events. Current USD prices are applied at the final confirmed request block.
 
 The opt-in `wallet_read_batch: 1` read profile does not introduce a checkpoint
 codec or a trusted wallet total. The current semantic source set includes
-`wallet_aggregate.py`, `read_batch.py` and both exact files under
+`wallet_aggregate.py`, `read_batch.py`, `runtime_catalogue.py`, the offline
+`scripts/build-runtime-catalogue.py` producer/checker and both exact files under
 `frontend_api/read_batch/` (`WalletReadBatch.sol` and `WalletReadBatch.json`).
 These files join the existing Replay/cache/reader pins. Rebuild, independently
 review and re-pin a matching artifact after a semantic source change; never edit
@@ -378,9 +424,11 @@ For current accounting7 use the [offline recovery tool](HISTORY_RECOVERY.md) to 
 
 ## Scope and remaining work
 
-Checkpoints accelerate **earnings endpoints only**, including collection, NFT
-and current-holdings wallet chunks. Other ownership, claim-history and preparation
-paths keep their existing full-history behavior. Schema3 supports the configured
+Checkpoints accelerate earnings endpoints, including collection, NFT and
+current-holdings wallet chunks. The new original-deployment exact7/read1 candidate
+also uses its reviewed compact history for ownership summaries; creation, live
+rights and final anchor checks remain. Other ownership, claim-history, legacy,
+lineage and preparation paths keep their existing behavior. Schema3 supports the configured
 lineage; creation/retirement/cursor archive RPC and raw databases remain required.
 The [offline recovery tool](HISTORY_RECOVERY.md) now implements current-profile snapshot backup, integrity verification and separate restore. It is not unattended rotation, archive pruning, automatic graph extension or
 operating approval. Measure realistic long-history latency/memory/storage and safe rotation/

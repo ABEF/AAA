@@ -1,0 +1,108 @@
+{
+  "assertions": {
+    "backend_selector_is_typed_integer_zero_or_one_and_defaults_to_zero": true,
+    "complete_currency_paging_and_exact_86400_second_window_are_preserved": true,
+    "consumer_requires_explicit_manifest_selector_and_matching_advertised_capability": true,
+    "enabled_backend_requires_original_exact7_read1_and_earnings_history": true,
+    "existing_root_ingress_template_remains_unchanged": true,
+    "fixed_block_route_and_canonical_history_lifecycle_configuration_provenance_match": true,
+    "full_sorted_unique_inventory_and_digest_are_verified": true,
+    "live_capability_requires_matching_source_bound_reviewed_checkpoint": true,
+    "native_claimable_and_LP_unavailability_remain_distinct_from_zero": true,
+    "no_new_functional_contradiction_or_loosened_guard_found_in_reviewed_scope": true,
+    "no_new_routes_or_methods_beyond_existing_root_allowlist": true,
+    "original_per_NFT_getters_and_global_custody_and_physical_position_proofs_are_preserved": true,
+    "predecessor_or_lineage_mode_is_not_admitted": true,
+    "prefixed_include_normalizes_byte_for_line_to_original_route_method_upstream_rules_after_removing_comments_and_only_prefix_rewrites": true,
+    "prefixed_include_strips_only_static_api_prefix_within_enumerated_locations": true,
+    "preparatory_configuration_without_checkpoint_does_not_advertise_capability_or_allow_route": true,
+    "request_cache_queue_helper_and_snapshot_limits_are_not_weakened": true,
+    "selected_summary_failure_does_not_fall_back_to_old_or_latest_routes": true,
+    "unused_advertised_capability_does_not_change_legacy_selection": true
+  },
+  "complete": true,
+  "deferred_nonbehavioral_observation": {
+    "action": "Deferred while exact semantic sources and checkpoint generation are frozen; no source bytes changed for this observation.",
+    "file": "frontend_api/portfolio.py",
+    "functional_blocker": false,
+    "lines": [
+      1,
+      5
+    ],
+    "observation": "The module-level description still describes collecting every chunk; the module also now provides the explicitly selected complete-wallet summary. Route names, response kind and current operational documentation distinguish these paths.",
+    "severity": "nonbehavioral source comment only"
+  },
+  "existing_receipt_scope": {
+    "backend": 13,
+    "consumer": 9,
+    "counts_are_unique_existing_focused_methods_not_new_executions": true,
+    "helper_protocol": 9,
+    "original_failures_and_corrected_only_runs_preserved": true
+  },
+  "existing_receipts_reused": [
+    {
+      "path": "evidence/wallet-1000-20261201/SUMMARY_INTEGRATION_R10_NONPASS.json",
+      "sha256": "daca29304f5232ac371a33fa34cb1909a7fd2df223f95e2930d3fabad002935d"
+    },
+    {
+      "path": "evidence/wallet-1000-20261201/SUMMARY_INTEGRATION_R10_CORRECTED_FOCUSED.json",
+      "sha256": "2bed85ca06bbc189ee79e63a4936b100aa99fa763835718ccc37d875f7a933d7"
+    },
+    {
+      "path": "evidence/wallet-1000-20261201/SOURCE10_SUMMARY_R10_FOCUSED.json",
+      "sha256": "b1231eb58268c718213ea502626f5fbef0edd6e467a5aa36e9c1cf9db2b5a8cc"
+    },
+    {
+      "path": "evidence/wallet-1000-20261201/SUMMARY_HELPER_R10_NONPASS.json",
+      "sha256": "c13d150dc10f0833c930f14ea7d593c4f63a28fbef37e271625417e4176a483f"
+    },
+    {
+      "path": "evidence/wallet-1000-20261201/SUMMARY_HELPER_R10_CORRECTED_FOCUSED.json",
+      "sha256": "5c53ab385a346a6ea20e5dc697ea4578dd0d6dcd584fc854e2d888706f1a0e38"
+    }
+  ],
+  "limits_of_this_review": [
+    "This file attests static integration consistency, not a new execution or performance proof.",
+    "Actual complete-wallet acceptance, provider, lineage, concurrency, moving-head, two-position and sustained-operation evidence retain their own source-specific scopes.",
+    "Public source publication is not deployment, service or website adoption, sealing or signing approval."
+  ],
+  "production_approved": false,
+  "public_transactions": 0,
+  "raw_operational_configuration_or_financial_DTOs_included": false,
+  "review_kind": "independent_final_static_R10_consumer_backend_and_prefixed_ingress_scope_review",
+  "reviewed_at_UTC": "2026-12-02T19:17:21.880954+00:00",
+  "reviewed_source_sha256": {
+    "ABEF/AAA": {
+      "config/nginx/popl-api-locations.conf": "d815ab1f8da309f03c95a9c80797916fae3576ecaf1d9fd44814147f7ab6454e",
+      "config/nginx/popl-api-prefixed-locations.conf": "c9f42a12d0f7cf78c31c157f8feb7625495c9adeaa9968b2baacd6e43551bbc5",
+      "frontend_api/earnings_checkpoint.py": "d99beb126d9bd97b502aa7c31631d6ec98f6ae9cb21f6672c5919b6faca000d9",
+      "frontend_api/portfolio.py": "54325c976306367d8be404bc11aa7d15650fb05e8e3bbf62de4a58e4531889fc",
+      "frontend_api/read_batch/WalletSummaryBatch.json": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+      "frontend_api/read_batch/WalletSummaryBatch.sol": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22",
+      "frontend_api/server.py": "71544fa60d15b4a454b282e74096646dc10c956e76a3411fce2cc64eb1ded38d",
+      "frontend_api/service.py": "054fe15fd7c1f681691bf887d025895fbc0ca3fc923ef45862207616aa473d3f",
+      "frontend_api/summary_batch.py": "22380f82d9fecabeb155d5c643151f042bb636085b3e4d7be651def9dafd280d",
+      "frontend_api/worker.py": "c79c26d6c3a9392e8434c60668c5f2a8b6a4bf030e43d2c4dcc4c92bccaaedc3",
+      "scripts/build-wallet-summary-batch.py": "471484cdac4c29b743a2cdc1fed1a1b61cff63451259382880639cf0a3508b29"
+    },
+    "ABEF/AAA-website": {
+      "deployment-api.js": "fa2eab92710b47bae20efa70a73386cceb20f8b0889d8a6482ae0c75b0678eac",
+      "deployment-source10.js": "6e4fe742026257c3ecdcf2d7214c0d375bf71882f243b271185faaa37543b2a6",
+      "deployment-wallet-view.js": "fe3ff11eb9434ba019b52300a7a64d12ecda6d967ef0dbd4830cf1f053bc4f5a"
+    }
+  },
+  "schema": 1,
+  "service_or_website_adoption": false,
+  "source_generation": "R10, separate from canonicalV10 and website Source10",
+  "source_generation_sha256": "b00db552d176b0e91401bafddb95e3f7f13d4f4c6c562d02cc5b6c7cd7eac540",
+  "verification_performed_here": {
+    "RPC_calls": 0,
+    "current_sources_compared_to_existing_focused_receipt_pins": true,
+    "new_dynamic_tests": 0,
+    "product_or_documentation_edits": 0,
+    "remote_operations": 0,
+    "static_prefixed_template_equivalence": true,
+    "static_source_review": true,
+    "unchanged_tests_rerun": 0
+  }
+}

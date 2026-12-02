@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "purpose": "Whole-project workload/function/state inventory and verification plan; inventory completeness is never dynamic coverage or proof of all possible market states.",
-  "date": "2026-11-27",
-  "source_baseline": "c0dba1c52253ac92a74aba79dbc591b695602a37",
+  "date": "2026-12-02",
+  "source_baseline": "4bd22419fa89a330492eb0a8dd0047fa9014200c",
   "trusted_build_record": {
     "path": "reports/activation-final-six-20261118/build/final/normal-size-evidence.json",
     "sha256": "4c321ea3783eaede93bdf39d8de77254b5cdf3e99ea4126d726134c8cd4ceac2"
@@ -525,7 +525,12 @@
     "keeper/sidecar_recovery.py",
     "scripts/keeper-sidecar-recovery.py",
     "frontend_api/read_batch.py",
-    "frontend_api/wallet_aggregate.py"
+    "frontend_api/wallet_aggregate.py",
+    "frontend_api/runtime_catalogue.py",
+    "scripts/build-runtime-catalogue.py",
+    "frontend_api/checkpoint_admission.py",
+    "frontend_api/summary_batch.py",
+    "scripts/build-wallet-summary-batch.py"
   ],
   "axes": {
     "caller": [
@@ -675,7 +680,7 @@
         "all GET/POST routes and unsupported methods",
         "malformedUTF8/duplicateJSON/nonfinite/oversized/nested/truncated input",
         "Host/origin and framing ambiguity/requestsmuggling",
-        "slowtrickle/disconnect/nonreadingclient"
+        "slowtrickle/disconnect/nonreadingclient; exact GET-only summary-all/{canonical decimal block} backend/proxy allowlist with unchanged framing/admission/response bounds; malformed/unknown route refuses"
       ]
     },
     {
@@ -689,7 +694,7 @@
         "sameIP/NAT/mappedIPv6 client quotas",
         "worker/connection/client saturation and recovery",
         "workerhang/crash/oversizedoutput/cleanupfailure quarantine",
-        "no sharedrequeststate/orphanprocess/invisiblequeue"
+        "no sharedrequeststate/orphanprocess/invisiblequeue; defaultOFF readonly eagerimmutableCPadmission uses one parent JSONconfiguration snapshot/fullsemanticvalidation, privateclosedbuiltinprototype only, freshspawnworker with smallargs and trackedPID before largeprivate-pipe transfer; original30s covers transfer and execution, childsole-reader/sender-ownedwriteclose, earlyexit/nonreader/interruptedstart/reap, uncertainchildorsender retainsrefs and quarantinesbeforelease reuse, no externalpicklefile/customreduce/signing/preparation"
       ]
     },
     {
@@ -714,11 +719,15 @@
         "frontend_api/wallet_aggregate.py",
         "frontend_api/read_batch.py",
         "frontend_api/canonical_cache.py",
+        "frontend_api/runtime_catalogue.py",
+        "scripts/build-runtime-catalogue.py",
         "frontend_api/earnings.py",
         "frontend_api/portfolio_v6.py",
         "keeper/compound_policy.py",
         "frontend_api/server.py",
-        "frontend_api/worker.py"
+        "frontend_api/worker.py",
+        "frontend_api/checkpoint_admission.py",
+        "frontend_api/summary_batch.py"
       ],
       "cases": [
         "0/1/16/17/999/1000holdings andfullwidthIDs",
@@ -731,7 +740,9 @@
         "exactwallet1000 currentIDs andperNFTrights rounding components paid/history proofs; full86400 suffix",
         "prefetchcontradictionsfatal; isolatedfinancialfailure0verifiedfalsecomplete; unchangedexpiry/resource/cachebounds; optin1NFTdetail/earnings useexistingrequest-localcanonicalcache,legacy0unchanged,allABI/economic/finalchecksremainlive,no crossrequeststate; actual-code EthereumKeccak metadata requires own canonical raw match before sharing,each expected pin remains checked,metadata charged to original64KiB/8MiB limits,fallback hashing,expiry andcleanup",
         "conversionindex allsourcecurrencies creditedETH; selectedcurrencyglobalstate fullreplay",
-        "maximumlineage/providergas/F6V10/HTTPfreshness remainseparate qualification; offlinecheckpoint optin usesexistingjoblocalcanonicalcache,60s4096logical8192POST defaults andliveheaders retained"
+        "maximumlineage/providergas/F6V10/HTTPfreshness remainseparate qualification; offlinecheckpoint optin usesindependent15NFT/allcurrencycachegroups withoneunchangedouterBuildBudget,60s4096logical8192POST defaults andexisting3600s65536ceilings,liveheaders retained",
+        "internal15NFTgrouping avoidsoneaccounttail whilemaintaining3NFThelpers; exactsameprojection/transport/block/currency duplicateprefetchmaybeskipped, butperNFTidentity/components/paid proofsremain; requestlocalsamecohortGCD arithmetic nevercachesperNFTclaimable; original/no-lineage accounts finish all live owner/ordinal/share/bucket/weight/LPcomponent/paid claims inside each15NFTgroup before exact raw-capture release, preexisting globals/transports retained, failedgetter null charges conserved, nestedgroups refused, same outer1024logical/2048POST/25s/8MiB limits and final120s/full86400 checks",
+        "optionalreviewedruntimecatalogue requiresofflineEthereumKeccakcheck, source/config/indexSHAandbinarybodySHAadmission; owncanonicalgetCode andeachownexpectedpin remain; missingtarget/body/source/configuration/wrongpin refuses; sameindexwithdifferentconfig cannotborrowadmission; index1MiB/body24576/entry64KiB/shared8MiB, dedup/exclusivepublication/cleanup/defaultpurekeeper; R9 readergeneration is not websiteSource9/canonicalV9; current-source/fileSHA/path/schema/configurationANDparsed deployment identities rechecked perchild, every live canonicalcode/getter/financial/final120s proof unchanged; parentstaticprefix reuse never caches live financial state; explicit wallet_summary_batch1/defaultOFF plus advertised complete_wallet_summary_profile1, original exact7/read1 and NEW matching CP only; all0..1000 ordered fullwidth IDs, complete minted inventory, owner/ordinal roundtrip/status/share/custody and actual NFT.currentLPValue plus both native claimable books checked for EVERY NFT; final-group faults remain fatal after earlier metric outage, independent nullable totals never partial sums; completed15-ID groups retain one global custody denominator and physical-bucket proof book under one budget"
       ]
     },
     {
@@ -740,13 +751,14 @@
       "sources": [
         "frontend_api/portfolio.py",
         "frontend_api/collection.py",
-        "frontend_api/portfolio_v7.py"
+        "frontend_api/portfolio_v7.py",
+        "frontend_api/summary_batch.py"
       ],
       "cases": [
         "fourbuckets andone/twophysicalLPs",
-        "sharedversusdistinctbuckets andpartialfinalpage",
+        "sharedversusdistinctbuckets andpartialfinalpage; explicitexact7/read1/original/configuredreviewedCP summaries use compactvalidatedhistory with originalcreation/prefix/suffix/liveowner/custody/NAV/ETH/final checks, existing3NFT boundedhelper prefetch onlyselected16, defaultlegacylineageunseeded raw unchanged; unusedrevert isolation and malformedABI refusal",
         "USDoutage preservesfunded/rawrights",
-        "malformedphysicalproofs no rawLsumming/partialtotals"
+        "malformedphysicalproofs no rawLsumming/partialtotals; distinct fixed constructor-only summary helper≤3NFT/10rows,7plain50k/actualNFTvalue1M/RewardsETH500k/RoyaltiesETH1M inside24M, fixed STATICCALL and bounded exact32/64-byte copies/statuses/chain/fingerprint; no unknown selector/program, state change, scalar retry, derived NAV replacement or fake code; fullsummary returns only IDs/provenance/scalars, earnings66currencies and eight cards retain independent proofs, old16-ID/helper1 wire unchanged"
       ]
     },
     {
@@ -834,13 +846,16 @@
       "id": "S12",
       "name": "Checkpoint build, import and suffix",
       "sources": [
-        "frontend_api/earnings_checkpoint.py"
+        "frontend_api/earnings_checkpoint.py",
+        "frontend_api/earnings_checkpoint_build.py",
+        "frontend_api/checkpoint_admission.py"
       ],
       "cases": [
         "schemas1/2/3 distinct/sourcehashandlineageprefixdrift",
         "32MiB/1Mevents andfull86400second suffix boundaries",
         "eachNFTexactphase/claims/cohort/liabilities",
-        "immutableloadedbytes/nopruning/hoteditadoption"
+        "immutableloadedbytes/nopruning/hoteditadoption; exact7/read1/originalschema2-only DEFAULT-OFF parentadmission freezes pristine state before validationprobe, exports only after complete eager validation and unchanged validated source-map comparison; each seed independently materialises complete globals/exactLP/history and only selected account/currency rows, selectionmetadata forbids wrong-consumer reuse; suffix-only newNFT/newcurrency zero-prefix remains valid, all existing prefix accounts preserved, full86400 raw suffix and current anchor checks remain; legacy/lineage/preparation/incompatibleflag refuse or keep default unchanged, no fallback on changedadmission",
+        "all1000NFT/all65royaltycurrencies groupedwithoutresets: wholejobbudgetpreserved, finishedgroupfreed, nestedcacherefuses, lateNFT/ticket/claimfaultsrestoreoriginalRPC, newsourceandoptionalcatalogueidentityrequireNEWreviewedcheckpoint; summary flag1 bound BEFORE catalogue/CP construction, preparatory flag without CP advertises no capability/route; flag0→1 with oldCP refuses, new helper/artifact/producer in semantic source closure, no relabel/fallback or CP adoption"
       ]
     },
     {
@@ -975,7 +990,7 @@
         "demo/current3/source9/source10 separate/nullpublicconfig",
         "account/network/provider switches/refusals/reloadrecovery",
         "exactapprovals/pendinghash/noncegap/noduplicateautosend",
-        "NFT-localart onlyafterconfirmedLP andcompletepinnedwalletpages"
+        "NFT-localart onlyafterconfirmedLP andcompletepinnedwalletpages; Source10 manifest wallet_summary_profile1 plus exact protocol cap1/view2 selects fullsummary, omitted selector retains prior behavior including unused unknown capability, Source9 rejects selector; wrong/missing opted capability and route failure never fallback; all17 currency pages plus eight fixed-block card/history pairs, exact full86400 and120s final expiry/canonical/config/history/identity checks and1active/1sec/32queue unchanged"
       ]
     },
     {
@@ -984,14 +999,15 @@
       "sources": [
         "scripts/check-python-publication.py",
         "scripts/check-focused-evidence.py",
-        "zzz_ops/review_bundle.py"
+        "zzz_ops/review_bundle.py",
+        "scripts/build-wallet-summary-batch.py"
       ],
       "cases": [
         "exactsource/assertion/methodID binding",
         "sourceexactreuse/historical/newexecution distinct",
         "no name-match/count-only/summedoverlapcoverage",
         "maxstate/runtime/fullproviderapproval staysseparate",
-        "schema4 admits exactly the consolidated current report after existing guards; schema1-3 and other report exclusions unchanged"
+        "schema4 admits exactly the consolidated current report after existing guards; schema1-3 and other report exclusions unchanged; reproducible separate pinned Windows compiler helper artifact is not a normalF6 graph change; R10 is a reader generation, not canonicalV10 adoption; preserve original failed fixture receipts and count unique methods separately from failed-only rerun executions"
       ]
     }
   ],
@@ -1029,5 +1045,5 @@
     }
   ],
   "external_website_source_scope": "reports/whole-workload-review-20261119/WEBSITE_SOURCE_SCOPE.json",
-  "external_scope_rule": "Published website HEAD JavaScript/HTML is inventoried separately; doc-only corrections do not change application code or imply browser execution/adoption."
+  "external_scope_rule": "Published website HEAD JavaScript/HTML is inventoried separately; doc-only corrections do not change application code or imply browser execution/adoption. New Source10 complete-summary read-module changes are separately bound by the R10 source generation and NEW focused controls; existing signer/configs/preparation/UI/Source9 remain byte-identical. Isolated execution is not site rollout or real-provider approval."
 }

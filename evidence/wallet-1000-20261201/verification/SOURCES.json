@@ -1,0 +1,55 @@
+{
+  "actual_execution_or_current_qualification_inferred_from_copy": false,
+  "files": {
+    "collect_full_c859.py": {
+      "bytes": 14713,
+      "sha256": "4dcfbeb695485bcf798f8b2fdd229220bb904190149f3718acd62346e0cfdf32"
+    },
+    "collect_full_host_c859.py": {
+      "bytes": 2284,
+      "sha256": "63c7863490ddbe83c74bbbc97a13f5fc798bb0e0452729ab706d992378a5e8a3"
+    },
+    "maximum_capture.mjs": {
+      "bytes": 4591,
+      "sha256": "2039c421808e6a69e870d0cce95b4290f24d81f609b5a6e97d616cee8de39cf8"
+    },
+    "maximum_raw_proofs_r10.mjs": {
+      "bytes": 23257,
+      "sha256": "6f42190fca38e1426554ee2ceb77ccbbc3e80e174aa89b1429cfe31f9440a628"
+    },
+    "micro_source10_r10_v2.mjs": {
+      "bytes": 16493,
+      "sha256": "848bfeaeddcfe6f00822f272541f1bc586045f6b6c4b7e10c829870ac22b3a25"
+    },
+    "read_reuse_r10_micro.py": {
+      "bytes": 13555,
+      "sha256": "ebfd777f9603e8ca4401309c7d7673eddca56aded9ce6072e61126cd361db4e5"
+    },
+    "read_services_ready_r10_v2.py": {
+      "bytes": 8515,
+      "sha256": "cc5176d8903a941c3b81230e8cec66a5329f02c8afa37c1f567b0d576d946455"
+    },
+    "review_maximum_checkpoint_r10.py": {
+      "bytes": 26685,
+      "sha256": "cc8d9b4c1b7bad3ee7167b6705617ffc9e02a8fc4a9b491c9f8887b16b12f7f8"
+    },
+    "review_maximum_checkpoint_r10_v2.py": {
+      "bytes": 26869,
+      "sha256": "97a14d9df32282eeb6b0e9a0b63657b77a37b468181d3352624e6df4d9d43a06"
+    },
+    "source10_maximum_journey_r10.mjs": {
+      "bytes": 10242,
+      "sha256": "760a6ed8ef09f7ccf6e27b703a0ff8ab69dadb5f7dfcc0f89e8181ca3e094d9b"
+    },
+    "test_review_maximum_checkpoint_r10_v2.py": {
+      "bytes": 3553,
+      "sha256": "f34e13ee0bb55356ec6a7f50b28257412ea5b081c60a711a35e719228dedea1b"
+    }
+  },
+  "historical_review_maximum_checkpoint_r10_py": "Known omitted-summary-identity refusal; retained only for failure provenance and exact offline delta controls. Use the reviewed v2 for this new reader, never reinterpret old checkpoints.",
+  "kind": "exact_verification_source_for_review_not_a_recovery_or_runtime_package",
+  "operational_configuration_checkpoint_DB_state_catalogue_bodies_or_signer_data": false,
+  "original_source_bytes_and_all_passed_evidence_unchanged": true,
+  "schema": 1,
+  "scope": "Read-only consumer/proof and historical/current private reviewer source. Fixed /source-website,/source-next,/tools,/work aliases require a separately authorised isolated lab; source alone does not grant deployment/service adoption authority."
+}

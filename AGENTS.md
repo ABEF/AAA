@@ -36,7 +36,7 @@ This is an undeployed production candidate; production is **NOT APPROVED**.
 
 ## 27 November F6 wallet-read follow-through
 
-Actual normal F6 review found a legitimate304131-gas LP component above the old250k helper allowance. The user explicitly approved500k LP reads and three NFTs/helper, retaining24M total,50k plain/1M royalty and all API/financial/transaction limits. Adopt matching Python/Solidity/artifact and a NEW reviewed source-bound checkpoint; never relabel the old artifact. Frozen protocol F6 sources stay unchanged. The current source inventory is193Python/2174definitions/282lambdas,61/39/4 and1021ABI rows.
+Actual normal F6 review found a legitimate304131-gas LP component above the old250k helper allowance. The user explicitly approved500k LP reads and three NFTs/helper, retaining24M total,50k plain/1M royalty and all API/financial/transaction limits. Adopt matching Python/Solidity/artifact and a NEW reviewed source-bound checkpoint; never relabel the old artifact. Frozen protocol F6 sources stay unchanged. The current R10 reader source inventory is198Python/2241definitions/283lambdas,61/39/4 and1021ABI rows. Plan counts are207 top-level classes/105 subfamily partitions, obligations rather than executed tests.
 
 Use [the current qualification](reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through) and [machine evidence](evidence/wallet-f6-20261127/INDEX.json). The affected1000-NFT/66-descriptor model fits individual requests, but17pages take121.438s without physicalHTTP; this does not qualify120s complete-wallet/provider performance. The old1000-NFT substitute-access fixture lacks genuine normal history. Raw states/DB/configuration/runtime binaries remain outside Git. Keep all original failures, source-specific scopes and current readiness limits. No existing site, service, Anvil8902, journal, signer or paused heartbeat adoption.
 
@@ -57,7 +57,8 @@ source13/19 membership or old journal/package adoption. A NEW matching checkpoin
 is required. The first83.825s run remains NONPASS from combined evidence size;
 the final output-only partition keeps every artifact1MiB and all assertions.
 Use [current card/history evidence](evidence/wallet-cards-20261127/INDEX.json).
-Maximum normal1000F6/lineage/provider/rollout remain open. CWR09 is fixed through
+That earlier source's maximum normal1000F6/lineage/provider/rollout remain open.
+CWR09 is fixed through
 advertised `fixed_block_nft_view_profile:1` for exact7 plus both history profiles:
 NFT+earnings use the same captured number/hash. Older latest endpoints remain
 explicit compatibility; no fixed-route failure falls back to latest. Nine NEW
@@ -69,6 +70,61 @@ Use [moving-head evidence](evidence/wallet-moving-head-20261127/INDEX.json).
 Matching API/worker/Nginx/consumer and NEW reviewed checkpoint require separate
 adoption. Signer/null configurations, NFT economics and all limits stay. Existing sites/services/journals,
 Anvil8902, public-null/Anvil-only signer and paused heartbeat stay untouched.
+
+## 1 December CWR07 maximum-wallet follow-through
+
+The new source candidate uses15-ID internal proof groups/3NFT helpers, exact
+same-identity duplicate-prefetch elimination and request-local royalty summaries.
+Own per-NFT actual monetary/identity checks remain. Offline checkpoint groups
+release finished raw data under one outer BuildBudget; nested-cache reuse refuses.
+Optional `runtime_catalogue` is reviewed static exact code, not financial state:
+offline full Ethereum Keccak check, independent index/body SHA review, own live
+canonical code plus each expected pin,1MiB index/24576-byte bodies/shared8MiB.
+Missing or mismatched configured data fails closed; defaults/keeper stay pure.
+New module/producer and eight reviewed deltas require the NEW124-file V7 closure
+and a NEW matching checkpoint. Public-source-only staging is not adoption.
+Actual genuine1000NFT/66descriptor/eight-card120s qualification remains in progress;
+retain every original failure and source-specific scope. Existing sites, services,
+Anvil8902, journals, public-null/Anvil-only signing and paused heartbeat stay.
+
+## 2 December R9 read-only admission candidate
+
+R9 is a new reader source generation, not old website Source9 or canonicalV9.
+Its125-file runtime adds one pure checkpoint module and six reviewed product
+deltas. The explicit `--reuse-checkpoint-admission` flag defaults off and accepts
+only original exact7/read1/schema2 reviewed checkpoints on read-only listeners;
+preparation, legacy and lineage modes reject that flag. Use NEW matching source,
+catalogue and checkpoint artifacts; never relabel V7/V8 bytes or adopt old journals.
+The parent eagerly validates the complete immutable prefix once. Each fresh child
+still rechecks bounded file/SHA, current sources, configured and parsed identities,
+path/schema, then every live canonical/financial/final proof. Selected seeds are
+independent and preserve suffix-only new NFTs/currencies, full shared/exact-LP
+state and the complete86400-second window. This is trusted private parent data,
+never HTTP/config-supplied prepared state or a live financial cache.
+
+Large private transfers occur only after a tracked fresh spawn, under the same
+30s worker envelope. The child is the sole reader; the sender owns its write
+handle. Kill/reap before sender cleanup; uncertainty retains references and
+quarantines the slot before reuse. Preserve original Windows fixture failures,
+early-cancellation uncertainty and exact focused receipt scopes. Single-request
+proof does not qualify four concurrent worst-case requests or sustained memory.
+Actual maximum Ubuntu IPC/RSS, full120s/provider/lineage/adoption acceptance lives
+in the [current review](reports/CURRENT_REVIEW.md). Existing services/sites,
+Anvil8902, journals, public-null/Anvil-only signing and paused heartbeat stay.
+
+## 2 December complete-wallet summary candidate
+
+Reader generation R10 is separate from canonicalV10/website Source10. New integer `wallet_summary_batch:1` is defaultOFF, exact7/read1/original history only and must be bound BEFORE a NEW matching catalogue/checkpoint. Without a reviewed CP no capability/route is available. Protocol `complete_wallet_summary_profile:1` and Source10 manifest `wallet_summary_profile:1` select one complete summary, retaining old16-ID/helper1/profile2 defaults. Every NFT keeps actual owner/ordinal/status/custody/share/currentLPValue/native-claimable proofs; global custody denominators and both physical LP checks survive all15-ID groups. Fixed helper3NFTs/24M uses 7plain50k, outer NFTvalue1M, RewardsETH500k and RoyaltiesETH1M; the existing500k inner LP component is unchanged. No derived NAV, scalar retry or cross-request financial cache. All17 earnings slices/66descriptors/eight fixed-block card pairs, full86400s,120s and request/cache/queue limits remain. Opted failures have no old-route/latest fallback. NEW129-file runtime closure/checkpoint/provider/performance/lineage/concurrency/adoption are separate qualifications. Local read-module publication changes no signer/null configuration/site/service/journal.
+Actual isolated R10 maximum acceptance now passes1000NFTs/66descriptors/eightcards:
+35GETs/1181client-and-independentRPC/98.230088s, finalage102.712s/120s
+(17.288s margin), including final raw/canonical proofs/capture/full86400s.
+The NEW129-file source/catalogue/checkpoint and three Source10 read modules are
+source candidates only. Preserve passed-stage reuse and original stale-head,
+prefix404/global-TCP-readiness failures. Public prefixed ingress is a separate
+source-only preset, not a rollout. This single-owner/one-main controlled fixture
+does not qualify real providers, four-way load/sustained memory,
+mixed-owner/rarity/residual/lineage or any source/checkpoint/service/site adoption.
+All owned C859 lab units/node stopped; existing environments stay unchanged.
 
 ## Current implementation and required rights
 
@@ -136,7 +192,7 @@ Anvil8902, public-null/Anvil-only signer and paused heartbeat stay untouched.
 - Preserve source-specific failures/skips and distinguish new execution from exact
   reuse. Do not rerun unchanged contract/browser/keeper suites. Use focused affected
   checks; record actual method/source/fixture scopes without summing overlaps.
-- Current inventory is `evidence/wallet-moving-head-20261127/FUNCTION_INVENTORY.json`.
+- Current inventory is `evidence/wallet-1000-20261201/FUNCTION_INVENTORY_R10.json`.
   Optional `wallet_read_batch:1` selects read profile2; omitted/zero remains profile1.
   Constructor-only fixed STATICCALL aggregation is read-only and outside the frozen
   protocol graph. Keep exact per-NFT accounting/full86400s/request/cache/gas bounds;

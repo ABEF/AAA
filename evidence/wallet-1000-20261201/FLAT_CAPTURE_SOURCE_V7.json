@@ -1,0 +1,14 @@
+{
+  "recorded_at_utc": "2026-12-01T17:25:59.488535+00:00",
+  "command": "python -B -X utf8 -m unittest tests_python.test_canonical_flat_capture -v",
+  "exit_code": 0,
+  "distinct_methods": 5,
+  "elapsed_reported_seconds": 0.002,
+  "result": "PASS",
+  "rerun_reason": "Final capture-map validation changed after the preliminary four methods; five affected checks execute final guarded capture. No unchanged historical suite selected.",
+  "sources_after_execution": {
+    "frontend_api/canonical_cache.py": "875ddd0ece6bae7d19cf2399f970358c956dbe2495d8f0ef97bdbc352de7d2d4",
+    "tests_python/test_canonical_flat_capture.py": "ab51b135052b99161674566ff955c736763622db2100c3e22da6fbbf2a8da908"
+  },
+  "production_approved": false
+}

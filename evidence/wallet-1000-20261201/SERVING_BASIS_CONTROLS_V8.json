@@ -1,0 +1,19 @@
+{
+  "complete": true,
+  "helper_source_sha256": "7fd1295b9b49640546122e9898e140dc07b8f967a9af49ca2b68304720066bdd",
+  "original_pre_fee_hash_reconstructed": true,
+  "original_producer_alias_reproduced": true,
+  "production_approved": false,
+  "refused_cases": [
+    "nested_configuration_mismatch",
+    "top_gas_mismatch",
+    "matched_but_raised_gas",
+    "padding",
+    "scope",
+    "extra_basis_field",
+    "malformed_fee_policy"
+  ],
+  "saved_basis_and_activation_not_mutated": true,
+  "schema": 1,
+  "scope": "NEW pure fee-basis reconstruction controls; no unchanged app tests, RPC or transaction execution"
+}

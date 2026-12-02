@@ -1,0 +1,327 @@
+{
+  "OS_exit_status_available_at_late_poll": false,
+  "actual_five_GET_measurement": {
+    "actual_GETs": 5,
+    "actual_HTTP200s": 5,
+    "actual_RPCs": 300,
+    "actual_probe_elapsed_ms": 11303.710985,
+    "actual_probe_final_snapshot_age_ms": 16300,
+    "measured_conservative_forecast": {
+      "API_GETs": 35,
+      "cards": 8,
+      "complete_summary_requests": 1,
+      "decision": "NEW_FRESH_ANCHOR_REQUIRED",
+      "earnings_pages": 17,
+      "estimated_journey_ms": 102258.01534399997,
+      "forecast_includes_all_measured_prefetch_work": true,
+      "forecast_may_overcount_scheduler_wait": true,
+      "ideal_new_fresh_anchor_estimated_final_age_ms": 102123.28190099998,
+      "not_a_guarantee": true,
+      "ownership_pages": 1,
+      "proof_reserve_basis": "Measured full1000-NFT independent summary proof PLUS at least reviewed reserve/14 times one-card current proof for eight cards and all scalar global/current/LP checks",
+      "recorded_probe_decision": "FINITE_ESTIMATE_ONLY_REQUIRES_FULL_JOURNEY",
+      "recorded_probe_estimated_journey_ms": 102123.28190099998,
+      "reviewed_minimum_final_proof_reserve_ms": 1000,
+      "same_anchor_age_at_forecast_ms": 16300,
+      "same_anchor_estimated_final_snapshot_age_ms": 118423.28190099998,
+      "selected_proof_reserve_ms": 1031.2730929999998
+    }
+  },
+  "cleanup": {
+    "stop": {
+      "existing_services_changed": false,
+      "services": [],
+      "stopped": true
+    },
+    "stop-services": {
+      "existing_services_changed": false,
+      "services": [
+        {
+          "OS_exit_code": null,
+          "OS_exit_status_available": false,
+          "cgroup_absent_or_empty": true,
+          "kind": "proxy",
+          "no_live_process": true,
+          "phase": "micro"
+        },
+        {
+          "OS_exit_code": null,
+          "OS_exit_status_available": false,
+          "cgroup_absent_or_empty": true,
+          "kind": "api",
+          "no_live_process": true,
+          "phase": "micro"
+        },
+        {
+          "OS_exit_code": null,
+          "OS_exit_status_available": false,
+          "active_state": "inactive",
+          "kind": "api",
+          "load_state": "not-found",
+          "no_live_process": true,
+          "phase": "full"
+        }
+      ],
+      "stopped": true
+    }
+  },
+  "complete": true,
+  "completed_phases_or_passed_micro_rerun_by_curation": false,
+  "consumer_result_and_provenance": {
+    "root/work/job-micro-001/CAPTURE.json": {
+      "bytes": 237,
+      "sha256": "63b6e34068c5df6bdfad40fad53b2eac1ab28f750d18fef8e82384d495bf851f"
+    },
+    "root/work/job-micro-001/RESULT.json": {
+      "bytes": 1452,
+      "sha256": "3963a27bc40e6f17c545947b1a7931c248f0403e5170d77226e4f534d53ce99e"
+    },
+    "root/work/micro-001/REQUESTS.json": {
+      "bytes": 46604,
+      "sha256": "1e4ae537ea989bd9f419b025e818213ef6b1fb5ed893a02dda63d07517053cf6"
+    },
+    "root/work/micro-001/RESULT.json": {
+      "bytes": 4697,
+      "sha256": "afc31803a1fe7f1a1096b3e251c5ead772d4ca6edaab99f5f11eb0e4a7452f5c"
+    },
+    "root/work/micro-pins-001.json": {
+      "bytes": 2901,
+      "sha256": "bcea00a0f028b96153f64652beb58ae524939f450aa35e3725f54a411cc0dbc0"
+    }
+  },
+  "existing_environments_changed": false,
+  "kind": "sanitized_actual_R10_five_GET_pass_and_separate_readiness_refusal",
+  "limits": {
+    "helper_total_gas": 24000000,
+    "history_window_seconds": 86400,
+    "logical_RPC": 1024,
+    "physical_POST": 2048,
+    "request_cache_bytes": 8388608,
+    "request_seconds": 25,
+    "response_bytes": 1048576,
+    "snapshot_age_seconds": 120,
+    "wallet_elapsed_seconds": 120
+  },
+  "local_curation": {
+    "RPC_calls": 0,
+    "SSH_calls": 0,
+    "application_phases_executed": 0,
+    "credentials_or_endpoints_exported": false,
+    "existing_machine_outputs_only": true,
+    "human_docs_Todo_or_INDEX_edited": false,
+    "old_evidence_rewritten": false,
+    "raw_DTO_or_runtime_body_exported": false,
+    "raw_checkpoint_exported": false,
+    "raw_configuration_exported": false,
+    "raw_database_exported": false,
+    "tests_executed": 0
+  },
+  "local_source_receipts": {
+    "cache-wallet-maximum-20261201/reader/c855-r10-call-048/EXECUTION.json": {
+      "bytes": 633,
+      "sha256": "409a6319b930c1f7e6113766510105c5c6dc2396db8d1b0c02fa67c791d5ffe6"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-call-048/stdout.json": {
+      "bytes": 7046,
+      "sha256": "8b55ec8d2985e51f796b3d1c960d514991e6d215dfba1631c0d1cb7ddf9eeda4"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-pipeline-001/FAILURE.json": {
+      "bytes": 857,
+      "sha256": "f77b2c763febd1f5d65b501a4aa917554c4b4547b515f69fe179f8e3a80ae096"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-pipeline-001/FAILURE_CLEANUP_stop-services.json": {
+      "bytes": 71,
+      "sha256": "1b50faf2dfba213597141c0f7855914e69649ef6a688efb000378649b832031f"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-pipeline-001/FAILURE_CLEANUP_stop.json": {
+      "bytes": 55,
+      "sha256": "d9f72fe45b05ef113719b8399ba563cecf9b182596f5efacf321d6859b8a418a"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-reuse-inventory-001/EXECUTION.json": {
+      "bytes": 549,
+      "sha256": "d86bf66b53297fa9673b5c727f3765ac88e570e179f15839ec069b3c9ef946ca"
+    },
+    "cache-wallet-maximum-20261201/reader/c855-r10-reuse-inventory-001/stdout.json": {
+      "bytes": 13207,
+      "sha256": "4e12d74f47dfb713b21d017526d039f7f087ec3f1253fbc585e8b0be19b1ee34"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-call-010/EXECUTION.json": {
+      "bytes": 633,
+      "sha256": "be857c01ef0d9d5d5ecd2d13a2d16f13a3a5a8c93695248f85003237be1d9e48"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-call-010/stdout.json": {
+      "bytes": 4437,
+      "sha256": "0bd5c28c24039ac4921229b08182c6edfbc174d1612bb016e9fbb0c856f837ae"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-pipeline-001/FAILURE.json": {
+      "bytes": 865,
+      "sha256": "020d8ded2e5143f5bc17b9e6c1e2ecb92c64d13d30be92fc740c3cf48ec5d5a4"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-pipeline-001/FAILURE_CLEANUP_stop-services.json": {
+      "bytes": 71,
+      "sha256": "1b50faf2dfba213597141c0f7855914e69649ef6a688efb000378649b832031f"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-pipeline-001/FAILURE_CLEANUP_stop.json": {
+      "bytes": 55,
+      "sha256": "d9f72fe45b05ef113719b8399ba563cecf9b182596f5efacf321d6859b8a418a"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-reviewed-reuse-inventory-002/EXECUTION.json": {
+      "bytes": 591,
+      "sha256": "5e8c0b11b5167e566aedd72ff50adfa71e26368eafedc5fc0374fa3f267fd411"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-reviewed-reuse-inventory-002/stdout.json": {
+      "bytes": 18344,
+      "sha256": "78cbc9bd30f2aa787bf28eb303b84f0d6023baaf99c3dfeabffb3f6cee7a311b"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-serving-diagnostic-001/EXECUTION.json": {
+      "bytes": 459,
+      "sha256": "fc39cc7816cf505c4f27f0e3912e6899eaf82c755ef775444f72f10a8d818b6b"
+    },
+    "cache-wallet-maximum-20261201/reader/c856-r10-serving-diagnostic-001/stdout.json": {
+      "bytes": 1657,
+      "sha256": "e79cfcf5ae6bf5bc9b4eef75994e7ce7d03769fb994c07620b5010a6f64f30a0"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-micro-diagnostic-001/EXECUTION.json": {
+      "bytes": 320,
+      "sha256": "6549d7308e4ea34bb38419e99a498444afcf8aee49857324001f974dcbb5a406"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-micro-diagnostic-001/stdout.json": {
+      "bytes": 2572,
+      "sha256": "1b4e07cab0ddc232c4492e2a5337a79a115a1f23514563e27e03c087475c4bfe"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-call-014/EXECUTION.json": {
+      "bytes": 633,
+      "sha256": "3ca23aae84d42c4009f13f8cf385deb3d0ae0694c66e91d11b7668245d9d226d"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-call-014/stdout.json": {
+      "bytes": 3595,
+      "sha256": "763c5ffb232dc0bb445b620c4edc965327dd7f2ba185f5790d47388a0924e456"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-pipeline-001/FAILURE.json": {
+      "bytes": 833,
+      "sha256": "8cf93795b2c6d46e05bc8df5d1d754ce1ccc3d999dd9c85b81343c945ececa61"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-pipeline-001/FAILURE_CLEANUP_stop-services.json": {
+      "bytes": 911,
+      "sha256": "52104590c61bf116ca6ef3b7104364e3b3857ccaeacc62bcca1f48d6e8311a62"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-pipeline-001/FAILURE_CLEANUP_stop.json": {
+      "bytes": 55,
+      "sha256": "d9f72fe45b05ef113719b8399ba563cecf9b182596f5efacf321d6859b8a418a"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-serving-reuse-inventory-001/EXECUTION.json": {
+      "bytes": 549,
+      "sha256": "2a556f23c9a791614fffe6ceff7c5293efb27e342b0c467395b5cb946ddff417"
+    },
+    "cache-wallet-maximum-20261201/reader/c857-r10-serving-reuse-inventory-001/stdout.json": {
+      "bytes": 4694,
+      "sha256": "2bfb4e01ea8d2ba1b4c328b13f171184283de390c29f79ceca2a7e448830bf04"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-call-014/stdout.json": {
+      "bytes": 3367,
+      "sha256": "255bfaa882891353794566be686331c9fe5de8d1d5bc46cd28e0caa768286ff0"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-call-016/EXECUTION.json": {
+      "bytes": 637,
+      "sha256": "de5f9828635cdb7e194e86496536f81f9351bfa5980747e5efad5df279ca565c"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-call-016/stderr.raw": {
+      "bytes": 738,
+      "sha256": "d03aea8fbe0c49de57c01bd84e8ea2d276e9eef1dc2f26df5824231a952827aa"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-micro-reuse-inventory-001/EXECUTION.json": {
+      "bytes": 549,
+      "sha256": "0bb66ea26add00bd48d183b110b759d8bdbb6d0ca4e19d2a217d605263cff1e9"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-micro-reuse-inventory-001/stdout.json": {
+      "bytes": 4600,
+      "sha256": "33f48af7a93cbbe041922e7350f5f2c300fe88eb7bbbc04fbb94cca8278c079c"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-pipeline-001/FAILURE.json": {
+      "bytes": 189,
+      "sha256": "be38fd719815c65975586f2a4552cc472a2e01d1eaccc26dbc639951eb2eb154"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-pipeline-001/FAILURE_CLEANUP_stop-services.json": {
+      "bytes": 952,
+      "sha256": "64b400cc96bbe8d02488c66e43fd1972e39dcde70548974297fc5406f6ed1243"
+    },
+    "cache-wallet-maximum-20261201/reader/c858-r10-pipeline-001/FAILURE_CLEANUP_stop.json": {
+      "bytes": 55,
+      "sha256": "d9f72fe45b05ef113719b8399ba563cecf9b182596f5efacf321d6859b8a418a"
+    },
+    "cache-wallet-maximum-20261201/reader/read_services_ready_r10.py": {
+      "bytes": 6279,
+      "sha256": "d8c6524b819a46f52c506881b7a45896597c754fbb43c8946210266f478a23e2"
+    }
+  },
+  "micro_scope": {
+    "NFTs": 1000,
+    "cards": 1,
+    "checks_verified_by_source_pinned_stopped_inventory": [
+      "exact_configuration_manifest_literal_reference_and_source_generation",
+      "five_actual_HTTP200_replies_with_exact_RPC_observation_count",
+      "independent_complete_summary_raw_proof_all1000_NFTs",
+      "one_card_actual_native_and_all66_currency_proof",
+      "all_final_identity_and_real120s_age_checks"
+    ],
+    "complete_window_seconds": 86400,
+    "financial_descriptors": 66,
+    "forecast_is_execution_proof": false,
+    "full35_journey_passed": false,
+    "raw_proof_basis": "Finite same-owner literal-rights fixture plus actual current global backed books and rational per-NFT floors; not1000 independent repeated getters",
+    "royalty_currencies": 65
+  },
+  "original_history_database_sha256": "7de67f3fb002ddf286340f01ab2d0e1472b06a0a385b8b6aa85e3d7825397026",
+  "production_approved": false,
+  "production_provider_lineage_concurrency_or_rollout_qualified": false,
+  "public_transactions": 0,
+  "schema": 1,
+  "separate_full_start_readiness_refusal": {
+    "action": "start-api",
+    "actual_elapsed_seconds": 1.155999999999949,
+    "actual_error_kind": "ValueError",
+    "actual_exit_code": 1,
+    "full_HTTP_journey_started": false,
+    "full_proxy_started": false,
+    "known_source_reason": "bounded_listener_process_metadata",
+    "limits_raised": false,
+    "original_five_GET_pass_preserved": true,
+    "original_helper_sha256": "d8c6524b819a46f52c506881b7a45896597c754fbb43c8946210266f478a23e2",
+    "original_stderr_sha256": "d03aea8fbe0c49de57c01bd84e8ea2d276e9eef1dc2f26df5824231a952827aa",
+    "phase": "full",
+    "safe_source_trace": [
+      {
+        "function": "start_read_api",
+        "line": 51,
+        "source": "read_services_r10_v3.py"
+      },
+      {
+        "function": "service_launch",
+        "line": 24,
+        "source": "read_services_r10_v3.py"
+      },
+      {
+        "function": "wait_owned_listener",
+        "line": 104,
+        "source": "read_services_ready_r10.py"
+      },
+      {
+        "function": "listener",
+        "line": 82,
+        "source": "read_services_ready_r10.py"
+      },
+      {
+        "function": "bounded_proc",
+        "line": 38,
+        "source": "read_services_ready_r10.py"
+      }
+    ],
+    "shared_table_growth_diagnosis_is_distinct_from_observed_cap_refusal": true,
+    "source_confirmed_failed_input": "Global process network TCP table exceeded original1048576-byte metadata bound",
+    "unrelated_TIME_WAIT_rows_counted": false
+  },
+  "source_controller_sha256": "40094468e7299942894d34561832842d9cb3834ef759a115988a887b24cae5fb",
+  "source_files": 129,
+  "source_generation_sha256": "b00db552d176b0e91401bafddb95e3f7f13d4f4c6c562d02cc5b6c7cd7eac540",
+  "website_files": 26
+}

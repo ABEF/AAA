@@ -1,0 +1,1326 @@
+{
+  "actual_worker_pool_IPC": {
+    "active": false,
+    "completion_evidence": {
+      "exit_status_fabricated": false,
+      "immutable_launch_receipt_bound": true,
+      "process_exit_status_unavailable_after_unit_unload": true,
+      "result_present": true,
+      "source_files_verified": 125,
+      "verified": true
+    },
+    "last_captured_stage": {
+      "actual_UTC_seconds": 1796229615.900817,
+      "stage": "fresh_child_aggregate_private_pipe_request"
+    },
+    "result": {
+      "DTO_or_monetary_values_exported": false,
+      "HTTP_calls": 0,
+      "active_requests": 1,
+      "actual_IPC_serialized_bytes": null,
+      "admission_enabled": true,
+      "aggregate_response_sha256": "b6e49f8e195ef46b9b3149ecd707d675e74537d919231eea83ad723ddd30ac9a",
+      "aggregate_selected_currencies": 4,
+      "aggregate_verified_NFTs": 1000,
+      "block_hash": "0x0cfb015ed270fbeed2498fa0cc2d5a63fcc4d463565f9148c5daac9d4fda1df4",
+      "block_number": 3458,
+      "checkpoint_bytes": 16323756,
+      "checkpoint_sha256": "17256c9ed63b70a57c8c0ee756f80dfe52bde1840794b5ca5799fbdb464457d0",
+      "complete": true,
+      "completed_children_max_RSS_KiB": 178040,
+      "descriptors": 66,
+      "distinct_supervisors": true,
+      "eager_pool_construction_ms": 1224.0559365600348,
+      "final_snapshot_age_ms": 30544.64316368103,
+      "fresh_child_aggregate_including_IPC_ms": 4604.374680668116,
+      "fresh_child_request_including_IPC_ms": 948.643846437335,
+      "independent_fresh_requests": 2,
+      "limits_or_read_code_overridden": false,
+      "memory_sampling": {
+        "largest_child_sampled_RSS_bytes": 96698368,
+        "maximum_own_processes": 3,
+        "not_cgroup_charged_memory": true,
+        "parent_peak_sampled_RSS_bytes": 186281984,
+        "peak_sum_RSS_bytes": 275378176,
+        "sampled_stages": {
+          "eager_parent_pool": {
+            "largest_child_sampled_RSS_bytes": 0,
+            "parent_peak_sampled_RSS_bytes": 173182976,
+            "peak_sum_RSS_bytes": 173182976,
+            "samples": 24
+          },
+          "fresh_child_aggregate_private_pipe_request": {
+            "largest_child_sampled_RSS_bytes": 95232000,
+            "parent_peak_sampled_RSS_bytes": 186281984,
+            "peak_sum_RSS_bytes": 247869440,
+            "samples": 218
+          },
+          "fresh_child_private_pipe_request": {
+            "largest_child_sampled_RSS_bytes": 96698368,
+            "parent_peak_sampled_RSS_bytes": 165703680,
+            "peak_sum_RSS_bytes": 275378176,
+            "samples": 38
+          }
+        },
+        "samples": 280,
+        "sampling_interval_seconds": 0.02,
+        "sum_includes_shared_pages": true
+      },
+      "one_parent_prototype": true,
+      "parent_max_RSS_KiB": 181916,
+      "plan_sha256": "6bfa190909381933c2b97237b229501c24f2c8fc2cbd4fc20471d266b64b1f8c",
+      "producer_aux_sha256": "209ec36b382da8c8a0e942e767c1f4f6f07f4c4b3f012e1d7730438b59843bcc",
+      "production_adoption": false,
+      "production_approved": false,
+      "projection_file_sha256": "4ec24794d3c71b2fe2a763bdd149565bf52f56541ec40a8620083c9fb914974e",
+      "raw_checkpoint_rechecked_in_fresh_child": true,
+      "request_child_reaped": true,
+      "response_sha256": "87613bf9f6b68cb5446a49984f443d02e7c58fc3969081be5e158f03fe5f0047",
+      "schema": 1,
+      "scope": "Actual1000-NFT-book four-client WorkerPool ON; one16-NFT wallet-view and next distinct-supervisor1000-NFT/four-currency aggregate. Not full-wallet HTTP/120s, concurrency, provider or maximum-lineage qualification",
+      "selected_NFTs": 16,
+      "signing_or_submission": false,
+      "source_generation_sha256": "a95a8f4f852e61243f67b32977ea9f9c53e28fbcf3363d56bffe32ba6990ad32",
+      "total_elapsed_ms": 6783.104112371802,
+      "wallet_NFTs": 1000,
+      "worker_sha256": "872184929bb559f8afd3a42ada57457860158cde4fc66d2521b09c6730e75dc7",
+      "workers": 4
+    },
+    "result_sha256": "d26e9f9e47ea42dbf182c1a5e7ec9080caa415f542cfafe594eea055632e2f22",
+    "unit_exit_status_available": false,
+    "unit_state": {
+      "ActiveState": "inactive",
+      "ExecMainCode": null,
+      "ExecMainStatus": null,
+      "Id": "popl-wallet-reader-maximum-r9-20261202-c854-worker-pool-ipc-r9-001.service",
+      "InvocationID": "",
+      "LoadState": "not-found",
+      "MainPID": "0",
+      "MemoryCurrent": null,
+      "MemoryPeak": null,
+      "Result": null,
+      "RootDirectory": ""
+    },
+    "unit_unloaded": true
+  },
+  "complete": true,
+  "completed_OFF_profile_reused_separately": true,
+  "completed_R9_checkpoint_catalogue_review_reused": true,
+  "existing_environments_unchanged": true,
+  "full_HTTP_120s_qualified": false,
+  "measurements": {
+    "NAV": {
+      "active": false,
+      "completion_evidence": {
+        "exit_status_fabricated": false,
+        "immutable_launch_receipt_bound": true,
+        "process_exit_status_unavailable_after_unit_unload": true,
+        "result_present": true,
+        "source_files_verified": 125,
+        "verified": true
+      },
+      "mode": "NAV",
+      "result": {
+        "API_and_financial_limits_changed": false,
+        "NFT_ID_sha256": "fba7bc921ba0b6894d95d72da3e4bd7aff7ccbb7c749955ac203aba64f0d0732",
+        "RPC_calls": 15,
+        "block_hash": "0x0cfb015ed270fbeed2498fa0cc2d5a63fcc4d463565f9148c5daac9d4fda1df4",
+        "block_number": 3458,
+        "complete": true,
+        "elapsed_seconds": 0.016675839200615883,
+        "maximum_RPC_calls": 24,
+        "maximum_call_gas": 1000000,
+        "maximum_seconds": 25,
+        "outer_1M_available": true,
+        "outer_1M_matches_independent_raw_NAV": true,
+        "outer_500k_available": false,
+        "outer_500k_zero_if_unavailable": true,
+        "production_approved": false,
+        "raw_amounts_or_operational_configuration_exported": false,
+        "same_value_if_both_available": true,
+        "schema": 1,
+        "scope": "Same-current-anchor500k/1M outer NFT view and independent actual NAV; no cap adoption",
+        "snapshot_max_age_seconds": 120,
+        "source_generation_sha256": "a95a8f4f852e61243f67b32977ea9f9c53e28fbcf3363d56bffe32ba6990ad32",
+        "transactions_submitted": 0,
+        "worker_sha256": "bc2de03321d9c57ffc28445a7f70f4918181ed7ddb5031a837f504a43326897a"
+      },
+      "result_sha256": "68e01ae29376f66ae6d1bb3946e443b06649d30e47182de0440f02b35e5f2dd9",
+      "unit_exit_status_available": false,
+      "unit_state": {
+        "ActiveState": "inactive",
+        "ExecMainCode": null,
+        "ExecMainStatus": null,
+        "Id": "popl-wallet-reader-maximum-r9-20261202-c854-r9-NAV.service",
+        "InvocationID": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": null,
+        "MemoryPeak": null,
+        "Result": null,
+        "RootDirectory": ""
+      },
+      "unit_unloaded": true
+    },
+    "ON": {
+      "active": false,
+      "completion_evidence": {
+        "exit_status_fabricated": false,
+        "immutable_launch_receipt_bound": true,
+        "process_exit_status_unavailable_after_unit_unload": true,
+        "result_present": true,
+        "source_files_verified": 125,
+        "verified": true
+      },
+      "mode": "ON",
+      "result": {
+        "API_POST_limit": 2048,
+        "API_logical_limit": 1024,
+        "API_seconds": 25,
+        "block_hash": "0x0cfb015ed270fbeed2498fa0cc2d5a63fcc4d463565f9148c5daac9d4fda1df4",
+        "block_number": 3458,
+        "capsule_or_DTO_exported": false,
+        "capsule_type": "tuple",
+        "child_construction_CPU_ms": 26.234784000000122,
+        "child_construction_ms": 26.233267039060593,
+        "complete": true,
+        "configuration_sha256": "4ec24794d3c71b2fe2a763bdd149565bf52f56541ec40a8620083c9fb914974e",
+        "constructor_profile": [
+          {
+            "cumulative_seconds": 0.025383125000000003,
+            "function": "__init__",
+            "line": 115,
+            "module": "service.py",
+            "own_seconds": 0.000327798,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.022784709,
+            "function": "__init__",
+            "line": 55,
+            "module": "earnings.py",
+            "own_seconds": 3.0989000000000004e-05,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.022734293000000003,
+            "function": "__init__",
+            "line": 261,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 1.6536000000000002e-05,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.022715645000000003,
+            "function": "_accept_admission",
+            "line": 337,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 6.0312e-05,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.009541104,
+            "function": "<built-in method _hashlib.openssl_sha256>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.009541104,
+            "primitive_calls": 28,
+            "total_calls": 28
+          },
+          {
+            "cumulative_seconds": 0.008518053000000001,
+            "function": "<method 'read' of '_io.BufferedReader' objects>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.008518053000000001,
+            "primitive_calls": 26,
+            "total_calls": 26
+          },
+          {
+            "cumulative_seconds": 0.001887991,
+            "function": "encode",
+            "line": 76,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 0.000627583,
+            "primitive_calls": 134,
+            "total_calls": 1360
+          },
+          {
+            "cumulative_seconds": 0.0015600100000000001,
+            "function": "thaw",
+            "line": 125,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 1.0184000000000001e-05,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.001540443,
+            "function": "_thaw",
+            "line": 99,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.000569728,
+            "primitive_calls": 2,
+            "total_calls": 755
+          },
+          {
+            "cumulative_seconds": 0.00144494,
+            "function": "<built-in method builtins.all>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 6.3236e-05,
+            "primitive_calls": 102,
+            "total_calls": 102
+          },
+          {
+            "cumulative_seconds": 0.0013472620000000001,
+            "function": "source_identity",
+            "line": 55,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 4.5224000000000006e-05,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.001317307,
+            "function": "__init__",
+            "line": 56,
+            "module": "rpc.py",
+            "own_seconds": 2.0874e-05,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.0012763030000000001,
+            "function": "build_opener",
+            "line": 565,
+            "module": "request.py",
+            "own_seconds": 3.6464e-05,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.001263241,
+            "function": "<genexpr>",
+            "line": 360,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 6.5759e-05,
+            "primitive_calls": 67,
+            "total_calls": 67
+          },
+          {
+            "cumulative_seconds": 0.001252349,
+            "function": "<built-in method builtins.sorted>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.000151824,
+            "primitive_calls": 201,
+            "total_calls": 201
+          },
+          {
+            "cumulative_seconds": 0.001083411,
+            "function": "<lambda>",
+            "line": 85,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 0.00024960600000000004,
+            "primitive_calls": 606,
+            "total_calls": 606
+          },
+          {
+            "cumulative_seconds": 0.001052515,
+            "function": "dumps",
+            "line": 183,
+            "module": "__init__.py",
+            "own_seconds": 0.000504476,
+            "primitive_calls": 608,
+            "total_calls": 608
+          },
+          {
+            "cumulative_seconds": 0.0008094500000000001,
+            "function": "configured",
+            "line": 109,
+            "module": "runtime_catalogue.py",
+            "own_seconds": 1.0045000000000001e-05,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.000781979,
+            "function": "__init__",
+            "line": 70,
+            "module": "profile_wallet_r9.py",
+            "own_seconds": 4.6860000000000005e-06,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.000731973,
+            "function": "read_bytes",
+            "line": 1017,
+            "module": "pathlib.py",
+            "own_seconds": 2.6620000000000003e-05,
+            "primitive_calls": 25,
+            "total_calls": 25
+          },
+          {
+            "cumulative_seconds": 0.0006748780000000001,
+            "function": "add_handler",
+            "line": 434,
+            "module": "request.py",
+            "own_seconds": 0.000315027,
+            "primitive_calls": 20,
+            "total_calls": 20
+          },
+          {
+            "cumulative_seconds": 0.000672493,
+            "function": "reviewed_pins",
+            "line": 59,
+            "module": "runtime_catalogue.py",
+            "own_seconds": 3.215e-06,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.000654065,
+            "function": "visit",
+            "line": 63,
+            "module": "runtime_catalogue.py",
+            "own_seconds": 0.00047753600000000003,
+            "primitive_calls": 1,
+            "total_calls": 452
+          },
+          {
+            "cumulative_seconds": 0.000512693,
+            "function": "open",
+            "line": 1007,
+            "module": "pathlib.py",
+            "own_seconds": 9.454000000000001e-06,
+            "primitive_calls": 26,
+            "total_calls": 26
+          },
+          {
+            "cumulative_seconds": 0.000503239,
+            "function": "<built-in method _io.open>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.00022603800000000002,
+            "primitive_calls": 26,
+            "total_calls": 26
+          },
+          {
+            "cumulative_seconds": 0.000488376,
+            "function": "__init__",
+            "line": 1381,
+            "module": "request.py",
+            "own_seconds": 3.456e-06,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.00048464000000000005,
+            "function": "_create_https_context",
+            "line": 824,
+            "module": "client.py",
+            "own_seconds": 6.071e-06,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.00048093100000000003,
+            "function": "encode",
+            "line": 183,
+            "module": "encoder.py",
+            "own_seconds": 0.000166818,
+            "primitive_calls": 608,
+            "total_calls": 608
+          },
+          {
+            "cumulative_seconds": 0.00046586100000000003,
+            "function": "create_default_context",
+            "line": 683,
+            "module": "ssl.py",
+            "own_seconds": 1.2799e-05,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.000361522,
+            "function": "<built-in method __new__ of type object at 0xa44b40>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.000361522,
+            "primitive_calls": 30,
+            "total_calls": 30
+          },
+          {
+            "cumulative_seconds": 0.00035862000000000003,
+            "function": "__new__",
+            "line": 430,
+            "module": "ssl.py",
+            "own_seconds": 2.9740000000000002e-06,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.000321324,
+            "function": "_map_rows",
+            "line": 92,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 6.921600000000001e-05,
+            "primitive_calls": 101,
+            "total_calls": 101
+          },
+          {
+            "cumulative_seconds": 0.000318433,
+            "function": "scalar",
+            "line": 44,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.00024852,
+            "primitive_calls": 755,
+            "total_calls": 755
+          },
+          {
+            "cumulative_seconds": 0.00029997600000000003,
+            "function": "fullmatch",
+            "line": 169,
+            "module": "__init__.py",
+            "own_seconds": 9.004600000000001e-05,
+            "primitive_calls": 267,
+            "total_calls": 267
+          },
+          {
+            "cumulative_seconds": 0.00029274300000000004,
+            "function": "__fspath__",
+            "line": 447,
+            "module": "pathlib.py",
+            "own_seconds": 1.1946e-05,
+            "primitive_calls": 28,
+            "total_calls": 28
+          },
+          {
+            "cumulative_seconds": 0.000280797,
+            "function": "__str__",
+            "line": 437,
+            "module": "pathlib.py",
+            "own_seconds": 4.4543000000000004e-05,
+            "primitive_calls": 28,
+            "total_calls": 28
+          },
+          {
+            "cumulative_seconds": 0.000229666,
+            "function": "drive",
+            "line": 551,
+            "module": "pathlib.py",
+            "own_seconds": 2.7391000000000003e-05,
+            "primitive_calls": 29,
+            "total_calls": 29
+          },
+          {
+            "cumulative_seconds": 0.000224181,
+            "function": "visit",
+            "line": 37,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.000184517,
+            "primitive_calls": 755,
+            "total_calls": 755
+          },
+          {
+            "cumulative_seconds": 0.000212777,
+            "function": "address",
+            "line": 38,
+            "module": "abi.py",
+            "own_seconds": 7.4398e-05,
+            "primitive_calls": 104,
+            "total_calls": 104
+          },
+          {
+            "cumulative_seconds": 0.00020854300000000003,
+            "function": "<method 'replace' of 'bytes' objects>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.00020854300000000003,
+            "primitive_calls": 25,
+            "total_calls": 25
+          }
+        ],
+        "full_history_seconds": 86400,
+        "limits_changed": false,
+        "maximum_RSS_KiB": 167928,
+        "mode": "ON",
+        "normal_budget": {
+          "calls_remaining": 110,
+          "calls_used": 914,
+          "posts_remaining": 222,
+          "posts_used": 1826,
+          "seconds_remaining": 17.724435752257705
+        },
+        "parent_cleanup_ms": 11.922942474484444,
+        "parent_preparation_CPU_ms": 2777.174933,
+        "parent_preparation_ms": 2784.825077280402,
+        "parent_profile": [
+          {
+            "cumulative_seconds": 2.7826693070000004,
+            "function": "__init__",
+            "line": 115,
+            "module": "service.py",
+            "own_seconds": 0.000347766,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 2.746450525,
+            "function": "__init__",
+            "line": 55,
+            "module": "earnings.py",
+            "own_seconds": 0.022011169,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 2.7177656220000004,
+            "function": "__init__",
+            "line": 261,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 0.002418485,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 1.18020846,
+            "function": "decode",
+            "line": 93,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 7.833000000000001e-06,
+            "primitive_calls": 3,
+            "total_calls": 3
+          },
+          {
+            "cumulative_seconds": 1.180200627,
+            "function": "visit",
+            "line": 95,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 0.708678341,
+            "primitive_calls": 3,
+            "total_calls": 397943
+          },
+          {
+            "cumulative_seconds": 0.699891557,
+            "function": "freeze",
+            "line": 58,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 1.0005e-05,
+            "primitive_calls": 3,
+            "total_calls": 3
+          },
+          {
+            "cumulative_seconds": 0.6998751120000001,
+            "function": "visit",
+            "line": 66,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.332432239,
+            "primitive_calls": 3,
+            "total_calls": 397943
+          },
+          {
+            "cumulative_seconds": 0.699854504,
+            "function": "<genexpr>",
+            "line": 72,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.044027639,
+            "primitive_calls": 27,
+            "total_calls": 88817
+          },
+          {
+            "cumulative_seconds": 0.6835855350000001,
+            "function": "_validate",
+            "line": 374,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 0.068624905,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.412844215,
+            "function": "<genexpr>",
+            "line": 76,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.069606201,
+            "primitive_calls": 290860,
+            "total_calls": 299878
+          },
+          {
+            "cumulative_seconds": 0.26628199,
+            "function": "fullmatch",
+            "line": 169,
+            "module": "__init__.py",
+            "own_seconds": 0.11869038100000001,
+            "primitive_calls": 178439,
+            "total_calls": 178439
+          },
+          {
+            "cumulative_seconds": 0.23119329000000002,
+            "function": "validate",
+            "line": 117,
+            "module": "earnings_checkpoint_v2.py",
+            "own_seconds": 0.051802867,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.197664056,
+            "function": "_nonnegative",
+            "line": 132,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 0.153306405,
+            "primitive_calls": 2,
+            "total_calls": 395145
+          },
+          {
+            "cumulative_seconds": 0.17939586500000002,
+            "function": "restore",
+            "line": 216,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 0.039896309000000005,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.145544917,
+            "function": "<built-in method builtins.isinstance>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.145544917,
+            "primitive_calls": 1775016,
+            "total_calls": 1775016
+          },
+          {
+            "cumulative_seconds": 0.138815658,
+            "function": "restore",
+            "line": 244,
+            "module": "earnings_checkpoint_v2.py",
+            "own_seconds": 0.00012530900000000002,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.133997986,
+            "function": "scalar",
+            "line": 44,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.108041595,
+            "primitive_calls": 397943,
+            "total_calls": 397943
+          },
+          {
+            "cumulative_seconds": 0.119635343,
+            "function": "visit",
+            "line": 37,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.098385157,
+            "primitive_calls": 397943,
+            "total_calls": 397943
+          },
+          {
+            "cumulative_seconds": 0.11143488200000001,
+            "function": "_stored_json",
+            "line": 34,
+            "module": "history.py",
+            "own_seconds": 5.62e-06,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.111429262,
+            "function": "loads",
+            "line": 299,
+            "module": "__init__.py",
+            "own_seconds": 1.2738e-05,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.11140640800000001,
+            "function": "decode",
+            "line": 332,
+            "module": "decoder.py",
+            "own_seconds": 1.2770000000000001e-05,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.11138458600000001,
+            "function": "raw_decode",
+            "line": 343,
+            "module": "decoder.py",
+            "own_seconds": 0.077359523,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 0.10561241,
+            "function": "require",
+            "line": 46,
+            "module": "earnings_replay.py",
+            "own_seconds": 0.10561241,
+            "primitive_calls": 1988511,
+            "total_calls": 1988511
+          },
+          {
+            "cumulative_seconds": 0.10545654,
+            "function": "deepcopy",
+            "line": 118,
+            "module": "copy.py",
+            "own_seconds": 0.05255905,
+            "primitive_calls": 27,
+            "total_calls": 91455
+          },
+          {
+            "cumulative_seconds": 0.105249437,
+            "function": "_deepcopy_dict",
+            "line": 217,
+            "module": "copy.py",
+            "own_seconds": 0.010742824000000002,
+            "primitive_calls": 33,
+            "total_calls": 33
+          },
+          {
+            "cumulative_seconds": 0.08618905,
+            "function": "<built-in method builtins.all>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.008596539,
+            "primitive_calls": 7060,
+            "total_calls": 7125
+          },
+          {
+            "cumulative_seconds": 0.08503943900000001,
+            "function": "_restore_tree",
+            "line": 208,
+            "module": "earnings_checkpoint_v2.py",
+            "own_seconds": 4.6013e-05,
+            "primitive_calls": 6,
+            "total_calls": 6
+          },
+          {
+            "cumulative_seconds": 0.08051804200000001,
+            "function": "_compile",
+            "line": 280,
+            "module": "__init__.py",
+            "own_seconds": 0.052634125000000004,
+            "primitive_calls": 178443,
+            "total_calls": 178443
+          },
+          {
+            "cumulative_seconds": 0.075822888,
+            "function": "<built-in method builtins.len>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.07581921300000001,
+            "primitive_calls": 960996,
+            "total_calls": 961011
+          },
+          {
+            "cumulative_seconds": 0.073390809,
+            "function": "_tree",
+            "line": 48,
+            "module": "earnings_checkpoint_v2.py",
+            "own_seconds": 0.006796051,
+            "primitive_calls": 4,
+            "total_calls": 4
+          },
+          {
+            "cumulative_seconds": 0.067438843,
+            "function": "_deepcopy_tuple",
+            "line": 200,
+            "module": "copy.py",
+            "own_seconds": 0.011296688000000001,
+            "primitive_calls": 2012,
+            "total_calls": 11024
+          },
+          {
+            "cumulative_seconds": 0.06725805900000001,
+            "function": "<method 'fullmatch' of 're.Pattern' objects>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.06725805900000001,
+            "primitive_calls": 178626,
+            "total_calls": 178626
+          },
+          {
+            "cumulative_seconds": 0.055120215,
+            "function": "_claimable_prefix",
+            "line": 85,
+            "module": "earnings_checkpoint_v2.py",
+            "own_seconds": 0.021864230000000002,
+            "primitive_calls": 8,
+            "total_calls": 8
+          },
+          {
+            "cumulative_seconds": 0.051646518,
+            "function": "_find_and_load",
+            "line": 1349,
+            "module": "<frozen importlib._bootstrap>",
+            "own_seconds": 7.0766e-05,
+            "primitive_calls": 10,
+            "total_calls": 13
+          },
+          {
+            "cumulative_seconds": 0.051287248,
+            "function": "_find_and_load_unlocked",
+            "line": 1304,
+            "module": "<frozen importlib._bootstrap>",
+            "own_seconds": 6.9644e-05,
+            "primitive_calls": 10,
+            "total_calls": 13
+          },
+          {
+            "cumulative_seconds": 0.050637639000000005,
+            "function": "_load_unlocked",
+            "line": 911,
+            "module": "<frozen importlib._bootstrap>",
+            "own_seconds": 3.8773e-05,
+            "primitive_calls": 10,
+            "total_calls": 13
+          },
+          {
+            "cumulative_seconds": 0.050390955,
+            "function": "exec_module",
+            "line": 989,
+            "module": "<frozen importlib._bootstrap_external>",
+            "own_seconds": 2.9493e-05,
+            "primitive_calls": 10,
+            "total_calls": 13
+          },
+          {
+            "cumulative_seconds": 0.04970606,
+            "function": "_call_with_frames_removed",
+            "line": 480,
+            "module": "<frozen importlib._bootstrap>",
+            "own_seconds": 0.003209327,
+            "primitive_calls": 30,
+            "total_calls": 39
+          },
+          {
+            "cumulative_seconds": 0.049072611,
+            "function": "<genexpr>",
+            "line": 423,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 0.00015336400000000002,
+            "primitive_calls": 66,
+            "total_calls": 66
+          },
+          {
+            "cumulative_seconds": 0.037265447,
+            "function": "_require",
+            "line": 27,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.037265447,
+            "primitive_calls": 717449,
+            "total_calls": 717449
+          }
+        ],
+        "production_approved": false,
+        "public_transactions": 0,
+        "readonly_calls": {
+          "eth_blockNumber": 2,
+          "eth_call": 802,
+          "eth_chainId": 2,
+          "eth_getBlockByNumber": 13,
+          "eth_getCode": 95
+        },
+        "route_CPU_ms": 5953.253974000001,
+        "route_ms": 7265.411335974932,
+        "route_profile": [
+          {
+            "cumulative_seconds": 7.265311223,
+            "function": "bounded",
+            "line": 90,
+            "module": "work_budget.py",
+            "own_seconds": 4.2970000000000005e-06,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 7.265287837000001,
+            "function": "wallet_aggregate",
+            "line": 813,
+            "module": "service.py",
+            "own_seconds": 1.997e-05,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 7.25943287,
+            "function": "read",
+            "line": 199,
+            "module": "wallet_aggregate.py",
+            "own_seconds": 0.0025288000000000003,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 6.583764611,
+            "function": "_earnings",
+            "line": 90,
+            "module": "wallet_aggregate.py",
+            "own_seconds": 0.004560422000000001,
+            "primitive_calls": 1,
+            "total_calls": 1
+          },
+          {
+            "cumulative_seconds": 3.5157051650000004,
+            "function": "prefetch_accounts",
+            "line": 173,
+            "module": "read_batch.py",
+            "own_seconds": 0.005721912,
+            "primitive_calls": 67,
+            "total_calls": 67
+          },
+          {
+            "cumulative_seconds": 2.310250658,
+            "function": "call",
+            "line": 102,
+            "module": "work_budget.py",
+            "own_seconds": 0.001327992,
+            "primitive_calls": 914,
+            "total_calls": 914
+          },
+          {
+            "cumulative_seconds": 2.302077862,
+            "function": "call",
+            "line": 71,
+            "module": "profile_wallet_r9.py",
+            "own_seconds": 0.0023456230000000002,
+            "primitive_calls": 914,
+            "total_calls": 914
+          },
+          {
+            "cumulative_seconds": 2.299605028,
+            "function": "call",
+            "line": 160,
+            "module": "rpc.py",
+            "own_seconds": 0.003914184,
+            "primitive_calls": 914,
+            "total_calls": 914
+          },
+          {
+            "cumulative_seconds": 2.287787836,
+            "function": "_post",
+            "line": 117,
+            "module": "rpc.py",
+            "own_seconds": 0.015695713,
+            "primitive_calls": 1826,
+            "total_calls": 1826
+          },
+          {
+            "cumulative_seconds": 2.193163276,
+            "function": "_read_http",
+            "line": 84,
+            "module": "rpc.py",
+            "own_seconds": 0.0217527,
+            "primitive_calls": 1826,
+            "total_calls": 1826
+          },
+          {
+            "cumulative_seconds": 2.0141916170000003,
+            "function": "open",
+            "line": 496,
+            "module": "request.py",
+            "own_seconds": 0.008633991,
+            "primitive_calls": 1826,
+            "total_calls": 1826
+          },
+          {
+            "cumulative_seconds": 1.975170765,
+            "function": "_open",
+            "line": 525,
+            "module": "request.py",
+            "own_seconds": 0.002293142,
+            "primitive_calls": 1826,
+            "total_calls": 1826
+          },
+          {
+            "cumulative_seconds": 1.972877623,
+            "function": "_call_chain",
+            "line": 485,
+            "module": "request.py",
+            "own_seconds": 0.003067415,
+            "primitive_calls": 3652,
+            "total_calls": 3652
+          },
+          {
+            "cumulative_seconds": 1.9683362590000002,
+            "function": "http_open",
+            "line": 1372,
+            "module": "request.py",
+            "own_seconds": 0.002424084,
+            "primitive_calls": 1826,
+            "total_calls": 1826
+          },
+          {
+            "cumulative_seconds": 1.9659121750000002,
+            "function": "do_open",
+            "line": 1303,
+            "module": "request.py",
+            "own_seconds": 0.016910234,
+            "primitive_calls": 1826,
+            "total_calls": 1826
+          },
+          {
+            "cumulative_seconds": 1.721992315,
+            "function": "_call",
+            "line": 279,
+            "module": "service.py",
+            "own_seconds": 0.096262861,
+            "primitive_calls": 16745,
+            "total_calls": 16745
+          },
+          {
+            "cumulative_seconds": 1.60890438,
+            "function": "getresponse",
+            "line": 1413,
+            "module": "client.py",
+            "own_seconds": 0.007334126000000001,
+            "primitive_calls": 1826,
+            "total_calls": 1826
+          },
+          {
+            "cumulative_seconds": 1.576081526,
+            "function": "begin",
+            "line": 329,
+            "module": "client.py",
+            "own_seconds": 0.012996805,
+            "primitive_calls": 1826,
+            "total_calls": 1826
+          },
+          {
+            "cumulative_seconds": 1.430493527,
+            "function": "call",
+            "line": 127,
+            "module": "canonical_cache.py",
+            "own_seconds": 0.045179475000000004,
+            "primitive_calls": 16989,
+            "total_calls": 16989
+          },
+          {
+            "cumulative_seconds": 1.315704994,
+            "function": "_read_status",
+            "line": 296,
+            "module": "client.py",
+            "own_seconds": 0.010330605000000001,
+            "primitive_calls": 1826,
+            "total_calls": 1826
+          },
+          {
+            "cumulative_seconds": 1.3069046930000001,
+            "function": "<method 'readline' of '_io.BufferedReader' objects>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 0.010554533000000001,
+            "primitive_calls": 14608,
+            "total_calls": 14608
+          },
+          {
+            "cumulative_seconds": 1.299532946,
+            "function": "readinto",
+            "line": 693,
+            "module": "socket.py",
+            "own_seconds": 0.003978937,
+            "primitive_calls": 2186,
+            "total_calls": 2186
+          },
+          {
+            "cumulative_seconds": 1.292590621,
+            "function": "<method 'recv_into' of '_socket.socket' objects>",
+            "line": 0,
+            "module": "~",
+            "own_seconds": 1.292590621,
+            "primitive_calls": 2186,
+            "total_calls": 2186
+          },
+          {
+            "cumulative_seconds": 1.15279028,
+            "function": "_parse",
+            "line": 100,
+            "module": "read_batch.py",
+            "own_seconds": 0.02235791,
+            "primitive_calls": 334,
+            "total_calls": 334
+          },
+          {
+            "cumulative_seconds": 1.1023215290000001,
+            "function": "_uint",
+            "line": 330,
+            "module": "service.py",
+            "own_seconds": 0.027684948,
+            "primitive_calls": 13230,
+            "total_calls": 13230
+          },
+          {
+            "cumulative_seconds": 0.948821746,
+            "function": "history_snapshot",
+            "line": 98,
+            "module": "earnings.py",
+            "own_seconds": 3.0759e-05,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.934458706,
+            "function": "keccak256",
+            "line": 15,
+            "module": "abi.py",
+            "own_seconds": 0.6969780040000001,
+            "primitive_calls": 436,
+            "total_calls": 436
+          },
+          {
+            "cumulative_seconds": 0.8465562900000001,
+            "function": "_account_rights",
+            "line": 51,
+            "module": "wallet_aggregate.py",
+            "own_seconds": 0.013474897000000001,
+            "primitive_calls": 1000,
+            "total_calls": 1000
+          },
+          {
+            "cumulative_seconds": 0.826981999,
+            "function": "_json_size",
+            "line": 61,
+            "module": "canonical_cache.py",
+            "own_seconds": 0.148956941,
+            "primitive_calls": 77785,
+            "total_calls": 77785
+          },
+          {
+            "cumulative_seconds": 0.757499444,
+            "function": "prefetch",
+            "line": 246,
+            "module": "canonical_cache.py",
+            "own_seconds": 0.058251556,
+            "primitive_calls": 334,
+            "total_calls": 334
+          },
+          {
+            "cumulative_seconds": 0.6090354760000001,
+            "function": "components",
+            "line": 30,
+            "module": "earnings_exact_lp.py",
+            "own_seconds": 0.008911164000000001,
+            "primitive_calls": 4000,
+            "total_calls": 4000
+          },
+          {
+            "cumulative_seconds": 0.596596458,
+            "function": "claimable",
+            "line": 92,
+            "module": "exact_lp.py",
+            "own_seconds": 0.0034792490000000002,
+            "primitive_calls": 8000,
+            "total_calls": 8000
+          },
+          {
+            "cumulative_seconds": 0.5931172090000001,
+            "function": "_path",
+            "line": 47,
+            "module": "exact_lp.py",
+            "own_seconds": 0.153345958,
+            "primitive_calls": 8000,
+            "total_calls": 8000
+          },
+          {
+            "cumulative_seconds": 0.48005683000000005,
+            "function": "_history_snapshot",
+            "line": 588,
+            "module": "service.py",
+            "own_seconds": 5.5133e-05,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.471006236,
+            "function": "_account_paid",
+            "line": 76,
+            "module": "wallet_aggregate.py",
+            "own_seconds": 0.013686059,
+            "primitive_calls": 1000,
+            "total_calls": 1000
+          },
+          {
+            "cumulative_seconds": 0.467431527,
+            "function": "read",
+            "line": 132,
+            "module": "history.py",
+            "own_seconds": 7.901300000000001e-05,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.466788187,
+            "function": "_read",
+            "line": 175,
+            "module": "history.py",
+            "own_seconds": 0.000561808,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.46638242300000005,
+            "function": "seed",
+            "line": 473,
+            "module": "earnings_checkpoint.py",
+            "own_seconds": 7.424000000000001e-05,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.46327844500000004,
+            "function": "thaw_payload",
+            "line": 132,
+            "module": "checkpoint_admission.py",
+            "own_seconds": 0.126101302,
+            "primitive_calls": 2,
+            "total_calls": 2
+          },
+          {
+            "cumulative_seconds": 0.46230140900000005,
+            "function": "checkpoint",
+            "line": 53,
+            "module": "work_budget.py",
+            "own_seconds": 0.076901994,
+            "primitive_calls": 182635,
+            "total_calls": 182635
+          }
+        ],
+        "schema": 1,
+        "scope": "Same-process actual R9 parent/child constructor and normal-budget aggregate profile; not IPC/HTTP/full-wallet qualification",
+        "snapshot_max_age_seconds": 120,
+        "source_generation_sha256": "a95a8f4f852e61243f67b32977ea9f9c53e28fbcf3363d56bffe32ba6990ad32",
+        "total_ms": 10098.585182800889,
+        "worker_sha256": "5be8b4e12601fe4ee4bebcd0b168a8d670aca28bc0a90b62ad6651f558fe21f2"
+      },
+      "result_sha256": "ef14324a48e353a5d28763f334280e4898c357a044b62a281ed23813feba8a1e",
+      "unit_exit_status_available": false,
+      "unit_state": {
+        "ActiveState": "inactive",
+        "ExecMainCode": null,
+        "ExecMainStatus": null,
+        "Id": "popl-wallet-reader-maximum-r9-20261202-c854-r9-ON.service",
+        "InvocationID": "",
+        "LoadState": "not-found",
+        "MainPID": "0",
+        "MemoryCurrent": null,
+        "MemoryPeak": null,
+        "Result": null,
+        "RootDirectory": ""
+      },
+      "unit_unloaded": true
+    }
+  },
+  "old_evidence_relabelled": false,
+  "schema": 1
+}

@@ -1,0 +1,41 @@
+{
+  "NEW_methods": {
+    "test_new_cli_flag_is_default_off_and_spawn_transfers_only_builtin_capsule": "e67add6bb939c94ae698afa9b8036f7dfbe64f78c4091655f2b64a7a2cc1c55d",
+    "test_new_eager_factory_once_and_children_never_semantically_redecode": "f3fb8c6c1e6fc0aff25c2ea19aeecb2d23db8e4d825cdc94b19719d357c4bf72",
+    "test_new_factory_source_race_and_probe_mutation_cannot_relabel_pristine_state": "3d93fc42fecdec871ceba43a2fab3bdd5045feb4bcd09b89ba11b54d14ac561b",
+    "test_new_failed_royalty_getter_is_reread_and_matches_unprepared_failure": "33e35a5646ba33af70c30c6a794ad41a28331abd61f0e497f398218cd53e7b5c",
+    "test_new_late_mint_activation_currency_transfer_claim_and_collection_match_original": "f6e0402d754173e51a6b2c0a56d046ffd82960ba3548242ac69c6c13027cbbec",
+    "test_new_parent_snapshots_config_and_child_rechecks_parsed_binding": "331d3a6010fd7edb5d9f4dd1161cc322a7350e183485f10633a253a7aa4ccb88",
+    "test_new_pool_eager_once_default_off_and_preparation_modes_reject": "c796d9735f79d554ab3c5e0b28f7677442bab2e03a4cde8a7b50f90f7de39b38",
+    "test_new_raw_source_configuration_path_schema_fail_closed_without_fallback": "ae6b19a5dcd564b1b745191a2979c01a55142c0e1d798cafd906c21799264249",
+    "test_new_reorg_expiry_and_currency_outage_retain_existing_live_checks": "88f93286fe67734fee08167ff43a9bf94445a8d88fd87559cc68f03bb9db9c4a",
+    "test_new_selected_seeds_preserve_global_trees_and_reject_wrong_consumer": "9d5a77ca745681a2f9d43e08579543db28eb0df221163dfa3a349ce475ece634"
+  },
+  "adoption": false,
+  "complete": true,
+  "elapsed_seconds": 9.046999999998661,
+  "existing_environment_changes": false,
+  "exit_code": 0,
+  "kind": "actual_NEW_admission_integration_tests",
+  "old_test_bodies_executed": 0,
+  "production_approved": false,
+  "schema": 1,
+  "scope": "Synthetic typed fresh7 plus real SQLite/checkpoint boundary and trusted builtin spawn only; not normal F6/provider/maximum-memory/120s qualification",
+  "selected_NEW_method_count": 10,
+  "source_files_sha256": {
+    "frontend_api/checkpoint_admission.py": "fdcd7b5a99f36a60f2f6fc46f6db52704a38c9ef5c49c0dea0945fe9a21b3532",
+    "frontend_api/earnings.py": "ca05d757eb7434de6d1787e9a1e9413294df3434b1ce963339436112769e8856",
+    "frontend_api/earnings_checkpoint.py": "ae628d372121c63e88a9881d82639b1b636ea82ee084d5bfc749aee0fa32cbe2",
+    "frontend_api/server.py": "fb8d358740eede29cb5d18d1ade9b9c916e68a4b4987fc913135858c54405c87",
+    "frontend_api/service.py": "9e09bd129eab47cea954bf9c46a0a3ea6aa7c40ba7d96534e69b74ca30bac33a",
+    "frontend_api/worker.py": "b1a3ce981b07bf20d17b3f569f8ece5e25906a6f82fdc431d0b1697e2a21a62e"
+  },
+  "source_files_unchanged": true,
+  "stderr_bytes": 2528,
+  "stderr_sha256": "68d25bdabe526b8eabffae193fc9c6371270d67c79d693393702308f77c7d807",
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "test_file_sha256": "0c88c1cc8c7378e7a2112ed42137d34e2efd3a2a3ab637fc40812fc3381330aa",
+  "test_file_unchanged": true,
+  "unchanged_suites_rerun": false
+}

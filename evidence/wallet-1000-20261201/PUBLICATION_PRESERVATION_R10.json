@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "static_exact_staged_source_and_preservation_check",
+  "runtime_files": 129,
+  "website_source_files": 26,
+  "all_runtime_and_website_files_match_reviewed_R10_generation": true,
+  "protected_unrelated_dirty_files": {
+    "reports/source-checks.json": "049dca6943d06ba63de682dc8cdec2cf3935af1dc2e5479e9f3cf14e1af793c4",
+    "scripts/run-fork-checks.py": "875d27fb56963d92e6e7ec25b9f296b5559b830e007ad411afb856f0f0226f1b",
+    "tests_python/test_fork_runner.py": "6d50a612ec490ec0f3754d930ac6610173d96d0a684bbc5e4894eaedf4d9abc9",
+    "tests_python/test_frontend_history.py": "361f6a56153a4b3041b5b6f7eaaf399fea063bae9f46299da71397a08540c7eb"
+  },
+  "protected_dirty_files_unchanged_and_not_staged": true,
+  "normal_protocol_dependency_and_build_sources_unchanged": true,
+  "website_signer_configs_Source9_and_transaction_modules_unchanged": [
+    "browser-wallet.js",
+    "deployment-config.js",
+    "integration-config.js",
+    "deployment-transactions.js",
+    "deployment-view.js",
+    "deployment-source9.js",
+    "deployment-source9-data.js",
+    "deployment-source9-prepare.js",
+    "wallet.js"
+  ],
+  "website_staged_files": [
+    "AGENTS.md",
+    "PROJECT_CONTEXT.md",
+    "README.md",
+    "deployment-api.js",
+    "deployment-source10.js",
+    "deployment-wallet-view.js"
+  ],
+  "default_public_null_and_Anvil_only_signing_preserved": true,
+  "RPC_tests_service_adoption_or_transactions_performed": false,
+  "scope": "Static exact source/index bytes; remote lab/environment preservation is separately evidenced by its controller."
+}

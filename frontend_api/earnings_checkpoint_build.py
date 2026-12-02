@@ -27,9 +27,12 @@ class BuildBudget(Budget):
 def build(engine, number, *, budget=None):
     with request_scope(budget or BuildBudget()):
         if getattr(engine.p, 'wallet_read_batch', 0) == 1:
-            from frontend_api.canonical_cache import scope
-            with scope(engine.p):
-                return _build(engine,number)
+            from frontend_api.canonical_cache import require_independent_scope
+            # A build verifies up to1,000NFTs/all admitted currencies. Its
+            # account groups release raw replies between groups rather than
+            # retaining the whole financial book inside an HTTP-size cache.
+            # The existing outer BuildBudget still bounds the complete job.
+            require_independent_scope()
         return _build(engine,number)
 
 
@@ -95,8 +98,35 @@ def _build(engine, number):
 
 def reconcile_accounts(engine,p,model,at,lp,royalties,history,*,paid_history=None):
     """Reconcile every NFT; an explicit lineage book includes each local payout once."""
+    if p.accounting_version == 7 and getattr(p, 'wallet_read_batch', 0) == 1:
+        from frontend_api.canonical_cache import require_independent_scope, scope
+        from frontend_api.earnings import _PaidRoyalties
+        from frontend_api.read_batch import ACCOUNTS_PER_BATCH, MAX_IDS, MAX_ROYALTY_ASSETS, prefetch_accounts
+        require_independent_scope()
+        chunk_size = MAX_IDS // ACCOUNTS_PER_BATCH * ACCOUNTS_PER_BATCH
+        currencies = tuple(sorted(royalties))
+        for offset in range(0, len(model.mints), chunk_size):
+            checkpoint()
+            selected = tuple(enumerate(model.mints[offset:offset+chunk_size], offset+1))
+            identifiers = tuple(sorted(i for _, i in selected))
+            with scope(p):
+                # Each constructor still has at most3NFTs/four currencies and
+                #24M gas. A complete15NFT/all-currency group stays well inside
+                # the existing8MiB cache; scope exit frees only finished work.
+                for start in range(0, max(1, len(currencies)), MAX_ROYALTY_ASSETS):
+                    prefetch_accounts(p, at, identifiers, lp, currencies[start:start+MAX_ROYALTY_ASSETS])
+                context = _PaidRoyalties(p, model, at)
+                _reconcile_accounts(engine,p,model,at,lp,royalties,history,paid_history=paid_history,
+                                    selected=selected,royalty_context=context)
+        return
+    _reconcile_accounts(engine,p,model,at,lp,royalties,history,paid_history=paid_history)
+
+
+def _reconcile_accounts(engine,p,model,at,lp,royalties,history,*,paid_history=None,
+                        selected=None,royalty_context=None):
+    """Original per-NFT assertions, optionally fed by one finite raw group."""
     paid_history=history if paid_history is None else paid_history
-    for ordinal,i in enumerate(model.mints,1):
+    for ordinal,i in (enumerate(model.mints,1) if selected is None else selected):
         checkpoint()
         require(p._addr('nft','ownerOf(uint256)',i,block=at)==history.owners[i] and
                 p._uint('nft','mintOrdinalOf(uint256)',i,block=at)==ordinal and
@@ -125,7 +155,10 @@ def reconcile_accounts(engine,p,model,at,lp,royalties,history,*,paid_history=Non
                                 activation_order=model.activation_order,royalty_opening=model.royalty_opening,
                                 initial_royalty_allocations=model.initial_royalty_allocations,
                                 ticket_offsets=model.ticket_offsets,royalty_cursors=model.royalty_cursors)
-        engine.check_paid(p,account,financial,at,lp,royalties)
+        if royalty_context is None:
+            engine.check_paid(p,account,financial,at,lp,royalties)
+        else:
+            engine.check_paid(p,account,financial,at,lp,royalties,royalty_context=royalty_context)
 
 
 def confirmed_head(p):

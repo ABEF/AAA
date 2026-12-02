@@ -1,0 +1,34 @@
+{
+  "adopted": false,
+  "files": {
+    "frontend_api/checkpoint_admission.py": {
+      "bytes": 9251,
+      "sha256": "fdcd7b5a99f36a60f2f6fc46f6db52704a38c9ef5c49c0dea0945fe9a21b3532"
+    },
+    "frontend_api/earnings.py": {
+      "bytes": 21042,
+      "sha256": "ca05d757eb7434de6d1787e9a1e9413294df3434b1ce963339436112769e8856"
+    },
+    "frontend_api/earnings_checkpoint.py": {
+      "bytes": 33617,
+      "sha256": "ae628d372121c63e88a9881d82639b1b636ea82ee084d5bfc749aee0fa32cbe2"
+    },
+    "frontend_api/server.py": {
+      "bytes": 14855,
+      "sha256": "fb8d358740eede29cb5d18d1ade9b9c916e68a4b4987fc913135858c54405c87"
+    },
+    "frontend_api/service.py": {
+      "bytes": 59516,
+      "sha256": "9e09bd129eab47cea954bf9c46a0a3ea6aa7c40ba7d96534e69b74ca30bac33a"
+    },
+    "frontend_api/worker.py": {
+      "bytes": 22564,
+      "sha256": "2991493b709cf62c7debc491a781ec2c385ba52675e43a41517c8bf230234d64"
+    }
+  },
+  "kind": "R9_default_off_checkpoint_admission_product_source_freeze",
+  "production_approved": false,
+  "qualification_complete": false,
+  "schema": 1,
+  "staged": false
+}

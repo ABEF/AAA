@@ -646,7 +646,7 @@ class WalletAggregateComposedTests(unittest.TestCase):
             maximum_calls=max(maximum_calls,calls)
             maximum_bytes=max(maximum_bytes,len(json.dumps({'ok':output},separators=(',',':'),allow_nan=False).encode()))
             self.assertLessEqual(len(output['selected_asset_ids']),4)
-            self.assertEqual(len(fixture.transport.batch_sizes),375)
+            self.assertEqual(len(fixture.transport.batch_sizes),334)
             metric=dict(asset_offset=offset,logical_rpc=calls,
                 injected_transport_posts=fixture.last_post_observation,
                 constructor_calls=len(fixture.transport.batch_sizes),maximum_ids_per_constructor=max(fixture.transport.batch_sizes),

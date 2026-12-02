@@ -158,8 +158,12 @@ profile ignores this configuration and retains its own local wallet admission.
 2. Run the existing read/mint-claim and activation services under their reviewed
    configurations. Keep their independent admission, Origin and resource limits.
    Reverse-proxy only the enumerated reviewed GET routes and exact POST
-   `/api/v1/transactions/prepare` to the read/transaction service; POST `/api/v1/activation/prepare` goes to the
-   activation service. Strip only `/api`; do not expose service control paths.
+   `/api/v1/transactions/prepare` and `/api/v1/claims/plan` to the read/transaction
+   service; POST `/api/v1/activation/prepare` goes to the activation service.
+   Select [the explicit `/api` locations include](../config/nginx/popl-api-prefixed-locations.conf)
+   with the unchanged common/HTTP includes, or qualify another exact literal
+   prefix matching the manifest. Strip only `/api`; do not expose service control
+   paths or install the root `/v1` include as a browser-prefix substitute.
 3. Configure browser `connect-src` for the exact reviewed node plus same-origin
    API. The node must support browser CORS and canonical hash reads. Never put
    a provider secret into the public manifest; use a reviewed constrained read

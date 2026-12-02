@@ -1,0 +1,88 @@
+{
+  "actual_invocations": [
+    {
+      "cause": "NEW adversarial test generator changed a raw ABI hex result to tuple; batch parser correctly rejected ABI before monetary proof; product code unchanged by correction",
+      "elapsed_seconds": 13.169,
+      "error_methods": 1,
+      "passed_methods": 6,
+      "selected_methods": 7
+    },
+    {
+      "change": "Corrected NEW test generator to mutate one ABI word while preserving encoding",
+      "elapsed_seconds": 3.95,
+      "passed_methods": 1,
+      "selected_methods": [
+        "test_finished_groups_do_not_skip_late_owner_rights_or_monetary_failures"
+      ],
+      "subcases": 8
+    },
+    {
+      "change": "Revised NEW test to propagate original expiry without resetting its synthetic clock",
+      "elapsed_seconds": 0.002,
+      "passed_methods": 1,
+      "selected_methods": [
+        "test_interruption_and_expiry_release_only_group_without_masking_original_error"
+      ]
+    },
+    {
+      "change": "Added NEW unchanged-cap refusal coverage",
+      "elapsed_seconds": 0.002,
+      "passed_methods": 1,
+      "selected_methods": [
+        "test_group_capacity_refusal_keeps_preexisting_capture_and_exact_bound"
+      ]
+    }
+  ],
+  "captured_actual_UTC": "2026-12-02T14:31:05.479518+00:00",
+  "complete": true,
+  "files": {
+    "frontend_api/canonical_cache.py": {
+      "AST_sha256": "d133fa7fa490c41ad02b9a5f555ccad52cda8ed593735516232db2f14a559b24",
+      "sha256": "8ff2d666e64639b92758cf6236490ec64a04494b0188d227fe14a616e89f64bc"
+    },
+    "frontend_api/wallet_aggregate.py": {
+      "AST_sha256": "81327092e7a509666064d8c8d940b115dca272032fdeb671eb15990985ad662e",
+      "sha256": "21959e3cafd748fd46f40ff4783d82fe115f67f221cc68ef7dcd5bdd2a87c016"
+    },
+    "tests_python/test_wallet_streaming_groups.py": {
+      "AST_sha256": "22659416de716400536c09f4ee957fda0ae12c78188dab2f816255f177db6858",
+      "sha256": "a1cc5272d5d8d537545b4c8bde772257a45043cf49435eada66c64859a658659"
+    }
+  },
+  "financial_guards_changed": false,
+  "full_actual_Ubuntu_journey_qualified": false,
+  "limits_raised": false,
+  "lineage_streaming_qualified": false,
+  "methods": {
+    "test_cumulative_rpc_budget_is_not_reset_between_completed_groups": "55c4d416b8f6c26347bce95dd7ae5770b4937d65a7d72645a3dc73d7250f9792",
+    "test_exact_success_failure_bytes_preserve_global_captures_and_transport": "3bd7061a5f1931a7fb1deae826547b84e06ce75a36ca2002a0b5da92981fe473",
+    "test_finished_groups_do_not_skip_late_owner_rights_or_monetary_failures": "2dcf14cd3bf8d3dc639d718961cfd9cfa7074e6e9ac7bc7a3afe832831deed41",
+    "test_group_capacity_refusal_keeps_preexisting_capture_and_exact_bound": "2abc5828527c40f156aef90480e4bdb23cdb54f10f1455bdcafff9a377da7e48",
+    "test_group_refuses_missing_scope_and_nesting_without_resetting_outer_state": "106e77ec940184c9f255aefbfaa937e9c30ac2246a0661d10438b823323e2210",
+    "test_interruption_and_expiry_release_only_group_without_masking_original_error": "77260d7ff507783bbd167342d29c9cfee0172e4236b0dc02018a56ddae1459ef",
+    "test_late_failed_prefetch_refuses_finances_without_scalar_retry": "e2b0307ff2300a5c69bc11be921031accc48a2fe922b5be317e25b2196ecb499",
+    "test_thousand_accounts_finish_each_group_before_releasing_raw_proofs": "3d11850c99345e2a2e2da8efbe154fe47540228059c1a463fda61103f362b913"
+  },
+  "production_approved": false,
+  "same_outer_budget_and_cache": true,
+  "schema": 1,
+  "scope": "NEW injected Python methods for original-deployment account streaming; no provider/EVM/full-journey acceptance",
+  "test_failure_history_preserved": true,
+  "thousand_account_assertions": {
+    "NFTs": 1000,
+    "all_1000_paid_checks_before_group_release": true,
+    "both_periods_match_independent_literal_totals": true,
+    "currencies_in_fixture": 65,
+    "every_group_restores_preexisting_exact_retained_bytes": true,
+    "final_canonical_finish_required": true,
+    "full_history_seconds": 86400,
+    "groups": 67,
+    "helper_calls": 334,
+    "helper_maximum_NFTs": 3,
+    "logical_RPC_at_most": 1024,
+    "maximum_group_NFTs": 15,
+    "selected_aggregate_assets": 4
+  },
+  "unchanged_test_suites_rerun": false,
+  "unique_methods_passed": 8
+}

@@ -18,12 +18,41 @@ MAX_RESULT = 1024 * 1024
 HARD_SECONDS = 30
 
 
-def _run(output, config, activation_config, action, payload, transaction_config=None):
+def _send_checkpoint_admission(connection, admission, outcome):
+    """One trusted-parent builtin message; the sender owns its write handle."""
+    try:
+        connection.send(admission)
+        outcome.append(True)
+    except BaseException:
+        outcome.append(False)
+    finally:
+        try:
+            connection.close()
+        except BaseException:
+            outcome.append(False)
+
+
+def _run(output, config, activation_config, action, payload, transaction_config=None,
+         checkpoint_channel=None):
     # Catch/sanitize failures inside the child: multiprocessing must never print
     # upstream exception strings or configured credentials in a traceback.
     try:
+        checkpoint_admission = None
+        if checkpoint_channel is not None:
+            # Only the private one-way handle passed by our trusted supervisor
+            # can provide this message. No file/network/application pickle input.
+            try:
+                if activation_config is not None or transaction_config is not None or action in (
+                        'activation','transactions','claim_plan'):
+                    raise ValueError('Prepared checkpoint admission is read-only')
+                checkpoint_admission = checkpoint_channel.recv()
+                if type(checkpoint_admission) is not tuple:
+                    raise ValueError('Invalid private checkpoint admission message')
+            finally:
+                checkpoint_channel.close()
         from frontend_api.activation import ActivationTransactions, ActivationInputError
-        p = Projection(config)
+        p = (Projection(config) if checkpoint_admission is None else
+             Projection(config, _checkpoint_admission=checkpoint_admission))
         with request_scope():
             if action == 'protocol':
                 result = p.protocol()
@@ -41,6 +70,8 @@ def _run(output, config, activation_config, action, payload, transaction_config=
                 result = p.collection(*payload)
             elif action == 'wallet_summary':
                 result = p.wallet_summary(*payload)
+            elif action == 'wallet_summary_all':
+                result = p.wallet_summary_all(*payload)
             elif action == 'wallet_earnings':
                 result = p.wallet_earnings(*payload)
             elif action == 'wallet_view':
@@ -90,14 +121,25 @@ class WorkerClient:
     finite set of independent clients. Proxy/rate limits remain required.
     """
 
-    def __init__(self, config, activation_config=None, *, transaction_config=None):
+    def __init__(self, config, activation_config=None, *, transaction_config=None,
+                 reuse_checkpoint_admission=False, _pool_admission=None):
         # Validate before accepting requests, without network calls.
         self.config = json.loads(json.dumps(config))
         self.activation_config = json.loads(json.dumps(activation_config))
         self.transaction_config = json.loads(json.dumps(transaction_config))
         if activation_config is not None and transaction_config is not None:
             raise ValueError('Use separate listeners for activation and mint/claim preparation')
-        p = Projection(self.config)
+        if type(reuse_checkpoint_admission) is not bool or (
+                reuse_checkpoint_admission and (activation_config is not None or transaction_config is not None)) or (
+                _pool_admission is not None and not reuse_checkpoint_admission):
+            raise ValueError('Checkpoint admission requires an explicit read-only listener')
+        self._checkpoint_admission = None
+        if reuse_checkpoint_admission:
+            p = Projection(self.config, _checkpoint_admission=_pool_admission,
+                           _prepare_checkpoint_admission=_pool_admission is None)
+            self._checkpoint_admission = p.earnings_history.checkpoint.worker_admission()
+        else:
+            p = Projection(self.config)
         self.chain = p.chain
         if activation_config is not None:
             from frontend_api.activation import ActivationTransactions
@@ -105,6 +147,10 @@ class WorkerClient:
         if transaction_config is not None:
             from frontend_api.transactions import Transactions
             Transactions(p, self.transaction_config)
+        if reuse_checkpoint_admission:
+            del p
+            import gc
+            gc.collect()
         self._lock = threading.Lock()
         self._unreaped = None
 
@@ -122,14 +168,47 @@ class WorkerClient:
         event = 'failed'
         process = None
         directory = None
+        admission_receiver = admission_sender = None
+        sender_thread = None
+        sender_started = False
+        send_outcome = []
         try:
             directory = tempfile.TemporaryDirectory(prefix='popl-read-')
             output = Path(directory.name) / 'result.json'
             arguments = (str(output), self.config, self.activation_config, action, payload)
-            if self.transaction_config is not None:
+            context = multiprocessing.get_context('spawn')
+            if self.transaction_config is not None or self._checkpoint_admission is not None:
                 arguments += (self.transaction_config,)
-            process = multiprocessing.get_context('spawn').Process(target=_run, args=arguments, daemon=True)
+            if self._checkpoint_admission is not None:
+                # Large data MUST NOT be an argument to synchronous start(). A
+                # blocked child import could otherwise stall its initial pipe
+                # write before the parent's tracked-process watchdog can run.
+                admission_receiver, admission_sender = context.Pipe(duplex=False)
+                arguments += (admission_receiver,)
+            process = context.Process(target=_run, args=arguments, daemon=True)
             process.start()
+            if admission_receiver is not None:
+                # The child is now the sole reader. Killing/reaping it reliably
+                # breaks a blocked send; retaining this copy would prevent that.
+                admission_receiver.close()
+                admission_receiver = None
+                if time.monotonic() - started >= HARD_SECONDS:
+                    event = 'deadline'
+                    raise WorkLimit('deadline')
+                sender_thread = threading.Thread(target=_send_checkpoint_admission,
+                    args=(admission_sender,self._checkpoint_admission,send_outcome),
+                    name='popl-checkpoint-admission-send',daemon=True)
+                # Transfer ownership BEFORE start: interruption during start may
+                # leave a late thread. If its state is uncertain, quarantine and
+                # retain the handle rather than closing under that future writer.
+                sender_started = True
+                sender_thread.start()
+                sender_thread.join(max(0,HARD_SECONDS-(time.monotonic()-started)))
+                if sender_thread.is_alive():
+                    event = 'deadline'
+                    raise WorkLimit('deadline')
+                if send_outcome != [True]:
+                    raise RpcError('Checkpoint admission transfer unavailable')
             process.join(max(0, HARD_SECONDS - (time.monotonic() - started)))
             if process.is_alive():
                 event = 'deadline'
@@ -194,10 +273,30 @@ class WorkerClient:
                         cleanup_failed = True
                     else:
                         process.close()
-            except Exception:
+            except BaseException:
                 # If cleanup cannot be established, refuse another worker.
                 alive = True
                 self._unreaped = process or True
+                cleanup_failed = True
+            # Reap the only child reader BEFORE waiting for the sender. The
+            # sender exclusively closes its write handle; no concurrent parent
+            # close can race descriptor reuse while it is blocked in send().
+            try:
+                if admission_receiver is not None:
+                    admission_receiver.close()
+                if admission_sender is not None:
+                    if not sender_started:
+                        admission_sender.close()
+                    else:
+                        sender_thread.join(1)
+                        if sender_thread.is_alive() or not admission_sender.closed:
+                            self._unreaped_admission = (sender_thread,admission_sender,send_outcome)
+                            self._unreaped = self._unreaped or True
+                            event = 'admission_cleanup_failed'
+                            cleanup_failed = True
+            except BaseException:
+                self._unreaped_admission = (sender_thread,admission_sender,send_outcome)
+                self._unreaped = self._unreaped or True
                 cleanup_failed = True
             try:
                 if directory is not None and not alive:
@@ -244,6 +343,9 @@ class WorkerClient:
     def collection(self, block_number, offset=0):
         return self._request('collection', [block_number, offset])
 
+    def wallet_summary_all(self, owner, block_number):
+        return self._request('wallet_summary_all', [owner, block_number])
+
     def wallet_earnings(self, owner, block_number, offset=0):
         return self._request('wallet_earnings', [owner, block_number, offset])
 
@@ -278,12 +380,33 @@ class WorkerPool:
     Failed cleanup quarantines that slot until an operator restarts the service.
     """
 
-    def __init__(self, config, activation_config=None, *, transaction_config=None, workers=4):
+    def __init__(self, config, activation_config=None, *, transaction_config=None, workers=4,
+                 reuse_checkpoint_admission=False):
         if type(workers) is not int or not 1 <= workers <= 8:
             raise ValueError('workers must be between 1 and 8')
+        if type(reuse_checkpoint_admission) is not bool or (
+                reuse_checkpoint_admission and (activation_config is not None or transaction_config is not None)):
+            raise ValueError('Checkpoint admission requires an explicit read-only listener')
+        admission = None
+        if reuse_checkpoint_admission:
+            # Capture the caller's plain configuration once. Every pool client
+            # and child is bound to this same snapshot, not later caller edits.
+            config = json.loads(json.dumps(config))
+            # Exactly one eager full semantic validation before serving. Only
+            # closed immutable builtins leave this parent; never a Projection,
+            # RPC, replay, clock or database connection. Each child is still new.
+            prepared = Projection(config, _prepare_checkpoint_admission=True)
+            admission = prepared.earnings_history.checkpoint.worker_admission()
+            del prepared
+            # Projection/engine intentionally refer to each other. Do not retain
+            # that otherwise unreachable large graph for each pool client.
+            import gc
+            gc.collect()
         self._available = queue.Queue(maxsize=workers)
         for _ in range(workers):
-            client = WorkerClient(config, activation_config, transaction_config=transaction_config)
+            client = WorkerClient(config, activation_config, transaction_config=transaction_config,
+                **({'reuse_checkpoint_admission':True, '_pool_admission':admission}
+                   if reuse_checkpoint_admission else {}))
             self._available.put_nowait(client)
             self.chain = client.chain
 
@@ -324,6 +447,9 @@ class WorkerPool:
 
     def collection(self, block_number, offset=0):
         return self._dispatch('collection', block_number, offset)
+
+    def wallet_summary_all(self, owner, block_number):
+        return self._dispatch('wallet_summary_all', owner, block_number)
 
     def wallet_earnings(self, owner, block_number, offset=0):
         return self._dispatch('wallet_earnings', owner, block_number, offset)

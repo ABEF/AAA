@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "static_documentation_and_staged_publication_checks",
+  "python_staged_publication": {
+    "successful": true,
+    "files": 539,
+    "errors": 0,
+    "exact_private_report_sha256": "73202a8f0635e80083a6aa1353eab66f6685935c61ae2c695a83d74e7e19af60",
+    "scope": "Exact staged Git Python blobs in frontend_api/keeper/zzz_ops/indexer/tests_python/scripts; static imports/syntax only."
+  },
+  "generated_Todo_check": true,
+  "generated_operator_reference": {
+    "contracts": 40,
+    "functions": 968,
+    "constructors": 40,
+    "receive_hooks": 13,
+    "example_rows": 1021,
+    "explanation_gaps": 0,
+    "unannotated_inputs": 0,
+    "unannotated_outputs": 0
+  },
+  "generated_function_reference_check": true,
+  "unchanged_contract_browser_keeper_suites_rerun": false,
+  "workload_inventory": "FUNCTION_INVENTORY_R10.json; separately recorded source-bound --check passed; source counts are obligations, not execution.",
+  "original_failures_preserved": true,
+  "production_approval_or_rollout": false
+}

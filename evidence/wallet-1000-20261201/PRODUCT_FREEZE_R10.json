@@ -1,0 +1,50 @@
+{
+  "adoption": false,
+  "files": {
+    "config/nginx/popl-api-locations.conf": {
+      "bytes": 1718,
+      "sha256": "d815ab1f8da309f03c95a9c80797916fae3576ecaf1d9fd44814147f7ab6454e"
+    },
+    "frontend_api/earnings_checkpoint.py": {
+      "bytes": 33893,
+      "sha256": "d99beb126d9bd97b502aa7c31631d6ec98f6ae9cb21f6672c5919b6faca000d9"
+    },
+    "frontend_api/portfolio.py": {
+      "bytes": 14361,
+      "sha256": "54325c976306367d8be404bc11aa7d15650fb05e8e3bbf62de4a58e4531889fc"
+    },
+    "frontend_api/read_batch/WalletSummaryBatch.json": {
+      "bytes": 6608,
+      "sha256": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007"
+    },
+    "frontend_api/read_batch/WalletSummaryBatch.sol": {
+      "bytes": 4046,
+      "sha256": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22"
+    },
+    "frontend_api/server.py": {
+      "bytes": 15149,
+      "sha256": "71544fa60d15b4a454b282e74096646dc10c956e76a3411fce2cc64eb1ded38d"
+    },
+    "frontend_api/service.py": {
+      "bytes": 60487,
+      "sha256": "054fe15fd7c1f681691bf887d025895fbc0ca3fc923ef45862207616aa473d3f"
+    },
+    "frontend_api/summary_batch.py": {
+      "bytes": 8660,
+      "sha256": "22380f82d9fecabeb155d5c643151f042bb636085b3e4d7be651def9dafd280d"
+    },
+    "frontend_api/worker.py": {
+      "bytes": 22928,
+      "sha256": "c79c26d6c3a9392e8434c60668c5f2a8b6a4bf030e43d2c4dcc4c92bccaaedc3"
+    },
+    "scripts/build-wallet-summary-batch.py": {
+      "bytes": 4271,
+      "sha256": "471484cdac4c29b743a2cdc1fed1a1b61cff63451259382880639cf0a3508b29"
+    }
+  },
+  "kind": "reviewed_complete_summary_r10_source_freeze_candidate",
+  "old_helper_profile_and_defaults_unchanged": true,
+  "production_approved": false,
+  "schema": 1,
+  "tests_pending": "Only two first-run fixture-refused methods; eleven passed methods not rerun"
+}

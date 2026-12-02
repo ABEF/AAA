@@ -1,0 +1,54 @@
+{
+  "Source9_extension": false,
+  "files": {
+    "deployment-api.js": {
+      "bytes": 61624,
+      "draft_sha256": "fa2eab92710b47bae20efa70a73386cceb20f8b0889d8a6482ae0c75b0678eac",
+      "original_sha256": "efaff24b794c9976e23501027e58c4d786276d2ec2d6a7c1cb0b1ccb14549324"
+    },
+    "deployment-source10.js": {
+      "bytes": 19071,
+      "draft_sha256": "6e4fe742026257c3ecdcf2d7214c0d375bf71882f243b271185faaa37543b2a6",
+      "original_sha256": "0fcb5b443fc2f3483cefe1b89b6cbd4926db4091cdd56344e6b084140fc7256e"
+    },
+    "deployment-wallet-view.js": {
+      "bytes": 26651,
+      "draft_sha256": "fe3ff11eb9434ba019b52300a7a64d12ecda6d967ef0dbd4830cf1f053bc4f5a",
+      "original_sha256": "8d5689d8b3c5b5738f7ea474d67c2080e1b4ee1e745770078b558fb26373150d"
+    }
+  },
+  "kind": "Source10_complete_summary_READ_draft002_not_applied",
+  "manifest_selector": {
+    "wallet_summary_profile": 1
+  },
+  "protected_file_sha256": {
+    "browser-wallet.js": "c8d9b9a96fb815be497e914e7f3054f3cd39bade73870396e36199495f07b106",
+    "deployment-config.js": "82a32fe9d60df516babe8df67a79649703360a38aa9e467e9b9f84626690cef2",
+    "deployment-source9-data.js": "21f891a5ccdcdf8a6cb71dfcae4558000932191fe98958926c5683a9dea631e4",
+    "deployment-source9-prepare.js": "c067ba3bee070b007220e688050c0d03651927a54ddb03b56a1900b47250747e",
+    "deployment-source9.js": "2a5dda0a810f8fe8eb6b8493e3b597c8a5b633a5cddb9b39537f5d78171dea44",
+    "deployment-transactions.js": "a0c10060f9cc345adfdd9907c50ef9f2bbb03d1bbac96942d3a72bdb554279ca",
+    "deployment-view.js": "3f10dd6d17ca5f8ef912bcb41756de80e5f956531b970fa4e346f18c69e44388",
+    "integration-config.js": "527595d34923055488968ec470e7ea0d2333fab9ee5fb95d07c294701b188300",
+    "wallet.js": "d39f97fe2ba6e6bcb989080bab51534f206a2f4b9cc38998312d7bd7df8cf101"
+  },
+  "protocol_capability": {
+    "complete_wallet_summary_profile": 1
+  },
+  "review_corrections": [
+    "Unused advertised optional capability ignored when manifest opt-in omitted",
+    "New route block minimum exactly matches reviewed deployment_block, including zero"
+  ],
+  "schema": 1,
+  "supersedes_draft001_api_sha256": "3c6f7ba9d5d9aadd1b5f379019ee14471e291bf4e52522e3c20ea96914b949a6",
+  "tests_build_rollout_or_services": 0,
+  "unchanged_source_blocks": [
+    "API async prepare onward",
+    "entire WalletReadGate and compact/profile1 path",
+    "original profile2 ownership loop",
+    "four-currency earnings assembly and final checks",
+    "Source10 MODULES/runtime/getter proof graph"
+  ],
+  "wallet_view_profile_stays": 2,
+  "website_writes": 0
+}
