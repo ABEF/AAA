@@ -1,0 +1,72 @@
+{
+  "actual_count": 604,
+  "actual_execution_sha256": "b677d9f58743d65b9ce9ddc401c914f7092b1967630d581002a3706bf3185b86",
+  "actual_report_sha256": "46776b7b1fd2f5ae795cd3a3c16bd509a734401ad7d9ff4ef80ae75a6ad135c7",
+  "admitted_build_sha256": "a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69",
+  "all100_current_compiler_source_bytes_match": true,
+  "analyzer_or_tests_run_here": 0,
+  "changed_reviewed_sources": {
+    "src/libraries/ExactRoyaltyAllocation.sol": {
+      "current_lf_sha256": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644",
+      "previous_lf_sha256": "911d84afc1993168ae0a512175adba41158f2209a5e63d7b5085aca4c04988a9"
+    }
+  },
+  "checker_sha256": "3db18856ddff16c2bb42d7183e967f3829832e9e157c5eba9437969ef2620c93",
+  "classification_complete": true,
+  "compiler_input_sha256": "3f749780be7db0bfd0e3828d3a8761f423220a94087ef05a21051c3f3bee04e1",
+  "compiler_output_sha256": "4f138f57851613554eda09521fca80d2e8b34cec6c77d01185b27eed67f4f2a4",
+  "dispositions_assigned": 0,
+  "files": [
+    {
+      "bytes": 47619,
+      "path": "FRESH_CONTEXTS.json",
+      "sha256": "15e3a3d965a45ea9a1a914b83483848c9171564f8c43f7644c9f4bba5cc9e62c"
+    },
+    {
+      "bytes": 1128991,
+      "path": "EXACT_REUSE_CANDIDATES.json",
+      "sha256": "37cbe1b2dedacd536eea2c37b72c6b29fc589b7f1ed2d1ee9455f980ec8c8a2c"
+    },
+    {
+      "bytes": 5587,
+      "path": "REMOVED_FINGERPRINTS.json",
+      "sha256": "e6d56bf07ff666b6eb3631f933893501873296745290e502f728888c28572900"
+    }
+  ],
+  "fresh_by_detector": {
+    "arbitrary-send-eth": 1,
+    "assembly": 9,
+    "cache-array-length": 2,
+    "costly-loop": 6,
+    "cyclomatic-complexity": 1,
+    "events-maths": 1,
+    "incorrect-equality": 2,
+    "incorrect-shift": 2,
+    "low-level-calls": 1,
+    "missing-inheritance": 2,
+    "shadowing-local": 4,
+    "timestamp": 5,
+    "uninitialized-local": 3,
+    "uninitialized-state": 1
+  },
+  "fresh_by_reason": {
+    "changed_bitmap_library_direct_context": 10,
+    "new_or_moved_classification_description_or_location": 10,
+    "royalty_transitive_bitmap_storage_and_entitlement_context": 30
+  },
+  "fresh_individual_contexts": 40,
+  "historical_count": 601,
+  "historical_review_and_report_unchanged": true,
+  "independent_audit": false,
+  "normalization_policy_unchanged": true,
+  "prior_review_sha256": "a412c7d94917f1bdfd60a2adfa11dd3b2099e368b7c8769cc05a2db04388b9da",
+  "removed_by_detector": {
+    "assembly": 2,
+    "shadowing-local": 4,
+    "uninitialized-local": 1
+  },
+  "removed_historical_fingerprints": 7,
+  "review_coverage_approved": false,
+  "schema": 1,
+  "unique_exact_referenced_source_reuse_candidates": 564
+}

@@ -17,8 +17,8 @@ changed behavior or genuinely missing partitions.
   authenticated compiler AST;511 bodyless declarations remain separately labelled.
 - Eight internal-only objects are included, beyond the public ABI catalogue.
 - 199 production Python files and2,251 named lexical definitions, including nested
-  helpers, are in the [current bitmap source-bound inventory](../evidence/activation-q03-20261202/FUNCTION_INVENTORY_BITMAP.json).
-  The separate [anonymous-code inventory](../evidence/activation-q03-20261202/ANONYMOUS_CODE_INVENTORY_BITMAP.json)
+  helpers, are in the [current bitmap source-bound inventory](../evidence/bitmap-static-20261203/FUNCTION_INVENTORY_STATIC.json).
+  The separate [anonymous-code inventory](../evidence/bitmap-static-20261203/ANONYMOUS_CODE_INVENTORY_STATIC.json)
   records284 Python lambdas. Earlier anonymous inventories remain historical.
   Inventory does not establish execution coverage.
 
@@ -40,7 +40,7 @@ running application modules, tests, RPC or signing. Preserve the unrelated dirty
 fork runner: its published HEAD blob is inventoried instead of adopting it.
 
 ```text
-python scripts/build-workload-inventory.py --check evidence/activation-q03-20261202/FUNCTION_INVENTORY_BITMAP.json
+python scripts/build-workload-inventory.py --check evidence/bitmap-static-20261203/FUNCTION_INVENTORY_STATIC.json
 ```
 
 Future source/reference changes require reviewed trusted-pin/plan updates and

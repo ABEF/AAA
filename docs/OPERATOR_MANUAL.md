@@ -5430,15 +5430,29 @@ and the selected static-review gate:
 
 ```bash
 python scripts/sync-project-todo.py --check
-python -m unittest tests_python.test_slither_review
+python -m unittest tests_python.test_bitmap_static_review tests_python.test_slither_current_default
 python scripts/check-slither-review.py /path/to/captured/slither-output.json
 ```
 
+The source-current default is `evidence/bitmap-static-20261203/static-review.json`
+for the bitmap/payload7 build. Its604 alerts are all retained:40 freshly reviewed
+contexts and564 exact-description/referenced-source reuses. False positives and
+accepted risks are explained, not removed. The frozen F6 default remains available
+only through an explicit `--review` and rejects current bitmap sources.
+
 The last input must be actual complete successful analyzer JSON for the reviewed
-source. It is not reviewHash, a transaction or a simulation. Source/toolchain or
+source, or the complete four-field detector projection from that capture. The
+published `evidence/bitmap-static-20261203/static-input.json.gz` must first be
+decompressed to a NEW private `.json` file; keep its recorded source/hash scope.
+Never substitute the review itself or a hand-written clean report. This input
+is not reviewHash, a transaction or a simulation. Source/toolchain or
 unreviewed detector drift must fail; do not edit historical evidence to make it
 pass. [Development](DEVELOPMENT.md) explains a fresh analyzer run when justified.
-These checks need no wallet, gas, pause or service restart. They neither upgrade
+The three new bitmap checks and two affected current-default checks are
+development/admission checks, not a rescan
+or holder-action rehearsal. No operator call, input unit, permission, economic
+right or32M/full20% profile changes. These checks need no wallet, gas, pause or
+service restart. They neither upgrade
 old deployments/services nor close external qualification. No reverse transaction
 is needed; restore a mistaken documentation/default change through reviewed Git,
 preserving its evidence. Never change a running journal to match a report label.

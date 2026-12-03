@@ -78,9 +78,15 @@ Owning Todo: [`native-production-preflight`](../TODO.md#task-native-production-p
 
 ### P02 — Compiler, dependencies and evidence validity
 
-The [current compiler assessment](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/compiler-applicability-20261120/REVIEW.md) evaluates all eight registry variants against exact0.8.26/Cancun, via-IR/EVM optimization with Yul optimization DISABLED. No confirmed reachable defect requiring upgrade was found. This completes current applicability review only; re-evaluate after new advisories or source/dependency/settings changes. A version match alone is not a project defect.
+The [20November compiler assessment](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/compiler-applicability-20261120/REVIEW.md) evaluates its eight then-observed registry variants against exact0.8.26/Cancun, via-IR/EVM optimization with Yul optimization DISABLED. No confirmed reachable defect requiring upgrade was found. The3December bitmap-only delta review observes a ninth registry variant, excluded by the retained viaIR pipeline; it does not renew the whole-project AST/IR proof. Re-evaluate after new advisories or source/dependency/settings changes. A version match alone is not a project defect.
 
 Inspect exact settings, dependency source, relevant call graph and generated IR where needed; give every candidate a reviewable disposition. Do not upgrade compiler automatically.
+
+The bitmap source-bound internal static gate now covers604 records with40
+fresh and564 exact referenced-source reuses, without suppressing the two shift
+alerts or rerunning unchanged suites. This closes that scoped refresh only;
+independent review, broader workloads and external qualification remain. See
+[the current static scope](../reports/CURRENT_REVIEW.md#refreshed-bitmap-static-analysis).
 
 Freeze exact source/dependency/control/artifact/static/CI identities. Reuse unchanged proofs; recheck tests whose production dependencies changed even if their test files did not. Any justified compiler/source change needs new pins and affected size, static, gas and functional evidence.
 

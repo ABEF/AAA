@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "actual_exit_code": 0,
+  "new_unique_methods": [
+    "test_frozen_f6_review_stays_exact_and_refuses_bitmap_scan (tests_python.test_bitmap_static_review.BitmapStaticReviewTests.test_frozen_f6_review_stays_exact_and_refuses_bitmap_scan)",
+    "test_new_default_binds_actual_complete_bitmap_scan_and_current_sources (tests_python.test_bitmap_static_review.BitmapStaticReviewTests.test_new_default_binds_actual_complete_bitmap_scan_and_current_sources)",
+    "test_real_cli_default_accepts_complete_scan_and_refuses_missing_or_failed_input (tests_python.test_bitmap_static_review.BitmapStaticReviewTests.test_real_cli_default_accepts_complete_scan_and_refuses_missing_or_failed_input)"
+  ],
+  "tests_run": 3,
+  "skips": 0,
+  "unchanged_test_methods_executed": 0,
+  "source_pins_stable": {
+    "tests_python/test_bitmap_static_review.py": "7194ce84e2ad1d3a583bf9c1ad5b3626511581ce009a4d9ad9323142f3f8a4ba",
+    "scripts/check-slither-review.py": "e6f2ffc19feedf3d8251cb05803426d404b6360a84602865a74603950adb5cd7",
+    "evidence/bitmap-static-20261203/static-review.json": "2df3907c973c554e049e439802eff9f3f483694d3a5b653fa5eecc285a889580",
+    "evidence/bitmap-static-20261203/static-input.json.gz": "7474151a1517255c223ff928bf0ecbe80e62dc7e8921599705e6503346359d45"
+  },
+  "elapsed_seconds": 1.454,
+  "actual_CLI_admission_and_refusal": true,
+  "analyzer_compiler_EVM_or_RPC_invoked": false,
+  "independent_audit": false,
+  "production_approved": false
+}

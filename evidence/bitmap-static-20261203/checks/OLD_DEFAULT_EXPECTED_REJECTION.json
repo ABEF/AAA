@@ -1,0 +1,8 @@
+{
+  "old_default_rejects_actual_bitmap_scan": true,
+  "exit_code": 1,
+  "error_count": 18,
+  "input_sha256": "854581c8b69fa5619226ec598cdc9db8cf7a816c9d563f30e759cd51b9a6c122",
+  "no_tests_or_analyzer_repeated": true,
+  "matcher_source_SHA": "3db18856ddff16c2bb42d7183e967f3829832e9e157c5eba9437969ef2620c93"
+}

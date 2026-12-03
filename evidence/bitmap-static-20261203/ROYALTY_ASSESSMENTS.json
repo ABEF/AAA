@@ -1,0 +1,789 @@
+{
+  "EVM_or_RPC_used": false,
+  "accepted_structural_risks_preserved": true,
+  "additional_context_source_sha256_lf": {
+    "node_modules/@uniswap/v4-core/src/libraries/BitMath.sol": "e8a45eb3d57f9427fc47bbb2543c1a6a5f394113b378123ac7ca9f113a7502b4",
+    "src/ZZZCanonicalHandoff.sol": "ec689d72bc99953411ea7ac13e9a831f85e8df059c4d6b39025078d2b7472c95",
+    "src/ZZZClaimRouter.sol": "88774ea2349d1bedf62768f3d94f85ea36897b1e387128871dc76ced4d85c5e5",
+    "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf",
+    "src/base/ZZZCanonicalLedger.sol": "b95b5299a46369ddeb7bebc21c08043e45f0f851500cfce47f66bf52e567feaf",
+    "src/interfaces/IZZZCanonical.sol": "ded6f6edfd75669aef45f8aecd0c5ddd1a34dac238472d2b4cfa3e6a6e8583c0",
+    "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+  },
+  "classification_sha256": "15e3a3d965a45ea9a1a914b83483848c9171564f8c43f7644c9f4bba5cc9e62c",
+  "confirmed_new_defects": 0,
+  "disposition_counts": {
+    "accepted_risk": 6,
+    "false_positive": 7,
+    "informational": 17
+  },
+  "finding_count": 30,
+  "findings": [
+    {
+      "accepted_risk_preserved": false,
+      "check": "arbitrary-send-eth",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 3,
+      "description": "ZZZRoyaltyRewards._sendRaw(address,address,uint256) (src/ZZZRoyaltyRewards.sol#688-694) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = address(receiver).call{value: amount}() (src/ZZZRoyaltyRewards.sol#691)\n",
+      "disposition": "false_positive",
+      "fingerprint": "20f7dc39649c2a444874bd82c74376df9318eed150c599af66f1a42ba519b819",
+      "historical_disposition_REFERENCE_ONLY": "false_positive",
+      "historical_rationale_REFERENCE_ONLY": "_sendRaw is private, not an arbitrary public send. _claim/_claimFor authenticate the current NFT owner, consume only that NFT funded liability before the guarded call and recheck backing afterward. forwardLate derives the immediate authenticated successor royalty receiver; cancelled recovery is canonicalOnly/state4 and its fixed coordinator _cancelledTarget derives the operating target receiver and governance, not a caller wallet. A rejecting receiver reverts its payout.",
+      "impact": "High",
+      "rationale": "_sendRaw has no public arbitrary-recipient entry. Holder claims check current owner in _claim, and router claims authenticate the NFT-bound router then repeat that ownership check. Retired forwarding resolves the immediate authenticated successor. Cancelled recovery is canonicalOnly and its coordinator derives and rechecks the active receiver. The bitmap changes only entitlement lookup, not these receiver derivations or effects-before-payment. A reverting owner contract may still refuse its own native payout; that liveness risk is not fixed or bypassed.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "uninitialized-state",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 78,
+      "description": "ZZZRoyaltyRewards.assetStatus (src/ZZZRoyaltyRewards.sol#53) is never initialized. It is used in:\n\t- ZZZRoyaltyRewards._readStatus(address) (src/ZZZRoyaltyRewards.sol#60-66)\n\t- ZZZRoyaltyRewards._writeStatus(address,uint256,uint256) (src/ZZZRoyaltyRewards.sol#67-74)\n",
+      "disposition": "false_positive",
+      "fingerprint": "da03011bdb3644e50ddea0c8f49653de2e8bd527bffed6ab9e2d316e25e931d3",
+      "historical_disposition_REFERENCE_ONLY": "false_positive",
+      "historical_rationale_REFERENCE_ONLY": "assetStatus is deliberately default-zero and explicitly written by _writeStatus in memory-safe assembly. The helper cleans the address, hashes canonical64-byte mapping encoding with assetStatus.slot, and RMWs only fixed count/weight/cursor/initial masks. Slither does not model that assembly write; this is not absent initialization. Counts<=1000, weights<=3000 and validated cursor<weight fit each16-bit field. Fresh layouts/pins are mandatory.",
+      "impact": "High",
+      "rationale": "assetStatus is a Solidity mapping with defined zero initial values. _readStatus and _writeStatus explicitly SLOAD/SSTORE its keccak(address,slot) location in assembly, which this initialization heuristic does not model. Current write origins preserve count<=1000, weight<=3000, cursor<3000 and the initial flag within their masks. The bitmap occupies a different per-asset enrollment mapping value; enlarging that mapped struct does not move or initialize assetStatus incorrectly.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "incorrect-equality",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 87,
+      "description": "ZZZRoyaltyRewards._sendRaw(address,address,uint256) (src/ZZZRoyaltyRewards.sol#688-694) uses a dangerous strict equality:\n\t- amount == 0 (src/ZZZRoyaltyRewards.sol#689)\n",
+      "disposition": "false_positive",
+      "fingerprint": "eb9deddb63604df6f1c9ffeaf0efdefc1e8adc60eafd0c709f44ad65776c090a",
+      "historical_disposition_REFERENCE_ONLY": "false_positive",
+      "historical_rationale_REFERENCE_ONLY": "amount==0 is an explicit exact-unit argument no-op, not a requirement that an externally influenceable contract ETH balance equal a fixed target. A donation cannot block nonzero _sendRaw or escape current-owner/canonical receiver authorization.",
+      "impact": "Medium",
+      "rationale": "amount==0 is an intentional no-op payment, not a balance equality that can be defeated by an unsolicited receipt. Claim bookkeeping has already computed the exact amount, and zero transfer must neither execute a recipient callback nor change funded rights. Nonzero ETH checks call success; nonzero ERC20 uses exact balance-delta transfers. No bitmap boundary or zero round coefficient is inferred from this amount test.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "incorrect-equality",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 88,
+      "description": "ZZZRoyaltyRewards._distribute(address,uint256,uint256,uint256) (src/ZZZRoyaltyRewards.sol#352-364) uses a dangerous strict equality:\n\t- amount == 0 (src/ZZZRoyaltyRewards.sol#353)\n",
+      "disposition": "false_positive",
+      "fingerprint": "19bdd975db19cc835845b72d17f0460748a9dc1257ec4462bc8309ef9cfac7a5",
+      "historical_disposition_REFERENCE_ONLY": "false_positive",
+      "historical_rationale_REFERENCE_ONLY": "_distribute returns for exactly zero receipt before normalization/credit. This is the intended no-op for a monetary delta and protects the positive-credit production domain; it is not a balance equality that a donation can invalidate. Nonzero amounts retain checked liabilities, valid weight/cursor and exact-unit allocation.",
+      "impact": "Medium",
+      "rationale": "_distribute returns for a zero receipt because it creates no new liability and must not advance the exact rotating cursor. Nonzero receipts enter checked liability accounting and full-width Book coefficients. Enrollment is performed separately by _syncBalance/_enrollWaiting and activate, so a zero allocation does not erase the bitmap presence of a legitimate zero-round birth. This is not a dangerous equality against an externally adjustable raw balance.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "uninitialized-local",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 125,
+      "description": "ZZZRoyaltyRewards.activate(uint256,uint256).successful (src/ZZZRoyaltyRewards.sol#248) is a local variable never initialized\n",
+      "disposition": "false_positive",
+      "fingerprint": "821b050fa7d2b00b17d0f77eff940c91ce24ab8abaf3d035f982fd867bbe344a",
+      "historical_disposition_REFERENCE_ONLY": "false_positive",
+      "historical_rationale_REFERENCE_ONLY": "Solidity initializes the successful bitmap to0. Only a completed ETH sync or successful isolated ERC20 sync sets its bounded asset index bit; the later loop enrolls only those bits after global activation writes. Maximum65 assets fits the256-bit bitmap, and failed currencies retain their earlier cohort.",
+      "impact": "Medium",
+      "rationale": "successful is a defined zero-initialized uint256 bitmap local. The loop sets exactly bit i after a successful ETH synchronization or isolated ERC20 settlement; failed assets remain clear and emit deferral. At most65 admitted currencies fit its256 bits. After creating the new activation ordinal, only successful currencies receive its enrollment boundary; faulted currencies retain the prior cohort. The new persistent boundary bitmap is separate from this per-call success mask.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "uninitialized-local",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 127,
+      "description": "ZZZRoyaltyRewards.activate(uint256,uint256).balanceCap (src/ZZZRoyaltyRewards.sol#243) is a local variable never initialized\n",
+      "disposition": "false_positive",
+      "fingerprint": "fbd82ec14909748904293b2c6beb53755617e1300639087fe6ca4d080eda7b97",
+      "historical_disposition_REFERENCE_ONLY": "false_positive",
+      "historical_rationale_REFERENCE_ONLY": "balanceCap defaults to0 only in the ETH-only case, where no ERC20 branch can use it. If assets.length>1 the protocol policy value is loaded before any optional-token read; assets begin with immutable ETH identity. The separate governed read cap, complete-frame witness and partial-frame funding guard remain.",
+      "impact": "Medium",
+      "rationale": "balanceCap starts at Solidity zero. If assets.length==1, the sole admitted asset is native ETH and no ERC20 capped-read helper uses that value. If additional assets exist, the protocol-policy read assigns balanceCap before the loop. The existing per-read cap, self-call funding witness and partial-frame refusal remain unchanged; the bitmap optimization does not reduce a token read allowance or convert an unfunded call into successful enrollment.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "uninitialized-local",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 137,
+      "description": "ZZZRoyaltyRewards.activate(uint256,uint256).syncGas (src/ZZZRoyaltyRewards.sol#243) is a local variable never initialized\n",
+      "disposition": "false_positive",
+      "fingerprint": "166f2c57c620bcfbfb4133628eb0f03afc32b8adcda09da4f5b12fef49c1dd3e",
+      "historical_disposition_REFERENCE_ONLY": "false_positive",
+      "historical_rationale_REFERENCE_ONLY": "syncGas defaults to0 only with the single native-ETH asset, which takes _sync rather than _syncActivationAsset. Every possible ERC20 iteration follows the assets.length>1 policy load. The isolated complete-sync budget and partial-frame funding/error classification are unchanged.",
+      "impact": "Medium",
+      "rationale": "syncGas has defined zero initialization and is assigned from protocol policy whenever ERC20 assets can be visited. In the ETH-only branch it is unused. Each ERC20 still enters _syncActivationAsset with the captured policy budget; insufficient partial-frame funding and unexpected failure revert rather than silently skipping healthy entitlement settlement. The fixed bitmap only reduces internal storage work after a valid bounded observation.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "events-maths",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 211,
+      "description": "ZZZRoyaltyRewards.canonicalImport(uint256,bytes) (src/ZZZRoyaltyRewards.sol#571-633) should emit an event for: \n\t- (canonicalAssetTotal,canonicalNFTs,canonicalWeight,mintEnd,assetCapacity) = abi.decode(record,(uint256,uint256,uint256,uint64,uint8)) (src/ZZZRoyaltyRewards.sol#576) \n\t- (canonicalAssetTotal,canonicalNFTs,canonicalWeight,mintEnd,assetCapacity) = abi.decode(record,(uint256,uint256,uint256,uint64,uint8)) (src/ZZZRoyaltyRewards.sol#576) \n\t- (canonicalAssetTotal,canonicalNFTs,canonicalWeight,mintEnd,assetCapacity) = abi.decode(record,(uint256,uint256,uint256,uint64,uint8)) (src/ZZZRoyaltyRewards.sol#576) \n\t- (canonicalAssetTotal,canonicalNFTs,canonicalWeight,mintEnd,assetCapacity) = abi.decode(record,(uint256,uint256,uint256,uint64,uint8)) (src/ZZZRoyaltyRewards.sol#576) \n\t- (canonicalAssetTotal,canonicalNFTs,canonicalWeight,mintEnd,assetCapacity) = abi.decode(record,(uint256,uint256,uint256,uint64,uint8)) (src/ZZZRoyaltyRewards.sol#576) \n\t- canonicalMaxOrdinal = ordinal (src/ZZZRoyaltyRewards.sol#620) \n\t- totalWeight += weight (src/ZZZRoyaltyRewards.sol#625) \n",
+      "disposition": "informational",
+      "fingerprint": "2f997855d8c1a7e64175a6406d47d8663cd8946f90c66c53ef748200ebd955a1",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "canonicalImport is an inert, fixed-coordinator ordered import, not a live sale/configuration/royalty receipt. Header and NFT counters are bounded and source-row authenticated through the canonical workflow, then claims/backing and ordinal uniqueness are validated before activation. Coordinator lifecycle/commit evidence and exported rows supply provenance; emitting royalty-income events here would misclassify imported rights as new income. Per-row extra events are a retained observability choice.",
+      "impact": "Low",
+      "rationale": "canonicalImport is callable only by the authenticated handoff. Its coordinator importRows checks each record against source canonicalExport, advances ordered cursors/root commitments and emits RecordImported per row; the ledger need not duplicate every header/weight field event. Header/ordinal/rarity/ticket uniqueness and liability totals remain checked before activation. Old exported per-NFT balances are flattened, and target canonicalActivate constructs new bitmap cohorts. This source argument is not an executed bitmap canonical-handoff rehearsal.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": true,
+      "check": "timestamp",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 416,
+      "description": "ZZZRoyaltyRewards.setMintEnd(uint64) (src/ZZZRoyaltyRewards.sol#154-160) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- end <= block.timestamp || (mintEnd != 0 && block.timestamp > mintEnd) || openingFinalized (src/ZZZRoyaltyRewards.sol#155)\n",
+      "disposition": "accepted_risk",
+      "fingerprint": "43e6a9fa1be381d61b58a8df0a77a64d6b5955553d7a03306312a6483b6c2654",
+      "historical_disposition_REFERENCE_ONLY": "accepted_risk",
+      "historical_rationale_REFERENCE_ONLY": "The timestamp comparison implements the governed official sale end: a new end must be future, old mintEnd cannot already be past, and finalized opening cannot change. Mint-end changes during an open sale are an explicit user decision. Inclusion/boundary timestamp uncertainty remains a chain/operating risk; no claim of exact wall-clock inclusion is made.",
+      "impact": "Low",
+      "rationale": "Governance mirrors a future mint end through the NFT-authorized wrapper while the old sale remains open; timestamps define that administrative deadline. Trusted governance can change future terms during minting, and chain time/inclusion near a boundary remains an accepted policy risk. The bitmap does not choose, randomize or extend the deadline and does not remove openingFinalized. This assessment does not establish exact wall-clock fairness.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": true,
+      "check": "timestamp",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 423,
+      "description": "ZZZRoyaltyRewards.canonicalCapture() (src/ZZZRoyaltyRewards.sol#520-538) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- ! royaltiesOpen() || ! openingFinalized (src/ZZZRoyaltyRewards.sol#523)\n",
+      "disposition": "accepted_risk",
+      "fingerprint": "a7159d6eeb7735870d3e77ef6848da81dbaea99d31b284ef5679af89f167be5c",
+      "historical_disposition_REFERENCE_ONLY": "accepted_risk",
+      "historical_rationale_REFERENCE_ONLY": "canonicalCapture deliberately requires both royaltiesOpen and a sealed opening cohort, so migration cannot discard an unfinished one-hour window or move its cutoff to late activations. Block timestamp/inclusion liveness is an accepted chain dependency, not removed by this internal source review.",
+      "impact": "Low",
+      "rationale": "canonicalCapture intentionally requires royaltiesOpen and an already finalized opening before freezing flattened royalty claims. This protects the cutoff cohort from being discarded during replacement. It still relies on block.timestamp and on an earlier transaction finalizing the opening; neither is newly solved by the bitmap. Source cohorts remain intact for abort, and export evaluates the same full-width birth debt against the new representation.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": true,
+      "check": "timestamp",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 424,
+      "description": "ZZZRoyaltyRewards.royaltiesOpen() (src/ZZZRoyaltyRewards.sol#164-166) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- mintEnd != 0 && block.timestamp >= royaltiesOpenAt() (src/ZZZRoyaltyRewards.sol#165)\n",
+      "disposition": "accepted_risk",
+      "fingerprint": "0d51ce6c794f5ee58db5ee81d96f162b645b53d2dafeaa7ee9708328ac414fe9",
+      "historical_disposition_REFERENCE_ONLY": "accepted_risk",
+      "historical_rationale_REFERENCE_ONLY": "royaltiesOpen uses the configured official sale end plus exactly one hour and >= at the opening boundary. It is a business eligibility timestamp, not entropy or price truth. Near-boundary ordering follows actual block inclusion; governance cannot mutate a finalized cohort.",
+      "impact": "Low",
+      "rationale": "royaltiesOpen deliberately compares block.timestamp with mintEnd plus the fixed one-hour activation window. Chain timestamp/inclusion discretion at the cutoff is an accepted economic boundary, not a randomness mechanism. The fresh bitmap preserves that predicate and exact opening eligibility; it does not promise a wall-clock guarantee or allow a later activation to retroactively acquire earlier receipts.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": true,
+      "check": "timestamp",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 427,
+      "description": "ZZZRoyaltyRewards._finalizeOpening() (src/ZZZRoyaltyRewards.sol#169-176) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- ! openingFinalized && royaltiesOpen() (src/ZZZRoyaltyRewards.sol#170)\n",
+      "disposition": "accepted_risk",
+      "fingerprint": "c00b52587d75c99311605a6b0f10df97b10d35cce4cb6199f3aac6d1ac0ca950",
+      "historical_disposition_REFERENCE_ONLY": "accepted_risk",
+      "historical_rationale_REFERENCE_ONLY": "_finalizeOpening seals count/weight once before any post-deadline activation joins. Subsequent currency syncs cannot extend the cohort. Timestamp/inclusion uncertainty near cutoff is retained; the one-hour rule is not advertised as an off-chain exact-time snapshot.",
+      "impact": "Low",
+      "rationale": "_finalizeOpening records activationCount and totalWeight once when the timestamp gate opens. activate invokes it before adding a late member; later _sync calls cannot re-finalize or enlarge the saved cohort. The accepted chain-time/ordering risk remains. Boundary presence and full-width birth rounds change representation only, with openingCount still bounded by1000 through actual activation/import origins.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": true,
+      "check": "timestamp",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 428,
+      "description": "ZZZRoyaltyRewards.effectiveEligibleCount(address) (src/ZZZRoyaltyRewards.sol#316-319) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- ! _initialAllocated(asset) && royaltiesOpen() && cutoff > eligibleCount(asset) (src/ZZZRoyaltyRewards.sol#318)\n",
+      "disposition": "accepted_risk",
+      "fingerprint": "1d642939b0442f4648baa0d1911e02eab7aef3a6364f4067bee7fb10e8189075",
+      "historical_disposition_REFERENCE_ONLY": "accepted_risk",
+      "historical_rationale_REFERENCE_ONLY": "effectiveEligibleCount is a view preserving the sealed pre-deadline opening cohort even if a currency failed to materialize it. It does not enroll a late NFT or allocate new funds; the stored cutoff and bounded eligibility count govern it. Its use of the actual block opening time shares the documented timestamp boundary risk.",
+      "impact": "Low",
+      "rationale": "effectiveEligibleCount intentionally includes the saved opening cohort for an unreadable currency before its initial allocation materializes. It uses openingCount after finalization, not later activations, and maxes with already enrolled eligibleCount. The view relies on the same timestamp boundary; a faulted asset may still be unavailable to settle or claim until recovery. The bitmap neither eliminates this external-token risk nor creates new late-member rights.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "assembly",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 438,
+      "description": "ZZZRoyaltyRewards._writeStatus(address,uint256,uint256) (src/ZZZRoyaltyRewards.sol#67-74) uses assembly\n\t- INLINE ASM (src/ZZZRoyaltyRewards.sol#68-73)\n",
+      "disposition": "informational",
+      "fingerprint": "87c5d2fdbdc4ffda3028879fb9f5f3bab5ecf47c6df7de7be7edebb8bacef300",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "The private status RMW uses cleaned160-bit address keys, canonical scratch slots0/32 and assetStatus.slot; it does not touch the free-memory pointer or call externally. Fixed masks preserve unrelated fields. Every write origin bounds count<=1000, weight<=3000 and cursor<weight, and initial is one bit. These facts are manually reviewed because Slither cannot infer the assembly storage write.",
+      "impact": "Informational",
+      "rationale": "_writeStatus uses only scratch memory0..63, masks the address and hashes the actual assetStatus mapping root before merging a masked word. Count/weight, cursor and initialization-bit call sites provide values confined to their intended fields; canonical import also bounds cursor by total tickets. No new call site changes those obligations. The cohort bitmap is stored under enrollment, so its five-slot mapped value does not overwrite this mapping or adjacent top-level state.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "assembly",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 439,
+      "description": "ZZZRoyaltyRewards._readStatus(address) (src/ZZZRoyaltyRewards.sol#60-66) uses assembly\n\t- INLINE ASM (src/ZZZRoyaltyRewards.sol#61-65)\n",
+      "disposition": "informational",
+      "fingerprint": "c3a850e855ec6c75912b4d4d46da72e7180ba49016f11128133eb049514c2afc",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "_readStatus cleans the160-bit address and hashes its32-byte encoding plus the compiler-provided mapping slot in scratch0..63. It reads exactly one private currency word. Public getters mask the intended16-bit ranges and initial bit; no caller-chosen slot or raw key enters the helper.",
+      "impact": "Informational",
+      "rationale": "_readStatus hashes the same cleaned address and assetStatus slot as the writer and returns one storage word. Its scratch writes stay within0..63 and do not alter the free-memory pointer. A never-written asset reads zero by EVM storage semantics. New cohort presence is read from the separate enrollment mapping; existing public eligibility/weight/cursor decoding masks and full-width allocation coefficients stay independent.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "assembly",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 461,
+      "description": "ZZZRoyaltyRewards._activationBalance(address,uint256) (src/ZZZRoyaltyRewards.sol#294-309) uses assembly\n\t- INLINE ASM (src/ZZZRoyaltyRewards.sol#300-307)\n",
+      "disposition": "informational",
+      "fingerprint": "7fb8414ccdce0b2be1f6da1aa7f5249ff757a40adae44cc8c6f8126586cb6184",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "The token balance staticcall has an independently governed cap, an exact36-byte balanceOf request and at-most32-byte output copy; short return data fails. Fully funded partial frames are required, and observedBalance<accounted emits the isolated4-byte read-unavailable signal. Only temporary free-memory work is used and no token revert payload is copied without a bound.",
+      "impact": "Informational",
+      "rationale": "_activationBalance writes the fixed balanceOf selector and this-address argument into temporary memory at the free pointer, performs a STATICCALL with the captured uint32 cap and copies at most32 return bytes. It rejects short/failing responses or balances below accounted backing. Temporary memory does not escape. Static context prevents token state mutation; optional-token outages and adversarial token semantics remain external risks. The same read and funding checks precede any new bitmap enrollment.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "assembly",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 463,
+      "description": "ZZZRoyaltyRewards._syncActivationAsset(address,uint256,uint256) (src/ZZZRoyaltyRewards.sol#268-284) uses assembly\n\t- INLINE ASM (src/ZZZRoyaltyRewards.sol#276-281)\n",
+      "disposition": "informational",
+      "fingerprint": "3602061c9287fdd0034d5e4d93f31bae343efde6cb8b1ba1ed37671dd0c70af3",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "_syncActivationAsset calls only this contract with a bounded policy budget and prebuilt typed calldata, copies at most4 return bytes and records actual returndata size. In a partial frame only the exact self-generated4-byte ActivationReadUnavailable error permits deferral; accounting/OOG/unknown failures revert. Full frames preserve optional currency isolation without moving entrant enrollment ahead of sync.",
+      "impact": "Informational",
+      "rationale": "_syncActivationAsset calls only this contract with the fixed encoded syncForActivation entry; that entry rejects any sender other than self. The assembly zeroes its scratch output word and copies only four failure bytes while checking actual returndata length, avoiding unbounded revert-data copies. Existing full/partial funding witnesses remain. Each failed self-frame atomically rolls back its bitmap/round writes; only a reported success sets the activation success bit. No arbitrary target or automatic guard bypass is added.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "assembly",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 468,
+      "description": "ZZZRoyaltyRewards._allocationUnit(uint256) (src/ZZZRoyaltyRewards.sol#337-350) uses assembly\n\t- INLINE ASM (src/ZZZRoyaltyRewards.sol#343-349)\n",
+      "disposition": "informational",
+      "fingerprint": "59eca28c80ea0ade1260cfa89905b5695493d2875d77223a9da4ae493b50d38b",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "The Yul active bits are exactly firstKind!=0 and firstKind<=count. A Common prefix or both Rare and Legendary normalizes to1; otherwise Rare-only2 or Legendary-only3, with0 for no active cohort. First ordinals are set once on activation or rebuilt to their minimum from validated unique canonical rows. This preserves exact rarity GCD phases; _distribute/_enrollTo still reject unit0.",
+      "impact": "Informational",
+      "rationale": "_allocationUnit reads the earliest valid activation ordinal for weights1/2/3 and computes the exact unit: common or mixed rare/legendary gives1, rare-only2, legendary-only3, empty0. Its assembly has no memory or storage writes. _enrollTo rejects unit0 before appending. The bitmap successor must return the original enrollment end because that end selects this unit; it does, and zero-valued rounds are not treated as missing boundaries.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "costly-loop",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 479,
+      "description": "ZZZRoyaltyRewards._finalizeOpening() (src/ZZZRoyaltyRewards.sol#169-176) has costly operations inside a loop:\n\t- openingFinalized = true (src/ZZZRoyaltyRewards.sol#171)\n\tCalls stack containing the loop:\n\t\tZZZRoyaltyRewards.activate(uint256,uint256)\n\t\tZZZRoyaltyRewards._sync(address)\n",
+      "disposition": "informational",
+      "fingerprint": "c9f105ff05f153fb4611da359d6cbac57836e19868578ea9b2cf934047f44793",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "_finalizeOpening is one-shot: openingFinalized is set before re-entry into later sync iterations, and activate already calls it before looping currencies. Repeated reachable checks do not repeatedly write the flag. Currency loops remain bounded by admitted capacity;64-currency full-operation gas is still unqualified.",
+      "impact": "Informational",
+      "rationale": "activate calls _finalizeOpening before entering its asset loop. Once finalized, the nested _sync invocation cannot write openingFinalized again because of the one-shot guard. Before the deadline no write occurs either. The loop remains bounded to65 assets and still performs required observations; the bitmap changes per-asset cohort writes, not this guard or the deadline cohort. This record is not a claim that every activation workload has been gas-qualified.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "costly-loop",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 480,
+      "description": "ZZZRoyaltyRewards._finalizeOpening() (src/ZZZRoyaltyRewards.sol#169-176) has costly operations inside a loop:\n\t- openingFinalized = true (src/ZZZRoyaltyRewards.sol#171)\n\tCalls stack containing the loop:\n\t\tZZZRoyaltyRewards.syncAll()\n\t\tZZZRoyaltyRewards._sync(address)\n",
+      "disposition": "informational",
+      "fingerprint": "4e7137b6b90408b404a26190a78b8a1cb619965c1fd09cbe59dc84ef6369f23b",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "syncAll can reach _finalizeOpening per currency, but only its first successful eligible call writes openingFinalized; later iterations see true. Per-asset sync remains available and failures revert the selected transaction. This detector is a bounded/one-shot cost observation, not an unbounded receipt-history loop.",
+      "impact": "Informational",
+      "rationale": "syncAll iterates at most65 admitted assets and _sync invokes _finalizeOpening. Only the first eligible iteration can change openingFinalized; every later iteration observes the stored true guard. Individual sync remains available if a currency prevents syncAll completion. The bitmap reduces enrollment storage only and does not make arbitrary faulty-token full synchronization guaranteed or remove the one-time opening transition.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "costly-loop",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 483,
+      "description": "ZZZRoyaltyRewards._finalizeOpening() (src/ZZZRoyaltyRewards.sol#169-176) has costly operations inside a loop:\n\t- openingCount = activationCount (src/ZZZRoyaltyRewards.sol#172)\n\tCalls stack containing the loop:\n\t\tZZZRoyaltyRewards.syncAll()\n\t\tZZZRoyaltyRewards._sync(address)\n",
+      "disposition": "informational",
+      "fingerprint": "c8ce8b0d99516fce7ce3bdaf3241ba718e8ef2d0da35918e4f8f8773bff14b4b",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "openingCount is captured once with openingFinalized, so syncAll does not rewrite it per asset. The snapshot remains the exact pre-late-activation cohort. Loops cover at most65 admitted assets, and maximum expanded-capacity gas still requires qualification.",
+      "impact": "Informational",
+      "rationale": "The openingCount assignment is guarded by !openingFinalized and the opening predicate. During syncAll it executes at most once despite the detector reporting a loop call stack. It captures the current bounded activationCount before any later NFT joins. New bitmap boundaries retain that precise cutoff count; no count is inferred from the number of set bits in a sparse fault-recovery cohort.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "costly-loop",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 486,
+      "description": "ZZZRoyaltyRewards._finalizeOpening() (src/ZZZRoyaltyRewards.sol#169-176) has costly operations inside a loop:\n\t- openingWeight = totalWeight (src/ZZZRoyaltyRewards.sol#173)\n\tCalls stack containing the loop:\n\t\tZZZRoyaltyRewards.activate(uint256,uint256)\n\t\tZZZRoyaltyRewards._sync(address)\n",
+      "disposition": "informational",
+      "fingerprint": "b9e8dd4e723799871621c14cbb7a42eb34dab6c515e9ec674dc52c4f0341b002",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "activation seals openingWeight before entering currency processing; inner _sync calls observe the flag and cannot repeat that write or include the entrant. Deferring one currency preserves the same sealed weight for recovery.",
+      "impact": "Informational",
+      "rationale": "activate performs one-shot opening finalization before changing totalWeight, so openingWeight belongs to the pre-deadline cohort. Nested loop synchronization cannot repeat the assignment after openingFinalized becomes true. The raw birth coefficient remains full uint256 and the bitmap does not coalesce different allocation-unit phases. Existing finite gas results and external-token limits remain separately scoped.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "costly-loop",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 487,
+      "description": "ZZZRoyaltyRewards._finalizeOpening() (src/ZZZRoyaltyRewards.sol#169-176) has costly operations inside a loop:\n\t- openingWeight = totalWeight (src/ZZZRoyaltyRewards.sol#173)\n\tCalls stack containing the loop:\n\t\tZZZRoyaltyRewards.syncAll()\n\t\tZZZRoyaltyRewards._sync(address)\n",
+      "disposition": "informational",
+      "fingerprint": "dd89ba3d8f26676da0e60dff2bd245b39bac2a214cbf226693f81d3d82b45f15",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "The only openingWeight write is guarded by !openingFinalized; once the first syncAll iteration seals it, all following iterations skip the write. The retained per-currency call order protects cutoff/fault accounting and is not optimized away without separate evidence.",
+      "impact": "Informational",
+      "rationale": "Within syncAll, openingWeight is written only while !openingFinalized; the first eligible iteration sets that guard before subsequent assets are processed. There is no per-currency cumulative weight addition. The current rarity weights and all three unit-specific books are unchanged; later sparse bitmap enrollment cannot dilute previously allocated units. Token availability can still prevent an all-assets sync from completing.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "costly-loop",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "Medium",
+      "confirmed_new_defect": false,
+      "current_index": 488,
+      "description": "ZZZRoyaltyRewards._finalizeOpening() (src/ZZZRoyaltyRewards.sol#169-176) has costly operations inside a loop:\n\t- openingCount = activationCount (src/ZZZRoyaltyRewards.sol#172)\n\tCalls stack containing the loop:\n\t\tZZZRoyaltyRewards.activate(uint256,uint256)\n\t\tZZZRoyaltyRewards._sync(address)\n",
+      "disposition": "informational",
+      "fingerprint": "9c0e1499b6038b983febdadd23847fd23082e5500ce9d483d083015ebe05d4ef",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "activate calls _finalizeOpening before any royalty currency sync or entrant state write. The loop-reachable _sync guard is therefore already false for a finalized opening, and openingCount is not repeatedly changed or extended.",
+      "impact": "Informational",
+      "rationale": "The activation call stack contains an asset loop, but its upfront finalization and the same one-shot nested guard prevent repeated openingCount writes. The saved count remains the actual ordinal cutoff, not a bitmap population count. Healthy currencies settle before the new ordinal is enrolled; failed ones retain their older boundary. This preserves delayed-cohort ownership without claiming the loop or external reads are free.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": true,
+      "check": "cyclomatic-complexity",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 499,
+      "description": "ZZZRoyaltyRewards.canonicalImport(uint256,bytes) (src/ZZZRoyaltyRewards.sol#571-633) has a high cyclomatic complexity (22).\n",
+      "disposition": "accepted_risk",
+      "fingerprint": "0d0232132d4361e11f0067d8cbf3b4b9daa66a27ffff774d2acbc2b2666f5408",
+      "historical_disposition_REFERENCE_ONLY": "accepted_risk",
+      "historical_rationale_REFERENCE_ONLY": "canonicalImport combines distinct typed header/asset/NFT/accrual row branches, sequential cursor enforcement, duplicate ordinal/ticket rejection and checked liability/backing classification. Splitting/removing these guards merely for complexity would risk rights or wire semantics. Flat rows/future claims and funded abort have focused current evidence, but complete coordinator/max-state/independent review remain separate qualification.",
+      "impact": "Informational",
+      "rationale": "canonicalImport remains a deliberately complex closed multi-row decoder. Header/asset/NFT/claim branches enforce exact record sizes, ordered coordinator cursors,1000-NFT/65-asset bounds, valid rarity weights, unique ordinals/tickets, accounted backing and aggregate imported liabilities before activation. Bitmap target cohorts are rebuilt only afterward. Complexity and cross-module/source authenticity remain accepted review risks; unchanged ABI and this source walk do not establish end-to-end migration correctness or eliminate operator/dependency trust.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "low-level-calls",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 511,
+      "description": "Low level call in ZZZRoyaltyRewards._sendRaw(address,address,uint256) (src/ZZZRoyaltyRewards.sol#688-694):\n\t- (ok,None) = address(receiver).call{value: amount}() (src/ZZZRoyaltyRewards.sol#691)\n",
+      "disposition": "informational",
+      "fingerprint": "38dc8f6d371db8f2c30b3eda51ba4565b20553d93a0d0ba564f69fa53baa4cb7",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "The native call is intentional receiver-compatible ETH payout, not a delegatecall. _sendRaw is private, the amount is already charged against the authenticated NFT or canonical route, caller paths are nonReentrant, failure reverts, and claims recheck remaining backing while returned callback donations remain pending new receipts.",
+      "impact": "Informational",
+      "rationale": "The low-level native call is required to pay an authenticated current owner or fixed canonical receiver and checks its success. Holder claim debt/liabilities are updated first, with nonReentrant and economic guards on the entry; recipient failure reverts the entire payout. Returned ETH may become pending while the final backing check prevents further loss. The bitmap only supplies the same exact funded counter amount; it does not introduce the call or guarantee all receiver contracts accept ETH.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "missing-inheritance",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 518,
+      "description": "ZZZRoyaltyRewards (src/ZZZRoyaltyRewards.sol#32-695) should inherit from IZZZCanonicalModule (src/interfaces/IZZZCanonical.sol#6-19)\n",
+      "disposition": "informational",
+      "fingerprint": "ffe33e4490c4975ceac3e673325aac6fb476ec58508812b88cf6dac6419aef19",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "Canonical ABI is implemented structurally through the inherited exact backing hooks and explicit Royalty row hooks. The fixed coordinator authenticates role/runtime and calls exact signatures. An explicit interface inheritance clause would add compile-time documentation but grants no permission or extra runtime validation; source-only omission is not missing canonical authorization.",
+      "impact": "Informational",
+      "rationale": "IZZZCanonicalModule is a structural ABI interface; the concrete royalty ledger implements its required selectors, with shared asset/release/accept/restore mechanics inherited from ZZZCanonicalLedger. The coordinator uses the typed interface and validates authenticated records/state/backing. Missing nominal inheritance alone is not a missing function. The bitmap changes private cohort layout while exported rows remain flattened; interface compatibility is not proof of an executed full handoff.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol",
+        "src/interfaces/IZZZCanonical.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf",
+        "src/interfaces/IZZZCanonical.sol": "ded6f6edfd75669aef45f8aecd0c5ddd1a34dac238472d2b4cfa3e6a6e8583c0"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "missing-inheritance",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 536,
+      "description": "ZZZRoyaltyRewards (src/ZZZRoyaltyRewards.sol#32-695) should inherit from IZZZClaimLedger (src/ZZZClaimRouter.sol#8-10)\n",
+      "disposition": "informational",
+      "fingerprint": "a8923e67fdf768a2b3547865678c3e1d0a107cdc5f701b1d24e9399f20078357",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "claim/claimFor/claimable signatures satisfy the routed ledger surface. claimFor authenticates nft.claimRouter and then the current owner; a structural-interface inheritance clause would not improve those checks. Runtime/module/version pins remain the integration boundary.",
+      "impact": "Informational",
+      "rationale": "The ledger implements the IZZZClaimLedger claimFor signature used by the NFT-created router, even without declaring nominal inheritance. claimFor authenticates that router and _claim checks the current NFT owner again before payout, so an arbitrary caller or stale owner is not authorized by structural compatibility. Bitmap lookup still computes the same full-width counter debt. Full router batching, token faults and market lifecycles are outside this source-only context check.",
+      "referenced_paths": [
+        "src/ZZZClaimRouter.sol",
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZClaimRouter.sol": "88774ea2349d1bedf62768f3d94f85ea36897b1e387128871dc76ced4d85c5e5",
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "cache-array-length",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 592,
+      "description": "Loop condition i < assets.length (src/ZZZRoyaltyRewards.sol#530) should use cached array length instead of referencing `length` member of the storage array.\n ",
+      "disposition": "informational",
+      "fingerprint": "222cf1f696f7a1cbcb8ec8c8ff318e992a3d6f66f3c86eb1c46842a2ca7a1d22",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "canonicalCapture traverses a bounded admitted currency list and must observe each actual balance for a complete frozen backing set. Caching assets.length is a possible small gas optimization, not implemented in this frozen candidate with14-byte Royalty headroom. It does not close maximum-currency gas or operating qualification, and no guard is removed to silence it.",
+      "impact": "Optimization",
+      "rationale": "canonicalCapture reads assets.length in a loop bounded by the65-asset admission cap. Capture occurs under canonicalOnly/frozen-state guards and records each actual balance/pending cutoff; it cannot change the currency list through a STATICCALL balance observation. Caching length is an optional gas optimization, not a reason to remove observations. Bitmap representation affects later cohort reads, not asset inventory. No new canonical-capture gas measurement is claimed.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    },
+    {
+      "accepted_risk_preserved": false,
+      "check": "cache-array-length",
+      "comparison": "Compared F6 source at6c06cdb33373f5689ea2abd707ae6686511089b7 with current83134af103f259b87cf5288bf1bbfd2342a4ba91; current caller, recipient, cohort, canonical and bound arguments reviewed as applicable.",
+      "confidence": "High",
+      "confirmed_new_defect": false,
+      "current_index": 597,
+      "description": "Loop condition i < assets.length (src/ZZZRoyaltyRewards.sol#644) should use cached array length instead of referencing `length` member of the storage array.\n ",
+      "disposition": "informational",
+      "fingerprint": "1df9950bc7ac7a81dda9b53fe99c2678dd349f2aeac9d8d307881bd5309fc2e6",
+      "historical_disposition_REFERENCE_ONLY": "informational",
+      "historical_rationale_REFERENCE_ONLY": "canonicalActivate must reclassify each actual target prefund and enroll the entire imported cohort for every admitted currency. The list is bounded and canonical-only; caching its length is an optional minor optimization. It is retained as reviewed optimization work rather than a claim that all deployment/canonical workloads are gas-qualified.",
+      "impact": "Optimization",
+      "rationale": "canonicalValidate loops over the admitted asset list bounded to65, checking imported claims equal liabilities and cursor divisibility before common backing validation. Its loop body is view-only and the fresh bitmap does not grow asset count or require per-NFT scans here. Caching array length is optional; current checks remain intact. This is a source review of the guard, not new proof that maximum migration validation fits a production gas envelope.",
+      "referenced_paths": [
+        "src/ZZZRoyaltyRewards.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf"
+      },
+      "requires_fresh_individual_assessment": [
+        "royalty_transitive_bitmap_storage_and_entitlement_context"
+      ],
+      "review_scope": "Fresh individual current royalty/transitive-bitmap source review; exact historical fingerprint is reference only, not the reason for disposition."
+    }
+  ],
+  "historical_dispositions_automatically_reused": false,
+  "kind": "fresh_individual_royalty_context_assessments",
+  "limits": [
+    "Source-level assessment of these30 records only, not an independent full audit or arbitrary compiler-generated-code proof.",
+    "Recipient, NFT/Vault, claim-router and canonical paths depend on the cross-boundary arguments stated per record; no claim that564 description-exact reuse candidates have received a full transitive re-review.",
+    "Accepted timing, dependency/token behavior, callback liveness, maximum-workload, canonical and governance risks are not marked fixed.",
+    "Old raw cohort storage is incompatible; new source-owned payload/build identity and reviewed consumers are required, without service/checkpoint/journal adoption."
+  ],
+  "reviewed_UTC": "2026-12-02T23:41:35.613825+00:00",
+  "schema": 1,
+  "source_HEAD": "83134af103f259b87cf5288bf1bbfd2342a4ba91",
+  "tests_or_analyzer_executed": false
+}

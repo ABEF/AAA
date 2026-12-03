@@ -3,7 +3,8 @@
 Source-current Q03 uses the separate `activation-bitmap-20261202` build and
 explicit payload7. Four-word royalty enrollment keeps exact full-width births
 and all financial guards. The recorded maximum cold case now fits32M/full20%;
-other workloads/provider/fees and adoption remain open. [Evidence and scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
+The subsequent source-bound static gate covers604 retained alerts; other
+workloads/provider/fees, independent audit and adoption remain open. [Evidence and scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
 
 This page records implemented mechanisms and their technical guides. The sole
 [current project review](../reports/CURRENT_REVIEW.md) owns assessment, finite

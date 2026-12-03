@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed": "2026-12-02",
+  "reviewed": "2026-12-03",
   "areas": [
     {
       "id": "contracts",
@@ -797,7 +797,7 @@
           "id": "local-verification",
           "status": "done",
           "title": "Local contract and integration tests",
-          "text": "Source-scoped unit, invariant and integration evidence remains available at its original revision. Reuse unchanged evidence only where source, dependencies and fixture scope match; verify changed behavior and missing compositions explicitly. Local checks are not actual-provider acceptance, a fresh universal regression or independent release approval.",
+          "text": "Source-scoped unit, invariant and integration evidence remains available at its original revision. Reuse unchanged evidence only where source, dependencies and fixture scope match; verify changed behavior and missing compositions explicitly. Local checks are not actual-provider acceptance, a fresh universal regression or independent release approval. The bitmap static refresh now covers604 retained records with source-valid reuse and three new default/CLI and two affected current-default checks; unchanged suites are not rerun. See the current static scope.",
           "href": "reports/CURRENT_REVIEW.md",
           "acceptance": [
             "Run only new/missing or implementation/dependency-affected cases; reuse unchanged evidence only with exact source/test/dependency/build/selector pins. Inventory-only means zero execution; empty/custom/duplicate selections, custom loaders, drift, skips or omitted method identities cannot count as a pass.",
@@ -817,7 +817,7 @@
             "Retain the exact thirteen controlled full calls, sender/calldata/value/anchor and earlier baseline comparisons, unchanged entitlements/guards and original20M/full20% scope; do not relabel them as different-profile or universal workload acceptance.",
             "Keep selected32M/full20% and separately paid24M/full25% preparation explicit. NEW bitmap/payload7 fixes only the recorded direct cold opening-ZZZ/all-slow case; preserve its original F6 refusal and all unknown rectangles. Optional sync stays optional and new receipts require a fresh exact estimate. Current scope: reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through.",
             "Preserve original suites/reports/private states/environments; qualify actual independent prices/routes/assets/provider/complete fees,64-currency/two-LP/all-order gas and independent release approval separately.",
-            "Before release, review the new bitmap source with current analyzer evidence; preserve the exact historical F6 Slither review and do not infer a green full CI run from targeted gas/component checks."
+            "The current bitmap internal static refresh covers604 retained records:40 freshly reviewed library/royalty contexts and564 exact-description/referenced-source reuses. Three new default/CLI and two affected current-default admission checks pass; matcher policy, safeguards and32M/full20% stay. Re-review after relevant changes, preserve F6 evidence and do not infer independent audit or green full CI. Scope: reports/CURRENT_REVIEW.md#refreshed-bitmap-static-analysis."
           ]
         },
         {

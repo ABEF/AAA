@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "count": 10,
+  "findings": [
+    {
+      "check": "incorrect-shift",
+      "confidence": "High",
+      "current_index": 76,
+      "description": "ExactRoyaltyAllocation.enrollValidated(ExactRoyaltyAllocation.Cohorts,uint256,uint256) (src/libraries/ExactRoyaltyAllocation.sol#75-86) contains an incorrect shift operation: sstore(uint256,uint256)(location_enrollValidated_asm_0,sload(uint256)(location_enrollValidated_asm_0) | 1 << bit_enrollValidated_asm_0 & 255) (src/libraries/ExactRoyaltyAllocation.sol#84)\n",
+      "fingerprint": "8e719d0cf6e096783db5a52d7c81a82b2e6eabef5ad1c1906da9bc3cded6046c",
+      "impact": "High",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "false_positive",
+      "rationale": "The actual Yul is shl(and(end-1,255),1): its first argument is the shift distance and its second is the deliberate value1. This sets exactly bit(end-1)%256, not a swapped value/distance. Slither0.11.6 flags an IR constant shifted value with a variable distance; that heuristic also flags intentional bitmap construction. _enrollTo proves strictly increasing1<=end<=1000, so word index is0..3. The OR preserves earlier boundaries, with full256-bit roundsAt separate. end1/256/257/1000 select bit0/255/0/231 in the correct words. Swapping the arguments to silence the warning would corrupt the bitmap. Existing source-exact dense/sparse all1000-ordinal and actual999-to1000 controls support this domain proof; no tests are rerun.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    },
+    {
+      "check": "incorrect-shift",
+      "confidence": "High",
+      "current_index": 77,
+      "description": "ExactRoyaltyAllocation.birthActivated(ExactRoyaltyAllocation.Cohorts,uint256) (src/libraries/ExactRoyaltyAllocation.sol#94-108) contains an incorrect shift operation: word = sload(uint256)(cohort + 1 + index) & ~ 1 << bit_birthActivated_asm_0 & 255 - 1 (src/libraries/ExactRoyaltyAllocation.sol#99)\n",
+      "fingerprint": "1a6df11efe3eea2555c8bb2c71b5dbaf584c3224819d7d7c3e14bffd0b7abee2",
+      "impact": "High",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "false_positive",
+      "rationale": "The actual Yul lower-bound mask is not(sub(shl(and(ordinal-1,255),1),1)). The deliberate constant shifted value1 creates 2^offset; subtract1 marks only lower bits, then NOT keeps bit(offset) and higher. It is not a reversed shift. offset0 retains the whole word; offset255 keeps the highest bit. The caller returns for ordinal0 or ordinal>eligibleCount, whose count is capped1000. At most four words are scanned; word==0 reverts before the pinned BitMath least-set-bit lookup. Current source then reconstructs the first stored end>=ordinal and reads its full256-bit coefficient. No input exceeds the word domain and no financial amount is shifted. Existing exact-source word-edge/dense/sparse/fault-gap controls are reused, not rerun.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    },
+    {
+      "check": "shadowing-local",
+      "confidence": "High",
+      "current_index": 198,
+      "description": "ExactRoyaltyAllocation.enroll(ExactRoyaltyAllocation.Cohorts,uint256,uint256).rounds (src/libraries/ExactRoyaltyAllocation.sol#61) shadows:\n\t- ExactRoyaltyAllocation.rounds(ExactRoyaltyAllocation.Book) (src/libraries/ExactRoyaltyAllocation.sol#41) (function)\n",
+      "fingerprint": "8f66f9f314ea64c0c817ff305cba2e036af7e1c729f1b9de7eec6416558b91e1",
+      "impact": "Low",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "informational",
+      "rationale": "enroll uses a local uint256 rounds argument, distinct from the library rounds(Book) function. The body passes this coefficient to enrollValidated after its end/order checks; it never tries to call the shadowed name. Production uses the separately caller-validated entry. No selector, authority, monetary width or coefficient changes arise from this lexical name. Renaming for style would unnecessarily invalidate the accepted source/build/gas pins.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    },
+    {
+      "check": "shadowing-local",
+      "confidence": "High",
+      "current_index": 203,
+      "description": "ExactRoyaltyAllocation.birth(ExactRoyaltyAllocation.Cohorts,uint256).rounds (src/libraries/ExactRoyaltyAllocation.sol#89) shadows:\n\t- ExactRoyaltyAllocation.rounds(ExactRoyaltyAllocation.Book) (src/libraries/ExactRoyaltyAllocation.sol#41) (function)\n",
+      "fingerprint": "811cac57fbb13931a5e3d37a174136112ccedb33f6774a857efdbe217d912c83",
+      "impact": "Low",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "informational",
+      "rationale": "birth names one return value rounds while the library also defines rounds(Book). Its body validates ordinal then returns birthActivated; it does not dispatch the function through that local return variable. Both returned values retain their exact uint256 types and the caller receives the same boundary/coefficient pair. The naming warning is real style information, not an entitlement change.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    },
+    {
+      "check": "shadowing-local",
+      "confidence": "High",
+      "current_index": 204,
+      "description": "ExactRoyaltyAllocation.enrollValidated(ExactRoyaltyAllocation.Cohorts,uint256,uint256).rounds (src/libraries/ExactRoyaltyAllocation.sol#75) shadows:\n\t- ExactRoyaltyAllocation.rounds(ExactRoyaltyAllocation.Book) (src/libraries/ExactRoyaltyAllocation.sol#41) (function)\n",
+      "fingerprint": "1ff691b9a2fcfbd10b62ba8658cd5d575a33b3ed0f488323e07ac82cd12d0243",
+      "impact": "Low",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "informational",
+      "rationale": "enrollValidated has a uint256 coefficient argument named rounds; the assembly stores that argument to the exact roundsAt[end] mapping location. It does not invoke rounds(Book) by a shadowed identifier. The sole production caller obtains the value explicitly from allocationBooks[asset][unit].rounds() before entering this scope. No rounding, truncation or changed function resolution results.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    },
+    {
+      "check": "shadowing-local",
+      "confidence": "High",
+      "current_index": 205,
+      "description": "ExactRoyaltyAllocation.birthActivated(ExactRoyaltyAllocation.Cohorts,uint256).rounds (src/libraries/ExactRoyaltyAllocation.sol#94) shadows:\n\t- ExactRoyaltyAllocation.rounds(ExactRoyaltyAllocation.Book) (src/libraries/ExactRoyaltyAllocation.sol#41) (function)\n",
+      "fingerprint": "f1fd7e85a7757cebd9b0b18a60ddfc81744fd233c0bbd9e1f7b0c69df949d4bc",
+      "impact": "Low",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "informational",
+      "rationale": "birthActivated names its uint256 coefficient output rounds and assigns cohort.roundsAt[end]. The library rounds(Book) helper is not called in this function; the return-variable name cannot replace an external selector or widen authority. Its value is full width and is subtracted as the same birth coordinate by _ticketShare.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    },
+    {
+      "check": "assembly",
+      "confidence": "High",
+      "current_index": 441,
+      "description": "ExactRoyaltyAllocation.birthActivated(ExactRoyaltyAllocation.Cohorts,uint256) (src/libraries/ExactRoyaltyAllocation.sol#94-108) uses assembly\n\t- INLINE ASM (src/libraries/ExactRoyaltyAllocation.sol#96-104)\n",
+      "fingerprint": "5b0866a9c874228af83cad73308e70540b40384e4dcce5890adc929569080607",
+      "impact": "Informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "informational",
+      "rationale": "Current birthActivated assembly only reads the four direct end words at cohortBase+1..4. ordinal is positive and<=1000 at the production _ticketShare caller; index begins0..3 and only increments while below3. It first masks the current word, then scans whole later words, so the resulting nonzero bit is the exact lower_bound boundary. The explicit zero check precedes the nonzero-only BitMath leaf; end reconstruction is uint256 arithmetic. There are no storage writes, external calls, callbacks or added authority. No old uint16[] slots are reinterpreted; fresh payload7 and logical canonical rows remain required.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    },
+    {
+      "check": "assembly",
+      "confidence": "High",
+      "current_index": 445,
+      "description": "ExactRoyaltyAllocation._bookRound(ExactRoyaltyAllocation.Book,uint256) (src/libraries/ExactRoyaltyAllocation.sol#42-49) uses assembly\n\t- INLINE ASM (src/libraries/ExactRoyaltyAllocation.sol#44-47)\n",
+      "fingerprint": "2fad64982e367f500862034b0d5463f7e960f9a0f2886cf0182e309fb84f9b7e",
+      "impact": "Informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "informational",
+      "rationale": "Current _bookRound assembly reads the Book packed word shifted32, or exactly Book.slot+1 when its high-bit spill tag is set. The bitmap change leaves this Book encoding and full256-bit spill unchanged; no coefficient is narrowed to the bitmap presence width. The value is a modulo2^256 accounting coordinate, not cash or a monetary cap. No writes or external calls occur. The exact source-specific current body was re-inspected rather than accepting its moved line fingerprint automatically.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    },
+    {
+      "check": "assembly",
+      "confidence": "High",
+      "current_index": 447,
+      "description": "ExactRoyaltyAllocation.enrollValidated(ExactRoyaltyAllocation.Cohorts,uint256,uint256) (src/libraries/ExactRoyaltyAllocation.sol#75-86) uses assembly\n\t- INLINE ASM (src/libraries/ExactRoyaltyAllocation.sol#78-85)\n",
+      "fingerprint": "49a9dcbcb354330b3e403952ca0cffa4bf587ea09b66f9c770983e134876b385",
+      "impact": "Informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "informational",
+      "rationale": "Current enrollValidated stores a fulluint256 coefficient at keccak256(abi.encode(end,cohortBase)) and ORs the one boundary bit at cohortBase+1+floor((end-1)/256). Actual compiler layout has roundsAt at offset0 and uint256[4] at offset1; the parent is a per-asset mapping value, so other top-level fields do not shift. _enrollTo enforces strictly increasing positive counts, with activation/canonical provenance capped1000. Scratch memory writes are confined to0..63, preserving free-memory/zero-slot conventions. The function adds no external call and cannot be called by an arbitrary wallet. Historical array storage is incompatible; canonical export flattens rights and the target rebuilds cohorts instead of raw copying.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    },
+    {
+      "check": "assembly",
+      "confidence": "High",
+      "current_index": 466,
+      "description": "ExactRoyaltyAllocation.credit(ExactRoyaltyAllocation.Book,uint256,uint256,uint256,uint256) (src/libraries/ExactRoyaltyAllocation.sol#21-39) uses assembly\n\t- INLINE ASM (src/libraries/ExactRoyaltyAllocation.sol#29-38)\n",
+      "fingerprint": "f1b3778628423ebf0a345acab661a371920ecf5b8413c4ef51d1f31f2fe43645",
+      "impact": "Informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ],
+      "referenced_source_sha256_lf": {
+        "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+      },
+      "requires_fresh_individual_assessment": [
+        "changed_bitmap_library_direct_context",
+        "new_or_moved_classification_description_or_location"
+      ],
+      "disposition": "informational",
+      "rationale": "Current credit assembly remains the unchanged Book algorithm: checked globalBefore+amount precedes coordinate writes, _validate enforces cursor<positiveweight<=3000, and _step supplies the bounded cursor/turn increment. It updates only Book.slot and the full-width spill at slot+1. Complete-round coefficients deliberately add modulo2^256 while real same-currency liabilities remain checked and funded in the ledger. Initial/current cursor fields and the spill tag retain their original encoding; no bitmap word aliases them. The current zero/full-width/wrap semantics were re-inspected and source-exact existing controls reused without rerun.",
+      "review_scope": "Fresh individual source/caller/layout assessment for this actual bitmap record; not independent audit, an automatic suppression or a whole-project proof."
+    }
+  ],
+  "confirmed_new_defects": [],
+  "Solidity_or_safeguard_changes": false,
+  "supporting_existing_evidence": "evidence/activation-q03-20261202/component/BITMAP_COMPONENT_002.json",
+  "primary_shift_semantics": [
+    "https://docs.soliditylang.org/en/v0.8.26/yul.html#evm-dialect",
+    "https://eips.ethereum.org/EIPS/eip-145"
+  ],
+  "detector_heuristic": "Pinned installed Slither0.11.6 shift_parameter_mixup.py flags a constant IR shifted value with a variable distance; it does not prove a semantic operand reversal.",
+  "new_test_or_analyzer_executions": 0,
+  "independent_audit": false
+}

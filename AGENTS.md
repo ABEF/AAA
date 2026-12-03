@@ -153,6 +153,20 @@ and evidence/wallet-concurrency-20261202/INDEX.json. Keep R10 published6c06cdb
 and its original full-view proof intact; existing environments/journals/signers
 and the paused heartbeat stay unchanged.
 
+## 3 December bitmap static follow-through
+
+The actual source-bound Slither0.11.6/crytic0.4.2 scan reuses the admitted bitmap
+100-source AST; no compiler/test campaign is requested. All604 records remain:
+40 fresh individual library/royalty contexts and564 exact-description/referenced-
+source reuses, with accepted risks/transitive limits retained. Two High shift
+records have explicit source/domain proofs, not suppression. The default checker
+now selects `evidence/bitmap-static-20261203/static-review.json`; only its path
+changes, never matcher policy. Three NEW default/CLI and two affected current-
+default methods pass. Old F6 review,
+normal/gas evidence and all source/environment/journal pins stay historical.
+No Solidity/ABI/entitlement/safeguard/gas change or live adoption. Current review
+records compiler delta and scope limits; this is not independent audit or full CI.
+
 ## Current implementation and required rights
 
 - The new source-current `activation-bitmap-20261202` normal build retains all
@@ -165,7 +179,7 @@ and the paused heartbeat stay unchanged.
   No raw array-to-bitmap storage reinterpretation is allowed. Current actual
   gas/qualification scope lives in the sole review, not the build-size pass.
   The current inventory is
-  `evidence/activation-q03-20261202/FUNCTION_INVENTORY_BITMAP.json`:
+  `evidence/bitmap-static-20261203/FUNCTION_INVENTORY_STATIC.json`:
   199 production Python / 2251 named definitions / 284 lambdas; 61/39/4 and
   1021 ABI rows. Original reader and maximum-F6 evidence remain historical.
 

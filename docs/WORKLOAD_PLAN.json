@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "purpose": "Whole-project workload/function/state inventory and verification plan; inventory completeness is never dynamic coverage or proof of all possible market states.",
-  "date": "2026-12-02",
-  "source_baseline": "3e3f348e7c2d355d8159320f43207349bcef92c7",
+  "date": "2026-12-03",
+  "source_baseline": "83134af103f259b87cf5288bf1bbfd2342a4ba91",
   "trusted_build_record": {
     "path": "evidence/activation-q03-20261202/build/normal-size-evidence.json",
     "sha256": "a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69"

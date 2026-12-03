@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "kind": "source_bound_refreshed_bitmap_static_analysis",
+  "source_baseline": "83134af103f259b87cf5288bf1bbfd2342a4ba91",
+  "normal_build": "activation-bitmap-20261202",
+  "analyzer": "Slither0.11.6/crytic-compile0.4.2",
+  "actual_scan_seconds": 92.969,
+  "results": {
+    "total_detector_records": 604,
+    "fresh_individually_reviewed": 40,
+    "description_referenced_source_exact_reuses": 564,
+    "no_records_ignored": true,
+    "two_new_high_shift_alerts": "retained as narrowly reviewed false positives",
+    "confirmed_new_bitmap_defects": 0,
+    "review_coverage_not_vulnerability_count": true
+  },
+  "checks": {
+    "new_methods": 3,
+    "updated_affected_methods": 2,
+    "unchanged_test_methods_rerun": 0,
+    "old_default_rejects_current": true,
+    "new_default_and_actual_CLI_accept_complete_and_refuse_drift": true
+  },
+  "preserved": {
+    "normal100_source_AST_and48_size_gates": true,
+    "exact_royalty_and_LP_entitlements": true,
+    "Solidity_ABI_permissions_and_safeguards": true,
+    "32M_full20percent_and_all_other_limits": true,
+    "historical_F6_review_and_all_prior_failures": true,
+    "environments_services_journals_signers_Anvil8902_paused_heartbeat": true
+  },
+  "raw_capture_rule": "Exact raw analyzer122MB and repeated supporting metadata remain private; the public detector projection retains every actual classification/description in order and binds original raw hashes. No new scan is implied by projection.",
+  "limits": [
+    "Internal static review, not independent audit or exploit absence",
+    "564 exact reuses preserve transitive and accepted-risk limits",
+    "Compiler advisory work is bitmap delta only; official web observation is not an immutable full registry/AST/IR proof",
+    "Broader market/workload/provider/complete-fee and release approval stay open"
+  ],
+  "protocol_deployment_sealing_signer_or_service_adoption": false,
+  "independent_audit": false,
+  "production_approved": false,
+  "files": {
+    "ANONYMOUS_CODE_INVENTORY_STATIC.json": {
+      "bytes": 33540,
+      "sha256": "4ce149a7413b7cc31f9515c1f8a3a81362229ec70a6eed4b6215d87a55b17e30"
+    },
+    "checks/AFFECTED_DEFAULT_TESTS.json": {
+      "bytes": 1384,
+      "sha256": "ae35dc215ab8662c73fe75637b40772ff7f8f6e059594c4b26fb9f9a25d45d63"
+    },
+    "checks/NEW_DEFAULT_TESTS.json": {
+      "bytes": 1493,
+      "sha256": "95e77f1047188a0b8f45bb21614d39fcceb0ae0ca783cf1857b509d39c5ae28e"
+    },
+    "checks/OLD_DEFAULT_EXPECTED_REJECTION.json": {
+      "bytes": 319,
+      "sha256": "32a66ae6aa01e2f8802b056c11b09c28bea126ea8d3799912e6c83ffe490c225"
+    },
+    "classification/REMOVED_FINGERPRINTS.json": {
+      "bytes": 5587,
+      "sha256": "e6d56bf07ff666b6eb3631f933893501873296745290e502f728888c28572900"
+    },
+    "classification/RESULT.json": {
+      "bytes": 2666,
+      "sha256": "1447075dc8691f944281035a4b7812907317ab661e2afbf667603f225111f3d1"
+    },
+    "COMPILER_DELTA_REVIEW.json": {
+      "bytes": 3149,
+      "sha256": "2b574c76a505996441f6e9568be87f20825cb4896e3763ea28edeb702de22afe"
+    },
+    "DEFAULT_ADOPTION.json": {
+      "bytes": 892,
+      "sha256": "bf8c41209fa0928792ae9c3122d02120c9bd3072430d5d8f1d7b3f49c41aeba8"
+    },
+    "EXACT_REUSE_PROOF.json": {
+      "bytes": 207437,
+      "sha256": "607913db4c35fb68f5353a7744726d6ce0d3c20f4c893014d5d2e155d0a00915"
+    },
+    "EXECUTION.json": {
+      "bytes": 29125,
+      "sha256": "b677d9f58743d65b9ce9ddc401c914f7092b1967630d581002a3706bf3185b86"
+    },
+    "FUNCTION_INVENTORY_STATIC.json": {
+      "bytes": 5080187,
+      "sha256": "d282dda837eafd40120c4fb5ee3264260c2c9c9cd067647a7f8ae66947f46909"
+    },
+    "LIBRARY_ASSESSMENTS.json": {
+      "bytes": 17725,
+      "sha256": "ae8de8740b052e099174363da1b3d5033203c54092c18dbcb304b255e83538bd"
+    },
+    "PROVENANCE.json": {
+      "bytes": 908,
+      "sha256": "af35c8f9c2dd8f02b6d0aed00608781b8240ad2ef39e084b42e7b6cd1d5d03fc"
+    },
+    "REVIEW_COVERAGE.json": {
+      "bytes": 937,
+      "sha256": "118d9ee73ed96b41849f3372c4518f6c60fd7e46a29d55ed65ed44e17c295a98"
+    },
+    "ROYALTY_ASSESSMENTS.json": {
+      "bytes": 70545,
+      "sha256": "9e0ebd489445a2cee277aec9fa22acbc919da060c55ea4302a7a2dd27dd081f0"
+    },
+    "slither.log.gz": {
+      "bytes": 29737,
+      "sha256": "d2e9e913facf4a8f59594fe9f5e250562dfe9819bf90e28d5c55c65cd7f26278"
+    },
+    "static-input.json.gz": {
+      "bytes": 31809,
+      "sha256": "7474151a1517255c223ff928bf0ecbe80e62dc7e8921599705e6503346359d45"
+    },
+    "static-review.json": {
+      "bytes": 1272556,
+      "sha256": "2df3907c973c554e049e439802eff9f3f483694d3a5b653fa5eecc285a889580"
+    },
+    "verification/assess_library.py": {
+      "bytes": 7954,
+      "sha256": "a6382916b8fb6d689ba16c4691fe031b74410234cb7196f83d78d9c86391e28d"
+    },
+    "verification/classify_contexts_001.py": {
+      "bytes": 12691,
+      "sha256": "9dc57bb9c6cced35d84c86549dfc4567e5b3010248befeda0981cc68f4feac7f"
+    },
+    "verification/publish_review.py": {
+      "bytes": 12662,
+      "sha256": "a8b011e263796fb5f92edd72574392a9edda59715e786d189b83fed24b8c985e"
+    },
+    "verification/run_static_bitmap.py": {
+      "bytes": 7575,
+      "sha256": "90248b53bfa1b2f6794d1e65081b298ee73932e2250a9c3874f18c0ddbec8884"
+    },
+    "versions.txt": {
+      "bytes": 15,
+      "sha256": "0a4e42e1d7975414a429e1b1e3a1edf69851764fd7acdb4c3ec4cd8e1bcc079a"
+    }
+  }
+}

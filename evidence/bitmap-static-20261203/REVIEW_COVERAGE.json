@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "actual_analyzer_success": true,
+  "total_records": 604,
+  "fresh_individual_records": 40,
+  "unique_exact_referenced_source_reuses": 564,
+  "dispositions": {
+    "false_positive": 242,
+    "accepted_risk": 164,
+    "informational": 198
+  },
+  "current_two_high_shift_records": "source-specific false_positive, retained with rationale",
+  "confirmed_new_bitmap_defects": 0,
+  "raw_and_complete_projection_strict_checks_pass": true,
+  "normal_source100_and_size48_reused_exactly": true,
+  "normal_settings_or_limits_changed": false,
+  "matcher_policy_changed": false,
+  "default_adoption_pending": true,
+  "analyzer_exit_code": 4294967295,
+  "scan_seconds": 92.969,
+  "independent_audit": false,
+  "production_approved": false,
+  "static_review_sha256": "2df3907c973c554e049e439802eff9f3f483694d3a5b653fa5eecc285a889580",
+  "projection_gzip_sha256": "7474151a1517255c223ff928bf0ecbe80e62dc7e8921599705e6503346359d45"
+}

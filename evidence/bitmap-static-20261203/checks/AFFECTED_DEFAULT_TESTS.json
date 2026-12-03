@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "actual_exit_code": 0,
+  "affected_methods": [
+    "test_ci_uses_current_default_and_complete_actual_projection (tests_python.test_slither_current_default.CurrentSlitherDefaultTests.test_ci_uses_current_default_and_complete_actual_projection)",
+    "test_default_refuses_prior_source_and_detector_drift (tests_python.test_slither_current_default.CurrentSlitherDefaultTests.test_default_refuses_prior_source_and_detector_drift)"
+  ],
+  "tests_run": 2,
+  "skips": 0,
+  "unchanged_test_methods_executed": 0,
+  "source_pins_stable": {
+    "tests_python/test_slither_current_default.py": "013fa85bc5cf90bd1b776a159f9ab5b00670c3604de1e0c3b43aceb8bb16812d",
+    "scripts/check-slither-review.py": "e6f2ffc19feedf3d8251cb05803426d404b6360a84602865a74603950adb5cd7",
+    "evidence/bitmap-static-20261203/static-review.json": "2df3907c973c554e049e439802eff9f3f483694d3a5b653fa5eecc285a889580",
+    "evidence/bitmap-static-20261203/static-input.json.gz": "7474151a1517255c223ff928bf0ecbe80e62dc7e8921599705e6503346359d45"
+  },
+  "elapsed_seconds": 4.515,
+  "reason": "Existing current-default admission tests now use actual compiler request/ignore-branch facts and independently derive source delta; no unsupported schema-field assumption.",
+  "analyzer_compiler_EVM_or_RPC_invoked": false,
+  "independent_audit": false,
+  "production_approved": false
+}

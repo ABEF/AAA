@@ -1,0 +1,85 @@
+{
+  "BitMath_sha256_lf": "e8a45eb3d57f9427fc47bbb2543c1a6a5f394113b378123ac7ca9f113a7502b4",
+  "changed_library_sha256_lf": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644",
+  "compiler": "0.8.26+commit.8a97fa7a",
+  "current_registry_commit": null,
+  "current_registry_raw_sha256": null,
+  "delta_assessments": [
+    {
+      "ids": [
+        "SOL-2026-8"
+      ],
+      "reason": "No recursive struct/array copy added; Cohorts contains only mapping and fixed value array."
+    },
+    {
+      "ids": [
+        "SOL-2026-7"
+      ],
+      "reason": "Yul optimizer remains disabled."
+    },
+    {
+      "ids": [
+        "SOL-2026-6"
+      ],
+      "reason": "No named custom-error require added; BitMath uses single-argument require."
+    },
+    {
+      "ids": [
+        "SOL-2026-5"
+      ],
+      "reason": "Legacy pipeline excluded by viaIR."
+    },
+    {
+      "ids": [
+        "SOL-2026-4",
+        "SOL-2026-2"
+      ],
+      "reason": "New LSB call is nonrecursive leaf; no new cycle introduced. Not an IR spill proof."
+    },
+    {
+      "ids": [
+        "SOL-2025-1"
+      ],
+      "reason": "Bitmap uses bounded individual storage operations, not newly generated array clearing/copying. Ordinary keccak assumptions remain."
+    }
+  ],
+  "fetch_limits": [
+    "Official develop URLs are moving references. Web text retrieval did not capture raw bytes, ETag, commit or an atomic whole-registry snapshot.",
+    "Reviewed only bitmap delta/new BitMath edge against retained assessment, not all project code or compiler-generated IR.",
+    "No automatic compiler or settings change; known registry is not a complete catalogue of undisclosed defects."
+  ],
+  "kind": "bounded_bitmap_delta_compiler_advisory_review",
+  "new_record": {
+    "exclusion": "Requires ABI coder v1 and legacy codegen; unchanged viaIR excludes it. New fixed array is storage, not abi.decode memory.",
+    "id": "SOL-2026-9",
+    "name": "ABIDecodeStaticArrayMemoryAliasing"
+  },
+  "newly_reachable_compiler_issue_identified": false,
+  "observed_current_version_variant_count": 9,
+  "official_observation_method": "web text open/find;0.8.26 entry at bugs_by_version lines2303-2315",
+  "official_sources_opened_successfully": [
+    "https://raw.githubusercontent.com/ethereum/solidity/develop/docs/bugs.json",
+    "https://raw.githubusercontent.com/ethereum/solidity/develop/docs/bugs_by_version.json",
+    "https://docs.soliditylang.org/en/latest/bugs.html"
+  ],
+  "old_AST_assessment_sha256": "5f5b56da29fe11d488176d647b4722c887c9b14c7e0d56068a041cd67449f264",
+  "old_assessment_sha256": "bc683a5c882cba011b1ebf6e4494759e1687c76f7736852aaea104825ede115e",
+  "old_assessment_unchanged": true,
+  "prior_version_variant_count": 8,
+  "reviewed_UTC": "2026-12-02T23:41:35.646239+00:00",
+  "schema": 1,
+  "settings": {
+    "evmVersion": "cancun",
+    "optimizer": {
+      "details": {
+        "yul": false
+      },
+      "enabled": true,
+      "runs": 1
+    },
+    "viaIR": true
+  },
+  "source_HEAD": "83134af103f259b87cf5288bf1bbfd2342a4ba91",
+  "tests_compiles_installs_or_source_edits": false,
+  "whole_project_AST_or_compiler_correctness_reproved": false
+}

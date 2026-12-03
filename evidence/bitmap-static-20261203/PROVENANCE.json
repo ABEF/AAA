@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "source_baseline": "83134af103f259b87cf5288bf1bbfd2342a4ba91",
+  "actual_private_raw_report": {
+    "bytes": 122249162,
+    "sha256": "46776b7b1fd2f5ae795cd3a3c16bd509a734401ad7d9ff4ef80ae75a6ad135c7",
+    "path": "cache-bitmap-static-20261203/run-001/slither.json"
+  },
+  "public_projection_rule": "Retains every actual detector classification/description and original order; only repeated supporting metadata/compilation objects omitted. Not a rescan or a synthetic clean report.",
+  "curation_pre_admission_refusals": [
+    "Publisher first required count rather than the assessor finding_count key; corrected before any public output.",
+    "Assessor prose comparison label collided with checker comparison enum; preserved as context_comparison in final review, without changing matcher rules."
+  ],
+  "no_repeat_scan_or_tests_for_curation": true,
+  "raw_files_remain_private": true
+}

@@ -1,0 +1,96 @@
+{
+  "count": 7,
+  "findings": [
+    {
+      "check": "uninitialized-local",
+      "confidence": "Medium",
+      "description": "ExactRoyaltyAllocation.birthActivated(ExactRoyaltyAllocation.Cohorts,uint256).low (src/libraries/ExactRoyaltyAllocation.sol#83) is a local variable never initialized\n",
+      "fingerprint": "53a14b0321d69fea3ad75c43d4bc72986d1a92b3a948587c3ca52ce0267a5341",
+      "impact": "Medium",
+      "meaning": "Absent old fingerprint, not proof of vulnerability resolution. Check moved locations or existing narrow write-bundle regrouping against actual new records.",
+      "previous_comparison": null,
+      "previous_disposition": "false_positive",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ]
+    },
+    {
+      "check": "shadowing-local",
+      "confidence": "High",
+      "description": "ExactRoyaltyAllocation.enroll(ExactRoyaltyAllocation.Cohorts,uint256,uint256).rounds (src/libraries/ExactRoyaltyAllocation.sol#57) shadows:\n\t- ExactRoyaltyAllocation.rounds(ExactRoyaltyAllocation.Book) (src/libraries/ExactRoyaltyAllocation.sol#37) (function)\n",
+      "fingerprint": "3a6cf0c0310ed0020bc94c3298579afea8e7ac89ad33eea6ff958e7d17a3d450",
+      "impact": "Low",
+      "meaning": "Absent old fingerprint, not proof of vulnerability resolution. Check moved locations or existing narrow write-bundle regrouping against actual new records.",
+      "previous_comparison": null,
+      "previous_disposition": "informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ]
+    },
+    {
+      "check": "shadowing-local",
+      "confidence": "High",
+      "description": "ExactRoyaltyAllocation.birth(ExactRoyaltyAllocation.Cohorts,uint256).rounds (src/libraries/ExactRoyaltyAllocation.sol#77) shadows:\n\t- ExactRoyaltyAllocation.rounds(ExactRoyaltyAllocation.Book) (src/libraries/ExactRoyaltyAllocation.sol#37) (function)\n",
+      "fingerprint": "f3c75429e5b37ad585316fd095a10c59718a424f061d4a1ca380a7f43fb6b215",
+      "impact": "Low",
+      "meaning": "Absent old fingerprint, not proof of vulnerability resolution. Check moved locations or existing narrow write-bundle regrouping against actual new records.",
+      "previous_comparison": null,
+      "previous_disposition": "informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ]
+    },
+    {
+      "check": "shadowing-local",
+      "confidence": "High",
+      "description": "ExactRoyaltyAllocation.enrollValidated(ExactRoyaltyAllocation.Cohorts,uint256,uint256).rounds (src/libraries/ExactRoyaltyAllocation.sol#69) shadows:\n\t- ExactRoyaltyAllocation.rounds(ExactRoyaltyAllocation.Book) (src/libraries/ExactRoyaltyAllocation.sol#37) (function)\n",
+      "fingerprint": "d5d2c619b4d6e7cc0f933a4c7f677ab652ec918b1c721383b662b3bc2f3d2293",
+      "impact": "Low",
+      "meaning": "Absent old fingerprint, not proof of vulnerability resolution. Check moved locations or existing narrow write-bundle regrouping against actual new records.",
+      "previous_comparison": null,
+      "previous_disposition": "informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ]
+    },
+    {
+      "check": "shadowing-local",
+      "confidence": "High",
+      "description": "ExactRoyaltyAllocation.birthActivated(ExactRoyaltyAllocation.Cohorts,uint256).rounds (src/libraries/ExactRoyaltyAllocation.sol#82) shadows:\n\t- ExactRoyaltyAllocation.rounds(ExactRoyaltyAllocation.Book) (src/libraries/ExactRoyaltyAllocation.sol#37) (function)\n",
+      "fingerprint": "39a62ad97091589a4f9e309f319485dab0201cad64f15131666c1878885f4c46",
+      "impact": "Low",
+      "meaning": "Absent old fingerprint, not proof of vulnerability resolution. Check moved locations or existing narrow write-bundle regrouping against actual new records.",
+      "previous_comparison": null,
+      "previous_disposition": "informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ]
+    },
+    {
+      "check": "assembly",
+      "confidence": "High",
+      "description": "ExactRoyaltyAllocation._bookRound(ExactRoyaltyAllocation.Book,uint256) (src/libraries/ExactRoyaltyAllocation.sol#38-45) uses assembly\n\t- INLINE ASM (src/libraries/ExactRoyaltyAllocation.sol#40-43)\n",
+      "fingerprint": "07b3b9c56d55eebb2f0064a19bf311d38c98d44d43cc54cac19e4399dd593b7d",
+      "impact": "Informational",
+      "meaning": "Absent old fingerprint, not proof of vulnerability resolution. Check moved locations or existing narrow write-bundle regrouping against actual new records.",
+      "previous_comparison": null,
+      "previous_disposition": "informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ]
+    },
+    {
+      "check": "assembly",
+      "confidence": "High",
+      "description": "ExactRoyaltyAllocation.credit(ExactRoyaltyAllocation.Book,uint256,uint256,uint256,uint256) (src/libraries/ExactRoyaltyAllocation.sol#17-35) uses assembly\n\t- INLINE ASM (src/libraries/ExactRoyaltyAllocation.sol#25-34)\n",
+      "fingerprint": "e78f010010a9babddcd9a8355790f3fd0b17308b2fe2489b9f135f268c91d1cf",
+      "impact": "Informational",
+      "meaning": "Absent old fingerprint, not proof of vulnerability resolution. Check moved locations or existing narrow write-bundle regrouping against actual new records.",
+      "previous_comparison": null,
+      "previous_disposition": "informational",
+      "referenced_paths": [
+        "src/libraries/ExactRoyaltyAllocation.sol"
+      ]
+    }
+  ]
+}

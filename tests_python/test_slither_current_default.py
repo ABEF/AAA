@@ -26,7 +26,8 @@ class CurrentSlitherDefaultTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(data).hexdigest(), projection["decompressed_sha256"])
         report = json.loads(data)
         self.assertTrue(review["scope"]["actual_analyzer"])
-        self.assertFalse(review["scope"]["compiler_invoked_by_analyzer"])
+        self.assertFalse(review["scope"]["compiler_reinvocation_requested"])
+        self.assertTrue(review["scope"]["ignorecompile_branch_reviewed_to_skip_build_and_clean"])
         self.assertEqual(report["projection"]["detector_count"], len(report["results"]["detectors"]))
         self.assertEqual(len(review["findings"]), len(report["results"]["detectors"]))
         return report, review
@@ -63,7 +64,10 @@ class CurrentSlitherDefaultTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes((ROOT / name).read_bytes())
             self.assertEqual(reviewer.check(report, review, root), [])
-            changed = review["scope"]["changed_since_prior_review"]
+            # Derive the changed set from both authenticated source maps;
+            # current review prose is not a source-inventory authority.
+            changed = sorted(name for name, pin in review["source_sha256_lf"].items()
+                             if prior["source_sha256_lf"].get(name) != pin)
             self.assertTrue(changed)
             for name in changed:
                 path = root / name

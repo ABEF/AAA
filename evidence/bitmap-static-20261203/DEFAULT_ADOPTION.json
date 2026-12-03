@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "static_default_current": true,
+  "default_path": "evidence/bitmap-static-20261203/static-review.json",
+  "static_review_sha256": "2df3907c973c554e049e439802eff9f3f483694d3a5b653fa5eecc285a889580",
+  "default_checker_sha256": "e6f2ffc19feedf3d8251cb05803426d404b6360a84602865a74603950adb5cd7",
+  "checker_original_sha256": "3db18856ddff16c2bb42d7183e967f3829832e9e157c5eba9437969ef2620c93",
+  "exact_default_path_only_change": true,
+  "matcher_policy_unchanged": true,
+  "actual_old_default_rejection": true,
+  "new_methods": 3,
+  "affected_updated_methods": 2,
+  "unchanged_test_methods_rerun": 0,
+  "old_analyzer_reviews_unchanged": true,
+  "all100_Solidity_dependency_bytes_unchanged": true,
+  "normal48_size_and_Q03_gas_proofs_reused_source_exact": true,
+  "protocol_or_signer_or_service_adoption": false,
+  "independent_audit": false,
+  "production_approved": false
+}

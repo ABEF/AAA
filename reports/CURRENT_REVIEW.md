@@ -1,6 +1,6 @@
 # Current project review
 
-Reviewed 2 December 2026; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
+Reviewed 3 December 2026; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
 This is the current cross-project assessment. [Findings](../docs/AUDIT_FINDINGS.md) owns defects, accepted trust and unresolved limits; [the task ledger](../docs/project-todo.json), [generated Todo](../TODO.md), [qualification sequence](../docs/ROADMAP.md) and [release checklist](../docs/RELEASE_CHECKLIST.md) retain their distinct roles. Technical instructions remain in their owning guides and the [operator manual](../docs/OPERATOR_MANUAL.md).
 
@@ -20,7 +20,7 @@ Default activation/growth minima remain $100/$5, subject to a higher pool minimu
 
 The selected contribution candidate is 32M gas with full 20% padding, maximum admitted estimate 26,666,666; backend decimal string and website integer must match. Keeper/manual maintenance remains 24M with full 25%; claims remain 12M with full 20%; historical defaults and source-specific evidence are not relabelled. All 13 controlled F6 cold cases retain their original 20M/full20% profile. Original expanded F6 measured11/12 within32M and one direct estimate476,135 above admission. The NEW bitmap source fixes that specific cold opening-ZZZ case at25,588,224 estimate/30,705,869 full20% padded; no old result is relabelled or unchanged suite rerun. Broader workload and provider qualification remain separate. Never substitute receipt/trace gas for a required fresh estimate.
 
-The source-current bitmap inventory records199 Python files/2,251 named definitions/284 lambdas. The prior R11 reader inventory retains198/2,241/283 at its original source scope. Earlier V7/V8/R9 inventories retain their original source scopes. Solidity inventories retain61 project sources/39 dependencies/four build controls and1,021 ABI rows; the frozen F6 and new bitmap maps keep separate source pins. The workload plan enumerates 207 top-level scenario classes plus 105 service subfamily partitions; the previous187 label was stale, not a missing test result; this is an obligation map, not dynamic full coverage. The [current source-bound inventory](../evidence/activation-q03-20261202/FUNCTION_INVENTORY_BITMAP.json) includes the wallet-read/bundle changes; [the current anonymous-code inventory](../evidence/activation-q03-20261202/ANONYMOUS_CODE_INVENTORY_BITMAP.json) binds its exact source and line locations without claiming execution coverage. Tight EIP-170/initcode headroom remains a constraint; source size gates are not real constructor/provider approval.
+The source-current bitmap inventory records199 Python files/2,251 named definitions/284 lambdas. The prior R11 reader inventory retains198/2,241/283 at its original source scope. Earlier V7/V8/R9 inventories retain their original source scopes. Solidity inventories retain61 project sources/39 dependencies/four build controls and1,021 ABI rows; the frozen F6 and new bitmap maps keep separate source pins. The workload plan enumerates 207 top-level scenario classes plus 105 service subfamily partitions; the previous187 label was stale, not a missing test result; this is an obligation map, not dynamic full coverage. The [current source-bound inventory](../evidence/bitmap-static-20261203/FUNCTION_INVENTORY_STATIC.json) includes the wallet-read/bundle changes; [the current anonymous-code inventory](../evidence/bitmap-static-20261203/ANONYMOUS_CODE_INVENTORY_STATIC.json) binds its exact source and line locations without claiming execution coverage. Tight EIP-170/initcode headroom remains a constraint; source size gates are not real constructor/provider approval.
 
 ## Q03 activation bitmap follow-through
 
@@ -88,16 +88,78 @@ Raw states, operational configuration and deployed-runtime captures stay private
 sanitized RPC records are explicitly distinguished from their exact private hash.
 
 Q03/MW01 remains open for other maximum-state/order/currency/failure/full-graph
-rectangles and actual provider/complete fees. The new source also needs its own
-current analyzer review before release: the existing Slither review stays bound
-to frozen F6 and must not be relabelled; no new analyzer run or full CI result is
-claimed by this gas task. The larger fixture still uses its
+rectangles and actual provider/complete fees. The subsequent refreshed bitmap
+static gate is complete at the source-specific scope below; the original gas
+task did not run that analyzer or claim full CI. The frozen F6 review remains
+unchanged and is not relabelled. The larger fixture still uses its
 recorded controlled Access/registry seams. Existing F6 wallet/R11 performance,
 checkpoints, packages, sites, services, journals, Anvil8902 and the paused
 heartbeat keep their original identities. New bitmap consumers require NEW
 matching runtime/catalogue/checkpoint/configuration review and separate adoption.
 Public signing remains disabled/Anvil-only; no public transaction, deployment or
 seal is authorised or performed. **Production remains NOT APPROVED.**
+
+## Refreshed bitmap static analysis
+
+At source baseline `83134af1`, actual offline Slither0.11.6/crytic-compile0.4.2
+completes in92.969seconds using the admitted `activation-bitmap-20261202`
+100-source compiler AST. No rebuild or contract/browser/keeper test campaign is
+requested. All61 project/39 dependency bytes, six scan controls, tool sources and
+the build bundle remain unchanged across the scan. Normal48 size gates and the
+Q03 gas/component evidence are reused at their exact unchanged source scope.
+
+All604 detector records are retained and reviewed:40 fresh individual contexts
+(10 library and30 royalty transitive contexts), plus564 unique exact normalized
+fingerprint/description-referenced-source reuses. Dispositions are242 false
+positives,164 accepted risks and198 informational records. These are analyzer
+record counts, not604 vulnerabilities or fixes. Seven old library fingerprints
+move/change; none is declared a resolved vulnerability merely because it disappears.
+Accepted authority, token/dependency, timing and operating risks remain accepted
+risks, not silently closed findings. Reuse does not establish all mutable or
+opaque transitive dependency behavior.
+
+Two new High/High `incorrect-shift` records are narrowly assessed false positives.
+The actual Yul deliberately shifts the constant1 by a masked0..255 distance to
+set a presence bit or form its lower-bound mask. Slither's installed heuristic
+flags a constant shifted value with a variable distance; this is not proof of
+reversed operands. Caller1..1000 bounds, compiled offsets, four-word scanning,
+scratch memory and the nonzero guard before BitMath were inspected. Both
+alerts stay in the review with their exact identities and explanations; no
+detector, severity, source check or matching rule is suppressed. See the
+[pinned Yul semantics](https://docs.soliditylang.org/en/v0.8.26/yul.html#evm-dialect)
+and [EVM shift definition](https://eips.ethereum.org/EIPS/eip-145).
+
+The refreshed default now selects
+`evidence/bitmap-static-20261203/static-review.json`. The old F6 review remains
+byte-exact and demonstrably refuses this current scan. The only checker code
+change is that selected path; normalization, duplicate handling, accepted
+dispositions and narrow existing write-bundle rules are unchanged. Three NEW
+focused methods verify the actual complete detector projection, current100-source
+pins, preserved F6 refusal and actual CLI success/failure/missing-record behavior.
+Two affected existing admission methods also pass after replacing obsolete
+metadata assumptions with actual ignore-compile facts and an independently
+derived source delta. No unchanged test methods run. No Solidity source, entitlement, safeguard,
+currency, gas/padding limit, ABI or permission changes.
+
+A bounded compiler-advisory delta review also checks the changed bitmap and
+new BitMath edge against the retained November assessment. The observed
+[official registry](https://raw.githubusercontent.com/ethereum/solidity/develop/docs/bugs.json)
+adds SOL-2026-9, requiring ABI-v1/legacy codegen; unchanged viaIR excludes that
+condition. No newly relevant trigger was identified in the delta. This is not a
+renewed whole-project AST/IR proof, an immutable registry capture or a compiler
+correctness guarantee; fetch/version limits remain explicit.
+
+[Machine evidence](../evidence/bitmap-static-20261203/INDEX.json) binds the scan,
+all604 assessments, complete detector projection, reuse/removed-record proofs,
+tool and compiler identities, and focused gate checks. Repeated element/AST
+metadata stays in the exact private raw122MB capture; the public projection
+retains every record's original classification and description in order. It is
+not a second scan or a synthetic clean report. Raw and projected in-process
+strict checks both pass. Windows findings-present exit4294967295 remains recorded;
+it is not relabelled exit0. This source-specific internal static gate is complete,
+not a green full CI run, independent audit, provider/market qualification or
+deployment/sealing/service approval. Existing environments and the paused
+heartbeat are unchanged. **Production remains NOT APPROVED.**
 
 ## Maximum-wallet follow-through: CWR07
 

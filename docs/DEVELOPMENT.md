@@ -174,34 +174,31 @@ checker strictly loads JSON objects and preserves source/finding coverage gates.
 CI uploads only these new static directories. Older canonical analysis/review
 files are not deleted or refreshed automatically.
 
-The [historical full audit](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/full-audit-20261025/VERIFICATION.md) records
-actual399-findings/47bindings internal static review coverage PASS, successful
-solc output and a later Forge host-cache CLI failure. Those are separate facts,
-not a current green workflow or independent approval. The [historical applicability
-comparison](../reports/historical-reconciliation-completion-20261029/STATIC_APPLICABILITY.json)
-records19of47then-changed source pins. The [current strict default](../reports/test-seal-deep-review-20261117/static-final-review.json)
-binds573detector records:22individually reviewed current contexts and551unique
-exact fingerprint/referenced-source reuses from the prior571record. Actual
-Slither reused the accepted100-source normal compiler output without compiling
-again; Vault, Metadata, MigrationBudget and CustodyValidation are the four
-changed production sources relative to003c8d8, and all48normal size gates pass
-under unchanged compiler settings. See the [current static scope](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/test-seal-deep-review-20261117/FINAL_STATIC_REVIEW.md).
-The intermediate571record/65current+506reuse stage covers only the first two
-source changes; the earlier570record/5current+565reuse stage covers the earlier
-Access artwork-seal change. Both retain their original source scopes.
-The full current source inventory is separately pinned. The earlier metadata
-569/57+512 record and earlier daily567/162+405,
-manual565, spot560, contribution3558, mint2 and fee-flow532 records retain
-their original source/transitive limitations. The checker default
-is a real CI input, not just a documentation link. The maintained Python
-inventory includes `SlitherReviewTests` for current source inventory/descriptions;
-a narrowly selected run executes it only when explicitly selected.
-After relevant Solidity/toolchain changes, update the full source-bound review
-and default together, retain original raw analyzer output and run the checker
-against that output. Never alter old report pins or loosen comparison rules to
-hide drift. A default/source-integrity test is not a new analyzer run or green CI.
-Refresh after relevant changes and check exact-revision CI.
-Keep normal runtime/initcode/gas gates and exact constructor arguments.
+The source-current default is
+`evidence/bitmap-static-20261203/static-review.json`, bound to the exact bitmap
+build. Actual Slither reuses its accepted100-source normal compiler AST through
+`--foundry-ignore-compile`; this refresh requests no rebuild. All604 detector
+records are preserved:40 current individual reviews plus564 unique exact
+description/referenced-source reuses. This is review coverage, not604 bugs/fixes
+or independent audit. The old F6 review and actual scan keep their original pins.
+See the [current static scope](../reports/CURRENT_REVIEW.md#refreshed-bitmap-static-analysis).
+
+Only the selected default path changes in the checker. Source drift, missing/new
+records, classifications, duplicates and narrow per-entry write-bundle comparison
+rules still fail closed. Three NEW admission methods use the actual complete
+projection/current sources and CLI; unchanged checker-model or contract suites
+were not rerun. Two affected existing admission methods also pass using the
+actual ignore-compile facts and an independently calculated source delta. The
+published detector projection omits repeated supporting
+metadata while preserving every original record/description/classification;
+raw analyzer hashes/private provenance stay recorded.
+
+After relevant source/dependency/compiler/settings changes, run the analyzer and
+review affected findings. Reuse only source-valid records with explicit limits;
+never update old pins or weaken matching to hide drift. Default/source-integrity
+checks alone are not analyzer execution or green CI. Preserve normal runtime,
+initcode, constructor, financial and gas/padding gates. Public rollout remains
+separate; no services, journals or checkpoints are adopted by this review.
 
 ## Focused keeper verification
 

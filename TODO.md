@@ -1,6 +1,6 @@
 # Project Todo
 
-**Reviewed 2026-12-02 | Contracts undeployed | Not approved for production**
+**Reviewed 2026-12-03 | Contracts undeployed | Not approved for production**
 
 The single task list for the whole PoPL project. Open a task's acceptance criteria for the detailed release requirements. There is no Todo page on the public website.
 
@@ -907,7 +907,7 @@ Three required testing layers, with source-bound evidence.
 
 <a id="task-local-verification"></a>
 
-- [x] **[Local contract and integration tests](reports/CURRENT_REVIEW.md)** - Implemented. Source-scoped unit, invariant and integration evidence remains available at its original revision. Reuse unchanged evidence only where source, dependencies and fixture scope match; verify changed behavior and missing compositions explicitly. Local checks are not actual-provider acceptance, a fresh universal regression or independent release approval.
+- [x] **[Local contract and integration tests](reports/CURRENT_REVIEW.md)** - Implemented. Source-scoped unit, invariant and integration evidence remains available at its original revision. Reuse unchanged evidence only where source, dependencies and fixture scope match; verify changed behavior and missing compositions explicitly. Local checks are not actual-provider acceptance, a fresh universal regression or independent release approval. The bitmap static refresh now covers604 retained records with source-valid reuse and three new default/CLI and two affected current-default checks; unchanged suites are not rerun. See the current static scope.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -930,7 +930,7 @@ Three required testing layers, with source-bound evidence.
   - Retain the exact thirteen controlled full calls, sender/calldata/value/anchor and earlier baseline comparisons, unchanged entitlements/guards and original20M/full20% scope; do not relabel them as different-profile or universal workload acceptance.
   - Keep selected32M/full20% and separately paid24M/full25% preparation explicit. NEW bitmap/payload7 fixes only the recorded direct cold opening-ZZZ/all-slow case; preserve its original F6 refusal and all unknown rectangles. Optional sync stays optional and new receipts require a fresh exact estimate. Current scope: reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through.
   - Preserve original suites/reports/private states/environments; qualify actual independent prices/routes/assets/provider/complete fees,64-currency/two-LP/all-order gas and independent release approval separately.
-  - Before release, review the new bitmap source with current analyzer evidence; preserve the exact historical F6 Slither review and do not infer a green full CI run from targeted gas/component checks.
+  - The current bitmap internal static refresh covers604 retained records:40 freshly reviewed library/royalty contexts and564 exact-description/referenced-source reuses. Three new default/CLI and two affected current-default admission checks pass; matcher policy, safeguards and32M/full20% stay. Re-review after relevant changes, preserve F6 evidence and do not infer independent audit or green full CI. Scope: reports/CURRENT_REVIEW.md#refreshed-bitmap-static-analysis.
 
   </details>
 
@@ -1272,4 +1272,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `7ab0015e31501271c173b80acdeefdd07be46b52706e8ecb397ad6aaf8805de6`.
+Snapshot SHA-256: `bb2d8d0f87a790eb37718890ece9c22df2ae49834a2c5c3bcb6ee94921addfa0`.
