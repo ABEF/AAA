@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "New isolated account-state reconstruction after a confirmed test-reader caller bug; not production recovery or an original header-history proof.",
+  "original_attempt": "live-001",
+  "original_failed_source_handoff_sha256": "08b47816050cd5862d9de18b1f6d25930cf07d202a8d2aa8e5b3dba274c7992c",
+  "confirmed_progress_before_refusal": {
+    "genuinely_minted_and_finalized_NFTs": 1000,
+    "actual_Entry_activations": 999,
+    "guarded_actual_main_and_residual": true,
+    "included_new_setup_transactions": 986,
+    "captured_empty_block_events": 2,
+    "cold_profile_estimates_or_Entry_transactions": 0,
+    "last_exact_ZZZ_approval_already_included": true,
+    "pending_transaction_at_stop": false
+  },
+  "confirmed_reader_fault": "Scalar eth_call without from uses zero; zero is the test currency's disabled failingReader sentinel, so its balanceOf deliberately traps. No production contract change is justified by that fixture context.",
+  "new_reader_candidates": {
+    "gas_financial_v2_sha256": "5e293cfed8c88f57b7c7b89fd697cb19eeb024ad0a00924298b3e3d013c3ffc8",
+    "verify_rights_v2_sha256": "01bdb552a1cca837651a94ea2dbeff43afbf5d7d4d5a2e2e659d63d461a3cbc8",
+    "change": "Explicit nonzero fixture EOA on scalar reads and rights-probe calls; all financial/entitlement/read/gas checks retained.",
+    "original_failed_sources_retained": true,
+    "new_probe_or_production_compile_required": false
+  },
+  "reconstruction_requirements": [
+    "Use a NEW PID-owned loopback Anvil and the original source-bound166-active snapshot. Never contact an existing chain or public endpoint.",
+    "Replay only the986 already-included successful envelopes, plus the two actually recorded empty-block events. Use actual nonces, gas, prices, value and calldata; no guessed nonce, pending resend or repeated qualification estimates/simulations.",
+    "Keep922 captured timestamps literal, as observed in the retained headers or receipt logs. The other64 paths are only empty nativeRoyaltyreceive or simple slowFor storage setters, independently inspected as timestamp/blockhash/prevrandao independent.",
+    "For those64 only, choose explicitly NEW nondecreasing times within captured neighbor bounds. Preserve the observed equal-time Anvil behavior; never label a chosen time an original timestamp or decrease the chain clock.",
+    "Require successful replay receipts with exact gas and monetary-log agreement, exact final account-stateRoot/nonces/balances/LP/books/code agreement. Refuse before any cold case if equivalence is missing.",
+    "Preserve the already-confirmed exact ZZZ allowance. Reuse an exact current grant after review; never clear it or repeat approval merely to meet an artificial zero-start fixture assumption. Native ETH does not use or change that allowance.",
+    "Keep original sources, failed captures, journals and actual capture clocks unchanged. Reconstruction transactions add no test-coverage or profile-pass count.",
+    "Only after account-state equivalence and new reader-context checks, measure the four still-missing cold cases once with32M/full20%, all original safeguards and exact rights."
+  ],
+  "limit_changes": false,
+  "production_contract_or_behavior_changes": false,
+  "source_profile_relabelling": false,
+  "public_transactions_authorized": false,
+  "production_approved": false
+}

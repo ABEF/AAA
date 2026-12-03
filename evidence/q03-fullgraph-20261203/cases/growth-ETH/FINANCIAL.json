@@ -1,0 +1,2144 @@
+{
+  "actual_monetary_receipt_matches_padded_trace": true,
+  "actual_receipt_gas": 9213261,
+  "cap": 32000000,
+  "case": "growth-ETH",
+  "checker_sha256": "5e293cfed8c88f57b7c7b89fd697cb19eeb024ad0a00924298b3e3d013c3ffc8",
+  "cold_estimate": 9664161,
+  "contribution_financial_trace": {
+    "context": {
+      "context_active": false,
+      "contracts": {
+        "balancing_router": "0x4418ccd80e9bea2bb1c1274678a33ed0eda4b829",
+        "contribution_pricing": "0x5811f58b8cc7c2e9b7be5d87092e2343f6296328",
+        "liquidity": "0xeffbc023e576f1ece7b9c53165352044029abe75",
+        "lp_position_executor": "0xd3e719b1f023c479e903d77050eb96d30adfc0ba",
+        "oracle": "0x75feca20691840cf46106d8d170c082c6c685150",
+        "strategy": "0xf4b21769b176555ab46c72bb610be2d271280206"
+      },
+      "execution_strategy": "0x954901082e6a54b3140eb9ec4fefbb40498bfb67",
+      "source_revision": 0,
+      "version": 1
+    },
+    "controlled_pool_minimum_usd18": 5000000000000000000,
+    "gross_usd18": 110000000000000000000,
+    "measurement": {
+      "converted_amount_raw": 55000000000000000,
+      "lp_liquidity_added_raw": 4199810007013658820,
+      "lp_token_id": 2,
+      "marginal_deployed_usd_18": 109577112535432421485,
+      "net_contribution_usd_18": 109577296112296323434,
+      "required_deployed_usd_18": 106700000000000000000,
+      "shares_added_raw": 100638718282401261340,
+      "simulation_gas_used": 9210461,
+      "source_usd_18": 110000000000000000000
+    },
+    "request": {
+      "_contribution_amount0": 55000000000000000,
+      "_contribution_amount1": 0,
+      "_lp_balanced": [
+        33911763005842126,
+        28740366861791353393
+      ],
+      "accounting_version": 7,
+      "amount": 55000000000000000,
+      "bucket": 47181787163762592248710325652087236475813397965818762058663276509558631703230,
+      "deadline": 1796866690,
+      "execution_loss_bps": 300,
+      "execution_price_version": 1,
+      "execution_quality_version": 1,
+      "expected_contribution_policy": "0x324fddb86e6a6031f37948064286df6affdbcc310249448656dbf52f967103c0",
+      "id": 49125938195418699736218587808697485842220397690132023600765358761563438534767,
+      "increase": true,
+      "lp_routing_version": 3,
+      "maximum_idle_bps": 500,
+      "maximum_loss_bps": 300,
+      "minimum_lp": 1,
+      "minimum_out": 0,
+      "old_lp_id": 2,
+      "output": "0x0000000000000000000000000000000000000000",
+      "pool": "0x501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+      "portfolio_version": 2,
+      "pricing_version": 2,
+      "review_policy_version": 2,
+      "reviewed_price_bounds": {
+        "0x0000000000000000000000000000000000000000": {
+          "fingerprint": "0xc73b893e7bbc96dbec3e792d44ac26f0019277603418f5abcf67d8aa51f12ec9",
+          "lower": 2000000000000000000000,
+          "upper": 2000000000000000000000
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "fingerprint": "0x52d2cf63dc4afbdf0908bf9d0eb5dcc6613ac8fee8fc402992e58a03439fe26c",
+          "lower": 1452791827654826528,
+          "upper": 1452791827654826528
+        }
+      },
+      "route": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "route_kind": 0,
+      "routing_version": 3,
+      "source": "0x0000000000000000000000000000000000000000",
+      "token0": "0x0000000000000000000000000000000000000000",
+      "token1": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "upper_input_usd": 110000000000000000000
+    }
+  },
+  "enrollment_storage_proof": {
+    "actual_storage_reads": 260,
+    "assets": [
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x0000000000000000000000000000000000000000",
+        "boundary_count": 1000,
+        "end1000_present_before_case": true,
+        "first_end": 1,
+        "highest_end": 1000,
+        "mapping_base": "0x44496df070da3f045064f6d6f394484a8de10d5710290d619b67d975ec89320f",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x8a2b75138cc111889f1a72be61a4bc47e75f5340fc894b883bdc0d41dda7cb73",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x3b425696dc93f70c488edaa0b57ec39831e2789e",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x83b18aa44d50d3b3887f02267c3701a553b424d91c1bcbefd614d251b5e6123c",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x5ec4174145078c88ab7749cef10a3d34938678b3",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x92ee4daf9642b0a625f6c545cc5106650f98f4723f398a6fe0cfe4347eb7352c",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xa93bdecbfe326c2a327ca1c372ec93041fa46982",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xf1044e42605ada2e616face20b3bd86db29e160c7215beb4dafa4aed95d10033",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xed1a7f92296fd63258949f0a5a9c15e23894d231",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x60181ce49207c3c83c65adc45dd9c64de1229c55574db31b89a24775ecd1385f",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xd90e747f4f4eabbabdc98a246fda331b7d39cd15",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x66b0bc423846b652bce6eb4796a4cc304a7fcce7f242d6245a489a0f85e65066",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x46e54d84575d4c5bc00b0f9f0bfb70a4730cd33a",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xeb8bf8be6108bc1dbdf52bb852ed0242b8a6ce43a0dc75515caf6b035202d3a",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x3e09b1bfd245ed2af2189612abaf35ef9fff9238",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xf3939571e960ecc6bc2a2cc02fb9b57b2dbd961e8adcab256398be5378cd5545",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x51a6a009610a909d853777976033c740a2f50b1c",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xec4b9398044642706fe668ec9ec3ce587d07b4db7185e0395ba1f4d88996e9d9",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x34f0b1b37f2a73a3524b0d5a0b53f0e171619acb",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x7e9b77f1628f3e95221aa25d220c941ac934734a4e3cd3dd9ff7b8d728f36cb6",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xb5673ff8f0f72c03fb64b883c0b4c000573b96b5",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xfec778767f796e25f250a3f73af3abd46f57a8124149911bd52c6360009daac5",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xcf463a8cb85ff5140fceb97550a046ce780b4b04",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x62132b39983b3b3f8bfbef0f430ea5c15db00eb0611d27e0576a0c769d964b69",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x2484da0481fb31232bb2f37225d4bfa899a874ac",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xec97ae02dcb86099678611f8fb6fba2a44c7d8a3d5e16ea196625b11ee0d8ec7",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x7048bde73765668def45d404ee41ba8a6526a220",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x77612f3e19698cafbc039425b3f9c0e9eecadbfccc2925646afad21507d964c",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x235b799d0244c7d0adbf8788e53edeaf8c4c7bf8",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x52a75e2967cd4d4e3a58e16262cb9757430d9e6ce9a934b8386442fde3c8b73a",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x157bcfa80e680437d061b811221106f5bd3b834c",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xffcec78a10de56ca81f41d55d3e8e4b5aa6a7a26826d7edcaaa43b50c8f19913",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xd7d65da3340a04031acde4cedbfe025fdd6eab79",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xa92ef43ac587100185ea28cd1a764028ea6a207d37052e901fd5a4fc4e982f53",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xd9ea1b7e62bcecde0e5595f7981727e9a7b21607",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xb177daae11939a697405cddcc22a97ad7e41868fb773a0d1fd60f944d26b57b8",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x843c9c8b3912b3b0bbc13b9a3d3c1b028f9a9505",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x268bc590c8a436fe5d6761ec5e9068814c274ae95e474516b3448380821d60b5",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x1343938d842316d09119c8faef21f5c302a24972",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x5e0cc9fab2901e743e3d03d926952449091365e72a7307801ed89f133a55825a",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x38c030d10bf910ee84546e1e269a2c590585bb05",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xc7f61e1312ce2e68501467282d9436c8bdfe9751706961b34c79951458bb2ea3",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x590aa2bfa31fce362eab5cabff92340c26706b15",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xaf1487696ddce003f9eecf113983f02443035c670ec454f6e27f1847859fa6c",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x486f094803a87cc84dde83a4dec781e57c084815",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xc8d19f022cc4218a52d3874bd7d699e61089b9c6d3cfc08205c1638e582b84e1",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xeecf2b4b499835aa8bdfc19a1a5e7c3459b48f7f",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x5dd2cccc1914fbdd52f12df7d570fcdfc8bc2338a5aed668b5ad19da7cc6e9d6",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x07dc81c117840989a5ad4ce03deb72d9411f88d8",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xc7a7b2b48b95a513acdce2160ec4bbf29dc23a4aabb0207f745c0b99eb61bc97",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xb94fa12314877700f4e9562948de0ebae5fd97dc",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xec8923d06358b5117fd429d01667197c3b20225a4465b402ac4a16287c4e6ea5",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x605433b138da0439d54fa8efbb2069f4185b6bad",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x6ec9a97730441dee3e1c285f9a12820d3afa338a42ad66998fe587202d3b6a93",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xd93047159c4d71fc17fe00d2e9818c61823f4fac",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xe74d1b12a714fc76b73475281c6b38c011b750693f9a2ee33cf076b39771a32c",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xdb7185d003e0baeae509eb84c7a313069aa7ce62",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x9da318771a13a53224c58f9483cc847dfa8ce5828fd242004806df0d4a555d36",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x03604a3f18b4306d93ed2b26603839b2aa6ae6ff",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x9155fb08afea4c66c8b83b8af3d1e6b2bace0d0dc73a797ec64ced16a4dca0b9",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x255797e0b8b7ac125f53437c97b76dbd6b5b4f90",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xaa5230eb7aab30c5e9fdba445cd8c34cff632fb69f5637d7329d7c91d5420421",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xc3e939d24fa393364180a18d20fd43ade857699a",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xd6d6a14d10d0b7542c3e5d4cd27c53df811d4072549ba595f6aeeeecd976dccd",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xacdd5b5a41cc83c9185f04f55ac36c2104915714",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x4bff2c0a1d284923b3a389f3308a84f9f2774309bba73bec9bb1a1243439bbd8",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x7691743b0958b0c32f2d8d3ca545482ff45fa7e7",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x4c05d1ebdd41c0a00c0c47dc32387a5f1d63ebc93b57acc8976852cc85c4c718",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x31e93edf0dcc4a46838ab139d6b2c4c70c2c1044",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x74f900a5cae4e32eb357f2d25883fc0a8c74abc7015d38ad662646555a7b1664",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x0ae5886051af3f541b72aea07c3d4261d06f8559",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x6b4c9bdf4bcf9675a4cba5318b7a801d2e8abe9a33be00d3a097caea39f5c678",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xda0aa5b253ec29c60ef232efd357eeb036afbe57",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xbc3cfd689f5b58a86fa1cfc5731457873c6cf21090fb856aafff893a1fbf4d6",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x71933adeb52c60df77cabeb873d6f672b749825a",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xbaeee31c06d303afbf85942697b651147bff63d7623f0ca244c57d57e576baa6",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xf042579832f1e7d8bc23e93023b1522e55e0b3a2",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x29a8468d447478bbed80820d82c675c639e3f759fd48b150c141dc08936472a2",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x33e0b0eb7eb1b14443c2c92ff6695950a65199d1",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xf64829b11cc358e068e5acffe298bff399128a8f605282ae0cc5f779c04ffac4",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xa654fc3852b60272e34814d1a38c8f6e4e7e1a1a",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xdc36a0913ec3dbd0003437196e0259c4ff98cfd06574431ee7bf8af6f33542e",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xdd35cb68655aaa51ed74c61b3bf5099ffe064c2f",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x84c0d1f4e481679736d54ad899047b4e5711ec319b0e90288d98f6b6a8d88fdd",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x3335a296250c2a28b9ac491fe33b990988e0849c",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x32a0de1852c61497d94894f9b3392dbb511fd96260f79a81a979ae5deb7ff686",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xd8056552f8a6a5c7749162450edd147962052db1",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x44fb1673c62d300338f4ba215ced5f078a80dbf8274b9c319f80a2fc2ed411f",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xbf869304352df0bafe414ed5bc4e4a92ce60e3b9",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x828a028cbd36ce4613a1f3bbdbc3decfb711efc620de1bf01c60aae35a24d7a2",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xa546c1c6ebf8252f00264de955e0ce72b39dd8d6",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x3b989aba1f0ba457b4c54a90e029a422e45283c4d029ea15686cceef58f6f9d2",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x974e8a6137786a0c0bc60cde88b634053c650d82",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xc177a3c61b4c0d5a3e84d374744fd64ac3731acd13e334519499f25e26f877bf",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xd81e562e3984434e7bb2646d703f87f4183ce78e",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x9f1b4ed93711e3c3d1f1bab6fef9f377e3d1a727cf8dc906d180f90c8678ce95",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x2e68133df5aa819674d6f468d6ad4cbdfdf9c32d",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x6650675cf6d262f5e4b91928861b4b418b0f171906b90747e441494e53798d1c",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xcfe703f3041853db2916558beae8dff0466baff1",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x1f235271f5869797e16a22d3ab119aebe0c292eb9595f34cfd73c581f925961f",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xc526425ab862c9e9975ecdbb904ecf1e0a86ecc0",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x3e00b468a388555bb5e64cc5a9bff2e03066713c423241b753a958799785f320",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x02d5ed40d193364666aaa63d2b5d6d793f7db259",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x40aa4f97e0a8a0bc28510f1e6b31024675161946afd6a4b664854a7757334c7e",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x63ce5b8a5a82fae175ca3668b1e0c2876353f923",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x50fb824262bc8cb0f4a497fc77f77cb9dd00a5ff29251e93b975d1e2718a34c1",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x89f50e5fe69d59a4a88a448ddb05b13bef080e27",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x7bcab9281dd4896a3a77e99bd23bfa3ac7d3fbf1f1c92cd5226eade6c27d823c",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x8273988632413c7dfe5db1edb223e7d710f10ec5",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x710e536842895f4b7b210f4861c7dd2c16cfd242092aee575dacebfed19200de",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x819213336f606d961d9d11870cae2532453689d7",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x8a3e50ed4349dbca0ba7a452d1d15cacb877c19ca4a63330de9f0a4259224874",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xc306d8d05191dc5c2b6cffd836c164453c3d14a4",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x71af917e7c28460b08fcc96207b51263c9181b8f1c65fbbb88627c503b975a4e",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x00ac06a85b81045874b7cf3390007a8ed59a41db",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xe91ad7d459ea6ebdf644f55cab499030fcfee5ff2e0d0ba3f5c071ca340be4a4",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x112c283de21d2d43611aa34e81a90954b2479f38",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xc4f4eef1fba2d65da6e216e168d1341843d5e6af61edbcd0b9ef656e1d40c85a",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xa87c809045ca35f291cac0e8986d722e7a84b13c",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x9c5203c17f76c7eee4f39da72340e9fddc28e95a054a0fec868a4fcf235d94b3",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0xaa83e9c39e38450ac9d959e17d2a072b531248d5",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x5bb8f06783cca1945f994771bc84d5ad36cb6327c7338058301a015626987b70",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x4de86247c9452836d7a421f6225d0b0fe2a337fb",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0xaacec346d0b1646e439950d266ca5f27aa8b844f9658755b42c25d97a5e9cbd1",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x6f1a8f801c79e238d11632acdbefbd4a71acb31d",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x7671ff500c08285d2daff71ef1933309b3423f4ebfe5ce829f4e0fbb0ddf9699",
+        "unused_high24bits_zero": true
+      },
+      {
+        "actual_bitmap_words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "asset": "0x85dc20509933a3787963f9bccca6ec62a3ad0038",
+        "boundary_count": 993,
+        "end1000_present_before_case": true,
+        "first_end": 8,
+        "highest_end": 1000,
+        "mapping_base": "0x2aaaef541c9e997e76ce61ca2e0fc4a693d19032e1558d3bd8ba13daa4198849",
+        "unused_high24bits_zero": true
+      }
+    ],
+    "authenticated_normal_compiler_layout": true,
+    "bitmap_offset": 1,
+    "end_minus_one_bit_indexing": true,
+    "full_state_export_used": false,
+    "full_uint256_round_mapping_retained": true,
+    "mapping_slot": 51,
+    "normal_build": "activation-bitmap-20261202",
+    "verified": true,
+    "words_per_currency": 4
+  },
+  "full20_padded_gas": 11596994,
+  "helper_source_pins": {
+    "frontend_api/activation_trace.py": "3f59bef3da40ea846b407291ac7eb7d5fc3111f36c8e35a747bb8b2f250a21f5",
+    "frontend_api/service.py": "054fe15fd7c1f681691bf887d025895fbc0ca3fc923ef45862207616aa473d3f",
+    "reports/maximum-workload-20261119/tools/verify_contributions.py": "2ba55e174bad8571d37f4e8a31c481fc9612278a5468f39aefc4925523db0cbb",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/execution_price.py": "1d0ff892d43ec450438e7d2a1c2f783e6d9f9aec66f1fe98e3c35f5b09de47e2",
+    "zzz_ops/physical_portfolio.py": "f119b665860cb4aaa9fbebe81aa1f2564906dff8466d1febf96ea4eef46e719b",
+    "zzz_ops/tick_math.py": "5224a360f3fecbc9c1d42094863e74771cee8036a60d8b81647d9e6d45e0c70a"
+  },
+  "holder_claim_transactions_proved": false,
+  "post_actual_physical": {
+    "group": [
+      "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+      "0000000000000000000000000000000000000000000000000000000000000002",
+      "00000000000000000000000000000000000000000000000000000148c3d86f79",
+      "000000000000000000000000000000000000000000000000000188fb4702a82a",
+      "00000000000000000000000000000000000000000000175113372c3795b80000",
+      "00000000000000000000000000000000000000251e64fc74e875b18000000000",
+      "000000000000000000000000000000000000000000000000000000006b11609a",
+      "0000000000000000000000000000000000000000000000000000000000000001"
+    ],
+    "main": {
+      "amounts": [
+        22225810947152612720,
+        18836388772430273889514
+      ],
+      "id": 2,
+      "liquidity": 2752560614845192904798,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a013628010a6800",
+      "ticks": [
+        68200,
+        79400
+      ]
+    },
+    "portfolio_amounts": [
+      45964792824970142883,
+      18836388772430273889514
+    ],
+    "residual": {
+      "amounts": [
+        23738981877817530163,
+        0
+      ],
+      "id": 3,
+      "liquidity": 7342984110329039851803,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a0125c0011b9800",
+      "ticks": [
+        72600,
+        75200
+      ]
+    },
+    "slot0": [
+      2939626978385806034707160153323,
+      72277,
+      0,
+      10020
+    ],
+    "supply": 109563662938461082193430
+  },
+  "pre_actual_physical": {
+    "group": [
+      "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+      "0000000000000000000000000000000000000000000000000000000000000002",
+      "000000000000000000000000000000000000000000000000000001421a428d1e",
+      "0000000000000000000000000000000000000000000000000001160e76686961",
+      "00000000000000000000000000000000000000000000174b1ca8ab05a8c00000",
+      "00000000000000000000000000000000000000251e64fc74e875b18000000000",
+      "000000000000000000000000000000000000000000000000000000006b11609a",
+      "0000000000000000000000000000000000000000000000000000000000000001"
+    ],
+    "main": {
+      "amounts": [
+        22191842640725551648,
+        18807726372802446391046
+      ],
+      "id": 2,
+      "liquidity": 2748360804838179245978,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a013628010a6800",
+      "ticks": [
+        68200,
+        79400
+      ]
+    },
+    "portfolio_amounts": [
+      45930824518543081811,
+      18807726372802446391046
+    ],
+    "residual": {
+      "amounts": [
+        23738981877817530163,
+        0
+      ],
+      "id": 3,
+      "liquidity": 7342984110329039851803,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a0125c0011b9800",
+      "ticks": [
+        72600,
+        75200
+      ]
+    },
+    "slot0": [
+      2939629222337651041448108238367,
+      72277,
+      0,
+      10020
+    ],
+    "supply": 109463024220178680932090
+  },
+  "pre_royalty_workload": {
+    "all65_currencies_verified": true,
+    "currencies": [
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x0000000000000000000000000000000000000000",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x3b425696dc93f70c488edaa0b57ec39831e2789e",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x5ec4174145078c88ab7749cef10a3d34938678b3",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xa93bdecbfe326c2a327ca1c372ec93041fa46982",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xed1a7f92296fd63258949f0a5a9c15e23894d231",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd90e747f4f4eabbabdc98a246fda331b7d39cd15",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x46e54d84575d4c5bc00b0f9f0bfb70a4730cd33a",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x3e09b1bfd245ed2af2189612abaf35ef9fff9238",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x51a6a009610a909d853777976033c740a2f50b1c",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x34f0b1b37f2a73a3524b0d5a0b53f0e171619acb",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xb5673ff8f0f72c03fb64b883c0b4c000573b96b5",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xcf463a8cb85ff5140fceb97550a046ce780b4b04",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x2484da0481fb31232bb2f37225d4bfa899a874ac",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x7048bde73765668def45d404ee41ba8a6526a220",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x235b799d0244c7d0adbf8788e53edeaf8c4c7bf8",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x157bcfa80e680437d061b811221106f5bd3b834c",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd7d65da3340a04031acde4cedbfe025fdd6eab79",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd9ea1b7e62bcecde0e5595f7981727e9a7b21607",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x843c9c8b3912b3b0bbc13b9a3d3c1b028f9a9505",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x1343938d842316d09119c8faef21f5c302a24972",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x38c030d10bf910ee84546e1e269a2c590585bb05",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x590aa2bfa31fce362eab5cabff92340c26706b15",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x486f094803a87cc84dde83a4dec781e57c084815",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xeecf2b4b499835aa8bdfc19a1a5e7c3459b48f7f",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x07dc81c117840989a5ad4ce03deb72d9411f88d8",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xb94fa12314877700f4e9562948de0ebae5fd97dc",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x605433b138da0439d54fa8efbb2069f4185b6bad",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd93047159c4d71fc17fe00d2e9818c61823f4fac",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xdb7185d003e0baeae509eb84c7a313069aa7ce62",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x03604a3f18b4306d93ed2b26603839b2aa6ae6ff",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x255797e0b8b7ac125f53437c97b76dbd6b5b4f90",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xc3e939d24fa393364180a18d20fd43ade857699a",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xacdd5b5a41cc83c9185f04f55ac36c2104915714",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x7691743b0958b0c32f2d8d3ca545482ff45fa7e7",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x31e93edf0dcc4a46838ab139d6b2c4c70c2c1044",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x0ae5886051af3f541b72aea07c3d4261d06f8559",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xda0aa5b253ec29c60ef232efd357eeb036afbe57",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x71933adeb52c60df77cabeb873d6f672b749825a",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xf042579832f1e7d8bc23e93023b1522e55e0b3a2",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x33e0b0eb7eb1b14443c2c92ff6695950a65199d1",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xa654fc3852b60272e34814d1a38c8f6e4e7e1a1a",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xdd35cb68655aaa51ed74c61b3bf5099ffe064c2f",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x3335a296250c2a28b9ac491fe33b990988e0849c",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd8056552f8a6a5c7749162450edd147962052db1",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xbf869304352df0bafe414ed5bc4e4a92ce60e3b9",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xa546c1c6ebf8252f00264de955e0ce72b39dd8d6",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x974e8a6137786a0c0bc60cde88b634053c650d82",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd81e562e3984434e7bb2646d703f87f4183ce78e",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x2e68133df5aa819674d6f468d6ad4cbdfdf9c32d",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xcfe703f3041853db2916558beae8dff0466baff1",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xc526425ab862c9e9975ecdbb904ecf1e0a86ecc0",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x02d5ed40d193364666aaa63d2b5d6d793f7db259",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x63ce5b8a5a82fae175ca3668b1e0c2876353f923",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x89f50e5fe69d59a4a88a448ddb05b13bef080e27",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x8273988632413c7dfe5db1edb223e7d710f10ec5",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x819213336f606d961d9d11870cae2532453689d7",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xc306d8d05191dc5c2b6cffd836c164453c3d14a4",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x00ac06a85b81045874b7cf3390007a8ed59a41db",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x112c283de21d2d43611aa34e81a90954b2479f38",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xa87c809045ca35f291cac0e8986d722e7a84b13c",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xaa83e9c39e38450ac9d959e17d2a072b531248d5",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x4de86247c9452836d7a421f6225d0b0fe2a337fb",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x6f1a8f801c79e238d11632acdbefbd4a71acb31d",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x85dc20509933a3787963f9bccca6ec62a3ad0038",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "entrant_claimable_before": 0,
+        "failing_reader": "0x0000000000000000000000000000000000000000",
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "slow_reader": "0x6eff8d1c7944b792517daba844c0369c843ee290"
+      }
+    ],
+    "eligible_count_all_assets": 1000,
+    "eligible_weight_all_assets": 1500,
+    "fault_count": 0,
+    "growth": true,
+    "opening": false,
+    "read_cap": 50000,
+    "slow_successful_reads": false
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "residual_financial_trace": {
+    "actual_final_sqrtPriceX96": 2939626978385806034707160153323,
+    "before_principal": [
+      23738981877817530163,
+      0
+    ],
+    "final_NAV_residual_liquidity_reads": 1,
+    "final_NAV_residual_principal_reads": 1,
+    "final_principal": [
+      23738981877817530163,
+      0
+    ],
+    "independent_exact_L_tick_sqrt_math": true,
+    "principal_unchanged_assumed": false,
+    "same_pool_swap_and_reference_fixture": true,
+    "same_residual_id": 3,
+    "same_residual_liquidity": 7342984110329039851803,
+    "same_residual_ticks_and_custody": true,
+    "verified": true
+  },
+  "royalty_financial_trace": {
+    "allocations_to_exact_prejoin_cohort": 0,
+    "deferred_currencies": [],
+    "growth_performed_no_royalty_intake": true,
+    "isolated_sync_frames": [],
+    "new_active_common_events": 0,
+    "read_total_gas": 0,
+    "reads": [],
+    "slow_reads_all_above_45k": false,
+    "verified": true
+  },
+  "schema": 1,
+  "sender": "0x000000000000000000000000000000000000b0b1",
+  "verified": true,
+  "whole1000_NFT_claimable_rights_verified_here": false
+}

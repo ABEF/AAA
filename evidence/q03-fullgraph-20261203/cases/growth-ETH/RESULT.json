@@ -1,0 +1,67 @@
+{
+  "actual_receipt_committed": true,
+  "actual_receipt_gas": 9213261,
+  "admitted": true,
+  "cap": 32000000,
+  "case": "growth-ETH",
+  "cold32M_call": {
+    "ok": true,
+    "result": "0x"
+  },
+  "cold32M_estimate": {
+    "ok": true,
+    "result": "0x9376a1"
+  },
+  "cold_anchor_hash": "0xdbcbd4859eed1961dcdf70eda9fad1ff099266352471cc2a6c2a50c51356c24a",
+  "cold_anchor_number": 1513,
+  "confirmed_existing_approval_reused": false,
+  "estimated_gas": 9664161,
+  "exact_amount_source_approval": false,
+  "exact_padded_call": {
+    "ok": true,
+    "result": "0x"
+  },
+  "financial_verification_sha256": "88238b1e1791b2c3bb65224057c7219fe2ffac9b1e6bd4dd4b22f8e4043510b9",
+  "normal_build": "activation-bitmap-20261202",
+  "padded_gas": 11596994,
+  "padding_bps": 2000,
+  "post_anchor": {
+    "baseFeePerGas": "0x8",
+    "blobGasUsed": "0x0",
+    "difficulty": "0x0",
+    "excessBlobGas": "0x0",
+    "extraData": "0x",
+    "gasLimit": "0x1e84800",
+    "gasUsed": "0x8c954d",
+    "hash": "0x53b8e7e7dfc5c33b27f3ec1242cac77ef3656845c6b2e1ba37f3b659947fff07",
+    "logsBloom": "0x0001000021000000010000080080000000000000000008000000800020000000000000000000000000100000100000008000000084001000001008000028010002000000020040000004c00800400000100022420810082001400020020200000000000002102310000000800000080008010000000001440000021000000400002001000120000120000000000000002018000020020000000000000000000012000400000100000408003002000000a000000000000000000201080000008020140402000002014000000010000000000000100000000040000000000038000010000004001000204000000100200004000000200010000000000082000400",
+    "miner": "0x0000000000000000000000000000000000000000",
+    "mixHash": "0x4e53d88e92af07b764c02b6ca0a5127ce7b6bede6fd4b07a26aa218103cdf64f",
+    "nonce": "0x0000000000000000",
+    "number": "0x5ea",
+    "parentBeaconBlockRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "parentHash": "0xdbcbd4859eed1961dcdf70eda9fad1ff099266352471cc2a6c2a50c51356c24a",
+    "receiptsRoot": "0xe9219f33839637ad428781097e3f3473f165e6e528794b5592f0a310f8715ae0",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "size": "0x39f",
+    "stateRoot": "0xb1ee1fc9c638e7f11b53aaf6b5588a8d79d5be000f3e1f43cc3c022b18096176",
+    "timestamp": "0x6b1a003f",
+    "totalDifficulty": "0x0",
+    "transactions": [
+      "0xad0a260cb49d10f80cde1d55a622f0ce02596352a6bee8f09680419aebf3e2d1"
+    ],
+    "transactionsRoot": "0x703f8043ba8ead33bcadf897dd932710c309da479c0fa85dc757d49a1f58d60b",
+    "uncles": [],
+    "withdrawals": [],
+    "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  },
+  "prior_unrelated_ZZZ_allowance": "75716284952929438535",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rights_checked": true,
+  "rights_verification_sha256": "d6196f0b50bfcf07920b826e0ec110cff6526fe4f74f4a9655213982526e8cd3",
+  "schema": 1,
+  "trace_gas_distinct_from_estimate": 9210461,
+  "trace_private_sha256": "6fcb823a58fa0a51c6751f24da7f3acd244a6c77bdcb08d61694951863ed09eb",
+  "transaction_hash": "0xad0a260cb49d10f80cde1d55a622f0ce02596352a6bee8f09680419aebf3e2d1"
+}

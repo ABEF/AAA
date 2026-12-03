@@ -1,9 +1,14 @@
 # Robinhood gas and RPC qualification
 
-The NEW source-current bitmap/payload7 Q03 case estimates25,588,224; full20%
-is30,705,869 within32M. The exact paddedcall and financialtrace pass. This is
-isolated local execution evidence, not Robinhood fees/provider approval; frozen
-F6 failures remain. Budgets/defaults and fee gates are unchanged. [Current scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
+The source-current bitmap/payload7 Q03 real-Access/Registry graph now passes four
+NEW cold ETH/ZZZ opening/growth profiles at1,000 minted NFTs/64 ERC20 royalty
+currencies plus ETH/two LPs. Worst estimate23,018,666 pads to27,622,400 with the
+full20%, leaving4,377,600 below32M. Exact padded calls, traces and included local
+receipts pass; actual receipt gas does not replace estimates. The earlier
+simplified-control bitmap25,588,224/30,705,869 and frozen F6 failures retain their
+different source/fixture scopes. Legacy12M defaults, padding and fee gates are
+unchanged. This is isolated local execution, not Robinhood complete-fee/provider
+approval. [All four measurements and limits](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 
 [Current manual reference-venue measurements](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/manual-reference-swap-fix-20261115/REVIEW.md) use the fixed
 source and actual local CLI/receipts. Worst exact25% padded manual gas16,315,867/24M;

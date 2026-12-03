@@ -1,0 +1,8 @@
+{
+  "explicit_nonzero_caller": "0x000000000000000000000000000000000000a0a0",
+  "first_and_last_currency_balance": 2996,
+  "four_NFT_probe_actual_output_words": 268,
+  "pass": true,
+  "profile_calls_executed": 0,
+  "schema": 1
+}

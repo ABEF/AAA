@@ -183,6 +183,14 @@ records compiler delta and scope limits; this is not independent audit or full C
   199 production Python / 2251 named definitions / 284 lambdas; 61/39/4 and
   1021 ABI rows. Original reader and maximum-F6 evidence remain historical.
 
+  The separate real-control Q03 composition uses genuine normal Access/Registry
+  and their actual children, not the former permission/registry fixtures. Its
+  source-exact39-CREATE proof, four cold profiles and full-population rights
+  scopes belong to [the current review](reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through)
+  and `evidence/q03-fullgraph-20261203`. Fixture-only constructor read/hash probes
+  are not keeper/API changes or adoption. Keep original refusals, raw private
+  captures and source snapshots; never call a partial prefix a maximum gas pass.
+
 - The frozen normal-F6 Solidity baseline is `activation-final-six-20261118`:
   factory payload6/allocation2, accounting7/LP-allocation1, custody5, portfolio2,
   maintenance3, confirmation3, compound4, emergency2, direct Entry3/review2,

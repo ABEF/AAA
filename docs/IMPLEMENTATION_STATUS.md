@@ -2,9 +2,11 @@
 
 Source-current Q03 uses the separate `activation-bitmap-20261202` build and
 explicit payload7. Four-word royalty enrollment keeps exact full-width births
-and all financial guards. The recorded maximum cold case now fits32M/full20%;
-The subsequent source-bound static gate covers604 retained alerts; other
-workloads/provider/fees, independent audit and adoption remain open. [Evidence and scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
+and all financial guards. The original recorded cold blocker and four NEW
+real-Access/Registry ETH/ZZZ opening/growth cases fit32M/full20%; worst real-control
+padded gas is27,622,400. This adds finite full-graph evidence without a production
+code change. The source-bound static gate covers604 retained alerts; other
+workloads/provider/fees, independent audit and adoption remain open. [Evidence and scope](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 
 This page records implemented mechanisms and their technical guides. The sole
 [current project review](../reports/CURRENT_REVIEW.md) owns assessment, finite

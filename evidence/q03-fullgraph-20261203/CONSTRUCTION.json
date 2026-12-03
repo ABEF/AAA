@@ -1,0 +1,20 @@
+{
+  "Registry_native_override": false,
+  "active": 0,
+  "actual_chain_id": 4663,
+  "actual_child_assets_registry": true,
+  "actual_child_entry_registry": true,
+  "actual_normal_Access": true,
+  "actual_normal_Registry": true,
+  "actual_registry_contribution_pool": true,
+  "bootstrap_zero": true,
+  "complete": true,
+  "minted": 0,
+  "normal_build": "activation-bitmap-20261202",
+  "production_approved": false,
+  "production_instances": 39,
+  "public_transactions": 0,
+  "registry_native_identity": true,
+  "schema": 1,
+  "sealed": true
+}

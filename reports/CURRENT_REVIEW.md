@@ -1,6 +1,6 @@
 # Current project review
 
-Reviewed 3 December 2026; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
+Reviewed 3 December 2026; real-control Q03 gas follow-through uses baseline `63bf5415`; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
 This is the current cross-project assessment. [Findings](../docs/AUDIT_FINDINGS.md) owns defects, accepted trust and unresolved limits; [the task ledger](../docs/project-todo.json), [generated Todo](../TODO.md), [qualification sequence](../docs/ROADMAP.md) and [release checklist](../docs/RELEASE_CHECKLIST.md) retain their distinct roles. Technical instructions remain in their owning guides and the [operator manual](../docs/OPERATOR_MANUAL.md).
 
@@ -98,6 +98,95 @@ heartbeat keep their original identities. New bitmap consumers require NEW
 matching runtime/catalogue/checkpoint/configuration review and separate adoption.
 Public signing remains disabled/Anvil-only; no public transaction, deployment or
 seal is authorised or performed. **Production remains NOT APPROVED.**
+
+## Q03 real-contract composition follow-through
+
+This separate isolated follow-through uses baseline `63bf5415` and the same
+admitted `activation-bitmap-20261202` source. No production contract, economic
+right, financial safeguard or gas default changes. The selected contribution
+budget remains32M with the complete20% padding; maintenance remains24M/full25%.
+
+The NEW39-instance construction passes with actual normal Access and Pool
+Registry implementations, their actual Entry/Assets children, all16 bindings,
+fixed native dependencies and a genuine one-time seal clearing bootstrap. An
+independent offline proof checks25 original CREATE traces, all39 exact normal
+creation objects/independently encoded constructor inputs/parents and actual
+returned code. No immutable or metadata bytes are masked. All100 normal compiler
+source bytes match; five deliberately corrupted proof inputs refuse. See
+[the structural receipt](../evidence/q03-fullgraph-20261203/RUNTIME_VERIFICATION.json).
+
+All four NEW cold compositions pass: ETH/ZZZ opening activation after999 genuine
+Entry activations, then ETH/ZZZ growth at1,000 active NFTs, with64 slow ERC20
+royalty currencies plus ETH and two actual LP legs. Each uses a fresh estimate,
+the exact fully padded call and trace, and an included local transaction.
+
+| Exact real-control case | Cold estimate | Full20% padded | Receipt gas used |
+| --- | ---: | ---: | ---: |
+| Opening ZZZ | 23,018,666 | 27,622,400 | 21,563,610 |
+| Opening ETH | 22,483,701 | 26,980,442 | 21,214,925 |
+| Growth ETH | 9,664,161 | 11,596,994 | 9,213,261 |
+| Growth ZZZ | 10,240,574 | 12,288,689 | 9,605,774 |
+
+The worst padded requirement leaves4,377,600gas below32M. These are different
+price/depth/venue fixtures from the earlier simplified-control bitmap case;
+the smaller estimate is not an apples-to-apples optimization gain. ZZZ growth
+does not fit the unchanged legacy12M budget after padding. No financial guard,
+caller floor, entitlement, padding or production default was weakened.
+
+Every case independently checks65,000 royalty claimable views against an
+individual-ticket model and all260 actual enrollment words against admitted
+storage layout. All1,000 owners, shares, membership and rarity rights are checked.
+Each also reads2,000 LP claimable balances and reconciles their totals to actual
+liabilities/backing; individual LP entitlement formulae are not independently
+recomputed by this new checker. Both physical LP values are independently
+calculated from actual ticks, square-root price and liquidity. Main identity,
+range, centre and rebalance clock remain unchanged; residual identity, range,
+liquidity and custody remain unchanged although its token amounts can reprice.
+There are no holder claim/payout transactions in this qualification. Repeated
+checks cover the same1,000 NFTs, not4,000 distinct holders.
+
+The setup also performs one actual guarded geometry-change replacement after
+43,220seconds, producing main plus residual without emergency bypass. Its
+11,364,053 estimate/14,205,067 full25% fits24M. This is setup evidence, not the
+ordinary sampled-trigger/jitter or an entire maintenance-workload qualification.
+Exactly four new profile estimates and four padded traces ran. Four small
+test-helper compiles ran; the production graph and unchanged suites did not.
+
+Controlled VRF/SeaDrop installation, correlated price publications, synthetic
+native dependency constructor state/token balances and outside depth remain
+explicit fixture seams. No total-supply/history, independent reference-market,
+provider, complete Robinhood fee, holder-payment or production qualification is
+implied. Earlier simplified-control results retain their original scope.
+
+The first genuine999-active/hybrid attempt stopped before the first cold profile:
+an omitted scalar-read `from` defaults to zero, matching the test currency's
+disabled fault-reader sentinel. A confirmed exact ZZZ approval already exists;
+no Entry case was submitted or pending. NEW caller-explicit diagnostic helpers
+retain the original failed sources. A separately specified
+[fixture reconstruction](../evidence/q03-fullgraph-20261203/RECOVERY_PLAN.json)
+reused986 included envelopes and two recorded empty-block events, not earlier
+gas-estimate/simulation qualifications. The reconstructed complete account-state
+root, receipt gas/logs, books, both LPs, nonces and confirmed exact approval match
+before the four first-time cases.922 captured timestamps were reused;64 explicitly
+NEW times for proven time-independent calls leave135 header hashes different.
+Original timestamps/header history and physical-host recovery are not claimed.
+No uncertain or public transaction is resent. Original failures, journals and
+capture bytes remain unchanged; no production code or limit was repaired.
+
+The fixture-only metadata guard now collects each of119 actual code hashes on
+every guard using bounded constructor reads, rather than repeatedly downloading
+full code; no live observation or financial result is reused. Scalar diagnostic
+reads name the caller explicitly, and fresh Oracle bounds size each synthetic
+$110 input with actual decimals rather than assuming ZZZ is worth$1. The original
+confirmed exact approval is reused and its proper consumption/cleanup verified.
+
+All100 admitted compiler sources and four build controls remain exact. The owned
+node is stopped with no pending transaction. [Machine evidence and original
+refusals](../evidence/q03-fullgraph-20261203/INDEX.json) retain source identities,
+private capture hashes and exact proof scopes. Broader input/order/fault/lifetime,
+smart-wallet, actual provider/complete fees, independent depth, pool selection,
+matching consumer adoption and independent audit remain open. **Production is
+NOT APPROVED.** No site, service, signer, existing chain or paused monitor changed.
 
 ## Refreshed bitmap static analysis
 

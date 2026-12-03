@@ -1,0 +1,24 @@
+{
+  "old_failed_source_snapshots_unchanged": true,
+  "original_path_semantics": "Executed in the original private cache layout; snapshots are evidence, not installed operating CLIs.",
+  "private_reconstruction_plan_sha256": "ab41ea5f6f9668d493f1071c24fe6fefcbbd75fd7838c2718b532fbeaf891972",
+  "raw_transaction_recovery_plan_kept_private": true,
+  "schema": 1,
+  "sources": [
+    {
+      "original_path": "cache-q03-fullgraph-20261203/run_reconstruction.py",
+      "published_snapshot": "verification/fixture/run_reconstruction.py",
+      "sha256": "ed5651f8ce223629a382b896e75355a2d56ac7253a4d8a3d2e31c055b8b63fed"
+    },
+    {
+      "original_path": "cache-q03-fullgraph-20261203/gas_financial_v2.py",
+      "published_snapshot": "verification/fixture/gas_financial_v2.py",
+      "sha256": "5e293cfed8c88f57b7c7b89fd697cb19eeb024ad0a00924298b3e3d013c3ffc8"
+    },
+    {
+      "original_path": "cache-q03-fullgraph-20261203/case_runner_v2.py",
+      "published_snapshot": "verification/fixture/case_runner_v2.py",
+      "sha256": "7b8b8ff2390df61df3fbbfa10df7b229a78465e6cb5964807d316e73c1ab6a43"
+    }
+  ]
+}

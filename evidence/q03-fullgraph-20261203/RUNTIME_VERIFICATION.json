@@ -1,0 +1,789 @@
+{
+  "actual_successful_CREATE_output_matches_recorded_eth_getCode": true,
+  "all100_current_compiler_sources_match": true,
+  "build_profile": "activation-bitmap-20261202",
+  "complete": true,
+  "direct_deployed_template_immutable_comparison_claimed": false,
+  "immutable_or_metadata_bytes_masked": 0,
+  "inert_carrier_runtime_exact_from_normal_payload7": true,
+  "instance_count": 39,
+  "internal_create_count": 14,
+  "negative_controls": {
+    "all_refused": true,
+    "controls": [
+      {
+        "control": "one_executable_opcode_byte_changed",
+        "known_cause": "all_actual_runtime_bytes",
+        "refused": true
+      },
+      {
+        "control": "wrong_controller_constructor_word",
+        "known_cause": "exact_normal_creation_and_arguments",
+        "refused": true
+      },
+      {
+        "control": "one_required_child_missing",
+        "known_cause": "all39_instances_required",
+        "refused": true
+      },
+      {
+        "control": "production_access_replaced_by_fixture_runtime_template",
+        "known_cause": "all_actual_runtime_bytes",
+        "refused": true
+      },
+      {
+        "control": "production_pools_replaced_by_fixture_runtime_template",
+        "known_cause": "all_actual_runtime_bytes",
+        "refused": true
+      }
+    ],
+    "fixture_artifacts": [
+      {
+        "fixture_artifact_sha256": "6f30bcd1da97c749681b27a0604698b31313b6559a3d149744f45df12d493c9b",
+        "role": "access"
+      },
+      {
+        "fixture_artifact_sha256": "a6df01adc7748b54c7c620901e9d1048672cf7139463ad74de9e10eef3f7aed5",
+        "role": "pools"
+      }
+    ],
+    "scope": "Saved-input corruption and fixture-runtime-template substitutions only; no extra transactions, gas checks or actual malicious deployment.",
+    "unique_control_cases": 5
+  },
+  "normal_bundle_sha256": {
+    "START.json": "8f94c7e1fbc99d666e060c0c440067bc1de6d8fff0448c32783637b9fedb4173",
+    "compiler-input.json.gz": "5937ca7e8b735d983ee70af06676675536ce6be016437af30a7459707a105189",
+    "compiler-output.json.gz": "7c2da047f9dd67cd9aaa08439b46062412cba2e283a2b51f47d2b6facefc1ebf",
+    "normal-size-evidence.json": "a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69"
+  },
+  "normal_compiler_input_sha256": "3f749780be7db0bfd0e3828d3a8761f423220a94087ef05a21051c3f3bee04e1",
+  "normal_compiler_output_sha256": "4f138f57851613554eda09521fca80d2e8b34cec6c77d01185b27eed67f4f2a4",
+  "normal_constructor_executes_immutable_initialization": true,
+  "normal_creation_and_independently_encoded_arguments_exact": true,
+  "private_input_sha256": "dea41afb9571c2a28bb75e25e1ca227f228e1d3d6d96eef1a6e5739fc304aa8c",
+  "production_approved": false,
+  "proof": {
+    "actual_eth_getCode_replies": 39,
+    "original_trace_count": 25,
+    "trace_and_receipt_pins": {
+      "01-create-access-trace.json.gz": {
+        "gzip_sha256": "7a0e042b05bb3d1c05bf2e00de6844f9bd929c401d32fa265a7442761d6718ff",
+        "receipt_sha256": "c9e577d8b3e3bb34c01d88db4b0d19b40cfb94c1ae9bfd2d4a02fddf92be649f",
+        "sha256": "4a9c460f457cb981c03e580a2c685f8cddcdb5603ab329e08f37fb2ad6004a42"
+      },
+      "02-create-protocol_policy-trace.json.gz": {
+        "gzip_sha256": "982956dacbc11cadf4724b15605acc02fde542eead2f5c844d40d454ca42cbf2",
+        "receipt_sha256": "c80a981e3e2d6024982d70fedf43c394430c782e70ad01749fbcd050d878c6b4",
+        "sha256": "67f40c771a1fffed4dce53e36a6cace036ec4c7f112d959f228b62618ae6a126"
+      },
+      "04-create-migration_budget-trace.json.gz": {
+        "gzip_sha256": "d31e783a77211ba821fb6739daa16bec695bd6c6dffb7c8e5129ef7f33ab6305",
+        "receipt_sha256": "5f705c2cd4cd4105a382c61ee7e2b0916cdf97353b7d872c9fbcf8e927f0b0fa",
+        "sha256": "9405c2922e564a61b9410c3379ad05025b2be7c1944dfd040c71117bab5a451c"
+      },
+      "05-create-metadata_renderer-trace.json.gz": {
+        "gzip_sha256": "3a3baee1ef08f954bd9a5711e992f7e3c5d454ef32cc1f9047e7d5551fd3da7e",
+        "receipt_sha256": "9db9efff76a860d5f3915450752fc11d97dbf80632843822970eceafa84e48c4",
+        "sha256": "ce9d4f669decc97e922643a046347c57b14299e9203606e063ad50782d983bb8"
+      },
+      "06-create-portfolio_policy-trace.json.gz": {
+        "gzip_sha256": "71cf21073f1158879f426a9f4175f03dc1460641afdd41686a2c61d86166248c",
+        "receipt_sha256": "23c332f60d01a6ca6df3eef9660fde51577e9ada9b0c9b88239db176d4b7b327",
+        "sha256": "38a5ee3b9c2a586ddd4df718740e733b382c0104deb9ad29760240fd9c45be64"
+      },
+      "07-create-rebalance_confirmation-trace.json.gz": {
+        "gzip_sha256": "39437a3366e612d84dd9a70a2b3b1eb44ddbc132bb3c2888a5ba45328eeeb7d7",
+        "receipt_sha256": "370e353c4adb8804c7c3aa93d8979e9820808073eb9cba83d36a26297f1c5ba6",
+        "sha256": "2241d3e156f78ac6f26a59cb41e1c3ee66a3714afad61e6d33b754530dfd8cc0"
+      },
+      "08-create-balancing_router-trace.json.gz": {
+        "gzip_sha256": "e45c0ca0dc18394b094a1c691ab9f0c5c8dca9124ecc77fc502d4b2228047456",
+        "receipt_sha256": "fe856775fce98502552987310058270e4b0345b85896b861066726cdf886730e",
+        "sha256": "a0e5ac3142ae1f5704816d28bb9edf3748cb012aaf8531a2a6f42fd4a90028ea"
+      },
+      "09-create-oracle-trace.json.gz": {
+        "gzip_sha256": "131ab115574dc6bf7dc694555933d87fd23f639cb4300c57598e563a7a1f0033",
+        "receipt_sha256": "052140067fe16be78e164ca8d7e847ce826e31cf234d035d1b7ba40a4f8206b5",
+        "sha256": "9ea7b7d99f407da4b5a2740a2d04ed0fb75814e43dec442c20a0fd574437d721"
+      },
+      "11-create-liquidity-trace.json.gz": {
+        "gzip_sha256": "7a2046643bf2cba00f94ebb78f56b571aa846d0df89f920134e23f3a51110dcb",
+        "receipt_sha256": "231f174dd2c6c01a74f94d16680a211e955f6c983d63540df62482ca964bda48",
+        "sha256": "96c18c7e058855df08d278a095b7177bce4454b37c6868a0ed352d0fcf9fdbd2"
+      },
+      "13-create-pools-trace.json.gz": {
+        "gzip_sha256": "5704e8aea606be2dd0d6417693c51f6fe8aa52c71d9c6891fa157bd991f15137",
+        "receipt_sha256": "191a881822d892cabad9e187b5f853f67b43375f0f62b3c014bfa8f509882019",
+        "sha256": "1a19fc6c077182a7fdd1a4324d5df079232d8711c399ff584082763398090111"
+      },
+      "15-create-strategy-trace.json.gz": {
+        "gzip_sha256": "79308a20a0a8f75c639ebd81bcf4520a113f23951d4e2d0ee6862d18266e7055",
+        "receipt_sha256": "a754fc17c2dd4a80d2878891de99e609e454f3aba6f7c93e86e163ba9b0ee095",
+        "sha256": "53db3aefdbc99576ed0159986adb930b659d8ab37d0b30e7f88e19679e383ae1"
+      },
+      "17-create-vault-trace.json.gz": {
+        "gzip_sha256": "a94186182914f2832cd1bc54eb84250730fa6f9bfeb8e6a23710d39861b1b269",
+        "receipt_sha256": "18a414e7ffc5994727c1af1ab666f2821f0df8a2fea97b99292b0ee0bffd44eb",
+        "sha256": "4c39e69ab25090b1d72edd0c798263893e0e7a67349e1b8b23c8cdc324e37e36"
+      },
+      "19-create-rewards-trace.json.gz": {
+        "gzip_sha256": "5d65ee19064db6d83983f89c8826afbc0e343d2800a53cdd9be6c153ad0f99ea",
+        "receipt_sha256": "f5a07bb7fbfd16d397c3d628152f9c0f01cbdf2ced3d182116ce7e14c92141ae",
+        "sha256": "638ab2ec44e6e18218c94060910eb3e91c8d361ddb4e9d8a9b2d5928f8b87ac6"
+      },
+      "21-create-fees-trace.json.gz": {
+        "gzip_sha256": "35bf2490de243c691fa0c7bc9680404e6cea2576f113c8e659afa13876456716",
+        "receipt_sha256": "050b957c99f7752b32f8ebff2952c7d60970dc775c5e25fe880a63fa0d29f1f8",
+        "sha256": "82ec74fad3fd993ce0b2483df579ecdd7d24680e53afa398fbede2adf75a1c61"
+      },
+      "23-create-membership-trace.json.gz": {
+        "gzip_sha256": "82c6a37c2f89c3c017f025b6c353208b034677a1015ff04d1ac1e334e3620b5d",
+        "receipt_sha256": "d7622114f7b65d67a2f657145d5e94ad797b44707f79c99d07f5df03f4cfe06e",
+        "sha256": "74f42db1726616d4a11c29b93efbee27e0956276e9ae4fee0c8a888d955ebcc4"
+      },
+      "25-create-migration-trace.json.gz": {
+        "gzip_sha256": "93bef51dbf44ea732d4d3de664b139d4ed7f4caa55ac960f22d5bb08236c708b",
+        "receipt_sha256": "b81717550118c4badbb2e02eb4cf5598a6373114415613ec7d7f55d3e8d3706f",
+        "sha256": "d97467a941d94d18d0018e1af0614416d870edd494c74b8fcb9de45ab6045860"
+      },
+      "27-create-compounder-trace.json.gz": {
+        "gzip_sha256": "6e1e1fd6636c7a9d810516453b89e58d1efc6f486374b2b9f66b0b83969cdf3f",
+        "receipt_sha256": "856ac527eaf0f139e65b30f67d1a019553552fce07283c12a92d7f5d514ed706",
+        "sha256": "6a698698f9c663578d28189f6bab60d0faef10516c93d4cb02298f6ecefee45c"
+      },
+      "29-create-buyback-trace.json.gz": {
+        "gzip_sha256": "b8b874891a384ecd1165c7417e45741a03d45d7c103f5d60d243e644ed0dcbf5",
+        "receipt_sha256": "363cd10af4ee8e85a7e39dd462e4fbdb77ad50c973908614f5a3566bc6c39362",
+        "sha256": "5380a9fd5c7e9480c3004d81c215916f01e8d6134bfc112ef2d61704ebe18e1b"
+      },
+      "31-create-nft-trace.json.gz": {
+        "gzip_sha256": "077c594c51e49f7d8ad6bcb1c6d602513984bf360139fe019966375c30f1fd2d",
+        "receipt_sha256": "c1c02147ecec84104084fedd1fc8a837c91ff3152fdd2bbe32ddd6e240c86519",
+        "sha256": "849bdfac5e0af433eba9b339962243d1480e88ac53148cd777bca10f91e98e71"
+      },
+      "33-create-nft_canonical-trace.json.gz": {
+        "gzip_sha256": "82a98b97236ac37895ae4de91e7c57be88018842155f4752dfed738b28fb00c2",
+        "receipt_sha256": "109c279212e7d268ead4084d7176bba37d5e9469c75adb2e93979d04289576de",
+        "sha256": "a3a64bc276f80249ddee0335afd33dbc25d772df9107fdbc89cc95d1154301f9"
+      },
+      "35-create-vault_canonical-trace.json.gz": {
+        "gzip_sha256": "63857065cbe1fd70256b24ee10d9616510d938a0cb301b9e599fe3d3d95b1fea",
+        "receipt_sha256": "a9ec5ff49112564e7326a57ad6270e4c4e1a85cb2ee9038aea44e16412544754",
+        "sha256": "c6e263b74e2f68004d5575e49481a8810eca93ea57a07d7d3bfb370c05745772"
+      },
+      "37-create-fees_canonical-trace.json.gz": {
+        "gzip_sha256": "1f17be942ab6d016bf64c6b41a2c93cbac25375cb8435c3f63e77aebe0f3ebfa",
+        "receipt_sha256": "ed9ef37ec5251e3446dc171adab6836ebafb36de08e22b60dbe311a0e37e2bbd",
+        "sha256": "7b9477fda96cae63a6522d54a544646a5f40829ff261b6a08da39ec0225b8f83"
+      },
+      "39-create-canonical-trace.json.gz": {
+        "gzip_sha256": "55613c874189e271c6669fa83d4eb0307f11489951d226076536a48bc5d0344b",
+        "receipt_sha256": "c1e3b85b6f358c9267e8e338289a0adf13e4412b972f01a56543ffa6fc0f0425",
+        "sha256": "972549c475e5e0cd43f7debcae4ce2ac777ed350983a7ffb4c23e84bc39a5cbf"
+      },
+      "41-create-lp_converter-trace.json.gz": {
+        "gzip_sha256": "30890df6d8b827524e7535734d60bc0154fc4eec0d98a8d7b4201fae88a51f33",
+        "receipt_sha256": "5944fae150dd6dcdec747d5302983e8e3c1f3b1072323e457b2755917f6be592",
+        "sha256": "4f3d9776dea7791bd04709d8c088c905ef871b9405c04524d9fffec19170de1a"
+      },
+      "42-create-seadrop_mint-trace.json.gz": {
+        "gzip_sha256": "6520bf52614327b630dfec10b3a82d982f5ba3c1e42a4684d36bdf4cdde18d35",
+        "receipt_sha256": "434b68c12384c136d63a633f6203137f5fc90372d2f3216cfc403b84d9a69996",
+        "sha256": "010df0f8480ad43f6f7cd35b9c8d88e0b93a7728baa545b9491fc9e9a53a0ac3"
+      }
+    },
+    "verified_instances": [
+      {
+        "actual_create_trace_sha256": "4a9c460f457cb981c03e580a2c685f8cddcdb5603ab329e08f37fb2ad6004a42",
+        "actual_runtime_bytes": 10854,
+        "actual_runtime_keccak256": "0xeb9dae617e7d2f886742b473cbcb00c040658b67b5cc9026fbc908fc233a5965",
+        "actual_runtime_sha256": "03a02fdd7a7818be558202879627be1b09ecaa2a4612d9258aab4d8b445326ab",
+        "constructor_arguments_sha256": "275573b81168bbad56a0d65f6274cb431c9cf91670314ae4c354fece9698151b",
+        "contract": "ZZZAccessController",
+        "creation_object_sha256": "5401906da982367701060541847d48912293c78ffd325ea72b6680731a9eb6d2",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 48500,
+        "full_initcode_sha256": "4b3338fcfb3a4d06a8bf6cb8b589e4e41f67f4bb1d2149c058d8fb8f3c7dce11",
+        "role": "access",
+        "source": "src/ZZZAccessController.sol"
+      },
+      {
+        "actual_create_trace_sha256": "67f40c771a1fffed4dce53e36a6cace036ec4c7f112d959f228b62618ae6a126",
+        "actual_runtime_bytes": 15228,
+        "actual_runtime_keccak256": "0xb63da654df2b1bb0da41de050801e0cda9b603b6674a9bfc2fb30705970562a0",
+        "actual_runtime_sha256": "736e1153002eae2ac299879cd63c875be228de007014a3f4c6888fe707b17425",
+        "constructor_arguments_sha256": "add12c0625a80f8059832ce94b72754e532aeaf14251352b69f5d853e876dcf9",
+        "contract": "ZZZProtocolPolicy",
+        "creation_object_sha256": "7d35c59257da7f506fbbefb23504759fe8270d292e0c6a633451e455cb8f2805",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 18372,
+        "full_initcode_sha256": "ca95cf11ad015ffd64988dfe10e6218ae8f17d7020908d8c454cdc520ad8e19f",
+        "role": "protocol_policy",
+        "source": "src/ZZZProtocolPolicy.sol"
+      },
+      {
+        "actual_create_trace_sha256": "9405c2922e564a61b9410c3379ad05025b2be7c1944dfd040c71117bab5a451c",
+        "actual_runtime_bytes": 24507,
+        "actual_runtime_keccak256": "0xbd2dce9a43ca62de7e0b2581b154a371e8112faec11f3979d7753ed09bbf8711",
+        "actual_runtime_sha256": "57d1363d97d33f7ba275baaa5f3431fcb2248864164073d737159d445efa2022",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZMigrationBudget",
+        "creation_object_sha256": "3ff79225da28f9b69081c6031bc64a3bd6f5d6e5d6849ba41942f89313d5d92a",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 25343,
+        "full_initcode_sha256": "c251c4c69ebd5e017d46fbf7c5383e6b59bbedc3b645b59390ba7d84870b1e25",
+        "role": "migration_budget",
+        "source": "src/ZZZMigrationBudget.sol"
+      },
+      {
+        "actual_create_trace_sha256": "ce9d4f669decc97e922643a046347c57b14299e9203606e063ad50782d983bb8",
+        "actual_runtime_bytes": 24119,
+        "actual_runtime_keccak256": "0x5420aea17c40c5f7b65da7b9c9c9e9869b1cd3d7686a146d6bb2f8ab71c99a4a",
+        "actual_runtime_sha256": "e95c515338e26f49d3bab8492626c45ba826ad662445265d18d98068d55d1a81",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZNFTMetadata",
+        "creation_object_sha256": "aea925b63c9fa7e863fd297cab3da3574e13b6dd12021408decdd0e190181769",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 24510,
+        "full_initcode_sha256": "9c2bebf46f6fd3eb4b986f81238eb2f1a20b9d8a336271070910dbdef012d4ed",
+        "role": "metadata_renderer",
+        "source": "src/ZZZNFTMetadata.sol"
+      },
+      {
+        "actual_create_trace_sha256": "38a5ee3b9c2a586ddd4df718740e733b382c0104deb9ad29760240fd9c45be64",
+        "actual_runtime_bytes": 19315,
+        "actual_runtime_keccak256": "0x2538647453135fae1d343d80b490a4c3fb271324d56e4d317da637ff9abb5314",
+        "actual_runtime_sha256": "3d3f91a86fc7bccb41b1362215349930a568bcfa24b0b44fa2e171b28d88dba5",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZPortfolioPolicy",
+        "creation_object_sha256": "72ab8af24b2b6fff44b96fce05e3299802af55057f2ba8885ff56aadbfedd1d1",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 19880,
+        "full_initcode_sha256": "3123f6ad40e660e741fee2bb9c8fdddbf11593317cbb0551909e891b5287169e",
+        "role": "portfolio_policy",
+        "source": "src/ZZZPortfolioPolicy.sol"
+      },
+      {
+        "actual_create_trace_sha256": "2241d3e156f78ac6f26a59cb41e1c3ee66a3714afad61e6d33b754530dfd8cc0",
+        "actual_runtime_bytes": 14517,
+        "actual_runtime_keccak256": "0x3016b2ab532cc361205db1ffae7ee891e7b0d92b6f176b5266eded396c40491e",
+        "actual_runtime_sha256": "5e83bf0490a4fbff04b87fa711ce08ec0868d7661cb83e5351f9d504d37f935d",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZRebalanceConfirmation",
+        "creation_object_sha256": "221f349fab683ed39b6117cc348a47ace5838c454db4e6dc461d43240fed0851",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 15267,
+        "full_initcode_sha256": "641281eb3b2e7391e1fff90d97d4e51fd88669e5d65d9212ba1ccd34c01a7f78",
+        "role": "rebalance_confirmation",
+        "source": "src/ZZZRebalanceConfirmation.sol"
+      },
+      {
+        "actual_create_trace_sha256": "a0e5ac3142ae1f5704816d28bb9edf3748cb012aaf8531a2a6f42fd4a90028ea",
+        "actual_runtime_bytes": 22479,
+        "actual_runtime_keccak256": "0x77d8d33051a77f8bd2d3819c746ff27973176f2c016b6d431e33d752e2ef76be",
+        "actual_runtime_sha256": "a003efab7017e6b56e2bf4fb4c98b4eb574279ad844ebae0f8ec545d2498af97",
+        "constructor_arguments_sha256": "e4f9941e7f77a06afff05c8d0ef0c0840e5e84cb27dbf2b1cfbc257f690a1cf7",
+        "contract": "ZZZLPBalancer",
+        "creation_object_sha256": "a652d01391c7f3123e8dce2b79e8cf5f37770686a72361b9df823f89862ed715",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 45421,
+        "full_initcode_sha256": "fff462d907dec380442aef5f1b7425c6002adbe1f0f4ee891826bc48ff8f4885",
+        "role": "balancing_router",
+        "source": "src/ZZZLPBalancer.sol"
+      },
+      {
+        "actual_create_trace_sha256": "9ea7b7d99f407da4b5a2740a2d04ed0fb75814e43dec442c20a0fd574437d721",
+        "actual_runtime_bytes": 23406,
+        "actual_runtime_keccak256": "0xe36d16ea038cf200d81dfe2e9ac1f50e76c82a3a057243605b1a317164119cca",
+        "actual_runtime_sha256": "2d5c578cfc66ba0cbf57771aefbcd67365395e96bb569209ee2602bf6b15170d",
+        "constructor_arguments_sha256": "3174eca02645894f40ae51d0abeb857a97010eda440aa9cea3c188ba3f6be212",
+        "contract": "ZZZOracle",
+        "creation_object_sha256": "06fb547eed099fe226824d6d4097d8dda7272fffa7975b3516cb0f5df374decb",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 47710,
+        "full_initcode_sha256": "0643b48f23ef8f496566baae43e32e427df65a11bf34f0965f0a280da135aa72",
+        "role": "oracle",
+        "source": "src/ZZZOracle.sol"
+      },
+      {
+        "actual_create_trace_sha256": "96c18c7e058855df08d278a095b7177bce4454b37c6868a0ed352d0fcf9fdbd2",
+        "actual_runtime_bytes": 24459,
+        "actual_runtime_keccak256": "0x875348c9c8ba7857c4df7e97c9bf5de9cfefad43f37e47613289760cefa43f4e",
+        "actual_runtime_sha256": "d72751cd0d2cc01689a7f1d7a895a18f70b7e4f53fae8a1922a05752714fc2bc",
+        "constructor_arguments_sha256": "2d69e5b50b1c953f18a4b2c5d4fa73f0b23c286f459451ae6f69361bc0eeaaf4",
+        "contract": "ZZZLiquidityManager",
+        "creation_object_sha256": "42dfe10e0a96c235d9b501a07c34afd475c5ad369aecfca6498fd4bef60bda2f",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 48338,
+        "full_initcode_sha256": "05af10ec45c3a252368ae22239bf4137e6a771e9f04ecd2d7cf4484e84a79967",
+        "role": "liquidity",
+        "source": "src/ZZZLiquidityManager.sol"
+      },
+      {
+        "actual_create_trace_sha256": "1a19fc6c077182a7fdd1a4324d5df079232d8711c399ff584082763398090111",
+        "actual_runtime_bytes": 10719,
+        "actual_runtime_keccak256": "0xa9ea3d581f8f9eb5dd4ae5b7aae538f7b9f28581e8f44ad98c27d3b5802e5c67",
+        "actual_runtime_sha256": "ba78df22e776524b2c344d586e9883f0d7e75fa2439f714985bf8de70666958c",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZPoolRegistry",
+        "creation_object_sha256": "7c753e251983fffbd895b71881b6b359f638565fbf3a267140a09072d04c2fc6",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 22504,
+        "full_initcode_sha256": "30a0845d30e164fd9a547be9bebb63e0e8d25543f6d2a48ef79098ce53919830",
+        "role": "pools",
+        "source": "src/ZZZPoolRegistry.sol"
+      },
+      {
+        "actual_create_trace_sha256": "53db3aefdbc99576ed0159986adb930b659d8ab37d0b30e7f88e19679e383ae1",
+        "actual_runtime_bytes": 23923,
+        "actual_runtime_keccak256": "0x425a1cfc358d4251c75a433833c4e31e9594b482da7c00f75e75492f18a7cb60",
+        "actual_runtime_sha256": "57342acd6f629051ee9afd27e98d00befe8ffdb418ea25d67f9ff2632481b7a9",
+        "constructor_arguments_sha256": "14aae8a933a2aadddd73c35edd11dd60c2ed32112a15aabfa9b9b1d6acb104fa",
+        "contract": "ZZZStrategy",
+        "creation_object_sha256": "989a26a114a170652311fae1ccc69d03c8325bce8705325f3f8b26b507cdf8d4",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 25496,
+        "full_initcode_sha256": "06cc4881ccd0000a3432a07ac40818ceef7c5829699c735b18f4d8abeadcd8d0",
+        "role": "strategy",
+        "source": "src/ZZZStrategy.sol"
+      },
+      {
+        "actual_create_trace_sha256": "4c39e69ab25090b1d72edd0c798263893e0e7a67349e1b8b23c8cdc324e37e36",
+        "actual_runtime_bytes": 24544,
+        "actual_runtime_keccak256": "0xad69abbb0d6b705ec015320fe1c89f9c87d61efb71afa863923c8a20c48d63f8",
+        "actual_runtime_sha256": "866b308b37612f774893a9a403d9cf7b765602831d2d53d63e6ea51a9facc73d",
+        "constructor_arguments_sha256": "f1b0bc8ce76def4e64b282f3031d6cdbfd7990ada9d7a198bd802734ccf72e43",
+        "contract": "ZZZVault",
+        "creation_object_sha256": "cd4b471786ef92dc58b34e824aa8cf1514dfd598ad5f5a01a4b45085061787f8",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 26083,
+        "full_initcode_sha256": "a02b904cdbd61b4eac602b8ac1ddec4718815260f0084d9a3e98139f8c5c6e52",
+        "role": "vault",
+        "source": "src/ZZZVault.sol"
+      },
+      {
+        "actual_create_trace_sha256": "638ab2ec44e6e18218c94060910eb3e91c8d361ddb4e9d8a9b2d5928f8b87ac6",
+        "actual_runtime_bytes": 23983,
+        "actual_runtime_keccak256": "0xf1d730682e1393bae78684e07e05a1f6b06a2ec326531bf4d150c8632046b783",
+        "actual_runtime_sha256": "fed494d887611d8aca83e300e6df27f9169d305cf551405603113a725688a7f9",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZRewards",
+        "creation_object_sha256": "ca5a6e1cfb20712baf4d59806ecd78d49fed746b8a304d37c8c4fc7f94d3c7d0",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 44500,
+        "full_initcode_sha256": "45a55d2a6e4879ab78e467293c4b41688ae7c1e63a610e7fd17ced650f2a56da",
+        "role": "rewards",
+        "source": "src/ZZZRewards.sol"
+      },
+      {
+        "actual_create_trace_sha256": "82ec74fad3fd993ce0b2483df579ecdd7d24680e53afa398fbede2adf75a1c61",
+        "actual_runtime_bytes": 9702,
+        "actual_runtime_keccak256": "0x848b8fbeba0bcceb49de3f7ea9c06c7145bc1e6d71cb26ec5533fc67d47f0a23",
+        "actual_runtime_sha256": "98a0dc073b3c8c41c5da366a100485e755c8eeb8416eb360285528eb8b20679c",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZFeeController",
+        "creation_object_sha256": "6579b5565b3d96f0b3859460873afc5e31536acae3a830bc7c5f0f9d65bf2239",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 10211,
+        "full_initcode_sha256": "f1d25015ccaafcd3943688dbce5c2886729da35fbc9a2ca728d26195137aed97",
+        "role": "fees",
+        "source": "src/ZZZFeeController.sol"
+      },
+      {
+        "actual_create_trace_sha256": "74f42db1726616d4a11c29b93efbee27e0956276e9ae4fee0c8a888d955ebcc4",
+        "actual_runtime_bytes": 6565,
+        "actual_runtime_keccak256": "0x878d3b99c763dc5336e7f61879ca4f3d4cfb8ebcfd158dd2c68fca93929a2f82",
+        "actual_runtime_sha256": "4144e2d91010259fcd598f5df6f2935f5b5f32ebe21a76d90b4e9cacd4a9fb28",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZMembership",
+        "creation_object_sha256": "2f535e7f2aff80666225c534ae6915db32475570e8129ed0caf7dfe1a48c818d",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 7039,
+        "full_initcode_sha256": "ff5fa4bd5cd56509f9164deb1f9c8956ed341df94a7a14c6fd090ae1a9cc1900",
+        "role": "membership",
+        "source": "src/ZZZMembership.sol"
+      },
+      {
+        "actual_create_trace_sha256": "d97467a941d94d18d0018e1af0614416d870edd494c74b8fcb9de45ab6045860",
+        "actual_runtime_bytes": 24005,
+        "actual_runtime_keccak256": "0x372f618bf19fc74f50b6bd1f8ef2cb5d60b02c35918c7a9ec67ed0adb0bcc5de",
+        "actual_runtime_sha256": "39ac3a8b647e24f96be71492dc0b06fa31800add10cad38db6104bafcb1b2264",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZMigration",
+        "creation_object_sha256": "60ed8d986ff8fdcd65ed0265c7af728332b89f723d98bea68b2bfaa54fb5cd9d",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 44366,
+        "full_initcode_sha256": "06cefa74d34e00313a8664f616f5e14d83fa8ea0669c217a6b652e89ada937a4",
+        "role": "migration",
+        "source": "src/ZZZMigration.sol"
+      },
+      {
+        "actual_create_trace_sha256": "6a698698f9c663578d28189f6bab60d0faef10516c93d4cb02298f6ecefee45c",
+        "actual_runtime_bytes": 2206,
+        "actual_runtime_keccak256": "0x67c3fefd704a210fc942bf028877b7ee5d6d9842f32bff168f234e2d40051cc2",
+        "actual_runtime_sha256": "e6382038c1f187255a6a4642ebdd8fa011234926b1101bbe9883342250b75b34",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZCompounder",
+        "creation_object_sha256": "cb726e394de0c9eb88345dead5c487988d6f6817af09625da80ced7e0770ce14",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 2637,
+        "full_initcode_sha256": "79c41560bffa843c439a6dbbc079f16b1431d37d42c742c0efc93dfd8be4c203",
+        "role": "compounder",
+        "source": "src/ZZZCompounder.sol"
+      },
+      {
+        "actual_create_trace_sha256": "5380a9fd5c7e9480c3004d81c215916f01e8d6134bfc112ef2d61704ebe18e1b",
+        "actual_runtime_bytes": 7877,
+        "actual_runtime_keccak256": "0xd9a1ccf34b2a021ac1ba5057267c3335a5c34b07c3ba7c7bb965da5336aff7ec",
+        "actual_runtime_sha256": "87741ebedf3fc94af0ad7a3dd43ac75acc4956419c70d5740427616f9725eabc",
+        "constructor_arguments_sha256": "7a7695b70fff68192133265c4a949e53514ab2ad77af5dfcc3eba56c582e0f2b",
+        "contract": "ZZZBuyback",
+        "creation_object_sha256": "f2e6e0649d238d55bf87f83c3671901d81c49769815bce468bbcf770c3948b7c",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 8722,
+        "full_initcode_sha256": "a96c353d95732b9c816e2d5767a31882004dead3af0a91b6629a3c10702931b3",
+        "role": "buyback",
+        "source": "src/ZZZBuyback.sol"
+      },
+      {
+        "actual_create_trace_sha256": "849bdfac5e0af433eba9b339962243d1480e88ac53148cd777bca10f91e98e71",
+        "actual_runtime_bytes": 24234,
+        "actual_runtime_keccak256": "0xf11f4ae98d2e2d1371a1ed7b0a42689ce762d8eb87aa2e43e99a8a24abf6cdd2",
+        "actual_runtime_sha256": "3a1604eb07a433a4b90923f30cf032f7c74cd776478f4ae87319501e53e2a784",
+        "constructor_arguments_sha256": "bd17a80a4460f4b526e4b8762840d3fafa8100795fec1eaf198475dff2444ef9",
+        "contract": "ZZZNFT",
+        "creation_object_sha256": "95666be41f7c7f34c3e8a3118aadd9efbe54e6d4c85d9a0c01a78bf9f72902ff",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 31116,
+        "full_initcode_sha256": "20e64c98edd725a0abe4e78f8de176ab7046104444a8eb02f5ccb4bce195f0eb",
+        "role": "nft",
+        "source": "src/ZZZNFT.sol"
+      },
+      {
+        "actual_create_trace_sha256": "a3a64bc276f80249ddee0335afd33dbc25d772df9107fdbc89cc95d1154301f9",
+        "actual_runtime_bytes": 23130,
+        "actual_runtime_keccak256": "0xd910ad9d1add85394b92c65de172f42ba3725ea131093c5ef3412820d0b0568d",
+        "actual_runtime_sha256": "8bcc89d7339e2c034fa498fff2a102e9e91bf372d0df1c3fde5366ca8eb68e40",
+        "constructor_arguments_sha256": "0b12379688ba1d0f4a8a010e67b2d4f6a1cc65c697e2f9902f579e50a9cba097",
+        "contract": "ZZZNFTCanonical",
+        "creation_object_sha256": "666705d38251ae812967073e69a35f63db00cfcd53cc37a6599ee5f757e386bc",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 24275,
+        "full_initcode_sha256": "77b324dca870dd8552d785610b2cdfcfa22cf774809847f9c9f06d8a1109d086",
+        "role": "nft_canonical",
+        "source": "src/ZZZNFTCanonical.sol"
+      },
+      {
+        "actual_create_trace_sha256": "c6e263b74e2f68004d5575e49481a8810eca93ea57a07d7d3bfb370c05745772",
+        "actual_runtime_bytes": 24312,
+        "actual_runtime_keccak256": "0xa23bd9b3a548e10ee1a5c24d69a48ce5ef3b0e43c05e8465d39571c0552030b5",
+        "actual_runtime_sha256": "842729d9f57191e5e261c590aa0ab07448e5ec95ce96750a949244bfabbe81df",
+        "constructor_arguments_sha256": "9e6bbbcd132183cea34a5e870213393e519f2d3a23bf594edf3763287844eb4f",
+        "contract": "ZZZVaultCanonical",
+        "creation_object_sha256": "0ebb9963b89a5c07ba76c1adca51fa144b6f6530d24ef04329df5c58bd4243ad",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 25995,
+        "full_initcode_sha256": "3c233f4a0e97615c2267d89287b5a5c0009554397d22716637abd68efdcd9976",
+        "role": "vault_canonical",
+        "source": "src/ZZZVaultCanonical.sol"
+      },
+      {
+        "actual_create_trace_sha256": "7b9477fda96cae63a6522d54a544646a5f40829ff261b6a08da39ec0225b8f83",
+        "actual_runtime_bytes": 10223,
+        "actual_runtime_keccak256": "0xd94b8e9ee7eebf5f50ce76edf103c3a060fdc6a86c3d98edaa68507bf5051e14",
+        "actual_runtime_sha256": "deeb9a305c224f5ad255ed8bb60124d6d1636b9eb36af84e5ec91322db01d474",
+        "constructor_arguments_sha256": "147dad8e0623de4b9d4fc912b7c4b01e8be2e37eda05ae446bcd6f4e7f5babb3",
+        "contract": "ZZZFeesCanonical",
+        "creation_object_sha256": "7378f2c3799dc1f8b00e28d2802eccb7fd8e9997bc1a8c46272a55fc889526e9",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 11295,
+        "full_initcode_sha256": "902ace6f1f45db0a34de5a0d8046b55940c0de7313f6e52d68cda9dc098573f5",
+        "role": "fees_canonical",
+        "source": "src/ZZZFeesCanonical.sol"
+      },
+      {
+        "actual_create_trace_sha256": "972549c475e5e0cd43f7debcae4ce2ac777ed350983a7ffb4c23e84bc39a5cbf",
+        "actual_runtime_bytes": 24400,
+        "actual_runtime_keccak256": "0xa09c11caddb17be1346fe9cf8e2585336748345311a57e97184d9d12192b17c7",
+        "actual_runtime_sha256": "e98d3e49ea5994a8f6ef845f513f49078d7a3efd9e06433b864f751222f8e2dc",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZCanonicalHandoff",
+        "creation_object_sha256": "ce0d06163b1e8b3d052a5a40917cdf85f402b5a520631a9f9cd3f8487afae412",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 25090,
+        "full_initcode_sha256": "aaa561ac3625d60e36767355ac35a784dad5c3efdd445d8c227de2c991f2dae0",
+        "role": "canonical",
+        "source": "src/ZZZCanonicalHandoff.sol"
+      },
+      {
+        "actual_create_trace_sha256": "4f3d9776dea7791bd04709d8c088c905ef871b9405c04524d9fffec19170de1a",
+        "actual_runtime_bytes": 17178,
+        "actual_runtime_keccak256": "0x8071907682582631cea287a02bffa829e23b334657e1c26ab746c99121d6b2bb",
+        "actual_runtime_sha256": "515ae4fa06d65f48cc80ad324328b9bddfe7e664413cec30636d5ea9a2a481b6",
+        "constructor_arguments_sha256": "3898c9c63dafe65e27d12e3baeea2bc84efa9c85469223a2e6907868c16908e4",
+        "contract": "ZZZLPRewardConverter",
+        "creation_object_sha256": "d7d149f34d562904b062b2eb320d13dfce56cbab29e7d101cd39a1162cb23a31",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 29620,
+        "full_initcode_sha256": "d49b1585cac931351f985faf318da053216614ddb76b51648e4fff79d477fd55",
+        "role": "lp_converter",
+        "source": "src/ZZZLPRewardConverter.sol"
+      },
+      {
+        "actual_create_trace_sha256": "010df0f8480ad43f6f7cd35b9c8d88e0b93a7728baa545b9491fc9e9a53a0ac3",
+        "actual_runtime_bytes": 20835,
+        "actual_runtime_keccak256": "0x3473e7c407a62abaaf4c987682777c48bc738ae24d0db18585def3ba4d96ef9f",
+        "actual_runtime_sha256": "2565bc0a0244e0bdd6dce533c077d61a68829ab7641dcb908edc8c181b7a1631",
+        "constructor_arguments_sha256": "bb0f7a91532dc55cc48bea6f53e57a15b3e147d83f69394de4bf9b0f864bae4c",
+        "contract": "ZZZSeaDropMint",
+        "creation_object_sha256": "8df6d47c173c40ae8b69e516668732df70c6c018a5073bb6cfa6b4825f18529f",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "deployer",
+        "full_initcode_bytes": 22364,
+        "full_initcode_sha256": "fc4942c54a18a00b4100005baa9749cae08ed73181c2647c5a523c0aed55df2a",
+        "role": "seadrop_mint",
+        "source": "src/ZZZSeaDropMint.sol"
+      },
+      {
+        "actual_create_trace_sha256": "4a9c460f457cb981c03e580a2c685f8cddcdb5603ab329e08f37fb2ad6004a42",
+        "actual_runtime_bytes": 1893,
+        "actual_runtime_keccak256": "0x2f6ee5a1384a334729b7390e7ab71681ebb0e28fedb686a108948927288f3b33",
+        "actual_runtime_sha256": "95f5bcbe7832f43b8d2057b19a5618bc25bff52258478dac198fdc1513a381ac",
+        "constructor_arguments_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "contract": "ZZZRoyaltyFactory",
+        "creation_object_sha256": "f4d39f1f537852edee85a4e4072ad63f1cb73dff8e189add86d139a9493dfd7d",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "access",
+        "full_initcode_bytes": 28914,
+        "full_initcode_sha256": "f4d39f1f537852edee85a4e4072ad63f1cb73dff8e189add86d139a9493dfd7d",
+        "role": "royalty_factory",
+        "source": "src/ZZZRoyaltyFactory.sol"
+      },
+      {
+        "actual_create_trace_sha256": "4a9c460f457cb981c03e580a2c685f8cddcdb5603ab329e08f37fb2ad6004a42",
+        "actual_runtime_bytes": 7672,
+        "actual_runtime_keccak256": "0x7b6017d382eb05a90ae6beb97f76cdc0e529fbe15e8f64d166e49bd735b79855",
+        "actual_runtime_sha256": "e326dcadc9c5031fe3e48b4518cc14239fec52f3124e235866da175c49ed5a73",
+        "constructor_arguments_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "contract": "ZZZActivationAssetsFactory",
+        "creation_object_sha256": "8636b65d3660692e63ada52d56a6bf0fece288f94311da235b0d4504427e8eff",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "access",
+        "full_initcode_bytes": 7726,
+        "full_initcode_sha256": "8636b65d3660692e63ada52d56a6bf0fece288f94311da235b0d4504427e8eff",
+        "role": "activation_assets_factory",
+        "source": "src/ZZZActivationAssetsFactory.sol"
+      },
+      {
+        "actual_create_trace_sha256": "a0e5ac3142ae1f5704816d28bb9edf3748cb012aaf8531a2a6f42fd4a90028ea",
+        "actual_runtime_bytes": 21923,
+        "actual_runtime_keccak256": "0xbd068a73c86391e45b55240d172ec7011b464d2a479036ebc9e747f5ba6110bd",
+        "actual_runtime_sha256": "43b4eaf4d68e855af5a6f00dc7986915aaee58f6a12d05f793243373730fc3f5",
+        "constructor_arguments_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "contract": "ZZZLPBalanceMath",
+        "creation_object_sha256": "236bc44ddbd29e158b79c25bcf6a298e1be3cfeef1e060b8057c815d7755a717",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "balancing_router",
+        "full_initcode_bytes": 21977,
+        "full_initcode_sha256": "236bc44ddbd29e158b79c25bcf6a298e1be3cfeef1e060b8057c815d7755a717",
+        "role": "lp_balance_math",
+        "source": "src/ZZZLPBalanceMath.sol"
+      },
+      {
+        "actual_create_trace_sha256": "96c18c7e058855df08d278a095b7177bce4454b37c6868a0ed352d0fcf9fdbd2",
+        "actual_runtime_bytes": 20323,
+        "actual_runtime_keccak256": "0xd51ea1a2dcec52d0a44ec6a187c825b00b1fa794770046bf536fb67c1a8d51e2",
+        "actual_runtime_sha256": "a5ed729f92d5e839f5e71e2ceaae0c50b9673328a0297ae4241ff671b20ac042",
+        "constructor_arguments_sha256": "2d69e5b50b1c953f18a4b2c5d4fa73f0b23c286f459451ae6f69361bc0eeaaf4",
+        "contract": "ZZZLPPositionExecutor",
+        "creation_object_sha256": "b2ce2758a96a0ed9841143b235ae0cf02e7bab72ce6e03ee18c9e5e4043c5115",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "liquidity",
+        "full_initcode_bytes": 21582,
+        "full_initcode_sha256": "f5823b9bdcbbfa75be5251afdd50dee8dfb5624982bce4ce0a5141d450f3e4a0",
+        "role": "lp_position_executor",
+        "source": "src/ZZZLPPositionExecutor.sol"
+      },
+      {
+        "actual_create_trace_sha256": "9ea7b7d99f407da4b5a2740a2d04ed0fb75814e43dec442c20a0fd574437d721",
+        "actual_runtime_bytes": 20432,
+        "actual_runtime_keccak256": "0x3751ddb8c6ed5dd14410a4e4225896a20fe74f6351d1bf637642a10f8ef3e74b",
+        "actual_runtime_sha256": "5a754fff5ec29d0a6ef46014236a711a551fcd4556eee874cf0bdb7f67d7f540",
+        "constructor_arguments_sha256": "08425459f94817a8d039ff3a4ff2073f72204ef408d9b47819c7bbcb828edf46",
+        "contract": "ZZZContributionPricing",
+        "creation_object_sha256": "dc69323133f77a7448eb87487be3d88ab874b96cdb1ca8f4c042e05412197163",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "oracle",
+        "full_initcode_bytes": 21290,
+        "full_initcode_sha256": "a245e582e4f85fda192e4b7548117bdc705b4bec60f4081685aec432b97254c3",
+        "role": "contribution_pricing",
+        "source": "src/ZZZContributionPricing.sol"
+      },
+      {
+        "actual_create_trace_sha256": "1a19fc6c077182a7fdd1a4324d5df079232d8711c399ff584082763398090111",
+        "actual_runtime_bytes": 6034,
+        "actual_runtime_keccak256": "0x4f96fb87284fc0c484464e7a375ad79a284877199a628e0d70bfea97ff7ff77a",
+        "actual_runtime_sha256": "797281f7bd75990c5572b22c2582785d16ef4cef63819e146c907f3a07b85238",
+        "constructor_arguments_sha256": "6a12bba849d6f6187dd50a108763dfb3d5579fb6caf8a3c66d6a468c8a10cb1e",
+        "contract": "ZZZActivationAssets",
+        "creation_object_sha256": "ce38a28060eab0ef8b4a7dee845a4fa7153706b8a9f7451c7385cb75bd165ba4",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "activation_assets_factory",
+        "full_initcode_bytes": 6916,
+        "full_initcode_sha256": "07fdebabc586a9c57a951a7ad6361cffba1ef9c814f613c867dd3c7e602f827e",
+        "role": "activation_assets",
+        "source": "src/ZZZActivationAssets.sol"
+      },
+      {
+        "actual_create_trace_sha256": "1a19fc6c077182a7fdd1a4324d5df079232d8711c399ff584082763398090111",
+        "actual_runtime_bytes": 9809,
+        "actual_runtime_keccak256": "0x3e62b6e15fdeafac959f819b5102a00f56576e5726f0d6dc9b4681c16fa30e5a",
+        "actual_runtime_sha256": "b56ddc57d63a6ee5b1cdcbae5bface604bc7df122db56048cb1ba675aede5d7b",
+        "constructor_arguments_sha256": "0825087298df02988648b696ca4c7bc6d6bce7f669195c9bee39e2a1e6719f8c",
+        "contract": "ZZZActivationEntry",
+        "creation_object_sha256": "054ed33c928cb42d79a5c132d681aa0b1b4a8cc85b9016d433dea218ebbb221d",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "pools",
+        "full_initcode_bytes": 10971,
+        "full_initcode_sha256": "e75735f31a695eb2ff5c5b86fed6f3c7629e79834f47de13d2d6992bf0186090",
+        "role": "activation_entry",
+        "source": "src/ZZZActivationEntry.sol"
+      },
+      {
+        "actual_create_trace_sha256": "849bdfac5e0af433eba9b339962243d1480e88ac53148cd777bca10f91e98e71",
+        "actual_runtime_bytes": 24482,
+        "actual_runtime_keccak256": "0x9455609603d32bfc11a1f5720145129b10cc76ab882c77222e00986bf86ec223",
+        "actual_runtime_sha256": "b9f85f5a5475dd6a6b30e4feddf9ef1de43021421cc6e2939b4ee4b08e51cc79",
+        "constructor_arguments_sha256": "335f28c9ad62462ba8079659ad4e58a87fb787cd87e08e52fc7d4203166ce9a1",
+        "contract": "ZZZRoyaltyRewards",
+        "creation_object_sha256": "849534cd5b3ba9642cff112eefe336533f836da52d125da74ef21099203c6a0b",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "royalty_factory",
+        "full_initcode_bytes": 25485,
+        "full_initcode_sha256": "b367d0903f5bcffb95fab13d9e3d3d68532fd43e4f904c912782ba8be6e01788",
+        "role": "royalty_rewards",
+        "source": "src/ZZZRoyaltyRewards.sol"
+      },
+      {
+        "actual_create_trace_sha256": "849bdfac5e0af433eba9b339962243d1480e88ac53148cd777bca10f91e98e71",
+        "actual_runtime_bytes": 2885,
+        "actual_runtime_keccak256": "0x800e0db2fca11f09957bd4daa1cfd7b745e043336ef0efc8f1c7e5555f3faf05",
+        "actual_runtime_sha256": "f75b8eb77b02e3531a2f86fea8f89876e19d30f2e43e0c4ca1d6e7e004e919db",
+        "constructor_arguments_sha256": "35be0b293b06d3437659a326379f742019fb278ac78018a0d406b183471881c9",
+        "contract": "ZZZClaimRouter",
+        "creation_object_sha256": "15be87dae578a89a5c5032c4d23b9b45ac13f9f5190fb4f894fc4b4cc41cf78f",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "nft",
+        "full_initcode_bytes": 3539,
+        "full_initcode_sha256": "ca13ac545da64f2f3aa5e196d2e1029e1e2919b48da9e6ea589094064bed704c",
+        "role": "claim_router",
+        "source": "src/ZZZClaimRouter.sol"
+      },
+      {
+        "actual_create_trace_sha256": "638ab2ec44e6e18218c94060910eb3e91c8d361ddb4e9d8a9b2d5928f8b87ac6",
+        "actual_runtime_bytes": 18609,
+        "actual_runtime_keccak256": "0xcb7bd830e43419e4f9832293876819d18062a773d862c2a160f896f6df81f362",
+        "actual_runtime_sha256": "e7a8a4373c47f882be4d5082797ad1f6ca4c90a554408a99a22c918f97a94bf8",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZRewardsCanonical",
+        "creation_object_sha256": "b6aae2a8c19730d981f89cac56bfa8e1f0b0ed25d85dab3f46099cbc30f8645f",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "rewards",
+        "full_initcode_bytes": 19393,
+        "full_initcode_sha256": "d494a5d7b05c1c0224d298b9676b43904075944951930fe52dbca729f4984d00",
+        "role": "rewards_canonical",
+        "source": "src/ZZZRewardsCanonical.sol"
+      },
+      {
+        "actual_create_trace_sha256": "d97467a941d94d18d0018e1af0614416d870edd494c74b8fcb9de45ab6045860",
+        "actual_runtime_bytes": 18868,
+        "actual_runtime_keccak256": "0xf8b803ed4fed15ab64363ecd2ce246426ae32834422c979c7ce1ef23e6891a2f",
+        "actual_runtime_sha256": "010c4a7c0f261bc2b09e47bb22c862738e2d16c18d8b41b1df2d85841105115e",
+        "constructor_arguments_sha256": "1f448b4aaee40544e1b42fe77f7711e96583384e1dbed483ec5bc68bcab68097",
+        "contract": "ZZZCustodyValidation",
+        "creation_object_sha256": "660b96e4cd0f1ca91371a21fd8c862363578362a09555f6dea9e3591ddd3a382",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "migration",
+        "full_initcode_bytes": 19615,
+        "full_initcode_sha256": "8cb20ee2fc47534e67bafda53ab610801fe5abdcce449ee4a4c823b656024995",
+        "role": "custody_validation",
+        "source": "src/ZZZCustodyValidation.sol"
+      },
+      {
+        "actual_create_trace_sha256": "4f3d9776dea7791bd04709d8c088c905ef871b9405c04524d9fffec19170de1a",
+        "actual_runtime_bytes": 11164,
+        "actual_runtime_keccak256": "0x88b1dfdfb3cd3de4b6295ac22810393d1e45e75b988074d74cf6be13f3dd16b7",
+        "actual_runtime_sha256": "e03ded18706a2426a1c0f7ff4119cc1f333854a84b9df46dd4701c8457afcaed",
+        "constructor_arguments_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "contract": "ZZZV4RouteExecutor",
+        "creation_object_sha256": "6c92c7c367b9f13c3ae67bf2215d12c677e4e4114bb3c46a7cd9dbe08ab34f3a",
+        "exact_carrier_payload": false,
+        "expected_parent_role": "lp_converter",
+        "full_initcode_bytes": 11322,
+        "full_initcode_sha256": "6c92c7c367b9f13c3ae67bf2215d12c677e4e4114bb3c46a7cd9dbe08ab34f3a",
+        "role": "lp_v4_executor",
+        "source": "src/ZZZV4RouteExecutor.sol"
+      },
+      {
+        "actual_create_trace_sha256": "4a9c460f457cb981c03e580a2c685f8cddcdb5603ab329e08f37fb2ad6004a42",
+        "actual_runtime_bytes": 24576,
+        "actual_runtime_keccak256": "0x4914527bdc0304ecb2dec26c87d76347948e5db7afe8bbb6775f3fd859bf66c5",
+        "actual_runtime_sha256": "4c62657ec04c34a20dfb74bb9140b6ee1492d9aa9268a104f177d740c6ff80e4",
+        "constructor_arguments_sha256": "e23aa9fc596b57eed6e1a4fa6fb41a9180db283a926ac586843333828e387907",
+        "contract": "ZZZRoyaltyCodeData",
+        "creation_object_sha256": "a91b9b9ccbe4f426d5cab253ce9f36005a123e7db6b521937cc9b3d7cc487dd1",
+        "exact_carrier_payload": true,
+        "expected_parent_role": "royalty_factory",
+        "full_initcode_bytes": 25095,
+        "full_initcode_sha256": "54747bfbaf52bbd16b3b96bcd23f81c1ee0143fd8dc70b48e424cffc95bba272",
+        "role": "royalty_data_part0",
+        "source": "src/ZZZRoyaltyCodeData.sol"
+      },
+      {
+        "actual_create_trace_sha256": "4a9c460f457cb981c03e580a2c685f8cddcdb5603ab329e08f37fb2ad6004a42",
+        "actual_runtime_bytes": 883,
+        "actual_runtime_keccak256": "0xed014ef9ede52a5f12c728d80407f63424f6136bf6e3d283926ef9a48377a300",
+        "actual_runtime_sha256": "911237aa23f33b41447ae34f201b678b681c0276febbb125710f0c2ce8190540",
+        "constructor_arguments_sha256": "17d89fa69ad919e34d92196f3336ddc3b0f3d965e7b3a1d7b632000a3c2bd801",
+        "contract": "ZZZRoyaltyCodeData",
+        "creation_object_sha256": "a91b9b9ccbe4f426d5cab253ce9f36005a123e7db6b521937cc9b3d7cc487dd1",
+        "exact_carrier_payload": true,
+        "expected_parent_role": "royalty_factory",
+        "full_initcode_bytes": 1415,
+        "full_initcode_sha256": "d8a22ad6f09c1b17ef5278e22c3d1d84ce23a6804f57a117c4ec09476131bd91",
+        "role": "royalty_data_part1",
+        "source": "src/ZZZRoyaltyCodeData.sol"
+      }
+    ]
+  },
+  "schema": 1,
+  "scope": "Offline exact normal CREATE/input/parent/output and recorded code identity for39 production instances. Local provider/trace truth is a retained trust assumption. No standalone immutable-mask comparison, seal/configuration, financial entitlements, gas/fees, external runtime or launch approval.",
+  "strict_creation_metadata_retained": true,
+  "tests_compiles_RPC_transactions_or_services_run": 0,
+  "top_level_create_count": 25,
+  "verifier_sha256": "be5c3a8da6185a4294e20f7c2e56bb0677783c3ba288097db87bbda53fb5a343"
+}

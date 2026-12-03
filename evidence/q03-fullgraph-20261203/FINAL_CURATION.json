@@ -1,0 +1,32 @@
+{
+  "copied_exact_metadata_and_sources": [
+    {
+      "bytes": 17863,
+      "private_original": "cache-q03-fullgraph-20261203/FINAL_SCOPE_AND_PRESERVATION.json",
+      "published": "FINAL_SCOPE_AND_PRESERVATION.json",
+      "sha256": "f304c902b4ad11b79bb8dd73e62395968296d777305cf426f14de1b45dd1cca0"
+    },
+    {
+      "bytes": 513,
+      "private_original": "cache-q03-fullgraph-20261203/RECORDED_WORKLOAD_COUNTS.json",
+      "published": "RECORDED_WORKLOAD_COUNTS.json",
+      "sha256": "cc1e7f87ca088555d3685b53365d8d3f0938507eff2a90e37457850b6e9d65cf"
+    },
+    {
+      "bytes": 3662,
+      "private_original": "cache-q03-fullgraph-20261203/prepare_reconstruction.py",
+      "published": "verification/fixture/prepare_reconstruction.py",
+      "sha256": "28f073576ce12ee9679e23f3a131e65cf6fe18d8e50072a876398e6ff2bfd340"
+    },
+    {
+      "bytes": 7400,
+      "private_original": "cache-q03-fullgraph-20261203/curate_pass.py",
+      "published": "verification/fixture/curate_pass.py",
+      "sha256": "d36b3ea3282a1bd4391154147b0d852da79db22898a722c2ae8e9be8de53f8ea"
+    }
+  ],
+  "new_EVM_RPC_or_tests": false,
+  "offline_only": true,
+  "raw_states_transactions_RPC_traces_and_signer_secrets_published": false,
+  "schema": 1
+}

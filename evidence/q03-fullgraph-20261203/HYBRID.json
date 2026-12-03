@@ -1,0 +1,105 @@
+{
+  "actual_hard_cooldown_seconds": 43220,
+  "actual_prefix": 999,
+  "actual_weight": 1499,
+  "all1000_static_rights_unchanged": true,
+  "complete": true,
+  "currencies": 65,
+  "emergency_bypass": false,
+  "full_padding_bps": 2500,
+  "kind": "actual_guarded_hybrid_setup",
+  "maintenance_cap": 24000000,
+  "mode_change_geometry_exception": true,
+  "new_main": 2,
+  "new_residual": 3,
+  "normal_build": "activation-bitmap-20261202",
+  "old_main": 1,
+  "old_main_closed": true,
+  "ordinary_sample_trigger_claimed": false,
+  "physical_positions": [
+    {
+      "amounts": [
+        "22155391786235636608",
+        "18782481713168427943218"
+      ],
+      "id": 2,
+      "liquidity": "2744160994898056865663",
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "pool_key": [
+        0,
+        717888218504660350121731800720721878974733086314,
+        10020,
+        200,
+        0
+      ],
+      "ticks_raw": [
+        68200,
+        79400
+      ]
+    },
+    {
+      "amounts": [
+        "23738981877817530163",
+        "0"
+      ],
+      "id": 3,
+      "liquidity": "7342984110329039851803",
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "pool_key": [
+        0,
+        717888218504660350121731800720721878974733086314,
+        10020,
+        200,
+        0
+      ],
+      "ticks_raw": [
+        72600,
+        75200
+      ]
+    }
+  ],
+  "prices": {
+    "ETH_USD": "2000000000000000000000",
+    "ZZZ_USD": "1451589490492088837",
+    "actual_sqrtPriceX96": "2940848648097308790915058829885",
+    "correlated_fixture_prices_not_independence_qualification": true,
+    "publications": [
+      {
+        "actual_timestamp": 1796300948,
+        "price": "2000000000000000000000",
+        "role": "eth_feed_a",
+        "transaction_hash": "0x84ac23dcaeef9f9f63d3955ab2582eccbc71c6f5b77018a1bfa3257d5365fa22"
+      },
+      {
+        "actual_timestamp": 1796300949,
+        "price": "2000000000000000000000",
+        "role": "eth_feed_b",
+        "transaction_hash": "0x713750a30f9dd6859bcb9f7575fa4d9796569c57b57af26373dfd51d950227ea"
+      },
+      {
+        "actual_timestamp": 1796300950,
+        "price": "1451589490492088837",
+        "role": "zzz_feed_a",
+        "transaction_hash": "0x92616e0aa199b391e180dcc7173adf8dfa403177f1682d000b4a0097fae92a1e"
+      },
+      {
+        "actual_timestamp": 1796300951,
+        "price": "1451589490492088837",
+        "role": "zzz_feed_b",
+        "transaction_hash": "0x93b60ed3616781495201e74ce0068e239c96a8c835c2a7dc659b3f0fba573ef6"
+      }
+    ],
+    "referenceX96": "2940848648097308791193630408704"
+  },
+  "production_approved": false,
+  "protocol_storage_overrides": false,
+  "public_transactions": 0,
+  "rebalance_estimate": 11364053,
+  "rebalance_transaction": "0xfcb29659d46202f2c27577b601f979ac8fa30c8fca21757252020d7aeac69d7b",
+  "rights_before_after_sha256": "6a9556603602ad20330d1c4a6c295db696f0bed5c5a846d438960b48771e76fe",
+  "schema": 1,
+  "stage_source_sha256": "a336766ee689e31bf648518216cc5fcbd93cce2571f6ed3b1fe5a648011404db",
+  "swap_maximum_ETH": "4706110041405399365545",
+  "swap_transaction": "0x52efd4c22d791685b220b32c9c8e0b04555443cd4f0ce825d0dca62aa5be47c7",
+  "synthetic_native_capital_and_correlated_prices": true
+}

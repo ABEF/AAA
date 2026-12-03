@@ -1,0 +1,42 @@
+{
+  "artifact_availability": "FAILURE_ARTIFACT_INVENTORY.json",
+  "missing_exact_raw_captures_not_recreated": true,
+  "notes_from_actual_investigation_not_fabricated_raw_logs": [
+    {
+      "cause": "Unused old MockToken/TaxToken artifact metadata references the old allocation library. Refused before node construction; selected already-built source-matching helper artifact.",
+      "exact_raw_command_capture_available": false,
+      "stage": "preflight-001"
+    },
+    {
+      "cause": "Full-state RPC import exceeds the pinned Anvil request-body allowance; admission records generic RPC identity refusal. New isolated CLI state loading preserves that allowance.",
+      "exact_raw_command_capture_available": false,
+      "stage": "prepare-001"
+    },
+    {
+      "cause": "CLI state/genesis initialization conflict; subsequent isolated setup uses an explicitly derived source-matching CLI input. Original state unchanged.",
+      "exact_raw_command_capture_available": false,
+      "stage": "prepare-002"
+    },
+    {
+      "cause": "Duplicate numeric-zero block records select the wrong header after CLI reload. New derived copy permutes existing zero records only and proves the canonical genesis against block1 parent hash and exact RLP; original snapshot remains unchanged.",
+      "exact_raw_command_capture_available": false,
+      "stage": "population-001"
+    },
+    {
+      "cause": "Setup stops after166 actual activations at its retained request-budget guard before the next bounded transaction. No limit raised; no pending submission.",
+      "exact_raw_command_capture_available": false,
+      "stage": "population-002"
+    },
+    {
+      "cause": "Omitted scalar-read caller defaults to zero, matching the test token disabled failingReader sentinel. Invalid opcode before any cold estimate or case Entry. Confirmed exact ZZZ allowance retained. New caller-explicit v2 diagnostics and source-exact isolated account-state reconstruction precede all four new cases.",
+      "exact_raw_command_capture_available": false,
+      "stage": "live-001"
+    }
+  ],
+  "original_failures_preserved": true,
+  "production_changes_or_qualification_from_nonpasses": false,
+  "raw_configuration_states_RPC_transactions_runtime_and_signer_secrets_private": true,
+  "reconstruction": "STATE_EQUIVALENCE.json",
+  "schema": 1,
+  "source_recovery": "SOURCE_RECOVERY.json"
+}

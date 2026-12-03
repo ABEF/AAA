@@ -1139,6 +1139,10 @@ historical. NEW bitmap/payload7 fixes that exact cold case:25,588,224 estimate,
 pass. This is one controlled source-specific case, not every currency/order or
 provider approval. Use NEW matching pins; do not skip currencies, adopt old
 packages or discard headroom. [Current Q03 scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
+
+The separate real-Access/Registry four-case extension reaches worst27,622,400
+fully padded/32M; it does not replace those original fixture results or qualify
+every currency/order/failure combination. [Exact scope](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 Worst tested padded executable maintenance is18,911,824; three deliberate
 rejections are protection checks, not executable gas passes.
 
@@ -1549,6 +1553,41 @@ Keep each fresh estimate, full20% padding, successful padded simulation and fee
 review. This optimisation is not universal gas qualification; sparse outage
 cohorts can cross bitmap-word boundaries differently. The single current review
 records actual measured cases and remaining workload/provider gates.
+
+#### Real Access/Registry contribution admission
+
+Keep the simplified-control gas fixture separate from the
+[real-contract composition](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
+
+Four cold ETH/ZZZ activation/growth cases now pass on the real39-instance graph,
+with1,000 minted NFTs,64 slow ERC20 royalty currencies plus ETH and two LP legs.
+Worst estimate23,018,666 becomes27,622,400 after the complete20% padding. This is
+finite fixture evidence; request a fresh exact estimate and fee review for each
+actual operation. Legacy defaults and authority do not change. Growth in ZZZ
+requires12,288,689 padded gas here, above the historical12M default.
+Review only its final admitted case rows, with their exact source, currency,
+LP and pricing scope. A39-instance construction or a configured capacity64 is
+not itself a passed maximum activation/growth transaction.
+
+For each real contribution, obtain fresh source bounds/decimals and the exact
+Entry policy fingerprint, then estimate and simulate the exact calldata/value
+with full20% padding within the selected32M ceiling. ZZZ approval covers only
+that exact source amount and is checked separately; ETH needs no token approval.
+If the exact approval is already confirmed, verify and reuse it; do not clear
+or repeat it because a diagnostic read failed. Resolve the saved transaction
+and actual allowance before preparing another transaction.
+Recalculate the token amount after a market or feed change instead of assuming
+ZZZ equals a fixed dollar value. A stale input or failed floor requires a fresh
+review, never fewer guards or a smaller padding percentage.
+
+When a swap uses the LP's own pool, residual token amounts can reprice while
+its position ID, range, liquidity and Vault custody stay unchanged. Reconcile
+both physical legs using the actual final price and include their value in NAV;
+do not treat unchanged token quantities as the custody invariant. Preserve the
+incumbents' compound/idle and entry-swap fees before issuing net-NAV shares.
+
+These are verification instructions, not site/service/profile adoption. No
+operator call, permission, default, signing capability or restart changes here.
 
 #### Optional royalty synchronization before activation
 

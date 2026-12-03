@@ -1,0 +1,310 @@
+{
+  "LP_individual_claimables_observed_and_globally_backed_not_independent_per_holder_formula_proof": true,
+  "artifacts": [
+    {
+      "bytes": 228,
+      "path": "CALLER_CONTEXT_SMOKE.json",
+      "sha256": "98bf0ebdbb74565f5e9e4f1fb4fd49b1f3d390bd16ae7651cc875d5853809c0c"
+    },
+    {
+      "bytes": 87406,
+      "path": "cases/growth-ETH/FINANCIAL.json",
+      "sha256": "88238b1e1791b2c3bb65224057c7219fe2ffac9b1e6bd4dd4b22f8e4043510b9"
+    },
+    {
+      "bytes": 3155,
+      "path": "cases/growth-ETH/RESULT.json",
+      "sha256": "dfb1de9cc140c5096b75eeb3e97a8baacad41c0b81f873932483abeec39c48d2"
+    },
+    {
+      "bytes": 1035282,
+      "path": "cases/growth-ETH/RIGHTS.json",
+      "sha256": "d6196f0b50bfcf07920b826e0ec110cff6526fe4f74f4a9655213982526e8cd3"
+    },
+    {
+      "bytes": 87416,
+      "path": "cases/growth-ZZZ/FINANCIAL.json",
+      "sha256": "a4461edaaa2db78d8d51099932af41033fbdd2127265cec701ca08a880c862e6"
+    },
+    {
+      "bytes": 3154,
+      "path": "cases/growth-ZZZ/RESULT.json",
+      "sha256": "45f8f708128341d926401ea82a22648a79d0c368b219ecfdf612a559bfbb140b"
+    },
+    {
+      "bytes": 1035286,
+      "path": "cases/growth-ZZZ/RIGHTS.json",
+      "sha256": "466f621e8845e5d68427a1fe1f5a2efe8340d1fff4e2115102af6db2dbfbdf7f"
+    },
+    {
+      "bytes": 113787,
+      "path": "cases/opening-ETH/FINANCIAL.json",
+      "sha256": "71fe216f4e12dad32f7bfb512ffba2d279078dabdba66b75295d378c306cee5b"
+    },
+    {
+      "bytes": 3161,
+      "path": "cases/opening-ETH/RESULT.json",
+      "sha256": "6e5074364d132a89636844d91210b89571859dada50b591870d213c34806c34a"
+    },
+    {
+      "bytes": 1035274,
+      "path": "cases/opening-ETH/RIGHTS.json",
+      "sha256": "119cd35aca0526e00e89a9d8f052db3d0bffe9e824f26ea0d39e723a02e1a85e"
+    },
+    {
+      "bytes": 113796,
+      "path": "cases/opening-ZZZ/FINANCIAL.json",
+      "sha256": "5be57f86221bee1752304d7c4a54df18b028f14ec2d286b51e834d454112941e"
+    },
+    {
+      "bytes": 3159,
+      "path": "cases/opening-ZZZ/RESULT.json",
+      "sha256": "a23620d3d6a7333935d7158ee50dc0c3bd352cb3be93c840b5f1b62a6038dead"
+    },
+    {
+      "bytes": 1035274,
+      "path": "cases/opening-ZZZ/RIGHTS.json",
+      "sha256": "49aeee8ccb365e58580edf13a05a623cf3e9af191fc23fb3afccce4b999a97a7"
+    },
+    {
+      "bytes": 113,
+      "path": "CLEANUP.json",
+      "sha256": "b800b3603ae2a4f2db7602231894591496a3cfec926c3589947c42c7f5034d45"
+    },
+    {
+      "bytes": 540,
+      "path": "CONSTRUCTION.json",
+      "sha256": "823caab7985ff8e5ca9fe7d67e790210035e0ea06b0f9ebbfe407a49616fb9bc"
+    },
+    {
+      "bytes": 16820,
+      "path": "FAILURE_ARTIFACT_INVENTORY.json",
+      "sha256": "3e23c367f67db9fc7d5de35401f72a49fe70274e59ca84732df892ca5df1e359"
+    },
+    {
+      "bytes": 1236,
+      "path": "FINAL_CURATION.json",
+      "sha256": "7bdd2c6034dfdae468cd9477d858fd7ceb3128a624c33ab836dcd47ba10dd072"
+    },
+    {
+      "bytes": 17863,
+      "path": "FINAL_SCOPE_AND_PRESERVATION.json",
+      "sha256": "f304c902b4ad11b79bb8dd73e62395968296d777305cf426f14de1b45dd1cca0"
+    },
+    {
+      "bytes": 12223,
+      "path": "FINAL_SOURCE_BRACKET.json",
+      "sha256": "9ac8b3f9f82d6b03f17ffeb0d8efdcef0671048b7fb8bec6017672e72740ceeb"
+    },
+    {
+      "bytes": 3233,
+      "path": "GAS_AND_SCOPE.json",
+      "sha256": "24d55c58a0e7e4c7d567b47d36f09b35956d472da61d1548736df7b767f16a5f"
+    },
+    {
+      "bytes": 3223,
+      "path": "HYBRID.json",
+      "sha256": "eb161f412b5de04b3d43dbb607841f10b9d04a4fc10fa93f14c7eba3ed401019"
+    },
+    {
+      "bytes": 2372,
+      "path": "NONPASS_SCOPE.json",
+      "sha256": "be03cf2a9fea8b258f64d3bdf5aaaa1d2288af7d17da4ef7caaf87623124a5f8"
+    },
+    {
+      "bytes": 3964,
+      "path": "PLAN.json",
+      "sha256": "0e60857294d23f39879c5b5523cce22fff966709ff4890cd9e2860b7e0eae4dc"
+    },
+    {
+      "bytes": 5715,
+      "path": "PUBLIC_COPY_VERIFICATION.json",
+      "sha256": "ca760b298ee30c098fe7c3b4df9051b3b59b5ac739ce4954c4fca2f775967aa7"
+    },
+    {
+      "bytes": 513,
+      "path": "RECORDED_WORKLOAD_COUNTS.json",
+      "sha256": "cc1e7f87ca088555d3685b53365d8d3f0938507eff2a90e37457850b6e9d65cf"
+    },
+    {
+      "bytes": 3350,
+      "path": "RECOVERY_PLAN.json",
+      "sha256": "5fc515ca27232d411163987a3335412e360db550beda9c9bb04ada79fc474b92"
+    },
+    {
+      "bytes": 468,
+      "path": "RECOVERY_SOURCE_HANDOFF.json",
+      "sha256": "fe9a6d432e38606e5f9bb88f63051a14e4d143639c9f48aee6c754b7c081a457"
+    },
+    {
+      "bytes": 47380,
+      "path": "RUNTIME_VERIFICATION.json",
+      "sha256": "cc60a79bcb79d0245a3be3b93b2273c11afef0214d96d01f3efda4b578464821"
+    },
+    {
+      "bytes": 1110,
+      "path": "SOURCE_RECOVERY.json",
+      "sha256": "06c790239140d31c14fdc983c356a88db99e304a8f7186092f3f740c8fc83684"
+    },
+    {
+      "bytes": 10018,
+      "path": "SOURCE_SNAPSHOTS.json",
+      "sha256": "4250aa37a3670f0bf8d6a01a8577cfd83e020a126159b6bc2e512bd85eb75764"
+    },
+    {
+      "bytes": 1255,
+      "path": "STATE_EQUIVALENCE.json",
+      "sha256": "9cc2107192669a13cd426aba2330fdf0f17a4d077c24be8edfcaac091837cee0"
+    },
+    {
+      "bytes": 2867,
+      "path": "verification/compile_rights_probe.py",
+      "sha256": "d677b529cb4bd04adaae82a4beeec344969170715defd81cb43dd751fcf48d28"
+    },
+    {
+      "bytes": 3935,
+      "path": "verification/fixture/BatchVRF.sol",
+      "sha256": "e8b4ab10e4471aa3523f3028c3f88351ef55ec8c05dc48b1c52489006dfe11c2"
+    },
+    {
+      "bytes": 11503,
+      "path": "verification/fixture/case_runner.py",
+      "sha256": "aa1df51cef23a7423bfe285de28d648845bcdb6194b4e4fd103dfc29407e07d5"
+    },
+    {
+      "bytes": 12273,
+      "path": "verification/fixture/case_runner_v2.py",
+      "sha256": "7b8b8ff2390df61df3fbbfa10df7b229a78465e6cb5964807d316e73c1ab6a43"
+    },
+    {
+      "bytes": 3745,
+      "path": "verification/fixture/compile_guard_hash_001.py",
+      "sha256": "e8243f9faa0fb9b30d5e859097f9a99cac51b1e4fa7d1d70299c7b8d533511e6"
+    },
+    {
+      "bytes": 3629,
+      "path": "verification/fixture/compile_vrf.py",
+      "sha256": "20d808567c268c15ad9abf7be8209549df06e2ad42984d23e500c0bb39ff7bd7"
+    },
+    {
+      "bytes": 17869,
+      "path": "verification/fixture/continuation.py",
+      "sha256": "90f631fba7a62de9eb66f189398a07bebd49118ff4dbb28e1b51017dfad9b31f"
+    },
+    {
+      "bytes": 20669,
+      "path": "verification/fixture/continuation_v2.py",
+      "sha256": "8b63f81e65bef3f8716b2578a7136837a6ec7ff1d1e56e39b0147b160750c83b"
+    },
+    {
+      "bytes": 7400,
+      "path": "verification/fixture/curate_pass.py",
+      "sha256": "d36b3ea3282a1bd4391154147b0d852da79db22898a722c2ae8e9be8de53f8ea"
+    },
+    {
+      "bytes": 8988,
+      "path": "verification/fixture/ExternalActor.sol",
+      "sha256": "895469e6fecfef91c306766b05fb6507d6ff9d559b64c6036935ee9133ae3816"
+    },
+    {
+      "bytes": 20739,
+      "path": "verification/fixture/gas_financial.py",
+      "sha256": "fde590117f0e4c86fca8dd785b944a79dfacce9a057eef8d2b0be39721683782"
+    },
+    {
+      "bytes": 20897,
+      "path": "verification/fixture/gas_financial_v2.py",
+      "sha256": "5e293cfed8c88f57b7c7b89fd697cb19eeb024ad0a00924298b3e3d013c3ffc8"
+    },
+    {
+      "bytes": 6753,
+      "path": "verification/fixture/guard_hash.py",
+      "sha256": "d2d10d8163f8c043c950a358157f1170aeff043ce766a4e1be5687a44f001e9a"
+    },
+    {
+      "bytes": 914,
+      "path": "verification/fixture/GuardCodeHash.sol",
+      "sha256": "fa2fa2beb9278fea897e62bd8e46000fa7bdf6bb8aa9febddc5dafa0fbce1325"
+    },
+    {
+      "bytes": 13253,
+      "path": "verification/fixture/hybrid_stage.py",
+      "sha256": "a336766ee689e31bf648518216cc5fcbd93cce2571f6ed3b1fe5a648011404db"
+    },
+    {
+      "bytes": 3662,
+      "path": "verification/fixture/prepare_reconstruction.py",
+      "sha256": "28f073576ce12ee9679e23f3a131e65cf6fe18d8e50072a876398e6ff2bfd340"
+    },
+    {
+      "bytes": 9036,
+      "path": "verification/fixture/run_live.py",
+      "sha256": "4783a6b10e82b2304691c8567a03e95164dbce5424158ea725db98cf5685f645"
+    },
+    {
+      "bytes": 4454,
+      "path": "verification/fixture/run_preflight.py",
+      "sha256": "8fc2420e15ff726de605be1bec525a0bd875da78518bf9d7ce159035bc98083b"
+    },
+    {
+      "bytes": 13723,
+      "path": "verification/fixture/run_reconstruction.py",
+      "sha256": "ed5651f8ce223629a382b896e75355a2d56ac7253a4d8a3d2e31c055b8b63fed"
+    },
+    {
+      "bytes": 3142,
+      "path": "verification/RightsProbe.sol",
+      "sha256": "16037a2d968a3a890fde229c996b003cdae0b6e2c87b5c39d5b89cce43d9f829"
+    },
+    {
+      "bytes": 10083,
+      "path": "verification/verify_rights.py",
+      "sha256": "1f07e06139fec38bdd3ebd4c8bd3bb852814d58d914278d38ce9896558703a42"
+    },
+    {
+      "bytes": 10774,
+      "path": "verification/verify_rights_v2.py",
+      "sha256": "01bdb552a1cca837651a94ea2dbeff43afbf5d7d4d5a2e2e659d63d461a3cbc8"
+    },
+    {
+      "bytes": 23999,
+      "path": "verification/verify_runtime.py",
+      "sha256": "be5c3a8da6185a4294e20f7c2e56bb0677783c3ba288097db87bbda53fb5a343"
+    }
+  ],
+  "baseline": "63bf54159bded754e27621d1ba5b6ae0be48c5e3",
+  "final_scope": "FINAL_SCOPE_AND_PRESERVATION.json",
+  "fixture_limitations": "PLAN.json",
+  "four_new_cases_pass": true,
+  "holder_claim_or_payout_transactions": 0,
+  "independent_individual_royalty_model": true,
+  "indexed_UTC": "2026-12-03T02:30:03.086661+00:00",
+  "kind": "finite_isolated_real_Access_Registry_cold_contribution_qualification",
+  "manifest_excludes_its_own_hash": true,
+  "minimum_remaining_margin": 4377600,
+  "new_vs_reconstruction_work": "RECORDED_WORKLOAD_COUNTS.json",
+  "no_new_production_compile_or_unchanged_suite_rerun": true,
+  "nonpasses_and_missing_captures": "NONPASS_SCOPE.json",
+  "normal_build": "activation-bitmap-20261202",
+  "production_approved": false,
+  "production_provider_complete_fees_or_release_approval": false,
+  "public_transactions": 0,
+  "raw_states_RPC_traces_runtime_bodies_operational_configuration_and_signer_secrets_published": false,
+  "recovery_is_account_state_equivalence_not_original_header_or_physical_host_proof": true,
+  "results": "GAS_AND_SCOPE.json",
+  "runtime_R9_R10_F6_checkpoint_and_existing_services_adopted": false,
+  "schema": 1,
+  "source_and_copy_provenance": [
+    "SOURCE_SNAPSHOTS.json",
+    "SOURCE_RECOVERY.json",
+    "PUBLIC_COPY_VERIFICATION.json",
+    "FINAL_CURATION.json"
+  ],
+  "source_bracket": "FINAL_SOURCE_BRACKET.json",
+  "source_snapshots_are_not_standalone_operating_CLIs": true,
+  "sources_execute_in_original_private_layout_with_pinned_private_and_existing_Git_prerequisites": true,
+  "structural_proof": "RUNTIME_VERIFICATION.json",
+  "unchanged_cap": 32000000,
+  "unchanged_padding_bps": 2000,
+  "worst_padded_gas": 27622400
+}

@@ -1,0 +1,12 @@
+{
+  "debug_traceCall": 4,
+  "eth_estimateGas": 4,
+  "evm_revert_only_owned_branches": 2,
+  "fixture_reconstruction_included_requests": 986,
+  "included_local_submission_requests": 990,
+  "kind": "offline_recorded_workload_classification",
+  "new_profile_cases": 4,
+  "no_prior_profile_estimate_or_trace_reruns": true,
+  "schema": 1,
+  "scope": "Code-hash constructor reads, state verification and claimable-view probes are separate read-only executions, not counted as gas-profile requalification."
+}

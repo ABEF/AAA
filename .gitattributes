@@ -583,3 +583,6 @@ evidence/activation-q03-20261202/** -text whitespace=cr-at-eol,-blank-at-eol,-bl
 # Source-bound bitmap analyzer records and focused default-admission checks.
 tests_python/test_bitmap_static_review.py -text whitespace=cr-at-eol
 evidence/bitmap-static-20261203/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# Isolated real-controller/registry contribution qualification, exact source bytes.
+evidence/q03-fullgraph-20261203/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

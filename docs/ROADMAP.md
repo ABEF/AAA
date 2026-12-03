@@ -124,9 +124,9 @@ Owning Todo: [`host-services`](../TODO.md#task-host-services), [`deployment-init
 
 ### P06 — Maximum supported resource workloads
 
-The NEW bitmap/payload7 fixes the recorded slow64-currency/two-LP opening-ZZZ refusal:25,588,224 estimate,30,705,869 full20% padded within32M. Preserve the original F6 refusal and its source-specific evidence. Next qualify remaining order/fault/lifetime/full-real-graph and provider/complete-fee rectangles, then review matching runtime/checkpoint/configuration adoption; this single case does not approve every capacity expansion. Never substitute trace gas or reduce padding. See the [current Q03 scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
+The bitmap/payload7 fixes the recorded slow64-currency/two-LP opening-ZZZ refusal at its original simplified-control scope. A separate real-Access/Registry39-instance graph now passes four cold ETH/ZZZ opening/growth cases at1,000 minted NFTs/64 ERC20 currencies plus ETH/two LPs: worst23,018,666 estimate/27,622,400 full20% padded within32M. Preserve both the original F6 refusal and earlier bitmap result. Next qualify remaining input/order/fault/lifetime, smart-wallet and provider/complete-fee rectangles, then review matching runtime/checkpoint/configuration adoption. These four cases do not approve every capacity expansion. Never substitute trace gas or reduce padding. See the [real-contract scope](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 
-Cover actual slow/failed currencies, full-width coefficient/carry spills and lifetime state, activation/rarity/claim order, large per-NFT and collection principal, and real Access/Registry omitted from the maximum-state producer.
+Extend the finite real-control proof to remaining slow/failed-currency, full-width coefficient/carry/lifetime, activation/rarity/claim-order and large per-NFT/collection-principal workloads. The earlier maximum producer's omitted Access/Registry is addressed for the four new cases, not every workload combination.
 
 Qualify cold conversion/claim batches, exit batches and full canonical gas separately. Four execution venues, four logical buckets, two legs,32 selection entries and64 ERC20 currencies are independent bounds, not a combined gas promise. Reuse unchanged eleven contribution and five maintenance successes at their exact scope.
 

@@ -1,0 +1,432 @@
+{
+  "kind": "retained_failure_artifact_availability_only",
+  "missing_original_captures_not_reconstructed": true,
+  "no_RPC_or_tests": true,
+  "observed_UTC": "2026-12-03T02:28:41.651054+00:00",
+  "old_failed_case_preflight_directory": {
+    "exists": true,
+    "files": [],
+    "path": "cache-q03-fullgraph-20261203/cases/opening-ZZZ"
+  },
+  "related_live986_included_receipts": {
+    "bytes": 31936852,
+    "path": "cache-q03-fullgraph-20261203/hybrid-001/setup-transactions.json",
+    "sha256": "34c7f6e7548394ba4c145be38f1687e4670334db51c192f2b80f24ec42e33744"
+  },
+  "schema": 1,
+  "stages": [
+    {
+      "artifacts": [],
+      "directory_exists": true,
+      "exact_command_stdout_stderr_capture_available": false,
+      "missing_standard_captures": [
+        "stdout.json",
+        "stdout.raw",
+        "stderr.raw",
+        "EXECUTION.json"
+      ],
+      "original_failure_record_available": false,
+      "own_node_cleanup_record_available": false,
+      "stage": "preflight-001"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 129,
+          "path": "cache-q03-fullgraph-20261203/prepare-001/FAILURE.json",
+          "retained_record": {
+            "completed_setup_transactions": 0,
+            "error_type": "ValueError",
+            "message": "RPC identity",
+            "no_automatic_retry": true
+          },
+          "sha256": "796db9d44d69910c89f57dba0550a452c6a0acbea6fa641a5d3e163b39ed4e42"
+        },
+        {
+          "bytes": 148,
+          "path": "cache-q03-fullgraph-20261203/prepare-001/node/cleanup.json",
+          "retained_record": {
+            "existing_nodes_contacted": false,
+            "failure_type": "ValueError",
+            "owned_node_stopped": true,
+            "pending_submission": null,
+            "pid": 28160
+          },
+          "sha256": "2ba443ba1b457e3325d26a0c22ca54f81ba341a9466c810797714690c094be53"
+        },
+        {
+          "bytes": 172380,
+          "path": "cache-q03-fullgraph-20261203/prepare-001/node/genesis.json",
+          "sha256": "6cda34f809bcdefdde2d46075ec439a08b8823feaf7cb7b799f0a1a3a25120fc"
+        },
+        {
+          "bytes": 826,
+          "path": "cache-q03-fullgraph-20261203/prepare-001/node/process.json",
+          "sha256": "d0bf9e28b1dfb36cbcb5e49ed463285256ba1aff5e1a235ce24c2073141af421"
+        },
+        {
+          "bytes": 2261346,
+          "path": "cache-q03-fullgraph-20261203/prepare-001/node/rpc-records.json.gz",
+          "sha256": "166f541a19812780a860116c59128174d0b896f981180070081ad3c1750e69cd"
+        },
+        {
+          "bytes": 401,
+          "path": "cache-q03-fullgraph-20261203/prepare-001/node/socket-ownership.json",
+          "sha256": "d14782721e94e65e87e63720fdbd891f929f1abd97404b589fe3fe9b01a4400d"
+        },
+        {
+          "bytes": 3,
+          "path": "cache-q03-fullgraph-20261203/prepare-001/setup-transactions.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "bytes": 113,
+          "path": "cache-q03-fullgraph-20261203/prepare-001/STOP.json",
+          "retained_record": {
+            "existing_services_targeted": false,
+            "owned_PID": 28160,
+            "owned_node_stopped": true,
+            "pending": null
+          },
+          "sha256": "62d1a00ba7c991ade3f2da802043e5318b8ae44f065d0a65eb1915c8b108db52"
+        }
+      ],
+      "directory_exists": true,
+      "exact_command_stdout_stderr_capture_available": false,
+      "missing_standard_captures": [
+        "stdout.json",
+        "stdout.raw",
+        "stderr.raw",
+        "EXECUTION.json"
+      ],
+      "original_failure_record_available": true,
+      "own_node_cleanup_record_available": true,
+      "stage": "prepare-001"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 7770373,
+          "path": "cache-q03-fullgraph-20261203/prepare-002/EXACT_CLI_SNAPSHOT.json",
+          "sha256": "f2e2c30a09abdae82891e8cbb33f5caa94b6fb6902f1b273bad87fcf366ec715"
+        },
+        {
+          "bytes": 148,
+          "path": "cache-q03-fullgraph-20261203/prepare-002/node/cleanup.json",
+          "retained_record": {
+            "existing_nodes_contacted": false,
+            "failure_type": "ValueError",
+            "owned_node_stopped": true,
+            "pending_submission": null,
+            "pid": 28064
+          },
+          "sha256": "05299517f33b3e7e0d93ccdbd5493288a7c1c392421857538072b3b7be947ae6"
+        },
+        {
+          "bytes": 172380,
+          "path": "cache-q03-fullgraph-20261203/prepare-002/node/genesis.json",
+          "sha256": "6cda34f809bcdefdde2d46075ec439a08b8823feaf7cb7b799f0a1a3a25120fc"
+        },
+        {
+          "bytes": 45,
+          "path": "cache-q03-fullgraph-20261203/prepare-002/node/rpc-records.json.gz",
+          "sha256": "6dcb3e68ef80b270f515e64b3f93b005a7abd62d1e46b16c7c68c722e455acdf"
+        },
+        {
+          "bytes": 3,
+          "path": "cache-q03-fullgraph-20261203/prepare-002/node/socket-ownership.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        }
+      ],
+      "directory_exists": true,
+      "exact_command_stdout_stderr_capture_available": false,
+      "missing_standard_captures": [
+        "stdout.json",
+        "stdout.raw",
+        "stderr.raw",
+        "EXECUTION.json"
+      ],
+      "original_failure_record_available": false,
+      "own_node_cleanup_record_available": true,
+      "stage": "prepare-002"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 7911486,
+          "path": "cache-q03-fullgraph-20261203/population-001/EXACT_CLI_SNAPSHOT.json",
+          "sha256": "bcb4cca9bba4577f6d0e74c9037f7c64759327ec5e6d84a3cc94e3f5a85c1809"
+        },
+        {
+          "bytes": 148,
+          "path": "cache-q03-fullgraph-20261203/population-001/node/cleanup.json",
+          "retained_record": {
+            "existing_nodes_contacted": false,
+            "failure_type": "ValueError",
+            "owned_node_stopped": true,
+            "pending_submission": null,
+            "pid": 27704
+          },
+          "sha256": "59aac6b8c098d060869cb48a5d6399a9190a877340df73d9f30af4ad3f85efd3"
+        },
+        {
+          "bytes": 172380,
+          "path": "cache-q03-fullgraph-20261203/population-001/node/genesis.json",
+          "sha256": "6cda34f809bcdefdde2d46075ec439a08b8823feaf7cb7b799f0a1a3a25120fc"
+        },
+        {
+          "bytes": 556,
+          "path": "cache-q03-fullgraph-20261203/population-001/node/rpc-records.json.gz",
+          "sha256": "4141fdcf666cc6d8a0f702146e2738fc97d80eee92f848e9e1de3e13e0901ce8"
+        },
+        {
+          "bytes": 3,
+          "path": "cache-q03-fullgraph-20261203/population-001/node/socket-ownership.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "bytes": 0,
+          "path": "cache-q03-fullgraph-20261203/population-001/node/startup-stderr.raw",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 113,
+          "path": "cache-q03-fullgraph-20261203/population-001/STOP.json",
+          "retained_record": {
+            "existing_services_targeted": false,
+            "owned_PID": 27704,
+            "owned_node_stopped": true,
+            "pending": null
+          },
+          "sha256": "2e1c40a572129f1e405bbb7ce6cd9b032def95e053e27605295aff7eb44d78d2"
+        }
+      ],
+      "directory_exists": true,
+      "exact_command_stdout_stderr_capture_available": false,
+      "missing_standard_captures": [
+        "stdout.json",
+        "stdout.raw",
+        "stderr.raw",
+        "EXECUTION.json"
+      ],
+      "original_failure_record_available": false,
+      "own_node_cleanup_record_available": true,
+      "stage": "population-001"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 290501,
+          "path": "cache-q03-fullgraph-20261203/population-002/CONTINUATION_CONTEXT.json",
+          "sha256": "5ebcb098407e6a13f7738a843aa8badf21cf3952011ccb40e30fa5905debe6b0"
+        },
+        {
+          "bytes": 7911486,
+          "path": "cache-q03-fullgraph-20261203/population-002/EXACT_CLI_SNAPSHOT.json",
+          "sha256": "606630b9eb13dc1712b860744676da7dac09c622b838d2355ea86aa1f146523b"
+        },
+        {
+          "bytes": 190,
+          "path": "cache-q03-fullgraph-20261203/population-002/FAILURE.json",
+          "retained_record": {
+            "completed_setup_transactions": 440,
+            "error_type": "ValueError",
+            "message": "Preserve retained100k RPC ceiling before next bounded setup transaction",
+            "no_automatic_retry": true
+          },
+          "sha256": "402f3591db778f6117052b50acd7a3622c0571bb815c695f74e62da2ac9b7222"
+        },
+        {
+          "bytes": 37351756,
+          "path": "cache-q03-fullgraph-20261203/population-002/FAILURE_STATE.json",
+          "sha256": "44db3bdaa117e19a7c4dc06334485238821672b2ab85b85f6bc19b1f869877bb"
+        },
+        {
+          "bytes": 148,
+          "path": "cache-q03-fullgraph-20261203/population-002/node/cleanup.json",
+          "retained_record": {
+            "existing_nodes_contacted": false,
+            "failure_type": "ValueError",
+            "owned_node_stopped": true,
+            "pending_submission": null,
+            "pid": 29440
+          },
+          "sha256": "5d7767458ba62b4a77ef1fe92d9619aa765adb67c9caa3917c4e5924d6e864ce"
+        },
+        {
+          "bytes": 172380,
+          "path": "cache-q03-fullgraph-20261203/population-002/node/genesis.json",
+          "sha256": "6cda34f809bcdefdde2d46075ec439a08b8823feaf7cb7b799f0a1a3a25120fc"
+        },
+        {
+          "bytes": 877,
+          "path": "cache-q03-fullgraph-20261203/population-002/node/process.json",
+          "sha256": "0ed6e65764838fcf23fc82f2146b689ccf1eb8186300208dda1a31d03989969d"
+        },
+        {
+          "bytes": 375344595,
+          "path": "cache-q03-fullgraph-20261203/population-002/node/rpc-records.json.gz",
+          "sha256": "a24cac4f976793e6be5107e9a0ebaf6b072715a0ec2d6b081c027734da95651f"
+        },
+        {
+          "bytes": 120310,
+          "path": "cache-q03-fullgraph-20261203/population-002/node/socket-ownership.json",
+          "sha256": "d5dbad1a735bb030954cfdccce54372f48aad932113573705f8704690549e534"
+        },
+        {
+          "bytes": 0,
+          "path": "cache-q03-fullgraph-20261203/population-002/node/startup-stderr.raw",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 473,
+          "path": "cache-q03-fullgraph-20261203/population-002/RESTORE.json",
+          "sha256": "6ed25032bb1c56571fc1edf56a9a2bdb87442764b66ffdce530371ee36deec4b"
+        },
+        {
+          "bytes": 16488785,
+          "path": "cache-q03-fullgraph-20261203/population-002/setup-transactions.json",
+          "sha256": "413a2be75c98ffd994b7dbdf0cf2d1326735092a58e1a8b5c9064faccfd60626"
+        },
+        {
+          "bytes": 1567,
+          "path": "cache-q03-fullgraph-20261203/population-002/SNAPSHOT_DERIVATION.json",
+          "sha256": "02660ef2ccd3a2a5167217ae8e205002889001a2f0bc82992b675db14ec36eb6"
+        },
+        {
+          "bytes": 113,
+          "path": "cache-q03-fullgraph-20261203/population-002/STOP.json",
+          "retained_record": {
+            "existing_services_targeted": false,
+            "owned_PID": 29440,
+            "owned_node_stopped": true,
+            "pending": null
+          },
+          "sha256": "209bc2fd02ac383845d26cfa678e23347a4a68c77f4d508853984f806a796df9"
+        }
+      ],
+      "directory_exists": true,
+      "exact_command_stdout_stderr_capture_available": false,
+      "missing_standard_captures": [
+        "stdout.json",
+        "stdout.raw",
+        "stderr.raw",
+        "EXECUTION.json"
+      ],
+      "original_failure_record_available": true,
+      "own_node_cleanup_record_available": true,
+      "stage": "population-002"
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 305922171,
+          "path": "cache-q03-fullgraph-20261203/live-001/EXACT_CLI_SNAPSHOT.json",
+          "sha256": "0307d9b0693bb3429255696ad5827638db32139cfe0dfc3b9be81b9c9d294939"
+        },
+        {
+          "bytes": 254,
+          "path": "cache-q03-fullgraph-20261203/live-001/FAILURE.json",
+          "retained_record": {
+            "complete_full_state_export_requested": false,
+            "completed_receipts": 986,
+            "error_type": "LocalRPCError",
+            "message": "eth_call refused: {'code': -32603, 'message': 'EVM error InvalidFEOpcode'}",
+            "no_automatic_retry": true,
+            "pending": null
+          },
+          "sha256": "cd7da091709163737a8d0accf1448712bdf9b7eb78e953dcb85faccd5e856c76"
+        },
+        {
+          "bytes": 447,
+          "path": "cache-q03-fullgraph-20261203/live-001/FINAL_SOURCE_GUARD.json",
+          "sha256": "eb5a069533451fbad942deaeffeec3caac0e453b8a6c87ce28be0ae4c493b537"
+        },
+        {
+          "bytes": 151,
+          "path": "cache-q03-fullgraph-20261203/live-001/node/cleanup.json",
+          "retained_record": {
+            "existing_nodes_contacted": false,
+            "failure_type": "LocalRPCError",
+            "owned_node_stopped": true,
+            "pending_submission": null,
+            "pid": 29172
+          },
+          "sha256": "aede0de9869351bdf4bdf46612a9999b61d31c777e80f83ec78cb258db4551e6"
+        },
+        {
+          "bytes": 172380,
+          "path": "cache-q03-fullgraph-20261203/live-001/node/genesis.json",
+          "sha256": "6cda34f809bcdefdde2d46075ec439a08b8823feaf7cb7b799f0a1a3a25120fc"
+        },
+        {
+          "bytes": 871,
+          "path": "cache-q03-fullgraph-20261203/live-001/node/process.json",
+          "sha256": "fdda4b93011c71fc6603356e63d0f12a45c7fd7fac650266f036a9d7338c3ee7"
+        },
+        {
+          "bytes": 8668903,
+          "path": "cache-q03-fullgraph-20261203/live-001/node/rpc-records.json.gz",
+          "sha256": "400d72132dbe4605e303f84ce4a9091ff28897ba301d5c2bd8811f027ea32229"
+        },
+        {
+          "bytes": 269227,
+          "path": "cache-q03-fullgraph-20261203/live-001/node/socket-ownership.json",
+          "sha256": "46cf9472f0c2335e10827f7ba4eb9ccb1e98194701d83f4129afbccdc892183e"
+        },
+        {
+          "bytes": 0,
+          "path": "cache-q03-fullgraph-20261203/live-001/node/startup-stderr.raw",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 2645,
+          "path": "cache-q03-fullgraph-20261203/live-001/PREFIX_COMPLETE.json",
+          "sha256": "efcb9e8a1d67ec317fd8f4e2e040e0f0a5b4d9312761692989c063bbce6773bd"
+        },
+        {
+          "bytes": 217095,
+          "path": "cache-q03-fullgraph-20261203/live-001/PREFIX_CONTEXT_PRIVATE.json",
+          "sha256": "8d830acdabeba67d6f61d3558db83668d7b8912c9dc850d9f3caf03749a75927"
+        },
+        {
+          "bytes": 473,
+          "path": "cache-q03-fullgraph-20261203/live-001/RESTORE.json",
+          "sha256": "bfdc103764d4d9cd1527cfe7a8efe3f1c91a886e4ab7b8b5a2a28e9bd00b2c2b"
+        },
+        {
+          "bytes": 1711,
+          "path": "cache-q03-fullgraph-20261203/live-001/SNAPSHOT_DERIVATION.json",
+          "sha256": "effab52a2605b1c0cfab43792514072c64c5bf3ebea4deadd530ed0df1b7b3aa"
+        },
+        {
+          "bytes": 889,
+          "path": "cache-q03-fullgraph-20261203/live-001/START.json",
+          "sha256": "927f47d58e8b985e7e9ad919ae39773a56f2f9ecffbd6c725cb55535ad4da64f"
+        },
+        {
+          "bytes": 113,
+          "path": "cache-q03-fullgraph-20261203/live-001/STOP.json",
+          "retained_record": {
+            "existing_services_targeted": false,
+            "owned_PID": 29172,
+            "owned_node_stopped": true,
+            "pending": null
+          },
+          "sha256": "c38202df4b6e363c2f74b999c518f4ee646ef20ba43bbbc6664e42a460a648b5"
+        }
+      ],
+      "directory_exists": true,
+      "exact_command_stdout_stderr_capture_available": false,
+      "missing_standard_captures": [
+        "stdout.json",
+        "stdout.raw",
+        "stderr.raw",
+        "EXECUTION.json"
+      ],
+      "original_failure_record_available": true,
+      "own_node_cleanup_record_available": true,
+      "stage": "live-001"
+    }
+  ]
+}

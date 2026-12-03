@@ -922,14 +922,14 @@ Three required testing layers, with source-bound evidence.
 
 <a id="task-activation-gas-six-cases"></a>
 
-- [x] **[Fit the six remaining activation cases into20M](reports/CURRENT_REVIEW.md)** - Implemented. All13 controlled near1000-NFT cold scenarios, including all six earlier refusals, now pass exact accounting and20M with full20% headroom. Worst padded19,753,079; limits and entitlements unchanged. A new optional maximum-state syncAll then activation rehearsal fits separate24M/full25% and32M/full20% bounds; entry pads to27,734,834 with original royalty cohort and sampled incumbent protection. That optional preparation shifts work, not total gas. A NEW bitmap/payload7 direct-cold fix now estimates25,588,224/full20%30,705,869 within32M, with exact rights and financial checks. This preserves the13-case F6/20M history; wider order/fault/full-graph/provider/fee and matching consumer adoption remain open. See reports/recommendations-execution-20261120/GAS_REVIEW.md.
+- [x] **[Resolve recorded activation and growth gas cases](reports/CURRENT_REVIEW.md)** - Implemented. The13 controlled F6/20M cases and optional paid pre-sync retain their exact historical scopes. Bitmap/payload7 fixes the recorded direct-cold refusal. Four NEW real-Access/Registry39-instance ETH/ZZZ opening/growth cases now pass at1000 minted NFTs,64 slow ERC20 royalty currencies plus ETH and two LPs; worst estimate23,018,666/full20%27,622,400 within32M. All1000 royalty entitlements are independently modeled; LP claimables reconcile to backing. No production code, guard, padding or default changes. This finite task remains done; Q03/MW01 wider input/order/fault/lifetime, smart-wallet, provider/fees and matching consumer adoption remain open. Current scope: reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through.
 
   <details>
   <summary>Acceptance criteria</summary>
 
   - Retain the exact thirteen controlled full calls, sender/calldata/value/anchor and earlier baseline comparisons, unchanged entitlements/guards and original20M/full20% scope; do not relabel them as different-profile or universal workload acceptance.
-  - Keep selected32M/full20% and separately paid24M/full25% preparation explicit. NEW bitmap/payload7 fixes only the recorded direct cold opening-ZZZ/all-slow case; preserve its original F6 refusal and all unknown rectangles. Optional sync stays optional and new receipts require a fresh exact estimate. Current scope: reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through.
-  - Preserve original suites/reports/private states/environments; qualify actual independent prices/routes/assets/provider/complete fees,64-currency/two-LP/all-order gas and independent release approval separately.
+  - Keep selected32M/full20% and separately paid24M/full25% preparation explicit. Preserve the original F6 refusal and simplified-control bitmap result. Require real Access/Registry and actual normal children for the separate four-case extension, genuine1000 mint/999 prior entries, fresh exact estimates, padded calls/traces, included receipts, exact royalty-model and LP-backing checks. No holder payout or universal workload proof is implied; optional sync stays optional.
+  - Preserve original suites/reports/private states/environments and fixture refusals. Qualify actual independent prices/routes/assets/provider/complete fees, remaining input/order/fault/lifetime/claim/smart-wallet rectangles and independent release approval separately; a replay of known included fixture construction is not additional coverage or authorization to resend uncertain transactions.
   - The current bitmap internal static refresh covers604 retained records:40 freshly reviewed library/royalty contexts and564 exact-description/referenced-source reuses. Three new default/CLI and two affected current-default admission checks pass; matcher policy, safeguards and32M/full20% stay. Re-review after relevant changes, preserve F6 evidence and do not infer independent audit or green full CI. Scope: reports/CURRENT_REVIEW.md#refreshed-bitmap-static-analysis.
 
   </details>
@@ -1272,4 +1272,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `bb2d8d0f87a790eb37718890ece9c22df2ae49834a2c5c3bcb6ee94921addfa0`.
+Snapshot SHA-256: `886d36f304ad50d844a5d2aac80dbf9c2cb55c54e6bc886300520b079adea775`.

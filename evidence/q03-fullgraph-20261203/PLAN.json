@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "baseline": "63bf54159bded754e27621d1ba5b6ae0be48c5e3",
+  "normal_build": "activation-bitmap-20261202",
+  "purpose": "Missing four-case cold contribution composition with genuine normal Access/Registry, not a universal workload campaign.",
+  "production_contract_or_behavior_changes": false,
+  "structural_proof": "RUNTIME_VERIFICATION.json",
+  "gas_results_are_not_asserted_by_this_plan": true,
+  "execution_scope_note": "No-replay setup provenance applies to live-001 only. The subsequent reader-context refusal requires the separately specified known-included account-state reconstruction in RECOVERY_PLAN.json; reconstruction is not additional profile coverage.",
+  "cases": ["opening-ZZZ", "opening-ETH", "growth-ETH", "growth-ZZZ"],
+  "required_population": {
+    "genuinely_minted_and_finalized_NFTs": 1000,
+    "prior_actual_Entry_activations": 999,
+    "incumbent_addresses": 1,
+    "entrant_addresses": 1,
+    "royalty_ERC20_currencies": 64,
+    "royalty_assets_including_ETH": 65,
+    "physical_Vault_owned_LP_positions": 2,
+    "prior_royalty_weight": 1499,
+    "final_royalty_weight": 1500,
+    "royalty_receipt_smallest_units_per_currency": 2996,
+    "opening_window_seconds": 3600,
+    "synthetic_contribution_lower_USD18": "110000000000000000000"
+  },
+  "unchanged_limits": {
+    "contribution_gas": 32000000,
+    "contribution_padding_bps": 2000,
+    "maximum_admitted_estimate": 26666666,
+    "maintenance_gas": 24000000,
+    "maintenance_padding_bps": 2500,
+    "activation_token_balance_read_gas": 50000,
+    "isolated_royalty_sync_gas": 1000000,
+    "legacy_default_gas": 12000000,
+    "no_trace_or_receipt_gas_substituted_for_estimate": true
+  },
+  "required_proofs": [
+    "Exact normal39 construction/arguments/parents/actual runtime; real one-time seal, sixteen bindings and unmodified Registry native checks.",
+    "Cold eth_estimateGas, full20% rounded-up admission, exact padded eth_call/trace and included local receipt with archived envelope.",
+    "Marginal main LP and net-NAV shares, both physical LPs independently valued from actual L/ticks/sqrt, unchanged residual identity/range/liquidity/custody and unchanged rebalance clock.",
+    "Actual4 enrollment words per65currencies at each pre-case anchor; exact ETH1..999 and ERC8..999, through1000 for growth, unused24bits zero.",
+    "Every1000x65 royalty claimable view equals an independent individual-ticket model; all1000 ownership/shares/membership/rarity/ticket rights checked.",
+    "All1000 actual ETH/ZZZ LP claimable views exhaust liabilities and actual backing. Individual LP allocation formula and actual holder claims remain separate proofs.",
+    "Exact-amount ZZZ approval separately recorded and consumed tozero; ETH requires no principal-token approval. Entry/manager temporary balances and approvals reconcile.",
+    "No prior mint/trait/Entry replay in live-001. Later known-included reconstruction follows RECOVERY_PLAN.json. No public transaction, existing-chain reset, site/service/signer/journal adoption or paused-heartbeat restart."
+  ],
+  "fixture_and_coverage_limits": [
+    "Actual pinned native dependency code with synthetic constructor defaults/token balance funding; no original-chain history or totalSupply proof.",
+    "Controlled VRF words, verified SeaDrop fixture installation and a test public sale, not live VRF/OpenSea qualification or final launch stages.",
+    "Four correlated price-publication fixtures; synthetic outside liquidity/trading. No independent market-depth, highest-liquidity reference, provider or Robinhood complete-fee qualification.",
+    "Same-pool static1.002% LP fee and synthetic zero protocol fee; future actual fee/provider conditions require fresh qualification.",
+    "Own-lab case branches only, with all receipts/proofs archived before revert and no pending-transaction revert. No universal cold/fault/order/lifetime/wallet/claim/maintenance coverage."
+  ],
+  "production_approved": false
+}

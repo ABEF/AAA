@@ -1,0 +1,245 @@
+{
+  "baseline": "63bf54159bded754e27621d1ba5b6ae0be48c5e3",
+  "new_test_only_compiles": [
+    {
+      "actual_receipt_sha256": "cd3c41dfbba1fc8515ae260abf6519a75e5e6c2af610d3e73011f861c6bfd0c6",
+      "private_stage": "actor-compile-001",
+      "receipt": {
+        "compiler_input_sha256": "20e8ce4a3f1f6415f46de39b0cd26ece8cf59a5bb920d7ff715f7121839d6720",
+        "compiler_output_sha256": "e8258a4b5d0ac64f4f643e4d85ebeeb717e97fbe526f23b7bcf640ce3fd760b5",
+        "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+        "creation_bytes": 10142,
+        "elapsed_seconds": 1.610000000000582,
+        "errors": [],
+        "exit_code": 0,
+        "kind": "private_interfaces_only_external_actor_compile",
+        "normal_size_limits_pass": true,
+        "observed_UTC": "2026-12-03T00:26:52.509037+00:00",
+        "pass": true,
+        "production_approved": false,
+        "production_contracts_compiled": false,
+        "runtime_bytes": 8989,
+        "schema": 1,
+        "settings": {
+          "evmVersion": "cancun",
+          "optimizer": {
+            "details": {
+              "yul": false
+            },
+            "enabled": true,
+            "runs": 1
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode.object",
+                "evm.deployedBytecode.object",
+                "metadata"
+              ]
+            }
+          },
+          "viaIR": true
+        },
+        "source_sha256": "895469e6fecfef91c306766b05fb6507d6ff9d559b64c6036935ee9133ae3816",
+        "source_unchanged": true,
+        "tests_or_EVM_run": false
+      }
+    },
+    {
+      "actual_receipt_sha256": "07da0e13062e3babbc2d493ec8dd0414cb51d860260bb8705f0e3895f36539f8",
+      "private_stage": "vrf-compile-001",
+      "receipt": {
+        "artifact_sha256": "36fe9d0d2fedb29a6db4c34390b1ee20ef83c80c92cd6f03263b15fa0bad10a6",
+        "compiler_input_sha256": "79224cc7f0779453d2ce710ee944eb3a36e951497513850d1bf4a704d6df0b13",
+        "compiler_output_sha256": "038e5eca49c0e687516b1e192332f2dc63053618550648278e805b5d6211417a",
+        "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+        "creation_bytes": 5707,
+        "elapsed_seconds": 0.8290000000015425,
+        "errors": [],
+        "exit_code": 0,
+        "kind": "private_interfaces_only_batch_vrf_compile",
+        "observed_UTC": "2026-12-03T00:37:47.413679+00:00",
+        "pass": true,
+        "production_approved": false,
+        "production_contracts_compiled": false,
+        "runtime_bytes": 4930,
+        "schema": 1,
+        "settings": {
+          "evmVersion": "cancun",
+          "optimizer": {
+            "details": {
+              "yul": false
+            },
+            "enabled": true,
+            "runs": 1
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode.object",
+                "evm.deployedBytecode.object",
+                "metadata"
+              ]
+            }
+          },
+          "viaIR": true
+        },
+        "source_sha256": "e8b4ab10e4471aa3523f3028c3f88351ef55ec8c05dc48b1c52489006dfe11c2",
+        "source_unchanged": true,
+        "tests_or_EVM_run": false
+      }
+    },
+    {
+      "actual_receipt_sha256": "71ca02fc49ab070b2545a96f9ad2a35c26e73fdd2407ab9ceb03cd3feb17bca8",
+      "private_stage": "guard-hash-compile-001",
+      "receipt": {
+        "actual_exit_code": 0,
+        "artifact_sha256": "ff4421cd0f0551eafed59e061750b4790b48394e9f7e57d7980282298062bf88",
+        "compiled_production_contracts": 0,
+        "compiler_input_sha256": "938311f51d664a4e6325f61533cfac6778d023fd9cd6b93d7496b9d3c127201d",
+        "compiler_output_sha256": "421470dddf87c0bef27e5a35b6c07b2a648d8e3da31959a7cf6d60220d8b0ba5",
+        "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+        "creation_bytes": 910,
+        "elapsed_seconds": 1.2029999999977008,
+        "gas_claim": "Read cap1M includes constructor code-deposit. At most64 hashes/call; actual live execution remains the next affected fixture check.",
+        "pass": true,
+        "schema": 1,
+        "settings": {
+          "evmVersion": "cancun",
+          "optimizer": {
+            "details": {
+              "yul": false
+            },
+            "enabled": true,
+            "runs": 1
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode.object",
+                "metadata"
+              ]
+            }
+          },
+          "viaIR": true
+        },
+        "source_and_compiler_unchanged": true,
+        "source_sha256": "fa2fa2beb9278fea897e62bd8e46000fa7bdf6bb8aa9febddc5dafa0fbce1325",
+        "tests_EVM_RPC_services_run": 0
+      }
+    },
+    {
+      "actual_receipt_sha256": "45ad1264caa5f206588ccc843a26c57d8435cccbf45c00b16c93f0092f4f7087",
+      "private_stage": "rights-compile-001",
+      "receipt": {
+        "EVM_or_RPC_used": false,
+        "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+        "elapsed_seconds": 0.8910000000032596,
+        "input_sha256": "35277e1ad64037eeaa1ebc98a2dfb60ebf1ef577017272536bccad84d4dc122c",
+        "output_sha256": "32030767828522c051bef853b45dd81e5e7b82c0683643a68a4f1cbf5f5e0625",
+        "pass": true,
+        "probes": {
+          "Q03LPRightsProbe": {
+            "creation_bytes": 2564,
+            "creation_sha256": "383e7c28446b2bf9f64b8fde4aba693cb9de7d4339c610a94d9207fca7a89ec3"
+          },
+          "Q03RoyaltyRightsProbe": {
+            "creation_bytes": 1779,
+            "creation_sha256": "32ec24f778d4acb133c24a565ed65d0078c30cb9fc6f3fed2b8da4c2de5b2d36"
+          }
+        },
+        "protocol_compile_or_test_runs": 0,
+        "schema": 1,
+        "source_bracket_stable": true,
+        "source_sha256": "16037a2d968a3a890fde229c996b003cdae0b6e2c87b5c39d5b89cce43d9f829"
+      }
+    }
+  ],
+  "production_sources_changed": false,
+  "raw_state_configuration_runtime_or_signer_packages_included": false,
+  "schema": 1,
+  "scope": "Exact fixture-source snapshots, not installed operating tools. Original private cache layout/data and pinned external tools are prerequisites.",
+  "sources": [
+    {
+      "bytes": 8988,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/ExternalActor.sol",
+      "sha256": "895469e6fecfef91c306766b05fb6507d6ff9d559b64c6036935ee9133ae3816",
+      "source": "cache-q03-fullgraph-20261203/ExternalActor.sol"
+    },
+    {
+      "bytes": 3935,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/BatchVRF.sol",
+      "sha256": "e8b4ab10e4471aa3523f3028c3f88351ef55ec8c05dc48b1c52489006dfe11c2",
+      "source": "cache-q03-fullgraph-20261203/BatchVRF.sol"
+    },
+    {
+      "bytes": 914,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/GuardCodeHash.sol",
+      "sha256": "fa2fa2beb9278fea897e62bd8e46000fa7bdf6bb8aa9febddc5dafa0fbce1325",
+      "source": "cache-q03-fullgraph-20261203/GuardCodeHash.sol"
+    },
+    {
+      "bytes": 6753,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/guard_hash.py",
+      "sha256": "d2d10d8163f8c043c950a358157f1170aeff043ce766a4e1be5687a44f001e9a",
+      "source": "cache-q03-fullgraph-20261203/guard_hash.py"
+    },
+    {
+      "bytes": 4454,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/run_preflight.py",
+      "sha256": "8fc2420e15ff726de605be1bec525a0bd875da78518bf9d7ce159035bc98083b",
+      "source": "cache-q03-fullgraph-20261203/run_preflight.py"
+    },
+    {
+      "bytes": 17869,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/continuation.py",
+      "sha256": "90f631fba7a62de9eb66f189398a07bebd49118ff4dbb28e1b51017dfad9b31f",
+      "source": "cache-q03-fullgraph-20261203/continuation.py"
+    },
+    {
+      "bytes": 20669,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/continuation_v2.py",
+      "sha256": "8b63f81e65bef3f8716b2578a7136837a6ec7ff1d1e56e39b0147b160750c83b",
+      "source": "cache-q03-fullgraph-20261203/continuation_v2.py"
+    },
+    {
+      "bytes": 13253,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/hybrid_stage.py",
+      "sha256": "a336766ee689e31bf648518216cc5fcbd93cce2571f6ed3b1fe5a648011404db",
+      "source": "cache-q03-fullgraph-20261203/hybrid_stage.py"
+    },
+    {
+      "bytes": 20739,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/gas_financial.py",
+      "sha256": "fde590117f0e4c86fca8dd785b944a79dfacce9a057eef8d2b0be39721683782",
+      "source": "cache-q03-fullgraph-20261203/gas_financial.py"
+    },
+    {
+      "bytes": 11503,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/case_runner.py",
+      "sha256": "aa1df51cef23a7423bfe285de28d648845bcdb6194b4e4fd103dfc29407e07d5",
+      "source": "cache-q03-fullgraph-20261203/case_runner.py"
+    },
+    {
+      "bytes": 9036,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/run_live.py",
+      "sha256": "4783a6b10e82b2304691c8567a03e95164dbce5424158ea725db98cf5685f645",
+      "source": "cache-q03-fullgraph-20261203/run_live.py"
+    },
+    {
+      "bytes": 3629,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/compile_vrf.py",
+      "sha256": "20d808567c268c15ad9abf7be8209549df06e2ad42984d23e500c0bb39ff7bd7",
+      "source": "cache-q03-fullgraph-20261203/compile_vrf.py"
+    },
+    {
+      "bytes": 3745,
+      "published_snapshot": "evidence/q03-fullgraph-20261203/verification/fixture/compile_guard_hash_001.py",
+      "sha256": "e8243f9faa0fb9b30d5e859097f9a99cac51b1e4fa7d1d70299c7b8d533511e6",
+      "source": "cache-q03-fullgraph-20261203/compile_guard_hash_001.py"
+    }
+  ]
+}
