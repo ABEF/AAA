@@ -5306,6 +5306,11 @@ rollout procedure. No running service or website is changed by source publicatio
 Use [gas-aware claim planning](CLAIM_PLANNING.md) for an explicit selection
 of at most32 NFT/currency/ledger entries. Review only next_batch, submit through
 the independently reviewed wallet, confirm it, then replan remaining_claims.
+Compare the refreshed results with the receipt. If all selected claims paid, a
+fresh review of those entries should show zero unless new receipts accrued. If
+an NFT transferred, resolve its current owner and use that wallet for a fresh
+review of attached unpaid rights. When a currency recovers, review its original
+raw amount again before trying the claim. [Isolated qualification](../reports/CURRENT_REVIEW.md#q03-mixed-claim-planning-and-settlement).
 Every zero, blocked or unavailable entry stays explicit; opaque refusal does
 not prove a bad currency. No batch queue, autoresend or limit increase occurs.
 No service restart/config change is authorized by this source update.

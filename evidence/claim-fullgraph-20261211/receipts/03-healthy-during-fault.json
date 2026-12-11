@@ -1,0 +1,84 @@
+{
+  "all_selected_rights_and_custody_checked": true,
+  "books_after": {
+    "rewards/0x0000000000000000000000000000000000000000": {
+      "balance": "205713886952686671",
+      "direct_liabilities": "0",
+      "liabilities": "205713886952686671",
+      "orphaned": "0"
+    },
+    "royalties/0x0000000000000000000000000000000000000000": {
+      "accounted": "2986",
+      "balance": "2986",
+      "liabilities": "2986",
+      "opening": "0",
+      "orphaned": "0",
+      "pending": "0"
+    },
+    "royalties/0xb90a5835067bfdab9454116f7489e37d6a4980ed": {
+      "accounted": "2988",
+      "balance": "2988",
+      "liabilities": "2988",
+      "opening": "0",
+      "orphaned": "0",
+      "pending": "0"
+    }
+  },
+  "books_before": {
+    "rewards/0x0000000000000000000000000000000000000000": {
+      "balance": "205713886952686671",
+      "direct_liabilities": "0",
+      "liabilities": "205713886952686671",
+      "orphaned": "0"
+    },
+    "royalties/0x0000000000000000000000000000000000000000": {
+      "accounted": "2988",
+      "balance": "2988",
+      "liabilities": "2988",
+      "opening": "0",
+      "orphaned": "0",
+      "pending": "0"
+    },
+    "royalties/0xb90a5835067bfdab9454116f7489e37d6a4980ed": {
+      "accounted": "2988",
+      "balance": "2988",
+      "liabilities": "2988",
+      "opening": "0",
+      "orphaned": "0",
+      "pending": "0"
+    }
+  },
+  "effective_price_wei": "1000000007",
+  "fresh_execution_estimate": 169516,
+  "intent_sha256": "fa49f8c9fb2b702469b251b20d7601ac82ec4ca8c4af8252ca429f594e7b8f9e",
+  "network_gas_paid_wei": "162084001134588",
+  "paid_operations": [
+    {
+      "amount_raw": "2",
+      "asset": "0x0000000000000000000000000000000000000000",
+      "owner": "0x000000000000000000000000000000000000a0a0",
+      "royalty": true,
+      "token_id": "102753703069387357636221013339011913063361283905517913390210560338779675528854"
+    }
+  ],
+  "pre_block": {
+    "hash": "0x097d892b697c3995f5186912c4203646f98391842944b589f8e1a83ac2483e79",
+    "number": "0x5ec"
+  },
+  "read_only_proof": true,
+  "receipt_block": {
+    "hash": "0x830a85a3bb0aeded77c1b279f440b38563e19efeec82dbc2ee11c481facc0087",
+    "number": "0x5ed"
+  },
+  "receipt_gas_used": 162084,
+  "transaction_hash": "0x70a413d670d925c6938a28a37df8e0d033215570989105efbae4669af0e27166",
+  "unpaid_selected_and_control_checks": 5,
+  "wallet_balances_after": {
+    "0x0000000000000000000000000000000000000000": "9971567964748172548541687",
+    "0xb90a5835067bfdab9454116f7489e37d6a4980ed": "8"
+  },
+  "wallet_balances_before": {
+    "0x0000000000000000000000000000000000000000": "9971567964910256549676273",
+    "0xb90a5835067bfdab9454116f7489e37d6a4980ed": "8"
+  }
+}

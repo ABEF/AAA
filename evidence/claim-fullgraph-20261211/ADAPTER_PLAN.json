@@ -1,0 +1,9 @@
+{
+  "adapted_body_sha256": "0a6d2b5493148055e78d6f4208ffbe41c287f818f5324c2a59c7ffdcfc24b9f5",
+  "adapter_source_sha256": "5549642d3e5c8a813033cc37b17b27e54bee44fadc52a0275954e00831568ece",
+  "exclusive_new_loopback_node": true,
+  "no_unreviewed_mutation_modes": true,
+  "original_reconstruction_source_sha256": "ed5651f8ce223629a382b896e75355a2d56ac7253a4d8a3d2e31c055b8b63fed",
+  "previous_case_and_smoke_section_replaced": true,
+  "source_equivalent_known_included_setup_replays": 986
+}

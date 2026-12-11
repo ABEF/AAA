@@ -1,5 +1,14 @@
 # Gas-aware unsigned claim planning
 
+The current 1,000-active-NFT bitmap fixture qualified five requests through the
+normal local HTTP worker. A funded 32-entry selection of native LP and ETH/ERC20
+royalties fit at 6,494,308 gas with full 20% padding. After its confirmed payout,
+all 32 entries read zero. Separate controls verified that a healthy claim paid
+during a currency fault, the fault stayed visible, and the new owner received the
+transferred NFT's attached LP rewards. The recovered currency's exact remaining
+amount was verified in a fresh draft. Qualify actual provider capacity and fees
+separately. [Current workload and limits](../reports/CURRENT_REVIEW.md#q03-mixed-claim-planning-and-settlement).
+
 [Current full-normal evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/full-claim-admission-20261120/REVIEW.md)
 uses the normal Projection with real F6 Access/Registry and all26 API pins.
 A32-entry late-currency failure exhausted1,024 calls after healthy prefixes.

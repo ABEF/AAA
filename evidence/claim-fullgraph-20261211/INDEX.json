@@ -1,0 +1,177 @@
+{
+  "actual_NFT_transfers": 1,
+  "actual_claim_batches": 3,
+  "actual_selected_claim_operations_paid": 34,
+  "artifacts": [
+    {
+      "bytes": 2681,
+      "original": "root/PLAN.json",
+      "path": "PLAN.json",
+      "sha256": "ed8d344249a340a8f7346a5132c691b87fd03146d35accafddc019a023a43ff9"
+    },
+    {
+      "bytes": 12999,
+      "original": "root/PRESERVATION.json",
+      "path": "PRESERVATION.json",
+      "sha256": "f223346c33a0fd6e1bd933b5018f88a4c7f0b6f3ef2e6adea0e319e23c39b72d"
+    },
+    {
+      "bytes": 499,
+      "original": "attempt-01-plan.json",
+      "path": "ADAPTER_PLAN.json",
+      "sha256": "f460e03cc0d2e45e56d8c939c1313073c5ca39ba36ca40ab4c4ab417eb0eecba"
+    },
+    {
+      "bytes": 1255,
+      "original": "attempt-01/STATE_EQUIVALENCE.json",
+      "path": "STATE_EQUIVALENCE.json",
+      "sha256": "9cc2107192669a13cd426aba2330fdf0f17a4d077c24be8edfcaac091837cee0"
+    },
+    {
+      "bytes": 900,
+      "original": "attempt-01/CLAIM_FIXTURE_READY.json",
+      "path": "FIXTURE_READY.json",
+      "sha256": "d87ce614e67a81dc93d42317875a87ae09ea9987ce8446b24481a7398a1fe505"
+    },
+    {
+      "bytes": 113,
+      "original": "attempt-01/STOP.json",
+      "path": "STOP.json",
+      "sha256": "5e7979354e63e50497ae9daa2dc38c4df525608cf4a8b0dd2a16c884daaca3ab"
+    },
+    {
+      "bytes": 140,
+      "original": "attempt-01/node/cleanup.json",
+      "path": "NODE_CLEANUP.json",
+      "sha256": "57499107c5b0256a0cd43e6ad1446ada3dfb166846fb5416e965296893685722"
+    },
+    {
+      "bytes": 302,
+      "original": "READY.json",
+      "path": "READY.json",
+      "sha256": "06db0c5b27c755666b087a6e0f8ba3e588768f0361bbfff63843c7182c7b9f6a"
+    },
+    {
+      "bytes": 29453,
+      "original": "attempt-01/RESULT.json",
+      "path": "RUN_RESULT.json",
+      "sha256": "a37837959a94e91f8921c433c79da0f3fcf949cf5100cd1187dd6078896c54d7"
+    },
+    {
+      "bytes": 1544,
+      "original": "attempt-01/mixed-claims/SETUP.json",
+      "path": "SETUP.json",
+      "sha256": "e11fbb13fa1d43d2aa5355d0f0701877f158c8aef8f3a1d8488582564af0ea2d"
+    },
+    {
+      "bytes": 43624,
+      "original": "attempt-01/mixed-claims/01-initial-32-PLAN.json",
+      "path": "plans/01-initial-32.json",
+      "sha256": "8a72b7d0104f272c7cb6c380de34f32f28ab342b9a5ef8d5c37ad9db5b1a682e"
+    },
+    {
+      "bytes": 22310,
+      "original": "attempt-01/mixed-claims/02-confirmed-replan-PLAN.json",
+      "path": "plans/02-confirmed-replan.json",
+      "sha256": "d70882068b0a3b428ae83324180571ab8efcad802fe5ec1f1f9309b84d76dff9"
+    },
+    {
+      "bytes": 9158,
+      "original": "attempt-01/mixed-claims/03-fault-and-owner-PLAN.json",
+      "path": "plans/03-fault-and-owner.json",
+      "sha256": "2846ae17725cdafa741c256c7ebd4f6cd2fa8365eb1c1dbf9392133ab46c9448"
+    },
+    {
+      "bytes": 7985,
+      "original": "attempt-01/mixed-claims/04-recovered-original-owner-PLAN.json",
+      "path": "plans/04-recovered-original-owner.json",
+      "sha256": "057913bbed643066807a03f5adc523807059084112313cc197c724cc1071ced6"
+    },
+    {
+      "bytes": 7127,
+      "original": "attempt-01/mixed-claims/05-current-owner-PLAN.json",
+      "path": "plans/05-current-owner.json",
+      "sha256": "6ad3e2b340f0ba9a6f7579ba71c7f542f09d58fe787a05a2dd57f489eef99a56"
+    },
+    {
+      "bytes": 11746,
+      "original": "attempt-01/mixed-claims/01-mixed-PROOF.json",
+      "path": "receipts/01-mixed.json",
+      "sha256": "37d3326c98d2cbc51163ce9da4c461067700ffa811b94d640429a55622526cbf"
+    },
+    {
+      "bytes": 2674,
+      "original": "attempt-01/mixed-claims/03-healthy-during-fault-PROOF.json",
+      "path": "receipts/03-healthy-during-fault.json",
+      "sha256": "e327e2799cc63767fd6034ec40ed6cf5728227f657fda756cc064c1647ab362b"
+    },
+    {
+      "bytes": 1706,
+      "original": "attempt-01/mixed-claims/05-current-owner-PROOF.json",
+      "path": "receipts/05-current-owner.json",
+      "sha256": "efb57b4b5f0d6e8ff4c97d59f44e94fd4a6a304ef88d0e9433a9a5d27a5d8b96"
+    },
+    {
+      "bytes": 765,
+      "original": "attempt-01/mixed-claims/TRANSFER_PROOF.json",
+      "path": "receipts/TRANSFER.json",
+      "sha256": "e28a9e534f6af3e11a4cdb58d5ded92e0dd2e8464a325a6b40e7749dbf1b99dd"
+    },
+    {
+      "bytes": 9287,
+      "original": "run_fixture.py",
+      "path": "verification/run_fixture.py",
+      "sha256": "5549642d3e5c8a813033cc37b17b27e54bee44fadc52a0275954e00831568ece"
+    },
+    {
+      "bytes": 20069,
+      "original": "scenario.py",
+      "path": "verification/scenario.py",
+      "sha256": "819075e5ae9faececf074e0e37aba4872672b0b360b6b2ce475c24531f415e7b"
+    },
+    {
+      "bytes": 7410,
+      "original": "claim_transport.py",
+      "path": "verification/claim_transport.py",
+      "sha256": "93d656754d813b77365a40389777a35581cdb805064e0fea9f521892966e543e"
+    },
+    {
+      "bytes": 26192,
+      "original": "proof.py",
+      "path": "verification/proof.py",
+      "sha256": "edc453809d871d4268c575e6e66a862ac153541d3ff05f1fbfb88804eb306491"
+    },
+    {
+      "bytes": 2893,
+      "original": "root/verify_preservation.py",
+      "path": "verification/verify_preservation.py",
+      "sha256": "da0253382f8f45bcd3579a1bbf0fb55b921a08284f5140e6d9e312fa048e0c0c"
+    }
+  ],
+  "baseline": "f814465b45ebd6a092dac7209b006e71b31f0fa2",
+  "build": "activation-bitmap-20261202",
+  "claim_ceiling": 12000000,
+  "includes_unsigned_endpoint_stock_worker_and_real_local_receipts": true,
+  "initial_HTTP_wall_seconds": 21.609,
+  "initial_estimated_gas": 5411923,
+  "initial_full20_percent_padded_gas": 6494308,
+  "initial_logical_calls_upper_bound_via_chain_checks": 780,
+  "initial_physical_RPC_POSTs": 1556,
+  "initial_receipt_gas": 4919016,
+  "initial_selection_entries": 32,
+  "kind": "isolated_real39_mixed_claim_planning_and_settlement",
+  "known_included_setup_replays_add_no_qualification_coverage": 986,
+  "no_additional_observed_gas_split_required_for_this_selection": true,
+  "old_suites_rerun": 0,
+  "original_selection_fully_paid_then_zero_replan": true,
+  "padding_bps": 2000,
+  "private_exact_RPC_wire_sha256": "2551eb1f377f2ca1021e7e62b21a34eed464209e8143e825a5e48536a0ee47d1",
+  "private_states_configurations_and_raw_wires_excluded": true,
+  "production_approved": false,
+  "public_transactions": 0,
+  "recaptured_fault_case_separate_from_original_paid_selection": true,
+  "recovered_currency_exact_units_read_and_planned_without_submission": true,
+  "schema": 1,
+  "scope": "Ordinary local HTTP WorkerPool with one worker and real wall time, transparent bounded owned read-only wire observation, one confirmation, positive local fee assumptions, controlled exact-transfer royalty tokens and selected real payouts. Other combinations, larger gas demand and actual provider, complete fees, sustained operating and production release remain separate.",
+  "successful_HTTP_plans": 5
+}

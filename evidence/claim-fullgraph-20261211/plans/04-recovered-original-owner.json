@@ -1,0 +1,203 @@
+{
+  "elapsed_seconds": 13.078,
+  "request": {
+    "action": "claim",
+    "claims": [
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "royalty": false,
+        "token_id": "13348836711736148526137335726910761689052251122840905272510795646688034120258"
+      },
+      {
+        "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+        "royalty": true,
+        "token_id": "86721253712514489453063261399170623794381624935225041152323407694130525164882"
+      }
+    ],
+    "wallet": "0x000000000000000000000000000000000000a0a0"
+  },
+  "response_sha256": "46254165edb737a3dd85a7418331208ef87a52bd649830b283fdfc442999888b",
+  "result": {
+    "automatic_submission": false,
+    "chain_id": 4663,
+    "entries": [
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "decimals": 18,
+        "reason": "wallet_not_current_owner",
+        "royalty": false,
+        "selection_index": 0,
+        "status": "blocked",
+        "symbol": "ETH",
+        "token_id": "13348836711736148526137335726910761689052251122840905272510795646688034120258",
+        "view_raw": null
+      },
+      {
+        "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+        "decimals": 6,
+        "reason": "fresh_exact_batch_simulation_succeeded",
+        "royalty": true,
+        "selection_index": 1,
+        "status": "in_next_batch",
+        "symbol": "R0",
+        "token_id": "86721253712514489453063261399170623794381624935225041152323407694130525164882",
+        "view_raw": "2"
+      }
+    ],
+    "expires_at": 1797029273,
+    "kind": "unsigned_claim_plan",
+    "lifecycle": {
+      "claims_available_by_lifecycle": true,
+      "handoff_destination_controller": null,
+      "handoff_phase": "idle",
+      "lp_exit_phase": "operating",
+      "lp_exit_phase_code": 0,
+      "lp_exit_started": false,
+      "new_economic_work_available_by_lifecycle": true,
+      "origin": {
+        "chain_id": 4663,
+        "vault": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1"
+      },
+      "origin_available": true,
+      "paused": false,
+      "peer_deployments_verified": false,
+      "predecessor_controller": null,
+      "preparation_active": false,
+      "scope": "Confirmed same-chain lifecycle only. Flags are lifecycle permissions, not execution guarantees. Peer addresses are source commitments; no peer code or cross-chain finality is verified.",
+      "state": "operating",
+      "state_code": 0,
+      "successor_controller": null,
+      "transfers_available_by_lifecycle": true
+    },
+    "next_batch": {
+      "action": "claim",
+      "approvals_required": false,
+      "claim_operations": [
+        {
+          "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+          "decimals": 6,
+          "royalty": true,
+          "simulated_raw": "2",
+          "symbol": "R0",
+          "token_id": "86721253712514489453063261399170623794381624935225041152323407694130525164882",
+          "view_raw": "2"
+        }
+      ],
+      "expires_at": 1797029273,
+      "kind": "unsigned_transaction_draft",
+      "network_gas": {
+        "configured_gas_limit": "12000000",
+        "confirmed_block_gas_limit": "32000000",
+        "currency": "native",
+        "effective_gas_limit": "12000000",
+        "estimated_fee_wei": "255538001788766",
+        "estimated_units": "255538",
+        "fee_policy_review_hash": "0x23f14b346b6dd326261516284495dae99bc31565f65076029ac51eb5d97bfdfe",
+        "full_twenty_percent_headroom": true,
+        "includes_all_network_components": true,
+        "policy_schema": 2,
+        "price_source": "eth_gasPrice at preparation time",
+        "price_wei": "1000000007",
+        "suggested_limit": "306646",
+        "suggested_limit_cost_wei": "306646002146522",
+        "wallet_must_refresh": true
+      },
+      "prepared_at": 1797029213,
+      "provenance": {
+        "block_hash": "0x85678c629f1edf1a9e42fbaccf60e865a41487d3f5322e5d8574f6c081f39b72",
+        "block_number": 1518,
+        "block_timestamp": 1797029199,
+        "configuration_sha256": "116e2c63dac552a5e608c059a146f25ba4343dcaf507c73a514e53919fdb919d",
+        "confirmations": 1,
+        "deployment_block": 1,
+        "deployment_block_hash": "0xe1390e2ab7dcf8d99a61f60a53de15e2821704e528bdd878f29009b98258b64d",
+        "eip1898_require_canonical": true,
+        "observed_head": 1518,
+        "protocol_finalized": false,
+        "transaction_configuration_sha256": "fed1573d692223fbad8f4c7c819aaaa46fcb31744d119c8013b9e4037fa91ddc"
+      },
+      "schema": 2,
+      "scope": "Unsigned confirmed-block simulation only. Expiry is a client rule, not an on-chain deadline. Independently verify deployment/account/chain/calldata, re-simulate and estimate current gas before signing. No pending transaction, future payout, mint identity or production readiness is guaranteed.",
+      "simulation": {
+        "balance_overrides": false,
+        "gas_cap": "12000000",
+        "gas_estimate": "255538",
+        "succeeded": true
+      },
+      "transaction": {
+        "chainId": "0x1237",
+        "data": "0xbbeaec9300000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000001bfba7d7ca867a03de62fecba78498edcf9c807bec8319a5e165da025a622d552000000000000000000000000b90a5835067bfdab9454116f7489e37d6a4980ed0000000000000000000000000000000000000000000000000000000000000001",
+        "from": "0x000000000000000000000000000000000000a0a0",
+        "to": "0xa52d4b656c8173fe69d300c72eb170805653bf35",
+        "value": "0x0"
+      },
+      "wallet_revalidation_required": true
+    },
+    "planning": {
+      "attempts": [
+        {
+          "outcome": "simulated",
+          "selection_indices": [
+            1
+          ]
+        }
+      ],
+      "batch_optimality_guaranteed": false,
+      "final_batch_revalidated": true,
+      "maximum_selection": 32,
+      "maximum_trials": 10,
+      "simulation_gas_cap": "12000000",
+      "trial_count": 1
+    },
+    "prepared_at": 1797029213,
+    "production_approved": false,
+    "provenance": {
+      "accounting_version": 7,
+      "block_hash": "0x85678c629f1edf1a9e42fbaccf60e865a41487d3f5322e5d8574f6c081f39b72",
+      "block_number": 1518,
+      "block_timestamp": 1797029199,
+      "configuration_sha256": "116e2c63dac552a5e608c059a146f25ba4343dcaf507c73a514e53919fdb919d",
+      "custody_version": 5,
+      "eip1898_require_canonical": true,
+      "mint_integration_version": 2,
+      "observed_head": 1518,
+      "protocol_finalized": false,
+      "royalty_reporting_schema": 5,
+      "transaction_configuration_sha256": "fed1573d692223fbad8f4c7c819aaaa46fcb31744d119c8013b9e4037fa91ddc"
+    },
+    "remaining_claims": [
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "reason": "wallet_not_current_owner",
+        "royalty": false,
+        "selection_index": 0,
+        "status": "blocked",
+        "token_id": "13348836711736148526137335726910761689052251122840905272510795646688034120258"
+      }
+    ],
+    "replan_after_confirmation": true,
+    "schema": 2,
+    "scope": "Only next_batch is an executable unsigned review. Remaining entries are not transactions or diagnosed token faults. After confirmation, replan remaining claims against new confirmed ownership and balances. No signing, broadcasting, resend, queued future transaction or cross-currency sum is performed.",
+    "wallet": "0x000000000000000000000000000000000000a0a0"
+  },
+  "rpc": {
+    "logical_count_basis": "One chain check per attempt. Retries can increase checks above logical calls.",
+    "logical_rpc_calls_upper_bound": 414,
+    "physical_rpc_posts": 824,
+    "record_count": 824,
+    "rpc_errors": [],
+    "rpc_methods": {
+      "eth_blockNumber": 4,
+      "eth_call": 298,
+      "eth_chainId": 414,
+      "eth_estimateGas": 2,
+      "eth_gasPrice": 2,
+      "eth_getBalance": 2,
+      "eth_getBlockByHash": 3,
+      "eth_getBlockByNumber": 8,
+      "eth_getCode": 91
+    },
+    "start_index": 3342
+  },
+  "status": 200
+}

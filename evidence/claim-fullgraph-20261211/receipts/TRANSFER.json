@@ -1,0 +1,21 @@
+{
+  "attached_rights": [
+    {
+      "amount": "210453197780797",
+      "asset": "0x0000000000000000000000000000000000000000",
+      "execution_refusal": false,
+      "royalty": false
+    },
+    {
+      "amount": "29473660538441",
+      "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "execution_refusal": false,
+      "royalty": false
+    }
+  ],
+  "block_hash": "0xfdbd810d9d4e38ed71d9030646ea8677c81171271cd5d7fc6a40fde579cb3217",
+  "current_owner": "0x000000000000000000000000000000000000b0b1",
+  "previous_owner": "0x000000000000000000000000000000000000a0a0",
+  "token_id": "13348836711736148526137335726910761689052251122840905272510795646688034120258",
+  "transaction_hash": "0xeba63883857d84cb31bbf92b88438f65768d4d59fd263eafda2e4307c12c4830"
+}

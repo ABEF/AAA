@@ -200,6 +200,13 @@ records compiler delta and scope limits; this is not independent audit or full C
   Claim-balance capture uses5 full headers and25 receipt/no-mutation bindings.
   No production source, profile, permission, default, environment or journal adoption.
 
+  The current bitmap graph also passed a 32-entry mixed claim batch through
+  normal isolated HTTP planning, payout and confirmed replanning at 1,000 active
+  NFTs. Keep the 6,494,308 padded gas scope tied to that selection and the 12M
+  ceiling with full 20% padding. Separate fault and transfer controls paid only
+  the reviewed healthy and current-owner claims. Provider fees, heavier
+  selections and operating adoption remain separate. [Review](reports/CURRENT_REVIEW.md#q03-mixed-claim-planning-and-settlement).
+
 - The frozen normal-F6 Solidity baseline is `activation-final-six-20261118`:
   factory payload6/allocation2, accounting7/LP-allocation1, custody5, portfolio2,
   maintenance3, confirmation3, compound4, emergency2, direct Entry3/review2,

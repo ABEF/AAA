@@ -1,0 +1,21 @@
+{
+  "activated_nfts": 1000,
+  "active_eligibility_ticket_weight": 1500,
+  "entry_setup_full20_percent_padded_gas": 26980442,
+  "entry_setup_transaction": "0x77a331c3345cbaca08f368fc96a939e1c85db167955c974745d8871accb806fb",
+  "entry_setup_transactions": 1,
+  "head_account_state_root": "0x92ae027177edb7c08c241ee3de4af3cbb51d132e219ecd4b0e379bee73fbcec5",
+  "head_block_hash": "0xa489eda59268938ecd0137eb2838591ee49ab9c6c49c08184fa6242e05f71e99",
+  "head_block_number": 1512,
+  "kind": "fixture_setup_not_claim_qualification",
+  "minted_nfts": 1000,
+  "normal_build": "activation-bitmap-20261202",
+  "old_opening_ticket_weight": 1499,
+  "owned_node_pid": 17152,
+  "previous_qualification_tests_rerun": 0,
+  "primary_and_secondary_v4_positions": 2,
+  "public_transactions": 0,
+  "royalty_currencies_including_native": 65,
+  "royalty_opening_backed_units_each": 2996,
+  "runtime_pins_verified": true
+}

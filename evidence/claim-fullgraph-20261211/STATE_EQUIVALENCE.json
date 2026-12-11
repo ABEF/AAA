@@ -1,0 +1,31 @@
+{
+  "NEW_admin_clock_choices": 64,
+  "NEW_header_hash": "0xcaefc273d94db801692566c8c1e8ba6083451ae72d03bb5ebaaf6420dcc98b8f",
+  "actual_guard": {
+    "actual_hashes_cached_between_guards": false,
+    "artifact_sha256": "ff4421cd0f0551eafed59e061750b4790b48394e9f7e57d7980282298062bf88",
+    "constructor_read_calls": 3964,
+    "deployed_collector_instances": 0,
+    "expected_raw_hashes_computed": 119,
+    "financial_state_cached": false,
+    "gas_per_read_call": 1000000,
+    "guards": 1984,
+    "live_target_hash_comparisons": 235644,
+    "maximum_targets_per_call": 64,
+    "maximum_targets_per_guard": 128
+  },
+  "actual_replayed_transactions": 986,
+  "all65_books_balances_counters_equal": true,
+  "different_replayed_block_hashes": 135,
+  "existing_exact_approval_preserved": true,
+  "identical_old_header_history_claimed": false,
+  "original_header_hash": "0x1708d9dca245544c40145c56a2e6bcb39e910dd94ec872316dce2c9413d3f5f6",
+  "original_known_timestamps": 922,
+  "pass": true,
+  "profile_tests_rerun": 0,
+  "same_account_stateRoot": "0x76a358ee9b23dd9403eb29f983eb72475a3b29030e31d89f70a1063e3f9ca217",
+  "same_real39_and_native_runtime_guards": true,
+  "same_sender_nonces": true,
+  "same_two_LP_liquidity_ranges_custody": true,
+  "schema": 1
+}

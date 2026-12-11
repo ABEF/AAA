@@ -589,3 +589,6 @@ evidence/q03-fullgraph-20261203/** -text whitespace=cr-at-eol,-blank-at-eol,-bla
 
 # Source-exact isolated fault/recovery and organically aged Q03 evidence.
 evidence/q03-faults-20261211/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# Source-exact isolated mixed claim qualification.
+evidence/claim-fullgraph-20261211/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

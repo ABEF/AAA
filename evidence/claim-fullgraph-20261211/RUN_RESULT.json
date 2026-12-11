@@ -1,0 +1,735 @@
+{
+  "equivalence_evidence_sha256": "9cc2107192669a13cd426aba2330fdf0f17a4d077c24be8edfcaac091837cee0",
+  "guard": {
+    "actual_hashes_cached_between_guards": false,
+    "artifact_sha256": "ff4421cd0f0551eafed59e061750b4790b48394e9f7e57d7980282298062bf88",
+    "constructor_read_calls": 4004,
+    "deployed_collector_instances": 0,
+    "expected_raw_hashes_computed": 119,
+    "financial_state_cached": false,
+    "gas_per_read_call": 1000000,
+    "guards": 2004,
+    "live_target_hash_comparisons": 238024,
+    "maximum_targets_per_call": 64,
+    "maximum_targets_per_guard": 128
+  },
+  "kind": "new_real39_claim_scenario",
+  "old_profile_reruns": 0,
+  "public_transactions": 0,
+  "scenario": {
+    "executions": [
+      {
+        "all_selected_rights_and_custody_checked": true,
+        "books_after": {
+          "rewards/0x0000000000000000000000000000000000000000": {
+            "balance": "205713886952686671",
+            "direct_liabilities": "0",
+            "liabilities": "205713886952686671",
+            "orphaned": "0"
+          },
+          "royalties/0x0000000000000000000000000000000000000000": {
+            "accounted": "2988",
+            "balance": "2988",
+            "liabilities": "2988",
+            "opening": "0",
+            "orphaned": "0",
+            "pending": "0"
+          },
+          "royalties/0xb90a5835067bfdab9454116f7489e37d6a4980ed": {
+            "accounted": "2988",
+            "balance": "2988",
+            "liabilities": "2988",
+            "opening": "0",
+            "orphaned": "0",
+            "pending": "0"
+          }
+        },
+        "books_before": {
+          "rewards/0x0000000000000000000000000000000000000000": {
+            "balance": "210770701678104243",
+            "direct_liabilities": "0",
+            "liabilities": "210770701678104243",
+            "orphaned": "0"
+          },
+          "royalties/0x0000000000000000000000000000000000000000": {
+            "accounted": "2996",
+            "balance": "2996",
+            "liabilities": "2996",
+            "opening": "0",
+            "orphaned": "0",
+            "pending": "0"
+          },
+          "royalties/0xb90a5835067bfdab9454116f7489e37d6a4980ed": {
+            "accounted": "2996",
+            "balance": "2996",
+            "liabilities": "2996",
+            "opening": "0",
+            "orphaned": "0",
+            "pending": "0"
+          }
+        },
+        "effective_price_wei": "1000000007",
+        "fresh_execution_estimate": 5411923,
+        "intent_sha256": "2686ee7b274fbfde5972d0544fa9ed928bc872cd66fb2676b074ce62ecaf2001",
+        "network_gas_paid_wei": "4919016034433112",
+        "paid_operations": [
+          {
+            "amount_raw": "210846942513619",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "40184212847679983674243184633288579841995169513279304157869508944424510570653"
+          },
+          {
+            "amount_raw": "210439630391654",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "64035115818100271688741973822286304906190058428760669687570531617680779079388"
+          },
+          {
+            "amount_raw": "210847840336965",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "44327577825159754841809710943181551514688103455496879796927224992980566482206"
+          },
+          {
+            "amount_raw": "2",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": true,
+            "token_id": "44327577825159754841809710943181551514688103455496879796927224992980566482206"
+          },
+          {
+            "amount_raw": "210440716306054",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "86114373249769158171748798849402478246636193934944814067298556773762673151430"
+          },
+          {
+            "amount_raw": "210848738165328",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "24870385860869253709977965679416527591268941426307589561161261840137249250386"
+          },
+          {
+            "amount_raw": "210849844740521",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "4518497116663416470607628045387046340206942523995607831880733125894132541881"
+          },
+          {
+            "amount_raw": "2",
+            "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": true,
+            "token_id": "4518497116663416470607628045387046340206942523995607831880733125894132541881"
+          },
+          {
+            "amount_raw": "210442560932338",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "75648360331347465445623508267236323659984586075152281592931863096521862302494"
+          },
+          {
+            "amount_raw": "210850742584502",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "106479209212284101686142017045468936511546557999540988494319012019833934339283"
+          },
+          {
+            "amount_raw": "210443646875253",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "57124340671902662448513377074605796044819557845588649894487175413914387563188"
+          },
+          {
+            "amount_raw": "2",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": true,
+            "token_id": "57124340671902662448513377074605796044819557845588649894487175413914387563188"
+          },
+          {
+            "amount_raw": "210851640433504",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "100243640457506827554643158204581160701090553070325149988901062177644603272238"
+          },
+          {
+            "amount_raw": "210852747037342",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "2462063339267162924893571595634385456228423975503804898077315330446302284252"
+          },
+          {
+            "amount_raw": "210445491545625",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "59461317758479059563159423053718089850875861706918951764601782029069491150213"
+          },
+          {
+            "amount_raw": "2",
+            "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": true,
+            "token_id": "59461317758479059563159423053718089850875861706918951764601782029069491150213"
+          },
+          {
+            "amount_raw": "210853644901961",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "16882515172615937576241688667802215726124669151437896759329054964477900678677"
+          },
+          {
+            "amount_raw": "210854751526725",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "10516182421747050759276478612144244254866097822968721029546271566516055043192"
+          },
+          {
+            "amount_raw": "210447336244466",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "47232294638407495135798875810722069192434710986900297435002288779477501058977"
+          },
+          {
+            "amount_raw": "2",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": true,
+            "token_id": "47232294638407495135798875810722069192434710986900297435002288779477501058977"
+          },
+          {
+            "amount_raw": "210855649406964",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "20537203028217026507840269981246229606259556371061208472122271330785543499501"
+          },
+          {
+            "amount_raw": "210448422233394",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "47458886686829028387682419552754907417416778366521813470454334530111427468767"
+          },
+          {
+            "amount_raw": "210856547292223",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "23070453189890847373298479860611567682997610352003412239298571443718285396299"
+          },
+          {
+            "amount_raw": "2",
+            "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": true,
+            "token_id": "23070453189890847373298479860611567682997610352003412239298571443718285396299"
+          },
+          {
+            "amount_raw": "210857653945633",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "112116518039498809755873045827079889882149507539938344704129441390713067131541"
+          },
+          {
+            "amount_raw": "210450266976327",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "84170294244636579525934907021519558236267733256764302379138558975474204749571"
+          },
+          {
+            "amount_raw": "210858551846512",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "59990973958783386888767962502767089392671496036832304934463341969402328049724"
+          },
+          {
+            "amount_raw": "2",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": true,
+            "token_id": "59990973958783386888767962502767089392671496036832304934463341969402328049724"
+          },
+          {
+            "amount_raw": "210451352993774",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "1248574744688489714149029109882129484583802244734403215086775583671941821735"
+          },
+          {
+            "amount_raw": "210859449752411",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "44771767010096884017110553566521916087212610227743280568888085884913470760283"
+          },
+          {
+            "amount_raw": "210860556434477",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": false,
+            "token_id": "76954104329293588818201177960441003892382416718199234307789583645889380486655"
+          },
+          {
+            "amount_raw": "2",
+            "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": true,
+            "token_id": "76954104329293588818201177960441003892382416718199234307789583645889380486655"
+          }
+        ],
+        "pre_block": {
+          "hash": "0x6510da90705161033ad12fdf88bd82244ed192e7accadcf557ed1938f724432c",
+          "number": "0x5e9"
+        },
+        "read_only_proof": true,
+        "receipt_block": {
+          "hash": "0x770ba18ca9833bbc935b811499bf5cdac0cf9ecce4936762c8419e8b5f660c17",
+          "number": "0x5ea"
+        },
+        "receipt_gas_used": 4919016,
+        "transaction_hash": "0x5153f7371f1adf6d2c62054de7f0777c85c66aa564497fe5fd1d37b24f87b2e8",
+        "unpaid_selected_and_control_checks": 3,
+        "wallet_balances_after": {
+          "0x0000000000000000000000000000000000000000": "9971567965011107550382230",
+          "0xb90a5835067bfdab9454116f7489e37d6a4980ed": "8"
+        },
+        "wallet_balances_before": {
+          "0x0000000000000000000000000000000000000000": "9971567964873308859397762",
+          "0xb90a5835067bfdab9454116f7489e37d6a4980ed": "0"
+        }
+      },
+      {
+        "all_selected_rights_and_custody_checked": true,
+        "books_after": {
+          "rewards/0x0000000000000000000000000000000000000000": {
+            "balance": "205713886952686671",
+            "direct_liabilities": "0",
+            "liabilities": "205713886952686671",
+            "orphaned": "0"
+          },
+          "royalties/0x0000000000000000000000000000000000000000": {
+            "accounted": "2986",
+            "balance": "2986",
+            "liabilities": "2986",
+            "opening": "0",
+            "orphaned": "0",
+            "pending": "0"
+          },
+          "royalties/0xb90a5835067bfdab9454116f7489e37d6a4980ed": {
+            "accounted": "2988",
+            "balance": "2988",
+            "liabilities": "2988",
+            "opening": "0",
+            "orphaned": "0",
+            "pending": "0"
+          }
+        },
+        "books_before": {
+          "rewards/0x0000000000000000000000000000000000000000": {
+            "balance": "205713886952686671",
+            "direct_liabilities": "0",
+            "liabilities": "205713886952686671",
+            "orphaned": "0"
+          },
+          "royalties/0x0000000000000000000000000000000000000000": {
+            "accounted": "2988",
+            "balance": "2988",
+            "liabilities": "2988",
+            "opening": "0",
+            "orphaned": "0",
+            "pending": "0"
+          },
+          "royalties/0xb90a5835067bfdab9454116f7489e37d6a4980ed": {
+            "accounted": "2988",
+            "balance": "2988",
+            "liabilities": "2988",
+            "opening": "0",
+            "orphaned": "0",
+            "pending": "0"
+          }
+        },
+        "effective_price_wei": "1000000007",
+        "fresh_execution_estimate": 169516,
+        "intent_sha256": "fa49f8c9fb2b702469b251b20d7601ac82ec4ca8c4af8252ca429f594e7b8f9e",
+        "network_gas_paid_wei": "162084001134588",
+        "paid_operations": [
+          {
+            "amount_raw": "2",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000a0a0",
+            "royalty": true,
+            "token_id": "102753703069387357636221013339011913063361283905517913390210560338779675528854"
+          }
+        ],
+        "pre_block": {
+          "hash": "0x097d892b697c3995f5186912c4203646f98391842944b589f8e1a83ac2483e79",
+          "number": "0x5ec"
+        },
+        "read_only_proof": true,
+        "receipt_block": {
+          "hash": "0x830a85a3bb0aeded77c1b279f440b38563e19efeec82dbc2ee11c481facc0087",
+          "number": "0x5ed"
+        },
+        "receipt_gas_used": 162084,
+        "transaction_hash": "0x70a413d670d925c6938a28a37df8e0d033215570989105efbae4669af0e27166",
+        "unpaid_selected_and_control_checks": 5,
+        "wallet_balances_after": {
+          "0x0000000000000000000000000000000000000000": "9971567964748172548541687",
+          "0xb90a5835067bfdab9454116f7489e37d6a4980ed": "8"
+        },
+        "wallet_balances_before": {
+          "0x0000000000000000000000000000000000000000": "9971567964910256549676273",
+          "0xb90a5835067bfdab9454116f7489e37d6a4980ed": "8"
+        }
+      },
+      {
+        "all_selected_rights_and_custody_checked": true,
+        "books_after": {
+          "rewards/0x0000000000000000000000000000000000000000": {
+            "balance": "205503433754905874",
+            "direct_liabilities": "0",
+            "liabilities": "205503433754905874",
+            "orphaned": "0"
+          }
+        },
+        "books_before": {
+          "rewards/0x0000000000000000000000000000000000000000": {
+            "balance": "205713886952686671",
+            "direct_liabilities": "0",
+            "liabilities": "205713886952686671",
+            "orphaned": "0"
+          }
+        },
+        "effective_price_wei": "1000000007",
+        "fresh_execution_estimate": 403157,
+        "intent_sha256": "dd9a9d30ba431e07269c1561d85ef4f26acdf4c1fe6ce92e0af30422664c41d8",
+        "network_gas_paid_wei": "383370002683590",
+        "paid_operations": [
+          {
+            "amount_raw": "210453197780797",
+            "asset": "0x0000000000000000000000000000000000000000",
+            "owner": "0x000000000000000000000000000000000000b0b1",
+            "royalty": false,
+            "token_id": "13348836711736148526137335726910761689052251122840905272510795646688034120258"
+          }
+        ],
+        "pre_block": {
+          "hash": "0x85678c629f1edf1a9e42fbaccf60e865a41487d3f5322e5d8574f6c081f39b72",
+          "number": "0x5ee"
+        },
+        "read_only_proof": true,
+        "receipt_block": {
+          "hash": "0x756f389d077ecda9cd938c4f712d32cb2f4897c0acda6f9582c1dc8b573e7c4b",
+          "number": "0x5ef"
+        },
+        "receipt_gas_used": 383370,
+        "transaction_hash": "0xdc535331f3332700db9307eba9951eadd51a965cbf8d3513c3b2405aac7a861e",
+        "unpaid_selected_and_control_checks": 1,
+        "wallet_balances_after": {
+          "0x0000000000000000000000000000000000000000": "999872717782037786891"
+        },
+        "wallet_balances_before": {
+          "0x0000000000000000000000000000000000000000": "999872890698842689684"
+        }
+      }
+    ],
+    "faulted_plan_globally_refused": false,
+    "full_healthy_in_first_draft": true,
+    "initial_selection_count": 32,
+    "normal_unsigned_http_worker": true,
+    "plans": {
+      "01-initial-32": {
+        "draft_gas": {
+          "configured_gas_limit": "12000000",
+          "confirmed_block_gas_limit": "32000000",
+          "currency": "native",
+          "effective_gas_limit": "12000000",
+          "estimated_fee_wei": "5411923037883461",
+          "estimated_units": "5411923",
+          "fee_policy_review_hash": "0x23f14b346b6dd326261516284495dae99bc31565f65076029ac51eb5d97bfdfe",
+          "full_twenty_percent_headroom": true,
+          "includes_all_network_components": true,
+          "policy_schema": 2,
+          "price_source": "eth_gasPrice at preparation time",
+          "price_wei": "1000000007",
+          "suggested_limit": "6494308",
+          "suggested_limit_cost_wei": "6494308045460156",
+          "wallet_must_refresh": true
+        },
+        "next": 32,
+        "remaining": 0,
+        "rpc": {
+          "logical_count_basis": "One chain check per attempt. Retries can increase checks above logical calls.",
+          "logical_rpc_calls_upper_bound": 780,
+          "physical_rpc_posts": 1556,
+          "record_count": 1556,
+          "rpc_errors": [],
+          "rpc_methods": {
+            "eth_blockNumber": 4,
+            "eth_call": 664,
+            "eth_chainId": 780,
+            "eth_estimateGas": 2,
+            "eth_gasPrice": 2,
+            "eth_getBalance": 2,
+            "eth_getBlockByHash": 3,
+            "eth_getBlockByNumber": 8,
+            "eth_getCode": 91
+          },
+          "start_index": 0
+        },
+        "seconds": 21.609,
+        "selection": 32,
+        "status": 200,
+        "trial_outcomes": [
+          "simulated"
+        ]
+      },
+      "02-confirmed-replan": {
+        "draft_gas": null,
+        "next": 0,
+        "remaining": 0,
+        "rpc": {
+          "logical_count_basis": "One chain check per attempt. Retries can increase checks above logical calls.",
+          "logical_rpc_calls_upper_bound": 476,
+          "physical_rpc_posts": 950,
+          "record_count": 950,
+          "rpc_errors": [],
+          "rpc_methods": {
+            "eth_blockNumber": 2,
+            "eth_call": 376,
+            "eth_chainId": 476,
+            "eth_getBlockByHash": 1,
+            "eth_getBlockByNumber": 4,
+            "eth_getCode": 91
+          },
+          "start_index": 1556
+        },
+        "seconds": 14.297,
+        "selection": 32,
+        "status": 200,
+        "trial_outcomes": []
+      },
+      "03-fault-and-owner": {
+        "draft_gas": {
+          "configured_gas_limit": "12000000",
+          "confirmed_block_gas_limit": "32000000",
+          "currency": "native",
+          "effective_gas_limit": "12000000",
+          "estimated_fee_wei": "169516001186612",
+          "estimated_units": "169516",
+          "fee_policy_review_hash": "0x23f14b346b6dd326261516284495dae99bc31565f65076029ac51eb5d97bfdfe",
+          "full_twenty_percent_headroom": true,
+          "includes_all_network_components": true,
+          "policy_schema": 2,
+          "price_source": "eth_gasPrice at preparation time",
+          "price_wei": "1000000007",
+          "suggested_limit": "203420",
+          "suggested_limit_cost_wei": "203420001423940",
+          "wallet_must_refresh": true
+        },
+        "next": 1,
+        "remaining": 2,
+        "rpc": {
+          "logical_count_basis": "One chain check per attempt. Retries can increase checks above logical calls.",
+          "logical_rpc_calls_upper_bound": 420,
+          "physical_rpc_posts": 836,
+          "record_count": 836,
+          "rpc_errors": [
+            {
+              "code": 3,
+              "index": 3208,
+              "method": "eth_call",
+              "status": 200
+            },
+            {
+              "code": 3,
+              "index": 3210,
+              "method": "eth_call",
+              "status": 200
+            }
+          ],
+          "rpc_methods": {
+            "eth_blockNumber": 4,
+            "eth_call": 304,
+            "eth_chainId": 420,
+            "eth_estimateGas": 2,
+            "eth_gasPrice": 2,
+            "eth_getBalance": 2,
+            "eth_getBlockByHash": 3,
+            "eth_getBlockByNumber": 8,
+            "eth_getCode": 91
+          },
+          "start_index": 2506
+        },
+        "seconds": 12.047,
+        "selection": 3,
+        "status": 200,
+        "trial_outcomes": [
+          "simulated"
+        ]
+      },
+      "04-recovered-original-owner": {
+        "draft_gas": {
+          "configured_gas_limit": "12000000",
+          "confirmed_block_gas_limit": "32000000",
+          "currency": "native",
+          "effective_gas_limit": "12000000",
+          "estimated_fee_wei": "255538001788766",
+          "estimated_units": "255538",
+          "fee_policy_review_hash": "0x23f14b346b6dd326261516284495dae99bc31565f65076029ac51eb5d97bfdfe",
+          "full_twenty_percent_headroom": true,
+          "includes_all_network_components": true,
+          "policy_schema": 2,
+          "price_source": "eth_gasPrice at preparation time",
+          "price_wei": "1000000007",
+          "suggested_limit": "306646",
+          "suggested_limit_cost_wei": "306646002146522",
+          "wallet_must_refresh": true
+        },
+        "next": 1,
+        "remaining": 1,
+        "rpc": {
+          "logical_count_basis": "One chain check per attempt. Retries can increase checks above logical calls.",
+          "logical_rpc_calls_upper_bound": 414,
+          "physical_rpc_posts": 824,
+          "record_count": 824,
+          "rpc_errors": [],
+          "rpc_methods": {
+            "eth_blockNumber": 4,
+            "eth_call": 298,
+            "eth_chainId": 414,
+            "eth_estimateGas": 2,
+            "eth_gasPrice": 2,
+            "eth_getBalance": 2,
+            "eth_getBlockByHash": 3,
+            "eth_getBlockByNumber": 8,
+            "eth_getCode": 91
+          },
+          "start_index": 3342
+        },
+        "seconds": 13.078,
+        "selection": 2,
+        "status": 200,
+        "trial_outcomes": [
+          "simulated"
+        ]
+      },
+      "05-current-owner": {
+        "draft_gas": {
+          "configured_gas_limit": "12000000",
+          "confirmed_block_gas_limit": "32000000",
+          "currency": "native",
+          "effective_gas_limit": "12000000",
+          "estimated_fee_wei": "403157002822099",
+          "estimated_units": "403157",
+          "fee_policy_review_hash": "0x23f14b346b6dd326261516284495dae99bc31565f65076029ac51eb5d97bfdfe",
+          "full_twenty_percent_headroom": true,
+          "includes_all_network_components": true,
+          "policy_schema": 2,
+          "price_source": "eth_gasPrice at preparation time",
+          "price_wei": "1000000007",
+          "suggested_limit": "483789",
+          "suggested_limit_cost_wei": "483789003386523",
+          "wallet_must_refresh": true
+        },
+        "next": 1,
+        "remaining": 0,
+        "rpc": {
+          "logical_count_basis": "One chain check per attempt. Retries can increase checks above logical calls.",
+          "logical_rpc_calls_upper_bound": 409,
+          "physical_rpc_posts": 814,
+          "record_count": 814,
+          "rpc_errors": [],
+          "rpc_methods": {
+            "eth_blockNumber": 4,
+            "eth_call": 293,
+            "eth_chainId": 409,
+            "eth_estimateGas": 2,
+            "eth_gasPrice": 2,
+            "eth_getBalance": 2,
+            "eth_getBlockByHash": 3,
+            "eth_getBlockByNumber": 8,
+            "eth_getCode": 91
+          },
+          "start_index": 4166
+        },
+        "seconds": 10.265,
+        "selection": 1,
+        "status": 200,
+        "trial_outcomes": [
+          "simulated"
+        ]
+      }
+    },
+    "production_approved": false,
+    "read_only_rpc_forwarder": true,
+    "recovered_faulted_right": {
+      "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+      "retained_raw_units": "2",
+      "royalty": true,
+      "token_id": "86721253712514489453063261399170623794381624935225041152323407694130525164882"
+    },
+    "schema": 1,
+    "selected_current_owner_and_funding_checks_passed": true,
+    "setup": {
+      "claim_policy": {
+        "cap": 12000000,
+        "confirmations": 1,
+        "max_block_age_seconds": 120,
+        "padding_percent": 20
+      },
+      "deployment_block": 1,
+      "deployment_block_hash": "0xe1390e2ab7dcf8d99a61f60a53de15e2821704e528bdd878f29009b98258b64d",
+      "descriptor_count": 66,
+      "full_runtime_and_binding_gate": "frontend_api.service.Projection._verify_deployment",
+      "normal_graph_roles": 26,
+      "private_configuration_sha256": "dd8408addcc7058e5fc8fc61559e4842071f4d53f2515cecbe9fdfade7856191",
+      "private_fee_policy_sha256": "6eef65d36254840c15d17e566783a47034a86c4c6bda0d1ad61bf992e402a456",
+      "projection_sha256": "116e2c63dac552a5e608c059a146f25ba4343dcaf507c73a514e53919fdb919d"
+    },
+    "transfer": {
+      "attached_rights": [
+        {
+          "amount": "210453197780797",
+          "asset": "0x0000000000000000000000000000000000000000",
+          "execution_refusal": false,
+          "royalty": false
+        },
+        {
+          "amount": "29473660538441",
+          "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          "execution_refusal": false,
+          "royalty": false
+        }
+      ],
+      "block_hash": "0xfdbd810d9d4e38ed71d9030646ea8677c81171271cd5d7fc6a40fde579cb3217",
+      "current_owner": "0x000000000000000000000000000000000000b0b1",
+      "previous_owner": "0x000000000000000000000000000000000000a0a0",
+      "token_id": "13348836711736148526137335726910761689052251122840905272510795646688034120258",
+      "transaction_hash": "0xeba63883857d84cb31bbf92b88438f65768d4d59fd263eafda2e4307c12c4830"
+    },
+    "unchanged_contract_and_gas_guards": true
+  },
+  "scenario_source_gate_sha256": "06db0c5b27c755666b087a6e0f8ba3e588768f0361bbfff63843c7182c7b9f6a"
+}

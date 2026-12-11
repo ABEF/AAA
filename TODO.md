@@ -676,14 +676,14 @@ The data and services behind the app.
 
 <a id="task-claim-batch-planner"></a>
 
-- [x] **[Plan gas-aware exact claim batches](docs/CLAIM_PLANNING.md)** - Implemented. Opt-in claims/plan preserves every selected NFT/asset/ledger entry, returns only the next freshly simulated unsigned batch, and reports zero/blocked/unresolved entries. Existing32-entry/12M/fee/time/RPC bounds stay; no signing or future transaction queue.
+- [x] **[Plan gas-aware exact claim batches](docs/CLAIM_PLANNING.md)** - Implemented. Opt-in claims/plan returns the next freshly simulated unsigned batch and accounts for every selected NFT, asset and ledger. The current isolated real39 bitmap graph with 1,000 activated NFTs paid all 32 funded LP and royalty entries in one batch at 6,494,308 padded gas, then replanned all 32 to zero. Separate actual fault and transfer controls preserved unpaid rights and paid the current owner. Real providers, complete fees, heavier selections and rollout remain open.
 
   <details>
   <summary>Acceptance criteria</summary>
 
   - Preserve every selected NFT/asset/ledger entry and classify zero/blocked/unresolved explicitly; return only the next freshly simulated unsigned safe prefix, never a future queue, automatic skip or signature.
   - Keep32-entry count ceiling,12M/full20% gas, fee/funding/time/1,024-RPC limits and complete fresh final owner/canonical/runtime/asset validation. Stop at first successful prefix rather than exhaust work maximizing batch size; replan remaining entries after receipt.
-  - Qualify actual currencies/receivers/fault isolation, cold1,000-active-NFT normal workloads, HTTP/provider complete fees and matching service/website rollout; fixture deployment admission or a healthy prefix is not whole-request/production approval.
+  - Retain the five actual HTTP plans and three included batches on the current 1,000-active-NFT graph, including separate fault/ownership checks and exact funded amounts. Keep the recovered two-unit currency draft and actual selected payouts distinct. Qualify heavier selections, real currencies/receivers, provider and complete fees, and service/website rollout separately.
 
   </details>
 
@@ -1273,4 +1273,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `fc644a7fde77e00ffcbd3849568961c6b839584c2dd110d12637ea72e91a8851`.
+Snapshot SHA-256: `a3ef7f990ebd1cc2f64d62b35960d8d35320459ddcfa8824644afdb045ab1f34`.

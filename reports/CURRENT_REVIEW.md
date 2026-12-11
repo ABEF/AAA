@@ -268,6 +268,41 @@ Other token behaviors, principal-token faults, maximum input/order/lifetime/
 claim workloads, real providers/complete fees, consumer adoption and independent
 audit remain open. **Production remains NOT APPROVED.**
 
+## Q03 mixed claim planning and settlement
+
+At baseline `f814465b`, the normal unsigned HTTP planner and its isolated request
+worker ran against the reviewed bitmap graph. The fixture had 1,000 activated NFTs,
+64 royalty ERC20s plus ETH, and two Vault-owned LP positions. The API checked its
+26 configured roles and 66 asset descriptors, including fixed ZZZ. Setup reused
+986 known included transactions to recover the prior account state and added one
+activation. Claim qualification began from the resulting funded positions.
+
+The initial selection had 24 native LP claims and eight royalties in ETH and an
+admitted ERC20. All 32 fit the first batch. Its 5,411,923 gas estimate padded to
+6,494,308 under the 12M ceiling, and the receipt used 4,919,016. The loopback
+request took 21.609 seconds and made 1,556 physical RPC POSTs, with 780 chain-check
+attempts as an upper bound on logical calls. All five plans returned HTTP 200
+under the existing 25-second, 1,024-call and 2,048-POST limits. A fresh request
+for the 32 confirmed payments read zero for each entry and issued no draft.
+
+Separate funded controls exercised an actual NFT transfer and a royalty read
+failure. The former owner's LP claim appeared as blocked, the affected ERC20
+amount stayed unavailable, and a healthy native royalty paid during the fault.
+After recovery the original currency's two raw units produced a fresh unsigned
+draft. Those two units remain backed. The new owner then claimed the transferred
+NFT's exact attached ETH LP entitlement. The NFT's separate fixed-ZZZ LP rights
+were verified as still attached.
+
+Three included batches paid 34 selected operations. Independent receipt and
+balance checks verified payout order, exact raw entitlement and native gas,
+selected and sampled nonselected rights, both LPs and classified backing. The
+isolated node and listeners stopped with no pending transaction. The new workload
+used stock HTTP admission and a read-only loopback recorder with one confirmation
+and real wall-clock checks. The measured 32 entries fit without prefix reduction.
+Earlier over-budget and smaller-prefix evidence retains its original source and
+workload scope. Actual Robinhood provider capacity, complete network fees, other
+heavy selections and operating adoption remain open. [Evidence and source pins](../evidence/claim-fullgraph-20261211/INDEX.json).
+
 ## Refreshed bitmap static analysis
 
 At source baseline `83134af1`, actual offline Slither0.11.6/crytic-compile0.4.2

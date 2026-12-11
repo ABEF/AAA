@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "baseline": "f814465b45ebd6a092dac7209b006e71b31f0fa2",
+  "build": "activation-bitmap-20261202",
+  "purpose": "Qualify the current mixed claim planning, payout and confirmed-state replanning workflow on the real 39-instance isolated graph with 1,000 active NFTs.",
+  "plan_is_not_execution_evidence": true,
+  "reuse": {
+    "normal_graph_and_exact_build": "evidence/q03-fullgraph-20261203/INDEX.json",
+    "latest_scalar_royalty_and_LP_backing_checks": "evidence/q03-faults-20261211/INDEX.json",
+    "previous_full_admission": "reports/full-claim-admission-20261120",
+    "known_included_setup_reconstruction_adds_no_qualification_coverage": true
+  },
+  "limits": {
+    "maximum_selection_entries": 32,
+    "maximum_planning_trials": 10,
+    "claim_gas_ceiling": 12000000,
+    "padding_bps": 2000,
+    "request_seconds": 25,
+    "logical_rpc_calls": 1024,
+    "http_posts": 2048,
+    "worker_envelope_seconds": 30
+  },
+  "required_checks": [
+    "Use the ordinary current Projection, canonical deployment and transaction admission for mint integration 2 and royalty reporting schema 5 against the actual locally owned graph.",
+    "Submit an explicit 32-entry wallet selection with funded LP and royalty entries. Retain every original index and NFT, currency, ledger identity.",
+    "Bind the single next unsigned batch to actual selected entries, confirm full rounded-up padding and preserve the original allowance, owner, canonicality, freshness and fee checks.",
+    "Make only independently reviewed local claims from the actual current owner in the isolated fixture. Check exact included calldata, ordered payout receipts, raw balances, separate native cost, surviving selected and sampled nonselected rights, and unchanged principal and classified reserves.",
+    "After confirmed payout, replan the remainder against the new confirmed hash. Verify actual ownership-change behavior and faulty-currency behavior. An opaque execution refusal can be unavailable. Recognized global errors must fail closed with no draft and the original selection retained by the caller.",
+    "If a workload refuses, preserve the complete scoped nonpass. Diagnose the actual refusal before any retry or fix. Preserve current financial and work limits.",
+    "Record the real HTTP and worker scope achieved, local fee assumptions, all submitted batches, fresh estimates and all selected payout and remainder assertions. Preserve old evidence at its original scope."
+  ],
+  "scope": "Independent selected local workload evidence. Public signing and production adoption remain separate. Existing services, paused heartbeat, chains, signers, state and journals stay preserved."
+}
