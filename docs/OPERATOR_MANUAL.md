@@ -1589,6 +1589,46 @@ incumbents' compound/idle and entry-swap fees before issuing net-NAV shares.
 These are verification instructions, not site/service/profile adoption. No
 operator call, permission, default, signing capability or restart changes here.
 
+#### Royalty-currency outage and recovery
+
+The [source-specific fault and aged-state qualification](../reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting)
+records actual recovery, selected payouts and the limits of that evidence.
+
+A deferred royalty currency is separate from the ETH/fixed-ZZZ principal pair.
+Its failed read can leave its enrollment behind while a fully guarded activation
+still succeeds. Failure of a required principal asset, price or LP operation is
+not covered by this isolation. Growth of an already active NFT adds no royalty
+tickets and does not synchronize its currencies.
+
+| Step | Exact call / inputs | Verify |
+| --- | --- | --- |
+| Inspect deferred rights | `RoyaltyRewards.eligibleCount(ASSET)`, `eligibleWeight(ASSET)`, `activationCount()` and `RoyaltyAssetDeferred(NFT_ID,ASSET)` | Earlier cohort retained; NFT activation receipt confirmed |
+| Inspect money | `accounted(ASSET)`, `liabilities(ASSET)`, `openingPool(ASSET)`, `orphaned(ASSET)`, plus actual native/ERC20 balance | Currency and raw-unit backing remain separate |
+| Inspect readable entitlement | `claimable(NFT_ID,ASSET)`, `pending(ASSET)` | Read failures mean unavailable, never zero |
+| Recover a readable currency | `RoyaltyRewards.sync(ASSET)`, zero ETH | Old receipts allocated before waiting NFTs enroll |
+| Claim after recovery | Current owner `RoyaltyRewards.claim(NFT_ID,ASSET)`, zero ETH | Exact same-currency payout to current owner |
+
+Native ETH uses the zero address and wei; ERC20 values use that exact token's
+decimals. For a six-decimal currency,2,996 raw units means0.002996 tokens.
+Token symbols and USD prices do not determine royalty entitlement.
+
+Ordinary `sync(asset)` is permissionless within the current economic/canonical
+guards, and a holder claim also synchronizes its selected currency. A broken
+currency can revert `syncAll()` or a batch selecting it; review healthy selections
+separately. Do not silently drop a selected failed claim. Once the currency is
+readable, synchronization settles its unseen receipts for the protected earlier
+cohort, then admits waiting NFTs for future receipts. Initial opening uses its
+fixed cutoff cohort. This does not reconstruct each receipt's arrival time.
+
+Do not allocate `orphaned` funds merely to repair deferred enrollment; explicit
+unallocated recovery is a different reviewed governance action. Restoring a
+balance read does not repair missing backing or make an unconventional token
+supported. Investigate such faults before retrying. Do not repeat a confirmed
+activation or approval to recover royalty status. Claims remain12M/full20%,
+maintenance synchronization24M/full25%, contributions32M/full20%; each still needs
+its own fresh exact review and fee admission. No restart, permission or default
+change is introduced by this procedure.
+
 #### Optional royalty synchronization before activation
 
 The [new F6 maximum-state rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/recommendations-execution-20261120/GAS_REVIEW.md) validates this OPTIONAL sequence at999 active NFTs, two LPs and64 slow ERC20 currencies plus ETH. Operator-paid `syncAll()` estimates5,893,025 (full25%7,366,282 within24M). After its successful receipt, the exact freshly prepared ZZZ activation estimates23,112,361 (full20%27,734,834 within32M). Combined actual gas is27,954,608 across TWO transactions; no total-gas saving is claimed. All65 old-cohort books and newcomer exclusion remain, with sampled incumbent claim checks. New receipts may restore the work; always repeat the fresh exact entry review. That original F6 unsynchronized case refused32M; the newer bitmap/payload7 now fits its direct cold path without this optional preparation. Keep the two source scopes separate. This does not create a required holder step or automatic worker.

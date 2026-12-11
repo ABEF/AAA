@@ -1,0 +1,76 @@
+{
+  "LP_claimable_views_per_final_branch": 2000,
+  "LP_individual_entitlement_formula_independently_recomputed": false,
+  "NFTs_per_branch": 1000,
+  "actual_NFT_transfers": 2,
+  "actual_royalty_claim_transactions": 15,
+  "all64_ERC20_books_cross223bit_spill_via_actual_funding": true,
+  "baseline": "a61ee707b0fdf8e53169031b1f7db82c94c8f830",
+  "cases": [
+    {
+      "actual_receipt_gas": 9213261,
+      "actual_transaction_hash_local_only": "0xc08dfdf9ec485dac1f7cf7f2de6d294ace910af5fcd0fb2519375ba248647681",
+      "case": "A-growth-ETH-while-faulted",
+      "estimate": 9664161,
+      "full20_percent_padded": 11596994,
+      "margin_to32M": 20403006
+    },
+    {
+      "actual_receipt_gas": 21116186,
+      "actual_transaction_hash_local_only": "0x48087a6f466ac7c7516a95194403fcb2898fa939d3392103053cf9bc5a52a599",
+      "case": "A-opening-ETH-one-fault",
+      "estimate": 22375152,
+      "full20_percent_padded": 26850183,
+      "margin_to32M": 5149817
+    },
+    {
+      "actual_receipt_gas": 9604556,
+      "actual_transaction_hash_local_only": "0x1eb6843a17bee548e7d0ea694a686fc5c8732d25873d67aa23b9b3caf96a789b",
+      "case": "B-growth-ZZZ-aged-paid-wide",
+      "estimate": 10239356,
+      "full20_percent_padded": 12287228,
+      "margin_to32M": 19712772
+    },
+    {
+      "actual_receipt_gas": 19236686,
+      "actual_transaction_hash_local_only": "0x321143b867d1f4cc27156a7d363c85f0ef021b255b4ea4d5225e6a0702709041",
+      "case": "B-opening-ZZZ-aged-wide-one-fault",
+      "estimate": 20252073,
+      "full20_percent_padded": 24302488,
+      "margin_to32M": 7697512
+    },
+    {
+      "actual_receipt_gas": 15244314,
+      "actual_transaction_hash_local_only": "0xea729d07ef9e421c91ea05afee4c418be166504708af26b9e249519db6100d19",
+      "case": "C-opening-ZZZ-all64-faulted",
+      "estimate": 16076132,
+      "full20_percent_padded": 19291359,
+      "margin_to32M": 12708641
+    }
+  ],
+  "comparative_optimization_gain_claimed": false,
+  "faulted_principal_token_qualified": false,
+  "final_recovered_branches": 3,
+  "fullgraph_modulo256_wrap_claimed": false,
+  "independent_individual_royalty_model": true,
+  "new_Entry_profiles": 5,
+  "new_helper_compiles": 0,
+  "new_subset_minimum_margin_to32M": 5149817,
+  "new_subset_worst_padded": 26850183,
+  "normal_build": "activation-bitmap-20261202",
+  "pass": true,
+  "prior_healthy_worst_padded_still_retained": 27622400,
+  "prior_scope": "../q03-fullgraph-20261203/INDEX.json",
+  "production_approved": false,
+  "production_contract_or_economic_changes": false,
+  "public_transactions": 0,
+  "raw_states_RPC_traces_runtime_operational_configuration_or_signer_secrets_published": false,
+  "real_sustained_operation_days_claimed": 0,
+  "royalty_claimable_views_per_final_branch": 65000,
+  "same1000_NFTs_repeated_not3000_distinct_NFTs": true,
+  "schema": 1,
+  "simulated_forward_days": 30,
+  "unchanged_cap": 32000000,
+  "unchanged_padding_bps": 2000,
+  "unchanged_suites_or_production_compiler_rerun": false
+}

@@ -191,6 +191,15 @@ records compiler delta and scope limits; this is not independent audit or full C
   are not keeper/API changes or adoption. Keep original refusals, raw private
   captures and source snapshots; never call a partial prefix a maximum gas pass.
 
+  Five additional real39 Q03 fault/aged profiles pass unchanged32M/full20%; see
+  [current scope](reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting)
+  and `evidence/q03-faults-20261211/INDEX.json`. Keep the older healthy27,622,400
+  worst above the new26,850,183 subset. Three recovered1000-NFT proofs,15 selected
+  royalty payouts/two transfers and64 natural223-bit spills are finite evidence,
+  not LP payout/full-lifetime/token/provider or sustained-operation qualification.
+  Claim-balance capture uses5 full headers and25 receipt/no-mutation bindings.
+  No production source, profile, permission, default, environment or journal adoption.
+
 - The frozen normal-F6 Solidity baseline is `activation-final-six-20261118`:
   factory payload6/allocation2, accounting7/LP-allocation1, custody5, portfolio2,
   maintenance3, confirmation3, compound4, emergency2, direct Entry3/review2,

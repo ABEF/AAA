@@ -1,6 +1,6 @@
 # Current project review
 
-Reviewed 3 December 2026; real-control Q03 gas follow-through uses baseline `63bf5415`; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
+Reviewed 11 December 2026; Q03 fault/recovery and aged accounting use baseline `a61ee707`; earlier real-control Q03 gas follow-through uses baseline `63bf5415`; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
 This is the current cross-project assessment. [Findings](../docs/AUDIT_FINDINGS.md) owns defects, accepted trust and unresolved limits; [the task ledger](../docs/project-todo.json), [generated Todo](../TODO.md), [qualification sequence](../docs/ROADMAP.md) and [release checklist](../docs/RELEASE_CHECKLIST.md) retain their distinct roles. Technical instructions remain in their owning guides and the [operator manual](../docs/OPERATOR_MANUAL.md).
 
@@ -187,6 +187,86 @@ private capture hashes and exact proof scopes. Broader input/order/fault/lifetim
 smart-wallet, actual provider/complete fees, independent depth, pool selection,
 matching consumer adoption and independent audit remain open. **Production is
 NOT APPROVED.** No site, service, signer, existing chain or paused monitor changed.
+
+## Q03 faulty-currency recovery and aged accounting
+
+Five NEW profiles pass on the same admitted bitmap source and real39-instance
+Access/PoolRegistry graph. The original structural proof,100 compiler sources,
+four build controls and four healthy cases remain unchanged. No production
+contract, economic right, safeguard, gas default or public profile is changed.
+
+| New isolated Entry case | Cold estimate | Full20% padded | Receipt gas used |
+| --- | ---: | ---: | ---: |
+| ETH activation, one faulty royalty currency | 22,375,152 | 26,850,183 | 21,116,186 |
+| ETH growth while that fault persists | 9,664,161 | 11,596,994 | 9,213,261 |
+| ZZZ activation, aged wide books and one fault | 20,252,073 | 24,302,488 | 19,236,686 |
+| ZZZ growth, aged and previously claimed wide books | 10,239,356 | 12,287,228 | 9,604,556 |
+| ZZZ activation, all64 royalty ERC20s faulty | 16,076,132 | 19,291,359 | 15,244,314 |
+
+The new subset's worst padded requirement leaves5,149,817 below32M. The previous
+healthy ZZZ case at27,622,400 remains the larger known requirement and keeps its
+4,377,600 margin. These are different states, not an optimization comparison.
+All five use fresh exact estimates, full rounded-up padding, exact padded calls
+and traces, actual included receipts and unchanged marginal-LP/net-NAV/whole-LP
+checks. Trace/receipt gas is never substituted for an estimate.
+
+The faults affect optional six-decimal royalty currencies, not required ETH/ZZZ
+principal. Actual50k bounded invalid-opcode reads defer only the affected assets.
+Growth performs no royalty intake or reenrollment. Recovery protects the initial
+cutoff or older ordinary cohort before waiting NFTs join future receipts.
+Partial recovery leaves33 healthy currencies and32 explicitly unavailable; it
+does not fabricate zero claimables or silently drop a selected failed claim.
+
+The aged branch performs actual funding, synchronization, prior claims and two
+NFT transfers over four deliberate forward-clock jumps totaling30 days. All64
+ERC20 books cross the223-bit packed coefficient boundary through actual mint/
+transfer/credit calls, with full-width storage witnesses and newcomer birth
+checks. The large raw token amounts are synthetic arithmetic/gas coverage;
+this is not30 days of continuous market/service operation. No protocol storage
+graft is used. Existing component modulo256-wrap proof is reused, not relabelled
+as a new full-graph wrap test. The mixed GCD1 fixture does not qualify every
+homogeneous-rarity/cohort ordering or lifetime state.
+
+Each of three recovered final branches checks all1,000 NFTs against a NEW
+independent per-ticket receipt/paid/cursor model:65,000 actual royalty views and
+2,000 observed ETH/ZZZ LP claimables per branch. Every recovered royalty unit is
+assigned or already paid; final opening/unallocated/pending amounts are zero.
+LP totals equal actual liabilities and backing, without a new independent
+per-holder LP formula proof or LP payout campaign. These repeat the same1,000
+NFTs, not3,000 distinct holders. A separate public offline verifier uses circular
+interval intersections to reproduce the royalty amounts without importing the
+producer's model or making any EVM/RPC call.
+
+Fifteen actual selected royalty claims verify current-owner original-currency
+payouts, including two zero claims and three native claims with gas separate.
+Both NFT transfers preserve unpaid rights; previous-owner simulations reject
+specifically with Unauthorized and change neither head nor nonce. Independent
+offline extraction verifies all15 actual recipient balance deltas. Five of30
+pre/post balance bindings have complete headers;25 bind successful receipts
+within no-other-mutation intervals and explicitly lack account-state roots.
+This retains the local provider/trace truth assumption. The first overstrict
+offline extractor refusal is preserved; missing headers are not manufactured
+and no claims are rerun to fill them.
+
+The source-specific fixture reconstructs986 known included setup envelopes and
+matches the original complete account-state root before new work. This adds no
+test coverage and does not authorize resending uncertain transactions. The run
+then includes509 new control/funding/sync/claim/transfer transactions and five
+Entry transactions. There are514 estimates in total (five Entry/509 other) and
+five Entry traces;73 explicit sync transactions include two syncAll calls.
+No old healthy case, unchanged suite, analyzer or compiler is rerun.
+
+Pre-execution review corrected test-model serialization, the feed-refresh ABI,
+source-pin-before-import order and an artificial lifetime ceiling in the oracle:
+historical received/paid totals are unbounded Python integers; actual unpaid
+same-currency balances retain uint256 limits. No production fix was justified
+by the observed results. [Machine evidence](../evidence/q03-faults-20261211/INDEX.json)
+retains executed source pins, bounded partitions, original capture limitations,
+private capture hashes and cleanup. The owned node is stopped, pending empty;
+protected files, existing environments and paused heartbeat remain untouched.
+Other token behaviors, principal-token faults, maximum input/order/lifetime/
+claim workloads, real providers/complete fees, consumer adoption and independent
+audit remain open. **Production remains NOT APPROVED.**
 
 ## Refreshed bitmap static analysis
 

@@ -8,6 +8,13 @@ padded gas is27,622,400. This adds finite full-graph evidence without a producti
 code change. The source-bound static gate covers604 retained alerts; other
 workloads/provider/fees, independent audit and adoption remain open. [Evidence and scope](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 
+Five additional real-control fault/aged-state profiles pass unchanged32M/full20%,
+with independent1,000-NFT royalty reconciliation at three recovered final states,
+15 actual selected royalty claims and two NFT transfers. Full-width storage is
+exercised through actual large funding in all64 ERC20 books. This adds finite
+evidence, without a production implementation or permission change. [Scope and
+capture limits](../reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting).
+
 This page records implemented mechanisms and their technical guides. The sole
 [current project review](../reports/CURRENT_REVIEW.md) owns assessment, finite
 evidence and remaining qualification; [findings](AUDIT_FINDINGS.md) owns issues.

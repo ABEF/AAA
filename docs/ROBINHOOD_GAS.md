@@ -10,6 +10,13 @@ different source/fixture scopes. Legacy12M defaults, padding and fee gates are
 unchanged. This is isolated local execution, not Robinhood complete-fee/provider
 approval. [All four measurements and limits](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 
+Five NEW real-control faulty-currency/aged-accounting Entry profiles also pass;
+their worst full20% padded gas is26,850,183. The earlier healthy27,622,400 remains
+the larger known requirement, with4,377,600 below32M. Selected actual royalty
+claims retain12M/full20%; synchronization24M/full25%. Different states are not
+an optimization gain or approval of every future workload. [Fault/recovery and
+aged-state scope](../reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting).
+
 [Current manual reference-venue measurements](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/manual-reference-swap-fix-20261115/REVIEW.md) use the fixed
 source and actual local CLI/receipts. Worst exact25% padded manual gas16,315,867/24M;
 this supersedes the earlier non-reference manual row only for these controlled

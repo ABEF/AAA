@@ -1,8 +1,28 @@
 # Marketplace royalty settlement: original currencies
 
-Current [Factory6/allocation2](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) preserves constant-size receipt credit, bounded enrollment lookup and exact original-currency rights. Private round books compact223 coefficient bits with a full256-bit spill;16-bit count/weight/cursor fields remain proven within1,000 NFTs/3,000 tickets. Checked monetary liabilities, one-hour opening and faulty-currency cohorts are unchanged. Fresh payload6/source/runtime/read-policy pins are required; earlier Factory5 creation bytes and [round-book evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/royalty-rounds-20261118/REVIEW.md) retain their original scope. The legacy12M default remains; the selected non-live [32M contribution candidate](../config/activation-gas-32m.candidate.json) retains full20% padding and requires explicit adoption. Recorded20M measurements remain source-scoped evidence. The50,000gas activation-only balance read,1M complete sync and read-plus120k funding proof remain unchanged. No conversion, mandatory pre-sync or keeper worker is added.
+The source-current `activation-bitmap-20261202` build uses explicit factory
+payload7/allocation2: constant-size receipt credit, a four-word enrollment bitmap,
+full uint256 birth coefficients and exact original-currency rights. Private round
+books compact223 coefficient bits with a full256-bit spill;16-bit count/weight/
+cursor fields remain bounded by1,000 NFTs/3,000 tickets. Checked monetary
+liabilities, one-hour opening and faulty-currency cohorts are unchanged. Use NEW
+matching source/runtime/read-policy pins; version numbers alone do not identify
+private storage. [Current source and real-control scope](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 
-All13 controlled cold calls now fit20M with full20%; worst16,460,899 raw/19,753,079 padded. They cover16 ERC20s plus ETH and one main LP; real tokens/markets/providers/fees,64-currency/LP2 workloads, operating and independent approval remain open. This does not imply that every state or currency fits.
+Frozen [Factory6/payload6](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md)
+uses its original enrollment array. Never reinterpret its raw slots as bitmap
+state. Earlier Factory5 creation bytes and [round-book evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/royalty-rounds-20261118/REVIEW.md)
+retain their original scope. The legacy12M default remains; the selected non-live
+[32M contribution candidate](../config/activation-gas-32m.candidate.json) retains
+full20% padding and requires explicit adoption. The50,000gas activation-only
+balance read,1M complete sync and read-plus120k funding proof remain unchanged.
+No conversion, mandatory pre-sync or royalty keeper worker is added.
+
+All13 historical controlled F6 cold calls fit20M with full20%; worst16,460,899
+raw/19,753,079 padded. They cover16 ERC20s plus ETH and one main LP. The subsequent
+four real-control bitmap cases cover64 ERC20s plus ETH and two LPs under their
+separate32M/full20% profile. Neither scope qualifies every state/currency, real
+tokens/markets/providers/fees, operating adoption or independent release approval.
 
 Fresh **royalty settlement4/recovery2**, accounting7/LP-allocation1/custody5/Entry3,
 canonicalV10 and schema17. Historical accounting6/V8/schema15 remains separately pinned.
@@ -62,6 +82,12 @@ receipts. This is sampled balance accounting, not reconstruction of every paymen
 time during an outage. Review `eligibleFor`, `eligibleCount`, pending/accounted
 balances and the deferred/recovered events. Anyone may call healthy `sync`;
 operators can do so after a currency recovers. No conversion worker is required.
+
+The [real-control fault and aged-state qualification](../reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting)
+checks old-cohort-first recovery, all64 optional-currency faults, growth without
+reenrollment, actual selected claims/transfers and full-width arithmetic. Its
+finite source/fixture/capture limits do not establish universal-token support.
+See the [operator outage procedure](OPERATOR_MANUAL.md#royalty-currency-outage-and-recovery).
 
 Fresh royalties have no scaled fraction/index reserve: all allocated raw units
 are assigned to eligible tickets. Fresh7 LP rewards use separate exact-unit trees; fresh royalty allocation2 uses round books; historical royalty/LP fractions retain their old rules. Taxed/rebasing/blacklisted/unreadable tokens are

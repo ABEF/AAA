@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "sources": {
+    "ticket_model.py": "c6ec9802da243d9d05448f9dc47b28c09635acc280d989020f357dce82757638",
+    "fault_checks.py": "18da95fe3250aa5a5699e27cd4b2f15106839a5aff85941607391c624542ee3e",
+    "fault_cases.py": "3c820bfa72badc1bd802a654dd913f69a025f746e00c5fd13246f571be49b6e4"
+  },
+  "adapter_sha256": "4db1626ad2b757c542e561daf2a82a383156b2bd0c94296a51b0c2287308f40c",
+  "root_conditional_and_independent_peer_review_complete": true,
+  "five_NEW_Entry_profiles_only": true,
+  "preserve_caps_limits_journals_and_existing_environments": true
+}

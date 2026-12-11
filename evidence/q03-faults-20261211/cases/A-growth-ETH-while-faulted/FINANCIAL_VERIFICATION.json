@@ -1,0 +1,1752 @@
+{
+  "actual_monetary_receipt_matches_padded_trace": true,
+  "actual_receipt_gas": 9213261,
+  "cap": 32000000,
+  "case": "A-growth-ETH-while-faulted",
+  "checker_sha256": "18da95fe3250aa5a5699e27cd4b2f15106839a5aff85941607391c624542ee3e",
+  "cold_estimate": 9664161,
+  "contribution_financial_trace": {
+    "context": {
+      "context_active": false,
+      "contracts": {
+        "balancing_router": "0x4418ccd80e9bea2bb1c1274678a33ed0eda4b829",
+        "contribution_pricing": "0x5811f58b8cc7c2e9b7be5d87092e2343f6296328",
+        "liquidity": "0xeffbc023e576f1ece7b9c53165352044029abe75",
+        "lp_position_executor": "0xd3e719b1f023c479e903d77050eb96d30adfc0ba",
+        "oracle": "0x75feca20691840cf46106d8d170c082c6c685150",
+        "strategy": "0xf4b21769b176555ab46c72bb610be2d271280206"
+      },
+      "execution_strategy": "0x954901082e6a54b3140eb9ec4fefbb40498bfb67",
+      "source_revision": 0,
+      "version": 1
+    },
+    "controlled_pool_minimum_usd18": 5000000000000000000,
+    "gross_usd18": 110000000000000000000,
+    "measurement": {
+      "converted_amount_raw": 55000000000000000,
+      "lp_liquidity_added_raw": 4199810007013658820,
+      "lp_token_id": 2,
+      "marginal_deployed_usd_18": 109577112535432421485,
+      "net_contribution_usd_18": 109577296112296323434,
+      "required_deployed_usd_18": 106700000000000000000,
+      "shares_added_raw": 100638718282401261340,
+      "simulation_gas_used": 9213261,
+      "source_usd_18": 110000000000000000000
+    },
+    "request": {
+      "_contribution_amount0": 55000000000000000,
+      "_contribution_amount1": 0,
+      "_lp_balanced": [
+        33911763005842126,
+        28740366861791353393
+      ],
+      "accounting_version": 7,
+      "amount": 55000000000000000,
+      "bucket": 47181787163762592248710325652087236475813397965818762058663276509558631703230,
+      "deadline": 1796867235,
+      "execution_loss_bps": 300,
+      "execution_price_version": 1,
+      "execution_quality_version": 1,
+      "expected_contribution_policy": "0x324fddb86e6a6031f37948064286df6affdbcc310249448656dbf52f967103c0",
+      "id": 49125938195418699736218587808697485842220397690132023600765358761563438534767,
+      "increase": true,
+      "lp_routing_version": 3,
+      "maximum_idle_bps": 500,
+      "maximum_loss_bps": 300,
+      "minimum_lp": 1,
+      "minimum_out": 0,
+      "old_lp_id": 2,
+      "output": "0x0000000000000000000000000000000000000000",
+      "pool": "0x501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+      "portfolio_version": 2,
+      "pricing_version": 2,
+      "review_policy_version": 2,
+      "reviewed_price_bounds": {
+        "0x0000000000000000000000000000000000000000": {
+          "fingerprint": "0xc73b893e7bbc96dbec3e792d44ac26f0019277603418f5abcf67d8aa51f12ec9",
+          "lower": 2000000000000000000000,
+          "upper": 2000000000000000000000
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "fingerprint": "0x52d2cf63dc4afbdf0908bf9d0eb5dcc6613ac8fee8fc402992e58a03439fe26c",
+          "lower": 1452791827654826528,
+          "upper": 1452791827654826528
+        }
+      },
+      "route": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "route_kind": 0,
+      "routing_version": 3,
+      "source": "0x0000000000000000000000000000000000000000",
+      "token0": "0x0000000000000000000000000000000000000000",
+      "token1": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "upper_input_usd": 110000000000000000000
+    }
+  },
+  "enrollment_storage_proof": {
+    "actual_storage_reads": 324,
+    "all_deferred_and_recovered_boundaries_exact": true,
+    "assets": [
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "boundary_count": 1000,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x3b425696dc93f70c488edaa0b57ec39831e2789e",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x5ec4174145078c88ab7749cef10a3d34938678b3",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xa93bdecbfe326c2a327ca1c372ec93041fa46982",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xed1a7f92296fd63258949f0a5a9c15e23894d231",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd90e747f4f4eabbabdc98a246fda331b7d39cd15",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x46e54d84575d4c5bc00b0f9f0bfb70a4730cd33a",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x3e09b1bfd245ed2af2189612abaf35ef9fff9238",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x51a6a009610a909d853777976033c740a2f50b1c",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x34f0b1b37f2a73a3524b0d5a0b53f0e171619acb",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xb5673ff8f0f72c03fb64b883c0b4c000573b96b5",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xcf463a8cb85ff5140fceb97550a046ce780b4b04",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x2484da0481fb31232bb2f37225d4bfa899a874ac",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x7048bde73765668def45d404ee41ba8a6526a220",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x235b799d0244c7d0adbf8788e53edeaf8c4c7bf8",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x157bcfa80e680437d061b811221106f5bd3b834c",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd7d65da3340a04031acde4cedbfe025fdd6eab79",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd9ea1b7e62bcecde0e5595f7981727e9a7b21607",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x843c9c8b3912b3b0bbc13b9a3d3c1b028f9a9505",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x1343938d842316d09119c8faef21f5c302a24972",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x38c030d10bf910ee84546e1e269a2c590585bb05",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x590aa2bfa31fce362eab5cabff92340c26706b15",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x486f094803a87cc84dde83a4dec781e57c084815",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xeecf2b4b499835aa8bdfc19a1a5e7c3459b48f7f",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x07dc81c117840989a5ad4ce03deb72d9411f88d8",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xb94fa12314877700f4e9562948de0ebae5fd97dc",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x605433b138da0439d54fa8efbb2069f4185b6bad",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd93047159c4d71fc17fe00d2e9818c61823f4fac",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xdb7185d003e0baeae509eb84c7a313069aa7ce62",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x03604a3f18b4306d93ed2b26603839b2aa6ae6ff",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x255797e0b8b7ac125f53437c97b76dbd6b5b4f90",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xc3e939d24fa393364180a18d20fd43ade857699a",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xacdd5b5a41cc83c9185f04f55ac36c2104915714",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x7691743b0958b0c32f2d8d3ca545482ff45fa7e7",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x31e93edf0dcc4a46838ab139d6b2c4c70c2c1044",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x0ae5886051af3f541b72aea07c3d4261d06f8559",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xda0aa5b253ec29c60ef232efd357eeb036afbe57",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x71933adeb52c60df77cabeb873d6f672b749825a",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xf042579832f1e7d8bc23e93023b1522e55e0b3a2",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x33e0b0eb7eb1b14443c2c92ff6695950a65199d1",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xa654fc3852b60272e34814d1a38c8f6e4e7e1a1a",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xdd35cb68655aaa51ed74c61b3bf5099ffe064c2f",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x3335a296250c2a28b9ac491fe33b990988e0849c",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd8056552f8a6a5c7749162450edd147962052db1",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xbf869304352df0bafe414ed5bc4e4a92ce60e3b9",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xa546c1c6ebf8252f00264de955e0ce72b39dd8d6",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x974e8a6137786a0c0bc60cde88b634053c650d82",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd81e562e3984434e7bb2646d703f87f4183ce78e",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x2e68133df5aa819674d6f468d6ad4cbdfdf9c32d",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xcfe703f3041853db2916558beae8dff0466baff1",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xc526425ab862c9e9975ecdbb904ecf1e0a86ecc0",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x02d5ed40d193364666aaa63d2b5d6d793f7db259",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x63ce5b8a5a82fae175ca3668b1e0c2876353f923",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x89f50e5fe69d59a4a88a448ddb05b13bef080e27",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x8273988632413c7dfe5db1edb223e7d710f10ec5",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x819213336f606d961d9d11870cae2532453689d7",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xc306d8d05191dc5c2b6cffd836c164453c3d14a4",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x00ac06a85b81045874b7cf3390007a8ed59a41db",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x112c283de21d2d43611aa34e81a90954b2479f38",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xa87c809045ca35f291cac0e8986d722e7a84b13c",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xaa83e9c39e38450ac9d959e17d2a072b531248d5",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x4de86247c9452836d7a421f6225d0b0fe2a337fb",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x6f1a8f801c79e238d11632acdbefbd4a71acb31d",
+        "boundary_count": 993,
+        "newcomer_birth_round": "1",
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x85dc20509933a3787963f9bccca6ec62a3ad0038",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      }
+    ],
+    "verified": true
+  },
+  "full20_padded_gas": 11596994,
+  "helper_source_pins": {
+    "frontend_api/activation_trace.py": "3f59bef3da40ea846b407291ac7eb7d5fc3111f36c8e35a747bb8b2f250a21f5",
+    "frontend_api/service.py": "054fe15fd7c1f681691bf887d025895fbc0ca3fc923ef45862207616aa473d3f",
+    "reports/maximum-workload-20261119/tools/verify_contributions.py": "2ba55e174bad8571d37f4e8a31c481fc9612278a5468f39aefc4925523db0cbb",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/execution_price.py": "1d0ff892d43ec450438e7d2a1c2f783e6d9f9aec66f1fe98e3c35f5b09de47e2",
+    "zzz_ops/physical_portfolio.py": "f119b665860cb4aaa9fbebe81aa1f2564906dff8466d1febf96ea4eef46e719b",
+    "zzz_ops/tick_math.py": "5224a360f3fecbc9c1d42094863e74771cee8036a60d8b81647d9e6d45e0c70a"
+  },
+  "holder_claim_transactions_proved": false,
+  "post_actual_physical": {
+    "group": [
+      "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+      "0000000000000000000000000000000000000000000000000000000000000002",
+      "00000000000000000000000000000000000000000000000000000148c3d86f79",
+      "000000000000000000000000000000000000000000000000000188fb4702a82a",
+      "00000000000000000000000000000000000000000000175113372c3795b80000",
+      "00000000000000000000000000000000000000251e64fc74e875b18000000000",
+      "000000000000000000000000000000000000000000000000000000006b11609a",
+      "0000000000000000000000000000000000000000000000000000000000000001"
+    ],
+    "main": {
+      "amounts": [
+        22225810947152612720,
+        18836388772430273889514
+      ],
+      "id": 2,
+      "liquidity": 2752560614845192904798,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a013628010a6800",
+      "ticks": [
+        68200,
+        79400
+      ]
+    },
+    "portfolio_amounts": [
+      45964792824970142883,
+      18836388772430273889514
+    ],
+    "residual": {
+      "amounts": [
+        23738981877817530163,
+        0
+      ],
+      "id": 3,
+      "liquidity": 7342984110329039851803,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a0125c0011b9800",
+      "ticks": [
+        72600,
+        75200
+      ]
+    },
+    "slot0": [
+      2939626978385806034707160153323,
+      72277,
+      0,
+      10020
+    ],
+    "supply": 109563662938461082193430
+  },
+  "pre_actual_physical": {
+    "group": [
+      "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+      "0000000000000000000000000000000000000000000000000000000000000002",
+      "000000000000000000000000000000000000000000000000000001421a428d1e",
+      "0000000000000000000000000000000000000000000000000001160e76686961",
+      "00000000000000000000000000000000000000000000174b1ca8ab05a8c00000",
+      "00000000000000000000000000000000000000251e64fc74e875b18000000000",
+      "000000000000000000000000000000000000000000000000000000006b11609a",
+      "0000000000000000000000000000000000000000000000000000000000000001"
+    ],
+    "main": {
+      "amounts": [
+        22191842640725551648,
+        18807726372802446391046
+      ],
+      "id": 2,
+      "liquidity": 2748360804838179245978,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a013628010a6800",
+      "ticks": [
+        68200,
+        79400
+      ]
+    },
+    "portfolio_amounts": [
+      45930824518543081811,
+      18807726372802446391046
+    ],
+    "residual": {
+      "amounts": [
+        23738981877817530163,
+        0
+      ],
+      "id": 3,
+      "liquidity": 7342984110329039851803,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a0125c0011b9800",
+      "ticks": [
+        72600,
+        75200
+      ]
+    },
+    "slot0": [
+      2939629222337651041448108238367,
+      72277,
+      0,
+      10020
+    ],
+    "supply": 109463024220178680932090
+  },
+  "pre_royalty_workload": {
+    "all65_currencies_verified": true,
+    "currencies": [
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x0000000000000000000000000000000000000000",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x3b425696dc93f70c488edaa0b57ec39831e2789e",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x5ec4174145078c88ab7749cef10a3d34938678b3",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xa93bdecbfe326c2a327ca1c372ec93041fa46982",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xed1a7f92296fd63258949f0a5a9c15e23894d231",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd90e747f4f4eabbabdc98a246fda331b7d39cd15",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x46e54d84575d4c5bc00b0f9f0bfb70a4730cd33a",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x3e09b1bfd245ed2af2189612abaf35ef9fff9238",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x51a6a009610a909d853777976033c740a2f50b1c",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x34f0b1b37f2a73a3524b0d5a0b53f0e171619acb",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xb5673ff8f0f72c03fb64b883c0b4c000573b96b5",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xcf463a8cb85ff5140fceb97550a046ce780b4b04",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x2484da0481fb31232bb2f37225d4bfa899a874ac",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x7048bde73765668def45d404ee41ba8a6526a220",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x235b799d0244c7d0adbf8788e53edeaf8c4c7bf8",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x157bcfa80e680437d061b811221106f5bd3b834c",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd7d65da3340a04031acde4cedbfe025fdd6eab79",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd9ea1b7e62bcecde0e5595f7981727e9a7b21607",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x843c9c8b3912b3b0bbc13b9a3d3c1b028f9a9505",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x1343938d842316d09119c8faef21f5c302a24972",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x38c030d10bf910ee84546e1e269a2c590585bb05",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x590aa2bfa31fce362eab5cabff92340c26706b15",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x486f094803a87cc84dde83a4dec781e57c084815",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xeecf2b4b499835aa8bdfc19a1a5e7c3459b48f7f",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x07dc81c117840989a5ad4ce03deb72d9411f88d8",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xb94fa12314877700f4e9562948de0ebae5fd97dc",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x605433b138da0439d54fa8efbb2069f4185b6bad",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd93047159c4d71fc17fe00d2e9818c61823f4fac",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xdb7185d003e0baeae509eb84c7a313069aa7ce62",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x03604a3f18b4306d93ed2b26603839b2aa6ae6ff",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x255797e0b8b7ac125f53437c97b76dbd6b5b4f90",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xc3e939d24fa393364180a18d20fd43ade857699a",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xacdd5b5a41cc83c9185f04f55ac36c2104915714",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x7691743b0958b0c32f2d8d3ca545482ff45fa7e7",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x31e93edf0dcc4a46838ab139d6b2c4c70c2c1044",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x0ae5886051af3f541b72aea07c3d4261d06f8559",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xda0aa5b253ec29c60ef232efd357eeb036afbe57",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x71933adeb52c60df77cabeb873d6f672b749825a",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xf042579832f1e7d8bc23e93023b1522e55e0b3a2",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x33e0b0eb7eb1b14443c2c92ff6695950a65199d1",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xa654fc3852b60272e34814d1a38c8f6e4e7e1a1a",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xdd35cb68655aaa51ed74c61b3bf5099ffe064c2f",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x3335a296250c2a28b9ac491fe33b990988e0849c",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd8056552f8a6a5c7749162450edd147962052db1",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xbf869304352df0bafe414ed5bc4e4a92ce60e3b9",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xa546c1c6ebf8252f00264de955e0ce72b39dd8d6",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x974e8a6137786a0c0bc60cde88b634053c650d82",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xd81e562e3984434e7bb2646d703f87f4183ce78e",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x2e68133df5aa819674d6f468d6ad4cbdfdf9c32d",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xcfe703f3041853db2916558beae8dff0466baff1",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xc526425ab862c9e9975ecdbb904ecf1e0a86ecc0",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x02d5ed40d193364666aaa63d2b5d6d793f7db259",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x63ce5b8a5a82fae175ca3668b1e0c2876353f923",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x89f50e5fe69d59a4a88a448ddb05b13bef080e27",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x8273988632413c7dfe5db1edb223e7d710f10ec5",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x819213336f606d961d9d11870cae2532453689d7",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xc306d8d05191dc5c2b6cffd836c164453c3d14a4",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x00ac06a85b81045874b7cf3390007a8ed59a41db",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x112c283de21d2d43611aa34e81a90954b2479f38",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xa87c809045ca35f291cac0e8986d722e7a84b13c",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0xaa83e9c39e38450ac9d959e17d2a072b531248d5",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x4de86247c9452836d7a421f6225d0b0fe2a337fb",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 2996,
+        "allocationCursor": 1497,
+        "asset": "0x6f1a8f801c79e238d11632acdbefbd4a71acb31d",
+        "eligibleCount": 1000,
+        "eligibleWeight": 1500,
+        "liabilities": 2996,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 2996,
+        "actual_raw_balance": 3027,
+        "allocationCursor": 0,
+        "asset": "0x85dc20509933a3787963f9bccca6ec62a3ad0038",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 0,
+        "openingPool": 2996,
+        "orphaned": 0,
+        "unavailable": true
+      }
+    ],
+    "fault_assets": [
+      "0x85dc20509933a3787963f9bccca6ec62a3ad0038"
+    ],
+    "fault_count": 1,
+    "growth": true,
+    "independent_pre_model": {
+      "exact_model_state_sha256": "4c9265668553daf9d85e5b07fcd90e1cc3c40ce01f7a3b0a58f6371a5127b5f8",
+      "independent_model_source_sha256": "c6ec9802da243d9d05448f9dc47b28c09635acc280d989020f357dce82757638",
+      "private_model_artifact": "MODEL_4c9265668553daf9d85e5b07fcd90e1cc3c40ce01f7a3b0a58f6371a5127b5f8_PRIVATE.json",
+      "serialization_does_not_replace_in_memory_assertions": true
+    },
+    "opening": true,
+    "read_cap": 50000
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "residual_financial_trace": {
+    "actual_final_sqrtPriceX96": 2939626978385806034707160153323,
+    "before_principal": [
+      23738981877817530163,
+      0
+    ],
+    "final_NAV_residual_liquidity_reads": 1,
+    "final_NAV_residual_principal_reads": 1,
+    "final_principal": [
+      23738981877817530163,
+      0
+    ],
+    "independent_exact_L_tick_sqrt_math": true,
+    "principal_unchanged_assumed": false,
+    "same_pool_swap_and_reference_fixture": true,
+    "same_residual_id": 3,
+    "same_residual_liquidity": 7342984110329039851803,
+    "same_residual_ticks_and_custody": true,
+    "verified": true
+  },
+  "royalty_financial_trace": {
+    "allocations_to_exact_independent_prejoin_cohort": 0,
+    "deferred_currencies": [],
+    "growth_performed_no_royalty_intake": true,
+    "independent_ticket_model_not_uniform2996_assumption": true,
+    "reads": [],
+    "verified": true
+  },
+  "schema": 1,
+  "sender": "0x000000000000000000000000000000000000b0b1",
+  "verified": true,
+  "whole1000_NFT_claimable_rights_verified_here": false
+}

@@ -1,0 +1,2267 @@
+{
+  "actual_monetary_receipt_matches_padded_trace": true,
+  "actual_receipt_gas": 19236686,
+  "cap": 32000000,
+  "case": "B-opening-ZZZ-aged-wide-one-fault",
+  "checker_sha256": "18da95fe3250aa5a5699e27cd4b2f15106839a5aff85941607391c624542ee3e",
+  "cold_estimate": 20252073,
+  "contribution_financial_trace": {
+    "context": {
+      "context_active": false,
+      "contracts": {
+        "balancing_router": "0x4418ccd80e9bea2bb1c1274678a33ed0eda4b829",
+        "contribution_pricing": "0x5811f58b8cc7c2e9b7be5d87092e2343f6296328",
+        "liquidity": "0xeffbc023e576f1ece7b9c53165352044029abe75",
+        "lp_position_executor": "0xd3e719b1f023c479e903d77050eb96d30adfc0ba",
+        "oracle": "0x75feca20691840cf46106d8d170c082c6c685150",
+        "strategy": "0xf4b21769b176555ab46c72bb610be2d271280206"
+      },
+      "execution_strategy": "0x954901082e6a54b3140eb9ec4fefbb40498bfb67",
+      "source_revision": 0,
+      "version": 1
+    },
+    "controlled_pool_minimum_usd18": 5000000000000000000,
+    "gross_usd18": 110000000000000000000,
+    "measurement": {
+      "converted_amount_raw": 75716284952929438535,
+      "lp_liquidity_added_raw": 4189742485740365795,
+      "lp_token_id": 2,
+      "marginal_deployed_usd_18": 109314441150195081764,
+      "net_contribution_usd_18": 109315090602609709764,
+      "required_deployed_usd_18": 106700000000000000001,
+      "shares_added_raw": 100397901750694135789,
+      "simulation_gas_used": 19236686,
+      "source_usd_18": 110000000000000000000
+    },
+    "request": {
+      "_contribution_amount0": 0,
+      "_contribution_amount1": 75716284952929438535,
+      "_lp_balanced": [
+        33830484501975879,
+        28671775822072348671
+      ],
+      "accounting_version": 7,
+      "amount": 75716284952929438535,
+      "bucket": 47181787163762592248710325652087236475813397965818762058663276509558631703230,
+      "deadline": 1797903637,
+      "execution_loss_bps": 300,
+      "execution_price_version": 1,
+      "execution_quality_version": 1,
+      "expected_contribution_policy": "0x324fddb86e6a6031f37948064286df6affdbcc310249448656dbf52f967103c0",
+      "id": 49125938195418699736218587808697485842220397690132023600765358761563438534767,
+      "increase": false,
+      "lp_routing_version": 3,
+      "maximum_idle_bps": 500,
+      "maximum_loss_bps": 300,
+      "minimum_lp": 1,
+      "minimum_out": 0,
+      "old_lp_id": 2,
+      "output": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "pool": "0x501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+      "portfolio_version": 2,
+      "pricing_version": 2,
+      "review_policy_version": 2,
+      "reviewed_price_bounds": {
+        "0x0000000000000000000000000000000000000000": {
+          "fingerprint": "0x8a8cbb3d20a850b09c5d4b2d0f91eead626b6b6cef68ecb85390aa7ecdb6f8a0",
+          "lower": 2000000000000000000000,
+          "upper": 2000000000000000000000
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "fingerprint": "0xe44ec2b35740caaa06382ec9db06d0abed93cf3ee8c2d4f92f6771a70d069672",
+          "lower": 1452791827654826528,
+          "upper": 1452791827654826528
+        }
+      },
+      "route": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "route_kind": 0,
+      "routing_version": 3,
+      "source": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "token0": "0x0000000000000000000000000000000000000000",
+      "token1": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "upper_input_usd": 110000000000000000001
+    }
+  },
+  "enrollment_storage_proof": {
+    "actual_storage_reads": 260,
+    "all_deferred_and_recovered_boundaries_exact": true,
+    "assets": [
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "boundary_count": 999,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x3b425696dc93f70c488edaa0b57ec39831e2789e",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x5ec4174145078c88ab7749cef10a3d34938678b3",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xa93bdecbfe326c2a327ca1c372ec93041fa46982",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xed1a7f92296fd63258949f0a5a9c15e23894d231",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd90e747f4f4eabbabdc98a246fda331b7d39cd15",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x46e54d84575d4c5bc00b0f9f0bfb70a4730cd33a",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x3e09b1bfd245ed2af2189612abaf35ef9fff9238",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x51a6a009610a909d853777976033c740a2f50b1c",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x34f0b1b37f2a73a3524b0d5a0b53f0e171619acb",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xb5673ff8f0f72c03fb64b883c0b4c000573b96b5",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xcf463a8cb85ff5140fceb97550a046ce780b4b04",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x2484da0481fb31232bb2f37225d4bfa899a874ac",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x7048bde73765668def45d404ee41ba8a6526a220",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x235b799d0244c7d0adbf8788e53edeaf8c4c7bf8",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x157bcfa80e680437d061b811221106f5bd3b834c",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd7d65da3340a04031acde4cedbfe025fdd6eab79",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd9ea1b7e62bcecde0e5595f7981727e9a7b21607",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x843c9c8b3912b3b0bbc13b9a3d3c1b028f9a9505",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x1343938d842316d09119c8faef21f5c302a24972",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x38c030d10bf910ee84546e1e269a2c590585bb05",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x590aa2bfa31fce362eab5cabff92340c26706b15",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x486f094803a87cc84dde83a4dec781e57c084815",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xeecf2b4b499835aa8bdfc19a1a5e7c3459b48f7f",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x07dc81c117840989a5ad4ce03deb72d9411f88d8",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xb94fa12314877700f4e9562948de0ebae5fd97dc",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x605433b138da0439d54fa8efbb2069f4185b6bad",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd93047159c4d71fc17fe00d2e9818c61823f4fac",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xdb7185d003e0baeae509eb84c7a313069aa7ce62",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x03604a3f18b4306d93ed2b26603839b2aa6ae6ff",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x255797e0b8b7ac125f53437c97b76dbd6b5b4f90",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xc3e939d24fa393364180a18d20fd43ade857699a",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xacdd5b5a41cc83c9185f04f55ac36c2104915714",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x7691743b0958b0c32f2d8d3ca545482ff45fa7e7",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x31e93edf0dcc4a46838ab139d6b2c4c70c2c1044",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x0ae5886051af3f541b72aea07c3d4261d06f8559",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xda0aa5b253ec29c60ef232efd357eeb036afbe57",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x71933adeb52c60df77cabeb873d6f672b749825a",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xf042579832f1e7d8bc23e93023b1522e55e0b3a2",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x33e0b0eb7eb1b14443c2c92ff6695950a65199d1",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xa654fc3852b60272e34814d1a38c8f6e4e7e1a1a",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xdd35cb68655aaa51ed74c61b3bf5099ffe064c2f",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x3335a296250c2a28b9ac491fe33b990988e0849c",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd8056552f8a6a5c7749162450edd147962052db1",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xbf869304352df0bafe414ed5bc4e4a92ce60e3b9",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xa546c1c6ebf8252f00264de955e0ce72b39dd8d6",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x974e8a6137786a0c0bc60cde88b634053c650d82",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xd81e562e3984434e7bb2646d703f87f4183ce78e",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x2e68133df5aa819674d6f468d6ad4cbdfdf9c32d",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xcfe703f3041853db2916558beae8dff0466baff1",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xc526425ab862c9e9975ecdbb904ecf1e0a86ecc0",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x02d5ed40d193364666aaa63d2b5d6d793f7db259",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x63ce5b8a5a82fae175ca3668b1e0c2876353f923",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x89f50e5fe69d59a4a88a448ddb05b13bef080e27",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x8273988632413c7dfe5db1edb223e7d710f10ec5",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x819213336f606d961d9d11870cae2532453689d7",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xc306d8d05191dc5c2b6cffd836c164453c3d14a4",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x00ac06a85b81045874b7cf3390007a8ed59a41db",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x112c283de21d2d43611aa34e81a90954b2479f38",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xa87c809045ca35f291cac0e8986d722e7a84b13c",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0xaa83e9c39e38450ac9d959e17d2a072b531248d5",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x4de86247c9452836d7a421f6225d0b0fe2a337fb",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x6f1a8f801c79e238d11632acdbefbd4a71acb31d",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      },
+      {
+        "asset": "0x85dc20509933a3787963f9bccca6ec62a3ad0038",
+        "boundary_count": 992,
+        "newcomer_birth_round": null,
+        "words": [
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      }
+    ],
+    "verified": true
+  },
+  "full20_padded_gas": 24302488,
+  "helper_source_pins": {
+    "frontend_api/activation_trace.py": "3f59bef3da40ea846b407291ac7eb7d5fc3111f36c8e35a747bb8b2f250a21f5",
+    "frontend_api/service.py": "054fe15fd7c1f681691bf887d025895fbc0ca3fc923ef45862207616aa473d3f",
+    "reports/maximum-workload-20261119/tools/verify_contributions.py": "2ba55e174bad8571d37f4e8a31c481fc9612278a5468f39aefc4925523db0cbb",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/execution_price.py": "1d0ff892d43ec450438e7d2a1c2f783e6d9f9aec66f1fe98e3c35f5b09de47e2",
+    "zzz_ops/physical_portfolio.py": "f119b665860cb4aaa9fbebe81aa1f2564906dff8466d1febf96ea4eef46e719b",
+    "zzz_ops/tick_math.py": "5224a360f3fecbc9c1d42094863e74771cee8036a60d8b81647d9e6d45e0c70a"
+  },
+  "holder_claim_transactions_proved": false,
+  "post_actual_physical": {
+    "group": [
+      "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+      "0000000000000000000000000000000000000000000000000000000000000002",
+      "000000000000000000000000000000000000000000000000000001870e74fc75",
+      "0000000000000000000000000000000000000000000000000000b5313a8ec2c5",
+      "00000000000000000000000000000000000000000000174b1ca8ab05a8c00000",
+      "00000000000000000000000000000000000000251e64fc74e875b18000000000",
+      "000000000000000000000000000000000000000000000000000000006b11609a",
+      "0000000000000000000000000000000000000000000000000000000000000001"
+    ],
+    "main": {
+      "amounts": [
+        22191613179566404408,
+        18807861459478403053835
+      ],
+      "id": 2,
+      "liquidity": 2748350737383797231458,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a013628010a6800",
+      "ticks": [
+        68200,
+        79400
+      ]
+    },
+    "portfolio_amounts": [
+      45930595057383934571,
+      18807861459478403053835
+    ],
+    "residual": {
+      "amounts": [
+        23738981877817530163,
+        0
+      ],
+      "id": 3,
+      "liquidity": 7342984110329039851803,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a0125c0011b9800",
+      "ticks": [
+        72600,
+        75200
+      ]
+    },
+    "slot0": [
+      2939635102600400925837685340694,
+      72277,
+      0,
+      10020
+    ],
+    "supply": 109462783346653280171675
+  },
+  "pre_actual_physical": {
+    "group": [
+      "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+      "0000000000000000000000000000000000000000000000000000000000000002",
+      "0000000000000000000000000000000000000000000000000000000000000000",
+      "0000000000000000000000000000000000000000000000000000000000000004",
+      "000000000000000000000000000000000000000000001745261a29d3bbc80000",
+      "00000000000000000000000000000000000000251e64fc74e875b18000000000",
+      "000000000000000000000000000000000000000000000000000000006b11609a",
+      "0000000000000000000000000000000000000000000000000000000000000001"
+    ],
+    "main": {
+      "amounts": [
+        22157874507181820046,
+        18779063736493617525255
+      ],
+      "id": 2,
+      "liquidity": 2744160994898056865663,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a013628010a6800",
+      "ticks": [
+        68200,
+        79400
+      ]
+    },
+    "portfolio_amounts": [
+      45896856384999350209,
+      18779063736493617525255
+    ],
+    "residual": {
+      "amounts": [
+        23738981877817530163,
+        0
+      ],
+      "id": 3,
+      "liquidity": 7342984110329039851803,
+      "owner": "0x6e113da826ec57f968fff0f7cb7c0163b6b31db1",
+      "position_info": "501122bfd256e408a63bddad901cc19a2512d74b2006f0474a0125c0011b9800",
+      "ticks": [
+        72600,
+        75200
+      ]
+    },
+    "slot0": [
+      2939631466311460808092743349901,
+      72277,
+      0,
+      10020
+    ],
+    "supply": 109362385444902586035886
+  },
+  "pre_royalty_workload": {
+    "all65_currencies_verified": true,
+    "currencies": [
+      {
+        "accounted": 4494,
+        "actual_raw_balance": 4495,
+        "allocationCursor": 0,
+        "asset": "0x0000000000000000000000000000000000000000",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 4494,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1765668380945977135234009110148693753642142013021799332399043421972217072,
+        "actual_raw_balance": 1765668380945977135234009110148693753642142013021799332399043421972217074,
+        "allocationCursor": 956,
+        "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1765668380945977135234009110148693753642142013021799332399043421972217072,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1764489697113569940884720719554468991456800129167979706676480642651806892,
+        "actual_raw_balance": 1764489697113569940884720719554468991456800129167979706676480642651806895,
+        "allocationCursor": 958,
+        "asset": "0x3b425696dc93f70c488edaa0b57ec39831e2789e",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1764489697113569940884720719554468991456800129167979706676480642651806892,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624271,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624275,
+        "allocationCursor": 959,
+        "asset": "0x5ec4174145078c88ab7749cef10a3d34938678b3",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624271,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624272,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624277,
+        "allocationCursor": 960,
+        "asset": "0xa93bdecbfe326c2a327ca1c372ec93041fa46982",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624272,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624273,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624274,
+        "allocationCursor": 961,
+        "asset": "0xed1a7f92296fd63258949f0a5a9c15e23894d231",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624273,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624274,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624276,
+        "allocationCursor": 962,
+        "asset": "0xd90e747f4f4eabbabdc98a246fda331b7d39cd15",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624274,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624275,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624278,
+        "allocationCursor": 963,
+        "asset": "0x46e54d84575d4c5bc00b0f9f0bfb70a4730cd33a",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624275,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624276,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624280,
+        "allocationCursor": 964,
+        "asset": "0x3e09b1bfd245ed2af2189612abaf35ef9fff9238",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624276,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624277,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624282,
+        "allocationCursor": 965,
+        "asset": "0x51a6a009610a909d853777976033c740a2f50b1c",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624277,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624278,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624279,
+        "allocationCursor": 966,
+        "asset": "0x34f0b1b37f2a73a3524b0d5a0b53f0e171619acb",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624278,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624279,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624281,
+        "allocationCursor": 967,
+        "asset": "0xb5673ff8f0f72c03fb64b883c0b4c000573b96b5",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624279,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624280,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624283,
+        "allocationCursor": 968,
+        "asset": "0xcf463a8cb85ff5140fceb97550a046ce780b4b04",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624280,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624281,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624285,
+        "allocationCursor": 969,
+        "asset": "0x2484da0481fb31232bb2f37225d4bfa899a874ac",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624281,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624282,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624287,
+        "allocationCursor": 970,
+        "asset": "0x7048bde73765668def45d404ee41ba8a6526a220",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624282,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624283,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624284,
+        "allocationCursor": 971,
+        "asset": "0x235b799d0244c7d0adbf8788e53edeaf8c4c7bf8",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624283,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624284,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624286,
+        "allocationCursor": 972,
+        "asset": "0x157bcfa80e680437d061b811221106f5bd3b834c",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624284,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624285,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624288,
+        "allocationCursor": 973,
+        "asset": "0xd7d65da3340a04031acde4cedbfe025fdd6eab79",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624285,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624286,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624290,
+        "allocationCursor": 974,
+        "asset": "0xd9ea1b7e62bcecde0e5595f7981727e9a7b21607",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624286,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624287,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624292,
+        "allocationCursor": 975,
+        "asset": "0x843c9c8b3912b3b0bbc13b9a3d3c1b028f9a9505",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624287,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624288,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624289,
+        "allocationCursor": 976,
+        "asset": "0x1343938d842316d09119c8faef21f5c302a24972",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624288,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624289,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624291,
+        "allocationCursor": 977,
+        "asset": "0x38c030d10bf910ee84546e1e269a2c590585bb05",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624289,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624290,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624293,
+        "allocationCursor": 978,
+        "asset": "0x590aa2bfa31fce362eab5cabff92340c26706b15",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624290,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624291,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624295,
+        "allocationCursor": 979,
+        "asset": "0x486f094803a87cc84dde83a4dec781e57c084815",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624291,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624292,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624297,
+        "allocationCursor": 980,
+        "asset": "0xeecf2b4b499835aa8bdfc19a1a5e7c3459b48f7f",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624292,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624293,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624294,
+        "allocationCursor": 981,
+        "asset": "0x07dc81c117840989a5ad4ce03deb72d9411f88d8",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624293,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624294,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624296,
+        "allocationCursor": 982,
+        "asset": "0xb94fa12314877700f4e9562948de0ebae5fd97dc",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624294,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624295,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624298,
+        "allocationCursor": 983,
+        "asset": "0x605433b138da0439d54fa8efbb2069f4185b6bad",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624295,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624296,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624300,
+        "allocationCursor": 984,
+        "asset": "0xd93047159c4d71fc17fe00d2e9818c61823f4fac",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624296,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624297,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624302,
+        "allocationCursor": 985,
+        "asset": "0xdb7185d003e0baeae509eb84c7a313069aa7ce62",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624297,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624298,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624299,
+        "allocationCursor": 986,
+        "asset": "0x03604a3f18b4306d93ed2b26603839b2aa6ae6ff",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624298,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624299,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624301,
+        "allocationCursor": 987,
+        "asset": "0x255797e0b8b7ac125f53437c97b76dbd6b5b4f90",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624299,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624300,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624303,
+        "allocationCursor": 988,
+        "asset": "0xc3e939d24fa393364180a18d20fd43ade857699a",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624300,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624301,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624305,
+        "allocationCursor": 989,
+        "asset": "0xacdd5b5a41cc83c9185f04f55ac36c2104915714",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624301,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624302,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624307,
+        "allocationCursor": 990,
+        "asset": "0x7691743b0958b0c32f2d8d3ca545482ff45fa7e7",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624302,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624303,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624304,
+        "allocationCursor": 991,
+        "asset": "0x31e93edf0dcc4a46838ab139d6b2c4c70c2c1044",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624303,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624304,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624306,
+        "allocationCursor": 992,
+        "asset": "0x0ae5886051af3f541b72aea07c3d4261d06f8559",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624304,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624305,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624308,
+        "allocationCursor": 993,
+        "asset": "0xda0aa5b253ec29c60ef232efd357eeb036afbe57",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624305,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624306,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624310,
+        "allocationCursor": 994,
+        "asset": "0x71933adeb52c60df77cabeb873d6f672b749825a",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624306,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624307,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624312,
+        "allocationCursor": 995,
+        "asset": "0xf042579832f1e7d8bc23e93023b1522e55e0b3a2",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624307,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624308,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624309,
+        "allocationCursor": 996,
+        "asset": "0x33e0b0eb7eb1b14443c2c92ff6695950a65199d1",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624308,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624309,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624311,
+        "allocationCursor": 997,
+        "asset": "0xa654fc3852b60272e34814d1a38c8f6e4e7e1a1a",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624309,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624310,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624313,
+        "allocationCursor": 998,
+        "asset": "0xdd35cb68655aaa51ed74c61b3bf5099ffe064c2f",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624310,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624311,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624315,
+        "allocationCursor": 999,
+        "asset": "0x3335a296250c2a28b9ac491fe33b990988e0849c",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624311,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624312,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624317,
+        "allocationCursor": 1000,
+        "asset": "0xd8056552f8a6a5c7749162450edd147962052db1",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624312,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624313,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624314,
+        "allocationCursor": 1001,
+        "asset": "0xbf869304352df0bafe414ed5bc4e4a92ce60e3b9",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624313,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624314,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624316,
+        "allocationCursor": 1002,
+        "asset": "0xa546c1c6ebf8252f00264de955e0ce72b39dd8d6",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624314,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624315,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624318,
+        "allocationCursor": 1003,
+        "asset": "0x974e8a6137786a0c0bc60cde88b634053c650d82",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624315,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624316,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624320,
+        "allocationCursor": 1004,
+        "asset": "0xd81e562e3984434e7bb2646d703f87f4183ce78e",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624316,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624317,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624322,
+        "allocationCursor": 1005,
+        "asset": "0x2e68133df5aa819674d6f468d6ad4cbdfdf9c32d",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624317,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624318,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624319,
+        "allocationCursor": 1006,
+        "asset": "0xcfe703f3041853db2916558beae8dff0466baff1",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624318,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624319,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624321,
+        "allocationCursor": 1007,
+        "asset": "0xc526425ab862c9e9975ecdbb904ecf1e0a86ecc0",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624319,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624320,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624323,
+        "allocationCursor": 1008,
+        "asset": "0x02d5ed40d193364666aaa63d2b5d6d793f7db259",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624320,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624321,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624325,
+        "allocationCursor": 1009,
+        "asset": "0x63ce5b8a5a82fae175ca3668b1e0c2876353f923",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624321,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624322,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624327,
+        "allocationCursor": 1010,
+        "asset": "0x89f50e5fe69d59a4a88a448ddb05b13bef080e27",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624322,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624323,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624324,
+        "allocationCursor": 1011,
+        "asset": "0x8273988632413c7dfe5db1edb223e7d710f10ec5",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624323,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624324,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624326,
+        "allocationCursor": 1012,
+        "asset": "0x819213336f606d961d9d11870cae2532453689d7",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624324,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624325,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624328,
+        "allocationCursor": 1013,
+        "asset": "0xc306d8d05191dc5c2b6cffd836c164453c3d14a4",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624325,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624326,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624330,
+        "allocationCursor": 1014,
+        "asset": "0x00ac06a85b81045874b7cf3390007a8ed59a41db",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624326,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624327,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624332,
+        "allocationCursor": 1015,
+        "asset": "0x112c283de21d2d43611aa34e81a90954b2479f38",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624327,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624328,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624329,
+        "allocationCursor": 1016,
+        "asset": "0xa87c809045ca35f291cac0e8986d722e7a84b13c",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624328,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624329,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624331,
+        "allocationCursor": 1017,
+        "asset": "0xaa83e9c39e38450ac9d959e17d2a072b531248d5",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624329,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624330,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624333,
+        "allocationCursor": 1018,
+        "asset": "0x4de86247c9452836d7a421f6225d0b0fe2a337fb",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624330,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1766847064778384329583297500742918515827483896875618958121606201292624331,
+        "actual_raw_balance": 1766847064778384329583297500742918515827483896875618958121606201292624335,
+        "allocationCursor": 1019,
+        "asset": "0x6f1a8f801c79e238d11632acdbefbd4a71acb31d",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1766847064778384329583297500742918515827483896875618958121606201292624331,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": false
+      },
+      {
+        "accounted": 1763311013281162746535432328960244229271458245314160080953917863331399764,
+        "actual_raw_balance": 1763311013281162746535432328960244229271458245314160080953917863331399769,
+        "allocationCursor": 1023,
+        "asset": "0x85dc20509933a3787963f9bccca6ec62a3ad0038",
+        "eligibleCount": 999,
+        "eligibleWeight": 1499,
+        "liabilities": 1763311013281162746535432328960244229271458245314160080953917863331399764,
+        "openingPool": 0,
+        "orphaned": 0,
+        "unavailable": true
+      }
+    ],
+    "fault_assets": [
+      "0x85dc20509933a3787963f9bccca6ec62a3ad0038"
+    ],
+    "fault_count": 1,
+    "growth": false,
+    "independent_pre_model": {
+      "exact_model_state_sha256": "9bd1c15235a7019822c084e9179099218bb51c15b0170d70b055c4c1bed5e7e4",
+      "independent_model_source_sha256": "c6ec9802da243d9d05448f9dc47b28c09635acc280d989020f357dce82757638",
+      "private_model_artifact": "MODEL_9bd1c15235a7019822c084e9179099218bb51c15b0170d70b055c4c1bed5e7e4_PRIVATE.json",
+      "serialization_does_not_replace_in_memory_assertions": true
+    },
+    "opening": false,
+    "read_cap": 50000
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "residual_financial_trace": {
+    "actual_final_sqrtPriceX96": 2939635102600400925837685340694,
+    "before_principal": [
+      23738981877817530163,
+      0
+    ],
+    "final_NAV_residual_liquidity_reads": 1,
+    "final_NAV_residual_principal_reads": 1,
+    "final_principal": [
+      23738981877817530163,
+      0
+    ],
+    "independent_exact_L_tick_sqrt_math": true,
+    "principal_unchanged_assumed": false,
+    "same_pool_swap_and_reference_fixture": true,
+    "same_residual_id": 3,
+    "same_residual_liquidity": 7342984110329039851803,
+    "same_residual_ticks_and_custody": true,
+    "verified": true
+  },
+  "royalty_financial_trace": {
+    "allocations_to_exact_independent_prejoin_cohort": 64,
+    "deferred_currencies": [
+      "0x85dc20509933a3787963f9bccca6ec62a3ad0038"
+    ],
+    "growth_performed_no_royalty_intake": false,
+    "independent_ticket_model_not_uniform2996_assumption": true,
+    "reads": [
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xb90a5835067bfdab9454116f7489e37d6a4980ed",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x3b425696dc93f70c488edaa0b57ec39831e2789e",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x5ec4174145078c88ab7749cef10a3d34938678b3",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xa93bdecbfe326c2a327ca1c372ec93041fa46982",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xed1a7f92296fd63258949f0a5a9c15e23894d231",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xd90e747f4f4eabbabdc98a246fda331b7d39cd15",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x46e54d84575d4c5bc00b0f9f0bfb70a4730cd33a",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x3e09b1bfd245ed2af2189612abaf35ef9fff9238",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x51a6a009610a909d853777976033c740a2f50b1c",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x34f0b1b37f2a73a3524b0d5a0b53f0e171619acb",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xb5673ff8f0f72c03fb64b883c0b4c000573b96b5",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xcf463a8cb85ff5140fceb97550a046ce780b4b04",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x2484da0481fb31232bb2f37225d4bfa899a874ac",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x7048bde73765668def45d404ee41ba8a6526a220",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x235b799d0244c7d0adbf8788e53edeaf8c4c7bf8",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x157bcfa80e680437d061b811221106f5bd3b834c",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xd7d65da3340a04031acde4cedbfe025fdd6eab79",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xd9ea1b7e62bcecde0e5595f7981727e9a7b21607",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x843c9c8b3912b3b0bbc13b9a3d3c1b028f9a9505",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x1343938d842316d09119c8faef21f5c302a24972",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x38c030d10bf910ee84546e1e269a2c590585bb05",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x590aa2bfa31fce362eab5cabff92340c26706b15",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x486f094803a87cc84dde83a4dec781e57c084815",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xeecf2b4b499835aa8bdfc19a1a5e7c3459b48f7f",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x07dc81c117840989a5ad4ce03deb72d9411f88d8",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xb94fa12314877700f4e9562948de0ebae5fd97dc",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x605433b138da0439d54fa8efbb2069f4185b6bad",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xd93047159c4d71fc17fe00d2e9818c61823f4fac",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xdb7185d003e0baeae509eb84c7a313069aa7ce62",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x03604a3f18b4306d93ed2b26603839b2aa6ae6ff",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x255797e0b8b7ac125f53437c97b76dbd6b5b4f90",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xc3e939d24fa393364180a18d20fd43ade857699a",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xacdd5b5a41cc83c9185f04f55ac36c2104915714",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x7691743b0958b0c32f2d8d3ca545482ff45fa7e7",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x31e93edf0dcc4a46838ab139d6b2c4c70c2c1044",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x0ae5886051af3f541b72aea07c3d4261d06f8559",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xda0aa5b253ec29c60ef232efd357eeb036afbe57",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x71933adeb52c60df77cabeb873d6f672b749825a",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xf042579832f1e7d8bc23e93023b1522e55e0b3a2",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x33e0b0eb7eb1b14443c2c92ff6695950a65199d1",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xa654fc3852b60272e34814d1a38c8f6e4e7e1a1a",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xdd35cb68655aaa51ed74c61b3bf5099ffe064c2f",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x3335a296250c2a28b9ac491fe33b990988e0849c",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xd8056552f8a6a5c7749162450edd147962052db1",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xbf869304352df0bafe414ed5bc4e4a92ce60e3b9",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xa546c1c6ebf8252f00264de955e0ce72b39dd8d6",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x974e8a6137786a0c0bc60cde88b634053c650d82",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xd81e562e3984434e7bb2646d703f87f4183ce78e",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x2e68133df5aa819674d6f468d6ad4cbdfdf9c32d",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xcfe703f3041853db2916558beae8dff0466baff1",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xc526425ab862c9e9975ecdbb904ecf1e0a86ecc0",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x02d5ed40d193364666aaa63d2b5d6d793f7db259",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x63ce5b8a5a82fae175ca3668b1e0c2876353f923",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x89f50e5fe69d59a4a88a448ddb05b13bef080e27",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x8273988632413c7dfe5db1edb223e7d710f10ec5",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x819213336f606d961d9d11870cae2532453689d7",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xc306d8d05191dc5c2b6cffd836c164453c3d14a4",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x00ac06a85b81045874b7cf3390007a8ed59a41db",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x112c283de21d2d43611aa34e81a90954b2479f38",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xa87c809045ca35f291cac0e8986d722e7a84b13c",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0xaa83e9c39e38450ac9d959e17d2a072b531248d5",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x4de86247c9452836d7a421f6225d0b0fe2a337fb",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 48116,
+        "asset": "0x6f1a8f801c79e238d11632acdbefbd4a71acb31d",
+        "cap": 50000,
+        "faulted": false,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      },
+      {
+        "actual_balance_read_gas": 50000,
+        "asset": "0x85dc20509933a3787963f9bccca6ec62a3ad0038",
+        "cap": 50000,
+        "faulted": true,
+        "frame_gas": 1000000,
+        "full_frame_witness": true
+      }
+    ],
+    "verified": true
+  },
+  "schema": 1,
+  "sender": "0x000000000000000000000000000000000000b0b1",
+  "verified": true,
+  "whole1000_NFT_claimable_rights_verified_here": false
+}

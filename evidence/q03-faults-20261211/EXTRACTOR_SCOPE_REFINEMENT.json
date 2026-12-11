@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "preserved_offline_extractor_refusal",
+  "source": "verify_recorded_payouts.py",
+  "source_sha256": "44a06acdc8a671e3b3101cada7664418c2b8b989792d484289cb40b53f0404a7",
+  "failure": "Recorded header binds balance interval",
+  "cause": "Original receipt/balance captures do not include a full latest header between every adjacent claim; v2 uses exact prior/current successful receipt references in isolated no-other-mutation intervals and explicitly marks absent full header/account root. Transfer before/after full-head checks remain.",
+  "new_RPC_EVM_or_test_execution": false,
+  "original_command_capture_not_separately_saved": true
+}

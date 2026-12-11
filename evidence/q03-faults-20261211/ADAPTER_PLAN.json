@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "original_driver_sha256": "ed5651f8ce223629a382b896e75355a2d56ac7253a4d8a3d2e31c055b8b63fed",
+  "new_adapter_sha256": "4db1626ad2b757c542e561daf2a82a383156b2bd0c94296a51b0c2287308f40c",
+  "new_compiled_body_sha256": "e14179560142aa089a5696ae6eb7805d4e17baf3fd87b0cbb7b66d6bf0e26001",
+  "delta": "Only NEW exclusive output namespace and post-equivalence callback; skip old helper smoke and four old qualification cases. Exact986 known-included setup recovery and all source/guard/root checks remain.",
+  "old_profile_tests_rerun": 0,
+  "existing_environments_targeted": false,
+  "public_transactions": 0
+}

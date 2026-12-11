@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "baseline": "a61ee707b0fdf8e53169031b1f7db82c94c8f830",
+  "normal_build": "activation-bitmap-20261202",
+  "kind": "new_isolated_fault_recovery_and_aged_accounting_qualification_plan",
+  "results_are_not_asserted_by_this_plan": true,
+  "new_source_review_required_before_qualification": true,
+  "reuse": {
+    "normal100_source_build_and39_instance_runtime_proof": "../q03-fullgraph-20261203/INDEX.json",
+    "old_four_healthy_profile_cases_rerun": false,
+    "exact_known_included_fixture_setup_reconstruction_only": true,
+    "original_journals_states_timestamps_and_evidence_unchanged": true,
+    "existing_modulo256_wrap_component_proof_is_not_new_fullgraph_wrap_coverage": true
+  },
+  "required_actual_fixture": {
+    "real_Access_PoolRegistry_and_actual_children": true,
+    "genuinely_minted_NFTs": 1000,
+    "prior_Entry_activations": 999,
+    "royalty_ERC20_currencies": 64,
+    "royalty_assets_including_ETH": 65,
+    "main_and_residual_physical_LPs": 2,
+    "initial_ticket_weight": 1499,
+    "final_ticket_weight": 1500,
+    "one_hour_opening_boundary_retained": true
+  },
+  "new_planned_case_families": [
+    "ETH activation with a faulty admitted currency, growth while the fault persists, receipts during outage and old-cohort-first recovery",
+    "Organically rotated royalties, actual claims and NFT transfers before final ZZZ activation, full-width coefficient storage, fault recovery and subsequent growth",
+    "ZZZ activation with all64 admitted ERC20 balance reads faulty, then staged currency recovery and healthy-currency independence"
+  ],
+  "required_independent_checks": [
+    "New per-ticket earned/paid/pending/cursor model initialized from included funding and activation history, never from actual claimables",
+    "Frozen initial-opening cohort distinguished from ordinary old-cohort recovery before deferred enrollment",
+    "Faulted claimable views are explicitly unavailable, never substituted with zero",
+    "Current-owner payout balances, isolated prior-owner refusal and NFT-attached unpaid rights after transfers",
+    "Every NFT royalty entitlement and aggregate liabilities/backing at recovered final branch states",
+    "Actual per-NFT LP claimable observations and global backing reconciliation, without claiming a new independent per-holder LP formula proof",
+    "Exact marginal main LP and net-NAV shares, entrant-only funding, both physical LPs and unchanged main range/centre/rebalance clock",
+    "Fresh exact estimates, full rounded-up padding, padded calls/traces and included receipts for every new measured contribution"
+  ],
+  "unchanged_limits": {
+    "contribution_gas": 32000000,
+    "contribution_padding_bps": 2000,
+    "claim_gas": 12000000,
+    "claim_padding_bps": 2000,
+    "maintenance_gas": 24000000,
+    "maintenance_padding_bps": 2500,
+    "activation_balance_read_gas": 50000,
+    "isolated_royalty_sync_gas": 1000000,
+    "public_evidence_file_bytes": 1048576,
+    "legacy_defaults_changed": false
+  },
+  "boundaries": [
+    "Synthetic controlled tokens, correlated feeds, fixed VRF/SeaDrop fixtures and outside liquidity remain explicit seams",
+    "Very large token funding exercises arithmetic/storage shape, not plausible market receipts or elapsed real operating history",
+    "Finite selected faults and histories do not prove every token, ordering, lifetime state, smart wallet or market",
+    "Raw state, RPC, traces, runtime bodies, operational configuration and any signer material remain private",
+    "No public transactions, deployment, sealing, source adoption, existing service/site/chain/journal change or monitor restart"
+  ],
+  "production_approved": false
+}

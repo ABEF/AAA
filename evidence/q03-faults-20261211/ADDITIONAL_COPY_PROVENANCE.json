@@ -1,0 +1,54 @@
+{
+  "all_byte_exact": true,
+  "copies": [
+    {
+      "bytes": 16739,
+      "path": "FINAL_SCOPE_AND_PRESERVATION.json",
+      "private_original": "cache-q03-faults-20261211/FINAL_SCOPE_AND_PRESERVATION.json",
+      "sha256": "95d6640e9ab19bef97c776de90a25b9e9da624d1c17ae60b61fb7cef64d00c0d"
+    },
+    {
+      "bytes": 6200,
+      "path": "verification/verify_final.py",
+      "private_original": "cache-q03-faults-20261211/verify_final.py",
+      "sha256": "a5e66fffd7b9f1464ff59d56a69cb424d6d3d33df82a6d0cad31a3af1c9da92f"
+    },
+    {
+      "bytes": 47194,
+      "path": "PAYOUT_AND_OWNERSHIP_REVIEW.json",
+      "private_original": "cache-q03-faults-20261211/payout-review/PAYOUT_AND_OWNERSHIP_REVIEW_V2.json",
+      "sha256": "096575c2f3f1ffcbcdabac594432c686ddeb069e061543357bfd336223087033"
+    },
+    {
+      "bytes": 1413,
+      "path": "RECORDED_WORKLOAD_COUNTS.json",
+      "private_original": "cache-q03-faults-20261211/payout-review/RECORDED_WORKLOAD_COUNTS_V2.json",
+      "sha256": "556fe118b8ebdaa46cd12c32f43cd75d8e9c9bd718b92249965c39fbeab8e3a8"
+    },
+    {
+      "bytes": 671,
+      "path": "EXTRACTOR_SCOPE_REFINEMENT.json",
+      "private_original": "cache-q03-faults-20261211/payout-review/EXTRACTOR_SCOPE_REFINEMENT.json",
+      "sha256": "00ef10b01002ff85e8ebbff37c19f3c6fbba9a60d557c450a01fd4c2b5ae934c"
+    },
+    {
+      "bytes": 15642,
+      "path": "verification/verify_recorded_payouts_v1.py",
+      "private_original": "cache-q03-faults-20261211/payout-review/verify_recorded_payouts.py",
+      "sha256": "44a06acdc8a671e3b3101cada7664418c2b8b989792d484289cb40b53f0404a7"
+    },
+    {
+      "bytes": 17068,
+      "path": "verification/verify_recorded_payouts_v2.py",
+      "private_original": "cache-q03-faults-20261211/payout-review/verify_recorded_payouts_v2.py",
+      "sha256": "a89be2df3ece64b81c8ed8220c52175fbb51e3ef628ddc76dcb6d7dbaec2a83f"
+    },
+    {
+      "bytes": 6446,
+      "path": "verification/publish_evidence.py",
+      "private_original": "cache-q03-faults-20261211/root/publish_evidence.py",
+      "sha256": "f5ec7b07bd6f17bb5b1cb4d976ddf626b984410dceba5b93a4eb6cd6b6858226"
+    }
+  ],
+  "schema": 1
+}
