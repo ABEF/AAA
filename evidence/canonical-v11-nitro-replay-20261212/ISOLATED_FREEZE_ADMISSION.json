@@ -1,0 +1,17 @@
+{
+  "exact_freeze_control": {
+    "cap": 24000000,
+    "estimate_inclusive_gas": 3974237,
+    "estimated_fee_wei_in_private_model": "397423700000000",
+    "execution_return_and_event_bodies_match": true,
+    "full_25_percent_padded_gas": 4967797,
+    "synthetic_base_fee_wei_per_gas": 100000000
+  },
+  "final_attempt_stopped": true,
+  "initial_attempt_stopped": true,
+  "initial_prior_envelope_refusal": {
+    "code": -32000,
+    "method": "eth_call"
+  },
+  "padded_review_cap_used": 24000000
+}

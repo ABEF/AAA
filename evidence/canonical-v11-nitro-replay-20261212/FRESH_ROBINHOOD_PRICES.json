@@ -1,0 +1,24 @@
+{
+  "anchor": {
+    "baseFeePerGas": "0x1312d00",
+    "gasLimit": "0x4000000000000",
+    "hash": "0x32505b7b2ef3b6f33888eb4aa3da3b9062765bc7bcf9926ff62fdaa1ef642b60",
+    "number": "0x81c3881",
+    "timestamp": "0x6b1ccdbb"
+  },
+  "chain_id": 4663,
+  "observed_utc_epoch": 1797049803,
+  "pinax": {
+    "chain_block_cap": 32000000,
+    "chain_transaction_cap": 32000000,
+    "header_rechecked": true,
+    "identity_posting_gas": 0,
+    "identity_posting_rate_wei": 0,
+    "minimum_base_wei_per_gas": 20000000,
+    "posting_price_per_unit_wei": 0,
+    "prospective_base_wei_per_gas": 20002000
+  },
+  "private_data_sent": false,
+  "scope": "public pricing and inert identity only",
+  "secondary_refusal": "HTTP 403 refusal"
+}

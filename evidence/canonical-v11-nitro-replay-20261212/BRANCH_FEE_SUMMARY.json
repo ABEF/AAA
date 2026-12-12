@@ -1,0 +1,62 @@
+{
+  "costs": {
+    "abort": {
+      "execution_only_estimate_gas": 314212249,
+      "lab_inclusive_estimate_gas": 546666435,
+      "lab_inclusive_fee_wei": "54666643500000000",
+      "lab_padded_fee_reserve_at_bootstrap_base_wei": "68333309600000000",
+      "observed_robinhood_rate_padded_fee_reserve_wei": "7856092530700000",
+      "observed_robinhood_rate_zero_posting_estimate_wei": "6284873404498000",
+      "operations": 100
+    },
+    "commit": {
+      "execution_only_estimate_gas": 316065572,
+      "lab_inclusive_estimate_gas": 554737238,
+      "lab_inclusive_fee_wei": "55473723800000000",
+      "lab_padded_fee_reserve_at_bootstrap_base_wei": "69342160000000000",
+      "observed_robinhood_rate_padded_fee_reserve_wei": "7902430264010000",
+      "observed_robinhood_rate_zero_posting_estimate_wei": "6321943571144000",
+      "operations": 103
+    }
+  },
+  "distinct_operations": 109,
+  "lab_base_wei_per_gas": 100000000,
+  "lab_l1_pricer_wei_per_unit": 50000000000,
+  "one_shared_prefix_per_outcome": true,
+  "operator_fee_ceiling_approved": false,
+  "peak_execution_only_call": {
+    "block": 262,
+    "execution_only_estimate_gas": 4652752,
+    "full_25_percent_padded_gas": 9701347,
+    "inclusive_estimate_gas": 7761077,
+    "inclusive_fee_wei": "776107700000000",
+    "label": "importRows/rewards/128",
+    "predecessor_sha256": "0394e9828b551eda840ade7b2aeebb2aec6c705ead1ebab01982c1ce8720a19f",
+    "source_exact_inclusion_clock": false,
+    "standalone_posting_preview_gas": 3083850
+  },
+  "peak_execution_only_padded_gas": 5815940,
+  "peak_lab_call": {
+    "block": 246,
+    "execution_only_estimate_gas": 3935229,
+    "full_25_percent_padded_gas": 12130634,
+    "inclusive_estimate_gas": 9704507,
+    "inclusive_fee_wei": "970450700000000",
+    "label": "importRows/rewards/0",
+    "predecessor_sha256": "bbd4ae3d050da5b755a30d9da09df12685c6e20e49f21e2eaf0455b3df466a86",
+    "source_exact_inclusion_clock": false,
+    "standalone_posting_preview_gas": 5723850
+  },
+  "prior_exact_envelope_sha256": "24bd7f51fd38c0f715c0ef250b778251deb4c1de722853d31de61aaccdf7302c",
+  "private_predecessors_sha256": "c1208ea2de430cc646f4310cb09afceab838910b65b62506596c075c0651dd90",
+  "robinhood_anchor": {
+    "baseFeePerGas": "0x1312d00",
+    "gasLimit": "0x4000000000000",
+    "hash": "0x32505b7b2ef3b6f33888eb4aa3da3b9062765bc7bcf9926ff62fdaa1ef642b60",
+    "number": "0x81c3881",
+    "timestamp": "0x6b1ccdbb"
+  },
+  "robinhood_projection_l1_wei": "0",
+  "robinhood_projection_scope": "Exact synthetic execution estimates priced at a separate canonical public fee anchor. No live V11 deployment quote.",
+  "robinhood_prospective_wei_per_gas": 20002000
+}

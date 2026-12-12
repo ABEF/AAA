@@ -204,10 +204,11 @@ Qualify the compact bitmap/payload7 V11 coordinator with matched peers. Close ph
 The historical three-NFT V10 fixture completed both paths with actual holder payouts. Its largest coordinator call used 3,048,169 gas with a 3,868,910 padded limit. Record count, aggregate gas and confirmation time must each be qualified for V11. Check actual target fees and provider capacity before a real cutover. [V10 measured paths](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
 
 Compact V11 now preserves exact rights and funded abort in sparse and dense
-1,000-NFT fixtures. The matched three-NFT coordinator envelopes have public
-posting quotes. Complete gas and fees still require exact execution state and
-provider capacity. Keep the V10 baseline until V11 qualification is complete.
-[V11 qualification](../reports/CURRENT_REVIEW.md#isolated-nitro-admission-and-predecessor-proof).
+1,000-NFT fixtures. The matched three-NFT run passed both isolated Nitro
+paths with complete lab fees and a separate Robinhood-rate projection.
+Next, qualify the actual provider, production workload and exact authority
+envelopes against current state. Keep V10 as the baseline.
+[V11 replay and fee evidence](../reports/CURRENT_REVIEW.md#verified-v11-nitro-commit-and-funded-abort).
 
 Preserve full-width IDs, original mint-recipient/stage counts, ownership, inventory, shares, LP raw phase/pending and every royalty class/cutoff/history/backing category. Cover incomplete/duplicate imports, wrong pins, faults and escrow-contract compatibility.
 

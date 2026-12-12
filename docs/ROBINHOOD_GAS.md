@@ -189,6 +189,32 @@ nonce, code-hash and storage-root fingerprints after import. A whole-block
 Nitro root includes ArbOS state. Compare the application projection
 separately. Keep snapshot data and derived overlays private.
 
+### Review the measured V11 branch fees
+
+The three-NFT matched fixture passed both paths on isolated Nitro. The
+largest inclusive estimate, 9,704,507 gas, pads to 12,130,634 under the 24M
+ceiling. Commit totals 0.0554737238 ETH and funded abort totals 0.0546666435 ETH
+at the private bootstrap rates. These totals count the shared import once per
+outcome. Use the actual workload and approval envelope in a subsequent
+review. [Measured paths](../reports/CURRENT_REVIEW.md#verified-v11-nitro-commit-and-funded-abort).
+
+For a Robinhood-rate projection, estimate execution directly in the isolated
+replay with `skipL1Charging:true` and validate that flag with a positive
+posting control. Run the separate padded execution validation with normal
+fee charging. Use a rechecked Robinhood hash for the prospective L2 gas
+price and L1 posting parameters. At a proven zero posting rate, multiply the
+separate execution-only estimates by that prospective price. If posting is
+positive or unavailable, obtain exact posting and inclusive quotes for the
+reviewed outer envelope. A subtractive posting preview can use a different
+estimator path. [Nitro estimation guide](https://docs.arbitrum.io/arbitrum-essentials/how-to-estimate-gas).
+
+At the observed 20,002,000 wei/gas prospective price and zero posting,
+the fixture cost projects to 0.006321943571144 ETH for commit and
+0.006284873404498 ETH for funded abort. Reserve estimates using full 25%
+padding are separate. Refresh the actual provider, complete fees and
+execution evidence before approving a real handoff.
+[Branch fee formulas and anchor](../evidence/canonical-v11-nitro-replay-20261212/BRANCH_FEE_SUMMARY.json).
+
 ## Read the limits before choosing a budget
 
 Use one recent numbered block, record its hash, read the precompiles at that block, and recheck the same header afterward. Complete the sequence within the provider's history window. Respect its request-rate limit; do not repeatedly retry access denials or a non-retryable history error.

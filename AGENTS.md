@@ -182,13 +182,14 @@ records compiler delta and scope limits; this is not independent audit or full C
   those inputs have a positive historical posting control. Complete gas, fees
   and provider capacity remain open. [Fee scope](docs/ROBINHOOD_GAS.md#compact-v11-read-only-fee-qualification).
   Pinax confirmed small exact-state/time estimation and unsigned state carry.
-  Qualified private Nitro execution and live full-path estimates remain open.
+  Exact deployed-provider estimates remain open.
   [Exact-state gates](docs/ROBINHOOD_GAS.md#estimate-both-v11-terminal-paths-from-exact-state).
   Owned Nitro v3.11.3/ArbOS61 boots with verified caps and positive bootstrap
-  posting. Those bootstrap prices differ from Robinhood. The 109 local
-  predecessor records reconcile eight archived roots. Fixture transfer needs
-  explicit destination approval and full-path Nitro estimates remain open.
-  [Isolated Nitro evidence](evidence/canonical-v11-nitro-20261212/INDEX.json).
+  posting. The explicitly approved private fixture passed 109 distinct Nitro
+  operations with verified predecessor hashes. Peak padded gas12,130,634/24M
+  uses bootstrap prices. Separate compute estimates are projected at canonical
+  Robinhood block136067201. Preserve distinct runtime, fee and workload scopes.
+  [Isolated Nitro replay](evidence/canonical-v11-nitro-replay-20261212/INDEX.json).
 
 - E18 `canonical-e18-20261212` covers both bitmap/payload7 V10 peers with
   three NFTs, 3,062 rows, both actual physical positions parked, eight funded

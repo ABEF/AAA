@@ -1881,6 +1881,16 @@ Authenticate the application state projection separately from the whole Nitro
 state root. Scope any off-host transfer of the private fixture to the reviewed
 destination. [Nitro admission](ROBINHOOD_GAS.md#admit-an-isolated-nitro-runtime-and-fee-model).
 
+Both matched V11 branches passed the isolated Nitro replay. The maximum
+inclusive call used a 12,130,634 padded gas envelope under the 24M ceiling.
+Review the two budgets separately. The complete lab estimate includes posting
+at the bootstrap rate. The Robinhood-rate projection prices the direct
+execution estimate at a separate canonical fee anchor with zero posting.
+Before preparing an actual handoff, check the deployed bindings and actual
+outer authority calls, then refresh both budgets and the per-call padded
+estimates. Keep V10 as the baseline.
+[Exact fee and gas procedure](ROBINHOOD_GAS.md#review-the-measured-v11-branch-fees).
+
 A new explicit future-only keeper `submission_fee_profile:2` is restricted to
 Robinhood4663 and inclusive receipt accounting. It prepares/simulates type2
 transactions with priority0, passes the same envelope to Cast, and requires that

@@ -1,0 +1,66 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2666,
+      "path": "BRANCH_FEE_SUMMARY.json",
+      "sha256": "8ce51f2d40e004cdcac2b5cbc16ea9893d3e044eeee5ecdf4bceb01727e43d04"
+    },
+    {
+      "bytes": 723,
+      "path": "FRESH_ROBINHOOD_PRICES.json",
+      "sha256": "4eb0dbeb111c6852db903828949f97d611fc0964ab952a8892a7005dccd68e11"
+    },
+    {
+      "bytes": 157,
+      "path": "HOST_CLEANUP.json",
+      "sha256": "a59c62e3b7167144b638f7de76c8c5f5baf5e64e7fb9a2530c6f942a92bfa2f1"
+    },
+    {
+      "bytes": 175,
+      "path": "INDEPENDENT_FEE_READ_REFUSAL.json",
+      "sha256": "d6aaf973b5a70ce016eda481c648707d9be1f852b3da5131ed0512af39b459a1"
+    },
+    {
+      "bytes": 495,
+      "path": "ISOLATED_FREEZE_ADMISSION.json",
+      "sha256": "947fe56a94376fac50f3fdf47479df3c2344bebee91bda62984b3b91c216343e"
+    },
+    {
+      "bytes": 52049,
+      "path": "ISOLATED_REPLAY.json",
+      "sha256": "4576b4b1505f4597df4b1043375dacdacbec97a554dd7fb1b12e6d349fe704cd"
+    }
+  ],
+  "baseline": "f7d2465ad1fc897475b89d3a17ebfd918cb9631b",
+  "isolated_full_replay_verified": true,
+  "native_live_deployment_estimates_verified": false,
+  "observed_rate_robinhood_fee_projection": true,
+  "prior_evidence": [
+    {
+      "bytes": 1707,
+      "path": "evidence/canonical-v11-nitro-20261212/INDEX.json",
+      "sha256": "18964af1186e84a6ce11dbb119bacb08acf1406bbd36ac0a4cfa3b557cfbe65b"
+    },
+    {
+      "bytes": 3750,
+      "path": "evidence/canonical-v11-nitro-20261212/READ_ONLY_PREDECESSORS.json",
+      "sha256": "168c12b4f4c1b109b666648a6deba7cd2db39c3295274486d5744f2922573829"
+    },
+    {
+      "bytes": 57344,
+      "path": "evidence/canonical-v11-robinhood-20261212/POSTING.json",
+      "sha256": "efe39059e42a71edab9441c8f190e340a539efa4ae6faa30ee3a57329e543cce"
+    }
+  ],
+  "public_transactions": 0,
+  "reviewed_private_fixture_transfer": "explicitly approved by operator; owned isolated Ubuntu lab only",
+  "sanitized_original_replay": {
+    "bytes": 53310,
+    "path": "HOST_BRANCHES_001.json",
+    "sha256": "5da90a32b46a5339533e09ea59914d4bbfaed0ac7607ca73c2114892406372e7"
+  },
+  "schema": 1,
+  "sealing": false,
+  "unchanged_tests_rerun": 0,
+  "v10_baseline_retained": true
+}

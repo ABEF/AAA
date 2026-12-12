@@ -1074,7 +1074,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
 
 <a id="task-security-chain-recovery"></a>
 
-- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. The isolated ArbOS 61 runtime and complete-fee control passed. All 109 matched three-NFT predecessor records now replay locally with eight original roots reconciled. Full Nitro execution requires approval to transfer the private fixture and a qualified fee model. Keep the V10 baseline.
+- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. Both matched three-NFT V11 branches passed isolated Nitro replay with verified predecessors and complete lab fees. Peak padded gas was 12,130,634. The observed Robinhood rate gives a separate anchored projection. Qualify the launch provider, live outer envelopes and broader workloads. Keep the V10 baseline.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -1085,7 +1085,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
   - Compact V11 is pre-terminal-exit only and requires a matched V11 source and replacement. V10 peers retain their separate wire, artifacts and journals. Future-chain/post-halt and post-exit royalty-only successors remain unsupported.
   - If future-chain support is separately designed, require independently qualified chain-specific finalized source-retirement proof/commitment before irreversible destination rights, with exact verifier/provider/configuration and a new compatibility boundary; do not import historical bridge rows as current state.
   - Approved code hashes do not prove honest successor economics. Import without ERC721 callbacks cannot prove an old escrow releases a replacement NFT; retain read-only holder/code inventory and unresolved holders.
-  - Use the [Nitro admission procedure](docs/ROBINHOOD_GAS.md#admit-an-isolated-nitro-runtime-and-fee-model) and [verified predecessors](reports/CURRENT_REVIEW.md#isolated-nitro-admission-and-predecessor-proof) with approved outer authority/relay envelopes and fresh inclusive estimates for both paths. Qualify actual escrow holders, complete fees, production dimensions, interruption/recovery, matching runtime consumers and independent review before promoting V11.
+  - Use the [matched Nitro replay and fee results](reports/CURRENT_REVIEW.md#verified-v11-nitro-commit-and-funded-abort) within their recorded scope. Require current provider estimates for the actual outer authority/relay envelopes and both terminal paths. Qualify actual escrow holders, full workload dimensions, interruption/recovery, matching runtime consumers and independent review before promoting V11.
 
   </details>
 
@@ -1273,4 +1273,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `1b1d58f28406dd70e63852aa9d9ea0f662d16532d87c3e35759e20e134b2f5d0`.
+Snapshot SHA-256: `6ecc31204bdb2b1dea651b51110b127697dd79b2a3b96b7098045e859c433797`.

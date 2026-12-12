@@ -1,8 +1,9 @@
 # Current project review
 
-The 12 December 2026 isolated Nitro follow-through uses AAA baseline
-`c3c1ca01`. The prior exact-state follow-through uses `8618638f`, the posting
-campaign uses `8b070e67` and the earlier E18 source review uses `10b52418`.
+The 12 December 2026 V11 Nitro execution follow-through uses AAA baseline
+`f7d2465a`. Nitro admission uses `c3c1ca01`, the exact-state follow-through
+uses `8618638f`, the posting campaign uses `8b070e67` and the earlier
+E18 source review uses `10b52418`.
 
 Reviewed 11 December 2026; Q03 fault/recovery and aged accounting use baseline `a61ee707`; earlier real-control Q03 gas follow-through uses baseline `63bf5415`; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
@@ -563,6 +564,50 @@ and launch pricing requires same-anchor fee readbacks on an exact supported
 environment. V10 remains the baseline. No public transactions, sealing or
 unchanged test reruns took place.
 [Nitro and local predecessor evidence](../evidence/canonical-v11-nitro-20261212/INDEX.json).
+
+### Verified V11 Nitro commit and funded abort
+
+After specific transfer approval, the owned isolated Nitro lab loaded the
+synthetic three-NFT allocation. All 101 account fingerprints and 96 executable
+runtimes matched the canonical application projection. Both paths replayed
+via unsigned calls on the pinned ArbOS 61 runtime. All 109 returned predecessor
+hashes matched the authenticated reconstruction. Return data and ordered event
+bodies matched the archive at the padded gas limit. Eight original inclusion
+clocks were available. Interpolated clocks for the other calls retain their
+previous execution and archived-root proof scope. The first freeze estimate
+at the older Anvil gas envelope refused. Using the unchanged 24M review ceiling
+admitted exact estimation and the padded limit for every call.
+
+| Three-NFT path | Calls | Lab inclusive gas | Lab inclusive fee | Robinhood-rate projection |
+| --- | ---: | ---: | ---: | ---: |
+| Freeze through commit | 103 | 554,737,238 | 0.0554737238 ETH | 0.006321943571144 ETH |
+| Freeze through funded abort | 100 | 546,666,435 | 0.0546666435 ETH | 0.006284873404498 ETH |
+
+Lab prices were 100,000,000 wei/gas and 50,000,000,000 wei per posting data unit.
+The largest inclusive estimate was 9,704,507 gas for the first Rewards import,
+or **12,130,634** with full 25% padding. The largest direct execution-only estimate
+was 4,652,752 gas for a different Rewards import, or **5,815,940** padded. The
+execution-only method uses Nitro's read-only `skipL1Charging` flag. For the
+freeze control, omitted and explicit false both produced 3,974,237 gas and
+explicit true produced 2,666,490. The complete padded simulation retained the
+bootstrap posting charge. The direct computation estimates use the same
+verified predecessor states.
+
+At canonical Robinhood block 136,067,201 (04:29:47 UTC), Pinax reported
+20,002,000 wei/gas as prospective base, 20,000,000 in the block header, and
+zero L1 posting price and zero posting gas for the inert witness. PublicNode
+and dRPC refused the separate confirmation attempts with HTTP 403. The projection uses the
+fresh prospective price and zero posting rate for the exact synthetic
+execution-only estimates. The full 25% padded reserves at that same price
+are 0.007902430264010 ETH for commit and 0.007856092530700 ETH for abort.
+Each total counts the shared prefix once and excludes preparation, parking,
+site cutover and separate claims. The projection is anchored to these observed
+prices. A live V11 deployment, authority wrapper, provider and current fees
+still need separate admission.
+
+The three isolated fixture units stopped and their private directories are
+owner-only. V10 remains the baseline. No public transactions, sealing or
+unchanged suites ran. [Replay, fees and cleanup evidence](../evidence/canonical-v11-nitro-replay-20261212/INDEX.json).
 
 ## Refreshed bitmap static analysis
 
