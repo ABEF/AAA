@@ -219,6 +219,8 @@ def _semantic(config):
 
 def _configuration(path, budget):
     p = _path(path, kind='file'); raw = _read(p, MAX_CONFIG_BYTES, budget); config = _decode(raw)
+    # A review-only V12 plan must never admit a historical keeper journal.
+    _need(config.get('mint_artwork_profile') != 3 and config.get('canonical_schema') != 12, 'config_identity')
     required = {'accounting_version': 7, 'custody_version': 5, 'fee_intake_version': 1,
         'portfolio_version': 2, 'maintenance_policy_version': 3, 'rebalance_confirmation_version': 3,
         'execution_quality_version': 1, 'protocol_policy_version': 1}

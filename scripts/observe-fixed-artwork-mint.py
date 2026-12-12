@@ -81,30 +81,28 @@ def validate(plan, manifest, capsule, *, with_policy=False):
         chain._hash(record['runtime_keccak256'])
     addresses['seadrop'] = D.SEADROP
     require(len(set(addresses.values())) == len(addresses), 'role collision')
+    dependencies = set(D.NATIVE.values())
+    allowed = {D.NATIVE['zzz']} if with_policy else set()
+    require(dependencies.intersection(addresses.values()) == allowed, 'dependency collision')
+    reserved = dependencies.union(addresses.values())
     for role in ('bootstrap', 'governance'):
-        require(address(plan[role]) not in addresses.values(), 'authority collision')
+        require(address(plan[role]) not in reserved, 'authority collision')
     drop.check(manifest, source_capsule=capsule)
     req = manifest['request']
     require(plan['manifest_review_hash'] == manifest['review_hash'] and req['chain_id'] == '4663'
             and req['seadrop'] == D.SEADROP and req['seadrop_runtime_keccak256'] == D.SEADROP_HASH
-            and req['nft_contract'] == addresses['nft'] and req['release_unused_team_to_public'] is False
-            and req['creator_payout_address'] not in addresses.values(), 'sale identity')
+            and req['nft_contract'] == addresses['nft'] and req['release_unused_team_to_public'] is False,
+            'sale identity')
+    require(req['creator_payout_address'] not in reserved, 'mint recipient collision')
+    require(not int(req['fee_bps']) or req['fee_recipient'] not in reserved, 'fee recipient collision')
     if with_policy:
         lp = plan['lp_rewards']
         drop._keys(lp, schema['lp_rewards'])
         require(type(lp['converter_enabled']) is bool, 'converter enabled')
         drop._uint(lp['conversion_loss_bps'], 1000)
         drop._uint(lp['zzz_decimals'], 18)
-        # A reviewed recipient can also be the operator, but payment to a fixed
-        # dependency or a discovered child can strand or misclassify proceeds.
-        dependencies = set(D.NATIVE.values())
         require(addresses['zzz'] == D.NATIVE['zzz'], 'fixed ZZZ')
-        require(dependencies.intersection(addresses.values()) == {addresses['zzz']}, 'dependency collision')
-        reserved = dependencies.union(addresses.values())
-        require(reserved.isdisjoint((address(plan['bootstrap']), address(plan['governance']), address(lp['keeper']))),
-                'authority collision')
-        require(req['creator_payout_address'] not in reserved, 'mint recipient collision')
-        require(not int(req['fee_bps']) or req['fee_recipient'] not in reserved, 'fee recipient collision')
+        require(address(lp['keeper']) not in reserved, 'authority collision')
     return addresses
 
 
@@ -287,16 +285,173 @@ def expected(plan, manifest, a):
     return calls
 
 
-def observe(plan, manifest, capsule, rpc, *, with_policy=False):
-    addresses = validate(plan, manifest, capsule, with_policy=with_policy)
-    calls = expected(plan, manifest, addresses)
+# A second independently bounded pass. Both passes must refer to the identical
+# policy plan (including the confirmed hash). A graph match is not a sale read.
+PARTS = ('royalty_data_part0', 'royalty_data_part1')
+INSTANCES = tuple(r[0] for r in D.TOP + D.INTERNAL) + PARTS
+EXTRA_ROLES = tuple(r for r in INSTANCES + tuple(D.NATIVE) if r not in ROLES + LP_ROLES)
+
+
+def bindings_template():
+    return dict(schema=3, policy_plan=template(with_policy=True), guardian=None,
+                sequencer=dict(address=None, runtime_keccak256=None),
+                contracts={r: dict(address=None, runtime_keccak256=None) for r in EXTRA_ROLES})
+
+
+def graph_inputs(plan, manifest, capsule):
+    shape = bindings_template()
+    drop._keys(plan, shape)
+    require(type(plan['schema']) is int and plan['schema'] == 3, 'binding schema')
+    base = plan['policy_plan']
+    a = validate(base, manifest, capsule, with_policy=True)
+    policy_terms(base)
+    drop._keys(plan['contracts'], EXTRA_ROLES)
+    records = {**base['contracts'], **plan['contracts']}
+    seq = plan['sequencer']
+    drop._keys(seq, shape['sequencer'])
+    if seq['address'] == D.ZERO:
+        require(seq['runtime_keccak256'] is None, 'no sequencer runtime')
+    else:
+        records['sequencer'] = seq
+    for role, record in records.items():
+        drop._keys(record, ('address', 'runtime_keccak256'))
+        a[role] = address(record['address'])
+        chain._hash(record['runtime_keccak256'])
+    require(len(INSTANCES) == 39 and len(a) == len(set(a.values())), 'binding collision')
+    require(all(a[k] == v for k, v in D.NATIVE.items()), 'native dependency')
+    operator = {address(plan['guardian']), address(base['governance']), address(base['bootstrap'])}
+    keeper = address(base['lp_rewards']['keeper'])
+    require(keeper not in operator and set(a.values()).isdisjoint(operator | {keeper}), 'authority separation')
+    req = manifest['request']
+    require(req['creator_payout_address'] not in a.values() and
+            (not int(req['fee_bps']) or req['fee_recipient'] not in a.values()), 'payment collision')
+    # The inert CREATE children are exact payload bytes. Derive their runtime
+    # commitments locally instead of accepting an old factory with the same ABI.
+    build = D.Artifacts(build_profile=D.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=capsule)
+    code = bytes.fromhex(build.contract('ZZZRoyaltyRewards')[1]['evm']['bytecode']['object'])
+    require(0 < len(code) <= 49146, 'royalty payload size')
+    for role, chunk in zip(PARTS, (code[:24573], code[24573:]), strict=True):
+        require(chain._hash(records[role]['runtime_keccak256']) == '0x'+keccak256(b'\x5f\x5f\xfd'+chunk).hex(),
+                role+' payload')
+    return a, records, code
+
+
+def binding_calls(plan, a, code):
+    base = plan['policy_plan']
+    calls = []
+
+    def add(role, signature, value, *args):
+        calls.append((role, signature, calldata(signature, *args), '0x'+chain._word(value)))
+
+    # Explicitly enumerate the release modules, never legacy bridge identifiers.
+    for role in D.MODULES:
+        key = '0x'+keccak256(chain.MODULE_IDS[role].encode()).hex()
+        add('access', 'module(bytes32)', a[role], key)
+        add('access', 'moduleAuthorized(bytes32,address)', 0, key, a[role])
+    for role in INSTANCES:
+        if role not in PARTS + ('access', 'royalty_factory', 'lp_balance_math', 'lp_v4_executor', 'royalty_rewards'):
+            add(role, 'access()', a['access'])
+    keeper = address(base['lp_rewards']['keeper'])
+    guardian = address(plan['guardian'])
+    bootstrap = address(base['bootstrap'])
+    for who in sorted({guardian, keeper, bootstrap, address(base['governance'])}):
+        add('access', 'keepers(address)', int(who == keeper), who)
+        add('access', 'guardians(address)', int(who == guardian), who)
+        add('access', 'canConfigure(address)', int(who == bootstrap), who)
+    add('access', 'keeperAuthorized(address)', 0, keeper)
+    for getter, value in (('bootstrap', bootstrap), ('governance', base['governance']),
+                          ('pendingGovernance', 0), ('GOVERNANCE_VERSION', 2),
+                          ('canonicalState', 0), ('canonicalSettling', 0), ('preparationActive', 0),
+                          ('lpExitStarted', 0), ('paused', int(base['protocol_paused'])), ('isSealed', 0)):
+        add('access', getter+'()', value)
+    for role, getter, value in (
+            ('canonical', 'phase', 0), ('canonical', 'incomingSource', 0),
+            ('canonical', 'destinationController', 0), ('vault', 'canonicalChainId', 4663),
+            ('vault_canonical', 'originChain', 4663), ('vault', 'sequence', 0),
+            ('nft', 'mintedCount', 0), ('nft', 'mintPaused', int(base['mint_paused'])),
+            ('nft', 'MINT_ARTWORK_PROFILE', 3), ('nft', 'artworkOrderHash', D.FIXED_ARTWORK_ORDER_HASH),
+            ('protocol_policy', 'PROTOCOL_POLICY_VERSION', 2), ('migration', 'CUSTODY_VERSION', 5),
+            ('vault', 'ACCOUNTING_VERSION', 7), ('strategy', 'PORTFOLIO_VERSION', 2),
+            ('strategy', 'MAINTENANCE_POLICY_VERSION', 3), ('strategy', 'REBALANCE_CONFIRMATION_VERSION', 3),
+            ('migration_budget', 'IDLE_COMPOUNDING_VERSION', 4), ('activation_entry', 'ENTRY_ROUTING_VERSION', 3),
+            ('liquidity', 'LP_ROUTING_VERSION', 3), ('liquidity', 'EXECUTION_PRICE_VERSION', 1),
+            ('oracle', 'PRICING_VERSION', 2), ('oracle', 'sequencerFeed', a.get('sequencer', 0)),
+            ('seadrop_mint', 'seaDropCodeHash', D.SEADROP_HASH), ('lp_converter', 'wrapper', 0),
+            ('royalty_factory', 'CODE_STORAGE_VERSION', 2), ('royalty_factory', 'creationCodeLength', len(code)),
+            ('royalty_factory', 'royaltyCodeHash', '0x'+keccak256(code).hex())):
+        add(role, getter+'()', value)
+    for i, role in enumerate(PARTS):
+        add('royalty_factory', f'part{i}()', a[role])
+        add('royalty_factory', f'part{i}CodeHash()', plan['contracts'][role]['runtime_keccak256'])
+    for slot, role in enumerate(('nft_canonical', 'vault_canonical', 'membership', 'rewards_canonical',
+                                 'royalty_rewards', 'fees_canonical')):
+        add('canonical', 'moduleAt(uint8)', a[role], slot)
+    add('activation_assets_factory', 'assetsOf(address)', a['activation_assets'], a['pools'])
+    venue = dict(poolManager='pool_manager', stateView='state_view')
+    manager = dict(venue, permit2='permit2', positionManager='position_manager', balancingRouter='balancing_router')
+    links = {
+        'access': dict(protocolPolicy='protocol_policy', canonicalHandoff='canonical',
+                       royaltyFactory='royalty_factory', activationAssetsFactory='activation_assets_factory'),
+        'royalty_factory': dict(controller='access'),
+        'vault': dict(canonicalModule='vault_canonical', migrationBudget='migration_budget'),
+        'vault_canonical': dict(vault='vault', originVault='vault'),
+        'migration_budget': dict(vault='vault'),
+        'nft': dict(canonicalModule='nft_canonical', royaltyRewards='royalty_rewards', claimRouter='claim_router',
+                    metadataRenderer='metadata_renderer', seaDropMint='seadrop_mint'),
+        'nft_canonical': dict(nft='nft'),
+        'seadrop_mint': dict(nft='nft', seaDrop='seadrop'),
+        'royalty_rewards': dict(nft='nft', canonicalController='access'),
+        'claim_router': dict(nft='nft', royalties='royalty_rewards'),
+        'fees': dict(canonicalModule='fees_canonical'), 'fees_canonical': dict(fees='fees'),
+        'rewards': dict(canonicalModule='rewards_canonical', converter='lp_converter'),
+        'rewards_canonical': dict(rewards='rewards'),
+        'lp_converter': dict(ledger='rewards', v4Executor='lp_v4_executor'),
+        'lp_v4_executor': dict(parent='lp_converter'),
+        'oracle': dict(contributionPricing='contribution_pricing'),
+        'contribution_pricing': dict(oracle='oracle'),
+        'pools': dict(activationAssets='activation_assets', activationEntry='activation_entry'),
+        'activation_entry': dict(registry='pools', activationAssets='activation_assets'),
+        'activation_assets': dict(registry='pools', zzz='zzz'),
+        'migration': dict(validation='custody_validation', currentZZZ='zzz'),
+        'custody_validation': dict(migration='migration'), 'buyback': dict(zzz='zzz'),
+        'strategy': dict(portfolioPolicy='portfolio_policy', rebalanceConfirmation='rebalance_confirmation'),
+        'portfolio_policy': dict(strategy='strategy'), 'rebalance_confirmation': dict(strategy='strategy'),
+        'balancing_router': dict(venue, balanceMath='lp_balance_math', liquidityManager='liquidity'),
+        'lp_balance_math': dict(balancer='balancing_router', fixedZZZ='zzz'),
+        'liquidity': dict(manager, positionOperator='lp_position_executor', executionStrategy='lp_balance_math'),
+        'lp_position_executor': dict(manager, liquidityManager='liquidity'),
+        'position_manager': dict(poolManager='pool_manager', permit2='permit2'),
+        'state_view': dict(poolManager='pool_manager')}
+    for role, targets in links.items():
+        for getter, target in targets.items():
+            add(role, getter+'()', a[target])
+    return calls
+
+
+def observe_bindings(plan, manifest, capsule, rpc):
+    addresses, records, code = graph_inputs(plan, manifest, capsule)
+    calls = binding_calls(plan, addresses, code)
+    base = plan['policy_plan']
+    require(len(calls)+len(addresses)+8 <= 256, 'graph budget')
+    reader = anchored_read(base, manifest, rpc, records, addresses, calls)
+    return dict(schema=3, scope='unsealed_v12_binding_graph_only', build=base['build'],
+                anchor=reader.start, final_head=reader.head, runtime_count=len(addresses), getter_count=len(calls),
+                plan_sha256=D.sha(drop.canonical(plan)), policy_plan_sha256=D.sha(drop.canonical(base)),
+                manifest_review_hash=manifest['review_hash'], expectation_sha256=D.sha(drop.canonical(calls)),
+                instance_count=len(INSTANCES), module_count=len(D.MODULES), binding_graph_matched=True,
+                prelaunch_snapshot_matched=False, complete_authority_history_verified=False,
+                full_inventory_verified=False, production_approved=False, opensea_accepted=False,
+                ready_for_submission=False, sealing_authorized=False)
+
+
+def anchored_read(plan, manifest, rpc, records, addresses, calls):
     reader = chain.Observer(rpc, plan)
     start = int(manifest['mint_config']['teamStart'])
     with request_scope(Budget(seconds=60, calls=256, posts=512)):
         reader.anchor()
         require(reader.start['timestamp'] <= reader.head['timestamp'] < start, 'pre-sale chronology')
         for role, target in addresses.items():
-            pin = D.SEADROP_HASH if role == 'seadrop' else plan['contracts'][role]['runtime_keccak256']
+            pin = D.SEADROP_HASH if role == 'seadrop' else records[role]['runtime_keccak256']
             require(reader.code(target) == pin.lower(), role + ' runtime')
         for role, signature, data, wanted in calls:
             result = reader.request('eth_call', [
@@ -310,6 +465,13 @@ def observe(plan, manifest, capsule, rpc, *, with_policy=False):
             require(result.lower() == wanted.lower(), role + '.' + signature)
         reader.finish()
         require(reader.head['timestamp'] < start, 'sale started during read')
+    return reader
+
+
+def observe(plan, manifest, capsule, rpc, *, with_policy=False):
+    addresses = validate(plan, manifest, capsule, with_policy=with_policy)
+    calls = expected(plan, manifest, addresses)
+    reader = anchored_read(plan, manifest, rpc, plan['contracts'], addresses, calls)
     result = dict(schema=plan['schema'], scope='unsealed_v12_configured_sale_only', build=plan['build'],
                 anchor=reader.start, final_head=reader.head, runtime_count=len(addresses), getter_count=len(calls),
                 plan_sha256=D.sha(drop.canonical(plan)), manifest_review_hash=manifest['review_hash'],
@@ -335,10 +497,12 @@ class Parser(argparse.ArgumentParser):
 
 
 def main(argv=None):
-    parser = Parser(description=__doc__)
+    parser = Parser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--template', action='store_true')
-    parser.add_argument('--with-policy', action='store_true',
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--bindings-only', action='store_true', help='Require schema 3 for a separate, unsigned binding graph review.')
+    mode.add_argument('--with-policy', action='store_true',
                         help='Require schema 2 with reviewed policy and LP reward bindings.')
     for key in ('input', 'manifest', 'source-capsule'):
         parser.add_argument('--' + key, type=Path)
@@ -348,7 +512,7 @@ def main(argv=None):
         inputs = (args.input, args.manifest, args.source_capsule, args.rpc_env)
         if args.template:
             require(not any(inputs), 'unexpected template options')
-            output = template(with_policy=args.with_policy)
+            output = bindings_template() if args.bindings_only else template(with_policy=args.with_policy)
         else:
             require(all(inputs) and re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}', args.rpc_env)
                     and not re.search(r'PRIVATE|SECRET|PASSWORD|MNEMONIC|SIGNER|KEY', args.rpc_env), 'missing inputs')
@@ -356,8 +520,11 @@ def main(argv=None):
                 plan = drop.decode(f.read(drop.MAX_INPUT+1))
             with args.manifest.open('rb') as f:
                 manifest = drop.decode(f.read(drop.MAX_OUTPUT+1), drop.MAX_OUTPUT)
-            output = observe(plan, manifest, args.source_capsule, Rpc([os.environ[args.rpc_env]], 4663, retries=2),
-                             with_policy=args.with_policy)
+            rpc = Rpc([os.environ[args.rpc_env]], 4663, retries=2)
+            if args.bindings_only:
+                output = observe_bindings(plan, manifest, args.source_capsule, rpc)
+            else:
+                output = observe(plan, manifest, args.source_capsule, rpc, with_policy=args.with_policy)
         drop.publish(args.output, drop.render(output))
         return 0
     except Mismatch as error:

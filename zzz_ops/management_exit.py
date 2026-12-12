@@ -139,6 +139,8 @@ def _terminal(reader, phase, zzz):
             phase == 2 and not 1 <= cursor <= minted or
             phase == 3 and cursor != minted + 1):
         raise ManagementBlocked('exit_progress_changed', 'Exit phase/cursor differs from captured settlement inventory')
+    if cursor <= 1 and any(int(row['allocated_shares']) for row in buckets):
+        raise ManagementBlocked('premature_allocation', 'Attributed shares exist before allocation started')
     if phase == 3 and any(row['allocated_shares'] != row['total_shares'] or
             row['allocated_eth'] != row['eth_amount'] or row['allocated_zzz'] != row['zzz_amount']
             for row in buckets):
@@ -171,6 +173,58 @@ def _principal(reader, identifier):
     if paid and not (eth or zzz):
         raise ManagementBlocked('principal_ledger_inconsistent', 'Paid NFT has no principal allocation')
     return dict(eth_amount=str(eth), zzz_amount=str(zzz), allocated=allocated, paid=paid)
+
+
+def _allocation(row, prior, shares):
+    """ETH and ZZZ in raw units. Round the cumulative amount, never an NFT in isolation."""
+    total = int(row['total_shares'])
+    amounts = (int(row['eth_amount']), int(row['zzz_amount']))
+    return [amount * (prior + shares) // total - amount * prior // total for amount in amounts]
+
+
+def _verify_selected(entries, settlements, terminal):
+    """Check selected rights in mint order without changing the operator's payout order."""
+    paid = [0, 0]
+    ordered = sorted(entries, key=lambda x: x['ordinal'])
+    for bucket, row in settlements.items():
+        selected = [item for item in ordered if int(item['bucket']) == bucket]
+        total = int(row['total_shares'])
+        amounts = (int(row['eth_amount']), int(row['zzz_amount']))
+        selected_shares = sum(int(item['shares']) for item in selected)
+        if selected_shares > total:
+            raise ManagementBlocked('allocation_shares_overflow', 'Selected LP shares exceed their bucket')
+        if len(entries) == terminal['minted_count'] and selected_shares != total:
+            raise ManagementBlocked('allocation_shares_incomplete', 'Full selection does not exhaust captured bucket shares')
+        previous, allocated = 0, [0, 0]
+        for item in selected:
+            shares = int(item['shares'])
+            principal = item['principal']
+            actual = [int(principal['eth_amount']), int(principal['zzz_amount'])]
+            # Missing ordinals can contain earlier shares. Exact reconstruction
+            # needs the whole bucket or a known start/end of global mint order.
+            if selected_shares == total or item['ordinal'] == 1:
+                valid = actual == _allocation(row, previous, shares)
+            elif item['ordinal'] == terminal['minted_count']:
+                valid = actual == _allocation(row, total - shares, shares)
+            else:
+                # floor((P+S)*A/T) - floor(P*A/T) is floor or ceil of S*A/T.
+                valid = all(amount * shares // total <= value <= (amount * shares + total - 1) // total
+                    for amount, value in zip(amounts, actual))
+            if not valid:
+                raise ManagementBlocked('nft_principal_rights_inconsistent',
+                    'NFT principal differs from its captured LP shares and bucket')
+            previous += shares
+            for leg, value in enumerate(actual):
+                allocated[leg] += value
+                if principal['paid']:
+                    paid[leg] += value
+        if any(value > amount for value, amount in zip(allocated, amounts)):
+            raise ManagementBlocked('selected_principal_exceeds_bucket', 'Selected allocations exceed their bucket')
+    for leg, key in enumerate(('eth', 'zzz')):
+        returned = sum(int(row[key+'_amount']) for row in settlements.values())
+        spent = returned - int(terminal['remaining_'+key])
+        if paid[leg] > spent or len(entries) == terminal['minted_count'] and paid[leg] != spent:
+            raise ManagementBlocked('principal_paid_totals_inconsistent', 'Selected payments contradict exit paid totals')
 
 
 def observe(reader, selected, governance):
@@ -239,12 +293,17 @@ def observe(reader, selected, governance):
                 bucket = reader.uint('vault', 'nftBucket(uint256)', identifier)
                 if not shares and bucket or shares and bucket not in settlements:
                     raise ManagementBlocked('nft_exit_shares_inconsistent', 'NFT shares differ from captured exit bucket')
+                expected = [0, 0]
                 if shares:
+                    prior = cumulative[bucket]
                     cumulative[bucket] += shares
                     if cumulative[bucket] > int(settlements[bucket]['total_shares']):
                         raise ManagementBlocked('allocation_shares_overflow', 'Selected ordinal shares exceed settlement denominator')
+                    expected = _allocation(settlements[bucket], prior, shares)
                 rows.append(dict(ordinal=ordinal, token_id=str(identifier), shares=str(shares),
-                    bucket=str(bucket), principal=principal))
+                    bucket=str(bucket), principal=principal, expected_principal_raw=list(map(str, expected))))
+            if end == minted + 1 and any(cumulative[b] != int(row['total_shares']) for b, row in settlements.items()):
+                raise ManagementBlocked('allocation_shares_incomplete', 'The final cohort does not exhaust captured bucket shares')
             controls.update(selected_ordinals=rows, allocation_end_exclusive=end)
         else:
             payout_gas = reader.uint('protocol_policy', 'payoutGas()')
@@ -278,6 +337,7 @@ def observe(reader, selected, governance):
                     sums[1] += token
                 entries.append(dict(token_id=str(identifier), ordinal=ordinal, owner=current_owner,
                     status=status, principal=principal, shares=str(shares), bucket=str(bucket)))
+            _verify_selected(entries, settlements, terminal)
             if not eligible:
                 raise ManagementBlocked('no_unpaid_principal', 'Selected distribution has no unpaid nonzero allocations')
             if sums[0] > int(terminal['remaining_eth']) or sums[1] > int(terminal['remaining_zzz']):

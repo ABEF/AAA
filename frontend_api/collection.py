@@ -39,6 +39,7 @@ def read(p, block_number, offset):
     verified_buckets={}
     custody_buckets={}
     custody_shares={}
+    settlements={}
     metadata_policy=None
     if p.accounting_version in (6,7):
         from zzz_ops.protocol_policy import observe as observe_policy
@@ -71,7 +72,7 @@ def read(p, block_number, offset):
         if weight and (not ready or weight != rarity + 1):
             raise ProjectionError('Collection royalty weight differs from rarity')
         if p.accounting_version in (3,4,5,6,7):
-            read_custody(p,status,bucket,shares,block,cache=custody_buckets,totals=custody_shares)
+            custody = read_custody(p,status,bucket,shares,block,cache=custody_buckets,totals=custody_shares)
         if p.accounting_version in (5,6,7) and status == 1 and bucket not in verified_buckets:
             from frontend_api.portfolio_v5 import read_bucket as read_v5
             from frontend_api.portfolio_v6 import read_bucket as read_v6
@@ -104,7 +105,8 @@ def read(p, block_number, offset):
             rows[-1]['position']['portfolio']=verified_buckets[bucket]
         if p.accounting_version in (4,5,6,7):
             from frontend_api.principal_return import read as principal_return
-            rows[-1]['principal_return'] = principal_return(p, identifier, status, shares, owner, life, block)
+            rows[-1]['principal_return'] = principal_return(p, identifier, status, shares, owner, life, block,
+                bucket=bucket, custody=custody, ordinal=ordinal, settlements=settlements)
             rows[-1]['position']['principal_redeemable'] = rows[-1]['principal_return']['holder_claim_available_by_lifecycle']
     p._finish(header)
     return dict(schema=1, chain_id=p.chain, nft_contract=p.contracts['nft'].address, available=True,

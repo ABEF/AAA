@@ -173,6 +173,9 @@ def render(value):
 
 
 class Catalog:
+    profile=PROFILE
+    domain=DOMAIN
+
     def __init__(self,root=ROOT):
         self.root=Path(root);self.path=self.root/'docs/function-reference.json'
         with self.path.open('rb') as stream:raw=stream.read(MAX_CATALOG+1)
@@ -183,13 +186,19 @@ class Catalog:
         self.source_snapshot_sha256=digest(canonical(self.data['source_snapshot']))
 
     def identity(self):
-        return dict(schema=1,profile=PROFILE,reference_sha256=self.reference_sha256,
+        return dict(schema=1,profile=self.profile,reference_sha256=self.reference_sha256,
             source_snapshot_sha256=self.source_snapshot_sha256,boundaries=dict(BOUNDARIES))
+
+    def _check_source(self):
+        reference._check_sources(self.root,self.data['source_snapshot'])
+        with self.path.open('rb') as stream:final_raw=stream.read(MAX_CATALOG+1)
+        if len(final_raw)>MAX_CATALOG or digest(final_raw)!=self.reference_sha256:
+            raise ValueError('Callable reference changed during preparation')
 
     def prepare(self,request):
         _keys(request,('schema','profile','reference_sha256','source_snapshot_sha256','chain','snapshot',
             'contract','signature','arguments','review_notes_sha256','evidence_sha256'))
-        if (type(request['schema']) is not int or request['schema']!=1 or request['profile']!=PROFILE or
+        if (type(request['schema']) is not int or request['schema']!=1 or request['profile']!=self.profile or
                 request['reference_sha256']!=self.reference_sha256 or request['source_snapshot_sha256']!=self.source_snapshot_sha256):
             raise ValueError('Review profile or source/catalog binding differs')
         chain=request['chain'];_keys(chain,('id','controller','governance','target','target_runtime_keccak256'))
@@ -214,14 +223,11 @@ class Catalog:
         manifest={**request,'arguments':args}
         encoded=canonical(manifest)
         if len(encoded)>MAX_DOCUMENT:raise ValueError('Review manifest exceeds limit')
-        review_hash='0x'+digest(DOMAIN+encoded)
+        review_hash='0x'+digest(self.domain+encoded)
         # Detect concurrent local source/catalog edits without adopting new pins.
-        reference._check_sources(self.root,self.data['source_snapshot'])
-        with self.path.open('rb') as stream:final_raw=stream.read(MAX_CATALOG+1)
-        if len(final_raw)>MAX_CATALOG or digest(final_raw)!=self.reference_sha256:
-            raise ValueError('Callable reference changed during preparation')
+        self._check_source()
         artifact=dict(schema=1,kind='offline_operator_review',hash_algorithm='SHA-256',
-            hash_domain=DOMAIN.decode('ascii'),canonicalization='ASCII JSON; sorted keys; separators comma/colon; no floats',
+            hash_domain=self.domain.decode('ascii'),canonicalization='ASCII JSON; sorted keys; separators comma/colon; no floats',
             review_hash=review_hash,manifest=manifest,
             explorer=dict(source_contract=request['contract'],signature=request['signature'],
                 abi_mutability=fn['state_mutability'],catalog_access_description=fn['access'],
@@ -238,8 +244,58 @@ class Catalog:
         return dict(schema=1,review_hash=expected['review_hash'],artifact_matches=True,boundaries=dict(BOUNDARIES))
 
 
+class FixedArtworkCatalog(Catalog):
+    """V12 provenance only. No legacy projection, signing, or authorization."""
+    profile='fixed-artwork-20261212/mint3/Policy2/canonicalV12/management1'
+    domain=b'ZZZ_POPL_OPERATOR_FIXED_ARTWORK_V12_REVIEW_V1\n'
+
+    def __init__(self, capsule):
+        import runpy
+        # Only the trusted local generator is executed. The supplied capsule
+        # is treated as pinned data, never an import or executable path.
+        tools=runpy.run_path(str(ROOT/'scripts/generate-v12-calls.py'))
+        self.capsule=Path(capsule).resolve(strict=True)
+        self.verify_capsule=tools['verify_capsule']
+        self.source_snapshot_sha256=tools['A']['MANIFEST_SHA256']
+        contracts=[]
+        for name, calls in sorted(tools['build'](self.capsule).items()):
+            functions=[]
+            for row in calls:
+                # The drop hash is the Merkle plan commitment, never this hash.
+                if row['role'] not in ('G','B') or name=='ZZZSeaDropMint':
+                    continue
+                if row['kind']!='function' or row['mutability']!='nonpayable':
+                    raise ValueError('Unexpected management capability')
+                functions.append(dict(kind='function',name=row['name'],signature=row['signature'],
+                    state_mutability=row['mutability'],access=row['access'],
+                    inputs=reference._parameters(row['abi']['inputs'],'inputs',{})))
+            if functions:contracts.append(dict(name=name,functions=functions))
+        if sum(len(c['functions']) for c in contracts)!=80:
+            raise ValueError('Management surface changed')
+        self.data=dict(contracts=contracts)
+        self.reference_sha256=digest(canonical(self.data))
+
+    def _check_source(self):
+        self.verify_capsule(self.capsule)
+        if digest(canonical(self.data))!=self.reference_sha256:
+            raise ValueError('V12 management catalogue changed')
+
+    def prepare(self,request):
+        from zzz_ops.deployment_plan import NATIVE, SEADROP
+        artifact=super().prepare(request)
+        chain=artifact['manifest']['chain']
+        identities={chain['controller'],chain['governance'],chain['target']}
+        if (chain['id']!='4663' or identities.intersection({SEADROP,*NATIVE.values()}) or
+                chain['governance'] in (chain['controller'],chain['target']) or
+                (request['contract']=='ZZZAccessController')!=(chain['target']==chain['controller'])):
+            raise ValueError('V12 chain or reviewed role identity differs')
+        return artifact
+
+
 def main(argv=None):
-    parser=argparse.ArgumentParser(description=__doc__)
+    parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
+    parser.add_argument('--fixed-artwork-source',type=Path,
+        help='Use only the assembled V12 management profile. Omit for legacy reviews.')
     sub=parser.add_subparsers(dest='command',required=True)
     profile=sub.add_parser('profile',help='Print current local source/catalog pins; no deployment inspection')
     profile.add_argument('--output',type=Path,help='Create a NEW UTF-8 file; never overwrite')
@@ -248,7 +304,7 @@ def main(argv=None):
         command.add_argument('--output',type=Path,help='Create a NEW UTF-8 file; never overwrite')
     args=parser.parse_args(argv)
     try:
-        catalog=Catalog()
+        catalog=Catalog() if args.fixed_artwork_source is None else FixedArtworkCatalog(args.fixed_artwork_source)
         result=(catalog.identity() if args.command=='profile' else
             catalog.prepare(load(args.input)) if args.command=='prepare' else catalog.check(load(args.input,MAX_ARTIFACT)))
         raw=render(result)

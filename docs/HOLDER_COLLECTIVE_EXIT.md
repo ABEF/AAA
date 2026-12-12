@@ -4,6 +4,35 @@ The fixed-artwork V12 candidate uses accounting 7 and custody 5.
 Keep the mint2 V10 and earlier V9 peer identities separate. Production is
 **NOT APPROVED**. Existing deployments and evidence keep their original scope.
 
+## Verify the unsigned preview
+
+For each closed bucket, read `bucketSettlement(bucketId)` at the same confirmed
+hash as the NFT, ownership, custody and exit phase. Use integer shares and
+separate raw ETH and ZZZ totals. If the total shares are T, the shares already
+assigned in that bucket are P and the NFT adds S, its amount for either asset A
+is `floor(A × (P + S) / T) − floor(A × P / T)`. Advance in mint ordinal order,
+including dormant zero rows. Never divide by holder count or rarity.
+
+The unsigned allocation review exposes
+`controls.selected_ordinals[].expected_principal_raw` as two decimal strings,
+ETH wei first. Compare with the confirmed rows. The last allocation must exhaust
+both assets and shares. In Ready, retain the requested payout order. Distribution
+checks can reconstruct exact amounts for a fully covered bucket and known global
+endpoints. A middle row without its preceding shares may be either adjacent
+integer. Require the complete prefix to resolve a one-unit discrepancy. Check
+paid rows against funds spent and unpaid amounts against remaining backing.
+
+A changed owner, cursor or block, contradictory same-gas result or unexplained
+balance stops approval. Rebuild the review and simulate with the actual sender.
+A simulated count never identifies which NFTs were paid. Reconcile each receipt
+and current ledger before another batch, including failures and owner fallback.
+The shared preparation checks do not qualify a V12 host or authorize exit.
+
+The accounting7 API verifies closed-bucket counters and individual bounds,
+with exact cumulative reconstruction when all assigned shares are present.
+It uses one same-block settlement read per distinct allocated funded bucket,
+up to four per request. A refusal is unavailable data. Never present it as zero.
+
 ## Rights and authority
 
 Governance may irreversibly end LP activity. Holders cannot redeem principal

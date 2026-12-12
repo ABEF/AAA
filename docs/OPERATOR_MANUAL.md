@@ -10,6 +10,84 @@ assembled `fixed-artwork-20261212` sources. The older mint2/V10 and V11
 examples, VRF calls, proof records and generated ABI tables remain tied to
 their own builds. No V12 request, callback, reveal or randomness setup exists.
 
+## Choose the V12 operation
+
+Use the [V12 call sheet](V12_CALLS.md) for all 40 callable contracts. Find the
+target, signature, ordered types, caller and implementing source. A selector
+alone cannot identify a target. Use [the review procedure](#prepare-and-check-an-offline-reviewhash)
+for an unsigned record and [the pre-sale checks](#check-v12-contract-links)
+to compare deployed relationships after separate deployment approval.
+
+| Purpose | Caller and operation | Key checks before proceeding |
+| --- | --- | --- |
+| Stop new residual positions | Bootstrap before seal or current governance after seal, `PortfolioPolicy.setMode(pool,false,reviewed)` | A mode change leaves any open residual in custody. To redeploy into the existing main, separately review `Migration.consolidateResidual`. |
+| Harvest | Anyone may call `Vault.collectFees(bucketId,deadline)` when operational | Use the logical bucket and Unix deadline. Check both physical positions and actual receipts. Only authenticated success updates the automation clock. |
+| Confirm or reset a signal | Authorized keeper, `RebalanceConfirmation.observe` or `resetObservation` | Recheck the same bucket, geometry, prices and side. Resetting evidence cannot rebalance. |
+| Apply a range or replace LP | Authorized keeper, `Strategy.applyKeeperRange` or `Vault.rebalance` | Re-read the approved policy and range, timing gates, both position IDs and execution limits. A market trade changes spot, not existing boundary ticks. |
+| Reinvest or burn | Authorized keeper, `Compounder.compound` or `Buyback.execute` | Check due time, priority, actual reserves and swap limits. Only fixed ZZZ is burned. |
+| Convert funded LP earnings | Authorized keeper, `Rewards.convertBatch` | Select valid NFT IDs and the reviewed LP route. Royalty currencies stay as received. |
+| Allocate and distribute principal | Governance after irreversible collective exit | Use [per-ordinal checks](HOLDER_COLLECTIVE_EXIT.md#verify-the-unsigned-preview). Preserve current-owner payouts and separate claims. |
+
+Harvesting is public. All seven K entries require a current keeper
+grant. Revoke a compromised key through governance, reconcile outstanding
+transactions before any restart and never transfer a journal to a replacement
+key. The extra in-range compounding wait remains a software policy. No ordinary
+keeper action may invoke a governance emergency bypass.
+
+### Check V12 contract links
+
+Before TEAM, first complete [the schema 2 checks](#extend-the-sale-check-to-policy2-and-lp-bindings).
+For the separate schema 3 pass use the *identical* schema 2 input as `policy_plan`.
+Copy the actual `guardian` address, 26 additional contract address and
+`runtime_keccak256` pairs, and the reviewed sequencer address and runtime from
+independently verified deployment records. Only an intentionally absent
+sequencer uses a zero address with JSON null runtime. Keep the keeper separate
+from bootstrap, guardian and governance. Use a new output file for every run.
+
+~~~sh
+python scripts/observe-fixed-artwork-mint.py --template --bindings-only --output /review/NEW-bindings-template.json
+python scripts/observe-fixed-artwork-mint.py --bindings-only --input /review/reviewed-bindings.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_READ_RPC --output /review/NEW-bindings.json
+~~~
+
+Use the second command only against a separately authorized deployment. Require
+the same anchor and `manifest_review_hash`, and match `policy_plan_sha256` to
+the schema 2 `plan_sha256`. Require `binding_graph_matched:true`. Schema 3
+deliberately leaves `prelaunch_snapshot_matched:false`. It checks dependencies,
+payloads, grants and links separately from sale state. If either pass fails,
+stop and review the mismatch. On drift repeat both with a new common anchor.
+A match cannot authorize sealing. Reconstruct grant history separately.
+
+### Inspect V12 keeper decisions
+
+After an authorized setup, use a separate read-only configuration. Keep all
+normal profile requirements and reviewed address and runtime pins, including
+`nft` and `canonical` in `contracts` and `code_hashes`. Require the following
+explicit integer fields and a JSON boolean `reviewed_for_live_use:false`.
+
+| Field | Value | Field | Value |
+| --- | --- | --- | --- |
+| `accounting_version` | 7 | `custody_version` | 5 |
+| `royalty_settlement_version` | 4 | `protocol_policy_version` | 2 |
+| `mint_artwork_profile` | 3 | `canonical_schema` | 12 |
+| `execution_price_version` | 1 | `lp_routing_version` | 3 |
+
+Point `state_path` at a new, nonexistent path in a private directory. Omit
+signer material. Replace 7 with the actual nonzero decimal logical bucket ID,
+repeating `--bucket` for up to four distinct IDs.
+
+~~~sh
+python -m keeper.ops --config /review/V12-read.json review --bucket 7
+~~~
+
+Require `scope=v12_read_only_no_journal` and `keeper_service_approved=false`.
+`journal_unavailable` means that local timing or recovery evidence is
+missing. Do not treat it as due, start a daemon, supply an old journal or add
+`--simulate`. On a role, profile, hash or RPC failure, stop and inspect pins
+and reciprocal links. There is no live V12 service to restart. Existing
+releases keep their own writers, health and recovery tools. Older journal
+reviews require a stable regular file of at most 16 MiB and unambiguous JSON.
+Preserve the original bytes on refusal. Never truncate or repair in place.
+
 ## Keeper output, storage and source adoption
 
 Keeper logs retain every event, field, order, duplicate and flush; only JSON
@@ -6045,6 +6123,31 @@ state reader, fee/range planner, simulation service, signer, raw calldata builde
 or Safe transaction JSON. It creates no network transaction and never loads a
 private key. `ready_for_submission` and all live qualification flags stayfalse.
 
+**V12.** Use the exact assembled capsule and put the profile option before
+each subcommand. Obtain fresh `profile`, `reference_sha256` and
+`source_snapshot_sha256` values. Use the request fields below. The profile is
+`fixed-artwork-20261212/mint3/Policy2/canonicalV12/management1`. Supply
+`chain.id` as `"4663"` and the real distinct governance and controller.
+Only an AccessController call targets the controller itself. Fixed external
+dependencies cannot substitute for these identities.
+
+~~~sh
+python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-fixed-artwork-source profile --output /review/NEW-v12-profile.json
+python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-fixed-artwork-source prepare /review/v12-request.json --output /review/NEW-v12-review.json
+python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-fixed-artwork-source check /review/NEW-v12-review.json --output /review/NEW-v12-check.json
+~~~
+
+For `ZZZPortfolioPolicy` and `setMode(bytes32,bool,bytes32)` the named
+arguments are `{"pool":"<reviewed pool ID>","next":false,"reviewed":"$REVIEW_HASH"}`.
+Replace the pool placeholder with its actual lowercase bytes32 ID. The
+V12 catalogue covers 80 management and bootstrap layouts. Hashless calls
+only produce an audit record. `ZZZSeaDropMint.configure` requires the
+[separate Merkle commitment](OPENSEA_MINT.md#prepare-the-plan-and-proofs-offline).
+A valid record alone proves neither live authority nor executable inputs.
+
+**Earlier profile only.** Omitting `--fixed-artwork-source` selects the legacy
+catalogue. Never copy a legacy review hash into V12.
+
 Start from a deliberately non-submittable example: [mode off](../config/operator-review.mode.example.json),
 [close residual](../config/operator-review.residual-close.example.json) or
 [emergency consolidation](../config/operator-review.emergency.example.json).
@@ -6092,7 +6195,7 @@ or `reviewed` use that marker. Never use it for the independently read
 
 The helper replaces markers only in the ordered explorer output; the retained
 manifest still contains them, avoiding a self-referential hash. Its convention is
-SHA256 of ASCII domain `ZZZ_POPL_OPERATOR_REVIEW_V1` followed by LF, then canonical
+SHA256 of ASCII domain `ZZZ_POPL_OPERATOR_FIXED_ARTWORK_V12_REVIEW_V1` for V12 or `ZZZ_POPL_OPERATOR_REVIEW_V1` for legacy, followed by LF, then canonical
 ASCII JSON with sorted keys, comma/colon separators and no floats/trailing LF.
 The result is `0x` plus64hex digits. **The contract does not mandate this scheme**:
 it checks a nonzero provenance value and records it, not the review preimage.
@@ -6246,7 +6349,7 @@ below shows native ETH; fixed-ZZZ input uses its exact token address and
 transaction value0. Artwork and shares change only after confirmed actual LP.
 
 The generated base tables retain their original ABI profile. For the selected
-V12 overlay, apply [the changed signatures and exact inputs](../profiles/fixed-artwork/FUNCTIONS.md).
+V12 overlay, use [the complete V12 call sheet](V12_CALLS.md) and [the changed signatures](../profiles/fixed-artwork/FUNCTIONS.md).
 Skip every randomness, provider and ordered-reveal operation from mint2.
 
 <!-- BEGIN GENERATED OPERATOR CALLS -->

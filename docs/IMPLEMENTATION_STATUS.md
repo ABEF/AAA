@@ -65,6 +65,17 @@ The [artwork screen](../evidence/v12-audit-20261213/CHECKS.json) verifies
 file coverage only. OpenSea checkout, full live admission, service rollout
 and production approval remain outstanding.
 
+## V12 operating tools
+
+The [call sheet](V12_CALLS.md) covers 1,001 ABI entries. The offline review
+helper supports 80 management and bootstrap layouts using the assembled
+capsule. The separate [binding pass](OPERATOR_MANUAL.md#check-v12-contract-links)
+and [keeper diagnostics](OPERATOR_MANUAL.md#inspect-v12-keeper-decisions)
+are read-only. [Principal review](HOLDER_COLLECTIVE_EXIT.md#verify-the-unsigned-preview)
+checks actual bucket entitlements in addition to aggregate balances. See
+[verification and remaining limits](../reports/CURRENT_REVIEW.md#v12-operator-and-keeper-review).
+No signing or operating configuration is activated.
+
 ## Smart contracts
 
 | Capability | Implemented behavior | Reference |

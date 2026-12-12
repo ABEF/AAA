@@ -105,7 +105,7 @@ class SyntheticClaimRPC:
 
 
 def source_hashes():
-    names = ('frontend_api/service.py', 'frontend_api/portfolio_v7.py',
+    names = ('frontend_api/service.py', 'frontend_api/principal_return.py', 'frontend_api/portfolio_v7.py',
         'frontend_api/portfolio_v6.py', 'frontend_api/transactions.py',
         'frontend_api/transaction_gas.py', 'frontend_api/claim_planner.py',
         'frontend_api/royalty_reporting.py', 'frontend_api/earnings.py',
@@ -154,6 +154,10 @@ def detail_case(name):
             f.q.position[7] = 5
             f.rpc.put(f.c['nft'], 'currentLPValue(uint256)', (identifier,), (1,0))
             f.rpc.put(f.c['principal_exit'], 'principalOf(uint256)', (identifier,), (123,456,1,int(paid)))
+            # This NFT has 1/20 of the bucket. No new allocations after Ready.
+            assigned = 10 if phase == 2 else 20
+            f.rpc.put(f.c['principal_exit'], 'bucketSettlement(uint256)', (7,),
+                      (20*10**36, 2460, 9120, assigned*10**36, 123*assigned, 456*assigned, 1))
             f.rpc.put(f.c['principal_exit'], 'claimablePrincipal(uint256)', (identifier,), (0,0) if paid else (123,456))
         recorder = RecordedRPC(f.rpc)
         p = Projection(f.config, recorder, clock=lambda:4000)

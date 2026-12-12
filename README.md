@@ -19,6 +19,10 @@ covers all 23 launch packages and their remaining evidence. Start with the
 and the [operator checks](docs/OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings).
 Public sale review alone cannot qualify the two presales.
 
+For V12 use the [complete call sheet](docs/V12_CALLS.md), [operator procedures](docs/OPERATOR_MANUAL.md#choose-the-v12-operation)
+and [current qualification results](reports/CURRENT_REVIEW.md#v12-operator-and-keeper-review).
+The new management records and keeper diagnostics cannot sign transactions.
+
 ## Architecture
 
 | Layer | Responsibility | Main components |

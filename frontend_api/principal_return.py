@@ -4,7 +4,47 @@ from frontend_api.service import ProjectionError, ZERO, _bool
 PHASES = ('operating', 'closing', 'allocating', 'ready')
 
 
-def read(p, identifier, status, shares, owner, lifecycle, block):
+def _check_allocation(p, block, bucket, custody, ordinal, shares, amounts, ready, cache):
+    """Bounded custody5 proof at the same anchor. Cache lives for one request only."""
+    if p.custody_version != 5 or not bucket or custody is None:
+        raise ProjectionError('Principal settlement lacks verified custody')
+    if bucket not in cache:
+        if len(cache) >= 4:
+            raise ProjectionError('Too many principal settlement buckets')
+        row = p._call(p.contracts['principal_exit'].address, 'bucketSettlement(uint256)',
+                      bucket, block=block, words=7)
+        total, eth, zzz, assigned, allocated_eth, allocated_zzz = (int(word, 16) for word in row[:6])
+        gross = (eth, zzz)
+        allocated = (allocated_eth, allocated_zzz)
+        if (not _bool(row[6]) or not 0 < assigned <= total or ready and assigned != total or
+                allocated != tuple(value * assigned // total for value in gross)):
+            raise ProjectionError('Inconsistent closed principal settlement')
+        cache[bucket] = total, gross, assigned, allocated, {}
+    total, gross, assigned, allocated, seen = cache[bucket]
+    if total != int(custody['bucket_total_shares_raw']) or ordinal in seen:
+        raise ProjectionError('Principal settlement differs from canonical custody or mint order')
+
+    # Migration assigns floor(gross * cumulative / total) minus the previous
+    # floor. An arbitrary partial page may lack the preceding ordinals.
+    seen[ordinal] = shares, amounts
+    covered = sum(s for s, _ in seen.values())
+    if (covered > assigned or any(sum(row[i] for _, row in seen.values()) > allocated[i] for i in (0, 1))):
+        raise ProjectionError('Selected principal exceeds its settlement')
+    for gross_leg, amount in zip(gross, amounts):
+        base, remainder = divmod(gross_leg * shares, total)
+        if amount != base and (ordinal == 1 or not remainder or amount != base + 1):
+            raise ProjectionError('NFT principal allocation differs from its LP shares')
+    if covered == assigned:
+        previous = 0
+        for key in sorted(seen):
+            weight, received = seen[key]
+            expected = tuple(value * (previous + weight) // total - value * previous // total for value in gross)
+            if expected != received:
+                raise ProjectionError('NFT principal allocation differs from cumulative mint order')
+            previous += weight
+
+
+def read(p, identifier, status, shares, owner, lifecycle, block, *, bucket, custody, ordinal, settlements=None):
     phase = lifecycle['lp_exit_phase_code']
     if phase >= len(PHASES) or bool(phase) != lifecycle['lp_exit_started']:
         raise ProjectionError('Collective exit phase differs from the irreversible lifecycle')
@@ -21,6 +61,9 @@ def read(p, identifier, status, shares, owner, lifecycle, block):
             (phase >= 2 and shares != 0 and status != 5)):
         raise ProjectionError('Inconsistent NFT principal-return accounting')
     ready = phase == 3
+    if p.accounting_version == 7 and allocated and shares:
+        _check_allocation(p, block, bucket, custody, ordinal, shares, (eth, token), ready,
+                          {} if settlements is None else settlements)
     remaining = (0, 0) if paid else (eth, token)
     if ready:
         raw = p._call(p.contracts['principal_exit'].address, 'claimablePrincipal(uint256)', identifier,

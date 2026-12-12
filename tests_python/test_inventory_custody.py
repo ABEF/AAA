@@ -153,4 +153,122 @@ class InventoryCustodyTests(unittest.TestCase):
                 ('wallet',lambda:self.p.wallet_summary(addr(30),99)))
 
 
+class ExactPrincipalProjectionTests(unittest.TestCase):
+    def setUp(self):
+        from tests_python.test_exact_lp_profile7 import Fresh7API
+        from zzz_ops.abi import calldata
+        f = self.f = Fresh7API(self)
+        p = self.p = f.p
+        self.first = f.rpc.nft_id
+        self.last = self.first + 1
+        c, rpc = f.c, f.rpc
+        rpc.put(c['nft'], 'mintedCount()', values=(2,))
+        rpc.put(c['access'], 'lpExitStarted()', values=(1,))
+        rpc.put(c['principal_exit'], 'exitPhase()', values=(3,))
+        f.q.position[1] = f.q.position[2] = f.q.position[3] = 0
+        f.q.position[7] = 5
+        for ordinal, identifier in enumerate((self.first, self.last), 1):
+            for name, value in (('mintOrdinalOf', ordinal), ('ownerOf', addr(30)), ('traitsReady', 1),
+                                ('rarityOf', 0), ('paletteOf', 24), ('patternOf', 2)):
+                rpc.put(c['nft'], name + '(uint256)', (identifier,), (value,))
+            rpc.put(c['nft'], 'tokenAtOrdinal(uint256)', (ordinal,), (identifier,))
+            rpc.put(c['vault'], 'nftBucket(uint256)', (identifier,), (7,))
+            rpc.put(c['vault'], 'nftStatus(uint256)', (identifier,), (5,))
+            rpc.put(c['vault'], 'sharesOf(uint256)', (identifier,), (10*10**36,))
+            rpc.put(c['royalties'], 'weightOf(uint256)', (identifier,), (1,))
+            rpc.put(c['nft'], 'currentLPValue(uint256)', (identifier,), (1, 0))
+        self.amounts(self.first, 0, 3)
+        self.amounts(self.last, 1, 4)
+        self.settle(20, 1, 7, 20, 1, 7)
+        p.history = object()
+        history = HistorySnapshot(owners={self.first:addr(30), self.last:addr(30)},
+            claims={}, provenance={}, conversions={})
+        patcher = patch.object(p, '_history_snapshot', return_value=history)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.reads = []
+        original = rpc.call
+        def watch(method, params=None):
+            if (method == 'eth_call' and params[0]['to'] == c['principal_exit']
+                    and params[0]['data'] == calldata('bucketSettlement(uint256)', 7)):
+                self.reads.append(params[1])
+            return original(method, params)
+        rpc.call = watch
+
+    def settle(self, supply, eth, zzz, assigned, allocated_eth, allocated_zzz, closed=1):
+        self.f.rpc.put(self.f.c['principal_exit'], 'bucketSettlement(uint256)', (7,),
+            (supply*10**36, eth, zzz, assigned*10**36, allocated_eth, allocated_zzz, closed))
+
+    def amounts(self, identifier, eth, zzz, paid=False, allocated=True):
+        f = self.f
+        f.rpc.put(f.c['principal_exit'], 'principalOf(uint256)', (identifier,),
+                  (eth, zzz, int(allocated), int(paid)))
+        f.rpc.put(f.c['principal_exit'], 'claimablePrincipal(uint256)', (identifier,),
+                  (0, 0) if paid else (eth, zzz))
+
+    def test_matched_claimable_and_totals_cannot_hide_swapped_rounding_unit(self):
+        self.amounts(self.first, 1, 3)
+        self.amounts(self.last, 0, 4)
+        for request in (lambda: self.p.nft(self.first), lambda: self.p.collection(99)):
+            with self.assertRaisesRegex(ProjectionError, 'principal allocation'):
+                request()
+
+    def test_exit_shares_and_closed_settlement_are_checked_again_per_request(self):
+        self.amounts(self.first, 0, 3, paid=True)
+        detail = self.p.nft(self.first)
+        self.assertTrue(detail['principal_return']['paid'])
+        self.assertEqual('0', detail['principal_return']['assets'][1]['claimable_raw'])
+        self.assertEqual(2, len(self.p.collection(99)['positions']))
+        self.assertEqual([self.f.block()]*2, self.reads)
+        for ledger in ((21, 1, 7, 21, 1, 7), (20, 1, 7, 20, 1, 7, 0),
+                       (20, 1, 7, 20, 1, 6), (20, 1, 7, 10, 0, 3)):
+            self.settle(*ledger)
+            with self.assertRaisesRegex(ProjectionError, 'settlement'):
+                self.p.collection(99)
+        self.assertEqual([self.f.block()]*6, self.reads)
+
+    def test_allocation_in_progress_skips_unassigned_and_preserves_partial_cursor(self):
+        self.f.rpc.put(self.f.c['principal_exit'], 'exitPhase()', values=(2,))
+        for nft in (self.first, self.last):
+            self.amounts(nft, 0, 0, allocated=False)
+        self.assertFalse(self.p.nft(self.first)['principal_return']['allocated'])
+        self.assertFalse(self.p.collection(99)['positions'][0]['principal_return']['allocated'])
+        self.assertEqual([], self.reads)
+        self.settle(20, 1, 7, 10, 0, 3)
+        self.amounts(self.first, 0, 3)
+        partial = self.p.collection(99)['positions'][0]['principal_return']
+        self.assertEqual('3', partial['assets'][1]['allocated_raw'])
+        self.assertIsNone(partial['assets'][1]['claimable_raw'])
+        self.assertEqual([self.f.block()], self.reads)
+
+    def test_collection_replays_funded_mint_order_when_first_nft_is_dormant(self):
+        c, rpc = self.f.c, self.f.rpc
+        dormant = self.last + 1
+        rpc.put(c['nft'], 'mintedCount()', values=(3,))
+        # Sorted token IDs are first, last, dormant. Actual mint order differs.
+        for ordinal, identifier in enumerate((dormant, self.last, self.first), 1):
+            rpc.put(c['nft'], 'mintOrdinalOf(uint256)', (identifier,), (ordinal,))
+            rpc.put(c['nft'], 'tokenAtOrdinal(uint256)', (ordinal,), (identifier,))
+        for name, value in (('ownerOf', addr(30)), ('traitsReady', 1), ('rarityOf', 0),
+                            ('paletteOf', 24), ('patternOf', 2)):
+            rpc.put(c['nft'], name + '(uint256)', (dormant,), (value,))
+        rpc.put(c['nft'], 'currentLPValue(uint256)', (dormant,), (1, 0))
+        rpc.put(c['vault'], 'nftBucket(uint256)', (dormant,), (0,))
+        rpc.put(c['vault'], 'nftStatus(uint256)', (dormant,), (3,))
+        rpc.put(c['vault'], 'sharesOf(uint256)', (dormant,), (0,))
+        rpc.put(c['royalties'], 'weightOf(uint256)', (dormant,), (0,))
+        self.amounts(dormant, 0, 0)
+        history = HistorySnapshot(owners={i:addr(30) for i in (dormant, self.first, self.last)},
+            claims={}, provenance={}, conversions={})
+        with patch.object(self.p, '_history_snapshot', return_value=history):
+            with self.assertRaisesRegex(ProjectionError, 'cumulative mint order'):
+                self.p.collection(99)
+            self.amounts(self.last, 0, 3)
+            self.amounts(self.first, 1, 4)
+            result = self.p.collection(99)
+            self.assertEqual(['1','0','0'], [item['principal_return']['assets'][0]['allocated_raw']
+                                              for item in result['positions']])
+        self.assertEqual([self.f.block()]*2, self.reads)
+
+
 if __name__=='__main__':unittest.main()

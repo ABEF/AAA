@@ -5,8 +5,10 @@ import copy
 import datetime as dt
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import time
 
 from keeper.monitor import Keeper, CONFIRMATION_CLEARS, CONFIRMATION_RESETS, rpc_hash, rpc_quantity
@@ -14,7 +16,7 @@ from zzz_ops.abi import address, calldata, decode_words, keccak256
 from zzz_ops.errors import RpcError, WorkLimit
 from zzz_ops.position import decode_position
 from zzz_ops.rpc import Rpc
-from zzz_ops.state import integer
+from zzz_ops.state import integer, _unique_object, _reject_constant, _finite_float
 from zzz_ops.work_budget import Budget, BudgetedRPC, request_scope
 
 MAX_BUCKETS = 4
@@ -23,8 +25,63 @@ MAX_SECONDS = 25
 ACTIONS = ('rebalance', 'compound', 'harvest')
 
 
+MAX_REVIEW_JOURNAL = 16 * 1024 * 1024
+ARTWORK_ORDER_HASH = 0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646
+CANONICAL_V12 = int.from_bytes(keccak256(b'ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_FIXED_ART_V12'), 'big')
+
+
+def _journal_bytes(path):
+    def identity(info):
+        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_REVIEW_JOURNAL:
+            raise ValueError('Review journal must be a bounded regular file')
+        return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns
+
+    try:
+        before = path.lstat()
+    except FileNotFoundError:
+        return None
+    expected = identity(before)
+    flags = os.O_RDONLY | getattr(os,'O_BINARY',0) | getattr(os,'O_NOFOLLOW',0) | getattr(os,'O_NONBLOCK',0)
+    with os.fdopen(os.open(path, flags), 'rb') as handle:
+        if identity(os.fstat(handle.fileno())) != expected:
+            raise ValueError('Review journal changed before reading')
+        raw = handle.read(MAX_REVIEW_JOURNAL + 1)
+        if identity(os.fstat(handle.fileno())) != expected:
+            raise ValueError('Review journal changed while reading')
+    if len(raw) != before.st_size or identity(path.lstat()) != expected:
+        raise ValueError('Review journal changed while reading')
+    return raw
+
+
 class ReadOnlyKeeper(Keeper):
     """Future accidental use of a mutation boundary must fail before disk/signing."""
+    def _fixed_artwork_review(self):
+        if self.protocol_policy_version != 2:
+            return False
+        profile = {'accounting_version':7, 'custody_version':5, 'royalty_settlement_version':4,
+                   'mint_artwork_profile':3, 'canonical_schema':12, 'execution_price_version':1}
+        if (self.live or self.config.get('reviewed_for_live_use') is not False or
+                not isinstance(self.config.get('state_path'),str) or not self.config['state_path'] or
+                any(type(self.config.get(k)) is not int or self.config[k] != v for k,v in profile.items())):
+            raise ValueError('V12 requires the explicit read-only fixed-artwork profile')
+        return True
+
+    def _load_state(self, default):
+        # Parse exactly the bytes reported in evidence. Never re-open through an
+        # unbounded second parser between the initial and final identity checks.
+        if self.protocol_policy_version == 2:
+            try: self.path.lstat()
+            except FileNotFoundError:
+                self.review_bytes = None
+                return default
+            raise ValueError('V12 review cannot adopt an existing journal')
+        self.review_bytes = _journal_bytes(self.path)
+        if self.review_bytes is None:
+            return default
+
+        return json.loads(self.review_bytes.decode('utf-8'), object_pairs_hook=_unique_object,
+                          parse_constant=_reject_constant, parse_float=_finite_float)
+
     def save(self): raise RuntimeError('Operation review cannot save state')
     def submit(self, *args, **kwargs): raise RuntimeError('Operation review cannot submit')
     def _validate_signer(self): raise RuntimeError('Operation review cannot load a signer')
@@ -92,7 +149,9 @@ class Review:
         self._budget = None
 
     def read(self, role, signature, *args, count=1):
-        target = self.k.contracts[role] if role in self.k.contracts else address(role)
+        # A caller that already resolved a concrete POSM, budget, or policy
+        # target must never have it remapped through an address-shaped alias.
+        target = address(role) if role.startswith('0x') else self.k.contracts[role]
         values = decode_words(self.k.rpc.eth_call(target, self.k._calldata(signature, *args)))
         if len(values) != count: raise RpcError('Review getter ABI differs')
         return [value.lower() for value in values]
@@ -115,6 +174,29 @@ class Review:
                 '0x' + keccak256(bytes.fromhex(code[2:])).hex() != expected.lower()):
             raise RpcError('Review runtime pin differs')
         self.pins.add(role)
+
+    def verify_fixed_artwork(self):
+        c = self.k.contracts
+        self.pin('access')
+        modules = {'nft':b'ZZZNFT', 'vault':b'ZZZVault', 'fees':b'ZZZFeeController'}
+        roles = (*modules,'canonical','protocol_policy','access')
+        if any(k not in c for k in roles) or len({c[k] for k in roles}) != len(roles):
+            raise RpcError('V12 missing or conflicting role')
+        for role in (*modules, 'canonical', 'protocol_policy'):
+            self.pin(role)
+            if self.uint(role, 'access()') != int(c['access'],16):
+                raise RpcError('V12 controller differs')
+        # Validate even when group() will be empty and no market checks run.
+        for role, name in modules.items():
+            if self.uint('access','module(bytes32)','0x'+keccak256(name).hex()) != int(c[role],16):
+                raise RpcError('V12 module binding differs')
+        if (self.uint('access','canonicalHandoff()') != int(c['canonical'],16) or
+                self.uint('access','protocolPolicy()') != int(c['protocol_policy'],16) or
+                self.uint('protocol_policy','PROTOCOL_POLICY_VERSION()') != 2 or
+                self.uint('nft','MINT_ARTWORK_PROFILE()') != 3 or
+                self.uint('nft','artworkOrderHash()') != ARTWORK_ORDER_HASH or
+                self.uint('canonical','SCHEMA()') != CANONICAL_V12):
+            raise RpcError('V12 fixed-artwork identity differs')
 
     def bucket(self, bucket):
         words = self.read('vault', 'group(uint256)', bucket, count=8)
@@ -140,6 +222,7 @@ class Review:
         return observe(self.read, lambda target: self.k.rpc.call('eth_getCode', [target, 'latest']),
             contracts=self.k.contracts, code_hashes=self.k.config.get('code_hashes', {}), bucket=bucket,
             **({'accounting_version':self.k.accounting_version} if self.k.accounting_version in (5,6,7) else {}),
+            **({'protocol_policy_version':2} if self.k.protocol_policy_version==2 else {}),
             **({'execution_price_version':1} if self.k.execution_price_version else {}))
 
     def _harvest_ticks(self, lp, physical, pool, spacing):
@@ -235,8 +318,9 @@ class Review:
             from zzz_ops.protocol_policy import observe as observe_policy
             def current_idle():
                 terms=observe_policy(lambda target,method,*args,count:self.read(target,method,*args,count=count),
-                    policy=self.k.contracts['protocol_policy'],access=self.k.contracts['access'],domain='maintenance')
-                return {'bps':terms['maximum_idle_bps'],'source':'captured_protocol_policy1','policy':terms}
+                    policy=self.k.contracts['protocol_policy'],access=self.k.contracts['access'],domain='maintenance',
+                    expected_version=self.k.protocol_policy_version)
+                return {'bps':terms['maximum_idle_bps'],'source':f'captured_protocol_policy{self.k.protocol_policy_version}','policy':terms}
             captured=_attempt(current_idle,'maintenance_idle_policy_unavailable')
             idle=captured['value'] if captured['available'] else {'bps':None,'source':'unavailable','reason':captured['reason']}
         return {'pool_policy': {'max_slippage_bps': slip, 'max_spot_deviation_bps': deviation},
@@ -556,10 +640,10 @@ def review(config, buckets, *, rpc=None, simulate=False, now=None):
         raise ValueError('Select one through four distinct uint256 buckets')
     if type(simulate) is not bool: raise ValueError('Simulation selection must be boolean')
     path = Path(config.get('state_path', 'var/keeper.json'))
-    original = path.read_bytes() if path.is_file() else None
     keeper = ReadOnlyKeeper(copy.deepcopy(config), live=False, rpc=rpc)
-    if (path.read_bytes() if path.is_file() else None) != original:
-        raise RpcError('Journal changed during review construction')
+    original = keeper.review_bytes
+    if keeper.protocol_policy_version == 2 and simulate:
+        raise ValueError('V12 review cannot simulate without a qualified journal')
     base = dict(schema=1, kind='keeper_operation_review', read_only=True, production_approved=False,
         profile={**{name: getattr(keeper, name) for name in ('accounting_version', 'maintenance_policy_version', 'lp_routing_version', 'execution_quality_version')},
             **({'execution_price_version':1} if keeper.execution_price_version else {})},
@@ -575,6 +659,9 @@ def review(config, buckets, *, rpc=None, simulate=False, now=None):
                            rebalance_confirmation_version=keeper.rebalance_confirmation.version)
     base['profile'].update(portfolio_version=keeper.portfolio_version,
                            protocol_policy_version=keeper.protocol_policy_version)
+    if keeper.protocol_policy_version == 2:
+        base['profile'].update(mint_artwork_profile=3, canonical_schema=12)
+        base.update(scope='v12_read_only_no_journal', keeper_service_approved=False)
     if (keeper.accounting_version,keeper.maintenance_policy_version) not in ((4,2),(5,3),(6,3),(7,3)):
         return dict(base, ok=True, provenance=None, operations=[_set(_row(a, b), 'unsupported', 'explicit_historical_profile') for b in buckets for a in ACTIONS])
     clock = time.time if now is None else now
@@ -585,6 +672,8 @@ def review(config, buckets, *, rpc=None, simulate=False, now=None):
         if not -30 <= clock()-anchor['timestamp'] <= 600: raise RpcError('Review snapshot is stale or future')
         keeper.rpc = PinnedReads(raw, header)
         report = Review(keeper, header, original is not None, simulate=simulate)
+        if keeper.protocol_policy_version == 2:
+            report.verify_fixed_artwork()
         def controls():
             for role in ('access', 'vault', 'strategy', 'pools', 'fees'): report.pin(role)
             keeper._validate_accounting_version()
@@ -601,6 +690,11 @@ def review(config, buckets, *, rpc=None, simulate=False, now=None):
         if _header(raw.call('eth_getBlockByNumber', [hex(anchor['number']), False])) != anchor or raw.call('eth_chainId', []) != keeper.chain:
             raise RpcError('Review canonical anchor changed')
         if not -30 <= clock()-anchor['timestamp'] <= 600: raise RpcError('Review snapshot expired')
-        if (path.read_bytes() if path.is_file() else None) != original: raise RpcError('Journal changed during review')
+        if keeper.protocol_policy_version == 2:
+            try: path.lstat()
+            except FileNotFoundError: pass
+            else: raise RpcError('Journal appeared during review')
+        elif _journal_bytes(path) != original:
+            raise RpcError('Journal changed during review')
         return dict(base, ok=True, provenance={**anchor, 'finality': 'latest_canonical_only', 'eip1898_require_canonical': True},
                     operations=operations, work_budget={'seconds': MAX_SECONDS, 'rpc_calls': MAX_CALLS, 'posts': 1024})

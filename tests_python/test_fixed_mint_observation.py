@@ -222,6 +222,20 @@ class V12Observation(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     readback['policy_terms'](plan)
 
+    def test_sale_only_still_refuses_known_role_collisions(self):
+        # A fee is nonzero in this manifest. Dropping LP checks cannot
+        # turn a known protocol child into a viable fee recipient.
+        fee = self.manifest['request']['fee_recipient']
+        for role, value in (('metadata_renderer', fee), ('vault', D.NATIVE['pool_manager']),
+                            ('bootstrap', D.NATIVE['zzz']), ('governance', D.NATIVE['permit2'])):
+            p = deepcopy(self.plan)
+            if role in p['contracts']:
+                p['contracts'][role]['address'] = value
+            else:
+                p[role] = value
+            with self.subTest(role=role), self.assertRaisesRegex(ValueError, 'collision'):
+                readback['validate'](p,self.manifest,self.source)
+
     def test_policy2_refuses_child_and_external_payment_collisions(self):
         for field, role in (('creator_payout_address','royalty_rewards'), ('fee_recipient','royalty_rewards'),
                             ('fee_recipient','metadata_renderer'),('fee_recipient','lp_v4_executor'),
@@ -318,6 +332,126 @@ class V12Observation(unittest.TestCase):
             for role, sig, val in (('royalty_rewards','royaltiesOpenAt()',3999 if revision else 0),
                                    ('nft','MINT_ARTWORK_PROFILE()',3), ('protocol_policy','PROTOCOL_POLICY_VERSION()',2)):
                 self.assertEqual(int(rpc.rows[rpc.by_role[role],calldata(sig)],16), val)
+
+    def graph(self, *, feed=False):
+        plan = readback['bindings_template']()
+        plan.update(policy_plan=self.operating_plan(), guardian=addr(203),
+                    sequencer=dict(address=addr(204) if feed else D.ZERO,
+                                   runtime_keccak256=digest(b'sequencer') if feed else None))
+        raw = self.royalty_code
+        code = {'royalty_data_part0':b'\x5f\x5f\xfd'+raw[:24573],
+                'royalty_data_part1':b'\x5f\x5f\xfd'+raw[24573:]}
+        rpc = self.operating_rpc()
+        if feed:
+            rpc.by_role['sequencer'] = addr(204)
+            rpc.code[addr(204)] = '0x'+b'sequencer'.hex()
+        for i, (role, record) in enumerate(plan['contracts'].items(), 500):
+            value = code.get(role, role.encode())
+            target = D.NATIVE.get(role, addr(i))
+            record.update(address=target, runtime_keccak256=digest(value))
+            rpc.by_role[role] = target
+            rpc.code[target] = '0x'+value.hex()
+        calls = readback['binding_calls'](plan, rpc.by_role, raw)
+        for role, sig, data, result in calls:
+            rpc.rows.setdefault((rpc.by_role[role], data), result)
+        return plan, rpc, calls
+
+    @classmethod
+    def binding_build(cls):
+        if not hasattr(cls, 'royalty_code'):
+            build = D.Artifacts(build_profile=D.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=cls.source)
+            cls.royalty_code = bytes.fromhex(build.contract('ZZZRoyaltyRewards')[1]['evm']['bytecode']['object'])
+            cls.graph_abi = {role:build.contract(name)[1]['abi'] for role, name,*_ in D.TOP + D.INTERNAL}
+            interfaces = build.output['contracts']['src/interfaces/IZZZ.sol']
+            for role, name in (('position_manager','IPositionManagerMinimal'),('state_view','IStateViewMinimal')):
+                cls.graph_abi[role] = interfaces[name]['abi']
+
+    def test_graph_abi_and_independent_module_set(self):
+        self.binding_build()
+        plan, rpc, calls = self.graph(feed=True)
+        a = rpc.by_role
+        self.assertEqual(len(a), 46)
+        self.assertLessEqual(len(calls)+len(a)+8, 256)
+        self.assertEqual(len({(r,d) for r,_,d,_ in calls}), len(calls))
+        for role, signature, data, result in calls:
+            matches = [f for f in self.graph_abi[role] if f.get('type')=='function' and
+                       f['name']+'('+','.join(t['type'] for t in f['inputs'])+')' == signature]
+            self.assertEqual(len(matches),1,(role,signature))
+            self.assertIn(matches[0]['stateMutability'],('pure','view'))
+            self.assertEqual(len(matches[0]['outputs']),1)
+            self.assertEqual(len(result),66)
+            self.assertEqual(data[:10], digest(signature.encode())[:10])
+        # Every ID derives from the concrete implementation in the constructor
+        # graph. Resolve ownership independently of the observer's MODULE_IDS.
+        def check(role, sig, value, *args):
+            expected = int(a[value],16) if isinstance(value,str) else value
+            self.assertIn((role, sig, calldata(sig,*args), '0x'+f'{expected:064x}'), calls)
+        for role, name, _ in D.TOP:
+            if role in D.MODULES:
+                check('access','module(bytes32)',role,digest(name.encode()))
+        for i, role in enumerate(('nft_canonical','vault_canonical','membership',
+                                  'rewards_canonical','royalty_rewards','fees_canonical')):
+            check('canonical','moduleAt(uint8)',role,i)
+        check('access','guardians(address)',1,plan['guardian'])
+        check('access','keepers(address)',0,plan['guardian'])
+        check('claim_router','royalties()','royalty_rewards')
+        check('liquidity','executionStrategy()','lp_balance_math')
+        check('lp_position_executor','liquidityManager()','liquidity')
+        check('oracle','sequencerFeed()','sequencer')
+        check('position_manager','permit2()','permit2')
+        check('royalty_factory','royaltyCodeHash()',int(digest(self.royalty_code),16))
+
+    def test_graph_only_links_companion_without_admission(self):
+        self.binding_build()
+        for feed in (False, True):
+            plan, rpc, calls = self.graph(feed=feed)
+            result = readback['observe_bindings'](plan, self.manifest, self.source, rpc)
+            self.assertEqual(result['runtime_count'],45+feed)
+            self.assertEqual(result['getter_count'],len(calls))
+            self.assertEqual(result['instance_count'],39)
+            self.assertEqual(result['module_count'],16)
+            self.assertTrue(result['binding_graph_matched'])
+            self.assertEqual(result['policy_plan_sha256'],D.sha(drop.canonical(plan['policy_plan'])))
+            for key in ('prelaunch_snapshot_matched','complete_authority_history_verified','production_approved',
+                        'full_inventory_verified','ready_for_submission','opensea_accepted','sealing_authorized'):
+                self.assertIs(result[key], False)
+
+    def test_graph_refuses_confused_roles_stale_pins_and_downgrade(self):
+        self.binding_build()
+        plan, rpc, _ = self.graph()
+        child = rpc.by_role['migration_budget']
+        for field, update in (
+                ('guardian',child), ('guardian',addr(202)), ('schema',2),
+                ('sequencer',dict(address=D.ZERO, runtime_keccak256=digest(b'sequence'))),
+                ('sequencer',dict(address=child,runtime_keccak256=digest(b'sequence'))),
+                ('contracts',{**plan['contracts'],'pool_manager':dict(address=addr(990),runtime_keccak256=digest(b'bad'))}),
+                ('contracts',{**plan['contracts'],'royalty_data_part1':dict(address=addr(991),runtime_keccak256=digest(b'old'))})):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                readback['observe_bindings']({**plan,field:update}, self.manifest, self.source, rpc)
+        self.assertEqual(rpc.head_reads,0)
+        with self.assertRaises(ValueError):
+            readback['observe'](plan,self.manifest,self.source,rpc,with_policy=True)
+
+    def test_graph_rejects_bad_module_link_child_or_grant(self):
+        self.binding_build()
+        plan, rpc, _ = self.graph()
+        for role, sig, args in (
+                ('access','module(bytes32)',(digest(b'ZZZLiquidityManager'),)),
+                ('access','guardians(address)',(addr(203),)),
+                ('canonical','moduleAt(uint8)',(5,)),
+                ('vault_canonical','originVault()',()),
+                ('royalty_factory','part1CodeHash()',()),
+                ('state_view','poolManager()',())):
+            with self.subTest(role=role,sig=sig):
+                key = (rpc.by_role[role], calldata(sig,*args))
+                wrong = deepcopy(rpc)
+                wrong.rows[key] = '0x'+'00'*32
+                with self.assertRaises(readback['Mismatch']) as err:
+                    readback['observe_bindings'](plan,self.manifest,self.source,wrong)
+                self.assertEqual(str(err.exception),role+'.'+sig)
+        rpc.reorg = True
+        with self.assertRaisesRegex(ValueError,'anchor changed'):
+            readback['observe_bindings'](plan,self.manifest,self.source,rpc)
 
     def test_actual_compiler_abi_contains_all_expected_reads(self):
         build = D.Artifacts(build_profile=D.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=self.source)

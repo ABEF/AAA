@@ -43,6 +43,7 @@ def _health_profile_valid(config):
     This local admission check does not construct a keeper, contact RPC or
     attest a service. Explicit historical configurations keep their old scope.
     """
+    if config.get('mint_artwork_profile') == 3 or config.get('canonical_schema') == 12:return False
     accounting=config.get('accounting_version',1)
     if type(accounting) is not int or accounting not in (1,2,3,4,5,6,7):return False
     from zzz_ops.execution_price import version

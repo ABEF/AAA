@@ -1,0 +1,26 @@
+{
+  "provider": "https://robinhood.rpc.pinax.network",
+  "links": {
+    "block": "0x8257b18",
+    "hash": "0xfc12914adfe3fe2d41478e7571965e4b80297178547e687e5c7224c2c3b611f1",
+    "position_manager": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+    "pool_manager": "0x0000000000000000000000008366a39cc670b4001a1121b8f6a443a643e40951",
+    "permit2": "0x000000000000000000000000000000000022d473030f116ddee9f6b43ac78ba3",
+    "prior_block": "0x81c7167",
+    "prior_hash": "0xe151a6f5503601d033d628a9cfed897c62d3cfaad89a300d78134e43f68cc4b2",
+    "prior_timestamp": "0x6b1cd40e",
+    "prior_state": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "canonical": true
+  },
+  "prior": {
+    "block": "0x8257b18",
+    "hash": "0xfc12914adfe3fe2d41478e7571965e4b80297178547e687e5c7224c2c3b611f1",
+    "prior_block": "0x81882c8",
+    "prior_hash": "0xc1fcff56dcbdd58f4fe2419e405e0916a6cbfdbeeee283b8a71c4f090e73b1f0",
+    "prior_timestamp": "0x6b1c65e7",
+    "prior_state": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "canonical": true
+  },
+  "older_by_seconds": 94614,
+  "production_approved": false
+}

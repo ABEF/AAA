@@ -77,7 +77,8 @@ class RebalanceConfirmation:
                     portfolio_policy=k.contracts['portfolio_policy'],accounting_version=k.accounting_version)
                 if k.accounting_version in (6,7):
                     from zzz_ops.protocol_policy import observe as observe_policy
-                    result['maintenance_policy']=observe_policy(pinned,policy=k.contracts['protocol_policy'],access=access,domain='maintenance')
+                    result['maintenance_policy']=observe_policy(pinned,policy=k.contracts['protocol_policy'],access=access,domain='maintenance',
+                        expected_version=k.protocol_policy_version)
                 converted={**result,'block_number':number,'block_hash':block['blockHash'],'block_timestamp':stamp,
                     'maximum_gap_seconds':result['max_observation_gap_seconds']}
                 if with_candidate:

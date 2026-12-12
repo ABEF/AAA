@@ -767,7 +767,8 @@ class Projection:
         }
         if self.accounting_version in (4,5,6,7):
             from frontend_api.principal_return import read
-            result['principal_return'] = read(self, nft_id, status, shares, owner, lifecycle, block)
+            result['principal_return'] = read(self, nft_id, status, shares, owner, lifecycle, block,
+                                              bucket=bucket, custody=custody, ordinal=ordinal)
             result['position']['principal_redeemable'] = result['principal_return']['holder_claim_available_by_lifecycle']
         history = self._history_snapshot(header, block, lp_assets, royalty_assets)
         if history is not None:

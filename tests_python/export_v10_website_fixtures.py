@@ -150,6 +150,9 @@ def detail_case(name):
             f.q.position[1]=f.q.position[2]=f.q.position[3]=0;f.q.position[7]=5
             f.put(f.c['nft'],'currentLPValue(uint256)',(identifier,),(1,0))
             f.put(f.c['principal_exit'],'principalOf(uint256)',(identifier,),(123,456,1,int(paid)))
+            assigned=10 if phase==2 else 20
+            f.put(f.c['principal_exit'],'bucketSettlement(uint256)',(7,),
+                (20*10**36,2460,9120,assigned*10**36,123*assigned,456*assigned,1))
             f.put(f.c['principal_exit'],'claimablePrincipal(uint256)',(identifier,),(0,0) if paid else (123,456))
         recorder=RecordedRPC(f);p=Projection(f.config,recorder,clock=lambda:4000)
         outputs=dict(protocol=p.protocol(),nft=p.nft(str(identifier)))

@@ -179,8 +179,92 @@ class ManagementExitTests(unittest.TestCase):
         self.assertEqual(4, result['controls']['allocation_end_exclusive'])
         before = result['controls']
         self.put('principal_exit', 'allocationCursor()', 2)
+        self.put('principal_exit', 'bucketSettlement(uint256)', [100, 1000, 2000, 25, 250, 500, 1], 7)
         later = self.observe('allocate_principal', {'maximum': '32'})
         self.assertNotEqual(before, later['controls'])
+
+    def test_preview_uses_cumulative_floors_across_calls_and_dormant_rows(self):
+        self.terminal(2)
+        def capture(cursor, allocated):
+            self.put('principal_exit', 'allocationCursor()', cursor)
+            self.put('principal_exit', 'bucketSettlement(uint256)', [100, 1, 3, *allocated, 1], 7)
+            self.put('principal_exit', 'remainingETH()', 1)
+            self.put('principal_exit', 'remainingZZZ()', 3)
+            rows = self.observe('allocate_principal', {'maximum':'32'})['controls']['selected_ordinals']
+            return [r['expected_principal_raw'] for r in rows]
+        self.assertEqual([['0', '0'], ['1', '3'], ['0', '0']], capture(1, [0, 0, 0]))
+        self.assertEqual([['1', '3'], ['0', '0']], capture(2, [25, 0, 0]))
+        with self.assertRaisesRegex(ManagementBlocked, 'final cohort'):
+            capture(2, [24, 0, 0])
+        with self.assertRaisesRegex(ManagementBlocked, 'before allocation'):
+            capture(1, [1, 0, 0])
+
+    def test_distribution_rejects_misattribution_even_with_matching_totals_and_claimable(self):
+        self.terminal(3)
+        for i, (eth, token) in enumerate(((251, 500), (749, 1500))):
+            self.put('principal_exit', 'principalOf(uint256)', [eth, token, 1, 0], self.ids[i])
+            self.put('principal_exit', 'claimablePrincipal(uint256)', [eth, token], self.ids[i])
+        with self.assertRaisesRegex(ManagementBlocked, 'LP shares'):
+            self.observe('distribute_principal', {'nft_ids':[str(i) for i in self.ids]})
+
+    def test_interleaved_two_bucket_preview_to_distribution_and_partial_selection(self):
+        # Two funded buckets, 7 carrying only ETH and 8 only ZZZ. The last
+        # ordinal completes the first bucket and receives its rounding unit.
+        self.terminal(2)
+        self.put('principal_exit', 'settlementBucketCount()', 2)
+        self.put('principal_exit', 'settlementBucketAt(uint256)', 8, 1)
+        self.put('principal_exit', 'bucketSettlement(uint256)', [100, 3, 0, 0, 0, 0, 1], 7)
+        self.put('principal_exit', 'bucketSettlement(uint256)', [75, 0, 7, 0, 0, 0, 1], 8)
+        self.put('principal_exit', 'remainingETH()', 3)
+        self.put('principal_exit', 'remainingZZZ()', 7)
+        self.put('vault', 'nftBucket(uint256)', 8, self.ids[1])
+        self.put('vault', 'nftBucket(uint256)', 7, self.ids[2])
+        self.put('vault', 'sharesOf(uint256)', 75, self.ids[2])
+        expected = [(0, 0), (0, 7), (3, 0)]
+        rows = self.observe('allocate_principal', {'maximum':'3'})['controls']['selected_ordinals']
+        self.assertEqual([[str(a), str(b)] for a, b in expected], [r['expected_principal_raw'] for r in rows])
+        self.put('principal_exit', 'exitPhase()', 3)
+        self.put('principal_exit', 'allocationCursor()', 4)
+        self.put('principal_exit', 'bucketSettlement(uint256)', [100, 3, 0, 100, 3, 0, 1], 7)
+        self.put('principal_exit', 'bucketSettlement(uint256)', [75, 0, 7, 75, 0, 7, 1], 8)
+        for nft, (eth, zzz) in zip(self.ids, expected):
+            self.put('principal_exit', 'principalOf(uint256)', [eth, zzz, 1, 0], nft)
+            self.put('principal_exit', 'claimablePrincipal(uint256)', [eth, zzz], nft)
+        ids = [str(i) for i in reversed(self.ids)]
+        for chosen in (ids, ids[:2], ids[:1]):
+            payout = self.observe('distribute_principal', {'nft_ids': chosen})['controls']['payout']
+            self.assertEqual(min(len(chosen), 2), payout['eligible_count'])
+        self.put('vault', 'sharesOf(uint256)', 24, self.ids[0])
+        with self.assertRaisesRegex(ManagementBlocked, 'Full selection'):
+            self.observe('distribute_principal', {'nft_ids': ids})
+
+    def test_distribution_reconciles_paid_rows_against_removed_principal(self):
+        self.terminal(3)
+        self.put('principal_exit', 'principalOf(uint256)', [250, 500, 1, 1], self.ids[0])
+        self.put('principal_exit', 'claimablePrincipal(uint256)', [0, 0], self.ids[0])
+        with self.assertRaisesRegex(ManagementBlocked, 'paid totals'):
+            self.observe('distribute_principal', {'nft_ids':[str(i) for i in self.ids]})
+
+    def test_distribution_rounding_does_not_depend_on_selected_order(self):
+        self.terminal(3)
+        self.put('principal_exit', 'bucketSettlement(uint256)', [100, 2, 5, 100, 2, 5, 1], 7)
+        self.put('principal_exit', 'remainingETH()', 2)
+        self.put('principal_exit', 'remainingZZZ()', 5)
+        def row(i, eth, token):
+            self.put('principal_exit', 'principalOf(uint256)', [eth, token, 1, 0], self.ids[i])
+            self.put('principal_exit', 'claimablePrincipal(uint256)', [eth, token], self.ids[i])
+        row(0, 0, 1)
+        row(1, 2, 4)
+        ids = [str(i) for i in reversed(self.ids[:2])]
+        payout = self.observe('distribute_principal', {'nft_ids':ids})['controls']['payout']
+        self.assertEqual(ids, [item['token_id'] for item in payout['selected_entries']])
+        self.assertEqual(2, payout['eligible_count'])
+        self.assertEqual(1, self.observe('distribute_principal', {'nft_ids':ids[:1]})['controls']['payout']['eligible_count'])
+        # Both rows remain inside floor/ceil bounds, but the wrong NFT gets the first indivisible ETH unit.
+        row(0, 1, 1)
+        row(1, 1, 4)
+        with self.assertRaisesRegex(ManagementBlocked, 'LP shares'):
+            self.observe('distribute_principal', {'nft_ids':ids})
 
     def test_allocation_rejects_duplicate_id_or_preallocated_ordinal(self):
         self.terminal(2)

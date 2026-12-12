@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "review_date_paris": "2026-12-13",
+  "base_commit": "1d70314b08e15e75588b57ee2ffb84964b4d5785",
+  "build": "fixed-artwork-20261212",
+  "capsule_manifest_sha256": "ab1bcdcf3bb1b1effb1967e6d3e53a2bf4271f70d8b76b25d99951ffda91b5d0",
+  "review_catalogue_sha256": "52fb5c22e7a1b5347c9b5ad6faf3659974f66e0fcb8be60823aba8beb019428f",
+  "sha256": {
+    "frontend_api/collection.py": "3e2be75bc0942e9b0b9af47efe811b7e4a0ceebef492df8b26ad271781eab51e",
+    "frontend_api/principal_return.py": "458b423a612d8ae07a9d7d3e3f61f8a9418b3dc342a679324dda474094797a89",
+    "frontend_api/service.py": "1b169166ebc275d70d5ef300379674aee9f1969f34ae91226e4343d24a1ad32c",
+    "keeper/compound_policy.py": "2f50eda0c433747eea616012bdb9ec3a9fc999bbab1bcec34168318dca612308",
+    "keeper/health.py": "319934a28a7cb63bd7c1c69c575d3e921014972aee3007ce75c22fe085aeedfd",
+    "keeper/monitor.py": "1b59e4981a6ab1816792cfb95934e6ea098b0200b866defd7d3eed8ffa0eae5b",
+    "keeper/operation_review.py": "66dfcbd9a8a14d28405b49288b090834649b8a3294e821b43b61da4eac74a8c3",
+    "keeper/rebalance_confirmation.py": "20c16651c14065c5676ef308d59c3c7bdaeb9ad0ef350dfba9c55db2ea1bbad0",
+    "keeper/recovery_bundle.py": "75fce8fb369d5f00717e0c098b8bc60302aedc3986fcce5e887811fdab343d3e",
+    "scripts/observe-fixed-artwork-mint.py": "4e68d937cf23a66735d92920046fb8b504a1ad526e5c621779b128742935d1a5",
+    "scripts/generate-v12-calls.py": "5ccdc0c84444e9f3261f137cf9d94072a53629fdae09cd23ce34efe34588b19b",
+    "tests_python/export_source9_website_fixtures.py": "49c1abd29fab5471d6eec63e0d31c69a015dfb0dfd4b2399bc4b2de99e9c93ce",
+    "tests_python/export_v10_website_fixtures.py": "36f9092221986b4150a91e05fe42787b00e8dddba191002a652e0d18b155333a",
+    "tests_python/test_fixed_mint_observation.py": "32344d6d3329bf084b0d5610f7d2efa255fc0c70af3f30f691c809da672042f5",
+    "tests_python/test_inventory_custody.py": "6fab2f888b3915bd274707acae48ff4ab8cbb6d814215923f6debdc56d685a7e",
+    "tests_python/test_management_exit.py": "28a2958116c2c00f18388e2ca66ed5c11d3019efa783011ab156ce54f76a3d83",
+    "tests_python/test_management_review.py": "9ae196490154fe681ea9b9b5abd10bb5617cc98e24cff7cf6e4ac508193bffea",
+    "tests_python/test_v12_operator_records.py": "600a51d8d6a731be59fe7d47d88d0cb37b4768e9f9515c7d20e5b91c377be375",
+    "tests_python/test_keeper_v12_review.py": "fab9ec6e73bf9abcdd73a9b94d64eef42f1242b80a3ec694e9681427e45705d6",
+    "zzz_ops/management_exit.py": "19ca09092f7e12380780f4e193a4ac68b38c9a497dc9d937b7bf6432f8f3ff85",
+    "zzz_ops/management_review.py": "b7893f1c826f85281babb0016d4ce8b6380430ee2c196958dba6e1bfd74db50e",
+    "zzz_ops/operator_review.py": "325cabdb233249cb5138f83bcf675a92f5e736b506fa951756fa2b6db0face12",
+    "zzz_ops/protocol_policy.py": "754989af3acefffe289d1be1fa5002117f1ff8a0ed4ed9f587b0ab224eba8f17",
+    "docs/V12_CALLS.md": "9f392ab7567cd6ed44f055254ab3797e66492a6e11bf494d382e9eff194902aa",
+    "evidence/v12-operations-20261213/RPC.json": "b379a38ee8e90f3d4e56a2c5f44cc76b74521c2296790a108d8210fe32313c77",
+    "evidence/v12-operations-20261213/PINAX.json": "0cb15fc5389878b9a773e0566a9e82d8c38efeb73257fab2f50c06705e32dcea",
+    "evidence/v12-operations-20261213/DEPENDENCIES.json": "5fd50e00e73361bc893f01aa88d26998eb72ac7dc29a86c6524fb2c59c437b72",
+    "evidence/v12-operations-20261213/INVENTORY.json": "1e58152d38ce2f944c0aae516788ca546b18108dca28659f957186328db12634"
+  },
+  "static_calls": {
+    "method": "Pinned assembled ABI, AST and reviewed access templates. No execution of the complete call sheet.",
+    "contracts": 40,
+    "functions": 948,
+    "constructors": 40,
+    "receive": 13,
+    "roles": {
+      "B": 10,
+      "C": 4,
+      "D": 40,
+      "G": 71,
+      "H": 12,
+      "K": 7,
+      "M": 158,
+      "N": 2,
+      "P": 18,
+      "R": 679
+    },
+    "management_layouts": 80
+  },
+  "checks": [
+    "python scripts/generate-v12-calls.py --source-capsule CAPSULE --check docs/V12_CALLS.md",
+    "python scripts/check-fixed-artwork-workload.py --source-capsule CAPSULE --check evidence/v12-operations-20261213/INVENTORY.json",
+    "python scripts/sync-project-todo.py --check"
+  ],
+  "focused_tests": {
+    "result": "PASS across affected waves, 41 distinct method names. Earlier passes reused for unchanged behavior. No single full-suite run.",
+    "invocation": "python -B -m unittest -v <listed affected methods>",
+    "methods": {
+      "operator": [
+        "tests_python.test_v12_operator_records.V12OperatorRecords.test_all_management_argument_layouts_and_order",
+        "tests_python.test_v12_operator_records.V12OperatorRecords.test_domain_and_scope_do_not_cross",
+        "tests_python.test_v12_operator_records.V12OperatorRecords.test_wrong_chain_role_and_tuple_refused",
+        "tests_python.test_v12_operator_records.V12OperatorRecords.test_capsule_change_refused_even_after_catalog_load",
+        "tests_python.test_operator_review.OperatorReviewTests.test_canonical_hash_and_self_reference_preserve_exact_tuple_order",
+        "tests_python.test_operator_review.OperatorReviewTests.test_hashless_pause_is_only_an_offline_audit_record"
+      ],
+      "observer": [
+        "tests_python.test_fixed_mint_observation.V12Observation.test_graph_abi_and_independent_module_set",
+        "tests_python.test_fixed_mint_observation.V12Observation.test_graph_only_links_companion_without_admission",
+        "tests_python.test_fixed_mint_observation.V12Observation.test_graph_refuses_confused_roles_stale_pins_and_downgrade",
+        "tests_python.test_fixed_mint_observation.V12Observation.test_graph_rejects_bad_module_link_child_or_grant",
+        "tests_python.test_fixed_mint_observation.V12Observation.test_sale_only_still_refuses_known_role_collisions",
+        "tests_python.test_fixed_mint_observation.V12Observation.test_exact_pins_sale_and_royalty_deadline_without_approval",
+        "tests_python.test_fixed_mint_observation.V12Observation.test_policy2_refuses_child_and_external_payment_collisions",
+        "tests_python.test_fixed_mint_observation.V12Observation.test_policy2_snapshot_matches_at_one_anchor_without_live_admission"
+      ],
+      "keeper": [
+        "tests_python.test_keeper_v12_review.FixedArtworkKeeperReview.test_pinned_policy_and_adjustment_status_without_writes",
+        "tests_python.test_keeper_v12_review.FixedArtworkKeeperReview.test_foreign_code_controller_policy_art_and_schema_fail_closed",
+        "tests_python.test_keeper_v12_review.FixedArtworkKeeperReview.test_policy2_is_explicit_and_maintenance_only",
+        "tests_python.test_keeper_v12_review.FixedArtworkKeeperReview.test_explicit_addresses_cannot_be_shadowed_by_contract_aliases",
+        "tests_python.test_keeper_v12_review.FixedArtworkKeeperReview.test_empty_bucket_cannot_hide_unbound_vault_or_fees",
+        "tests_python.test_keeper_v12_review.FixedArtworkKeeperReview.test_legacy_journal_and_service_cannot_be_adopted",
+        "tests_python.test_keeper_v12_review.FixedArtworkKeeperReview.test_review_journal_size_and_duplicate_fields_refused",
+        "tests_python.test_keeper_v12_review.FixedArtworkKeeperReview.test_backup_cannot_downgrade_either_fixed_artwork_marker",
+        "tests_python.test_keeper_operation_review.KeeperOperationReviewTests.test_missing_journal_is_unavailable_and_never_created",
+        "tests_python.test_keeper_operation_review.KeeperOperationReviewTests.test_valid_empty_journal_records_worker_defaults_without_inventing_receipt",
+        "tests_python.test_keeper_operation_review.KeeperOperationReviewTests.test_changed_journal_or_canonical_anchor_invalidates_whole_report"
+      ],
+      "management": [
+        "tests_python.test_management_exit.ManagementExitTests.test_distribution_rejects_misattribution_even_with_matching_totals_and_claimable",
+        "tests_python.test_management_exit.ManagementExitTests.test_distribution_reconciles_paid_rows_against_removed_principal",
+        "tests_python.test_management_exit.ManagementExitTests.test_distribution_rounding_does_not_depend_on_selected_order",
+        "tests_python.test_management_exit.ManagementExitTests.test_preview_uses_cumulative_floors_across_calls_and_dormant_rows",
+        "tests_python.test_management_exit.ManagementExitTests.test_allocation_binds_exact_mint_order_and_includes_dormant_ordinal",
+        "tests_python.test_management_exit.ManagementExitTests.test_distribution_same_owner_multiple_nfts_preserves_zero_and_paid_classification",
+        "tests_python.test_management_exit.ManagementExitTests.test_interleaved_two_bucket_preview_to_distribution_and_partial_selection",
+        "tests_python.test_management_review.ManagementReviewTests.test_same_block_same_gas_cannot_report_conflicting_paid_counts",
+        "tests_python.test_management_review.ManagementReviewTests.test_distribution_full_budget_fee_and_funding_not_cheap_estimate_cost",
+        "tests_python.test_management_review.ManagementReviewTests.test_distribution_uses_full_explicit_budget_despite_cheap_prefix_estimate",
+        "tests_python.test_management_review.ManagementReviewTests.test_partial_count_is_not_a_paid_prefix_and_zero_or_malformed_counts_refuse",
+        "tests_python.test_management_review.ManagementReviewTests.test_allocation_cursor_and_distribution_owner_drift_require_new_review"
+      ],
+      "api": [
+        "tests_python.test_inventory_custody.ExactPrincipalProjectionTests.test_matched_claimable_and_totals_cannot_hide_swapped_rounding_unit",
+        "tests_python.test_inventory_custody.ExactPrincipalProjectionTests.test_exit_shares_and_closed_settlement_are_checked_again_per_request",
+        "tests_python.test_inventory_custody.ExactPrincipalProjectionTests.test_allocation_in_progress_skips_unassigned_and_preserves_partial_cursor",
+        "tests_python.test_inventory_custody.ExactPrincipalProjectionTests.test_collection_replays_funded_mint_order_when_first_nft_is_dormant"
+      ]
+    }
+  },
+  "other_checks": [
+    "18 combinations of target/controller/governance against SeaDrop and five native dependencies rejected in the final V12 offline profile.",
+    "6048 valid partial distribution combinations, 27 share triples x 4 asset pairs x 8 paid masks x 7 reversed nonempty subsets. Finite arithmetic check.",
+    "Source9 and V10 fixture exporters, detail_case principal_allocated, principal_ready and principal_paid retained raw [123,456]."
+  ],
+  "negative_history": [
+    "Known payment and dependency substitutions accepted by the earlier sale-only observer.",
+    "Keeper review alias shadowing and incomplete binding in empty-bucket scope. Corrected the no-op pin mutation in the test.",
+    "Per-NFT payout mismatch despite agreeing secondary values and aggregate totals.",
+    "RPC historical getter -32000 and trace -32601 on network endpoint."
+  ],
+  "public_read_scope": "Chain 4663 block 136674072. StateView getter, links, SeaDrop runtime and sampled history only. No signed request or provider capacity proof.",
+  "limits": [
+    "Synthetic V12 RPC fixtures and local source checks. No deployed V12 graph, provider workload, complete grant history or live keeper proof.",
+    "Partial middle ordinals can only prove a rounding bound without preceding shares. Preserve actual receipts and reconcile exact rows.",
+    "New source-bound checkpoint, keeper and recovery releases and independent acceptance required. Existing journals and deployments unchanged."
+  ],
+  "signing": false,
+  "deployment": false,
+  "sealing": false,
+  "production_approved": false
+}

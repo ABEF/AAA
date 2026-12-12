@@ -147,6 +147,14 @@ def signer_environment(rpc_url: str | None = None) -> dict[str,str]:
     return environment
 
 class Keeper:
+    # Only the read-only diagnostics subclass implements a V12 profile.
+    # Daemon operation and journal adoption require separate qualification.
+    def _fixed_artwork_review(self):
+        return False
+
+    def _load_state(self,default):
+        return read_json(self.path, default)
+
     def __init__(self, config: dict[str,Any], *, live: bool = False, rpc: Rpc | None = None):
         self.config, self.live = config, live
         # A heartbeat must identify the actual loaded configuration, not just a
@@ -180,7 +188,11 @@ class Keeper:
         if type(self.custody_version) is not int or self.custody_version not in allowed_custody:
             raise ValueError('Unsupported explicit custody authorization profile')
         self.protocol_policy_version=config.get('protocol_policy_version',0)
-        if type(self.protocol_policy_version) is not int or self.protocol_policy_version!=(1 if self.accounting_version in (6,7) else 0):
+        fixed_review = self._fixed_artwork_review()
+        if not fixed_review and (config.get('mint_artwork_profile') == 3 or config.get('canonical_schema') == 12):
+            raise ValueError('V12 requires separate read-only review')
+        expected = 2 if fixed_review else 1 if self.accounting_version in (6,7) else 0
+        if type(self.protocol_policy_version) is not int or self.protocol_policy_version!=expected:
             raise ValueError('Accounting6/7 keeper requires explicit protocol-policy1')
         self.fee_intake_version = config.get('fee_intake_version',0)
         if type(self.fee_intake_version) is not int or self.fee_intake_version not in (0,1) or \
@@ -278,7 +290,7 @@ class Keeper:
         if len(set(paths)) != len(paths): raise ValueError('State, health and lock paths must be distinct')
         if live and not self.path.is_file():
             raise ValueError('Live state is missing; restore a verified backup or initialize an unused keeper')
-        self.state = read_json(self.path,{'chain_id':self.chain,'sender':self.sender,'contracts':self.contracts,'accounting_model':ACCOUNTING_MODEL,'accounting_version':self.accounting_version,'fee_intake_version':self.fee_intake_version,
+        self.state = self._load_state({'chain_id':self.chain,'sender':self.sender,'contracts':self.contracts,'accounting_model':ACCOUNTING_MODEL,'accounting_version':self.accounting_version,'fee_intake_version':self.fee_intake_version,
             'bucket_cursor':0,'last':{},'spent':{},'pending':None,'next_nonce':None,'receipt_anchor':None,
             **({'execution_price_version':1} if self.execution_price_version else {})})
         if not isinstance(self.state,dict): raise ValueError('Malformed persistent state')
@@ -794,6 +806,7 @@ class Keeper:
                 return decode_words(self.rpc.call('eth_call',[{'to':target,'data':calldata(signature,*args)},block]))
             profile={'accounting_version':self.accounting_version} if self.accounting_version in (5,6,7) else {}
             if self.execution_price_version:profile['execution_price_version']=1
+            if self.protocol_policy_version==2:profile['protocol_policy_version']=2
             proof=observe(read,lambda target:self.rpc.call('eth_getCode',[target,block]),
                 contracts=self.contracts,code_hashes=self.config.get('code_hashes',{}),bucket=bucket,**profile)
             if proof['last_rebalance']>stamp:raise ValueError('Compound position checkpoint is in the future')

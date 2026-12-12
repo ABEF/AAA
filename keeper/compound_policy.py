@@ -20,7 +20,7 @@ def classify_range(*, lower, upper, tick, range_update_pending):
             'scope': 'keeper_policy_not_contract_eligibility'}
 
 
-def observe(read, code, *, contracts, code_hashes, bucket, accounting_version=4, physical_only=False,execution_price_version=0,code_digest=None):
+def observe(read, code, *, contracts, code_hashes, bucket, accounting_version=4, physical_only=False,execution_price_version=0,code_digest=None,protocol_policy_version=1):
     """Caller pins every read/code callback to one canonical block hash.
 
     No scheduling, journal, nonce, reset or confirmation observation is mutated.
@@ -34,6 +34,9 @@ def observe(read, code, *, contracts, code_hashes, bucket, accounting_version=4,
     from zzz_ops.execution_price import version
     execution_price_version=version(execution_price_version)
     if execution_price_version and accounting_version!=7:raise ValueError('Execution-price physical profile requires accounting7')
+    if (type(protocol_policy_version) is not int or protocol_policy_version not in (1,2)
+            or protocol_policy_version==2 and (accounting_version!=7 or not execution_price_version or physical_only)):
+        raise ValueError('Unsupported compound maintenance policy profile')
     routing=3 if execution_price_version else 2
     if type(physical_only) is not bool or physical_only and accounting_version not in (5,6,7):
         raise ValueError('Physical-only inventory requires explicit accounting5')
@@ -139,7 +142,7 @@ def observe(read, code, *, contracts, code_hashes, bucket, accounting_version=4,
         if accounting_version in (6,7):
             from zzz_ops.protocol_policy import observe as observe_policy
             result['maintenance_policy']=observe_policy(read,policy=targets['protocol_policy'],
-                access=targets['access'],domain='maintenance')
+                access=targets['access'],domain='maintenance',expected_version=protocol_policy_version)
     if portfolio:
         secondary=number('liquidity','secondaryId(uint256)',lp)
         count=number('liquidity','activeSecondaryCount()')

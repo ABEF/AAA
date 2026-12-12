@@ -54,6 +54,21 @@ canonical state. Even a match leaves event provenance, routes, full inventory,
 service adoption and release approval open. The earlier rehearsal covers only
 the original sale scope. Keep zero-deadline observations interim.
 
+### Companion binding check
+
+Run [schema 3](OPERATOR_MANUAL.md#check-v12-contract-links) separately with
+the complete schema 2 input nested unchanged. The shared observer rejects known
+payment, contract and authority collisions even for a sale-only read. The
+binding pass covers 39 instances, five network dependencies, SeaDrop and an
+optional sequencer. It compares all 16 bootstrap modules, canonical domain
+links, known grants, reciprocal dependencies and both royalty payload parts.
+No budget is shared or increased. The example uses 193 getters and 45 or 46
+runtime checks plus up to eight anchor calls, within 256 calls, 512 HTTP
+requests and 60 seconds per pass. Match both outputs at one hash before
+reviewing any seal proposal. Neither report proves the absence of additional
+grants. Reconcile authoritative events from construction through the anchor,
+pending changes, sale evidence, market settings and every role independently.
+
 ## Earlier mint2 inventory and tool scope
 
 The [20November market capture](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/market-route-qualification-20261120/REVIEW.md) is diagnostic,

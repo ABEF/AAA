@@ -1,5 +1,18 @@
 # Robinhood gas and RPC qualification
 
+## V12 provider screen
+
+At block 136674072, the [network RPC](../evidence/v12-operations-20261213/RPC.json)
+and [Pinax](../evidence/v12-operations-20261213/PINAX.json) agreed on a 27,820
+gas estimate for the specified StateView liquidity getter. Pinax traced 27,475
+gas and returned [older state](../evidence/v12-operations-20261213/DEPENDENCIES.json)
+94,614 seconds earlier. The network endpoint returned -32601 for tracing and
+-32000 for the earlier state request. Treat these as individual observations.
+Before admission, verify complete log coverage and failover at the same hash,
+run exact PoPL calls on the selected graph and reconcile execution and posting
+fees, outer wallet costs, padding and fee ceilings. A StateView getter gives
+no PoPL gas budget or fee quote.
+
 The source-current bitmap/payload7 Q03 real-Access/Registry graph now passes four
 NEW cold ETH/ZZZ opening/growth profiles at1,000 minted NFTs/64 ERC20 royalty
 currencies plus ETH/two LPs. Worst estimate23,018,666 pads to27,622,400 with the

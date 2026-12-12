@@ -56,10 +56,6 @@ class ManagementReviewTests(unittest.TestCase):
         if action=='distribute_principal':
             # Snapshot remains the complete selected set; return count does not
             # identify which receiver succeeded. The helper never infers a prefix.
-            h.put('principal_exit','principalOf(uint256)',[10,20,1,0],h.ids[0])
-            h.put('principal_exit','principalOf(uint256)',[30,40,1,0],h.ids[1])
-            h.put('principal_exit','claimablePrincipal(uint256)',[10,20],h.ids[0])
-            h.put('principal_exit','claimablePrincipal(uint256)',[30,40],h.ids[1])
             self.rpc.output=words(2)
 
     def test_all_seven_actions_use_real_catalog_exact_two_snapshot_pipeline(self):
@@ -127,6 +123,15 @@ class ManagementReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ManagementBlocked,'Network fees'):self.prepare()
         self.policy['fee_policy']['max_network_fee_wei']='10000000';self.rpc.balance=300000
         with self.assertRaisesRegex(ManagementBlocked,'full reviewed gas'):self.prepare()
+
+    def test_same_block_same_gas_cannot_report_conflicting_paid_counts(self):
+        self.use_exit('distribute_principal')
+        self.rpc.after_estimate=lambda:setattr(self.rpc,'output',words(1))
+        with self.assertRaises(ManagementBlocked) as caught:self.prepare()
+        self.assertEqual('simulation_output_changed',caught.exception.code)
+        self.assertEqual('initial_simulation',caught.exception.management_stage)
+        self.assertEqual(2,len(self.rpc.simulations))
+        self.assertEqual(self.rpc.simulations[0],self.rpc.simulations[1])
 
     def test_partial_count_is_not_a_paid_prefix_and_zero_or_malformed_counts_refuse(self):
         self.use_exit('distribute_principal');self.rpc.output=words(1)

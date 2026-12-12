@@ -45,6 +45,30 @@ changes the following scopes without closing their external dependencies.
   cutover. Neither path reopens minting. V12 uses full LP node records.
   Maximum gas, operational downtime and escrow compatibility remain unverified.
 
+## Operator and keeper follow-through
+
+[Evidence and limits](../reports/CURRENT_REVIEW.md#v12-operator-and-keeper-review)
+update the existing findings. No release gate closes solely from these checks.
+
+- **Q04 / P11 / P22.** Corrected known role and external dependency collisions.
+  New [call layouts](V12_CALLS.md) and binding checks support unsigned review.
+  Positive known grants cannot exclude an unlisted holder of authority. Require
+  complete grant, revoke, transfer and configuration history, current role checks
+  and live outer-wallet simulation.
+- **Q06 / Q07 / P20–21.** The V12 diagnostic reader checks fixed assignment,
+  canonical identity, module addresses and pins. It cannot adopt a writer or
+  prove timing without a journal. Resolve matched signer-independent recovery,
+  health checks and explicit V12 operating admission before launch.
+- **CWR / P12 / P17.** Fixed previews that could agree on incorrect individual
+  amounts despite balanced totals. Check exact cumulative floors against the
+  full prefix for disputed rounding. Partial pages alone cannot establish
+  every remainder. Rebuild source-bound checkpoints and verify the actual V12
+  consumer before adoption.
+- **Q01 / Q02 / Q05.** The [provider sample](ROBINHOOD_GAS.md#v12-provider-screen)
+  advances getter tracing and history only. Zero active test liquidity, no
+  final pool, no independent qualified price pair and no supported Merkle
+  checkout keep market and sale admission open.
+
 ## V12 decision update
 
 See the [current review by package](../reports/CURRENT_REVIEW.md#v12-package-review)

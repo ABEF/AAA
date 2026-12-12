@@ -161,6 +161,13 @@ Skipped/not-due harvests add no such head read. A further delay before inclusion
 can still expire the call; recover pending work, never automatically resend it.
 See the [harvesting audit](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/harvesting-audit-20261106/REVIEW.md).
 
+## V12 read-only exception
+
+For mint3 and Policy2 follow [the separate V12 instructions](OPERATOR_MANUAL.md#inspect-v12-keeper-decisions).
+This path requires a new unused state path and refuses simulation. A missing
+journal prevents a local timing decision. The journal and simulation examples
+below apply only to matching earlier operating releases.
+
 ## Read-only operation review
 
 Use the actual reviewed keeper configuration and one to four explicit bucket IDs:

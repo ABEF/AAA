@@ -1,4 +1,4 @@
-"""Explicit Policy1 reads at a caller-pinned block; no RPC, signing or defaults.
+"""Explicit Policy1 and opt-in Policy2 maintenance reads at a caller-pinned block; no RPC, signing or defaults.
 
 Each scoped fingerprint is independently recomputed. A cosmetic or mint revision
 does not invalidate an unrelated LP observation or contribution quote.
@@ -18,9 +18,13 @@ VRF_FIELDS=('coordinator','expected_code_hash','key_hash','subscription_id','req
 VRF_WIDTHS=(160,256,256,256,16,32,1,64,1,256)
 
 
-def observe(read, *, policy, access, domain, code=None, expected_code_hash=None):
+def observe(read, *, policy, access, domain, code=None, expected_code_hash=None, expected_version=1):
     """read(target, signature, *args, count=N) must pin one canonical snapshot."""
     target, controller = address(policy), address(access)
+    # The V12 maintenance tuple and scoped fingerprint are unchanged.
+    # Other domains, especially the retired VRF getters, have separate readers.
+    if type(expected_version) is not int or expected_version not in (1,2) or (expected_version==2 and domain!='maintenance'):
+        raise ValueError('Unsupported protocol-policy version or scope')
     if domain not in DOMAINS: raise ValueError('Unsupported protocol-policy domain')
     def words(method, count=1):
         result=read(target,method,count=count)
@@ -33,7 +37,7 @@ def observe(read, *, policy, access, domain, code=None, expected_code_hash=None)
                 not isinstance(expected_code_hash,str) or not re.fullmatch(r'0x[0-9a-fA-F]{64}',expected_code_hash) or
                 '0x'+keccak256(bytes.fromhex(raw[2:])).hex()!=expected_code_hash.lower()):
             raise ValueError('Protocol-policy runtime differs')
-    if int(words('PROTOCOL_POLICY_VERSION()')[0],16)!=1 or int(words('access()')[0],16)!=int(controller,16):
+    if int(words('PROTOCOL_POLICY_VERSION()')[0],16)!=expected_version or int(words('access()')[0],16)!=int(controller,16):
         raise ValueError('Protocol-policy identity differs')
     binding=read(controller,'protocolPolicy()',count=1)
     if binding!=[f'{int(target,16):064x}']:
@@ -55,7 +59,7 @@ def observe(read, *, policy, access, domain, code=None, expected_code_hash=None)
     actual='0x'+words(fingerprint)[0]
     expected='0x'+keccak256(bytes.fromhex(f'{int(target,16):064x}'+''.join(raw))).hex()
     if actual!=expected: raise ValueError('Protocol-policy scoped fingerprint differs')
-    return {'version':1,'domain':domain,'policy':target,'fingerprint':actual,**result}
+    return {'version':expected_version,'domain':domain,'policy':target,'fingerprint':actual,**result}
 
 
 def observe_mint(read, *, policy, access):

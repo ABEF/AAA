@@ -1,5 +1,57 @@
 # Current project review
 
+## V12 operator and keeper review
+
+**13 December 2026 · NOT APPROVED.** Follow-through from
+[1d70314b](https://github.com/ABEF/AAA/tree/1d70314b08e15e75588b57ee2ffb84964b4d5785).
+[Scope and focused checks](../evidence/v12-operations-20261213/INDEX.json) ·
+[workload inventory](../evidence/v12-operations-20261213/INVENTORY.json) ·
+[remaining decisions](../docs/AUDIT_FINDINGS.md#operator-and-keeper-follow-through).
+
+| Package | Source improvement and evidence | What it cannot establish |
+| --- | --- | --- |
+| P11 | The [V12 call sheet](../docs/V12_CALLS.md) joins 948 functions, 40 constructors and 13 receivers to the actual capsule ABI, compiler declarations, selector or entry kind, ordered inputs, outputs, value, caller and example. Checked the seven keeper modifiers and the reviewed inline and delegated management exceptions. New offline review provenance covers 80 management and bootstrap layouts. SeaDrop configuration keeps its own sale commitment. | No blanket execution proof. A typed record can still contain stale ticks, an unauthorized sender or unsafe amounts. Require actual authority, live simulation and receipt review. |
+| P12 / P17 | A 25% share could be shown the full bucket when a second view repeated the same wrong amounts. Added independent per-asset cumulative allocation, coverage, paid, backing and repeat-simulation checks. A same-anchor API settlement read per funded allocated bucket checks custody and allocation, bounded to four per request. | An isolated middle ordinal can be within one unit of its ideal share. Exact attribution requires the prefix or full assigned cohort. A count alone cannot identify paid NFTs. No change to contracts, ownership or economic rights. |
+| P20 / P21 | [Read-only V12 keeper review](../docs/OPERATOR_MANUAL.md#inspect-v12-keeper-decisions) verifies reciprocal pins even for empty buckets. Corrected address alias confusion and rejection of incompatible markers. Legacy journal diagnostics now parse bounded stable bytes, rejecting duplicates and ambiguous input. | V12 has no approved journal, simulation, live scheduling, recovery or health release. Old releases retain their matching evidence and pending debt. No service adoption. |
+| P22 | Earlier sale checks admitted known collisions involving renderer and fee recipient, Vault and manager, bootstrap and ZZZ, or governance and Permit2. Now refused. [Binding review](../docs/PRODUCTION_PREFLIGHT.md#companion-binding-check) links 39 instances, all 16 bootstrap modules, six canonical domains, reciprocal references, known grants, network dependencies and both payload pieces. | Synthetic RPC with V12 ABI and payload. The separate schema 3 pass does not verify sale state, unknown grants or a full deployment. Require both plans at one anchor, complete event history and deployment-specific readback. |
+
+**Verification.** 41 distinct focused Python methods across the affected waves
+(6 review, 8 observer, 11 keeper, 12 management, 4 API). Additional finite
+checks covered 18 known-address substitutions, 6,048 valid payout combinations
+and six historical fixture projections. Corrected a test mutation which had
+left its pin unchanged. Preserved negative findings before correction. The
+[previous package evidence](../evidence/v12-audit-20261213/INDEX.json) retains
+its original scope. Only the Python file count, definition count and digest
+changed in the workload inventory. The API source change requires a fresh
+reviewed checkpoint and compatible catalogue before hosting. Changed keeper
+hashes require matching writer, health and recovery release review. No old
+package, journal or snapshot was relabeled. No unchanged suite, public
+transaction, deployment, sealing or service change.
+
+**P03–05 and P14.** At chain 4663 block 136674072, the
+[Robinhood RPC](../evidence/v12-operations-20261213/RPC.json) and
+[Pinax](../evidence/v12-operations-20261213/PINAX.json) matched the block hash,
+slot, manager, 18 ZZZ decimals and zero *active* liquidity for the test pool.
+This does not determine out-of-range deposits. [Dependency reads](../evidence/v12-operations-20261213/DEPENDENCIES.json)
+confirm the Position Manager links to PoolManager and Permit2. Pinax returned
+a getter trace and a historical read 94,614 seconds earlier. The network RPC
+refused tracing and the 100,000-block-old state read. See [fee limits](../docs/ROBINHOOD_GAS.md#v12-provider-screen).
+No production venue was selected, and independent feeds, executable depth,
+actual V12 fees and sustained provider history remain open.
+
+The official endpoint matched the pinned 21,081-byte SeaDrop runtime. Pinax
+confirmed its size. [Studio's standard stages](https://docs.opensea.io/reference/save_drop_edits)
+still reject Merkle presales. Runtime presence cannot prove publication or
+checkout. Keep the existing TEAM and ALLOWLIST terms and PUBLIC rollover
+rules until [platform evidence](../docs/OPENSEA_MINT.md) resolves P14.
+No platform edit, sale or wallet operation was attempted.
+
+**Next independent work.** Prepare the matching V12 backend and management
+projection against a fresh source-bound fixture. Verify correct and rejected
+profiles, mixed heads, the terminal payout view, complete history and unsigned
+preparation. Keep public signing disabled. Then reconcile authority events
+through the intended pre-seal anchor before relying on any positive role reads.
+
 ## V12 package review
 
 **13 December 2026 · NOT APPROVED.** Reviewed the fixed-artwork V12 candidate

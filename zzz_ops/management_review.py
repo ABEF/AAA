@@ -97,7 +97,7 @@ def simulate(p,header,block,tx,fee,*,confirmed,execution_gas=None,maximum_paid=N
     if block_limit>=1<<64:raise ManagementBlocked('invalid_block_gas','The confirmed block gas limit is invalid.')
     cap=min(integer(fee['max_gas_limit'],positive=True),block_limit)
     probe={**tx,'gas':hex(cap)}
-    probed=p.rpc.call('eth_call',[probe,block]);_returned(probed,maximum_paid)
+    probed=_returned(p.rpc.call('eth_call',[probe,block]),maximum_paid)
     estimate=rpc_quantity(p.rpc.call('eth_estimateGas',[probe,block]),'management estimated gas',minimum=21000)
     padded=(estimate*125+99)//100
     if padded>cap:
@@ -117,7 +117,9 @@ def simulate(p,header,block,tx,fee,*,confirmed,execution_gas=None,maximum_paid=N
         raise ManagementBlocked('insufficient_governance_gas','Governance lacks native currency for the full reviewed gas budget.')
     exact=p.rpc.call('eth_call',[{**tx,'gas':hex(limit)},block])
     result=_returned(exact,maximum_paid)
-    if maximum_paid is None and exact!=probed:
+    # A different gas budget can legitimately change a gasleft()-bounded
+    # distribution count. Identical calls at one anchor must always agree.
+    if (maximum_paid is None or limit==cap) and result!=probed:
         raise ManagementBlocked('simulation_output_changed','Exact-gas simulation differs from the full probe.')
     return {'state':'complete_at_confirmed_snapshot' if confirmed else 'complete_at_canonical_tip',
         'finality':'confirmation_depth_only' if confirmed else 'latest_canonical_only_not_confirmed',

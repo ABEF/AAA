@@ -107,6 +107,7 @@ Custody, ownership and reward accounting.
   - Fresh custody5 disables/rejects keeper principal_distribution; earlier optional custody4 keeper distribution is historical only. Authenticate exact current graph/runtime/version, explicit API/keeper/lineage and separate principal/history/metadata; do not count payouts as earned fees.
   - Same-pair movement/parking is pre-exit only; current canonical replacement is permanently blocked after exit starts. Preserve old codecs/journals and qualify final-source residual/terminal interaction, actual services, maximum gas and independent approval.
   - For Ready, a paid allocation requires ETH or ZZZ originally positive. Keep single-leg and zero-unpaid cases distinct. Reconcile every ID after low-gas batch stops, even without a deferral event. The current owner can use fallback before any batch.
+  - Reconcile actual post-receipt per-ordinal ETH and ZZZ against the reviewed allocation and current owner. Cover interleaved buckets, partial batches, zero shares and interrupted distribution.
 
   </details>
 
@@ -368,7 +369,7 @@ Custody, ownership and reward accounting.
 
 <a id="task-callable-reference"></a>
 
-- [x] **[Explain callable contract reads and writes](profiles/fixed-artwork/FUNCTIONS.md)** - Implemented. The [V12 inventory](docs/WORKLOAD_COVERAGE.md#fixed-artwork-v12) reconciles 948 functions, 40 constructors and 13 receivers across 40 contracts. Apply the fixed-artwork selector and permission changes to the earlier 1,021-row reference. The earlier generated tables and zero-gap result apply to their original source only.
+- [x] **[Explain callable contract reads and writes](docs/V12_CALLS.md)** - Implemented. The complete [V12 call sheet](docs/V12_CALLS.md) maps 948 functions, 40 constructors and 13 receivers across 40 contracts to inputs, outputs, examples, permissions and capsule declarations. The earlier generated tables and zero-gap result apply to their original source only.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -376,6 +377,7 @@ Custody, ownership and reward accounting.
   - Cover the exact current public reads/writes, constructors/receivers, outputs, tuples, permissions, value/units, examples and irreversible/recovery boundaries with no annotation gap; bind generated references to current source/ABI.
   - Distinguish operator governance, current-owner claims, restricted keeper, constructor-fixed children and authenticated module/callback work; templates and read hashes are not execution permission.
   - Preserve exact historical counts/source profiles as provenance rather than current coverage; synchronize affected references/operator examples after real source changes without inventing qualification.
+  - Recheck the capsule-generated sheet and the 80 V12 record layouts. Keep the SeaDrop sale commitment separate from operator review hashes.
 
   </details>
 
@@ -514,7 +516,7 @@ The data and services behind the app.
 
 <a id="task-native-production-preflight"></a>
 
-- [ ] **[Qualify the accounting7 production inventory and preflight](docs/PRODUCTION_PREFLIGHT.md)** - In progress. [V12 sale and Policy2 readback](docs/OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings) has optional LP asset and converter checks. Only the original sale scope has isolated snapshots. Qualify real configured controls and the complete V12 graph, actual services, providers, markets and checkout before release.
+- [ ] **[Qualify the accounting7 production inventory and preflight](docs/PRODUCTION_PREFLIGHT.md)** - In progress. Compare [V12 sale and Policy2 readback](docs/OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings) to the [binding pass](docs/OPERATOR_MANUAL.md#check-v12-contract-links) at one anchor. Only the original sale scope has isolated deployment snapshots. Verify role history, actual authorities, dependencies, services, markets and checkout before release.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -526,12 +528,13 @@ The data and services behind the app.
   - Use the [assembled V12 pins](docs/DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate) with bitmap/payload7 and the reviewed contribution budget/full20%. Preserve legacy12M defaults, 24M maintenance and internal allowances. Size and source admission do not qualify constructors, markets, gas or actual fees.
   - Qualify independently established chain4663 genesis, real addresses/dependencies/authority wallets, archive/trace/provider capacities, complete transaction/day/native funding policies and matching consumer/host/writer-checker operation before named release approval.
   - Require independent intent and confirmed deployed reads for 19 pins, Policy2 domain revisions and configuration history, fixed LP assets, converter and authority links. A successful scoped check or an interim unset deadline cannot substitute for full admission.
+  - Require both schema 2 and 3 reports to agree on the anchor, policy plan and Merkle manifest. Reconcile all deployed links and grants including revocations and unknown historical grantees independently.
 
   </details>
 
 <a id="task-operation-review"></a>
 
-- [ ] **[Unify operation readiness and financial diagnostics](docs/KEEPER_COORDINATION.md#read-only-operation-review)** - In progress. Read-only keeper reports cover rebalance, compound and harvest. Direct-EOA unsigned tools prepare Active B/C/D plus park/resume/residual-only close and begin/close/allocate/distribute collective return, with exact snapshots, explicit floors and gas envelopes. Explicit schema2 Parked D and manual stage/cause/uncertain-output diagnostics are implemented; contract-wallet envelopes, universal diagnostics and actual provider/operator qualification remain open; no signing or execution approval.
+- [ ] **[Unify operation readiness and financial diagnostics](docs/KEEPER_COORDINATION.md#read-only-operation-review)** - In progress. V12 [read-only keeper diagnostics](docs/OPERATOR_MANUAL.md#inspect-v12-keeper-decisions) verify the fixed-artwork profile without a journal or simulation. Qualify a matching backend and management projection next. Earlier profiles retain their own scope. Read-only keeper reports cover rebalance, compound and harvest. Direct-EOA unsigned tools prepare Active B/C/D plus park/resume/residual-only close and begin/close/allocate/distribute collective return, with exact snapshots, explicit floors and gas envelopes. Explicit schema2 Parked D and manual stage/cause/uncertain-output diagnostics are implemented; contract-wallet envelopes, universal diagnostics and actual provider/operator qualification remain open; no signing or execution approval.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -543,6 +546,7 @@ The data and services behind the app.
   - Zero/malformed signer hashes preserve durable hashless intent; same-inode protected locks, profile2 diagnostic envelopes and tracked compound observations remain strict/read-only. Recover original transaction before retry; confirmed contract success and API catch-up are separate.
   - Missing maintenance idle policy blocks eligible principal simulation while independent harvest may remain valid. Preserve both-leg/price-outage availability with geometry_sources_independent:false; compound reserve release is not total LP deployed and reviewHash is provenance, not executed simulation.
   - Keep ordinary24M/full25% maintenance distinct from selected32M/full20% contribution and explicit paused emergency masks; current royalties need no converter. Universal diagnostics, full canonical cutover/all masks, actual contract-wallet/host/provider/market/maximal fees and independent approval remain open.
+  - Refuse a mismatched V12 schema, shadowed address, existing journal, unbound empty bucket or missing runtime proof. Missing local timing stays unavailable.
 
   </details>
 
@@ -676,6 +680,7 @@ The data and services behind the app.
   - Use confirmed/latest controls and exact simulations with frozen gas/fee/funding, cursor/owner revalidation and actual receipt reconciliation; ABI cannot pin later ownership/cursor. Refuse occupied/dangling output before input/RPC; preserve exclusive uncertain artifacts.
   - Contract-wallet envelopes, actual provider/fees/gas/host operation and independent acceptance remain separate; new preparers do not change underlying authority or existing journals/services.
   - Rebuild unsigned management reviews against the selected tool hashes. Refuse empty paid allocations independently of matching totals and reconcile all submitted IDs before a retry.
+  - Verify per-bucket cumulative floors in mint order, paid versus spent and pending versus backing. Rebuild on drift or conflicting identical simulations. Partial selections require full-prefix evidence for exact rounding disputes.
 
   </details>
 
@@ -734,6 +739,7 @@ What holders see and use.
   - CWR09 implemented through explicit fixed_block_nft_view_profile1: detail/history use the same captured number AND hash, legacy omitted profile remains. Nine NEW checks plus actual normal32NFT/eight-card36GET moving-head/indexer-lag-ahead proof complete84.262s; final age114.514s leaves5.486s under unchanged120. Keep exact accounting/full86400/canonical/depth/cancel checks; match NEW checkpoint/API/worker/proxy/consumer before separate adoption. This finite proof does not qualify sustained/provider/1000NFT operation.
   - CWR07 acceptance: qualify the genuine normal1000-NFT/66-descriptor wallet and eight cards within actual120s including final independent raw totals/canonical checks and full86400-second history. Retain every own monetary/identity/code/pin proof, 15-ID completed groups, source-bound reviewed catalogue/checkpoint, typed default-off admission/summary selectors, independent metric unavailability and unchanged request/cache/gas/memory/queue/signing limits. Keep original failures/source scopes; do not relabel old checkpoints or repeat passed construction/suites. Correctly bound wrapper gas and matching browser-prefix routing are required. Provider, lineage, residual, concurrency and site/service/checkpoint adoption remain separately qualified. Current finite outcomes: reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07.
   - Validate exit payment against original raw principal in the API and consumer, including one positive leg, zero unpaid and inconsistent paid-zero data. Qualify actual mint3/Policy2 consumers with matching checkpoints before adoption.
+  - Use canonical allocated-bucket checks and fresh checkpoint and runtime pins. Verify partial and complete cohort reads, full 86,400-second history and stable request limits with the V12 profile.
 
   </details>
 
@@ -892,6 +898,7 @@ Three required testing layers, with source-bound evidence.
   - Authenticate chain4663/recent canonical hashes/core code and actual provider transaction/block/numerical estimate/trace/archive behavior; a900-block public tier or accepted20M/24M field is not full historical state, withLog tracing or complete-operation/fee qualification.
   - Label local funding, controlled feeds/VRF/roles/depth, implicit deployment admission and old chain31337/source9-mint1 override graphs; prepare fresh launch-state provenance after actual markets/provider capacity qualify, without relabelling clocks or repeating unchanged financial setup.
   - Preserve original failed/interrupted/skipped fixture and provider records and protected dirty legacy runner. Multiple-venue/max-state/independent pricing/real wallet/keeper/sustained operation and independent approval remain open.
+  - Requalify the selected pool and provider under actual V12 workloads. [Two-provider getter checks](docs/ROBINHOOD_GAS.md#v12-provider-screen) do not cover execution and posting fees, failover or complete event history.
 
   </details>
 
@@ -1076,6 +1083,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
   - Optional royalty balance faults defer only that currency's new eligibility; preserve old receipt/checkpoint/cohort/backing and healthy currency/LP rights, with no required royalty swap/wrapper/price feed. Unreadable exact backing may still block canonical handoff.
   - Require independent source/round/decimal/confidence/age/depth and complete actual fee/collection/conversion evidence under default1% LP loss(max10%) and separate gas/caller/venue minima. Consistent fabricated RPC data or correlated sources remain external risks, not single-source fallback permission.
   - Reconcile every liability to actual received funds, preserve quarantine/prefund/unallocated/late-receipt distinctions and retained source-inspection limits; full transfer/periphery/updater/fault/recovery and independent qualification remain open.
+  - Match the V12 links and payload parts against the reviewed artifact and the deployed runtime. Independently confirm control history, upstream upgrade permissions and price-source independence.
 
   </details>
 
@@ -1211,6 +1219,7 @@ Decisions and rehearsals before real funds.
   - Compact logs preserve every event/field/order/flush;32-ID previews retain full counts/completeness/full sorted-list digest and the entire journal. Enforce exact64KiB selection/1MiB export/10,000-entry serial desktop archive bounds before publication; identical existing snapshots may verify at cap. Preserve originals/partials on refusal, with no automatic prune, journal reformat, source rebind or heartbeat restart.
   - Unsigned backup/scheduler/alert/sidecar tools retain external trust, exact original raw config/policy/release/source13/19, protected paths/signer masks, shared nonblocking locks and exact selected generation/outbox IDs/sequence/pending first_seen. Missing state, raced capture or uncertain fsync needs review, never init/repair/reset. Qualify real providers/full jobs/max-state/cadence/fees/host/OS/second-host signer fencing/live channels/durability/sustained operation and independent adoption; source publication closes none.
   - Qualify V12 ProtocolPolicy2 with matching keeper and health checks, actual source/runtime pins and sale lifecycle. Reject mixed builds. Preserve existing journal, recovery package and provider identities. No new configuration can authorize adopting an old journal.
+  - Keep [V12 diagnostics](docs/OPERATOR_MANUAL.md#inspect-v12-keeper-decisions) separate from live admission. Verify all seven keeper-only calls and public harvesting through the selected operating release.
 
   </details>
 
@@ -1229,6 +1238,7 @@ Decisions and rehearsals before real funds.
   - Reconstruct complete off-host application kit with original logical paths and reviewed protected layout/signer separation; inventory actual interpreter/stdlib/ELF aliases/root/mount/UID/copy identities, with original app folders unavailable. Retained same-host OS/runtime/running isolated chain is not lost OS/chain/second-host recovery; include an original harvest before exact180s deadline without clock/cap override.
   - Preserve observer pending clock/outbox through unavailable/final-invalid input, exact source/policy/config rebind rules, dual-existing capture locks, signer masks and partial-generation capacity. Lost observer state/temp residue/uncertain selection cannot auto-init/rebind/prune; qualify hard supervisor timeout, actual backup/alert/off-host/host-down delivery and retention independently.
   - Capture final financial/diagnostic vectors before dependent-node teardown; interruption continues only saved status/stop/export, no setup/source/capture/send replay or repaired-result relabel. Rehearse real DNS/slow-body/provider stalls, restart storms, loaded settings, Unix storage/locks, RPO/RTO/key fencing and sustained observation gaps with existing limits and independent approval; keep original environments/Anvil8902 and user-paused heartbeat untouched.
+  - Preserve matching releases for pending recovery. A bounded journal review cannot authorize signer or writer adoption. Verify explicit V12 recovery, health and source closure before operation.
 
   </details>
 
@@ -1285,4 +1295,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `7281a1f6a52b713c53a924393f223290a6bfc8a9bdf413df7a9bb0a9821ffd40`.
+Snapshot SHA-256: `fcd6fd78d7415e7e620eb0e6d57344790c25a9ffee748cfae8384f10662deefc`.

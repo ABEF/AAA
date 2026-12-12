@@ -2,6 +2,12 @@
 
 ## Callable function reference maintenance
 
+For V12 maintain the [complete call sheet](V12_CALLS.md) and its reviewed
+examples and authority map. Recheck using the [capsule procedure](WORKLOAD_COVERAGE.md#fixed-artwork-v12)
+and update the [review profile](OPERATOR_MANUAL.md#prepare-and-check-an-offline-reviewhash)
+if any arguments or permissions change. The earlier reference below remains
+tied to its source.
+
 When a public/external function, parameter, output, permission or behavior changes,
 update [the source-bound function reference](CONTRACT_FUNCTIONS.md) and its concise
 behavior/authority notes with the same change. Regenerate from the current normal

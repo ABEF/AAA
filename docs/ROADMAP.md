@@ -17,6 +17,15 @@ Keep P03–P05 market and provider work independent. In parallel prepare matchin
 P17–P21 readers and P22 [Policy2 and LP readback](OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings).
 None of these partial checks advances the release to sealing.
 
+[Operator follow-through](../reports/CURRENT_REVIEW.md#v12-operator-and-keeper-review)
+advances P04–05, P11–12, P17 and P20–22. Keep P14 and final market selection open.
+The next independent engineering step is a matching V12 backend projection
+and unsigned management reader. Verify mint3, Policy2, canonical V12 and
+fixed assignment at one hash, then build a fresh P18 checkpoint from reviewed
+sources. Require rejection of older profiles, mixed anchors and changed
+payout rows. P20–21 still need explicit writer, recovery and health admission.
+P22 needs a complete grant history and live matching inventory before sealing.
+
 ## Requirements that this plan preserves
 
 Only native ETH and one fixed ZZZ fund LP. Royalties are paid in original currencies;
