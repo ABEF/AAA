@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-12",
+  "baseline": "d479bd9082806dc0ec4000f759e2b2b5d35ca43d",
+  "v10_frozen_source_revision": "7b55c8900f657e29416c887f8223673b128081e9",
+  "v10_baseline_retained": true,
+  "frozen_mint_source_pins_at_v10_revision": [
+    {
+      "path": "src/ZZZNFT.sol",
+      "bytes": 21601,
+      "sha256": "736e1bf11fcdeddfdcc566aec9585c5ed4ea51f178fee04c8ab12529a3cc6211"
+    },
+    {
+      "path": "src/base/ZZZSeaDropToken.sol",
+      "bytes": 3616,
+      "sha256": "0fb1cdf8ce0e1ca621aefb8505c407f3c5ad975ba50c5b0bd791bdafa1d5df24"
+    },
+    {
+      "path": "src/ZZZSeaDropMint.sol",
+      "bytes": 17560,
+      "sha256": "58944a3e8130a573b49271e67d756a505f56f93e7816fc45d4a3d2c0084603f4"
+    },
+    {
+      "path": "src/ZZZProtocolPolicy.sol",
+      "bytes": 14281,
+      "sha256": "1806cedcaa524b21c0c2323f3bc765fbff30944d29936cee75d328ddc687e0cc"
+    }
+  ],
+  "current_scope": "Bounded public reads, primary-source checks and exact evidence reuse",
+  "artifacts": [
+    {
+      "path": "MARKET_EXTRA_QUOTES.json",
+      "bytes": 11460,
+      "sha256": "83ae0ce8b6676af85ae0bb9d89497e8e315bc6e4ba334195f687c2678cd24b33"
+    },
+    {
+      "path": "MARKET_IDENTITY.json",
+      "bytes": 3565,
+      "sha256": "6220a1286749e5f4a811c47c883df1014f508119a66d9f77b67385b1850ea3e2"
+    },
+    {
+      "path": "MARKET_ROUTES.json",
+      "bytes": 67275,
+      "sha256": "49f6679421ffe46d40c89d9f75ac4b989b8a6a1044d73775dab88a670a449642"
+    },
+    {
+      "path": "MARKET_WITNESS.json",
+      "bytes": 1219,
+      "sha256": "58cd563d2bc2c50d08f72618d192956b3dca006caf4d3dbaf86d9426967d40ca"
+    },
+    {
+      "path": "MINT_RUNTIME.json",
+      "bytes": 3630,
+      "sha256": "60044c8c1c0d2ecd2838765d8143aefe4b5c79f5499781bb911fbc03f64e12dc"
+    },
+    {
+      "path": "PINNED_READS.json",
+      "bytes": 14198,
+      "sha256": "f39a28c8da9e97ab3e01b22ad868e1a0b8304af0562c049c99940c9eb168daee"
+    },
+    {
+      "path": "PRICE_ADMISSION.json",
+      "bytes": 3880,
+      "sha256": "8e27a799c94c7014591c767b944fd256168408798c291ef06ab3890985073b51"
+    },
+    {
+      "path": "RPC_FALLBACK.json",
+      "bytes": 1116,
+      "sha256": "84f43dd77f2794b1258ec6029d4ff5c792c6fd7c07a1fbea24c2c1eaf647c4fc"
+    },
+    {
+      "path": "RPC_QUALIFICATION.json",
+      "bytes": 5410,
+      "sha256": "2ff744271281ab595369465cde2c712f86cd900aeb7e2ae62d6443bcfaa49d20"
+    },
+    {
+      "path": "SQUIDLOR_TIMESTAMPS.json",
+      "bytes": 2018,
+      "sha256": "700bf897e06459987df0b25b1536c01e6f73f101fcb4fcc2b619cd330a8d8e96"
+    }
+  ],
+  "prior_evidence": [
+    {
+      "path": "evidence/canonical-v11-maximum-screen-20261212/V10_SOURCE_ADMISSION.json",
+      "bytes": 1045,
+      "sha256": "cb84c653388e358a1a69ed72672bd5dc50abdbfe1aa79f839a8ee4c7934350ee"
+    },
+    {
+      "path": "evidence/canonical-v11-maximum-screen-20261212/V10_PREFLIGHT_PREVIEW.json",
+      "bytes": 392,
+      "sha256": "f40557bd87690356c37374929a67c04bf368b5df9298d30060a47c463dbbba8f"
+    },
+    {
+      "path": "evidence/canonical-v11-maximum-screen-20261212/RPC_CANDIDATES.json",
+      "bytes": 9558,
+      "sha256": "f1a1f349ee93d3fd925348a25330d458435aaa80c2607b060791072d59408eb0"
+    },
+    {
+      "path": "reports/readiness-advance-20261120/VRF_SOURCES.json",
+      "bytes": 10633,
+      "sha256": "490470f5440fae4cd9cd8a7d7cfb0b251ff5d09c5734cb14d78a18a9791e4f25"
+    },
+    {
+      "path": "reports/opensea-integration-20261109/official-seadrop/derived/rpc-runtime-comparison.json",
+      "bytes": 516,
+      "sha256": "156a5983cadbc454e1c910c2177386808a0547651b579993bedc7787631664a9"
+    }
+  ],
+  "approval": {
+    "production": false,
+    "provider": false,
+    "pool_and_routes": false,
+    "prices": false,
+    "opensea_intake": false,
+    "vrf": false
+  },
+  "public_transactions": 0,
+  "sealing": false,
+  "v11_rehearsals": 0,
+  "unchanged_tests_rerun": 0
+}

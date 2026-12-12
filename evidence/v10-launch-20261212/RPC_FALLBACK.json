@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "chain_id": 4663,
+  "authorization": "bounded public unsigned read requests",
+  "historic_purpose": "alternate read/estimate fallback admission on existing public anchor",
+  "selected_provider": null,
+  "private_fixture_sent": false,
+  "public_transactions": 0,
+  "public_sealing": 0,
+  "paid_signup": 0,
+  "providers": [
+    {
+      "provider": "alchemy-docs-demo",
+      "observed": [
+        {
+          "step": "chain",
+          "method": "eth_chainId",
+          "request_sha256": "6f995035e3112c38cdc0554a2a830a63a9d32ee180c34c33cddd4a474359d221",
+          "http_status": 403
+        }
+      ],
+      "scope": "read-and-estimate-fallback-only",
+      "stopped": "HTTP 403"
+    },
+    {
+      "provider": "nodeflare-public",
+      "observed": [
+        {
+          "step": "chain",
+          "method": "eth_chainId",
+          "request_sha256": "6f995035e3112c38cdc0554a2a830a63a9d32ee180c34c33cddd4a474359d221",
+          "http_status": 403
+        }
+      ],
+      "scope": "read-and-estimate-fallback-only",
+      "stopped": "HTTP 403"
+    }
+  ]
+}

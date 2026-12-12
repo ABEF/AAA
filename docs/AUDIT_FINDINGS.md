@@ -1,6 +1,14 @@
 # Consolidated audit findings
 
 The single current findings register, reviewed 12 December 2026. Consolidation baseline `fdd599c7698d0e1c0709a4a8b50130e5557ba508`, wallet follow-through `4ecfadf3`, CWR07 `4bd22419`, Q03 fault/aged follow-through `a61ee707` and E18 `10b52418` retain their source-specific scopes.
+
+The [V10 launch recheck](../reports/CURRENT_REVIEW.md#v10-launch-dependency-qualification)
+keeps Q01, Q02 and Q05 open. Q01 adds a demonstrated timestamp incompatibility
+for direct Squidlor admission and renewed directional execution refusals.
+Q02 adds two public RPC access refusals and identifies two dedicated archive
+plan candidates for qualification. Q05 adds a fresh canonical SeaDrop runtime
+match and confirms the custom Merkle path and original-request VRF remain
+external dependencies.
 The [sole Todo](../TODO.md) owns all83 task statuses (35done/40progress/7todo/1excluded). Finding IDs below are stable provenance, not a new vulnerability or test count. Historical checks were not rerun for consolidation. The subsequent affected wallet checks and new isolated F6/provider observations have separate source scopes in the current review; they do not relabel old results.
 
 ## Current actionable findings and qualification

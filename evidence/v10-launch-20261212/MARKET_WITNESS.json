@@ -1,0 +1,29 @@
+{
+  "canonical_rechecked": true,
+  "independent_match": "official",
+  "independent_rpc_requests": 10,
+  "phase": "witness",
+  "primary_rpc_requests": 0,
+  "providers": {
+    "official": {
+      "match": true,
+      "request_count": 6
+    },
+    "publicnode": {
+      "request_count": 4,
+      "stopped": "Public provider HTTP 403"
+    }
+  },
+  "release_approved": false,
+  "selected_launch_pool": null,
+  "signing_or_transactions": 0,
+  "source_pins": {
+    "cache-v10-launch-20261212\\markets\\market_probe.py": "2c7cc74cc93daa2dc1df14db165456dfe5fc3f6b4a6b3ea04ae2f606935cbb16",
+    "config\\production.example.json": "25b7f19d1e7e6df1cf8bbf5f7f0995f0250fac7fe9ed21a4d5e167173f87a4ee",
+    "docs\\POOL_SELECTION.md": "4b4d9c56444452a399f358641c8e2ceecf7fe05a0b47173fa90f455500f89649",
+    "reports\\market-followup-20261109\\routes\\v4-state.json": "35e990f33b83c00cf37e0d6da8c586ce5aed73f89d94281fa83b74a5c320caf8",
+    "scripts\\verify-hookless-pool.py": "41812c87cb1bb7a9e1fba0bc281f83ef9aef4a0cb07fb9fc663510d5d219e326",
+    "zzz_ops\\abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops\\tick_math.py": "5224a360f3fecbc9c1d42094863e74771cee8036a60d8b81647d9e6d45e0c70a"
+  }
+}

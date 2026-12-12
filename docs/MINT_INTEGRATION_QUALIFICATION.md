@@ -1,5 +1,25 @@
 # Qualify randomness and OpenSea primary mint
 
+## V10 qualification, 12 December 2026
+
+The official V1 SeaDrop deployment on Robinhood 4663 returned the pinned
+21,081-byte runtime at canonical safe block 136,075,133, with the same block
+hash on readback. The runtime check passes. Custom PoPL primary-drop
+onboarding and checkout remain open. [Runtime and source observation](../evidence/v10-launch-20261212/MINT_RUNTIME.json).
+
+| Gate | Finding and acceptance required |
+| --- | --- |
+| Studio publishing | The documented standard API rejects Merkle presales, publishes through `multiConfigure`, and requires adjacent presale and public boundaries at the same timestamp. PoPL uses Access and typed setters, with strictly disjoint inclusive on-chain windows. Confirm the custom publishing, authority, proof delivery and display path, including the exact encoding at each boundary. [Studio edit API](https://docs.opensea.io/reference/save_drop_edits) · [SeaDrop customization](https://docs.opensea.io/docs/customize-a-seadrop-contract) |
+| Buyer checkout | The official mint builder returns destination, calldata, stage and gross native value. Obtain saved unsigned PoPL payloads for all three stages and compare with the actual stage clock, leaves and payer. At the example 1,000 bps fee, a 0.05 ETH gross mint nets 0.045 ETH to the creator, with buyer gas separate. The actual fee recipient, floor and payer still need custom-drop confirmation. [Mint builder](https://docs.opensea.io/reference/build_drop_mint_transaction) · [Primary fee guide](https://docs.opensea.io/docs/part-4-edit-drop-settings) |
+| Chainlink / Pyth | Robinhood is absent from the published VRF v2.5 and Entropy deployment lists at this review. A feed on this chain supplies no randomness-provider evidence. [Chainlink VRF networks](https://docs.chain.link/vrf/v2-5/supported-networks) · [Pyth Entropy chains](https://docs.pyth.network/entropy/chainlist) |
+| RH-VRF | Published subscription ABI is a lead. Its documented refund can permanently invalidate the original request after 7,200 L1 blocks. That fails the V10 recovery requirement. [RH-VRF recovery policy](https://rh-vrf.com/) |
+| OpenVRF | The rechecked pinned source uses payable `requestRandomness(uint32)` and a one-word `rawFulfillRandomness` callback. V10 needs the subscription tuple and authenticated two-word callback. A new reviewed adapter/provider design would need to address proof and beacon timing, original-result retry, fees, funded relayer, key recovery and independent review. There is no provider to bind from this check. [Exact OpenVRF source](https://github.com/Robinhood-OSS/OpenVRF/blob/9fb960cfc4d41e38f9d3057bf547e0d9cdcd4cc2/src/OpenVRF.sol) |
+
+Keep the custom Merkle choice and original request policy. Obtain the actual
+custom OpenSea route and an ABI/recovery-compatible randomness service before
+finalizing mint configuration. Prepare and independently verify the current
+unsigned configuration and payloads once those inputs exist.
+
 ## Selected path: custom Merkle integration
 
 The operator selected custom OpenSea qualification using the CURRENT Merkle design.

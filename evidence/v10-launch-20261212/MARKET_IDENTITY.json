@@ -1,0 +1,94 @@
+{
+  "anchor": {
+    "baseFeePerGas": "0x1328c90",
+    "gasLimit": "0x4000000000000",
+    "hash": "0x46b60e50e33db66d03f572021bd0acf1f95dc0670c82bf871fd9f12d873e8217",
+    "number": "0x81c6dcc",
+    "stateRoot": "0x52ccb964f94f8c7134c52e74b1ac9a3cb3eec0799a48cf2b76f16b43c470140e",
+    "timestamp": "0x6b1cd3a7"
+  },
+  "canonical_rechecked": true,
+  "core_and_state_view_match": true,
+  "fixed_zzz_observations": {
+    "decimals": 18,
+    "owner_getter": {
+      "error": {
+        "code": 3,
+        "data": "0x",
+        "message": "execution reverted"
+      }
+    },
+    "supply_raw": 840000000000000000000000000
+  },
+  "integration_pool": {
+    "active_liquidity": 0,
+    "all_in_pips": [
+      11010,
+      11010
+    ],
+    "id": "0x501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+    "key": [
+      "0x0000000000000000000000000000000000000000",
+      "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      10020,
+      200,
+      "0x0000000000000000000000000000000000000000"
+    ],
+    "lp_pips": 10020,
+    "protocol_pips": [
+      1000,
+      1000
+    ],
+    "sqrtPriceX96": 42277818571609234285824917886142,
+    "tick": 125599
+  },
+  "phase": "identity",
+  "pool_initialization_matches": true,
+  "primary_rpc_requests": 21,
+  "release_approved": false,
+  "runtimes": {
+    "core": {
+      "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+      "runtime_keccak": "0xbd3881180b547f5fe817545743cfb4343e96b1bc6640dcd70c106b0066e95626",
+      "unchanged": true
+    },
+    "permit2": {
+      "address": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "runtime_keccak": "0x5208783f52488f7d3493e5e38311ab707c1d75457fe472a19b0b4d57d66a7fca",
+      "unchanged": true
+    },
+    "positions": {
+      "address": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+      "runtime_keccak": "0xc873e135dc9aaec88489cfbad146b4cb49d6a32e0d80326377784b7ba17670b2",
+      "unchanged": true
+    },
+    "state": {
+      "address": "0xf3334192d15450cdd385c8b70e03f9a6bd9e673b",
+      "runtime_keccak": "0x7d9c591e0956fd89d98feb4ffcfe8bf1f7a62bd485edd979fa21d104b49878a6",
+      "unchanged": true
+    },
+    "zzz": {
+      "address": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "runtime_keccak": "0x3d5ba33c3a94f655c16348011ff2c72f6ce8085239454ce4a6c4bf284e84a597",
+      "unchanged": true
+    }
+  },
+  "selected_launch_pool": null,
+  "signing_or_transactions": 0,
+  "source_pins": {
+    "cache-v10-launch-20261212\\markets\\market_probe.py": "f844366f1f68b4e29af7041bd9bc6907a465678a4c295b60ad77cddafd18df71",
+    "config\\production.example.json": "25b7f19d1e7e6df1cf8bbf5f7f0995f0250fac7fe9ed21a4d5e167173f87a4ee",
+    "docs\\POOL_SELECTION.md": "4b4d9c56444452a399f358641c8e2ceecf7fe05a0b47173fa90f455500f89649",
+    "reports\\market-followup-20261109\\routes\\v4-state.json": "35e990f33b83c00cf37e0d6da8c586ce5aed73f89d94281fa83b74a5c320caf8",
+    "scripts\\verify-hookless-pool.py": "41812c87cb1bb7a9e1fba0bc281f83ef9aef4a0cb07fb9fc663510d5d219e326",
+    "zzz_ops\\abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops\\tick_math.py": "5224a360f3fecbc9c1d42094863e74771cee8036a60d8b81647d9e6d45e0c70a"
+  },
+  "wiring_and_authorities": {
+    "core_owner": "0x2bad8182c09f50c8318d769245bea52c32be46cd",
+    "core_protocol_fee_controller": "0x6d0009504d129cf5002dba61d9ae8575aa79314c",
+    "position_manager_core": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "position_manager_permit2": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "state_view_core": "0x8366a39cc670b4001a1121b8f6a443a643e40951"
+  }
+}

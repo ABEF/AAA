@@ -1,0 +1,241 @@
+{
+  "anchor": {
+    "baseFeePerGas": "0x1328c90",
+    "gasLimit": "0x4000000000000",
+    "hash": "0x46b60e50e33db66d03f572021bd0acf1f95dc0670c82bf871fd9f12d873e8217",
+    "number": "0x81c6dcc",
+    "stateRoot": "0x52ccb964f94f8c7134c52e74b1ac9a3cb3eec0799a48cf2b76f16b43c470140e",
+    "timestamp": "0x6b1cd3a7"
+  },
+  "canonical_rechecked": true,
+  "independent_rpc_requests": 0,
+  "phase": "extra",
+  "primary_rpc_requests": 16,
+  "quote_samples": [
+    {
+      "observations": [
+        {
+          "direction": "ETH_to_ZZZ",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed7349078e455075c45244ee1e6a89e4f7ace33b680d55e74a9f4af061bc98872d92e00000000000000000000000000000000000000000000000000000000",
+          "input_raw": "25000000000000000",
+          "known_all_in_fee_pips": 3497,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        },
+        {
+          "direction": "ZZZ_to_ETH",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed7349078e455075c45244ee1e6a89e4f7ace33b680d55e74a9f4af061bc98872d92e00000000000000000000000000000000000000000000000000000000",
+          "input_raw": "1000000000000000000000",
+          "known_all_in_fee_pips": 3497,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        },
+        {
+          "direction": "ETH_to_ZZZ",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed7349078e455075c45244ee1e6a89e4f7ace33b680d55e74a9f4af061bc98872d92e00000000000000000000000000000000000000000000000000000000",
+          "input_raw": "2500000000000000",
+          "known_all_in_fee_pips": 3497,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        },
+        {
+          "direction": "ZZZ_to_ETH",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed7349078e455075c45244ee1e6a89e4f7ace33b680d55e74a9f4af061bc98872d92e00000000000000000000000000000000000000000000000000000000",
+          "input_raw": "100000000000000000000",
+          "known_all_in_fee_pips": 3497,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        },
+        {
+          "direction": "ZZZ_to_ETH",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed7349078e455075c45244ee1e6a89e4f7ace33b680d55e74a9f4af061bc98872d92e00000000000000000000000000000000000000000000000000000000",
+          "input_raw": "1000000000000000000",
+          "known_all_in_fee_pips": 3497,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        }
+      ],
+      "pool": "0x9078e455075c45244ee1e6a89e4f7ace33b680d55e74a9f4af061bc98872d92e",
+      "relative_spot_ZZZ_per_ETH_to_integration_pool": {
+        "decimal": "0.497575263771",
+        "denominator": "1787413943173906675248048437337593220028939355075816985675644164",
+        "numerator": "889372964241829970137129790620241974018575941930646350369886441"
+      },
+      "state": {
+        "active_liquidity": 0,
+        "all_in_pips": [
+          3497,
+          3497
+        ],
+        "id": "0x9078e455075c45244ee1e6a89e4f7ace33b680d55e74a9f4af061bc98872d92e",
+        "key": [
+          "0x0000000000000000000000000000000000000000",
+          "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          2999,
+          60,
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "lp_pips": 2999,
+        "protocol_pips": [
+          499,
+          499
+        ],
+        "sqrtPriceX96": 29822356785502885035681744783021,
+        "tick": 118619
+      }
+    },
+    {
+      "observations": [
+        {
+          "direction": "ETH_to_ZZZ",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed734902f816cd5fc0479fb7a930d295bfe61873184a3473a4b524f8760a2367e147500000000000000000000000000000000000000000000000000000000",
+          "input_raw": "25000000000000000",
+          "known_all_in_fee_pips": 7936,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        },
+        {
+          "direction": "ZZZ_to_ETH",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed734902f816cd5fc0479fb7a930d295bfe61873184a3473a4b524f8760a2367e147500000000000000000000000000000000000000000000000000000000",
+          "input_raw": "1000000000000000000000",
+          "known_all_in_fee_pips": 7936,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        },
+        {
+          "direction": "ETH_to_ZZZ",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed734902f816cd5fc0479fb7a930d295bfe61873184a3473a4b524f8760a2367e147500000000000000000000000000000000000000000000000000000000",
+          "input_raw": "2500000000000000",
+          "known_all_in_fee_pips": 7936,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        },
+        {
+          "direction": "ZZZ_to_ETH",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed734902f816cd5fc0479fb7a930d295bfe61873184a3473a4b524f8760a2367e147500000000000000000000000000000000000000000000000000000000",
+          "input_raw": "100000000000000000000",
+          "known_all_in_fee_pips": 7936,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        },
+        {
+          "direction": "ZZZ_to_ETH",
+          "error_data": "0x6190b2b0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000247a5ed734902f816cd5fc0479fb7a930d295bfe61873184a3473a4b524f8760a2367e147500000000000000000000000000000000000000000000000000000000",
+          "input_raw": "1000000000000000000",
+          "known_all_in_fee_pips": 7936,
+          "rpc_error_code": 3,
+          "status": "full_input_not_consumed"
+        }
+      ],
+      "pool": "0x902f816cd5fc0479fb7a930d295bfe61873184a3473a4b524f8760a2367e1475",
+      "relative_spot_ZZZ_per_ETH_to_integration_pool": {
+        "decimal": "0.191788181784",
+        "denominator": "446853485793476668812012109334398305007234838768954246418911041",
+        "numerator": "85701217564206943359592861858080505821010709053808321189180401"
+      },
+      "state": {
+        "active_liquidity": 0,
+        "all_in_pips": [
+          7936,
+          7936
+        ],
+        "id": "0x902f816cd5fc0479fb7a930d295bfe61873184a3473a4b524f8760a2367e1475",
+        "key": [
+          "0x0000000000000000000000000000000000000000",
+          "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          6942,
+          69,
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "lp_pips": 6942,
+        "protocol_pips": [
+          1000,
+          1000
+        ],
+        "sqrtPriceX96": 18514990420111693199524727922098,
+        "tick": 109085
+      }
+    },
+    {
+      "observations": [
+        {
+          "additional_after_known_fee_vs_own_spot_bps": {
+            "decimal": "6434.42921669",
+            "denominator": "3463811384223644857601915312168653134499703573412486255127027930824609375",
+            "numerator": "22287649171755957296853181454973149802464520599777054711012327853821991149296"
+          },
+          "direction": "ETH_to_ZZZ",
+          "input_raw": "25000000000000000",
+          "known_all_in_fee_pips": 20980,
+          "loss_vs_own_spot_bps": {
+            "decimal": "6509.23489172",
+            "denominator": "221127465745314501848909835356316337670559818326776154670424757080078125",
+            "numerator": "1439370615548114313541225124393577030297315987371023556688125604899274837456"
+          },
+          "output_raw": "4029527114807213733502",
+          "quoter_inner_gas_not_full": 81516,
+          "status": "positive_full_input_quote"
+        },
+        {
+          "additional_after_known_fee_vs_own_spot_bps": {
+            "decimal": "9306.61470925",
+            "denominator": "1828990518148294107562653143187133801991823817630708056195072000000000000",
+            "numerator": "17021710059281774568339028468181312683189458838674469458818774452783757245661"
+          },
+          "direction": "ZZZ_to_ETH",
+          "input_raw": "1000000000000000000000",
+          "known_all_in_fee_pips": 20980,
+          "loss_vs_own_spot_bps": {
+            "decimal": "9321.16193265",
+            "denominator": "39231885846166754773973683895047915100639721527900215705600000000000000000",
+            "numerator": "365686760895443051086699276712988618935092849188717323890229143508458902158881"
+          },
+          "output_raw": "147018755064279",
+          "quoter_inner_gas_not_full": 104590,
+          "status": "positive_full_input_quote"
+        }
+      ],
+      "pool": "0x1e2ed4084a9e5b594d725d8a022554dc8e4c759a7a7a3f396018be916941c331",
+      "relative_spot_ZZZ_per_ETH_to_integration_pool": {
+        "decimal": "1.6215392803",
+        "denominator": "446853485793476668812012109334398305007234838768954246418911041",
+        "numerator": "724590479754246559658507748495577375278890412693180103624047844"
+      },
+      "state": {
+        "active_liquidity": 112025816170762569,
+        "all_in_pips": [
+          20980,
+          20980
+        ],
+        "id": "0x1e2ed4084a9e5b594d725d8a022554dc8e4c759a7a7a3f396018be916941c331",
+        "key": [
+          "0x0000000000000000000000000000000000000000",
+          "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          20000,
+          200,
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "lp_pips": 20000,
+        "protocol_pips": [
+          1000,
+          1000
+        ],
+        "sqrtPriceX96": 53836436722883009158278847287124,
+        "tick": 130434
+      }
+    }
+  ],
+  "release_approved": false,
+  "scope": "Untested same-anchor cheap alternatives and omitted high-active-L diagnostic",
+  "selected_launch_pool": null,
+  "signing_or_transactions": 0,
+  "source_pins": {
+    "cache-v10-launch-20261212\\markets\\market_probe.py": "c894fffb9ff58cbae9fe85fb8e278f6ca7ec8aa55e2af26ab2b5a2d3ac14a3e2",
+    "config\\production.example.json": "25b7f19d1e7e6df1cf8bbf5f7f0995f0250fac7fe9ed21a4d5e167173f87a4ee",
+    "docs\\POOL_SELECTION.md": "4b4d9c56444452a399f358641c8e2ceecf7fe05a0b47173fa90f455500f89649",
+    "reports\\market-followup-20261109\\routes\\v4-state.json": "35e990f33b83c00cf37e0d6da8c586ce5aed73f89d94281fa83b74a5c320caf8",
+    "scripts\\verify-hookless-pool.py": "41812c87cb1bb7a9e1fba0bc281f83ef9aef4a0cb07fb9fc663510d5d219e326",
+    "zzz_ops\\abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops\\tick_math.py": "5224a360f3fecbc9c1d42094863e74771cee8036a60d8b81647d9e6d45e0c70a"
+  }
+}

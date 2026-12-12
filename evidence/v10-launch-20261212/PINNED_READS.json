@@ -1,0 +1,517 @@
+{
+  "canonical_anchor": [
+    "0x81c6fa7",
+    "0x10b27c9bb3012789b8bb60a05e89746824a54a167d16af8a60ae1229479991ba",
+    1797051356
+  ],
+  "chain": 4663,
+  "completed": "2026-12-12T04:56:19.310471+00:00",
+  "eth": {
+    "after": [
+      "0x81c6fa7",
+      "0x10b27c9bb3012789b8bb60a05e89746824a54a167d16af8a60ae1229479991ba",
+      1797051356
+    ],
+    "anchor_unchanged": true,
+    "before": [
+      "0x81c6fa7",
+      "0x10b27c9bb3012789b8bb60a05e89746824a54a167d16af8a60ae1229479991ba",
+      1797051356
+    ],
+    "chain_id": "0x1237",
+    "feeds": {
+      "API3": {
+        "address": "0x3c57b17052bdd5ff75b1f03c5f3afddbcfb8de1c",
+        "native_read": {
+          "error_data": "0x8086c764",
+          "message": "execution reverted",
+          "rpc_error": 3
+        },
+        "runtime": {
+          "keccak": "0x6a262fa9116d19f33c6b843c58c22f687293b75052171cfe58d05ba51365c3b1",
+          "length": 183
+        }
+      },
+      "Chainlink": {
+        "address": "0x78f3556b67e17df817d51ef5a990cdaf09e8d3a9",
+        "age_seconds": 615,
+        "aggregator": "0x6091e64eb7138eef066a80fd3a0d7427b91f2721",
+        "decimals": [
+          8
+        ],
+        "round": [
+          18446744073709556516,
+          146293672892,
+          1797050729,
+          1797050741,
+          18446744073709556516
+        ],
+        "runtime": {
+          "keccak": "0xbd6f524cdc4268b6bd1bb6f77a8821faeea9c52ee9e0afa0b6d948ce82c966c2",
+          "length": 9571
+        },
+        "usd": "1462.93672892",
+        "valid_v10_hard_day": true
+      },
+      "Chainlink_second_proxy": {
+        "address": "0x5058adee53b04e374d8bedbad634bc4778f50b22",
+        "age_seconds": 615,
+        "aggregator": "0x6091e64eb7138eef066a80fd3a0d7427b91f2721",
+        "decimals": [
+          8
+        ],
+        "round": [
+          36893488147419108132,
+          146293672892,
+          1797050729,
+          1797050741,
+          36893488147419108132
+        ],
+        "runtime": {
+          "keccak": "0xbd6f524cdc4268b6bd1bb6f77a8821faeea9c52ee9e0afa0b6d948ce82c966c2",
+          "length": 9571
+        },
+        "usd": "1462.93672892",
+        "valid_v10_hard_day": true
+      },
+      "Pyth": {
+        "address": "0x8250f4af4b972684f7b336503e2d6dfedeb1487a",
+        "age_seconds": 1157235,
+        "raw": [
+          164450305598,
+          65130094,
+          -8,
+          1795894121
+        ],
+        "runtime": {
+          "keccak": "0x7e693eea60500e1d5c5984a4cc54ec0b371d9ad29e8bb09c543cb7be447963df",
+          "length": 177
+        },
+        "usd": "1644.50305598",
+        "valid_v10_hard_day": false
+      },
+      "Squidlor": {
+        "address": "0xc0b5aeb320cb31fb51f17c823157acecef225b6e",
+        "age_seconds": 0,
+        "aggregator": {
+          "error_data": "0x",
+          "message": "execution reverted",
+          "rpc_error": 3
+        },
+        "decimals": [
+          8
+        ],
+        "owner": "0x34f54e0ca7f18db6f088297d3a34d67b57b443cb",
+        "round": [
+          1,
+          146257336446,
+          1797051201,
+          1797051356,
+          1
+        ],
+        "runtime": {
+          "keccak": "0x465b1df127bc1c35cb6cff80c04d159e9b97740ad6382d376cdfef15762fe1f9",
+          "length": 5190
+        },
+        "usd": "1462.57336446",
+        "valid_v10_hard_day": true
+      }
+    },
+    "genesis": [
+      "0x0",
+      "0xaad15f3d702aaea00caf3e9bb56395efe9127bc3b31b24921abf1eee3409305c",
+      0
+    ],
+    "provider": "official Robinhood",
+    "requests": [
+      {
+        "label": "select_anchor",
+        "method": "eth_getBlockByNumber"
+      },
+      {
+        "label": "before",
+        "method": "eth_getBlockByNumber"
+      },
+      {
+        "label": "chain_id",
+        "method": "eth_chainId"
+      },
+      {
+        "label": "genesis",
+        "method": "eth_getBlockByNumber"
+      },
+      {
+        "label": "Chainlink.code",
+        "method": "eth_getCode"
+      },
+      {
+        "label": "Chainlink.decimals",
+        "method": "eth_call"
+      },
+      {
+        "label": "Chainlink.round",
+        "method": "eth_call"
+      },
+      {
+        "label": "Chainlink.aggregator",
+        "method": "eth_call"
+      },
+      {
+        "label": "Chainlink_second_proxy.code",
+        "method": "eth_getCode"
+      },
+      {
+        "label": "Chainlink_second_proxy.decimals",
+        "method": "eth_call"
+      },
+      {
+        "label": "Chainlink_second_proxy.round",
+        "method": "eth_call"
+      },
+      {
+        "label": "Chainlink_second_proxy.aggregator",
+        "method": "eth_call"
+      },
+      {
+        "label": "Squidlor.code",
+        "method": "eth_getCode"
+      },
+      {
+        "label": "Squidlor.decimals",
+        "method": "eth_call"
+      },
+      {
+        "label": "Squidlor.round",
+        "method": "eth_call"
+      },
+      {
+        "label": "Squidlor.owner",
+        "method": "eth_call"
+      },
+      {
+        "label": "Squidlor.aggregator",
+        "method": "eth_call"
+      },
+      {
+        "label": "pyth.code",
+        "method": "eth_getCode"
+      },
+      {
+        "label": "pyth.price",
+        "method": "eth_call"
+      },
+      {
+        "label": "api3.code",
+        "method": "eth_getCode"
+      },
+      {
+        "label": "api3.read",
+        "method": "eth_call"
+      },
+      {
+        "label": "after",
+        "method": "eth_getBlockByNumber"
+      }
+    ]
+  },
+  "known_key_provenance": "fdd599c7698d0e1c0709a4a8b50130e5557ba508",
+  "launch_pool_selected": false,
+  "markets": {
+    "after": [
+      "0x81c6fa7",
+      "0x10b27c9bb3012789b8bb60a05e89746824a54a167d16af8a60ae1229479991ba",
+      1797051356
+    ],
+    "anchor_unchanged": true,
+    "before": [
+      "0x81c6fa7",
+      "0x10b27c9bb3012789b8bb60a05e89746824a54a167d16af8a60ae1229479991ba",
+      1797051356
+    ],
+    "chain_id": "0x1237",
+    "chainlink_provider_comparison": {
+      "refusal": "HTTPError",
+      "status": 400
+    },
+    "fixed_zzz": {
+      "address": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "decimals": [
+        18
+      ],
+      "runtime": {
+        "keccak": "0x3d5ba33c3a94f655c16348011ff2c72f6ce8085239454ce4a6c4bf284e84a597",
+        "length": 3248
+      }
+    },
+    "genesis": [
+      "0x0",
+      "0xaad15f3d702aaea00caf3e9bb56395efe9127bc3b31b24921abf1eee3409305c",
+      0
+    ],
+    "pool_manager_runtime": {
+      "keccak": "0xbd3881180b547f5fe817545743cfb4343e96b1bc6640dcd70c106b0066e95626",
+      "length": 24009
+    },
+    "pool_spot": {
+      "hooked_stoa_registry": {
+        "active_l": 29277438273119247379474,
+        "eth_per_zzz": "0.000002110814283725265461446763963",
+        "necessary_shape_and_active_l_pass": false,
+        "pool_id": "0x6538e2c223ed70228114983afecbe5e69fe627e2fafdf367bdd6bdeff2ad391f",
+        "pool_key_rehash_match": true,
+        "slot0": {
+          "lp_fee_pips": 0,
+          "protocol_fee_bits": 0,
+          "sqrt": 54532394968101802922525583366228,
+          "tick": 130690
+        },
+        "verified_prior_key": [
+          "0x0000000000000000000000000000000000000000",
+          "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          0,
+          200,
+          "0xe5e702641ea86f4ae6cc3cdaed2b886f976be044"
+        ]
+      },
+      "integration_target": {
+        "active_l": 0,
+        "eth_per_zzz": "0.000003511834379136847386077655709",
+        "necessary_shape_and_active_l_pass": false,
+        "pool_id": "0x501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+        "pool_key_rehash_match": true,
+        "slot0": {
+          "lp_fee_pips": 10020,
+          "protocol_fee_bits": 4097000,
+          "sqrt": 42277818571609234285824917886142,
+          "tick": 125599
+        },
+        "verified_prior_key": [
+          "0x0000000000000000000000000000000000000000",
+          "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          10020,
+          200,
+          "0x0000000000000000000000000000000000000000"
+        ]
+      },
+      "known_lower_fee_1": {
+        "active_l": 0,
+        "eth_per_zzz": "0.000007057895829718374513241918189",
+        "necessary_shape_and_active_l_pass": false,
+        "pool_id": "0x9078e455075c45244ee1e6a89e4f7ace33b680d55e74a9f4af061bc98872d92e",
+        "pool_key_rehash_match": true,
+        "slot0": {
+          "lp_fee_pips": 2999,
+          "protocol_fee_bits": 2044403,
+          "sqrt": 29822356785502885035681744783021,
+          "tick": 118619
+        },
+        "verified_prior_key": [
+          "0x0000000000000000000000000000000000000000",
+          "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          2999,
+          60,
+          "0x0000000000000000000000000000000000000000"
+        ]
+      },
+      "known_lower_fee_2": {
+        "active_l": 0,
+        "eth_per_zzz": "0.00001831100512277992459305962602",
+        "necessary_shape_and_active_l_pass": false,
+        "pool_id": "0x902f816cd5fc0479fb7a930d295bfe61873184a3473a4b524f8760a2367e1475",
+        "pool_key_rehash_match": true,
+        "slot0": {
+          "lp_fee_pips": 6942,
+          "protocol_fee_bits": 4097000,
+          "sqrt": 18514990420111693199524727922098,
+          "tick": 109085
+        },
+        "verified_prior_key": [
+          "0x0000000000000000000000000000000000000000",
+          "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          6942,
+          69,
+          "0x0000000000000000000000000000000000000000"
+        ]
+      },
+      "newly_indexed_lead": {
+        "active_l": {
+          "refusal": "HTTPError",
+          "status": 400
+        },
+        "necessary_shape_and_active_l_pass": false,
+        "pool_id": "0x9da18ab2e4dfdee3e1e173955edcc110f9793551190395f9502a35e37c912fac",
+        "pool_key_rehash_match": true,
+        "slot0": {
+          "refusal": "HTTPError",
+          "status": 400
+        },
+        "verified_prior_key": [
+          "0x0000000000000000000000000000000000000000",
+          "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          9753,
+          98,
+          "0x0000000000000000000000000000000000000000"
+        ]
+      },
+      "prior_largest_raw_l_hookless": {
+        "active_l": 2183174546570489921452,
+        "eth_per_zzz": "0.00002041052139676060748956184524",
+        "necessary_shape_and_active_l_pass": true,
+        "pool_id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "pool_key_rehash_match": true,
+        "slot0": {
+          "lp_fee_pips": 10009,
+          "protocol_fee_bits": 4097000,
+          "sqrt": 17536888235469342960335427131783,
+          "tick": 107999
+        },
+        "verified_prior_key": [
+          "0x0000000000000000000000000000000000000000",
+          "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+          10009,
+          200,
+          "0x0000000000000000000000000000000000000000"
+        ]
+      }
+    },
+    "provider": "dRPC",
+    "requests": [
+      {
+        "label": "before",
+        "method": "eth_getBlockByNumber"
+      },
+      {
+        "label": "chain_id",
+        "method": "eth_chainId"
+      },
+      {
+        "label": "genesis",
+        "method": "eth_getBlockByNumber"
+      },
+      {
+        "label": "stateview.code",
+        "method": "eth_getCode"
+      },
+      {
+        "label": "stateview.core",
+        "method": "eth_call"
+      },
+      {
+        "label": "core.code",
+        "method": "eth_getCode"
+      },
+      {
+        "label": "zzz.code",
+        "method": "eth_getCode"
+      },
+      {
+        "label": "zzz.decimals",
+        "method": "eth_call"
+      },
+      {
+        "label": "integration_target.slot0",
+        "method": "eth_call"
+      },
+      {
+        "label": "integration_target.active_l",
+        "method": "eth_call"
+      },
+      {
+        "label": "prior_largest_raw_l_hookless.slot0",
+        "method": "eth_call"
+      },
+      {
+        "label": "prior_largest_raw_l_hookless.active_l",
+        "method": "eth_call"
+      },
+      {
+        "label": "hooked_stoa_registry.slot0",
+        "method": "eth_call"
+      },
+      {
+        "label": "hooked_stoa_registry.active_l",
+        "method": "eth_call"
+      },
+      {
+        "label": "known_lower_fee_1.slot0",
+        "method": "eth_call"
+      },
+      {
+        "label": "known_lower_fee_1.active_l",
+        "method": "eth_call"
+      },
+      {
+        "label": "known_lower_fee_2.slot0",
+        "method": "eth_call"
+      },
+      {
+        "label": "known_lower_fee_2.active_l",
+        "method": "eth_call"
+      },
+      {
+        "label": "newly_indexed_lead.slot0",
+        "method": "eth_call"
+      },
+      {
+        "label": "newly_indexed_lead.active_l",
+        "method": "eth_call"
+      },
+      {
+        "label": "v3.token0",
+        "method": "eth_call"
+      },
+      {
+        "label": "v3.token1",
+        "method": "eth_call"
+      },
+      {
+        "label": "v3.active_l",
+        "method": "eth_call"
+      },
+      {
+        "label": "v3.slot0",
+        "method": "eth_call"
+      },
+      {
+        "label": "independent_chainlink_round",
+        "method": "eth_call"
+      },
+      {
+        "label": "after",
+        "method": "eth_getBlockByNumber"
+      }
+    ],
+    "state_view": {
+      "address": "0xf3334192d15450cdd385c8b70e03f9a6bd9e673b",
+      "pool_manager": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+      "runtime": {
+        "keccak": "0x7d9c591e0956fd89d98feb4ffcfe8bf1f7a62bd485edd979fa21d104b49878a6",
+        "length": 3531
+      }
+    },
+    "v3_diagnostic": {
+      "address": "0xdd3c8aa6551bf5049310399c124cbb699b7d1c5c",
+      "liquidity": {
+        "refusal": "HTTPError",
+        "status": 400
+      },
+      "tokens": [
+        {
+          "refusal": "HTTPError",
+          "status": 400
+        },
+        {
+          "refusal": "HTTPError",
+          "status": 400
+        }
+      ]
+    }
+  },
+  "production_approved": false,
+  "project_source": "d479bd9082806dc0ec4000f759e2b2b5d35ca43d",
+  "schema": 1,
+  "scope": "Finite read-only round and slot0 shape/point observation only. No pool-global rank, source independence, service SLA, actual swap, usable bidirectional depth, release input or adoption.",
+  "source_pair_adopted": false,
+  "started": "2026-12-12T04:55:56.492307+00:00",
+  "v10_contract_source": "7b55c8900f657e29416c887f8223673b128081e9"
+}

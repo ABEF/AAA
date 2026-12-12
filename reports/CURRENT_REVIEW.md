@@ -652,6 +652,24 @@ keeping the exact V10 release review separate from V11 candidate benchmarks.
 No public transactions, sealing or unchanged suites were run.
 [Scope and evidence](../evidence/canonical-v11-maximum-screen-20261212/INDEX.json).
 
+## V10 launch dependency qualification
+
+The 12 December scope is the retained V10 launch baseline: bitmap/payload7,
+schema17, mint2 and canonicalV10 from `7b55c8900f657e29416c887f8223673b128081e9`.
+The checks used public read-only calls and source review. No provider, market,
+feed or mint service was admitted. No public transaction, sealing, environment
+change or unchanged suite ran. V11 work is deferred.
+
+| Gate | 12 December evidence | Remaining acceptance |
+| --- | --- | --- |
+| RPC and fees | Alchemy docs-demo and NodeFlare public both refused the first chain-ID call with HTTP 403. Reused the existing trace/estimate split and Pinax interface evidence. No configured dedicated endpoint was found in the checked local locations. | Review QuickNode managed archive and independently provisioned Chainstack Global archive as candidates. Both need same-hash history, estimate and with-log trace proofs, actual capacity and failover, and complete V10 fees on real inputs. |
+| Pool and routes | At block 136,080,844, the supplied hookless native ETH/ZZZ integration pool's key and core/periphery bindings match. An independent public endpoint confirmed zero active liquidity and 1.1010% directional trading fees. A 0.025 ETH quote loses 14.20% against that pool's own starting spot, and neither 100 nor 1,000 ZZZ fills in reverse. The bounded 95-key screen and 28 quotes across eight venues produced no qualifying route. Two nominally sub-1% venues refused even 1 ZZZ of full reverse input. | Final pool selection remains operator-deferred. Qualify representative two-way depth after removing PoPL liquidity, independent reference bands, exact contributions and maintenance, and the separate 1%-eligible ZZZ→ETH reward conversion. |
+| Prices | At block 136,081,319, checked Chainlink ETH proxies still shared one aggregator. Its ETH/USD round reported $1,462.93672892, aged 615 seconds. Stored Pyth was 1,157,235 seconds old and the API3 read reverted. In two further canonical reads, Squidlor's `updatedAt` advanced with the block while its answer, round and actual observation time were unchanged. V10 ages feeds by `updatedAt`, so the direct candidate is rejected even though its observed price agreed closely with Chainlink. | Verify an independent ETH source with original timestamps and two independently usable fixed-ZZZ paths at the same anchor. Keep the 3% agreement guard and spot policy. No complete price pair or publication service is qualified. |
+| OpenSea | The official SeaDrop singleton returned the exact pinned 21,081-byte runtime at Robinhood safe block 136,075,133, with a matching canonical readback. Standard Studio rejects Merkle presales and applies different stage-boundary and publish conventions. | Obtain OpenSea-supported custom onboarding, Access authority proof, actual fee and payer terms, and saved unsigned TEAM, ALLOWLIST and PUBLIC payloads. |
+| Randomness | Chainlink VRF v2.5 and Pyth Entropy published networks omit Robinhood. RH-VRF's refund can invalidate the original request. The pinned OpenVRF source uses a payable one-word path. | Obtain an operating proof-verifying Robinhood service with the V10 subscription ABI, two words and original-request recovery, or review a separately authorized design before any binding. |
+
+[Evidence and scope](../evidence/v10-launch-20261212/INDEX.json) · [Mint acceptance](../docs/MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
+
 ## Refreshed bitmap static analysis
 
 At source baseline `83134af1`, actual offline Slither0.11.6/crytic-compile0.4.2

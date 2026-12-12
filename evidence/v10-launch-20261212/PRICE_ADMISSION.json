@@ -1,0 +1,72 @@
+{
+  "artifact_profile": "activation-bitmap-20261202",
+  "blocking_reasons": [
+    "One current Chainlink ETH observation. Both cited proxies return the same underlying aggregator.",
+    "Squidlor publishes a syntactically valid round but its updatedAt follows header time while answer and source timestamp remain unchanged. V10 reads age from updatedAt. The candidate must preserve original publication time. Its two underlying sources and Robinhood controls are not authenticated.",
+    "Pyth read exceeds V10\u2019s hard one-day permitted policy. API3 read reverted and its provider says its native asynchronous API needs a distinct adapter for readers requiring round semantics.",
+    "The supplied integration-test market and two previously tested low-fee markets have active L=0. The previously largest known hookless candidate and the hooked market disagree materially. Hooked and v3 sources need different reviewed reader contracts; some newly read markets were unavailable. No per-market depth, controllability or data independence certification.",
+    "The actual launch pool, bidirectional post-withdrawal depth, updater continuity and same-chain sequencer-outage policy still need operator approval."
+  ],
+  "calculated": {
+    "chainlink_squidlor_apparent_spread_bps": "2.484418688522736835018377277",
+    "hookless_hooked_raw_spot_ratio": "9.669501269784449430490970600",
+    "integration_target_current_pool_trading_fee_pips": [
+      11010,
+      11010
+    ],
+    "prior_largest_raw_l_hookless_pool_trading_fee_pips": [
+      10999,
+      10999
+    ],
+    "raw_spot_usd_for_diagnostics_only": {
+      "hooked_stoa_registry": "0.003087987743590652646127583243",
+      "integration_target": "0.005137591499123258608029697992",
+      "prior_largest_raw_l_hookless": "0.02985930140772863260509165892"
+    }
+  },
+  "capture_files": {
+    "PINNED_READS.json": {
+      "bytes": 14198,
+      "sha256": "f39a28c8da9e97ab3e01b22ad868e1a0b8304af0562c049c99940c9eb168daee"
+    },
+    "SQUIDLOR_TIMESTAMPS.json": {
+      "bytes": 2018,
+      "sha256": "700bf897e06459987df0b25b1536c01e6f73f101fcb4fcc2b619cd330a8d8e96"
+    }
+  },
+  "chain_id": 4663,
+  "commercial_commitments": false,
+  "next_evidence": [
+    "Find a second independent ETH publisher with genuine source timestamps and reviewed controls. A new compatibility reader needs a separate review throughout admission.",
+    "Obtain two genuinely independent fixed-ZZZ exposures, select the deployment pool when ready, replay the same-block raw observations, then simulate complete contribution and conversion at reviewed sizes with existing safeguards."
+  ],
+  "operating_adoption": false,
+  "price_anchor_hash": "0x10b27c9bb3012789b8bb60a05e89746824a54a167d16af8a60ae1229479991ba",
+  "price_anchor_number": 136081319,
+  "price_anchor_utc": "2026-12-12T04:55:56+00:00",
+  "primary_sources": [
+    "https://docs.chain.link/changelog?product=Data+Feeds",
+    "https://docs.chain.link/data-feeds/l2-sequencer-feeds",
+    "https://docs.pyth.network/pro/sponsored-feeds",
+    "https://docs.api3.org/dapps/integration/aggregatorv2v3interface.html",
+    "https://docs.squidlor.com/resources/trust-model",
+    "https://build.squidlor.com/feeds/eth",
+    "https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/market-route-qualification-20261120/REVIEW.md"
+  ],
+  "public_transactions": 0,
+  "qualification": "BLOCKED",
+  "schema": 1,
+  "signed": false,
+  "source_contract_revision": "7b55c8900f657e29416c887f8223673b128081e9",
+  "source_rules": {
+    "approved_eth_pair": null,
+    "approved_zzz_pair": null,
+    "denominator": "lower price",
+    "max_source_disagreement_bps": 300,
+    "new_policy_emitted": false,
+    "placement": "spot",
+    "required_sources_per_asset": 2,
+    "selected_launch_pool": null,
+    "valuation": "independent spot when using the reviewed native v4 composite"
+  }
+}

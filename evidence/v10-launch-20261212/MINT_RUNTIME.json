@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "observed_utc": "2026-12-12T04:55:42.286988+00:00",
+  "v10_source": "7b55c8900f657e29416c887f8223673b128081e9",
+  "scope": "Anonymous bounded read-only runtime and source checks",
+  "seadrop": {
+    "provider": "swiftnodes-demo",
+    "method_observations": [
+      {
+        "step": "chain",
+        "method": "eth_chainId",
+        "request_sha256": "6f995035e3112c38cdc0554a2a830a63a9d32ee180c34c33cddd4a474359d221",
+        "http_status": 200,
+        "response_sha256": "1fb0f19b45a4203bd13cb5be1e8ad3aa569f42905377cd4643fc8bc07ecd3aa3"
+      },
+      {
+        "step": "genesis",
+        "method": "eth_getBlockByNumber",
+        "request_sha256": "31a01534fa2cf24be61aeb8c5d2ecf443631ddf3ede02673aae190501a4fa1c7",
+        "http_status": 200,
+        "response_sha256": "d0b7d8164b27278f0fb1c3928f44c0bccb2a943c2d15e3a9fee2d85af9166389"
+      },
+      {
+        "step": "get_safe",
+        "method": "eth_getBlockByNumber",
+        "request_sha256": "0edfb4b52d91523d9b328315e7895ae4647efe9371aaaca3e26bcae8f1eeac6a",
+        "http_status": 200,
+        "response_sha256": "8502c2791ce0e08233784b09c17a17852fb9c4ed8e0c6516c4e8c2175ca4d881"
+      },
+      {
+        "step": "seadrop_code",
+        "method": "eth_getCode",
+        "request_sha256": "450061bc765de211fbfd188f370b1017a713fefb3de5ac96a54b5e142cd3b9e3",
+        "http_status": 200,
+        "response_sha256": "554d31863af669360b305098c9145b9388ad4286e28c845632660411b8cd145f"
+      },
+      {
+        "step": "anchor_recheck",
+        "method": "eth_getBlockByNumber",
+        "request_sha256": "add267278b1108d3bc972d30faa0ad106f9522f7a7af9e48d2793e4f126058cd",
+        "http_status": 200,
+        "response_sha256": "c6c01885bb237235030d4933ab7c694c2dde134d801eeffe5ad3a45f4d118719"
+      }
+    ],
+    "address": "0x00005ea00ac477b1030ce78506496e8c2de24bf5",
+    "pass": true,
+    "anchor": {
+      "number": "0x81c577d",
+      "timestamp": "0x6b1cd135",
+      "hash": "0x592870a0abe02f47adf41e65dd50553fd2f9f3a847a72cb420c5736b53596016",
+      "stateRoot": "0x321fab2cbb8092c4d22bf1a860c6ea54b32bcd9db23d68dbde220df68ec46b06"
+    },
+    "runtime_bytes": 21081,
+    "runtime_keccak256": "0x53e4b9339cf624803c9a7d0195576cca5b917920813508d86b3eb93dcbabeb5c",
+    "same_number_recheck": true
+  },
+  "custom_opensea_onboarding_proved": false,
+  "deployed_v10_randomness_provider_proved": false,
+  "openvrf": {
+    "revision": "9fb960cfc4d41e38f9d3057bf547e0d9cdcd4cc2",
+    "api_sha256": "e7f7d94360c777ae5e06cbba88b2ed71b7da1d64b3b52b705f43e8ad7965843d",
+    "committed_at": "2026-09-18T14:54:54Z",
+    "files": {
+      "src/OpenVRF.sol": {
+        "url": "https://raw.githubusercontent.com/Robinhood-OSS/OpenVRF/9fb960cfc4d41e38f9d3057bf547e0d9cdcd4cc2/src/OpenVRF.sol",
+        "bytes": 9182,
+        "sha256": "a722e9c3a1f42fafebf84717290732727273f315805e73a1b5e45450f4d0f122",
+        "api_checked": {
+          "requestRandomness_uint32_payable": true,
+          "rawFulfillRandomness_uint256_uint256": true,
+          "requestRandomWords_tuple": false
+        }
+      },
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/Robinhood-OSS/OpenVRF/9fb960cfc4d41e38f9d3057bf547e0d9cdcd4cc2/README.md",
+        "bytes": 24808,
+        "sha256": "0dd373e195f26d76cda1669a19e2ebe6301b5d09430c8b8b3ea57bf604bb2083"
+      },
+      "docs/security-status.md": {
+        "url": "https://raw.githubusercontent.com/Robinhood-OSS/OpenVRF/9fb960cfc4d41e38f9d3057bf547e0d9cdcd4cc2/docs/security-status.md",
+        "bytes": 10991,
+        "sha256": "0c2ad13579a2c85a746405f0816c2e8b755cf555fc2310dce2777f5464a489fd"
+      }
+    }
+  }
+}

@@ -72,6 +72,13 @@ still follows the separate contribution policy.
 
 ## Actual platform boundary
 
+See the [12 December V10 qualification](MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
+The rechecked Robinhood runtime passes. Confirm the custom onboarding path with
+OpenSea before binding the fixed helper. Request the actual authority proof,
+proof delivery, stage-boundary interpretation, fee and payer rules, and saved
+unsigned payloads for all three stages. The default 0.05 ETH remains the gross
+buyer price with gas separate.
+
 The [pinned official deployment registry](https://github.com/ProjectOpenSea/seadrop/blob/d368f55f609a7f4b2245f89ff49c1a933fbeff83/docs/Deployments.md)
 lists Robinhood Chain4663 as a standard SeaDrop V1 drop network. The independently
 read runtime at `0x00005EA00Ac477B1030CE78506496e8C2dE24bf5` matches the

@@ -1,0 +1,79 @@
+{
+  "anchors": [
+    {
+      "after": [
+        "0x81c72eb",
+        "0x9cfa00c8b981165f8ddd0186c24bb76ce5c595cc5ed00688093a10eef46fd433",
+        1797051450
+      ],
+      "anchor": [
+        "0x81c72eb",
+        "0x9cfa00c8b981165f8ddd0186c24bb76ce5c595cc5ed00688093a10eef46fd433",
+        1797051450
+      ],
+      "before": [
+        "0x81c72eb",
+        "0x9cfa00c8b981165f8ddd0186c24bb76ce5c595cc5ed00688093a10eef46fd433",
+        1797051450
+      ],
+      "changed": false,
+      "peek": [
+        146257336446,
+        1797051201,
+        2
+      ],
+      "round": [
+        1,
+        146257336446,
+        1797051201,
+        1797051450,
+        1
+      ]
+    },
+    {
+      "after": [
+        "0x81c72f7",
+        "0xd280cc54647f1c2c0dcbbf5a81a51d962a919117c2ff0609c9e2e2c648d12e90",
+        1797051451
+      ],
+      "anchor": [
+        "0x81c72f7",
+        "0xd280cc54647f1c2c0dcbbf5a81a51d962a919117c2ff0609c9e2e2c648d12e90",
+        1797051451
+      ],
+      "before": [
+        "0x81c72f7",
+        "0xd280cc54647f1c2c0dcbbf5a81a51d962a919117c2ff0609c9e2e2c648d12e90",
+        1797051451
+      ],
+      "changed": false,
+      "peek": [
+        146257336446,
+        1797051201,
+        2
+      ],
+      "round": [
+        1,
+        146257336446,
+        1797051201,
+        1797051451,
+        1
+      ]
+    }
+  ],
+  "completed_utc": "2026-12-12T04:57:41.890314+00:00",
+  "only_round_timestamp_tracks_anchor": true,
+  "original_anchor": [
+    "0x81c6fa7",
+    "0x10b27c9bb3012789b8bb60a05e89746824a54a167d16af8a60ae1229479991ba",
+    1797051356
+  ],
+  "original_market_qualification_unchanged": true,
+  "production_approved": false,
+  "read_only": true,
+  "read_requests": 10,
+  "schema": 1,
+  "scope": "Two separate canonical headers and observations. A stable answer and source timestamp with strictly header-following updatedAt establishes restamping across those observations only.",
+  "source": "0xc0b5aeb320cb31fb51f17c823157acecef225b6e",
+  "started_utc": "2026-12-12T04:57:31.595887+00:00"
+}

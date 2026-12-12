@@ -1789,6 +1789,27 @@ a new review before preparation; it does not extend an existing review.
 
 ### Review a Robinhood tracing RPC and complete fees
 
+For V10, start with the [launch qualification](../reports/CURRENT_REVIEW.md#v10-launch-dependency-qualification).
+Review a dedicated QuickNode archive endpoint as a primary candidate and a
+separately provisioned Chainstack Global archive endpoint as a fallback candidate.
+Obtain each plan's documented call/estimate/trace gas, archive/proof horizon,
+payload, log, timeout and quota limits. Keep URLs with credentials outside Git.
+Run the same canonical-hash read/estimate/trace controls on both, including the
+discarded Approval log. Keep each refusal with its provider. Do not combine a
+trace from one endpoint and an estimate from another into a provider pass.
+Use the real V10 inputs to reconcile execution and L1 posting fees exactly once,
+then verify capacity and failover under the intended wallet and keeper load.
+
+For market and feed qualification, use canonical-block reads. Record the original
+publication time and source composition for each price. The observed Squidlor
+AggregatorV3 timestamp tracked the block while its stored quote and observation
+time stayed fixed. Reject it as a direct feed. Compare two independent ETH and
+fixed-ZZZ valuation paths under the existing 300 bps agreement guard. For a pool
+candidate, record the exact key, active depth, both directional full-fill quotes
+and executable depth after excluding our LP. Compare the earned-fee route
+separately against the 1% default. Keep the supplied pool for integration tests
+until governance selects a production pool.
+
 The [new external qualification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/predeployment-qualification-20261113/REVIEW.md)
 independently establishes genesis and passes all13 existing RPC checks through
 unchanged `probe()` with1.5-second recording transport pacing. Specific historic
@@ -4749,6 +4770,17 @@ a service. The strict earnings endpoint may be unavailable during ledger/currenc
 faults even when the separate healthy-currency balance view still works.
 
 ## OpenSea primary-mint management
+
+Before irreversible mint-transport binding, obtain OpenSea's supported route for
+this custom Merkle collection and its Access authority. Ask for the actual
+ownership proof, typed-setter publication path and a saved unsigned mint payload
+for TEAM, ALLOWLIST and PUBLIC in their respective windows. Compare each payload
+with the reviewed root, stage, lifetime cap, recipient, permitted payer, proof,
+exact gross ETH, platform fee, and creator proceeds using the [offline review](#review-a-saved-mint-transaction-offline).
+Check inclusive on-chain boundaries and match the actual last-stage end to
+`mintEnd()`. A matching SeaDrop runtime is a prerequisite. Standard Studio's
+signed-presale, boundary and publishing behavior leaves this custom route open.
+See the [current platform and provider gates](MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
 
 Use the [complete mint procedure](OPENSEA_MINT.md) for fresh mint2/helper1,
 canonicalV10 and schema17. Initial allocations are20 free team,500 paid

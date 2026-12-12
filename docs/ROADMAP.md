@@ -100,6 +100,8 @@ Rank external usable depth excluding PoPL liquidity; raw TVL/current L does not 
 
 Preserve the chosen spot policy for placement AND valuation. Qualify external-reference-as-swap own-transition proofs and same-core principal-reference exclusion, including what to do if our pool becomes the largest. Unknown or stale prices remain explicitly unavailable; no implicit TWAP or single-source fallback.
 
+Use the [V10 launch observations](../reports/CURRENT_REVIEW.md#v10-launch-dependency-qualification) to screen the ETH candidates for original publication time and upstream independence before testing a price pair. Market source standings are specific to their measured blocks.
+
 Owning Todo: [`dual-price-qualification`](../TODO.md#task-dual-price-qualification), [`creator-zzz-price`](../TODO.md#task-creator-zzz-price), [`price-security`](../TODO.md#task-price-security), [`pool-spot-price-source`](../TODO.md#task-pool-spot-price-source).
 
 ### P04 — Actual pools, swap routes and upstream controls
@@ -109,6 +111,10 @@ Authenticate actual fixed ZZZ, PoolKey/core/PositionManager/Permit2, hooks, dire
 Verify both trade directions and representative sizes with depth remaining AFTER our LP withdrawal, compatible destination/reference price bands, partial-fill rejection and market movement between review and execution.
 
 Qualify a separately suitable ZZZ-to-ETH LP-reward route under the default1% conversion cap. The selected pool's dated approximately1.101% fee is not that qualification. Forward-only quote screens, synthetic liquidity and cheap tiny swaps are not complete operation acceptance.
+
+The supplied pool remains the integration target. After the operator selects a
+production pool, rerun only the affected actual-depth, reference and exact operation
+checks against that pool and its reviewed routes. [V10 launch observations](../reports/CURRENT_REVIEW.md#v10-launch-dependency-qualification).
 
 Owning Todo: [`pons-qualification`](../TODO.md#task-pons-qualification), [`lp-execution-routing`](../TODO.md#task-lp-execution-routing), [`creator-market-controls`](../TODO.md#task-creator-market-controls), [`creator-input-liquidity`](../TODO.md#task-creator-input-liquidity), [`typed-v4-conversion`](../TODO.md#task-typed-v4-conversion).
 
@@ -121,6 +127,11 @@ Approval log, while its same-hash estimate refused. SwiftNodes and OnFinality
 supplied the matching estimate and refused the trace. Use one reviewed
 authenticated endpoint to qualify the complete path and a second provider for
 the independent reads. [Provider evidence](RPC_PREPARATION_QUALIFICATION.md#observed-tracing-candidate-and-scope).
+
+Review the two managed archive candidates against the same required methods
+and operating envelope. Anonymous capability fragments and historical proof
+windows leave actual plan limits, failover and complete V10 fees open.
+[V10 provider screening](../evidence/v10-launch-20261212/RPC_QUALIFICATION.json).
 
 Qualify exact32M/full20% contribution and24M/full25% maintenance payloads, canonical-hash reads, missing-state rejection, reorgs, failover and outage/grace policy. Distinguish L2 inclusion from posted/finalized state; document sequencer inclusion limitations.
 
@@ -233,6 +244,10 @@ Verify initial20 free team/500 same-price allowlist(one per listed address)/480 
 
 Exercise stage/time/payment rollback and mirror the final OpenSea end to the royalty window. ERC2981 requests5% royalties; actual marketplace payment enforcement is external, not a guarantee supplied by ERC721 or ERC2981.
 
+Use the verified V1 singleton identity as the protocol prerequisite. The
+custom Merkle product decision still needs an OpenSea-supported publication and
+checkout path with all three stages. [Platform acceptance](MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
+
 Owning Todo: [`opensea-mint`](../TODO.md#task-opensea-mint).
 
 ### P15 — Live randomness and pending requests
@@ -242,6 +257,9 @@ Qualify supported coordinator/subscription/key settings, consumer/funding, reque
 Check delayed/duplicate/out-of-order/failed/unanswered requests, mint-only pause, callback recovery and provider-rotation constraints. Every mint receives one remaining prepared design; no administrator rarity choice or reroll.
 
 Unanswered draws can block provider rotation and canonical replacement. Establish operational response and costs before first mint; do not silently revive a rejected randomness bypass.
+
+The current provider screen still leaves the native subscription ABI and
+same-original-request recovery requirements open on Robinhood. [Provider acceptance](MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
 
 Owning Todo: [`fair-draw`](../TODO.md#task-fair-draw), [`nft-lifecycle`](../TODO.md#task-nft-lifecycle).
 

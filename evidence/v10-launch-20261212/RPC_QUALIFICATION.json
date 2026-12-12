@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "status": "BLOCKED_PENDING_APPROVED_FULL_RPC_AND_LIVE_V10_INPUTS",
+  "chain_id": 4663,
+  "repository_head_at_read": "d479bd9082806dc0ec4000f759e2b2b5d35ca43d",
+  "scope": "v10-launch-provider-evidence-reconciliation",
+  "freeze_profile": {
+    "factory_payload": 7,
+    "canonical": 10,
+    "mint": 2,
+    "schema": 17
+  },
+  "provider_adopted": false,
+  "approved_dedicated_endpoint_found": false,
+  "locally_checked": {
+    "process_environment_names": 0,
+    "current_user_environment_registry_names": 0,
+    "machine_environment_registry_names": 0,
+    "repo_standard_local_env_or_rpc_config_filenames_found": 0,
+    "credentials_values_read_or_printed": false
+  },
+  "new": {
+    "path": "RPC_FALLBACK.json",
+    "sha256": "84f43dd77f2794b1258ec6029d4ff5c792c6fd7c07a1fbea24c2c1eaf647c4fc",
+    "requests": 2,
+    "scope": "first chainId requests refused from this environment",
+    "statuses": {
+      "alchemy-docs-demo": 403,
+      "nodeflare-public": 403
+    }
+  },
+  "reused_public": {
+    "matrix": {
+      "path": "evidence/canonical-v11-maximum-screen-20261212/RPC_CANDIDATES.json",
+      "sha256": "f1a1f349ee93d3fd925348a25330d458435aaa80c2607b060791072d59408eb0",
+      "old_anchor": 113263446,
+      "statuses": [
+        {
+          "provider": "quicknode-docs",
+          "archive_runtime": true,
+          "estimate_gas": null,
+          "approval_trace_log": true,
+          "estimate_rpc_code": -32000,
+          "stopped": null
+        },
+        {
+          "provider": "swiftnodes-demo",
+          "archive_runtime": true,
+          "estimate_gas": 34144,
+          "approval_trace_log": null,
+          "estimate_rpc_code": null,
+          "stopped": "HTTP 403"
+        },
+        {
+          "provider": "onfinality-public",
+          "archive_runtime": true,
+          "estimate_gas": 34144,
+          "approval_trace_log": null,
+          "estimate_rpc_code": null,
+          "stopped": "HTTP 429"
+        }
+      ]
+    },
+    "pinax_positive_interface_only": {
+      "historical_git_scope": "fdd599c7698d0e1c0709a4a8b50130e5557ba508",
+      "path": "reports/rpc-fees-20261113/REVIEW.md",
+      "achieved": "historical state, log-emitting simulation, cheap gas limit fields, estimates and component controls",
+      "insufficient_for": "full launch request gas capacity, provider SLA, sustained load, real V10 fee quotes"
+    }
+  },
+  "unadopted_provider_shortlist": {
+    "preferred_full_candidate": {
+      "provider": "QuickNode Robinhood managed mainnet archive",
+      "requires": "authorized project endpoint and plan review",
+      "known_refusal": "documentation endpoint canonical historical estimate refused; same-hash trace passed",
+      "historical_proof_limit": "documented at most 10,000 blocks, potentially fewer",
+      "sources": [
+        "https://www.quicknode.com/docs/robinhood",
+        "https://www.quicknode.com/docs/robinhood/debug_traceCall",
+        "https://www.quicknode.com/docs/robinhood/eth_getProof"
+      ]
+    },
+    "full_fallback_candidate": {
+      "provider": "Chainstack Global archive with Geth debug tracing",
+      "requires": "independent authorized project endpoint and plan review",
+      "sources": [
+        "https://chainstack.com/chainstack-introduces-robinhood-chain-support/",
+        "https://chainstack.com/robinhood-chain-growth/"
+      ]
+    },
+    "read_only_comparators": [
+      {
+        "provider": "Pinax public",
+        "scope": "existing interface witness",
+        "source": "https://docs.robinhood.com/chain/connecting/"
+      },
+      {
+        "provider": "Alchemy",
+        "scope": "documented state/receipt and limited execution-witness methods",
+        "source": "https://www.alchemy.com/docs/robinhood-chain/robinhood-chain-api-overview"
+      },
+      {
+        "provider": "NodeFlare",
+        "scope": "documented public state reads with no debug/trace namespace",
+        "source": "https://nodeflare.app/chains/robinhood"
+      },
+      {
+        "provider": "SolidRPC",
+        "scope": "public light reads; tracing and historical state on authenticated tier; proof window 96 blocks",
+        "source": "https://solidrpc.io/docs/chains/robinhood-chain"
+      }
+    ]
+  },
+  "remaining_acceptance": [
+    "Independently match chain 4663 genesis, pinned state and safe/finalized heads on both selected endpoints.",
+    "On each actual endpoint run the same anchored call, estimate, Approval log and invalid hash control. Verify archive state/logs/receipts and required historical depth and page sizes without a latest fallback.",
+    "Measure complete inclusive-fee exact unsigned V10 operations at real launch prerequisites. Preserve 32M with 20% full padding for activation/growth, 24M with 25% for maintenance, and 12M with 20% for claims. Treat RPC caps, trace/body/time limits, ETH fees and policy caps as distinct.",
+    "Verify same-canonical-hash failover and existing timeout/retry behavior, required 24-hour history, sustained wallet and keeper workloads from the reviewed Ubuntu/API environment.",
+    "Verify positive posting treatment at an archived canonical anchor and current fee inputs separately. Production read and operation quotes require selected endpoints, configured real accounts and deployed graph."
+  ],
+  "unchanged_tests_rerun": 0,
+  "public_transactions": 0,
+  "private_fixture_sent": false,
+  "sealing": false,
+  "account_signup_or_purchase": false
+}

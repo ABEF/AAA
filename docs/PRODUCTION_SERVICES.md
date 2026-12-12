@@ -1,5 +1,10 @@
 # Production service decisions
 
+The [12 December V10 qualification](../reports/CURRENT_REVIEW.md#v10-launch-dependency-qualification)
+records fresh provider, market, price and mint checks for the exact launch
+baseline. Use those observations for the next screening round. The November
+records below retain their original scope.
+
 [Expanded20November market/route review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/market-route-qualification-20261120/REVIEW.md)
 checks additional native candidates and actual WETH/v3 discovery. No complete route
 or independent source pair is approved. A documented market or deployed Pyth
