@@ -1,0 +1,29 @@
+{
+  "explicit_synthetic_outside_market_and_controlled_vrf": true,
+  "head": {
+    "hash": "0xb8f23e1c6b70e866f6252b0eeda115064056756089c167c7888400440fe8479e",
+    "number": "0x3ce",
+    "stateRoot": "0x517de22c87c4d16d42d160e87d0082838fca9d0ecd6f07767048b3603dcf30f0",
+    "timestamp": "0x6b25f30c"
+  },
+  "normal_profile": "activation-bitmap-20261202",
+  "public_transactions": 0,
+  "rpc_calls": 20437,
+  "runtime_pin_checks": {
+    "actual_hashes_cached_between_guards": false,
+    "artifact_sha256": "ff4421cd0f0551eafed59e061750b4790b48394e9f7e57d7980282298062bf88",
+    "constructor_read_calls": 3834,
+    "deployed_collector_instances": 0,
+    "expected_raw_hashes_computed": 95,
+    "financial_state_cached": false,
+    "gas_per_read_call": 1000000,
+    "guards": 1977,
+    "live_target_hash_comparisons": 178918,
+    "maximum_targets_per_call": 64,
+    "maximum_targets_per_guard": 128
+  },
+  "source_graph_instances": 39,
+  "staged_both_from_same_exact_inert_snapshot": true,
+  "status": "PASS",
+  "target_graph_instances": 39
+}

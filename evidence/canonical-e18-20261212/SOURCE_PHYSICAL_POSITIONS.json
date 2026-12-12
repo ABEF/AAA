@@ -1,0 +1,76 @@
+{
+  "actual_source_pool": "0x501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+  "before_replacement": {
+    "centre": 3543191142285914205921757626368,
+    "deposited_usd": 18000000000000000000000,
+    "idle_eth": 2394760147111050,
+    "idle_zzz": 2576490932055714581,
+    "last_rebalance": 1797040099,
+    "main": 1,
+    "pool": 36215304117639473942956184678598083808932734028250661589202473382530834431515,
+    "status": 1
+  },
+  "initial_owner_transfers": 1,
+  "legs": [
+    {
+      "id": 2,
+      "liquidity": 448788554923571989418,
+      "ticks": [
+        68200,
+        79400
+      ]
+    },
+    {
+      "id": 3,
+      "liquidity": 1205526358113240713066,
+      "ticks": [
+        72600,
+        75200
+      ]
+    }
+  ],
+  "main": 2,
+  "market": {
+    "ETH_USD": "2000000000000000000000",
+    "ZZZ_USD": "1451589490492088837",
+    "actual_sqrtPriceX96": "2940848648097308790915058829885",
+    "correlated_fixture_prices_not_independence_qualification": true,
+    "publications": [
+      {
+        "actual_timestamp": 1797083300,
+        "price": "2000000000000000000000",
+        "role": "eth_feed_a",
+        "transaction_hash": "0x84e8004a97206faabe4a15cdba02309e51f60c9ca468a6ed997189f841feccc5"
+      },
+      {
+        "actual_timestamp": 1797083301,
+        "price": "2000000000000000000000",
+        "role": "eth_feed_b",
+        "transaction_hash": "0x1223cbcc0d709cb955fa5f29a991a9f8ab107b1af635187a0e2cf5a8923e41da"
+      },
+      {
+        "actual_timestamp": 1797083302,
+        "price": "1451589490492088837",
+        "role": "zzz_feed_a",
+        "transaction_hash": "0x60b150e3675bcef41f14f5d2aa47a346a5864321d5afe73ea8fa51aeaee1e456"
+      },
+      {
+        "actual_timestamp": 1797083303,
+        "price": "1451589490492088837",
+        "role": "zzz_feed_b",
+        "transaction_hash": "0xaad0b708f8771e22763ec017c9c68ce3018f86fbfa08ea0fa2631faa27f13fba"
+      }
+    ],
+    "referenceX96": "2940848648097308791193630408704"
+  },
+  "outside_depth": {
+    "actual_receipt": "0xca1080a17baafe5b2871ad297564162ec13d69fd378373819b689b0441dff74c",
+    "liquidity_added": "1000000000000000000000000",
+    "lower": -887200,
+    "maximum_ETH": "22360680774997896964092",
+    "maximum_ZZZ": "44721360549995793928183474",
+    "synthetic_fixture_capital_not_market_qualification": true,
+    "upper": 887200
+  },
+  "residual": 3
+}

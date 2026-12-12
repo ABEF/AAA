@@ -1,0 +1,1296 @@
+{
+  "after_commit": {
+    "block": {
+      "hash": "0x42334d3d9a8847d84dbb38c109f3bb62cb0aeae63e22f61d0a6e503f4c8ba52b",
+      "number": "0x3cf",
+      "timestamp": "0x6b25f30b"
+    },
+    "claimSimulations": [
+      {
+        "amount": 18947339800214770,
+        "asset": "0x0000000000000000000000000000000000000000",
+        "nft": 40184212847679983674243184633288579841995169513279304157869508944424510570653,
+        "owner": "0x000000000000000000000000000000000000a0a0",
+        "role": "rewards"
+      },
+      {
+        "amount": 22188038647638627,
+        "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+        "nft": 40184212847679983674243184633288579841995169513279304157869508944424510570653,
+        "owner": "0x000000000000000000000000000000000000a0a0",
+        "role": "rewards"
+      },
+      {
+        "amount": 1500000000000000001,
+        "asset": "0x0000000000000000000000000000000000000000",
+        "nft": 40184212847679983674243184633288579841995169513279304157869508944424510570653,
+        "owner": "0x000000000000000000000000000000000000a0a0",
+        "role": "royalties"
+      },
+      {
+        "amount": 1500003,
+        "asset": "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba",
+        "nft": 40184212847679983674243184633288579841995169513279304157869508944424510570653,
+        "owner": "0x000000000000000000000000000000000000a0a0",
+        "role": "royalties"
+      },
+      {
+        "amount": 15512063232104989,
+        "asset": "0x0000000000000000000000000000000000000000",
+        "nft": 64035115818100271688741973822286304906190058428760669687570531617680779079388,
+        "owner": "0x000000000000000000000000000000000000b0b1",
+        "role": "rewards"
+      },
+      {
+        "amount": 1799454027239961,
+        "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+        "nft": 64035115818100271688741973822286304906190058428760669687570531617680779079388,
+        "owner": "0x000000000000000000000000000000000000b0b1",
+        "role": "rewards"
+      },
+      {
+        "amount": 4500000000000000000,
+        "asset": "0x0000000000000000000000000000000000000000",
+        "nft": 64035115818100271688741973822286304906190058428760669687570531617680779079388,
+        "owner": "0x000000000000000000000000000000000000b0b1",
+        "role": "royalties"
+      },
+      {
+        "amount": 4500007,
+        "asset": "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba",
+        "nft": 64035115818100271688741973822286304906190058428760669687570531617680779079388,
+        "owner": "0x000000000000000000000000000000000000b0b1",
+        "role": "royalties"
+      }
+    ],
+    "destination": {
+      "paused": 0,
+      "phase": 5,
+      "state": 0,
+      "successor": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    },
+    "financial": {
+      "LP": {
+        "0x0000000000000000000000000000000000000000": {
+          "directLiabilities": 0,
+          "liabilities": 34459403032319759,
+          "orphaned": 0,
+          "raw": 34459403032319759,
+          "surplus": 0,
+          "treeOutstanding": 34459403032319759
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "directLiabilities": 0,
+          "liabilities": 23987492674878588,
+          "orphaned": 0,
+          "raw": 23987492674878588,
+          "surplus": 0,
+          "treeOutstanding": 23987492674878588
+        }
+      },
+      "artwork": {
+        "minted": 3,
+        "nextToFinalize": 4,
+        "rarityRemaining": [
+          598,
+          300,
+          99
+        ],
+        "remaining": 997
+      },
+      "fees": {
+        "0x0000000000000000000000000000000000000000": {
+          "accounted": 1914522318802442,
+          "buybackBalance": 1914411279573319,
+          "compound": {
+            "47181787163762592248710325652087236475813397965818762058663276509558631703230": 111039229123
+          },
+          "dust": {
+            "47181787163762592248710325652087236475813397965818762058663276509558631703230": 0
+          },
+          "raw": 1914522318802442,
+          "surplus": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "accounted": 1554716940185082,
+          "buybackBalance": 1332638481937698,
+          "compound": {
+            "47181787163762592248710325652087236475813397965818762058663276509558631703230": 222078458247384
+          },
+          "dust": {
+            "47181787163762592248710325652087236475813397965818762058663276509558631703230": 0
+          },
+          "raw": 1554716940185082,
+          "surplus": 0
+        }
+      },
+      "groups": {
+        "47181787163762592248710325652087236475813397965818762058663276509558631703230": {
+          "homePool": 36215304117639473942956184678598083808932734028250661589202473382530834431515,
+          "position": [
+            36215304117639473942956184678598083808932734028250661589202473382530834431515,
+            0,
+            7516735823657594035,
+            3077180264275111210938,
+            18000000000000000000000,
+            2940848648097308791193630408704,
+            1797083305,
+            4
+          ],
+          "shares": 17911521697300902162242
+        }
+      },
+      "membership": 2,
+      "mint": {
+        "phases": [
+          0,
+          0,
+          3
+        ],
+        "recipients": {
+          "0x000000000000000000000000000000000000a0a0": 3,
+          "0x000000000000000000000000000000000000b0b1": 0
+        },
+        "total": 3
+      },
+      "nfts": {
+        "40184212847679983674243184633288579841995169513279304157869508944424510570653": {
+          "LP": {
+            "0x0000000000000000000000000000000000000000": [
+              17032928520641451,
+              1914411279573319
+            ],
+            "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": [
+              19744840142010615,
+              2443198505628012
+            ]
+          },
+          "activationOrdinal": 1,
+          "collectiveEligible": 1,
+          "colorOf": 4,
+          "contributionUSD": 10000000000000000000000,
+          "mintOrdinalOf": 1,
+          "mintStageOf": 3,
+          "nftBucket": 47181787163762592248710325652087236475813397965818762058663276509558631703230,
+          "originalRecipient": "0x000000000000000000000000000000000000a0a0",
+          "owner": "0x000000000000000000000000000000000000a0a0",
+          "paletteOf": 24,
+          "patternOf": 3,
+          "randomness": [
+            40184212847679983674243184633288579841995169513279304157869508944424510570653,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rarityOf": 0,
+          "requestEpochOf": 0,
+          "requestOf": 1,
+          "royalties": {
+            "0x0000000000000000000000000000000000000000": 1500000000000000001,
+            "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": 1500003
+          },
+          "sharesOf": 9960166084127751922858,
+          "ticketStart": 1,
+          "traitsReady": 1,
+          "weightOf": 1
+        },
+        "44327577825159754841809710943181551514688103455496879796927224992980566482206": {
+          "LP": {
+            "0x0000000000000000000000000000000000000000": [
+              0,
+              0
+            ],
+            "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": [
+              0,
+              0
+            ]
+          },
+          "activationOrdinal": 0,
+          "collectiveEligible": 0,
+          "colorOf": 7,
+          "contributionUSD": 0,
+          "mintOrdinalOf": 3,
+          "mintStageOf": 3,
+          "nftBucket": 0,
+          "originalRecipient": "0x000000000000000000000000000000000000a0a0",
+          "owner": "0x000000000000000000000000000000000000a0a0",
+          "paletteOf": 7,
+          "patternOf": 2,
+          "randomness": [
+            44327577825159754841809710943181551514688103455496879796927224992980566482206,
+            0,
+            3,
+            1,
+            1
+          ],
+          "rarityOf": 0,
+          "requestEpochOf": 0,
+          "requestOf": 3,
+          "royalties": {
+            "0x0000000000000000000000000000000000000000": 0,
+            "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": 0
+          },
+          "sharesOf": 0,
+          "ticketStart": 0,
+          "traitsReady": 1,
+          "weightOf": 0
+        },
+        "64035115818100271688741973822286304906190058428760669687570531617680779079388": {
+          "LP": {
+            "0x0000000000000000000000000000000000000000": [
+              13597651952531670,
+              1914411279573319
+            ],
+            "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": [
+              1577375568992577,
+              222078458247384
+            ]
+          },
+          "activationOrdinal": 2,
+          "collectiveEligible": 1,
+          "colorOf": 4,
+          "contributionUSD": 8000000000000000000000,
+          "mintOrdinalOf": 2,
+          "mintStageOf": 3,
+          "nftBucket": 47181787163762592248710325652087236475813397965818762058663276509558631703230,
+          "originalRecipient": "0x000000000000000000000000000000000000a0a0",
+          "owner": "0x000000000000000000000000000000000000b0b1",
+          "paletteOf": 25,
+          "patternOf": 3,
+          "randomness": [
+            64035115818100271688741973822286304906190058428760669687570531617680779079388,
+            998,
+            2,
+            1,
+            1
+          ],
+          "rarityOf": 2,
+          "requestEpochOf": 0,
+          "requestOf": 2,
+          "royalties": {
+            "0x0000000000000000000000000000000000000000": 4500000000000000000,
+            "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": 4500007
+          },
+          "sharesOf": 7951355613173150239384,
+          "ticketStart": 2,
+          "traitsReady": 1,
+          "weightOf": 3
+        }
+      },
+      "principal": {
+        "0x0000000000000000000000000000000000000000": {
+          "idle": 7516735823657594035,
+          "raw": 7516735823657594035,
+          "surplus": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "idle": 3077180264275111210938,
+          "raw": 3077180264275111210938,
+          "surplus": 0
+        }
+      },
+      "royalties": {
+        "0x0000000000000000000000000000000000000000": {
+          "accounted": 6000000000000000001,
+          "allocationCursor": 1,
+          "liabilities": 6000000000000000001,
+          "openingPool": 0,
+          "orphaned": 0,
+          "raw": 6000000000000000001
+        },
+        "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": {
+          "accounted": 6000010,
+          "allocationCursor": 2,
+          "liabilities": 6000010,
+          "openingPool": 0,
+          "orphaned": 0,
+          "raw": 6000010
+        }
+      },
+      "royaltyMembership": {
+        "activationCount": 2,
+        "assetCapacity": 16,
+        "mintEnd": 1797644861,
+        "royaltiesOpen": 1,
+        "royaltiesOpenAt": 1797648461,
+        "totalWeight": 4
+      },
+      "trees": {
+        "0": [
+          2,
+          3828822559146638,
+          2665276963875396
+        ],
+        "47181787163762592248710325652087236475813397965818762058663276509558631703230": [
+          17911521697300902162242,
+          30630580473173121,
+          21322215711003192
+        ]
+      }
+    },
+    "funding": {
+      "fees": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 1914522318802442,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 0,
+          "required": 1914522318802442,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 1554716940185082,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 1,
+          "required": 1554716940185082,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        }
+      },
+      "rewards": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 34459403032319759,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 0,
+          "required": 34459403032319759,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 23987492674878588,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 1,
+          "required": 23987492674878588,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        }
+      },
+      "royalties": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 6000000000000000001,
+          "destinationCompanion": 6000000000000000001,
+          "funded": 1,
+          "incoming": 1,
+          "index": 0,
+          "required": 6000000000000000001,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        },
+        "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": {
+          "destination": 6000010,
+          "destinationCompanion": 6000010,
+          "funded": 1,
+          "incoming": 1,
+          "index": 1,
+          "required": 6000010,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        }
+      },
+      "vault": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 7516735823657594035,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 0,
+          "required": 7516735823657594035,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 3077180264275111210938,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 1,
+          "required": 3077180264275111210938,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        }
+      }
+    },
+    "source": {
+      "paused": 1,
+      "phase": 3,
+      "state": 3,
+      "successor": [
+        "0xfd36101a0a9d88c7c0a941e46f191c979aa0a1d9",
+        "0x4759e6a94205e507d1a183c144988cc50c0bba1d"
+      ]
+    }
+  },
+  "after_funding": {
+    "block": {
+      "hash": "0xdbb44985ad5af1098e30b71823f8854c2445b5bf273698bd499227a24fac35d8",
+      "number": "0x3ce",
+      "timestamp": "0x6b25f30a"
+    },
+    "destination": {
+      "paused": 0,
+      "phase": 2,
+      "state": 2,
+      "successor": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    },
+    "funding": {
+      "fees": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 1914522318802442,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 0,
+          "required": 1914522318802442,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 1554716940185082,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 1,
+          "required": 1554716940185082,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        }
+      },
+      "rewards": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 34459403032319759,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 0,
+          "required": 34459403032319759,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 23987492674878588,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 1,
+          "required": 23987492674878588,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        }
+      },
+      "royalties": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 6000000000000000001,
+          "destinationCompanion": 6000000000000000001,
+          "funded": 1,
+          "incoming": 1,
+          "index": 0,
+          "required": 6000000000000000001,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        },
+        "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": {
+          "destination": 6000010,
+          "destinationCompanion": 6000010,
+          "funded": 1,
+          "incoming": 1,
+          "index": 1,
+          "required": 6000010,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        }
+      },
+      "vault": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 7516735823657594035,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 0,
+          "required": 7516735823657594035,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 3077180264275111210938,
+          "destinationCompanion": 0,
+          "funded": 1,
+          "incoming": 1,
+          "index": 1,
+          "required": 3077180264275111210938,
+          "returned": 0,
+          "source": 0,
+          "sourceCompanion": 0
+        }
+      }
+    },
+    "source": {
+      "paused": 1,
+      "phase": 1,
+      "state": 1,
+      "successor": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    },
+    "validatedFundedDestinationDomains": 6
+  },
+  "after_import": {
+    "block": {
+      "hash": "0x714cb1ae4a76a3790eebd31263a9bb3e4262c54af3fcfa6d963ea8adbab4689e",
+      "number": "0x3c6",
+      "timestamp": "0x6b25f2ff"
+    },
+    "destination": {
+      "paused": 0,
+      "phase": 2,
+      "state": 2,
+      "successor": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    },
+    "funding": {
+      "fees": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 0,
+          "required": 1914522318802442,
+          "returned": 0,
+          "source": 1914522318802442,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 1,
+          "required": 1554716940185082,
+          "returned": 0,
+          "source": 1554716940185082,
+          "sourceCompanion": 0
+        }
+      },
+      "rewards": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 0,
+          "required": 34459403032319759,
+          "returned": 0,
+          "source": 34459403032319759,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 1,
+          "required": 23987492674878588,
+          "returned": 0,
+          "source": 23987492674878588,
+          "sourceCompanion": 0
+        }
+      },
+      "royalties": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 0,
+          "required": 6000000000000000001,
+          "returned": 0,
+          "source": 6000000000000000001,
+          "sourceCompanion": 6000000000000000001
+        },
+        "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 1,
+          "required": 6000010,
+          "returned": 0,
+          "source": 6000010,
+          "sourceCompanion": 6000010
+        }
+      },
+      "vault": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 0,
+          "required": 7516735823657594035,
+          "returned": 0,
+          "source": 7516735823657594035,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 1,
+          "required": 3077180264275111210938,
+          "returned": 0,
+          "source": 3077180264275111210938,
+          "sourceCompanion": 0
+        }
+      }
+    },
+    "logicalRecords": {
+      "lpDirectSeeds": [
+        [
+          40184212847679983674243184633288579841995169513279304157869508944424510570653,
+          47181787163762592248710325652087236475813397965818762058663276509558631703230,
+          9960166084127751922858,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          64035115818100271688741973822286304906190058428760669687570531617680779079388,
+          47181787163762592248710325652087236475813397965818762058663276509558631703230,
+          7951355613173150239384,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          44327577825159754841809710943181551514688103455496879796927224992980566482206,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "lpLargestLowLimbBits": 0,
+      "lpNodeDigest": "1670e9cf2e138fa180bf3d17a95c27b316a7183f49ae1e6f3e64eb3388632811",
+      "lpNodes": 2023,
+      "lpNonzeroHighLimbs": 0,
+      "lpNonzeroLowLimbs": 0,
+      "lpNonzeroPendingWords": 6,
+      "nftRightsRows": 3,
+      "sourceDomainDigests": [
+        "ef33f1932c7211c8765d96ec4304cf39e80e7f2f4c4dbd14bcd30045cec36d30",
+        "1b40d905d69bb2c150866a61b1fa8c67c775db1c2c335c2e823d5c054e3b30da",
+        "e85c79c9ac71ae6acb98390145767b1d3504ff3ac5f9975ee90399daae62a0bc",
+        "d3762fbf886375c888dd66f61377cea43591d0b3f9e0143e03789f210a616cc6",
+        "1a9ecb7a251c8148f717a1595333b0bfe3dd97cd000e37331adbebb49d5c92ca",
+        "efb0d48fc6ff685c6943d898de8af4d7161b6d14bf26d6cc7a66d8af9adc291a"
+      ]
+    },
+    "source": {
+      "paused": 1,
+      "phase": 1,
+      "state": 1,
+      "successor": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    }
+  },
+  "after_settle": {
+    "block": {
+      "hash": "0x74824128833aa81e76c6a6d2e7ea5a28f7685020fd46630a4edaabeb3e09d534",
+      "number": "0xc3",
+      "timestamp": "0x6b25f05a"
+    },
+    "destination": {
+      "paused": 0,
+      "phase": 4,
+      "state": 2,
+      "successor": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    },
+    "financial": {
+      "LP": {
+        "0x0000000000000000000000000000000000000000": {
+          "directLiabilities": 0,
+          "liabilities": 34459403032319759,
+          "orphaned": 0,
+          "raw": 34459403032319759,
+          "surplus": 0,
+          "treeOutstanding": 34459403032319759
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "directLiabilities": 0,
+          "liabilities": 23987492674878588,
+          "orphaned": 0,
+          "raw": 23987492674878588,
+          "surplus": 0,
+          "treeOutstanding": 23987492674878588
+        }
+      },
+      "artwork": {
+        "minted": 3,
+        "nextToFinalize": 4,
+        "rarityRemaining": [
+          598,
+          300,
+          99
+        ],
+        "remaining": 997
+      },
+      "fees": {
+        "0x0000000000000000000000000000000000000000": {
+          "accounted": 1914522318802442,
+          "buybackBalance": 1914411279573319,
+          "compound": {
+            "47181787163762592248710325652087236475813397965818762058663276509558631703230": 111039229123
+          },
+          "dust": {
+            "47181787163762592248710325652087236475813397965818762058663276509558631703230": 0
+          },
+          "raw": 1914522318802442,
+          "surplus": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "accounted": 1554716940185082,
+          "buybackBalance": 1332638481937698,
+          "compound": {
+            "47181787163762592248710325652087236475813397965818762058663276509558631703230": 222078458247384
+          },
+          "dust": {
+            "47181787163762592248710325652087236475813397965818762058663276509558631703230": 0
+          },
+          "raw": 1554716940185082,
+          "surplus": 0
+        }
+      },
+      "groups": {
+        "47181787163762592248710325652087236475813397965818762058663276509558631703230": {
+          "homePool": 36215304117639473942956184678598083808932734028250661589202473382530834431515,
+          "position": [
+            36215304117639473942956184678598083808932734028250661589202473382530834431515,
+            0,
+            7516735823657594035,
+            3077180264275111210938,
+            18000000000000000000000,
+            2940848648097308791193630408704,
+            1797083305,
+            4
+          ],
+          "shares": 17911521697300902162242
+        }
+      },
+      "membership": 2,
+      "mint": {
+        "phases": [
+          0,
+          0,
+          3
+        ],
+        "recipients": {
+          "0x000000000000000000000000000000000000a0a0": 3,
+          "0x000000000000000000000000000000000000b0b1": 0
+        },
+        "total": 3
+      },
+      "nfts": {
+        "40184212847679983674243184633288579841995169513279304157869508944424510570653": {
+          "LP": {
+            "0x0000000000000000000000000000000000000000": [
+              17032928520641451,
+              1914411279573319
+            ],
+            "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": [
+              19744840142010615,
+              2443198505628012
+            ]
+          },
+          "activationOrdinal": 1,
+          "collectiveEligible": 1,
+          "colorOf": 4,
+          "contributionUSD": 10000000000000000000000,
+          "mintOrdinalOf": 1,
+          "mintStageOf": 3,
+          "nftBucket": 47181787163762592248710325652087236475813397965818762058663276509558631703230,
+          "originalRecipient": "0x000000000000000000000000000000000000a0a0",
+          "owner": "0x000000000000000000000000000000000000a0a0",
+          "paletteOf": 24,
+          "patternOf": 3,
+          "randomness": [
+            40184212847679983674243184633288579841995169513279304157869508944424510570653,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rarityOf": 0,
+          "requestEpochOf": 0,
+          "requestOf": 1,
+          "royalties": {
+            "0x0000000000000000000000000000000000000000": 1500000000000000001,
+            "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": 1500003
+          },
+          "sharesOf": 9960166084127751922858,
+          "ticketStart": 1,
+          "traitsReady": 1,
+          "weightOf": 1
+        },
+        "44327577825159754841809710943181551514688103455496879796927224992980566482206": {
+          "LP": {
+            "0x0000000000000000000000000000000000000000": [
+              0,
+              0
+            ],
+            "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": [
+              0,
+              0
+            ]
+          },
+          "activationOrdinal": 0,
+          "collectiveEligible": 0,
+          "colorOf": 7,
+          "contributionUSD": 0,
+          "mintOrdinalOf": 3,
+          "mintStageOf": 3,
+          "nftBucket": 0,
+          "originalRecipient": "0x000000000000000000000000000000000000a0a0",
+          "owner": "0x000000000000000000000000000000000000a0a0",
+          "paletteOf": 7,
+          "patternOf": 2,
+          "randomness": [
+            44327577825159754841809710943181551514688103455496879796927224992980566482206,
+            0,
+            3,
+            1,
+            1
+          ],
+          "rarityOf": 0,
+          "requestEpochOf": 0,
+          "requestOf": 3,
+          "royalties": {
+            "0x0000000000000000000000000000000000000000": 0,
+            "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": 0
+          },
+          "sharesOf": 0,
+          "ticketStart": 0,
+          "traitsReady": 1,
+          "weightOf": 0
+        },
+        "64035115818100271688741973822286304906190058428760669687570531617680779079388": {
+          "LP": {
+            "0x0000000000000000000000000000000000000000": [
+              13597651952531670,
+              1914411279573319
+            ],
+            "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": [
+              1577375568992577,
+              222078458247384
+            ]
+          },
+          "activationOrdinal": 2,
+          "collectiveEligible": 1,
+          "colorOf": 4,
+          "contributionUSD": 8000000000000000000000,
+          "mintOrdinalOf": 2,
+          "mintStageOf": 3,
+          "nftBucket": 47181787163762592248710325652087236475813397965818762058663276509558631703230,
+          "originalRecipient": "0x000000000000000000000000000000000000a0a0",
+          "owner": "0x000000000000000000000000000000000000b0b1",
+          "paletteOf": 25,
+          "patternOf": 3,
+          "randomness": [
+            64035115818100271688741973822286304906190058428760669687570531617680779079388,
+            998,
+            2,
+            1,
+            1
+          ],
+          "rarityOf": 2,
+          "requestEpochOf": 0,
+          "requestOf": 2,
+          "royalties": {
+            "0x0000000000000000000000000000000000000000": 4500000000000000000,
+            "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": 4500007
+          },
+          "sharesOf": 7951355613173150239384,
+          "ticketStart": 2,
+          "traitsReady": 1,
+          "weightOf": 3
+        }
+      },
+      "principal": {
+        "0x0000000000000000000000000000000000000000": {
+          "idle": 7516735823657594035,
+          "raw": 7516735823657594035,
+          "surplus": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "idle": 3077180264275111210938,
+          "raw": 3077180264275111210938,
+          "surplus": 0
+        }
+      },
+      "royalties": {
+        "0x0000000000000000000000000000000000000000": {
+          "accounted": 6000000000000000001,
+          "allocationCursor": 1,
+          "liabilities": 6000000000000000001,
+          "openingPool": 0,
+          "orphaned": 0,
+          "raw": 6000000000000000001
+        },
+        "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": {
+          "accounted": 6000010,
+          "allocationCursor": 2,
+          "liabilities": 6000010,
+          "openingPool": 0,
+          "orphaned": 0,
+          "raw": 6000010
+        }
+      },
+      "royaltyMembership": {
+        "activationCount": 2,
+        "assetCapacity": 16,
+        "mintEnd": 1797644861,
+        "royaltiesOpen": 1,
+        "royaltiesOpenAt": 1797648461,
+        "totalWeight": 4
+      },
+      "trees": {
+        "0": [
+          2,
+          3828822559146638,
+          2665276963875396
+        ],
+        "47181787163762592248710325652087236475813397965818762058663276509558631703230": [
+          17911521697300902162242,
+          30630580473173121,
+          21322215711003192
+        ]
+      }
+    },
+    "funding": {
+      "fees": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 0,
+          "required": 1914522318802442,
+          "returned": 0,
+          "source": 1914522318802442,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 1,
+          "required": 1554716940185082,
+          "returned": 0,
+          "source": 1554716940185082,
+          "sourceCompanion": 0
+        }
+      },
+      "rewards": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 0,
+          "required": 34459403032319759,
+          "returned": 0,
+          "source": 34459403032319759,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 1,
+          "required": 23987492674878588,
+          "returned": 0,
+          "source": 23987492674878588,
+          "sourceCompanion": 0
+        }
+      },
+      "royalties": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 0,
+          "required": 6000000000000000001,
+          "returned": 0,
+          "source": 6000000000000000001,
+          "sourceCompanion": 6000000000000000001
+        },
+        "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 1,
+          "required": 6000010,
+          "returned": 0,
+          "source": 6000010,
+          "sourceCompanion": 6000010
+        }
+      },
+      "vault": {
+        "0x0000000000000000000000000000000000000000": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 0,
+          "required": 7516735823657594035,
+          "returned": 0,
+          "source": 7516735823657594035,
+          "sourceCompanion": 0
+        },
+        "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": {
+          "destination": 0,
+          "destinationCompanion": 0,
+          "funded": 0,
+          "incoming": 0,
+          "index": 1,
+          "required": 3077180264275111210938,
+          "returned": 0,
+          "source": 3077180264275111210938,
+          "sourceCompanion": 0
+        }
+      }
+    },
+    "source": {
+      "paused": 1,
+      "phase": 1,
+      "state": 1,
+      "successor": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    }
+  },
+  "before_freeze": {
+    "block": {
+      "hash": "0x64a47c945dccf718f37d7051bca6d70942c9a961437adb44bcfa1992d7b32bf0",
+      "number": "0xbc",
+      "timestamp": "0x6b25f053"
+    },
+    "destination": {
+      "paused": 0,
+      "phase": 4,
+      "state": 2,
+      "successor": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    },
+    "nftRights": {
+      "artwork": {
+        "minted": 3,
+        "nextToFinalize": 4,
+        "rarityRemaining": [
+          598,
+          300,
+          99
+        ],
+        "remaining": 997
+      },
+      "mint": {
+        "phases": [
+          0,
+          0,
+          3
+        ],
+        "recipients": {
+          "0x000000000000000000000000000000000000a0a0": 3,
+          "0x000000000000000000000000000000000000b0b1": 0
+        },
+        "total": 3
+      },
+      "nfts": {
+        "40184212847679983674243184633288579841995169513279304157869508944424510570653": {
+          "LP": {
+            "0x0000000000000000000000000000000000000000": [
+              17032928520641441,
+              1914411279573319
+            ],
+            "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": [
+              19744840142010610,
+              2443198505628012
+            ]
+          },
+          "activationOrdinal": 1,
+          "collectiveEligible": 1,
+          "colorOf": 4,
+          "contributionUSD": 10000000000000000000000,
+          "mintOrdinalOf": 1,
+          "mintStageOf": 3,
+          "nftBucket": 47181787163762592248710325652087236475813397965818762058663276509558631703230,
+          "originalRecipient": "0x000000000000000000000000000000000000a0a0",
+          "owner": "0x000000000000000000000000000000000000a0a0",
+          "paletteOf": 24,
+          "patternOf": 3,
+          "randomness": [
+            40184212847679983674243184633288579841995169513279304157869508944424510570653,
+            0,
+            1,
+            1,
+            1
+          ],
+          "rarityOf": 0,
+          "requestEpochOf": 0,
+          "requestOf": 1,
+          "royalties": {
+            "0x0000000000000000000000000000000000000000": 1500000000000000001,
+            "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": 1500003
+          },
+          "sharesOf": 9960166084127751922858,
+          "ticketStart": 1,
+          "traitsReady": 1,
+          "weightOf": 1
+        },
+        "44327577825159754841809710943181551514688103455496879796927224992980566482206": {
+          "LP": {
+            "0x0000000000000000000000000000000000000000": [
+              0,
+              0
+            ],
+            "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": [
+              0,
+              0
+            ]
+          },
+          "activationOrdinal": 0,
+          "collectiveEligible": 0,
+          "colorOf": 7,
+          "contributionUSD": 0,
+          "mintOrdinalOf": 3,
+          "mintStageOf": 3,
+          "nftBucket": 0,
+          "originalRecipient": "0x000000000000000000000000000000000000a0a0",
+          "owner": "0x000000000000000000000000000000000000a0a0",
+          "paletteOf": 7,
+          "patternOf": 2,
+          "randomness": [
+            44327577825159754841809710943181551514688103455496879796927224992980566482206,
+            0,
+            3,
+            1,
+            1
+          ],
+          "rarityOf": 0,
+          "requestEpochOf": 0,
+          "requestOf": 3,
+          "royalties": {
+            "0x0000000000000000000000000000000000000000": 0,
+            "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": 0
+          },
+          "sharesOf": 0,
+          "ticketStart": 0,
+          "traitsReady": 1,
+          "weightOf": 0
+        },
+        "64035115818100271688741973822286304906190058428760669687570531617680779079388": {
+          "LP": {
+            "0x0000000000000000000000000000000000000000": [
+              13597651952531663,
+              1914411279573319
+            ],
+            "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a": [
+              1577375568992573,
+              222078458247384
+            ]
+          },
+          "activationOrdinal": 2,
+          "collectiveEligible": 1,
+          "colorOf": 4,
+          "contributionUSD": 8000000000000000000000,
+          "mintOrdinalOf": 2,
+          "mintStageOf": 3,
+          "nftBucket": 47181787163762592248710325652087236475813397965818762058663276509558631703230,
+          "originalRecipient": "0x000000000000000000000000000000000000a0a0",
+          "owner": "0x000000000000000000000000000000000000b0b1",
+          "paletteOf": 25,
+          "patternOf": 3,
+          "randomness": [
+            64035115818100271688741973822286304906190058428760669687570531617680779079388,
+            998,
+            2,
+            1,
+            1
+          ],
+          "rarityOf": 2,
+          "requestEpochOf": 0,
+          "requestOf": 2,
+          "royalties": {
+            "0x0000000000000000000000000000000000000000": 4500000000000000000,
+            "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba": 4500007
+          },
+          "sharesOf": 7951355613173150239384,
+          "ticketStart": 2,
+          "traitsReady": 1,
+          "weightOf": 3
+        }
+      }
+    },
+    "source": {
+      "paused": 1,
+      "phase": 0,
+      "state": 0,
+      "successor": [
+        "0x0000000000000000000000000000000000000000",
+        "0x0000000000000000000000000000000000000000"
+      ]
+    }
+  }
+}

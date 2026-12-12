@@ -1,5 +1,7 @@
 # Current project review
 
+Current E18 review dated 12 December 2026 uses AAA baseline `10b52418`. The earlier review below retains its exact source scopes.
+
 Reviewed 11 December 2026; Q03 fault/recovery and aged accounting use baseline `a61ee707`; earlier real-control Q03 gas follow-through uses baseline `63bf5415`; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
 This is the current cross-project assessment. [Findings](../docs/AUDIT_FINDINGS.md) owns defects, accepted trust and unresolved limits; [the task ledger](../docs/project-todo.json), [generated Todo](../TODO.md), [qualification sequence](../docs/ROADMAP.md) and [release checklist](../docs/RELEASE_CHECKLIST.md) retain their distinct roles. Technical instructions remain in their owning guides and the [operator manual](../docs/OPERATOR_MANUAL.md).
@@ -302,6 +304,73 @@ and real wall-clock checks. The measured 32 entries fit without prefix reduction
 Earlier over-budget and smaller-prefix evidence retains its original source and
 workload scope. Actual Robinhood provider capacity, complete network fees, other
 heavy selections and operating adoption remain open. [Evidence and source pins](../evidence/claim-fullgraph-20261211/INDEX.json).
+
+## E18 same-chain cutover and funded abort
+
+Two fresh 39-contract bitmap/payload7 V10 peers used actual Access, Pool
+Registry and native Uniswap v4 custody in isolated Anvil. The fixture supplied
+outside market depth, controlled feeds and randomness, and one test royalty
+token. The source had three revealed NFTs across two owners. Two were active
+with unequal principal shares and royalty weights ×1 and ×3. The ×3 NFT had
+transferred. The third NFT was dormant and accrued no holder rewards.
+
+The operator parked the actual main and residual and checked both physical
+liquidity balances reached zero. The same bucket retained its share denominator,
+7.516735823657594035 ETH and 3,077.180264275111210938 ZZZ of attributed principal.
+Freeze captured six cutoffs. The 385 export and 385 import pages matched the
+independently recomputed six roots and one state root across 3,062 records. The
+2,023 full-width LP records contained six nonzero pending words. Direct credits
+and high/low carry limbs were zero in this fixture.
+
+- **Commit.** All eight nonzero backing legs moved in exact units across Vault,
+  Rewards, Royalties and Fees. One transaction retired the source and activated
+  the successor. NFT ownership, original mint records, artwork traits, shares,
+  collective eligibility, individual and collective LP rewards, original-currency
+  royalties, compound, buyback and dust reconciled to their settled source
+  values and physical backing.
+- **Funded abort.** From the same authenticated inert import on the disposable
+  node, the separate branch moved the Vault ETH leg and the ERC-20 royalty leg.
+  It returned exactly 7,516,735,823,657,594,035 wei and 6,000,010 smallest royalty
+  token units. The other six backing legs stayed at the source. Early commit,
+  early finish, unfunded return and duplicate return each failed with the
+  expected selector. The replacement stayed cancelled and all settled rights
+  were restored to the paused source, with principal still parked.
+- **Holder claims.** Eight owner-context payout simulations matched the exact
+  claimable units on each branch. The inactive peer and former owner were
+  refused. The transferred NFT's current owner received the same ZZZ LP and
+  ETH royalty amounts in two actual transactions on each branch. Wallet,
+  liability and backing debits reconciled, with ETH gas accounted separately.
+
+| Isolated stage | Receipts | Total gas used | Peak gas used | Peak padded gas |
+| --- | ---: | ---: | ---: | ---: |
+| Freeze through completed import, shared prefix | 778 | 713,402,653 | 3,048,169 | 3,868,910 |
+| Fund and commit | 9 | 3,555,068 | 1,145,805 | 1,450,783 |
+| Two-leg funded abort and restoration | 6 | 1,820,477 | 575,370 | 725,400 |
+| Holder payouts after commit | 2 | 518,621 | 406,762 | 505,523 |
+| Holder payouts after abort | 2 | 540,521 | 406,762 | 505,523 |
+
+From freeze, the complete sequence used 716,957,721 gas for commit or
+715,223,130 for the funded abort. Count the shared prefix once per branch.
+The separate preparation notice used 461,627 gas and parking used 1,069,627.
+Coordinator measurements preserve full 25% estimate padding and the local 24M
+ceiling. The maximum fresh estimate was 3,095,128. Holder claims preserve the
+12M ceiling and full 20% padding. Aggregate costs matter even when individual
+calls fit comfortably.
+
+The first attempt was intentionally refused before handoff to correct fixture
+parking field indexes. The second stopped after park because the fixture's
+generic ABI encoder refused the zero-address native asset sentinel. The final
+attempt used the corrected fixture. Its extra unused Anvil debug snapshot left
+the block and state root identical. The successful branch snapshot was taken
+after completed import and before funding. The isolated node stopped with no
+pending intent. Production code, limits and existing environments were
+preserved. No unchanged tests ran. [Machine evidence and exact sources](../evidence/canonical-e18-20261212/INDEX.json).
+
+Maximum holder/currency/alias dimensions, populated direct and carry rights,
+actual escrow compatibility, late royalty forwarding, LP resumption after
+cutover, sustained target-chain access and complete fees remain qualification
+work. This fixture has two same-release peers and externally owned holders.
+Deployment, downstream cutover and independent approval remain open.
 
 ## Refreshed bitmap static analysis
 

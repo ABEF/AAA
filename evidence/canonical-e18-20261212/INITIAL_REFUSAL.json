@@ -1,0 +1,17 @@
+{
+  "actual_refusal": "Both reviewed executable files must be bound",
+  "e18_results": 0,
+  "no_unresolved_submission": true,
+  "owned_node_stopped": true,
+  "reason": "Pre-submission review corrected two fixture Position field indexes. The first attempt was intentionally refused.",
+  "retained_scope": "Both graphs and two-position funded setup completed before handoff driver admission.",
+  "subsequent_fixture_refusals": [
+    {
+      "actual_refusal": "Zero address is not permitted",
+      "attempt": "run-002",
+      "no_unresolved_submission": true,
+      "owned_node_stopped": true,
+      "public_transactions": 0
+    }
+  ]
+}

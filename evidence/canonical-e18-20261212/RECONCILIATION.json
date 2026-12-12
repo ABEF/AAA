@@ -1,0 +1,99 @@
+{
+  "abort_returned_nonzero_legs": 2,
+  "abort_tail": {
+    "estimated_gas_peak": 580320,
+    "gas_used_largest_call": 575370,
+    "gas_used_largest_call_label": "finishAbort",
+    "gas_used_total": 1820477,
+    "padded_gas_peak": 725400,
+    "padded_over_12m": 0,
+    "receipts": 6
+  },
+  "active_count": 2,
+  "actual_claims": {
+    "abort": {
+      "gas_used_total": 540521,
+      "padded_gas_peak": 505523,
+      "receipts": 2
+    },
+    "commit": {
+      "gas_used_total": 518621,
+      "padded_gas_peak": 505523,
+      "receipts": 2
+    }
+  },
+  "asset_counts": {
+    "fees": 2,
+    "membership": 0,
+    "nft": 0,
+    "rewards": 2,
+    "royalties": 2,
+    "vault": 2
+  },
+  "captured_nonzero_funding_legs": 8,
+  "claim_probes_per_branch": 8,
+  "commit_tail": {
+    "estimated_gas_peak": 1160626,
+    "gas_used_largest_call": 1145805,
+    "gas_used_largest_call_label": "commit",
+    "gas_used_total": 3555068,
+    "padded_gas_peak": 1450783,
+    "padded_over_12m": 0,
+    "receipts": 9
+  },
+  "complete_abort": {
+    "estimated_gas_peak": 3095128,
+    "gas_used_largest_call": 3048169,
+    "gas_used_largest_call_label": "importRows/rewards/0",
+    "gas_used_total": 715223130,
+    "padded_gas_peak": 3868910,
+    "padded_over_12m": 0,
+    "receipts": 784
+  },
+  "complete_success": {
+    "estimated_gas_peak": 3095128,
+    "gas_used_largest_call": 3048169,
+    "gas_used_largest_call_label": "importRows/rewards/0",
+    "gas_used_total": 716957721,
+    "padded_gas_peak": 3868910,
+    "padded_over_12m": 0,
+    "receipts": 787
+  },
+  "holding_addresses": 2,
+  "nft_count": 3,
+  "notice": {
+    "estimated_gas_peak": 461627,
+    "gas_used_largest_call": 461627,
+    "gas_used_largest_call_label": "startPreparation",
+    "gas_used_total": 461627,
+    "padded_gas_peak": 577034,
+    "padded_over_12m": 0,
+    "receipts": 1
+  },
+  "offline_check_passed": true,
+  "park": {
+    "estimate": 1321875,
+    "gas_used": 1069627,
+    "padded": 1652344
+  },
+  "record_counts": {
+    "fees": 5,
+    "membership": 4,
+    "nft": 1004,
+    "rewards": 2029,
+    "royalties": 12,
+    "vault": 8
+  },
+  "restored_and_migrated_rights_sha256": "4abd6acabdebf770200cde0139b00fe862db04fab647791d3bb7d1c60627f817",
+  "shared": {
+    "estimated_gas_peak": 3095128,
+    "gas_used_largest_call": 3048169,
+    "gas_used_largest_call_label": "importRows/rewards/0",
+    "gas_used_total": 713402653,
+    "padded_gas_peak": 3868910,
+    "padded_over_12m": 0,
+    "receipts": 778
+  },
+  "state_root": "0x3216fbfc2e4067f04fa69cea01b874603b9462741806eb701c2f92f7e5740f57",
+  "total_record_count": 3062
+}

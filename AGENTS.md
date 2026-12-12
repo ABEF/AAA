@@ -169,6 +169,15 @@ records compiler delta and scope limits; this is not independent audit or full C
 
 ## Current implementation and required rights
 
+- E18 `canonical-e18-20261212` covers both bitmap/payload7 V10 peers with
+  three NFTs, 3,062 rows, both actual physical positions parked, eight funded
+  legs on commit and two restored on abort. Two actual owner payouts pass per
+  branch after the rights/backing comparison. Abort leaves the source paused.
+  The largest coordinator call uses 3,868,910 padded gas. Preserve the two
+  fixture refusals, unused debug snapshot and zero direct/carry-word scope.
+  Target fees, maximum dimensions, escrow and live cutover remain open.
+  [Current E18 evidence](evidence/canonical-e18-20261212/INDEX.json).
+
 - The new source-current `activation-bitmap-20261202` normal build retains all
   F6 public ABI/logical rights, with explicit off-chain factory payload7 and
   four-word royalty enrollment presence. Full uint256 birth rounds remain.

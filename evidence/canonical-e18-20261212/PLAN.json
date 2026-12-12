@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "baseline": "10b5241866882cc05e343deacfbbd775704f1018",
+  "build": "activation-bitmap-20261202",
+  "canonical_schema": "ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10",
+  "scope": "Small funded same-chain rehearsal on newly owned isolated EVM state. The earlier component and substitute-venue runs retain their own scopes.",
+  "plan_is_not_execution_evidence": true,
+  "acceptance": [
+    "Use exact current build artifacts and ordinary construction/bindings for the real source and destination Access and Pool Registry graphs. Destination stays inert until source commit.",
+    "Mint and reveal a small collection with varied holders and active/dormant rights. Use actual principal and funded rewards in the fixture. Verify controlled dependencies and capture their limitations.",
+    "Announce the exact compatible sealed replacement, park the funded main and residual and check actual closed custody, drain original reveals and freeze. Settle all six domains and preserve the complete record shapes and approved page limit.",
+    "Verify ordered export and exact import bind the same roots; prevent read failures, omitted records or duplicated records from being counted as completed work. Own one isolated no-pending snapshot as a shared pre-funding checkpoint for the two branches.",
+    "Branch A funds every exact captured asset leg, commits both authority transitions atomically and compares all holder rights and classified backing. Exercise a selected current-owner claim to confirm active rights are spendable.",
+    "Branch B moves a proper subset of positive backing legs, cancels the importer, checks finishAbort refuses with unrestored funds, returns exactly the moved legs and checks original rights/backing and explicit pause state. Claims can resume on the original; parked LP resumption is a separate reviewed action.",
+    "Record direct-call local gas estimates, exact padded limits where applied, included gas and receipt blocks for material calls. Preserve historical and actual provider scope. Keep original approved economic guards and call/page limits.",
+    "Stop only the owned node and retain confirmed receipts, source pins, exact sanitized proof artifacts and explicit scope. Raw journals, runtime bytes and operational configuration stay private. Existing chains, services and signer state remain preserved."
+  ],
+  "include_only_genuinely_executed_checks": true,
+  "unchanged_tests_rerun": 0,
+  "production_approved": false
+}

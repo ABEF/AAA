@@ -199,7 +199,9 @@ Owning Todo: [`custody-composition`](../TODO.md#task-custody-composition), [`nat
 
 ### P13 — Latest complete canonical cutover and abort
 
-Rehearse the actual latest F6/V10 FULL coordinator: freeze, closed physical legs, export, target prefund/import, exact funding, unique source retirement/target activation and fully funded abort restoration. Companion/body equivalence alone is insufficient.
+Rehearse the source-current bitmap/payload7 V10 coordinator: close physical legs, freeze, export, import, transfer exact classified backing, and atomically retire the source and activate the replacement. Rehearse a separate abort after positive backing moves, then return each funded leg before reopening source rights. Include destination prefunds in wider qualification as a distinct balance class.
+
+The three-NFT current-contract fixture completed both paths with actual holder payouts. The largest coordinator call used 3,048,169 gas with a 3,868,910 padded limit. The record count makes aggregate gas and confirmation time separate operating concerns. Qualify maximum dimensions, actual target fees and provider capacity before advancing to a real cutover. [Measured paths](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
 
 Preserve full-width IDs, original mint-recipient/stage counts, ownership, inventory, shares, LP raw phase/pending and every royalty class/cutoff/history/backing category. Cover incomplete/duplicate imports, wrong pins, faults and escrow-contract compatibility.
 

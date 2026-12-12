@@ -35,8 +35,8 @@ candidate. It is not release approval. The [central Todo](../TODO.md#task-securi
 owns remaining work; the [canonical migration design](CANONICAL_HANDOFF.md) records deferred
 future-chain questions, not an implemented transport. Current schema/profile
 evidence is linked from [features](IMPLEMENTATION_STATUS.md) and the
-[report index](../reports/CURRENT_REVIEW.md#evidence-and-history); older handoff/native reports retain their
-original source scope. **Production NOT APPROVED.**
+[current V10 rehearsal](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+Older handoff reports retain their original source scope. **Production NOT APPROVED.**
 
 ## Supported boundary
 
@@ -158,7 +158,9 @@ or emergency import override exists.
 
 ### LP V9 record order
 
-The LP child exports header8words, asset10words, NFT seed8words and raw node31words. Tree0 is equal collective; trees1–4 follow captured bucket order, each with ETH/ZZZ books. Seed ALL minted ordinal weights and direct credits before restoring pending/high/low nodes. Do not flatten claimables and then import the old phase: that changes future rights. Every asset reconciles direct liabilities, per-tree outstanding and actual backing; prefunds cannot substitute. The2023node domain omits only permanently unused tree padding. It needs253node pages even with one minted NFT; target transaction/page gas and full handoff/abort budget remain unqualified. See [exact layout](POSITION_V7.md).
+The LP child exports an eight-word header, ten-word asset records, eight-word NFT seeds and 31-word raw nodes. Tree 0 is equal collective. Trees 1–4 follow captured bucket order and hold separate ETH and ZZZ books. Restore all minted ordinal weights and direct credits before pending, high and low node words. Preserving both the original phase and flattened claimables would change future rights. Each asset reconciles direct liabilities, tree outstanding and actual backing. Prefunds remain separate. The 2,023-node domain excludes permanently unused tree padding and needs 253 node pages even with one minted NFT. [Exact layout](POSITION_V7.md).
+
+The current three-NFT rehearsal measured all 385 export and 385 import pages through actual receipts. Peak padded gas was 993,032 for an export and 3,868,910 for an import. Measure both the largest call and the complete sequence for the exact target population, currency set, aliases and provider before freezing. [Measured scope](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
 
 ## Backing, cutoffs and late receipts
 
@@ -198,8 +200,9 @@ then `canonicalRestore` receives a zero-value acknowledgment and forwards that
 already transferred amount. It must not demand another copy of ETH as `msg.value`.
 Unfunded legs are not fabricated, and source/destination prefunds remain separate.
 `finishAbort` checks all returned legs and module backing before reopening source
-rights. Successfully settled cutoff accounting remains settled. No timeout,
-administrator balance edit or emergency principal withdrawal bypass exists.
+rights. Successfully settled cutoff accounting remains settled. The original
+pause and parked LP require separate operator review before maintenance resumes.
+No timeout, administrator balance edit or emergency principal withdrawal bypass exists.
 
 After source retirement, abort and source reopening are impossible. The active
 replacement can later prepare another reviewed same-chain replacement; old

@@ -1,0 +1,30 @@
+{
+  "destination_commitment": "0xe271e3a797d3ceba7c65241101a22868c495e1a51a11c4ec2551a0e52e3e0e10",
+  "gas": {
+    "by_operation": {
+      "startPreparation": {
+        "calls": 1,
+        "estimate_peak": 461627,
+        "padded_over_12m": 0,
+        "padded_peak": 577034,
+        "peak": 461627,
+        "total_used": 461627
+      }
+    },
+    "ephemeral_cap": 24000000,
+    "isolated_receipts": [
+      {
+        "block": 186,
+        "calldata_sha256": "8933d901b99faeef9369e2500c281967fd245d600cf2f29a966ce5febd561340",
+        "estimated_gas": 461627,
+        "gas_used": 461627,
+        "label": "startPreparation",
+        "padded_gas": 577034,
+        "receipt_hash": "0x90db0ef523b7036f1cfe7bf98c94b08ffe57234568ddb668127c66cefe3cd75f"
+      }
+    ],
+    "padding_bps": 2500,
+    "total_gas_used": 461627
+  },
+  "notice_hash": "0xe500b390f3deb234714116b67a9ecc198e8bf51c93f94f2e93122cab59ed6366"
+}

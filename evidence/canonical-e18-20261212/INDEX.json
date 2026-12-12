@@ -1,0 +1,154 @@
+{
+  "artifacts": [
+    {
+      "bytes": 559,
+      "path": "BRANCH_ORIGIN.json",
+      "sha256": "3496d6f625971b56652aa66b60090be83550ed63a7d5dbbb56ba5c589e3e1904"
+    },
+    {
+      "bytes": 124,
+      "path": "CLEANUP.json",
+      "sha256": "4dafc96219cf99e1abef2d14923c275ea19754bbb8f9d66202fcbda47eff1e13"
+    },
+    {
+      "bytes": 645,
+      "path": "CONSTRUCTION_source.json",
+      "sha256": "e4527d82c0f6e575b2a9c67fe0e758f90af8083bfa73fe9ec3622cba50363522"
+    },
+    {
+      "bytes": 645,
+      "path": "CONSTRUCTION_target.json",
+      "sha256": "e5d182ed7911dbd4aca51ec5f4114be0cda7c4c27fbb01502ed83fc30291d429"
+    },
+    {
+      "bytes": 727,
+      "path": "DRIVER_SOURCES.json",
+      "sha256": "a66fb2374bed364957c705205f5d18ca7516545850e4a521f2b58936aeb8af32"
+    },
+    {
+      "bytes": 7673,
+      "path": "HANDOFF_ABORT.json",
+      "sha256": "d5708d273767609ef32b4e88d00da937e66ecbc6d35294d0ae771b39caf96ab9"
+    },
+    {
+      "bytes": 909,
+      "path": "HANDOFF_ANNOUNCE.json",
+      "sha256": "291dac98d771f13b4d37384a5b181642e2102c98ddbdd58ff4f9015ef1cbdc6f"
+    },
+    {
+      "bytes": 8064,
+      "path": "HANDOFF_COMMIT.json",
+      "sha256": "7c5a394f72a6156f2b816b5705e644e8c73feb6356992a9e90d0ee70b63c9c12"
+    },
+    {
+      "bytes": 284845,
+      "path": "HANDOFF_SHARED.json",
+      "sha256": "19e584a7f4164061e58aa01a1805dc1e3b5bab1b5cba9648d34661bbc11b3429"
+    },
+    {
+      "bytes": 1492,
+      "path": "HOLDER_PAYOUTS_abort.json",
+      "sha256": "b637d5be42cd3f274d296e9d528fe827b5801fca6968a72d241f2a51e4dd559d"
+    },
+    {
+      "bytes": 1492,
+      "path": "HOLDER_PAYOUTS_commit.json",
+      "sha256": "06156a0392ca445c22c5af268d62db2ffb0e852f3669885743e2b0c0156c12d6"
+    },
+    {
+      "bytes": 635,
+      "path": "INITIAL_REFUSAL.json",
+      "sha256": "22072508792234d4fe441d391e669094832712882f38fe8e098d14213c91b790"
+    },
+    {
+      "bytes": 184,
+      "path": "PHASE_SOURCES.json",
+      "sha256": "414b996ac66437ff0122626ff6140a12f34be0dddaa43de8c15e346d2ccf0de3"
+    },
+    {
+      "bytes": 2477,
+      "path": "PLAN.json",
+      "sha256": "6a842b1d2b178fe3452a747dcf8759f4b21ef3f460feb71e4e480eae7d71d9f2"
+    },
+    {
+      "bytes": 272,
+      "path": "PRESERVATION.json",
+      "sha256": "3cbc7029b047a8a35e01bb469a9a37dcd88cdc852f6afb84711dcdc07d2b6b08"
+    },
+    {
+      "bytes": 2577,
+      "path": "RECONCILIATION.json",
+      "sha256": "6c9d0998fe4c164e65e4ed9de81c97d06869404630f17a0ccf9fb8c3d61ab793"
+    },
+    {
+      "bytes": 1039,
+      "path": "RESULT.json",
+      "sha256": "d8dc6ce93c7d1a507ad7a2455968694ecfbb140e5cc6b634c4a5b00f7c562ccb"
+    },
+    {
+      "bytes": 48685,
+      "path": "RIGHTS_abort.json",
+      "sha256": "6e18f9ac64446efda498cce435f82904743c03820578cdba46115c9288c9ce04"
+    },
+    {
+      "bytes": 41496,
+      "path": "RIGHTS_commit.json",
+      "sha256": "4efbc3c9e8a10872e020a715d3848318f429d5b677ea50f9069d12dfeaabce70"
+    },
+    {
+      "bytes": 1136,
+      "path": "SOURCE_PARKED.json",
+      "sha256": "b5856cb6f539f2ea22753e375c10d97cc1870949dd31e251806acce49815db73"
+    },
+    {
+      "bytes": 2360,
+      "path": "SOURCE_PHYSICAL_POSITIONS.json",
+      "sha256": "cb2655f30dcaf33dd775bf7ae23fefdbfa20b14111d0e59641c706168b3bf11d"
+    },
+    {
+      "bytes": 625,
+      "path": "UNUSED_DEBUG_SNAPSHOT_RESULT.json",
+      "sha256": "c156916ff04a635dee4ac8dd7d39da2ce8632acc4cebbe2504fd24d29c3e877c"
+    },
+    {
+      "bytes": 1298,
+      "path": "verification/check_abi.py",
+      "sha256": "c1610985a88ff62ec6ea0e275e8383d5960e4078e276f0c93c50c4cc56d6dadb"
+    },
+    {
+      "bytes": 7842,
+      "path": "verification/check_run.py",
+      "sha256": "abee6a4fb1560defab079d186b10e5a05ff2bde33108212da8a2c27f3515e068"
+    },
+    {
+      "bytes": 30481,
+      "path": "verification/handoff_rights.py",
+      "sha256": "ff0d58d30d9500a58001e3d982853f703daa88562d1fa42167932dc907649b78"
+    },
+    {
+      "bytes": 21850,
+      "path": "verification/handoff_steps.py",
+      "sha256": "6b1419e743910a66fa241f52e01ca90314010986777857585e11c18429e5c631"
+    },
+    {
+      "bytes": 21908,
+      "path": "verification/run.py",
+      "sha256": "d0ad55edac27763ea934a3e335026e8c30a40d45ad7aed84b728f77e934fbcac"
+    }
+  ],
+  "canonical_schema": "ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10",
+  "case": "E18 current-contract same-chain handoff and funded abort",
+  "local_run": "run-003",
+  "normal_build": "activation-bitmap-20261202",
+  "production_approved": false,
+  "public_transactions": 0,
+  "scope": [
+    "Small funded local fixture with two independently deployed exact current 39-instance peers.",
+    "A shared authenticated inert import prefix precedes two separate local execution histories.",
+    "Controlled market, feed, royalty token and randomness inputs retain their fixture scope.",
+    "Target-chain fees/gas, maximum carrier dimensions, contract-holder escrows and independent audit remain open."
+  ],
+  "source_baseline": "10b5241866882cc05e343deacfbbd775704f1018",
+  "status": "isolated_rehearsal_passed",
+  "unchanged_tests_rerun": 0
+}

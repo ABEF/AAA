@@ -1,0 +1,19 @@
+{
+  "all_exact_normal_initcode_executions_authenticated": true,
+  "binding_receipts": 19,
+  "build_profile": "activation-bitmap-20261202",
+  "chain_id": 4663,
+  "discovered_instances": 39,
+  "existing_nodes_contacted": false,
+  "offline_planner_top_level_payloads_match_actual": true,
+  "production_approved": false,
+  "production_operating_configuration_performed": false,
+  "public_transactions": 0,
+  "release_ready": false,
+  "sealed": false,
+  "status": "controlled_local_constructor_and_binding_rehearsal_passed",
+  "top_level_create_receipts": 25,
+  "total_actual_gas": 144081129,
+  "total_receipts": 44,
+  "worst_padded_gas": 14194383
+}

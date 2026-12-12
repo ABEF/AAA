@@ -1,0 +1,290 @@
+{
+  "branch": {
+    "final_balances": [
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "destination": "7516735823657594035",
+        "index": 0,
+        "role": "vault",
+        "slot": 1,
+        "source": "0"
+      },
+      {
+        "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+        "destination": "3077180264275111210938",
+        "index": 1,
+        "role": "vault",
+        "slot": 1,
+        "source": "0"
+      },
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "destination": "34459403032319759",
+        "index": 0,
+        "role": "rewards",
+        "slot": 3,
+        "source": "0"
+      },
+      {
+        "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+        "destination": "23987492674878588",
+        "index": 1,
+        "role": "rewards",
+        "slot": 3,
+        "source": "0"
+      },
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "destination": "6000000000000000001",
+        "index": 0,
+        "role": "royalties",
+        "slot": 4,
+        "source": "0"
+      },
+      {
+        "asset": "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba",
+        "destination": "6000010",
+        "index": 1,
+        "role": "royalties",
+        "slot": 4,
+        "source": "0"
+      },
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "destination": "1914522318802442",
+        "index": 0,
+        "role": "fees",
+        "slot": 5,
+        "source": "0"
+      },
+      {
+        "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+        "destination": "1554716940185082",
+        "index": 1,
+        "role": "fees",
+        "slot": 5,
+        "source": "0"
+      }
+    ],
+    "funded_balances": [
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "destination": "7516735823657594035",
+        "index": 0,
+        "role": "vault",
+        "slot": 1,
+        "source": "0"
+      },
+      {
+        "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+        "destination": "3077180264275111210938",
+        "index": 1,
+        "role": "vault",
+        "slot": 1,
+        "source": "0"
+      },
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "destination": "34459403032319759",
+        "index": 0,
+        "role": "rewards",
+        "slot": 3,
+        "source": "0"
+      },
+      {
+        "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+        "destination": "23987492674878588",
+        "index": 1,
+        "role": "rewards",
+        "slot": 3,
+        "source": "0"
+      },
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "destination": "6000000000000000001",
+        "index": 0,
+        "role": "royalties",
+        "slot": 4,
+        "source": "0"
+      },
+      {
+        "asset": "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba",
+        "destination": "6000010",
+        "index": 1,
+        "role": "royalties",
+        "slot": 4,
+        "source": "0"
+      },
+      {
+        "asset": "0x0000000000000000000000000000000000000000",
+        "destination": "1914522318802442",
+        "index": 0,
+        "role": "fees",
+        "slot": 5,
+        "source": "0"
+      },
+      {
+        "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+        "destination": "1554716940185082",
+        "index": 1,
+        "role": "fees",
+        "slot": 5,
+        "source": "0"
+      }
+    ],
+    "funded_legs": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "gas": {
+      "by_operation": {
+        "commit": {
+          "calls": 1,
+          "estimate_peak": 1160626,
+          "padded_over_12m": 0,
+          "padded_peak": 1450783,
+          "peak": 1145805,
+          "total_used": 1145805
+        },
+        "fund": {
+          "calls": 8,
+          "estimate_peak": 374316,
+          "padded_over_12m": 0,
+          "padded_peak": 467895,
+          "peak": 333457,
+          "total_used": 2409263
+        }
+      },
+      "ephemeral_cap": 24000000,
+      "isolated_receipts": [
+        {
+          "block": 967,
+          "calldata_sha256": "59715377b1ca147fa159d979b829cf2ca4a257541071da2688fc5c63525e9f0f",
+          "estimated_gas": 319143,
+          "gas_used": 311384,
+          "label": "fund/vault/0",
+          "padded_gas": 398929,
+          "receipt_hash": "0x2a35af56e5f7ac938426de7c7e36c6c3cd6ae872926d76aa49d7fe8ea34a2e0c"
+        },
+        {
+          "block": 968,
+          "calldata_sha256": "4afc21d8aadcc31e056b4652114f8c200ab7af6ab162e9812d0b2f6ebfd9b215",
+          "estimated_gas": 358667,
+          "gas_used": 326208,
+          "label": "fund/vault/1",
+          "padded_gas": 448334,
+          "receipt_hash": "0x954db8890a66f1417846917de95f352b19d79e2ab268799a1f3072019957c3e1"
+        },
+        {
+          "block": 969,
+          "calldata_sha256": "2b1a39db36bb9dedb4b2cb340ddf8e02892da7d5a8e429f13fa5602be09f85a4",
+          "estimated_gas": 310997,
+          "gas_used": 294838,
+          "label": "fund/rewards/0",
+          "padded_gas": 388747,
+          "receipt_hash": "0xef8221253f454009b7d1a9877adec2e73af846b19dcaa74412f34a793216f9d8"
+        },
+        {
+          "block": 970,
+          "calldata_sha256": "abf4724762cf4006ef743ebc4652f9ded74b71cded29d8262575ff437b0c3bb4",
+          "estimated_gas": 374316,
+          "gas_used": 333457,
+          "label": "fund/rewards/1",
+          "padded_gas": 467895,
+          "receipt_hash": "0x63c93b632a5931e0bf56c0f748f107e5c21390200f49503c55832d7130e124ee"
+        },
+        {
+          "block": 971,
+          "calldata_sha256": "916bea9eccf188b55b52f008789a9f45e800dd6c3afb79946237e7c255cfb23c",
+          "estimated_gas": 275614,
+          "gas_used": 267855,
+          "label": "fund/royalties/0",
+          "padded_gas": 344518,
+          "receipt_hash": "0x8ebcd40a079dea5f0f019e196de4ddcabed01d9ed8430ef4cb0e6285bdf8b5cd"
+        },
+        {
+          "block": 972,
+          "calldata_sha256": "d48734c02acc162ccd0a0ce44071be5e5b13fce803413736276795dd6833a549",
+          "estimated_gas": 318151,
+          "gas_used": 305592,
+          "label": "fund/royalties/1",
+          "padded_gas": 397689,
+          "receipt_hash": "0x02eb42f7ac254af4bf8725cc40fb727fb59a3b927993afb63fca06edfbf70742"
+        },
+        {
+          "block": 973,
+          "calldata_sha256": "1fb408c02dd02c0327fb8e314c6104fa7cb2619ab19ca0b350cf34212c16f250",
+          "estimated_gas": 278194,
+          "gas_used": 267635,
+          "label": "fund/fees/0",
+          "padded_gas": 347743,
+          "receipt_hash": "0x2bc91a967dfdc149cbd19abb7850834cfaa21280d59aad2389ef1eda519371fd"
+        },
+        {
+          "block": 974,
+          "calldata_sha256": "12afe44c40dadfc4f6a91817eaf82f12e34f8db8179c819e7ed9fa7ca1673fd0",
+          "estimated_gas": 337553,
+          "gas_used": 302294,
+          "label": "fund/fees/1",
+          "padded_gas": 421942,
+          "receipt_hash": "0x6a2651b5f1fad2096bb45661ea1a4e55e06e27faca037667a17e70a1656f4af0"
+        },
+        {
+          "block": 975,
+          "calldata_sha256": "1c70b6f11a8959264597c8f4a7efb8918839da354d4bb29a216ad62e4eb22834",
+          "estimated_gas": 1160626,
+          "gas_used": 1145805,
+          "label": "commit",
+          "padded_gas": 1450783,
+          "receipt_hash": "0xe333329a5c2539f13b4e68d64d4602c0155e790d4c361d34ea3280ac5e44a3b3"
+        }
+      ],
+      "padding_bps": 2500,
+      "total_gas_used": 3555068
+    },
+    "mode": "commit",
+    "negative_checks": [],
+    "phase": [
+      3,
+      3,
+      0,
+      5
+    ]
+  },
+  "head": {
+    "hash": "0x179d1a284392577f61d69923f7bbb9882aabffc61e7077bb539ccebd5baa2772",
+    "number": "0x3d1",
+    "stateRoot": "0xcbb4723f2c7f2681650e390fb45f43071bf0db9001ba08bb0c944b4882ae7c68",
+    "timestamp": "0x6b25f30f"
+  }
+}

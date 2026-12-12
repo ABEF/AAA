@@ -592,3 +592,6 @@ evidence/q03-faults-20261211/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-
 
 # Source-exact isolated mixed claim qualification.
 evidence/claim-fullgraph-20261211/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+
+# Preserve the exact E18 receipt summaries and isolated verification sources.
+evidence/canonical-e18-20261212/** -text whitespace=cr-at-eol

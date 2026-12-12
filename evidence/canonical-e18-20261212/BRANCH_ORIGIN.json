@@ -1,0 +1,15 @@
+{
+  "commit_archived_before_revert": {
+    "hash": "0x179d1a284392577f61d69923f7bbb9882aabffc61e7077bb539ccebd5baa2772",
+    "number": "0x3d1",
+    "stateRoot": "0xcbb4723f2c7f2681650e390fb45f43071bf0db9001ba08bb0c944b4882ae7c68",
+    "timestamp": "0x6b25f30f"
+  },
+  "no_outstanding_intent": true,
+  "same_exact_restored_head": {
+    "hash": "0x714cb1ae4a76a3790eebd31263a9bb3e4262c54af3fcfa6d963ea8adbab4689e",
+    "number": "0x3c6",
+    "stateRoot": "0x2051509423a4372806dd0a003dd76b2318ac654c99a8c38ad322d0b0ba7eb45f",
+    "timestamp": "0x6b25f2ff"
+  }
+}
