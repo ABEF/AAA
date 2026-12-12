@@ -5975,7 +5975,7 @@
         "exportRows(uint8,uint256)": {
           "purpose": "Commit a bounded ordered batch of source records into the canonical snapshot root.",
           "access": "Permissionless in the export phase.",
-          "notes": "Maximum8 rows; uses on-chain cursors, not assumed operator progress.",
+          "notes": "At most eight compact wire rows per call. Check the on-chain cursor and preserve the exact emitted bytes.",
           "inputs": {
             "0": "Fixed domain/protection slot; use this component’s declared slot ordering.",
             "1": "Number of consecutive rows to process, bounded by MAX_ROWS."
@@ -6048,7 +6048,7 @@
         "importRows(uint8,bytes[])": {
           "purpose": "Import source-authenticated ordered records into the inert successor.",
           "access": "Permissionless relay in importer phase.",
-          "notes": "Checks each row against the source’s exact export; cannot replace owners/shares/traits. Inputs: Slot and at most8 exact ABI record byte arrays in order.",
+          "notes": "Re-reads the frozen source and checks each exact wire row in order. Supply the original exported bytes, including compact pages.",
           "inputs": {
             "0": "Fixed domain/protection slot; use this component’s declared slot ordering.",
             "1": "Ordered exact canonical record bytes; bounded batches preserve on-chain cursor/root."
@@ -6094,7 +6094,7 @@
         "prepareImport(address)": {
           "purpose": "Mark an unused unsealed successor as an inert same-chain importer for one source controller.",
           "access": "That deployment’s bootstrap before sealing.",
-          "notes": "Unused local importer only. Both sides require accounting7, LP-allocation1 and exact V10 schema before freezing. No older-runtime relabeling, fractional conversion or public deployment authorization.",
+          "notes": "Unused local importer only. Both sides require accounting7, LP-allocation1 and the exact compact V11 schema before freezing.",
           "inputs": {
             "0": "The one reviewed source controller for an inert compatible importer."
           }
@@ -6172,7 +6172,7 @@
           "access": "Anyone; cancelled importer only after original source restoration.",
           "inputs": {},
           "outputs": {},
-          "notes": "No payment/input/recipient. Authenticates V10 reciprocal lineage, retired source roots and immutable successor import roots. One bounded hop; cannot skip into an unverified destination."
+          "notes": "Authenticates V11 reciprocal lineage, retired source roots and immutable successor import roots. Advances one verified hop without a payment or recipient input."
         },
         "recoverCancelledRoyalties(address,bytes32)": {
           "purpose": "Recover reviewed cancelled royalties into current active rights.",
@@ -6196,7 +6196,7 @@
       }
     },
     "ZZZNFTCanonical": {
-      "purpose": "Fixed V10 ownership/artwork/draw codec plus original-buyer and issuance-stage quota restoration; no custody or independent economic authority.",
+      "purpose": "Fixed V11 ownership and artwork codec that restores draw inventory, original buyers and issuance-stage quotas.",
       "functions": {
         "access()": {
           "purpose": "Identify the fixed controller that supplies this component’s module, governance and lifecycle authorization.",
@@ -6235,7 +6235,7 @@
         "canonicalExport(uint256)": {
           "purpose": "Encode one exact captured NFT ownership, immutable traits and remaining artwork inventory record.",
           "access": "Anyone; read-only.",
-          "notes": "V10 NFT rows append original recipient and phase while retaining the actual CURRENT owner; remaining artwork rows and finalized draw semantics remain. Historical V9 records are incompatible.",
+          "notes": "Minted rows carry current owner, original recipient and phase. The artwork inventory follows in 32 ordered compact pages.",
           "inputs": {
             "0": "Zero-based versioned canonical record row, not necessarily an NFT ordinal."
           },
@@ -6246,10 +6246,10 @@
         "canonicalImport(uint256,bytes)": {
           "purpose": "Import the next source-authenticated NFT ownership, immutable traits and remaining artwork inventory record into an inert successor.",
           "access": "Only fixed CanonicalHandoff.",
-          "notes": "Requires ordered V10 bytes and matching helper/singleton/semantic mint settings. Restores original-buyer lifetime and phase books, never reconstructs them from current ownership. Incomplete imports cannot activate.",
+          "notes": "Requires ordered V11 bytes and matching mint helper, singleton and terms. Restores actual original-buyer history and the complete artwork inventory.",
           "inputs": {
             "0": "Zero-based versioned canonical record row, not necessarily an NFT ordinal.",
-            "1": "Exact versioned ABI-encoded canonical record authenticated against its source."
+            "1": "Exact V11 wire record authenticated against its frozen source."
           }
         },
         "canonicalSettle()": {
@@ -6270,7 +6270,7 @@
           }
         },
         "deploymentConfigurationCommitment()": {
-          "purpose": "Read V10 local policy and fixed mint-helper deployment commitments.",
+          "purpose": "Read local policy and fixed mint-helper deployment commitments.",
           "access": "Anyone; read-only.",
           "outputs": {
             "0": "Hash binding ProtocolPolicy identity/runtime/configuration and optional helper identity/runtime/local settings plus singleton identity/runtime; not a transaction approval."
@@ -8861,7 +8861,7 @@
       }
     },
     "ZZZRewardsCanonical": {
-      "purpose": "Immutable Rewards-owned V9-format raw-tree codec carried unchanged by V10 and authenticated canonical backing coordination; no ordinary claim or arbitrary executor.",
+      "purpose": "Immutable Rewards-owned V11 compact raw-tree codec and authenticated canonical backing transport.",
       "category": "Fixed canonical helper",
       "functions": {
         "access()": {
@@ -8901,18 +8901,18 @@
           "purpose": "Read the bounded number of LP canonical rows.",
           "access": "Anyone; read-only.",
           "outputs": {
-            "0": "1+assets+NFTs+2023 nodes when NFTs exist; empty collections omit nodes. Maximum3026."
+            "0": "One header plus asset and NFT rows, then 253 node pages when NFTs exist. Maximum 1,256 rows."
           },
           "notes": "Only the captured/imported snapshot establishes workload; a pre-capture count does not approve readiness."
         },
         "canonicalExport(uint256)": {
-          "purpose": "Read a source-authenticated raw LP-allocation1 record; its V9-format payload is carried unchanged by the V10 coordinator.",
+          "purpose": "Read a source-authenticated LP-allocation1 record in the V11 wire format.",
           "access": "Anyone; read-only.",
           "inputs": {
             "0": "Zero-based LP-domain row, strictly below canonicalCount."
           },
           "outputs": {
-            "0": "Static ABI bytes: header256, asset320, seed256 or raw node992. No flattening or phase materialization."
+            "0": "256-byte header, 320-byte asset, 256-byte seed, or one bitmap byte with 992 bytes per populated node."
           },
           "notes": "Captured/frozen or retired source. Use coordinator export phase after ALL six domains settle; earlier direct reads can be provisional."
         },
@@ -8923,7 +8923,7 @@
             "0": "Next zero-based LP row, exactly the durable import cursor.",
             "1": "Unmodified source canonicalExport bytes validated by the coordinator root."
           },
-          "notes": "Inert state2 only. Header/asset/NFT seeds precede all nodes. First node requires all authenticated weights; no one-shot1000 enrollment loop."
+          "notes": "Inert state 2. Header, assets and NFT seeds precede all node pages. The first page reconciles every authenticated weight, even if its bitmap is zero."
         },
         "canonicalAssetCount()": {
           "purpose": "Read the captured LP backing asset count.",

@@ -5,9 +5,11 @@ from pathlib import Path,PurePosixPath
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT)not in sys.path:sys.path.insert(0,str(ROOT))
 from zzz_ops.abi import keccak256
-from zzz_ops.deployment_plan import TOP,INTERNAL,MODULES,TYPES,BUILD,BUILD_PINS,ZERO,LEGACY_BUILD_PROFILE,trusted_build,validate
+from zzz_ops.deployment_plan import (TOP,INTERNAL,MODULES,TYPES,BUILD,BUILD_PINS,ZERO,LEGACY_BUILD_PROFILE,
+ COMPACT_BUILD_PROFILE,preparation_profile,trusted_build,validate)
 LIMIT=128*1024*1024
 LEGACY_RUNNER='ba804ab363243762e48b478a698df538b23185d4b73351ffcb9270a0928b3eb2'
+COMPACT_SCHEMA_NAME='ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11'
 READ_METHODS=frozenset(('web3_clientVersion','eth_chainId','eth_getBlockByNumber','eth_getCode',
  'eth_getBalance','eth_getTransactionCount','eth_getTransactionReceipt','eth_getTransactionByHash',
  'eth_estimateGas','eth_call','eth_gasPrice','debug_traceTransaction'))
@@ -103,7 +105,7 @@ class Evidence:
         with gzip.GzipFile(fileobj=io.BytesIO(self.raw(name)))as f:raw=f.read(LIMIT+1)
         require(len(raw)<=LIMIT,'Unbounded gzip');return json.loads(raw),sha(raw)
 
-def expected_bindings(a,inputs,ledger):
+def expected_bindings(a,inputs,ledger,*,build_profile=LEGACY_BUILD_PROFILE):
     """Closed constructor/state expectations, independent of evidence rows."""
     result={}
     def add(role,signature,value,values=()):
@@ -121,15 +123,17 @@ def expected_bindings(a,inputs,ledger):
     for signature in ('isSealed()','paused()','preparationActive()','lpExitStarted()','canonicalState()'):add('access',signature,0)
     for role,signature in (('nft','mintedCount()'),('nft','randomnessConfigured()'),('seadrop_mint','configured()'),('lp_converter','enabled()'),('activation_assets','zzz()'),('migration','currentZZZ()'),('rebalance_confirmation','maxObservationGap()')):add(role,signature,0)
     add('vault','canonicalChainId()',4663);add('rewards','assetCount()',1);add('rewards','isAsset(address)',0,(inputs['zzz'],))
+    compact=build_profile==COMPACT_BUILD_PROFILE
+    if compact:add('canonical','SCHEMA()','0x'+keccak256(COMPACT_SCHEMA_NAME.encode('ascii')).hex())
     add('vault','bucketCount()',0);add('liquidity','activeSecondaryCount()',0)
     add('access','keepers(address)',1,(inputs['keeper'],));add('access','guardians(address)',1,(inputs['guardian'],))
     sale='0x'+encoded(('uint256','address','address','uint256'),(5*10**16,inputs['mint_recipient'],ZERO,1)).hex()
     result[('protocol_policy','salePolicy()',())]=(sale,True)
-    require(len(result)==112,'Wrong closed binding observation inventory')
+    require(len(result)==(113 if compact else 112),'Wrong closed binding observation inventory')
     return result
 
-def check_bindings(bindings,wire,all_addresses,inputs,ledger):
-    expected=expected_bindings(all_addresses,inputs,ledger)
+def check_bindings(bindings,wire,all_addresses,inputs,ledger,*,build_profile=LEGACY_BUILD_PROFILE):
+    expected=expected_bindings(all_addresses,inputs,ledger,build_profile=build_profile)
     require(type(bindings)is list and len(bindings)==len(expected),'Incomplete binding observation inventory')
     seen=set()
     for row in bindings:
@@ -144,7 +148,8 @@ def check_bindings(bindings,wire,all_addresses,inputs,ledger):
         signature=row['signature'];types=tuple(signature.split('(',1)[1][:-1].split(','))if not signature.endswith('()')else()
         request_data=call(signature,types,arguments)
         returns=[x['response'].get('result')for x in wire if x['request']['method']=='eth_call'and x['request']['params'][0].get('to','').lower()==all_addresses[row['role']]and x['request']['params'][0].get('data')==request_data]
-        require(wanted in returns,'Binding observation not present in actual wire')
+        require(returns==[wanted] if key==('canonical','SCHEMA()',()) else wanted in returns,
+            'Binding observation not present in actual wire')
     require(seen==set(expected),'Incomplete binding observation coverage')
 
 def reconcile(evidence,build=None):
@@ -161,6 +166,7 @@ def reconcile(evidence,build=None):
     require(obj('SOURCE_UNCHANGED.json')==stage['tool_sources_sha256'],'Source changed during transactions')
     profile=stage.get('accepted_build_profile',LEGACY_BUILD_PROFILE)
     spec=trusted_build(profile)
+    input_profile=preparation_profile(profile)
     require(stage['accepted_build_files_sha256']==spec['files'],'Accepted build pin inventory or values differ from fixed reviewed build')
     require(type(result.get('chain_id'))is int and result['chain_id']==4663,'Wrong result/approval/chain scope')
     require(result.get('build_profile',LEGACY_BUILD_PROFILE)==profile,'Missing or mismatched result build profile')
@@ -173,7 +179,8 @@ def reconcile(evidence,build=None):
     require(len(raw)<=LIMIT,'Unbounded accepted compiler output');compiler=json.loads(raw)
     plan=obj('offline-plan.json');commit=plan.pop('manifest_sha256');require(sha(canonical(plan))==commit,'Offline plan commitment mismatch')
     actual_input=obj('actual-address-input.json');addresses=actual_input['planned_addresses'];instances=obj('instances.json');by_role={x['role']:x for x in instances}
-    require(validate(actual_input)==actual_input and plan['inputs']==actual_input and plan['input_sha256']==sha(canonical(actual_input)),'Input/plan/chain binding mismatch')
+    require(validate(actual_input,profile=input_profile)==actual_input and plan['inputs']==actual_input and plan['input_sha256']==sha(canonical(actual_input)),'Input/plan/chain binding mismatch')
+    require(profile!=COMPACT_BUILD_PROFILE or plan['profile']==input_profile,'Compact deployment plan profile mismatch')
     require(plan['accepted_build']['files_sha256']==spec['files'],'Plan accepted build identity differs')
     require(plan.get('build_profile',LEGACY_BUILD_PROFILE)==profile and plan['accepted_build'].get('profile',LEGACY_BUILD_PROFILE)==profile,'Missing or mismatched plan build profile')
     require(len(instances)==39 and len(by_role)==39 and len({x['address']for x in instances})==39,'Wrong instance inventory')
@@ -239,7 +246,7 @@ def reconcile(evidence,build=None):
         require('0x'+runtime.hex()in codes,'Actual runtime not observed with getCode')
         if name=='ZZZRoyaltyCodeData':check_carrier_runtime(role,ledger,'0x'+runtime.hex(),row['returned_runtime_hex'])
     bindings=obj('bindings.json')
-    check_bindings(bindings,wire,all_addresses,actual_input['inputs'],ledger)
+    check_bindings(bindings,wire,all_addresses,actual_input['inputs'],ledger,build_profile=profile)
     require(sum(int(x['receipt']['gasUsed'],16)for x in txs)==result['total_actual_gas']and max(x['padded_gas']for x in txs)==result['worst_padded_gas'],'Gas totals differ')
     return {'status':'offline_reconciliation_passed','build_profile':profile,'receipts':44,'top_level_constructors':25,'bindings':19,'instances':39,'binding_observations':len(bindings),'wire_requests':len(wire),'total_actual_gas':result['total_actual_gas'],'worst_padded_gas':result['worst_padded_gas'],'legacy_mutable_transaction_request_capture':legacy,'preflight_request_fields_verified_from_original_wire':False,'preflight_request_scope':'Legacy transaction dictionaries were aliased: original full-cap/estimate/padded preflight gas/nonce/gasPrice fields are source-demonstrated, not exact original wire evidence.'if legacy else 'Immutable request snapshots are available; exact preflight stage fields are not evaluated by this checker.','submission_receipt_trace_getters_verified':True,'node_started':False,'rpc_calls':0,'compiler_runs':0,'tests_rerun':0}
 def main():

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "evidence_kind": "focused V11 Solidity compatibility",
+  "foundry_version": "1.4.4",
+  "solc_version": "0.8.26",
+  "evm_target": "cancun",
+  "offline": true,
+  "cases_passed": 8,
+  "cases_failed": 0,
+  "cases_skipped": 0,
+  "unchanged_test_methods_run": 0,
+  "selected": [
+    {
+      "file": "test/SeaDropCanonical.t.sol",
+      "contract": "SeaDropCanonicalTest",
+      "sha256": "14bd953e7be4cedfeac7023f7639678bdd0f4eba9590545188984c9fb446ae67",
+      "methods": [
+        {
+          "name": "testActualCoordinatorRejectsV9AndV10SchemasBeforePreparingAnImporter()",
+          "scope": "Actual V11 coordinator rejects both stale schemas before admitting the importer.",
+          "status": "pass"
+        },
+        {
+          "name": "testCompactArtworkPagesPreserveRangeBoundariesAndRejectMalformedRows()",
+          "scope": "Nonzero draws on both rarity boundaries and the short final page; rejects stale cursor, prior shape, invalid uint16 value and trailing byte, with rollback.",
+          "status": "pass"
+        },
+        {
+          "name": "testCompleteNFTCodecImportPreservesOwnersDrawsQuotasAndAllArtworkRows()",
+          "scope": "Five SeaDrop mints, original buyer books and owners, completed draws, exact quotas and all 1,000 raw artwork slots.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "file": "test/NativeCustody.t.sol",
+      "contract": "NativeCanonicalFundingTest",
+      "sha256": "28dbdaee68ac3ffdea115b95759106917a3df3ccf2b4f1f35cddf6b7789c0b08",
+      "methods": [
+        {
+          "name": "testCanonicalSchemaNamesNativeAccountingVersion()",
+          "scope": "Current coordinator reports explicit V11 and excludes V10 and earlier transport layouts.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "file": "test/LPRewardConversion.t.sol",
+      "contract": "LPRewardConversionTest",
+      "sha256": "325c224273f8f0ccf520cea08cb6c6d1a05857738d0a515ec268027d1bab129a",
+      "methods": [
+        {
+          "name": "testCanonicalAbortReturnsETHAndSourceBacking()",
+          "scope": "Current compact LP record count, underlying exact source backing return and class preservation.",
+          "status": "pass"
+        },
+        {
+          "name": "testCanonicalNativeBackingImportClaimsAndPrefunds()",
+          "scope": "Current compact LP record count, native backing, prefund separation and paid claim.",
+          "status": "pass"
+        }
+      ]
+    },
+    {
+      "file": "test/SeaDropFullHandoff.t.sol",
+      "contract": "SeaDropFullHandoffTest",
+      "sha256": "7621e414ae1e95d788716570ea12777db25b73f57c967b6717ff477bd186eec5",
+      "methods": [
+        {
+          "name": "testBoundSeaDropFundedV11AbortReturnsBackingAndPreservesOriginalMintBooks()",
+          "scope": "All six canonical domains with actual Access and coordinator; fully funded fixture abort restores backing and source mint books.",
+          "status": "pass"
+        },
+        {
+          "name": "testBoundSeaDropWholeV11CommitCarriesActualLPAndRoyaltyClaimsToCurrentOwner()",
+          "scope": "All six canonical domains with actual Access and coordinator; atomic V11 commit, ownership and current owner LP and royalty claims.",
+          "status": "pass"
+        }
+      ]
+    }
+  ],
+  "initial_no_selection": [
+    {
+      "stage": "brace glob and name-only filter",
+      "tests_executed": 0
+    },
+    {
+      "stage": "literal path and name-only filter",
+      "tests_executed": 0
+    }
+  ],
+  "preserved_initial_refusal": {
+    "file": "test/LPRewardConversion.t.sol",
+    "source_sha256": "411b846cd2ae21b83d08656a421566d189a2d467aa30cfe3350dea117ba0ef01",
+    "stage": "setUp",
+    "affected_cases_reached": 0,
+    "reason": "The fixture left protocolPolicy unbound. Actual Oracle failed calling sourceCallGas on the zero address.",
+    "correction": "The established ProtocolPolicyFixture now binds a real policy before Oracle setup, preserving its normal gas and feed checks."
+  },
+  "whole_handoff_fixture_step_gas": {
+    "funded_abort_peak_body_gas": 4409217,
+    "commit_peak_body_gas": 4409217,
+    "legacy_fixture_cap": 12000000,
+    "scope": "Local Foundry per-step body measurements; separate from actual direct receipts, padded limits and live chain fees."
+  },
+  "scope_limits": [
+    "Mock authority and VRF for NFT-only codec tests.",
+    "Whole SeaDrop compatibility fixture uses exact SeaDrop runtime, actual authorities and current canonical modules, with substitute venue, controlled token, feeds and VRF.",
+    "Current-contract direct receipts, wider market and provider evidence remain separately scoped."
+  ]
+}

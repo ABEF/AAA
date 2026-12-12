@@ -1074,7 +1074,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
 
 <a id="task-security-chain-recovery"></a>
 
-- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. The current V10 isolated rehearsal moved all eight backing legs and preserved exact rights for three NFTs. Its funded abort restored both moved legs and supported holder claims from the paused source. Qualify maximum dimensions, escrow holders and target operating cutover. Collective holder exit permanently blocks this importer.
+- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. Compact V11 preserved exact rights, backing and funded abort in sparse and dense 1,000-NFT fixtures. The 999-mint differential matched the last draw and retained sale closure. Qualify higher currency and bucket counts, escrow holders, direct target fees and operating cutover. Collective holder exit permanently blocks this importer.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -1082,10 +1082,10 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
   - Qualify planned same-chain whole-collection replacement while the source works: one successor epoch, authenticated preparation/freeze/retirement, exact ownership/immutable traits/supply/remaining quotas/inventory/shares and all classified LP/royalty backing.
   - Require complete bounded ordered cutoff/export/import, exact pending/high/low/direct/ticket state and funded abort; no source reopening after retirement, duplicate backing or old-epoch replay. Preserve late royalty receipt/old marketplace receiver forwarding to authenticated successors.
   - Stop mints during preparation and drain every original ordered VRF draw before freeze; no pending-request carry, reroll/provider swap or reconstruction from website data. A permanently unanswered draw remains a blocker requiring original-provider resolution.
-  - Current canonicalV10 is pre-terminal-exit only. Future-chain/post-halt recovery and post-exit royalty-only successor import remain unsupported/deferred, not new current launch gates; no external custodian, bridge or emergency owner rewrite.
+  - Compact V11 is pre-terminal-exit only and requires a matched V11 source and replacement. V10 peers retain their separate wire, artifacts and journals. Future-chain/post-halt and post-exit royalty-only successors remain unsupported.
   - If future-chain support is separately designed, require independently qualified chain-specific finalized source-retirement proof/commitment before irreversible destination rights, with exact verifier/provider/configuration and a new compatibility boundary; do not import historical bridge rows as current state.
   - Approved code hashes do not prove honest successor economics. Import without ERC721 callbacks cannot prove an old escrow releases a replacement NFT; retain read-only holder/code inventory and unresolved holders.
-  - Use the [current E18 rehearsal](reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort) as scoped evidence. Qualify actual escrow holders, maximum cold gas and total costs, dependency faults/interruption, production cutover and independent review. Future-chain/post-halt and post-exit royalty-only successors remain unsupported.
+  - Use the [compact V11 measurements](reports/CURRENT_REVIEW.md#e18-compact-v11-handoff) at their recorded fixture and gas scopes. Qualify actual escrow holders, fresh direct gas and complete costs, production dimensions, interruption/recovery, matching runtime consumers and independent review.
 
   </details>
 
@@ -1273,4 +1273,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `b409060466c49079a5e9cc2aa81594013638646e5a98112817d1e24a99bdd731`.
+Snapshot SHA-256: `e4b0f1bce7e91d46a2ec34f006fadb9d2d98de634b313c09cabe96d41c71be6c`.

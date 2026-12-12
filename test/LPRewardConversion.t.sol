@@ -8,6 +8,7 @@ import {Test} from "forge-std/Test.sol";
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {MockFeed,MockPools} from "./mocks/Mocks.sol";
+import {ProtocolPolicyFixture} from "./helpers/ProtocolPolicyFixture.sol";
 import {ConversionAccess, ConversionToken, ConversionWrapper, ConversionVenue, ConversionReadProbe} from "./RoyaltyConversion.t.sol";
 import {ZZZRewardsCanonical} from "../src/ZZZRewardsCanonical.sol";
 import {ZZZRewards} from "../src/ZZZRewards.sol";
@@ -47,7 +48,8 @@ contract LPRewardConversionTest is Test {
     ConversionVenue venue; ZZZOracle oracle; MockFeed sf; MockFeed ef; bytes32 routeId;MockPools poolRegistry;
     address alice=address(0xa11ce); address bob=address(0xb0b); address carol=address(0xca701);
     function setUp() public {
-        vm.warp(100000);a=new ConversionAccess();nft=new LPConversionNFT();shares=new LPConversionShares();
+        vm.warp(100000);a=new ConversionAccess();ProtocolPolicyFixture.bind(address(a));
+        nft=new LPConversionNFT();shares=new LPConversionShares();
         r=new ZZZRewards(address(a));w=new ConversionWrapper();t=new ConversionToken();
         a.bind(Ids.NFT,address(nft));a.bind(Ids.VAULT,address(shares));a.bind(Ids.MEMBERSHIP,address(shares));
         a.bind(Ids.FEES,address(this));a.bind(Ids.REWARDS,address(r));a.bind(Ids.CANONICAL,address(this));a.setKeeper(address(this),true);
@@ -170,7 +172,7 @@ contract LPRewardConversionTest is Test {
         dest=new ZZZRewards(address(other));other.bind(Ids.REWARDS,address(dest));other.seal();vm.deal(address(dest),1 ether);
         ZZZRewardsCanonical source=ZZZRewardsCanonical(payable(r.canonicalModule()));ZZZRewardsCanonical target=ZZZRewardsCanonical(payable(dest.canonicalModule()));
         a.state(1);source.canonicalCapture();other.state(2);
-        uint256 count=source.canonicalCount();assertEq(count,1+2+3+2023);
+        uint256 count=source.canonicalCount();assertEq(count,1+2+3+253);
         for(uint256 row;row<count;++row)target.canonicalImport(row,source.canonicalExport(row));
     }
     function testCanonicalNativeBackingImportClaimsAndPrefunds()public{

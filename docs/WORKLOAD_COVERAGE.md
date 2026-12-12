@@ -10,6 +10,12 @@ Presence, source identity and scenario counts establish scope, not dynamic
 coverage or release approval. Reuse exact applicable evidence and verify only
 changed behavior or genuinely missing partitions.
 
+The shared workload admission remains pinned to the reviewed bitmap V10
+baseline. Compact V11 has its own compiler, canonical and constructor evidence.
+Use the matching archived sources for the original workload inventory and its
+checker. The V11 candidate requires a separate project-wide source admission.
+[Compact V11 scope](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+
 ## Function and implementation scope
 
 - 40 callable objects:968 functions,40 constructors and13 receive hooks.
@@ -17,7 +23,7 @@ changed behavior or genuinely missing partitions.
   authenticated compiler AST;511 bodyless declarations remain separately labelled.
 - Eight internal-only objects are included, beyond the public ABI catalogue.
 - 199 production Python files and2,251 named lexical definitions, including nested
-  helpers, are in the [current bitmap source-bound inventory](../evidence/bitmap-static-20261203/FUNCTION_INVENTORY_STATIC.json).
+  helpers, are in the [reviewed bitmap V10 inventory](../evidence/bitmap-static-20261203/FUNCTION_INVENTORY_STATIC.json).
   The separate [anonymous-code inventory](../evidence/bitmap-static-20261203/ANONYMOUS_CODE_INVENTORY_STATIC.json)
   records284 Python lambdas. Earlier anonymous inventories remain historical.
   Inventory does not establish execution coverage.

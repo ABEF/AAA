@@ -1,0 +1,38 @@
+[
+  {
+    "actualGas": 406762,
+    "after": {
+      "hash": "0x249cda000e0ab5242e2d55848ab02ca92ec491b6b09fce6273ef085c54346835",
+      "number": "0x121",
+      "timestamp": "0x6b25ff04"
+    },
+    "amount": 1799454027239961,
+    "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+    "before": "0xf4718ba4c4b7fd1f2250603313f35d830a65979f75998401d63b5bea84716642",
+    "estimatedGas": 421269,
+    "gasFeeWei": 406762002847334,
+    "nft": 64035115818100271688741973822286304906190058428760669687570531617680779079388,
+    "owner": "0x000000000000000000000000000000000000b0b1",
+    "paddedGas": 505523,
+    "role": "rewards",
+    "transactionHash": "0xbe55b08bf8490c8b5e2da40b683ee22d92e6877551d22258aa21bbe4c9baec18"
+  },
+  {
+    "actualGas": 133759,
+    "after": {
+      "hash": "0x47eade4761f618680aa318e3f90cb9daf3afdad20f5b32348079b857f740e2ef",
+      "number": "0x122",
+      "timestamp": "0x6b25ff05"
+    },
+    "amount": 4500000000000000000,
+    "asset": "0x0000000000000000000000000000000000000000",
+    "before": "0x249cda000e0ab5242e2d55848ab02ca92ec491b6b09fce6273ef085c54346835",
+    "estimatedGas": 138666,
+    "gasFeeWei": 133759000936313,
+    "nft": 64035115818100271688741973822286304906190058428760669687570531617680779079388,
+    "owner": "0x000000000000000000000000000000000000b0b1",
+    "paddedGas": 166400,
+    "role": "royalties",
+    "transactionHash": "0x8c4dee5de6615ceb369b50e244d2299e034529903ba8b0a157daba9a270aa732"
+  }
+]

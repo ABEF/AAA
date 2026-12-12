@@ -4865,9 +4865,9 @@ This is a separately reviewed operation, not routine LP maintenance. Current imp
 Run the [read-only holder inventory and escrow cutover procedure](HOLDER_PREFLIGHT.md) before preparation and again after freeze. Every code-bearing owner requires a review of its ability to release and claim for the exact replacement; a complete inventory is not approval.
 
 1. Independently review the proposed successor's code, economic compatibility and deployment commitment, including when both peers use the same release. Governance is trusted to approve the exact replacement. Inventory every contract or escrow that owns an NFT and confirm it can release and claim for the new contract address. Rehearse the cutover while the old system is still usable. Never rewrite owners to work around an incompatible escrow.
-2. Require Access.lpExitStarted()==false; terminal principal settlement cannot be imported by this successor. Prepare the compatible canonical V10 destination as an inert importer with CanonicalHandoff.prepareImport(sourceController) before its seal, qualify actual dependencies/randomness and verify its source binding. Governance starts the exact reviewed preparation notice. New mint/contribution/maintenance/config work stops; reveal, transfers, claims and permitted local parking remain available.
+2. Require `Access.lpExitStarted() == false` and read `CanonicalHandoff.SCHEMA()` on both peers. Compact V11 and historical V10 each require an exact matching schema. Bootstrap calls `prepareImport(sourceController)` on the unused destination before its seal. Qualify actual dependencies, randomness and the source binding. Governance starts the exact preparation notice. New minting, contributions, maintenance and configuration stop. Reveals, transfers, claims and permitted parking remain available.
 3. Finish existing provider responses and ordered `finalizeTraits` calls; confirm `unfinished_draws=0`. This is the selected simple policy: reliable funded provider plus draining before replacement. Do not remove the fully-revealed check if a request is stuck. Cancel the exact notice via `cancelPreparation(noticeHash)` if postponing, then restore ordinary controls deliberately.
-4. Park each live bucket with its exact reviewed request and confirm no live LP remains. Governance calls `freeze()` to stop ownership and accounting changes before capture. Any caller can relay the six ordered `settle(slot)` calls, `exportRows(slot,count)` and `importRows(slot,records)` with up to eight rows each, `completeImport()`, and each `fund(slot,index)`. Check both coordinators' current cursors and roots before continuing after an interruption.
+4. Park each live bucket with its exact reviewed request and confirm no live LP remains. Governance calls `freeze()` to stop ownership and accounting changes before capture. Any caller can relay the six ordered `settle(slot)` calls, `exportRows(slot,count)` and `importRows(slot,records)`, `completeImport()`, and each `fund(slot,index)`. Check both coordinators' current handoff ID, cursors and roots before continuing after an interruption.
 5. Verify every root, owner, trait, share, liability, reserve and exact backing. Governance `commit()` atomically retires the source and activates one successor. Finality remains required before service/marketplace cutover. Update canonical address/runtime and complete predecessor-history configuration, payout routing and marketplace collection records; old ERC721 approvals are not imported.
 6. Before commit, `abort()` cancels the importer; return every funded leg via `returnFunds`, then `finishAbort()` only after full restoration. This is not immediate unlock. After successful commit the source cannot be revived by unpausing or cancelling preparation. Late royalty receipts forward one successor at a time through the supported royalty forwarding function. There is no creator-inbox forwarding path.
 
@@ -4882,11 +4882,32 @@ Confirm `canonicalState() == 0` and `preparationActive() == false` on the source
 Access. Check `paused()` and the parked bucket separately before reviewing LP
 resume or unpause. Holder claims can resume with the LP still parked.
 
-The isolated current V10 rehearsal used 778 shared coordinator transactions
+For compact V11, `count` is the number of wire rows in that call, up to eight.
+A single wire row may cover 32 artwork entries or eight LP nodes. Copy the
+exact `RecordExported` bytes in order, including empty LP pages. For example,
+`exportRows(3,1)` exports the next LP wire row. After source export is complete,
+`importRows(3,[EXPORTED_ROW])` relays the exact bytes for the destination's next
+LP cursor. Simulate the exact calldata and reduce the row count if the whole
+bundle lacks the required gas headroom. Once imported, compare all six roots and
+backing legs before funding. [Formats and counts](CANONICAL_HANDOFF.md#workflow-size-and-relay-budget).
+
+The isolated V11 1,000-NFT tests passed commit and funded abort with both sparse
+and dense LP state. The dense fixture used two LP wire rows per relay call.
+Choose the live row count from fresh estimates and the reviewed gas envelope
+for the exact source and receiver. Aggregate cost and timeout planning remain
+necessary even when a single page fits. [V11 gas and proof scope](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+
+The historical V10 rehearsal used 778 shared coordinator transactions
 from freeze through completed import, plus nine for funding and commit or six
 for the tested two-leg funded abort. Before starting a live handoff, measure the
 exact row and backing counts against the target provider and budget for both the
 largest call and the whole sequence. [Measured rehearsal and limits](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+
+For offline V11 constructor review, select the explicit build
+`canonical-compact-20261212` and use input profile `schema17/mint2/V11/execution1/LP3`.
+The unsigned constructor plan checks exact build and arguments. Complete reviewed
+V11 pre-seal configuration, provider checks and matching runtime consumers are
+separate release steps. Keep the V10 plan and journals bound to their original source.
 
 ### Receipts at a cancelled replacement royalty address
 

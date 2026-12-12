@@ -21,7 +21,7 @@ import {MockAccess} from "./mocks/Mocks.sol";
 contract SeaDropCanonicalPeerFixture {
     address public incomingSource;
     address public destinationController;
-    bytes32 public SCHEMA=keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10");
+    bytes32 public SCHEMA=keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11");
     function connect(address source,address destination) external {
         incomingSource=source;destinationController=destination;
     }
@@ -33,7 +33,7 @@ contract SeaDropCanonicalBootstrapAccessFixture is MockAccess {
 }
 
 /// @notice Actual SeaDrop runtime and PoPL issuance produce authenticated source
-/// records. Actual NFT/V10 codec/helper import all records and artwork inventory.
+/// records. Actual NFT codec and helper import mint records and artwork inventory.
 /// This is NFT-domain continuity only: authorities, lifecycle and VRF are mocks;
 /// no LP/reward backing, full coordinator cutover, provider or gas acceptance.
 contract SeaDropCanonicalTest is SeaDropPoPLFixture {
@@ -135,7 +135,7 @@ contract SeaDropCanonicalTest is SeaDropPoPLFixture {
 
     function testCompleteNFTCodecImportPreservesOwnersDrawsQuotasAndAllArtworkRows() public {
         _mintAllStages();_freezeAndCapture();
-        uint256 count=sourceCodec.canonicalCount();assertEq(count,1006);
+        uint256 count=sourceCodec.canonicalCount();assertEq(count,1+5+32);
         for(uint256 row;row<count;++row)_importRow(row);
         destination.codec.canonicalValidate();
         vm.prank(address(destination.peer));destination.codec.canonicalActivate();
@@ -164,6 +164,66 @@ contract SeaDropCanonicalTest is SeaDropPoPLFixture {
             for(uint256 item;item<limit;++item)
                 assertEq(destination.nft.canonicalArtwork(rarity,item),nft.canonicalArtwork(rarity,item));
         }
+    }
+
+    function testCompactArtworkPagesPreserveRangeBoundariesAndRejectMalformedRows() public {
+        vm.warp(config.publicStart);_public(ALICE,5);
+        uint256[5] memory rarityWords=[uint256(0),599,599,897,897];
+        uint256[5] memory drawWords=[uint256(598),0,297,97,0];
+        for(uint256 index;index<rarityWords.length;++index) {
+            uint256 id=nft.tokenAtOrdinal(index+1);
+            vrf.fulfill(nft.requestOf(id),rarityWords[index],drawWords[index]);
+            nft.finalizeTraits(id);
+        }
+        _freezeAndCapture();
+        uint256 firstPage=6;
+        uint256 commonRare=firstPage+18;
+        uint256 rareLegendary=firstPage+28;
+        uint256 lastPage=firstPage+31;
+        assertEq(sourceCodec.canonicalCount(),lastPage+1);
+        for(uint256 row;row<commonRare;++row)_importRow(row);
+
+        bytes memory overlap=sourceCodec.canonicalExport(commonRare);
+        assertEq(overlap.length,64);
+        assertEq(_artworkValue(overlap,22),600);
+        assertEq(_artworkValue(overlap,23),0);
+        assertEq(_artworkValue(overlap,24),300);
+        _rejectArtworkRow(commonRare+1,sourceCodec.canonicalExport(commonRare+1));
+        _rejectArtworkRow(commonRare,abi.encode(uint8(0),uint256(598),uint16(600)));
+        overlap[48]=0x01;overlap[49]=0x2d;
+        _rejectArtworkRow(commonRare,overlap);
+        assertEq(destination.nft.canonicalArtwork(0,598),0);
+        _importRow(commonRare);
+        _rejectArtworkRow(commonRare,sourceCodec.canonicalExport(commonRare));
+        assertEq(destination.nft.canonicalArtwork(0,598),600);
+        assertEq(destination.nft.canonicalArtwork(0,599),0);
+        assertEq(destination.nft.canonicalArtwork(1,0),300);
+
+        for(uint256 row=commonRare+1;row<lastPage;++row)_importRow(row);
+        bytes memory secondOverlap=sourceCodec.canonicalExport(rareLegendary);
+        assertEq(_artworkValue(secondOverlap,1),299);
+        assertEq(_artworkValue(secondOverlap,4),99);
+        assertEq(destination.nft.canonicalArtwork(1,297),299);
+        assertEq(destination.nft.canonicalArtwork(2,0),99);
+
+        bytes memory last=sourceCodec.canonicalExport(lastPage);
+        assertEq(last.length,16);
+        assertEq(_artworkValue(last,5),100);
+        _rejectArtworkRow(lastPage,bytes.concat(last,hex"00"));
+        _importRow(lastPage);
+        assertEq(destination.nft.canonicalArtwork(2,97),100);
+        assertEq(destination.nft.canonicalArtwork(2,99),0);
+        destination.codec.canonicalValidate();
+    }
+
+    function _artworkValue(bytes memory page,uint256 index) private pure returns(uint16) {
+        return (uint16(uint8(page[2*index]))<<8)|uint8(page[2*index+1]);
+    }
+
+    function _rejectArtworkRow(uint256 row,bytes memory record) private {
+        vm.prank(address(destination.peer));
+        vm.expectRevert(ZZZModule.InvalidState.selector);
+        destination.codec.canonicalImport(row,record);
     }
 
     function testIncompleteImportCannotActivateOrValidateUnrestoredMintCounts() public {
@@ -260,14 +320,16 @@ contract SeaDropCanonicalTest is SeaDropPoPLFixture {
         assertEq(helper.totalMinted(),5);
     }
 
-    function testActualCoordinatorRejectsV9SchemaBeforePreparingAnImporter() public {
-        sourcePeer.setSchema(keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_V9"));
+    function testActualCoordinatorRejectsV9AndV10SchemasBeforePreparingAnImporter() public {
         SeaDropCanonicalBootstrapAccessFixture target=new SeaDropCanonicalBootstrapAccessFixture();
         target.setProtocolPolicy(address(new ZZZProtocolPolicy(address(target),CREATOR)));
         ZZZVault targetVault=new ZZZVault(address(target),block.chainid,address(new ZZZMigrationBudget(address(target))));
         target.bind(Ids.VAULT,address(targetVault));
         ZZZCanonicalHandoff handoff=new ZZZCanonicalHandoff(address(target));
         target.bind(Ids.CANONICAL,address(handoff));
+        sourcePeer.setSchema(keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_V9"));
+        vm.expectRevert(ZZZCanonicalHandoff.UnsupportedTransport.selector);handoff.prepareImport(address(access));
+        sourcePeer.setSchema(keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10"));
         vm.expectRevert(ZZZCanonicalHandoff.UnsupportedTransport.selector);handoff.prepareImport(address(access));
         assertEq(handoff.phase(),0);assertEq(target.canonicalState(),0);
         assertEq(handoff.incomingSource(),address(0));

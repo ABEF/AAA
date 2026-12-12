@@ -1,0 +1,18 @@
+{
+  "build_profile": "canonical-compact-20261212",
+  "counts": {
+    "inert_data_children": 2,
+    "internal_helpers": 12,
+    "top_level": 25,
+    "total_instances": 39
+  },
+  "incomplete_input_refused_for_submission": true,
+  "profile": "schema17/mint2/V11/execution1/LP3",
+  "public_transactions": 0,
+  "refused_crossed_profile_combinations": [
+    "canonical-compact-20261212",
+    "activation-bitmap-20261202"
+  ],
+  "rpc_performed": false,
+  "unsigned": true
+}

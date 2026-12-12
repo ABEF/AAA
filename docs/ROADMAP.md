@@ -199,9 +199,13 @@ Owning Todo: [`custody-composition`](../TODO.md#task-custody-composition), [`nat
 
 ### P13 — Latest complete canonical cutover and abort
 
-Rehearse the source-current bitmap/payload7 V10 coordinator: close physical legs, freeze, export, import, transfer exact classified backing, and atomically retire the source and activate the replacement. Rehearse a separate abort after positive backing moves, then return each funded leg before reopening source rights. Include destination prefunds in wider qualification as a distinct balance class.
+Qualify the compact bitmap/payload7 V11 coordinator with matched peers. Close physical legs, freeze, carry the complete artwork and LP inventories, transfer exact classified backing, then atomically retire the source and activate the replacement. On the separate funded abort path, return each moved leg before source claims reopen. Include destination prefunds as a separate balance class.
 
-The three-NFT current-contract fixture completed both paths with actual holder payouts. The largest coordinator call used 3,048,169 gas with a 3,868,910 padded limit. The record count makes aggregate gas and confirmation time separate operating concerns. Qualify maximum dimensions, actual target fees and provider capacity before advancing to a real cutover. [Measured paths](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+The historical three-NFT V10 fixture completed both paths with actual holder payouts. Its largest coordinator call used 3,048,169 gas with a 3,868,910 padded limit. Record count, aggregate gas and confirmation time must each be qualified for V11. Check actual target fees and provider capacity before a real cutover. [V10 measured paths](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+
+Compact V11 now preserves exact rights and funded abort in sparse and dense
+1,000-NFT fixtures. Measure direct target-chain calls for the exact runbook and
+provider before freezing. [V11 evidence and remaining limits](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
 
 Preserve full-width IDs, original mint-recipient/stage counts, ownership, inventory, shares, LP raw phase/pending and every royalty class/cutoff/history/backing category. Cover incomplete/duplicate imports, wrong pins, faults and escrow-contract compatibility.
 

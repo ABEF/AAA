@@ -368,7 +368,7 @@ contract ZZZVaultCanonical {
     }
     function _recoveryPeer(address controller) private view returns(ICanonicalRecoveryRoute peer) {
         peer = ICanonicalRecoveryRoute(IZZZAccess(controller).canonicalHandoff());
-        if(peer.SCHEMA() != keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10") ||
+        if(peer.SCHEMA() != keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11") ||
             peer.access() != controller) revert InvalidState();
     }
 }

@@ -24,10 +24,15 @@ interface IExactLPRewardsParent {
     function canonicalSend(address,address,uint256) external;
 }
 
-/// @notice Immutable V9 raw-tree codec and exact backing transport for Rewards.
+/// @notice Immutable V11 compact raw-tree codec and exact backing transport for Rewards.
 /// @dev The constructing Rewards is the only parent. No delegatecall, arbitrary
 /// executor, operator-selected accounting or ordinary payout authority exists.
 contract ZZZRewardsCanonical is ZZZModule, ReentrancyGuard {
+    uint256 private constant NODE_LIMIT = 2023;
+    uint256 private constant NODES_PER_PAGE = 8;
+    uint256 private constant NODE_BYTES = 31 * 32;
+    uint256 private constant NODE_PAGES = (NODE_LIMIT + NODES_PER_PAGE - 1) / NODES_PER_PAGE;
+
     IExactLPRewardsParent public immutable rewards;
     address[] private assets;
     uint256[] private amounts;
@@ -126,7 +131,7 @@ contract ZZZRewardsCanonical is ZZZModule, ReentrancyGuard {
         if(!captured || _state()!=1)revert CanonicalState();
     }
     function canonicalCount() public view returns(uint256) {
-        return 1+assetTotal+nftTotal+(nftTotal==0?0:2023);
+        return 1+assetTotal+nftTotal+(nftTotal==0?0:NODE_PAGES);
     }
     function canonicalExport(uint256 row) external view returns(bytes memory) {
         if(_reentrancyGuardEntered() || !captured || (_state()!=1 && _state()!=3) || row>=canonicalCount())
@@ -156,9 +161,7 @@ contract ZZZRewardsCanonical is ZZZModule, ReentrancyGuard {
                 revert CanonicalState();
             return abi.encode(r);
         }
-        Records.CanonicalNode memory r=rewards.canonicalNode(row-nftTotal+1);
-        if(r.node!=row-nftTotal+1)revert CanonicalState();
-        return abi.encode(r);
+        return _exportNodePage(row - nftTotal);
     }
 
     function canonicalImport(uint256 row,bytes calldata record) external onlyHandoff nonReentrant {
@@ -197,11 +200,66 @@ contract ZZZRewardsCanonical is ZZZModule, ReentrancyGuard {
             if(IExactLPOrdinals(access.module(Ids.NFT)).tokenAtOrdinal(row+1)!=r.id)revert CanonicalState();
             rewards.canonicalWrite(1,record);return;
         }
-        if(record.length!=992)revert CanonicalState();
-        Records.CanonicalNode memory r=abi.decode(record,(Records.CanonicalNode));
-        if(r.node!=row-nftTotal+1)revert CanonicalState();
-        if(r.node==1)_roots(); // ALL weights must exist before ANY pending/phase.
-        rewards.canonicalWrite(2,record);
+        _importNodePage(row - nftTotal, record);
+    }
+
+    function _pageBounds(uint256 page) private pure returns (uint256 first, uint256 count) {
+        first = page * NODES_PER_PAGE + 1;
+        count = NODE_LIMIT + 1 - first;
+        if (count > NODES_PER_PAGE) count = NODES_PER_PAGE;
+    }
+
+    function _nodeHasValue(Records.CanonicalNode memory node) private pure returns (bool) {
+        for (uint256 i; i < node.pending.length; ++i) {
+            if ((node.pending[i] | uint256(node.high[i]) | node.low[i]) != 0) return true;
+        }
+        return false;
+    }
+
+    /// @dev One bitmap byte (least-significant bit first), followed by each set
+    /// bit's unmodified ABI node payload in order. Even an empty page is a row.
+    function _exportNodePage(uint256 page) private view returns (bytes memory record) {
+        (uint256 first, uint256 count) = _pageBounds(page);
+        record = new bytes(1 + count * NODE_BYTES);
+        uint8 mask;
+        uint256 length = 1;
+        for (uint256 i; i < count; ++i) {
+            Records.CanonicalNode memory node = rewards.canonicalNode(first + i);
+            if (node.node != first + i) revert CanonicalState();
+            if (!_nodeHasValue(node)) continue;
+            mask |= uint8(1 << i);
+            bytes memory encodedNode = abi.encode(node);
+            assembly ("memory-safe") {
+                mcopy(add(add(record, 0x20), length), add(encodedNode, 0x20), mload(encodedNode))
+            }
+            length += NODE_BYTES;
+        }
+        record[0] = bytes1(mask);
+        // The allocated buffer covers the dense case. Publish only its used bytes.
+        assembly ("memory-safe") { mstore(record, length) }
+    }
+
+    function _importNodePage(uint256 page, bytes calldata record) private {
+        (uint256 first, uint256 count) = _pageBounds(page);
+        if (record.length == 0) revert CanonicalState();
+        uint256 mask = uint8(record[0]);
+        if (mask >> count != 0) revert CanonicalState();
+        if (page == 0) _roots(); // ALL weights must exist before ANY pending/phase, even for an empty page.
+        uint256 offset = 1;
+        // The coordinator authenticates the whole page against the frozen source.
+        // Inert fresh parents have empty books, and ordered, non-overlapping
+        // pages are the only writer of node payloads after seeding the weights.
+        for (uint256 i; i < count; ++i) {
+            if ((mask & (1 << i)) == 0) continue;
+            uint256 end = offset + NODE_BYTES;
+            if (end > record.length) revert CanonicalState();
+            bytes calldata payload = record[offset:end];
+            Records.CanonicalNode memory node = abi.decode(payload, (Records.CanonicalNode));
+            if (node.node != first + i || !_nodeHasValue(node)) revert CanonicalState();
+            rewards.canonicalWrite(2, payload);
+            offset = end;
+        }
+        if (offset != record.length) revert CanonicalState();
     }
     function canonicalAssetCount() external view returns(uint256){return assets.length;}
     function canonicalBacking(uint256 index) external view returns(address,uint256){return(assets[index],amounts[index]);}

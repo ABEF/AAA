@@ -1,0 +1,20 @@
+{
+  "status": "offline_reconciliation_passed",
+  "build_profile": "canonical-compact-20261212",
+  "receipts": 44,
+  "top_level_constructors": 25,
+  "bindings": 19,
+  "instances": 39,
+  "binding_observations": 113,
+  "wire_requests": 3569,
+  "total_actual_gas": 144434357,
+  "worst_padded_gas": 14194368,
+  "legacy_mutable_transaction_request_capture": false,
+  "preflight_request_fields_verified_from_original_wire": false,
+  "preflight_request_scope": "Immutable request snapshots are available; exact preflight stage fields are not evaluated by this checker.",
+  "submission_receipt_trace_getters_verified": true,
+  "node_started": false,
+  "rpc_calls": 0,
+  "compiler_runs": 0,
+  "tests_rerun": 0
+}

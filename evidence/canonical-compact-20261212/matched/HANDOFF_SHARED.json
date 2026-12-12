@@ -1,0 +1,1006 @@
+{
+  "asset_counts": [
+    0,
+    2,
+    0,
+    2,
+    2,
+    2
+  ],
+  "dimensions": {
+    "aliases": 1,
+    "buckets": 1,
+    "lp_currencies": 2,
+    "nfts": 3,
+    "royalty_currencies": 2
+  },
+  "domain_roots": [
+    "0x75bf491965c494386a37679cc3e94fb0dfb0ea6eb6934be2573a0d212b54a4b8",
+    "0xa001449dc009dbf729f311933d5cb5b487a18ba639052b8475cc5cb7a66b73ea",
+    "0x93063eb127233cff8f67ce69622f09266172dc7557d50ef4c9be83dcb94a689e",
+    "0xda456c624e333aeead7d17fd01ff9ce62c87baa8358c97ae0895dde3c093c217",
+    "0xe655b70d8d63ceaf0272984962c8bb43444c93ac08c4babd54835ee66ea619f9",
+    "0x8c7780da8846bf2409cee3bc2b9112a9057fd1afd2da0a9917696c39d48d185e"
+  ],
+  "funding": [
+    {
+      "amount": "7516735823657594035",
+      "asset": "0x0000000000000000000000000000000000000000",
+      "index": 0,
+      "initial_destination": "0",
+      "initial_source": "7516735823657594035",
+      "role": "vault",
+      "slot": 1
+    },
+    {
+      "amount": "3077180264275111210938",
+      "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "index": 1,
+      "initial_destination": "0",
+      "initial_source": "3077180264275111210938",
+      "role": "vault",
+      "slot": 1
+    },
+    {
+      "amount": "34459403032319759",
+      "asset": "0x0000000000000000000000000000000000000000",
+      "index": 0,
+      "initial_destination": "0",
+      "initial_source": "34459403032319759",
+      "role": "rewards",
+      "slot": 3
+    },
+    {
+      "amount": "23987492674878588",
+      "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "index": 1,
+      "initial_destination": "0",
+      "initial_source": "23987492674878588",
+      "role": "rewards",
+      "slot": 3
+    },
+    {
+      "amount": "6000000000000000001",
+      "asset": "0x0000000000000000000000000000000000000000",
+      "index": 0,
+      "initial_destination": "0",
+      "initial_source": "6000000000000000001",
+      "role": "royalties",
+      "slot": 4
+    },
+    {
+      "amount": "6000010",
+      "asset": "0xa149d1ba0dc0de61a9c177d24488eb3126f2c6ba",
+      "index": 1,
+      "initial_destination": "0",
+      "initial_source": "6000010",
+      "role": "royalties",
+      "slot": 4
+    },
+    {
+      "amount": "1914522318802442",
+      "asset": "0x0000000000000000000000000000000000000000",
+      "index": 0,
+      "initial_destination": "0",
+      "initial_source": "1914522318802442",
+      "role": "fees",
+      "slot": 5
+    },
+    {
+      "amount": "1554716940185082",
+      "asset": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "index": 1,
+      "initial_destination": "0",
+      "initial_source": "1554716940185082",
+      "role": "fees",
+      "slot": 5
+    }
+  ],
+  "funding_legs": 8,
+  "gas": {
+    "by_operation": {
+      "completeImport": {
+        "calls": 1,
+        "estimate_peak": 336346,
+        "padded_over_12m": 0,
+        "padded_peak": 420433,
+        "peak": 331387,
+        "total_used": 331387
+      },
+      "exportRows": {
+        "calls": 43,
+        "estimate_peak": 4291582,
+        "padded_over_12m": 0,
+        "padded_peak": 5364478,
+        "peak": 4286623,
+        "total_used": 145614621
+      },
+      "freeze": {
+        "calls": 1,
+        "estimate_peak": 2652042,
+        "padded_over_12m": 0,
+        "padded_peak": 3315053,
+        "peak": 2638692,
+        "total_used": 2638692
+      },
+      "importRows": {
+        "calls": 43,
+        "estimate_peak": 4631007,
+        "padded_over_12m": 0,
+        "padded_peak": 5788759,
+        "peak": 4600848,
+        "total_used": 159620993
+      },
+      "settle": {
+        "calls": 6,
+        "estimate_peak": 480658,
+        "padded_over_12m": 0,
+        "padded_peak": 600823,
+        "peak": 432199,
+        "total_used": 893391
+      }
+    },
+    "ephemeral_cap": 24000000,
+    "isolated_receipts": [
+      {
+        "block": 189,
+        "calldata_sha256": "165d204f1521d145ef015c5458e8966f995145f680ad19799a9eb408fe88ef6e",
+        "estimated_gas": 2652042,
+        "gas_used": 2638692,
+        "label": "freeze",
+        "padded_gas": 3315053,
+        "receipt_hash": "0xe19147da2faeb2bc96af0f8b19106e6bdcb67b11a715add1a4e52e6eea4a6781"
+      },
+      {
+        "block": 190,
+        "calldata_sha256": "8974aa1ccb199b7cafec10839bc6969aa3e35cbc70504be2ad092273f0413b78",
+        "estimated_gas": 84560,
+        "gas_used": 76801,
+        "label": "settle/nft",
+        "padded_gas": 105700,
+        "receipt_hash": "0x748d5a10cc720b63feaa85a03a57f97a0a8d02f089a435b62e6887417df47d9c"
+      },
+      {
+        "block": 191,
+        "calldata_sha256": "f78377b63e6682a40e54963c4d17175be52fd09b2dfd5279d54d3dfe643e3325",
+        "estimated_gas": 96604,
+        "gas_used": 88845,
+        "label": "settle/vault",
+        "padded_gas": 120755,
+        "receipt_hash": "0x3310e33e7fcb31d9d5b44632705651400814cb27a979a70871422e6fccd8b448"
+      },
+      {
+        "block": 192,
+        "calldata_sha256": "20522be04ef068209c8492fec5bac22ba702180017e99938529a81a1d33e57d0",
+        "estimated_gas": 85140,
+        "gas_used": 77381,
+        "label": "settle/membership",
+        "padded_gas": 106425,
+        "receipt_hash": "0x8e4b780687d64e4389871660757e67011b836a17afc7ec2f744ccc3a1ddfa086"
+      },
+      {
+        "block": 193,
+        "calldata_sha256": "6196c7721a7d39c5598794722ee53ba52447364841dfad407f6a336281df441f",
+        "estimated_gas": 92926,
+        "gas_used": 85167,
+        "label": "settle/rewards",
+        "padded_gas": 116158,
+        "receipt_hash": "0x0ab4ae35ceb7f504c8dc996bef91ef779f952a40bf62a2dba18023330a988921"
+      },
+      {
+        "block": 194,
+        "calldata_sha256": "67691fecaad530f6dd05114a0538ddeccd661f429f959bc8287ba0bb4b03e2d0",
+        "estimated_gas": 140757,
+        "gas_used": 132998,
+        "label": "settle/royalties",
+        "padded_gas": 175947,
+        "receipt_hash": "0x3101b29b3ebbea8a28f5b7958353aa299240ab26554a091069b3d400f3c7a035"
+      },
+      {
+        "block": 195,
+        "calldata_sha256": "5d88c78be1a128bf58b8972541efe6807c8a8453f1c9ce8a8ec2efed9c6dbcd5",
+        "estimated_gas": 480658,
+        "gas_used": 432199,
+        "label": "settle/fees",
+        "padded_gas": 600823,
+        "receipt_hash": "0x369999559680a26e0a95a73d6ff29766db8aa61f6d750a2ed5ed3ee67258293e"
+      },
+      {
+        "block": 196,
+        "calldata_sha256": "6296dc7779dc07143903fa61b8a2bdb159adb07374a4fb10b2dfca99bf548b11",
+        "estimated_gas": 1424805,
+        "gas_used": 1419846,
+        "label": "exportRows/nft/0",
+        "padded_gas": 1781007,
+        "receipt_hash": "0xafd47c4bfe8856542190f24ff95ab3cb97c44825917f1b73256c1146d9a59998"
+      },
+      {
+        "block": 197,
+        "calldata_sha256": "6296dc7779dc07143903fa61b8a2bdb159adb07374a4fb10b2dfca99bf548b11",
+        "estimated_gas": 1949256,
+        "gas_used": 1944297,
+        "label": "exportRows/nft/8",
+        "padded_gas": 2436570,
+        "receipt_hash": "0xa27983cebeec732825555496eccabc4fb1640fbc7d8fbb6833fab1c093bca5c1"
+      },
+      {
+        "block": 198,
+        "calldata_sha256": "6296dc7779dc07143903fa61b8a2bdb159adb07374a4fb10b2dfca99bf548b11",
+        "estimated_gas": 1959696,
+        "gas_used": 1954737,
+        "label": "exportRows/nft/16",
+        "padded_gas": 2449620,
+        "receipt_hash": "0xd18cc6fd85ac4ced38a9e2a4d8af0a579d9152954e66368d4e6491476e8d79f5"
+      },
+      {
+        "block": 199,
+        "calldata_sha256": "6296dc7779dc07143903fa61b8a2bdb159adb07374a4fb10b2dfca99bf548b11",
+        "estimated_gas": 2016072,
+        "gas_used": 2011113,
+        "label": "exportRows/nft/24",
+        "padded_gas": 2520090,
+        "receipt_hash": "0xee6fcec4cd8d3266b6ca4123993222c80df27c800b0d874992f61481b1963a43"
+      },
+      {
+        "block": 200,
+        "calldata_sha256": "2138ebb72a9c75ba4af537d1cf14854d8cbe9e9cbcd359adbe3843479acfa2d8",
+        "estimated_gas": 885704,
+        "gas_used": 880745,
+        "label": "exportRows/nft/32",
+        "padded_gas": 1107130,
+        "receipt_hash": "0xc65d8fd9817e5fdeaa8d5c8f34cf403e7dfecb64b53331c18f7b6799c4eed333"
+      },
+      {
+        "block": 201,
+        "calldata_sha256": "3e64d88f750b4fc158ffde765df62b27396c4c0cc1828e93d21778cec5d4cd63",
+        "estimated_gas": 413699,
+        "gas_used": 408740,
+        "label": "exportRows/vault/0",
+        "padded_gas": 517124,
+        "receipt_hash": "0xccadbccf042e4313eb5e88330268ec480cbfcb1e3c0df4afd2d860e7606b87a6"
+      },
+      {
+        "block": 202,
+        "calldata_sha256": "20ae5530c18a6ddf9f234fe04cbeff09bcab946ff6146c3706c6d5b944d9e2a5",
+        "estimated_gas": 204191,
+        "gas_used": 199232,
+        "label": "exportRows/membership/0",
+        "padded_gas": 255239,
+        "receipt_hash": "0x58d1af54465cfcec631ef7d523fd79483835cf6b7a537ac246bddbeb02fd9cb1"
+      },
+      {
+        "block": 203,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 1609111,
+        "gas_used": 1604152,
+        "label": "exportRows/rewards/0",
+        "padded_gas": 2011389,
+        "receipt_hash": "0x844761734f18993c16c40f2280842ad6270e34743897f39dcce7f7d1d2753c04"
+      },
+      {
+        "block": 204,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/8",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xac179d18f30c507ee20cbe8587e34d684a811af84f65adb880cfdb7907f91fb1"
+      },
+      {
+        "block": 205,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/16",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x0279ef03d164759be02ad2affda917e3526b9b152de0873d87cdaf31ad7c4032"
+      },
+      {
+        "block": 206,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/24",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x745fbbec08e19d3f175d0bbe70b91e020db3df46c6e6a9139427250dd161d676"
+      },
+      {
+        "block": 207,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/32",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xcf4d31b0c69088aded8b42f5dc34fe55de4e4b14d8cc4dc848e7d0a78309e875"
+      },
+      {
+        "block": 208,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/40",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x0861a1cf00031bede8149219ba1600d3bd66a05614b4bf2a840bf502e8f06ff7"
+      },
+      {
+        "block": 209,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/48",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x0a0900aaf7bac67466f0b81a280cd302f4a204009f17ac594b3dcd008b89fb82"
+      },
+      {
+        "block": 210,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/56",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x30bdd731275f869e4956c8a06419ed447e67ddb9394b7c6854a1c76e7f1e6e60"
+      },
+      {
+        "block": 211,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/64",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x215fdac282945b620060d3106756f62dbbf7b139d893ecec285f711642990460"
+      },
+      {
+        "block": 212,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/72",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x7c4c7efee3de1704645a90c9c7f5478c72d61a8b7422f934175acd5d55694251"
+      },
+      {
+        "block": 213,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/80",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x56fdd009258b0eda18a553923daa2831080e4b1440a4e1849761ae5162a49a0c"
+      },
+      {
+        "block": 214,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/88",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xdd3cd4f0fbb07f0f4e133e8aa202bfb827147bd8ef44fba0d6de895a8643c827"
+      },
+      {
+        "block": 215,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/96",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x691bb7c240e406472b1937038f3320c471bea979e44fcfbf6497bbcb0551a1a4"
+      },
+      {
+        "block": 216,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/104",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xdd5de81f705b362e23822c0b0ac89d181d2b586e04498669dc57d4e4885a328f"
+      },
+      {
+        "block": 217,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/112",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xf80cfe2532a4c402fe541934d413764831463f8e3b4e0b6a59bdb08957c84839"
+      },
+      {
+        "block": 218,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/120",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x5214c8a86c57b85192700a787de8e43a2e11a9fffc139fa5e5f1418685917281"
+      },
+      {
+        "block": 219,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4291582,
+        "gas_used": 4286623,
+        "label": "exportRows/rewards/128",
+        "padded_gas": 5364478,
+        "receipt_hash": "0x814d55b0a32d778ce0817e08db360132ac97e0a356656086e41d9cac814f0d9e"
+      },
+      {
+        "block": 220,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/136",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x86769e0413e0ad42d7218cd4ff1daa5724eddf6042a19c5fb787e487d791ec8f"
+      },
+      {
+        "block": 221,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/144",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x77e6792153ab62cb01046b216e342e451993211892cc10c1e22e784a84abe14f"
+      },
+      {
+        "block": 222,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/152",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xd39b069dc2a27399ae704d4370e9a1027b225ec30cf7c6597aeb2465aa14fc17"
+      },
+      {
+        "block": 223,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/160",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xa84c28abba1db3172ae8213b4e7d0e805c0e813cbf01a82e95b4f71149ed5d12"
+      },
+      {
+        "block": 224,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/168",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x2ff44c116c25bcf8b3589f69be927700d01a639c6954f7180f948cd60d4b3547"
+      },
+      {
+        "block": 225,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/176",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x41bd95fc4956760c1525b84047caf43428215fab3f34ac8658275c8b3b4a4e99"
+      },
+      {
+        "block": 226,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/184",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xda6a9e658eb29ddc8406fa4aee235991dc4cdfbffc7ee6a4455e5ef7a118fba3"
+      },
+      {
+        "block": 227,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/192",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xbcf03ac577b95ef5c6e93ef236f39c8b3f821079fd44f3c79fce2d3104a3a354"
+      },
+      {
+        "block": 228,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/200",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x1b1e6ce40308206bb4c24dd7b328db58aa206c4d7cd65e628c4af624b4c56aef"
+      },
+      {
+        "block": 229,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/208",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x60072ddef14c4cf71714d22e4ca0f10a73e4bb667fb4baeb3fe516d3e5e5fc90"
+      },
+      {
+        "block": 230,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/216",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x0425b7e0c303adf838c6249a614081a4064df2ece66e8ef6020002783835e951"
+      },
+      {
+        "block": 231,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/224",
+        "padded_gas": 5353755,
+        "receipt_hash": "0xc5282615726d7573184e9d91f95be4f517733b559e90fe1fd6382ec4b0039f27"
+      },
+      {
+        "block": 232,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/232",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x3481ead36461f61004429e5b237798c4e19196e5c32cf4ee25c536651fde7d1d"
+      },
+      {
+        "block": 233,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/240",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x95d37ebe92a5897f8ed03c2374c521a2a87fb6f5324c25300cda1b8170ce56b2"
+      },
+      {
+        "block": 234,
+        "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+        "estimated_gas": 4283004,
+        "gas_used": 4278045,
+        "label": "exportRows/rewards/248",
+        "padded_gas": 5353755,
+        "receipt_hash": "0x386ae71aa75a74245b4c428b6b4b5357758e83bd2d15ba30b74cc76ec19c62f0"
+      },
+      {
+        "block": 235,
+        "calldata_sha256": "d948cf6d299e32d58565ae61bbe8bab03d032d47b19715417d347aa4eff39b34",
+        "estimated_gas": 1612769,
+        "gas_used": 1607810,
+        "label": "exportRows/rewards/256",
+        "padded_gas": 2015962,
+        "receipt_hash": "0xe19e224816b436c43c10ccaa7ada784ad2bc594cce08a24280a4b7179141f1dd"
+      },
+      {
+        "block": 236,
+        "calldata_sha256": "90f0476c8fe5b95530c1b13d6e61fb10cefce9f31f0414b6a03ca745b347671b",
+        "estimated_gas": 412733,
+        "gas_used": 407774,
+        "label": "exportRows/royalties/0",
+        "padded_gas": 515917,
+        "receipt_hash": "0x3842cac3e59e80472627c24d924ecfb73f1e71b9e65d5e5e876e0737b02433fe"
+      },
+      {
+        "block": 237,
+        "calldata_sha256": "e3ffea91a7a283f38496d4b8a2397a36a720510581d39a96da612452d0cf12bd",
+        "estimated_gas": 241861,
+        "gas_used": 236902,
+        "label": "exportRows/royalties/8",
+        "padded_gas": 302327,
+        "receipt_hash": "0x7b72f4a9ff30597f75008e9106a1647fe4c9a8784e7603659c363ac89bc31219"
+      },
+      {
+        "block": 238,
+        "calldata_sha256": "aac3a9d158d6d12525d285116cd88dbf3161bd7ed1789b37784da83730e8c960",
+        "estimated_gas": 316259,
+        "gas_used": 311300,
+        "label": "exportRows/fees/0",
+        "padded_gas": 395324,
+        "receipt_hash": "0x893262b03395b9f47b7f8a3aaf18e07e752487461a2622952d76a68b3c74ed19"
+      },
+      {
+        "block": 239,
+        "calldata_sha256": "880bd72817897442330a3f50dce9744a8050343e4655df23c2cbc031651a4559",
+        "estimated_gas": 3372489,
+        "gas_used": 3307830,
+        "label": "importRows/nft/0",
+        "padded_gas": 4215612,
+        "receipt_hash": "0x38db4d7b9b0a0836cd575d3c03451aefff86b6283e0f5b0573691f5c0c1aa447"
+      },
+      {
+        "block": 240,
+        "calldata_sha256": "b79ae8a77ab746e6bb209185ff65ba0f3b078a8419a846b49c0f5e131d2a7e53",
+        "estimated_gas": 2470551,
+        "gas_used": 2465592,
+        "label": "importRows/nft/8",
+        "padded_gas": 3088189,
+        "receipt_hash": "0xcb524fc736967668ef9a411953c28a86b20270e4b46f7414cac28f5e71a0b05b"
+      },
+      {
+        "block": 241,
+        "calldata_sha256": "b79ae8a77ab746e6bb209185ff65ba0f3b078a8419a846b49c0f5e131d2a7e53",
+        "estimated_gas": 2480991,
+        "gas_used": 2476032,
+        "label": "importRows/nft/16",
+        "padded_gas": 3101239,
+        "receipt_hash": "0x3093a1a8dfcff7160c340b2e587c6b6a66003cd322c266f276cfecb70f822761"
+      },
+      {
+        "block": 242,
+        "calldata_sha256": "b79ae8a77ab746e6bb209185ff65ba0f3b078a8419a846b49c0f5e131d2a7e53",
+        "estimated_gas": 2537367,
+        "gas_used": 2532408,
+        "label": "importRows/nft/24",
+        "padded_gas": 3171709,
+        "receipt_hash": "0x1aaca228a0cfd4cd4c53da35cdf42a4a48430eaa9a9e0b3bc1b2cfefae22e1d5"
+      },
+      {
+        "block": 243,
+        "calldata_sha256": "7f8819f50885fc03ecb455093733d1434f92b5ea1ec3b86d0afdc3f7947d9a8c",
+        "estimated_gas": 1151696,
+        "gas_used": 1146737,
+        "label": "importRows/nft/32",
+        "padded_gas": 1439620,
+        "receipt_hash": "0x6c2ff52d03c255e3e9ef7bfaae9cc2212fa1d029b5621d1d8f7e5f53c870a0c9"
+      },
+      {
+        "block": 244,
+        "calldata_sha256": "51fb3f07ae41f11f441ebea419a0e783f1e5c230a1064fd278825b09beb3868b",
+        "estimated_gas": 1586924,
+        "gas_used": 1581965,
+        "label": "importRows/vault/0",
+        "padded_gas": 1983655,
+        "receipt_hash": "0xf183e0f594df57cdbe057770198abc2e3fc9301902cf66160854587b2aca6c45"
+      },
+      {
+        "block": 245,
+        "calldata_sha256": "4a23e792de7b3ba9f453f264ff8a53b9f641f3c5597b0b5575340ef0e6a358f4",
+        "estimated_gas": 408171,
+        "gas_used": 403212,
+        "label": "importRows/membership/0",
+        "padded_gas": 510214,
+        "receipt_hash": "0x1ee906ca9853cee75b3e91f77ba66b5b4ee82a351f5ddfd2d22e2cbe3f30a3c7"
+      },
+      {
+        "block": 246,
+        "calldata_sha256": "7393d74898e3fa97034ad564cded203d34d33e5e02c4750577095a1f8c1df903",
+        "estimated_gas": 3926079,
+        "gas_used": 3881920,
+        "label": "importRows/rewards/0",
+        "padded_gas": 4907599,
+        "receipt_hash": "0xbcbcb3639f9203b357e978a9bff0092ae625e143ee7052be4d5688051162a0d8"
+      },
+      {
+        "block": 247,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/8",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x78c3c5fa5c2eac17835346447717ac466200325f292cfea811fc8a88e4c73115"
+      },
+      {
+        "block": 248,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/16",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xc85434c57a895362b876657250b15b6636fc175d2b4d7701ddb3a3a3d6cad8d3"
+      },
+      {
+        "block": 249,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/24",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x031219f7785c7d838f8520f828049fb0aba9aaad3fbbd6b1dad1c47fbad13623"
+      },
+      {
+        "block": 250,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/32",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xe0bdd92beeea96dc927f8d0029e35da9f5ea554493a4abdc7acaec710f7a904e"
+      },
+      {
+        "block": 251,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/40",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xc39637043947c4f4943b15321e1eceb2a20d6cc745b8813b4a79986f706e0485"
+      },
+      {
+        "block": 252,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/48",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xc445b0fca06c87a34af52ef109a89cabdb8f203fa22beb96906b9835ec99c6a4"
+      },
+      {
+        "block": 253,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/56",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x03b78606b0c6a8836df8d881422d323331d6b655554e30bf5dca883d9e998c23"
+      },
+      {
+        "block": 254,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/64",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x2f5f93806ac319336ecbdf155dbe682037158b506bc03bc72c69b655567172c1"
+      },
+      {
+        "block": 255,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/72",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xfe978b5162b507543b47ce7d9447ad47953b2697d5f406a6ed8c83b017b83c60"
+      },
+      {
+        "block": 256,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/80",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x48d75c57d712ad0eb7ad9c5a9c4c0b1b2594c1cc94a1c97ef94179b86c8b35fa"
+      },
+      {
+        "block": 257,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/88",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x8e5691f8ae2445a06e2d952868139078067efed6a6256d8a631cf796c80d5948"
+      },
+      {
+        "block": 258,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/96",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xfaeee5216af00928781d03d88a52a7c0c35ece85dcebcbc6ca15930693588977"
+      },
+      {
+        "block": 259,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/104",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x7ee088cc4d45c996ef169e4e4e70bf952cdd0ae98425fae1a1b508764b6637db"
+      },
+      {
+        "block": 260,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/112",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xb1dfc793b40a41c87c393f6be76357716ad6bc10c64a5fe2516497b221096645"
+      },
+      {
+        "block": 261,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/120",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x5c80693269fcdd8a74532130ed13737f67d070572022ef0b70e8b95f0c2c7f7d"
+      },
+      {
+        "block": 262,
+        "calldata_sha256": "f0a416ec5122bc64324ed482606a12b3b43dbaeff85b6194de227c0740433ae7",
+        "estimated_gas": 4631007,
+        "gas_used": 4600848,
+        "label": "importRows/rewards/128",
+        "padded_gas": 5788759,
+        "receipt_hash": "0x8df5dbd276de81d4aa69d30bffc3ebd531f4b6c6ac03caa310c692c5eed40c33"
+      },
+      {
+        "block": 263,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/136",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xdfff8d2c59de7d836d95519bca60909516c76985d76f69034762655ad9531a74"
+      },
+      {
+        "block": 264,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/144",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xc15faae420a33947dabbe9a055242ad853bc85ad63f5fc3a388977471407ea55"
+      },
+      {
+        "block": 265,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/152",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x97aaf773db0ebbf5d385801f60710f16e93c0d5cedcfce9f0291ad4a9ee3966a"
+      },
+      {
+        "block": 266,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/160",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x48f5d68337ad431cf50db16526c09b76328f06fab04c9997afafff0fb4449bfb"
+      },
+      {
+        "block": 267,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/168",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x852d79dd761ab0cebb621b317ada76227d9e754d88eca06cc40e10a7fa582856"
+      },
+      {
+        "block": 268,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/176",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x3c1da1f49371472a608aaadb75b3035f5c2ed540b787631cddc619d9e4a7981d"
+      },
+      {
+        "block": 269,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/184",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xe762ed5f6aa34c6e0af44322d3460afb8d0bba4d2835a756351644a9079de47e"
+      },
+      {
+        "block": 270,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/192",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x3d29cc520057153e2aaa31e09a69430309be9e8c5c9e26fd0bdc0564ed8912c9"
+      },
+      {
+        "block": 271,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/200",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x32b7c9e1443db1839207b6a83f66e0db133e753493848b2a6f6e1bd867ee01d4"
+      },
+      {
+        "block": 272,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/208",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x6dead4eba2d62ecb8d59fea32135102ea85847b3cc3d9061d747e4b8925000c4"
+      },
+      {
+        "block": 273,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/216",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x44bf3883350d9433bfdd962a807c20785f05d27598d6b71f331d0e3d247aa02b"
+      },
+      {
+        "block": 274,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/224",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xe4074faefcb624c4c5cdad6da97b258de1f0b8c5ef01ac0c9749b7095ac9604b"
+      },
+      {
+        "block": 275,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/232",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xc1685f15f96edf67a793b55153f89ec91e7ded406ab6bfdf5f8bc50b9149c1cd"
+      },
+      {
+        "block": 276,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/240",
+        "padded_gas": 5578669,
+        "receipt_hash": "0x20371c102f2a95186a9810b06812c501674a35023605f920de3dbadb29ac26ad"
+      },
+      {
+        "block": 277,
+        "calldata_sha256": "f3ddfc09feae95751f20da2cb351d79942ca35490638b5cf225a11ee165c2548",
+        "estimated_gas": 4462935,
+        "gas_used": 4435576,
+        "label": "importRows/rewards/248",
+        "padded_gas": 5578669,
+        "receipt_hash": "0xe7afda9e981d18ae70c72bc3c7fb13828f542575dc3a4023c71f689b0c3bbf00"
+      },
+      {
+        "block": 278,
+        "calldata_sha256": "487494418904694cc72f56c5d7f716dae1a2b983f719977788e491120f74c3f1",
+        "estimated_gas": 1693337,
+        "gas_used": 1679978,
+        "label": "importRows/rewards/256",
+        "padded_gas": 2116672,
+        "receipt_hash": "0x8cbf2b1a057b0e7b3402af9e79b80ba7818aa63e8cc0da5edb39fe29e046dd2a"
+      },
+      {
+        "block": 279,
+        "calldata_sha256": "b13c4547329018e0a630dd32bb50af1f963052cded04c3ed0e5b779693594044",
+        "estimated_gas": 1348907,
+        "gas_used": 1343948,
+        "label": "importRows/royalties/0",
+        "padded_gas": 1686134,
+        "receipt_hash": "0x89ae78b97fe9606e4142731d4276babecfbcf657a59711fe2d59a3a67d8f34a1"
+      },
+      {
+        "block": 280,
+        "calldata_sha256": "701309ad853865a7b13d741dd31d63bc31f8a5c56cfcc007053d2a465d5ba8d1",
+        "estimated_gas": 386286,
+        "gas_used": 381327,
+        "label": "importRows/royalties/8",
+        "padded_gas": 482858,
+        "receipt_hash": "0xd765b4dfc3e9db304f59ed1259957274fd9325185e938ee66d5674c3b3147c38"
+      },
+      {
+        "block": 281,
+        "calldata_sha256": "36aeb2c9c5ecc04baae25497669ce16f103fdedb40b251605aa1f63067932c8e",
+        "estimated_gas": 756875,
+        "gas_used": 751916,
+        "label": "importRows/fees/0",
+        "padded_gas": 946094,
+        "receipt_hash": "0x33d8f2eb998d61b86ebc22fb47a15a68dfb322fd8c85c498d249706678fa3e0a"
+      },
+      {
+        "block": 282,
+        "calldata_sha256": "34bb3c0cc600487ec3e75e73a7b85700f1cabe3f8d078530836cef2ea4da74ea",
+        "estimated_gas": 336346,
+        "gas_used": 331387,
+        "label": "completeImport",
+        "padded_gas": 420433,
+        "receipt_hash": "0xbe5e56788da70eedabcb1e1d226d496a96cbfd2d0cf7c273d37064cfee8f7160"
+      }
+    ],
+    "padding_bps": 2500,
+    "total_gas_used": 309099084
+  },
+  "handoff_id": "0x502a2846c807d88974942c381119b0efdf449266f674af18ab4418481b69afb3",
+  "record_count": 324,
+  "record_counts": [
+    36,
+    8,
+    4,
+    259,
+    12,
+    5
+  ],
+  "state_root": "0xd19b1ef43a96e87f8f2567cdf941a556c279382f42a8bda8b6a08d0299ece705"
+}

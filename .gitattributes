@@ -595,3 +595,6 @@ evidence/claim-fullgraph-20261211/** -text whitespace=cr-at-eol,-blank-at-eol,-b
 
 # Preserve the exact E18 receipt summaries and isolated verification sources.
 evidence/canonical-e18-20261212/** -text whitespace=cr-at-eol
+
+# Preserve the compact canonical candidate and its exact verification bytes.
+evidence/canonical-compact-20261212/** -text whitespace=cr-at-eol

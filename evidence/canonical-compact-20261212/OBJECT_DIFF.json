@@ -1,0 +1,30 @@
+{
+  "compiler_object_changes": {
+    "bytecode": [
+      "ZZZAccessController",
+      "ZZZCanonicalHandoff",
+      "ZZZNFTCanonical",
+      "ZZZRewards",
+      "ZZZRewardsCanonical",
+      "ZZZVault",
+      "ZZZVaultCanonical"
+    ],
+    "deployedBytecode": [
+      "ZZZAccessController",
+      "ZZZCanonicalHandoff",
+      "ZZZNFTCanonical",
+      "ZZZRewards",
+      "ZZZRewardsCanonical",
+      "ZZZVault",
+      "ZZZVaultCanonical"
+    ]
+  },
+  "nft_mint_and_draw_objects_identical": true,
+  "ordinary_rewards_executable_runtime_identical": true,
+  "royalty_rewards_objects_identical": true,
+  "runtime_metadata_suffix_only": [
+    "ZZZAccessController",
+    "ZZZRewards",
+    "ZZZVault"
+  ]
+}

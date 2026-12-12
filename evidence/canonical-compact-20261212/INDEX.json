@@ -1,0 +1,158 @@
+{
+  "artifacts": [
+    {
+      "bytes": 95755,
+      "path": "build/ABI_STORAGE_COMPARISON.json",
+      "sha256": "8afa6b6da3c9bf13369c1d79bacf08f65aeac08079570c034f778ac0d4a88e18"
+    },
+    {
+      "bytes": 201189,
+      "path": "build/compiler-input.json.gz",
+      "sha256": "66bc576e2b7fa014658b0e7222105ec0d2d9c2d2f765b5dac9be6e6b21299a73"
+    },
+    {
+      "bytes": 3119703,
+      "path": "build/compiler-output.json.gz",
+      "sha256": "cd2d88e48502db6485e107209a49b6390ec2d889d426da938d43e7248a64db3e"
+    },
+    {
+      "bytes": 39207,
+      "path": "build/normal-size-evidence.json",
+      "sha256": "13e7034d891edd93439522305ee9f80310bf05e249f101f0de8581ec1c493067"
+    },
+    {
+      "bytes": 51887,
+      "path": "build/REFERENCE_BUILD.json",
+      "sha256": "1f92e17b14d997775f203210b2f5be116a9176273cea57406a38adc90669d664"
+    },
+    {
+      "bytes": 13891,
+      "path": "build/START.json",
+      "sha256": "01dddbd595e328eb9e5211ada16f0a9f8cecd35c3df0fb82c0fb01c4510916f9"
+    },
+    {
+      "bytes": 722,
+      "path": "CONSTRUCTOR_RECONCILIATION.json",
+      "sha256": "c7137a90f5cf6c6cb5fcd57f9f6fefbe7bf0e4ff551887803274cead207756db"
+    },
+    {
+      "bytes": 645,
+      "path": "CONSTRUCTOR_RESULT.json",
+      "sha256": "cb612472401968ca393cd661af3f917411c1c811a259ef97a02ac2b1e342f64a"
+    },
+    {
+      "bytes": 487,
+      "path": "CONSTRUCTOR_SCHEMA_QUALIFICATION.json",
+      "sha256": "f77b0cf6c515097b5909f9fb21905491f8079a352715c0b82fef45a272ab041f"
+    },
+    {
+      "bytes": 4631,
+      "path": "FOCUSED_COMPATIBILITY.json",
+      "sha256": "b84475c2b63c11ac694b604d0b8cdd6213994f38317198c84b086a34e809e5d8"
+    },
+    {
+      "bytes": 788,
+      "path": "FOCUSED_LP.json",
+      "sha256": "a536ba1ed31289d081b44ff9ae23e40a96ea30fb4231c8655b57a2a70d9df95b"
+    },
+    {
+      "bytes": 5598,
+      "path": "FOCUSED_MAX_GAS.json",
+      "sha256": "ca129d94349d0b01b261ab76a474dc7ad76e1f3d6b75c73eee8729b95cf9940f"
+    },
+    {
+      "bytes": 97,
+      "path": "FOCUSED_PRESERVATION.json",
+      "sha256": "a675bc222b1f6d149aa98d32ff5d649769f4d72b7a556e3c22a418f52ce0bd12"
+    },
+    {
+      "bytes": 559,
+      "path": "matched/BRANCH_ORIGIN.json",
+      "sha256": "f883e92f6dfa34540c77df3a341350aa5ab990003e3ed44548b356ff061715e5"
+    },
+    {
+      "bytes": 124,
+      "path": "matched/CLEANUP.json",
+      "sha256": "4dafc96219cf99e1abef2d14923c275ea19754bbb8f9d66202fcbda47eff1e13"
+    },
+    {
+      "bytes": 7673,
+      "path": "matched/HANDOFF_ABORT.json",
+      "sha256": "f0884e8309084109d37bfd393f46f33797e58cd2c223c7d355255770d19ab18c"
+    },
+    {
+      "bytes": 8064,
+      "path": "matched/HANDOFF_COMMIT.json",
+      "sha256": "5b6e20a7212b5cea48056ca289f606d519e7af6b161ee46107241d333e27bbbd"
+    },
+    {
+      "bytes": 38103,
+      "path": "matched/HANDOFF_SHARED.json",
+      "sha256": "6e28b947d201b229ce94b31beefad6eff3c25e887f1407ce41f0bb979381703c"
+    },
+    {
+      "bytes": 1492,
+      "path": "matched/HOLDER_PAYOUTS_abort.json",
+      "sha256": "45a9c45e66f446501375f908069b0c025e2c593d1090b041fb90ecfc12fbd904"
+    },
+    {
+      "bytes": 1492,
+      "path": "matched/HOLDER_PAYOUTS_commit.json",
+      "sha256": "24a3af913e963ac18101de42b1406cf441d3df6a87bea45e6d020589ad2144a1"
+    },
+    {
+      "bytes": 48786,
+      "path": "matched/RIGHTS_abort.json",
+      "sha256": "be2f3463d8c0f3213ea1534d122545bfd5a1ffcde83fd33f4e0de05a7be55d1c"
+    },
+    {
+      "bytes": 41597,
+      "path": "matched/RIGHTS_commit.json",
+      "sha256": "aefe75321dd5df3672b18ee59f30b8f45492355c6fcb7602fcad5afe9ff8856f"
+    },
+    {
+      "bytes": 1136,
+      "path": "matched/SOURCE_PARKED.json",
+      "sha256": "4edf25769a36db9d2575491fc3a09d4ecfdc7368e3b7b92946424f89a69cddd7"
+    },
+    {
+      "bytes": 269,
+      "path": "MATCHED_LEDGER_SCOPE.json",
+      "sha256": "dbab5eb9cc071325fcbd8ec5818796e77de73fff8abc32ec60cbd8e29e4455aa"
+    },
+    {
+      "bytes": 3799,
+      "path": "MATCHED_RECEIPT_COMPARISON.json",
+      "sha256": "96a06a0996e85eea0838428a3e59307153ec44545a1b1fe422f63192904ef7d3"
+    },
+    {
+      "bytes": 698,
+      "path": "OBJECT_DIFF.json",
+      "sha256": "1d1e83aaa91a4fcb77a752e88011153b7a19d76e61a2bf3c0c30b975c97a7186"
+    },
+    {
+      "bytes": 467,
+      "path": "OFFLINE_ADMISSION.json",
+      "sha256": "a3d3036d52235706db84fef6cb0ce54bbcc3ccedad822c851a63f369bc37059c"
+    },
+    {
+      "bytes": 519,
+      "path": "SEQUENCE_QUALIFICATION.json",
+      "sha256": "27202685632b5ceaa3c42cb2d809ca3f826685409aa8cc9d4d21ab1233a80b4c"
+    },
+    {
+      "bytes": 9015,
+      "path": "STATIC_DIAGNOSTIC.json",
+      "sha256": "c88e7ce9f3ac09bf4627f5fc7549a7edfd9fbeb6ef9da7d71e8e831cebbf295f"
+    }
+  ],
+  "baseline": "7b55c8900f657e29416c887f8223673b128081e9",
+  "build_profile": "canonical-compact-20261212",
+  "canonical_schema": "ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11",
+  "case": "Compact E18 canonical V11",
+  "evidence_scope": "Isolated matched-V11 fixtures and exact normal constructor evidence",
+  "production_approved": false,
+  "project_wide_baseline_adopted": false,
+  "public_transactions": 0,
+  "unchanged_tests_rerun": 0
+}

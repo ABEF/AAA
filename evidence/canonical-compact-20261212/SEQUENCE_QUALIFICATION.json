@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "build_profile": "canonical-compact-20261212",
+  "input_profile": "schema17/mint2/V11/execution1/LP3",
+  "conditional_top_level_addresses_match_existing_isolated_receipts": 25,
+  "listed_bindings": 19,
+  "matching_v11_plan": true,
+  "incomplete_input_refused_for_submission": true,
+  "crossed_build_profiles_refused": 2,
+  "wrong_predicted_address_refused": true,
+  "child_predictions_or_nonce_adoption": false,
+  "rpc_calls": 0,
+  "transactions": 0,
+  "unchanged_tests_rerun": 0
+}

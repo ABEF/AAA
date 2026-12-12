@@ -1,0 +1,165 @@
+{
+  "changed_context_assessments": [
+    {
+      "assessment": "bounded_work",
+      "check": "calls-loop",
+      "fingerprint": "266dc348a85a329c36c8174845791350e2e016b7fd5c7289f1a2491d5390e68c",
+      "impact": "Low",
+      "location": "ZZZRewardsCanonical._roots() (src/ZZZRewardsCanonical.sol#73-83) has external calls inside a loop: vault.bucketAt(i) != buckets[i] || total != vault.bucketTotalShares(buckets[i]) (src/ZZZRewardsCanonical.sol#81)",
+      "rationale": "LP _roots view checks at most four captured Vault buckets. Extracting the first-page helper changed the call stack. The existing pinned holder and share reconciliation runs before any node writes, including for an empty page."
+    },
+    {
+      "assessment": "bounded_work",
+      "check": "calls-loop",
+      "fingerprint": "d3885a9f6fdd26539b9cb57c9097b8b2c84dd2390e381a5a80fb65640b91b0e9",
+      "impact": "Low",
+      "location": "ZZZNFTCanonical.canonicalImport(uint256,bytes) (src/ZZZNFTCanonical.sol#182-218) has external calls inside a loop: nft.canonicalWriteArtwork(rarity,item,value_scope_0) (src/ZZZNFTCanonical.sol#216)",
+      "rationale": "The NFT import page has at most 32 entries. Exact bytes and page ordering are authenticated. Set values use a sealed inert fixed writer that only stores the typed artwork override."
+    },
+    {
+      "assessment": "bounded_work",
+      "check": "calls-loop",
+      "fingerprint": "bb463fc3f4ef50e99deba99eb421ea96b366033c16c8f42ef409fd8899c7a3ed",
+      "impact": "Low",
+      "location": "ZZZRewardsCanonical._importNodePage(uint256,bytes) (src/ZZZRewardsCanonical.sol#242-263) has external calls inside a loop: rewards.canonicalWrite(2,payload) (src/ZZZRewardsCanonical.sol#259)",
+      "rationale": "The LP import page has at most eight nodes and verifies mask, ordered node ID, typed widths and exact payload length. The immutable parent writes guarded ledger state with its existing validation."
+    },
+    {
+      "assessment": "bounded_work",
+      "check": "calls-loop",
+      "fingerprint": "4d99c5aa13f2b97e871fbdf8a36e3ed339b9418c71137633d3153b33df2afefc",
+      "impact": "Low",
+      "location": "ZZZNFTCanonical.canonicalExport(uint256) (src/ZZZNFTCanonical.sol#154-181) has external calls inside a loop: value = nft.canonicalArtwork(rarity,item) (src/ZZZNFTCanonical.sol#176)",
+      "rationale": "Each of at most 32 NFT artwork entries is a typed view read on the immutable collection. The global range is fixed, including the shortened final page."
+    },
+    {
+      "assessment": "bounded_work",
+      "check": "calls-loop",
+      "fingerprint": "cdaecac9b697ad78a42dba284f772022acd19e88f218b22a65dc6d6b4de2d3f3",
+      "impact": "Low",
+      "location": "ZZZRewardsCanonical._exportNodePage(uint256) (src/ZZZRewardsCanonical.sol#221-240) has external calls inside a loop: node = rewards.canonicalNode(first + i) (src/ZZZRewardsCanonical.sol#227)",
+      "rationale": "The LP export page reads at most eight complete logical nodes via typed view reads from the immutable frozen parent. Zero runs still authenticate the original indices."
+    },
+    {
+      "assessment": "assembly_reviewed",
+      "check": "assembly",
+      "fingerprint": "436881ac4bd49354f1bd1a20c06247c48fbcf6bea7831e91cb32d170c31d867b",
+      "impact": "Informational",
+      "location": "ZZZRewardsCanonical._exportNodePage(uint256) (src/ZZZRewardsCanonical.sol#221-240) uses assembly",
+      "rationale": "The codec allocates 1 + count * 992 bytes for count <= 8. mcopy only copies compiler-encoded fixed 992-byte nodes into that buffer. Written length is at most the allocated length. The second assembly block shortens the visible length and does not expand the allocation."
+    },
+    {
+      "assessment": "informational",
+      "check": "cyclomatic-complexity",
+      "fingerprint": "434c740e4b45fa1b6da0c7cae36cd1c092ae7ed6258e09eaf6a4df7e8c46dbf3",
+      "impact": "Informational",
+      "location": "ZZZRewardsCanonical.canonicalImport(uint256,bytes) (src/ZZZRewardsCanonical.sol#167-204) has a high cyclomatic complexity (15).",
+      "rationale": "LP canonical import validates state, cursor and each independent header, asset, seed and node-page shape. The page helper retains these domain boundaries and delegates exact node writes to the unchanged typed parent."
+    },
+    {
+      "assessment": "informational",
+      "check": "cyclomatic-complexity",
+      "fingerprint": "94f46fa6c750c61fd50dd7ab8d542ea6d45707716f041725848d1b929dfda6c7",
+      "impact": "Informational",
+      "location": "ZZZNFTCanonical.canonicalImport(uint256,bytes) (src/ZZZNFTCanonical.sol#182-218) has a high cyclomatic complexity (14).",
+      "rationale": "NFT canonical import keeps distinct header, minted-owner and artwork page checks. Artwork follows implicit ordered indices, exact two-byte widths and rarity-specific bounds."
+    }
+  ],
+  "comparison": {
+    "build_profile": "canonical-compact-20261212",
+    "changed_or_nonexact_records": 133,
+    "changed_path_by_detector": {
+      "assembly": 1,
+      "cache-array-length": 3,
+      "calls-loop": 88,
+      "costly-loop": 2,
+      "cyclomatic-complexity": 5,
+      "events-maths": 2,
+      "missing-inheritance": 7,
+      "naming-convention": 7,
+      "reentrancy-balance": 2,
+      "reentrancy-benign": 4,
+      "reentrancy-eth": 1,
+      "reentrancy-no-eth": 3,
+      "uninitialized-local": 3,
+      "unused-return": 5
+    },
+    "changed_path_by_impact": {
+      "High": 3,
+      "Informational": 22,
+      "Low": 94,
+      "Medium": 11,
+      "Optimization": 3
+    },
+    "changed_path_records": 133,
+    "current_detector_records": 610,
+    "diagnostic_scope": "Comparison only with the archived 604 contexts; no disposition adoption or default-gate change",
+    "different_fingerprint_inside_changed_paths": 39,
+    "different_fingerprint_outside_changed_paths": 0,
+    "independent_audit": false,
+    "prior_detector_contexts": 604,
+    "prior_exact_fingerprints_not_reemitted": 33,
+    "production_approved": false,
+    "raw_report_sha256": "a915c6452cadf559fd353fc67ca68edf368d73eb7357a6f5ab2ddf6f78e37ad6",
+    "same_description_ignoring_lines_in_focus": 125,
+    "static_gate_adopted": false,
+    "unchanged_exact_fingerprints_outside_changed_paths": 477
+  },
+  "current_default_static_gate_modified": false,
+  "execution": {
+    "analyzer_exit_code": 4294967295,
+    "build_info_sha256": "6e248291ce19c063c033bc187e4b0c1424fdbc7f7dceb154eabe31726d7564c3",
+    "build_profile": "canonical-compact-20261212",
+    "by_impact": {
+      "High": 79,
+      "Informational": 156,
+      "Low": 243,
+      "Medium": 118,
+      "Optimization": 14
+    },
+    "compiler_pins": {
+      "START.json": "01dddbd595e328eb9e5211ada16f0a9f8cecd35c3df0fb82c0fb01c4510916f9",
+      "compiler-input.json.gz": "66bc576e2b7fa014658b0e7222105ec0d2d9c2d2f765b5dac9be6e6b21299a73",
+      "compiler-output.json.gz": "cd2d88e48502db6485e107209a49b6390ec2d889d426da938d43e7248a64db3e",
+      "normal-size-evidence.json": "13e7034d891edd93439522305ee9f80310bf05e249f101f0de8581ec1c493067"
+    },
+    "compiler_reinvocation_requested": false,
+    "dependency_sources": 39,
+    "detector_count": 610,
+    "elapsed_seconds": 61.156,
+    "exact_sources_and_controls_stable": true,
+    "production_approved": false,
+    "project_sources": 61,
+    "raw_log_sha256": "03ec7798d2366ab82c666741920032a5caa38eb14084cea5a70e84851a6e343d",
+    "raw_report_sha256": "a915c6452cadf559fd353fc67ca68edf368d73eb7357a6f5ab2ddf6f78e37ad6",
+    "scope": "Isolated V11 diagnostic only; default static gate and prior review not adopted or edited",
+    "success": true,
+    "tests_requested": false,
+    "tools": {
+      "crytic_compile": "0.4.2",
+      "slither": "0.11.6"
+    }
+  },
+  "high_context_scope": "The three same-fingerprint records are pre-existing funding/return/restore contexts with unchanged bodies and guards. Dependency faults and actual gas/liveness remain qualification obligations.",
+  "historical_high_contexts_in_touched_files": [
+    {
+      "fingerprint": "46c1a7faecc945b852f6520cec5a09dfcd2e777e550a2fffca0fa1e4b8303fe9",
+      "location": "Reentrancy in ZZZCanonicalHandoff.fund(uint8,uint256) (src/ZZZCanonicalHandoff.sol#371-388):",
+      "previous_disposition_reference_only": "false_positive"
+    },
+    {
+      "fingerprint": "0f912a2d6504938b4fc39acd9e128e4845457b276462c85dbd9826c6cf14d67c",
+      "location": "Reentrancy in ZZZCanonicalHandoff.returnFunds(uint8,uint256) (src/ZZZCanonicalHandoff.sol#466-480):",
+      "previous_disposition_reference_only": "false_positive"
+    },
+    {
+      "fingerprint": "31ce65b64fb9544bd160459f20c931f160a3e35695b9ecfe25578535c6bb427d",
+      "location": "Reentrancy in ZZZVaultCanonical.canonicalRestore(uint256,address) (src/ZZZVaultCanonical.sol#305-309):",
+      "previous_disposition_reference_only": "false_positive"
+    }
+  ],
+  "independent_audit": false,
+  "no_test_or_recompilation_requested": true,
+  "production_approved": false,
+  "scope": "Supplementary V11 changed-context diagnostic only"
+}

@@ -1,0 +1,8 @@
+{
+  "different_financial_snapshot_fields": [
+    "groups.47181787163762592248710325652087236475813397965818762058663276509558631703230.position.6",
+    "royaltyMembership.mintEnd",
+    "royaltyMembership.royaltiesOpenAt"
+  ],
+  "unexpected_difference": false
+}

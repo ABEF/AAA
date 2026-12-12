@@ -113,16 +113,16 @@ def derive(deployer, starting_nonce):
 
 
 def prepare(raw, deployer, starting_nonce, root=D.ROOT, build_profile=D.DEFAULT_BUILD_PROFILE):
-    D.trusted_build(build_profile)
+    profile=D.preparation_profile(build_profile)
     sequence=derive(deployer,starting_nonce);producer=producer_sources()
-    value=D.validate(copy.deepcopy(raw));original=copy.deepcopy(value)
+    value=D.validate(copy.deepcopy(raw),profile=profile);original=copy.deepcopy(value)
     for role,predicted in sequence['predicted_addresses'].items():
         assigned=value['planned_addresses'][role]
         if assigned is not None and assigned!=predicted:D.fail('predicted_address_mismatch')
         value['planned_addresses'][role]=predicted
-    value=D.validate(value)  # Preserve constructor/authority/native collisions after derivation.
+    value=D.validate(value,profile=profile)  # Preserve constructor/authority/native collisions after derivation.
     plan=D.prepare(value,root=root,build_profile=build_profile)
-    if plan['inputs']!=value or plan['construction_order']!=D.construction_order() or \
+    if plan['profile']!=profile or plan['inputs']!=value or plan['construction_order']!=D.construction_order() or \
             plan['counts']!={'top_level':25,'internal_helpers':12,'inert_data_children':2,'total_instances':39}:
         D.fail('sequence_constructor_plan_differs')
     if any(plan[flag] is not False for flag in ('rpc_performed','simulation_performed','ready_for_submission',
@@ -138,7 +138,7 @@ def prepare(raw, deployer, starting_nonce, root=D.ROOT, build_profile=D.DEFAULT_
                             D.sha(bytes.fromhex(instance['full_initcode_hex'][2:])),
                        constructor_plan_role=instance['role'])
     complete=plan['input_assignments_complete'] and plan['top_level_constructor_payloads_complete']
-    result={**sequence,'kind':'offline_deployment_sequence_preparation','profile':D.PROFILE,'build_profile':build_profile,
+    result={**sequence,'kind':'offline_deployment_sequence_preparation','profile':profile,'build_profile':build_profile,
         'offline_only':True,'address_predictions_performed':True,'producer_sources':producer,
         'status':'offline_sequence_and_top_level_payloads_complete_pending_live_verification' if complete else 'blocked_preview_missing_inputs',
         'original_input_sha256':D.sha(D.canonical(original)),

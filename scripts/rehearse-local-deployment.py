@@ -212,7 +212,7 @@ class Rehearsal:
         for role,(parent,getter)in getters.items():children[role]=self.getter(a[parent],getter)
         for i in range(2):children['royalty_data_part'+str(i)]=self.getter(children['royalty_factory'],'part'+str(i)+'()')
         all_addresses={**a,**children};require(len(set(all_addresses.values()))==39,'Discovered instances not39 distinct addresses')
-        plan=P.template();plan['planned_addresses']=dict(a);plan['inputs']=dict(self.inputs);review=P.prepare(plan,build_profile=self.artifacts.profile);save(self.output/'actual-address-input.json',plan);save(self.output/'offline-plan.json',review)
+        plan=P.template(profile=P.preparation_profile(self.artifacts.profile));plan['planned_addresses']=dict(a);plan['inputs']=dict(self.inputs);review=P.prepare(plan,build_profile=self.artifacts.profile);save(self.output/'actual-address-input.json',plan);save(self.output/'offline-plan.json',review)
         rows={row['role']:row for row in review['instances']};instances=[]
         require(set(self.creates)==set(all_addresses.values()),'Exactly39 actual CREATE trace instances required')
         for role,target in all_addresses.items():
@@ -255,6 +255,8 @@ class Rehearsal:
         for sig in ('isSealed()','paused()','preparationActive()','lpExitStarted()','canonicalState()'):check('access',sig,0)
         for role,sig in (('nft','mintedCount()'),('nft','randomnessConfigured()'),('seadrop_mint','configured()'),('lp_converter','enabled()'),('activation_assets','zzz()'),('migration','currentZZZ()'),('rebalance_confirmation','maxObservationGap()')):check(role,sig,0)
         check('vault','canonicalChainId()',CHAIN);check('rewards','assetCount()',1);check('rewards','isAsset(address)',0,('address',),(P.NATIVE['zzz'],))
+        if self.artifacts.profile==P.COMPACT_BUILD_PROFILE:
+            check('canonical','SCHEMA()',int.from_bytes(keccak256(b'ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11'),'big'))
         check('vault','bucketCount()',0);check('liquidity','activeSecondaryCount()',0)
         check('access','keepers(address)',1,('address',),(KEEPER,));check('access','guardians(address)',1,('address',),(GUARDIAN,))
         sale=self.call(a['protocol_policy'],'salePolicy()');words=[sale[2+i*64:2+(i+1)*64]for i in range(4)]

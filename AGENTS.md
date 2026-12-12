@@ -169,6 +169,15 @@ records compiler delta and scope limits; this is not independent audit or full C
 
 ## Current implementation and required rights
 
+- The `canonical-compact-20261212` source candidate uses matched canonical V11
+  peers. Artwork uses 32 pages and LP nodes use 253 full-coverage bitmap pages.
+  V11 preserves mint cutoff, canonical order and exact LP phase/direct rights,
+  classified backing and funded abort. Exact ABI/storage and all 48 size gates
+  pass. Use the explicit unsigned V11 constructor profile for the new build.
+  Frozen V10 sources, profiles, checkpoints and evidence retain their identities.
+  Project-wide workload/static admission and production operating profiles need
+  separate qualification. [Candidate scope](reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+
 - E18 `canonical-e18-20261212` covers both bitmap/payload7 V10 peers with
   three NFTs, 3,062 rows, both actual physical positions parked, eight funded
   legs on commit and two restored on abort. Two actual owner payouts pass per

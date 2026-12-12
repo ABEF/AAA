@@ -8,7 +8,7 @@
       "src/ZZZActivationAssetsFactory.sol": "c46d15fefb741adafae5fe45f94ede5c44801c3fb6740782e07086dab406d76b",
       "src/ZZZActivationEntry.sol": "4394e4696bdeb3c7c3782fcaf66bc6d996a52a7291bb5ad9165626d0b5b92ab5",
       "src/ZZZBuyback.sol": "05b6b39d60d25e44e39f3a02bc2cc78949bfd461ba4dc0ae239c4d6826518742",
-      "src/ZZZCanonicalHandoff.sol": "ec689d72bc99953411ea7ac13e9a831f85e8df059c4d6b39025078d2b7472c95",
+      "src/ZZZCanonicalHandoff.sol": "42834f2c11734bbb247ef21c6327a9fa2754fc78e9e2431a54f1a7141eb7cc64",
       "src/ZZZClaimRouter.sol": "88774ea2349d1bedf62768f3d94f85ea36897b1e387128871dc76ced4d85c5e5",
       "src/ZZZCompounder.sol": "9a38684f4f83cedd6f0dbfe056a05b1a351bf5043c4a01880b448f67d0b63f3f",
       "src/ZZZContributionPricing.sol": "971a967c6d63951ea873889a8b9e2b221578f8dc21549884fbc27fac6d738707",
@@ -24,7 +24,7 @@
       "src/ZZZMigration.sol": "73c654d2e5c576b60a81fa3a75c62f4e3fb7637f1bf25b2a222c6334a6b669ed",
       "src/ZZZMigrationBudget.sol": "0764bdd55937b132588c1d9f181b4d2156104cf68399e8a544e6ba24dde1a39d",
       "src/ZZZNFT.sol": "736e1bf11fcdeddfdcc566aec9585c5ed4ea51f178fee04c8ab12529a3cc6211",
-      "src/ZZZNFTCanonical.sol": "fcc849cfa4689f1a22e6e006d286ec73bea60e660713adc5d01b6a2f90e2245a",
+      "src/ZZZNFTCanonical.sol": "13a2bb7b5ebd2dba42539d11017e0bdcb1f1a9c0b258a95668f16d6f0a9845a9",
       "src/ZZZNFTMetadata.sol": "d12e430a81d3271313d854d67f7f25468384c30fc7f753eced3f315fb9e11cbe",
       "src/ZZZOracle.sol": "56b232b0b07a020e2e509f3d837495d57f73d6e72025053a7391211f44f6715e",
       "src/ZZZPoolRegistry.sol": "ada00046465ce293619b8094a4244345998bb614b80c58fe018f1b33b254b3fa",
@@ -33,7 +33,7 @@
       "src/ZZZPythPriceFeed.sol": "eb57b848d7eccede5e3c2d54ff266f95ae753bb2f3a3d6e3f7b862e4bd5ed788",
       "src/ZZZRebalanceConfirmation.sol": "3456e827dd9f0cabe78267e077d50a56b417eb7e3227fdc8f097f0fd3fad1af3",
       "src/ZZZRewards.sol": "d5d011e66799427d656283f677c8e7806b6c83cb06d15a775c2742104bb59a30",
-      "src/ZZZRewardsCanonical.sol": "58f68ade8b9436b6d3b9fa09fd567dbacb057eaf095d449a9f036d362384b818",
+      "src/ZZZRewardsCanonical.sol": "bb153441b2c077d0891bf20ea7ddaef42d431cd3fc3d8ece506703789a9f9c06",
       "src/ZZZRoyaltyCodeData.sol": "b53b2d97d7656ede86bcee34a735b53cb1a5372cf6f4e2bece97b06043d941c6",
       "src/ZZZRoyaltyFactory.sol": "0cfa4fe27736c0a4ecd6fe1357a1f2b8bc9677772c70e20c75e01a5a05b53465",
       "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf",
@@ -42,7 +42,7 @@
       "src/ZZZV4RouteExecutor.sol": "41292f46045277ea6235ed722d3b685e218f213649de126ebfd732a2892c5021",
       "src/ZZZV4SpotPriceFeed.sol": "e098d2c9c6b1f996fc0da69e602c0bc49e6b0d985eb25a7c0e24220e87a1031c",
       "src/ZZZVault.sol": "1d24910c1ed1d6e8267c51f654ca8c30b8ff6f8a1dbb50583a2da0f5567980a7",
-      "src/ZZZVaultCanonical.sol": "f76da4ce19f1617a6d9c15720a3f3b77094fd6f7fb2d02af0c5aadd51e8575bb",
+      "src/ZZZVaultCanonical.sol": "d78e1e55463bfd25d7c2ddb5befb64c8c474d175fdbbb5710721cf601514f733",
       "src/base/ZZZCanonicalLedger.sol": "b95b5299a46369ddeb7bebc21c08043e45f0f851500cfce47f66bf52e567feaf",
       "src/base/ZZZExactLPRewardsCanonical.sol": "fb244471d61a345a513f1f86f5544764714d59e353c01b3253cfbbac3e728b6a",
       "src/base/ZZZModule.sol": "6371819083a2af0b715c3892390223f9376ffea5b1d196d4f4e494b047255295",
@@ -255,9 +255,9 @@
       "runtime_bytes": 24576,
       "initcode_bytes": 49152
     },
-    "compiler_input_sha256": "3f749780be7db0bfd0e3828d3a8761f423220a94087ef05a21051c3f3bee04e1",
-    "compiler_output_sha256": "4f138f57851613554eda09521fca80d2e8b34cec6c77d01185b27eed67f4f2a4",
-    "size_evidence_sha256": "a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69",
+    "compiler_input_sha256": "13618d4b0920124d3bd42fcb54876d1c8359b9bef94e9ac23c77c543656e670e",
+    "compiler_output_sha256": "7e1e13f2ec2ec68173ab40e4e47d012a906f950e661c13dd3b8519ab80b7da38",
+    "size_evidence_sha256": "1f92e17b14d997775f203210b2f5be116a9176273cea57406a38adc90669d664",
     "unqualified_dynamic_constructors": [
       {
         "source": "src/ZZZNFT.sol",
@@ -28418,7 +28418,7 @@
       "reason": "Internal-only library; no callable ABI."
     }
   ],
-  "notes_sha256": "75841d40f3ebc9d900216579ed4de8b38a5f43d86b7b327f1fa8957481ee321e",
+  "notes_sha256": "6f1baf68a02e8f6d9c0ae4db549b9b9e55e894795cd9397d9b495fe0e5fe72c3",
   "contracts": [
     {
       "name": "ZZZAccessController",
@@ -31005,7 +31005,7 @@
           "inputs": [],
           "outputs": [],
           "native_value": null,
-          "notes": "No payment/input/recipient. Authenticates V10 reciprocal lineage, retired source roots and immutable successor import roots. One bounded hop; cannot skip into an unverified destination."
+          "notes": "Authenticates V11 reciprocal lineage, retired source roots and immutable successor import roots. Advances one verified hop without a payment or recipient input."
         },
         {
           "signature": "assetCount(uint256)",
@@ -31267,7 +31267,7 @@
           ],
           "outputs": [],
           "native_value": null,
-          "notes": "Maximum8 rows; uses on-chain cursors, not assumed operator progress."
+          "notes": "At most eight compact wire rows per call. Check the on-chain cursor and preserve the exact emitted bytes."
         },
         {
           "signature": "finishAbort()",
@@ -31511,7 +31511,7 @@
           ],
           "outputs": [],
           "native_value": null,
-          "notes": "Checks each row against the source’s exact export; cannot replace owners/shares/traits. Inputs: Slot and at most8 exact ABI record byte arrays in order."
+          "notes": "Re-reads the frozen source and checks each exact wire row in order. Supply the original exported bytes, including compact pages."
         },
         {
           "signature": "incomingFunded(uint8,uint256)",
@@ -31655,7 +31655,7 @@
           ],
           "outputs": [],
           "native_value": null,
-          "notes": "Unused local importer only. Both sides require accounting7, LP-allocation1 and exact V10 schema before freezing. No older-runtime relabeling, fractional conversion or public deployment authorization."
+          "notes": "Unused local importer only. Both sides require accounting7, LP-allocation1 and the exact compact V11 schema before freezing."
         },
         {
           "signature": "recordCount(uint256)",
@@ -49882,7 +49882,7 @@
     {
       "name": "ZZZNFTCanonical",
       "source": "src/ZZZNFTCanonical.sol",
-      "purpose": "Fixed V10 ownership/artwork/draw codec plus original-buyer and issuance-stage quota restoration; no custody or independent economic authority.",
+      "purpose": "Fixed V11 ownership and artwork codec that restores draw inventory, original buyers and issuance-stage quotas.",
       "category": "Project contract",
       "functions": [
         {
@@ -50043,7 +50043,7 @@
             }
           ],
           "native_value": null,
-          "notes": "V10 NFT rows append original recipient and phase while retaining the actual CURRENT owner; remaining artwork rows and finalized draw semantics remain. Historical V9 records are incompatible."
+          "notes": "Minted rows carry current owner, original recipient and phase. The artwork inventory follows in 32 ordered compact pages."
         },
         {
           "signature": "canonicalImport(uint256,bytes)",
@@ -50070,12 +50070,12 @@
               "type": "bytes",
               "canonical_type": "bytes",
               "internal_type": "bytes",
-              "explanation": "Exact versioned ABI-encoded canonical record authenticated against its source."
+              "explanation": "Exact V11 wire record authenticated against its frozen source."
             }
           ],
           "outputs": [],
           "native_value": null,
-          "notes": "Requires ordered V10 bytes and matching helper/singleton/semantic mint settings. Restores original-buyer lifetime and phase books, never reconstructs them from current ownership. Incomplete imports cannot activate."
+          "notes": "Requires ordered V11 bytes and matching mint helper, singleton and terms. Restores actual original-buyer history and the complete artwork inventory."
         },
         {
           "signature": "canonicalSettle()",
@@ -50108,7 +50108,7 @@
           "kind": "function",
           "name": "deploymentConfigurationCommitment",
           "state_mutability": "view",
-          "purpose": "Read V10 local policy and fixed mint-helper deployment commitments.",
+          "purpose": "Read local policy and fixed mint-helper deployment commitments.",
           "access": "Anyone; read-only.",
           "status": "documented",
           "inputs": [],
@@ -58063,7 +58063,7 @@
     {
       "name": "ZZZRewardsCanonical",
       "source": "src/ZZZRewardsCanonical.sol",
-      "purpose": "Immutable Rewards-owned V9-format raw-tree codec carried unchanged by V10 and authenticated canonical backing coordination; no ordinary claim or arbitrary executor.",
+      "purpose": "Immutable Rewards-owned V11 compact raw-tree codec and authenticated canonical backing transport.",
       "category": "Fixed canonical helper",
       "functions": [
         {
@@ -58252,7 +58252,7 @@
               "type": "uint256",
               "canonical_type": "uint256",
               "internal_type": "uint256",
-              "explanation": "1+assets+NFTs+2023 nodes when NFTs exist; empty collections omit nodes. Maximum3026."
+              "explanation": "One header plus asset and NFT rows, then 253 node pages when NFTs exist. Maximum 1,256 rows."
             }
           ],
           "native_value": null,
@@ -58263,7 +58263,7 @@
           "kind": "function",
           "name": "canonicalExport",
           "state_mutability": "view",
-          "purpose": "Read a source-authenticated raw LP-allocation1 record; its V9-format payload is carried unchanged by the V10 coordinator.",
+          "purpose": "Read a source-authenticated LP-allocation1 record in the V11 wire format.",
           "access": "Anyone; read-only.",
           "status": "documented",
           "inputs": [
@@ -58285,7 +58285,7 @@
               "type": "bytes",
               "canonical_type": "bytes",
               "internal_type": "bytes",
-              "explanation": "Static ABI bytes: header256, asset320, seed256 or raw node992. No flattening or phase materialization."
+              "explanation": "256-byte header, 320-byte asset, 256-byte seed, or one bitmap byte with 992 bytes per populated node."
             }
           ],
           "native_value": null,
@@ -58321,7 +58321,7 @@
           ],
           "outputs": [],
           "native_value": null,
-          "notes": "Inert state2 only. Header/asset/NFT seeds precede all nodes. First node requires all authenticated weights; no one-shot1000 enrollment loop."
+          "notes": "Inert state 2. Header, assets and NFT seeds precede all node pages. The first page reconciles every authenticated weight, even if its bitmap is zero."
         },
         {
           "signature": "canonicalRelease(uint256,address)",

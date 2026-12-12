@@ -25,16 +25,17 @@ Production remains NOT APPROVED.
 
 Fresh **accounting7 / LP-allocation1 / portfolio2 / maintenance3 / confirmation3 / compound4 /
 custody5 / emergency2 / LP routing3 / execution-price1**, with pricing2, Entry routing3, reviewed
-policy2, direct governance2 and fee intake1. The eight-word Position remains;
-fresh royalty4/canonicalV10 carries sale end/capacity and exact-unit ticket rights,
-and rejects older peers.
+policy2, direct governance2 and fee intake1. The eight-word Position remains.
+The compact V11 source candidate retains royalty4 sale end, capacity and
+exact-unit ticket rights. It requires a matched V11 peer. Existing V10 build
+and operating profiles retain their original scope. [Canonical formats](CANONICAL_HANDOFF.md).
 Tuple shape does not imply runtime compatibility.
 [Profile](POSITION_V7.md), [portfolio controls](OPERATOR_MANUAL.md#portfolio-management-controls).
 Production inventory is schema17/mint2 with explicit residual-reinvest1/raw-exit1 bindings; schema16 remains historical. It retains20 callable helper pins plus2 inert Factory code-data children; the exact-unit allocator is internal code. Factory storage2 authenticates exact fresh payload6 creation bytes. Allocation2 retains exact round coefficients; F6 packs private status/Book storage with full-width spill. Settlement4/event/canonical outputs remain unchanged. Historical payload3/4/5 retain their exact old code. Historical schema9/custody4 retains direct Entry3 and20helpers; schema8 keeps
 its routed Entry2 and21-helper profile; no conversion child remains on fresh Entry. Historical accounting5/4 and inventory7/6
 profiles remain explicit and are never silently rewritten.
 
-Exact-unit LP integration retains authenticated Vault/Membership synchronization, whole current-owner claims and same-NFT conversion. CanonicalV10 retains the exact V9 LP domain; historical6/V8 and checkpoint1 are not reinterpreted. See [allocation](EXACT_LP_ALLOCATION.md) and [checkpoints](EARNINGS_CHECKPOINTS.md).
+Exact-unit LP integration retains authenticated Vault/Membership synchronization, whole current-owner claims and same-NFT conversion. V11 carries the same logical pending, high and low words and direct credits as V10 in compact pages. Earlier profiles and checkpoints retain their original identities. [Allocation](EXACT_LP_ALLOCATION.md) · [Checkpoints](EARNINGS_CHECKPOINTS.md).
 
 ## Smart contracts
 
@@ -51,7 +52,7 @@ Exact-unit LP integration retains authenticated Vault/Membership synchronization
 | Enable/disable | Manual reviewed desired mode; enabling permits rather than forces a residual. Disabling retains both actual legs and NFT reward membership until a guarded single-position merge succeeds; no immediate deactivation or trade. | [Operator](OPERATOR_MANUAL.md) |
 | Ordinary eligibility | 85% actual centre-to-edge human ZZZ-price distance; physical and independent reference on the same side.600-second sampled window/maxgap300, source240-second checks, fresh60–300-second service jitter, initial hard12hours. Manual geometry changes are a distinct cooldown-gated exception. | [Confirmation](LP_EXECUTION_POLICY.md#requested-rebalance-confirmation-buffer) |
 | Financial checks | Dual USD sources with3% agreement; captured default3% contribution/1% conversion/3% maintenance limits, governance ceilings10%, gas separate. Additional-loss default1% after known directional fees remains separate. | [Price security](PRICE_SECURITY.md), [execution quality](EXECUTION_QUALITY.md) |
-| Exact-unit LP integration | Actual Rewards uses constant-work root credit, ten-level whole claims/views, both-book old-weight synchronization and raw pending/high/low LP records(original V9 domain, current V10 wrapper). Current-owner claims and same-NFT conversion conserve every allocated unit. | [Rules/evidence](EXACT_LP_ALLOCATION.md) |
+| Exact-unit LP integration | Rewards uses constant-work root credit, ten-level whole claims/views, both-book old-weight synchronization and full-width pending/high/low records. Compact V11 groups the records without changing their values. Current-owner claims and same-NFT conversion conserve every allocated unit. | [Rules/evidence](EXACT_LP_ALLOCATION.md) |
 | LP revenue | Combined actual fees from both legs allocated once per asset at80/10/5/5. Individual shares/equal active collective; no dormant dilution. Independent claims, compound and buyback reserves. | [Economics](ECONOMICS.md) |
 | Royalties | Fresh payload6/allocation2 round coefficients with at-most10-step enrollment lookup; settlement4 original-currency claims; ×1/×2/×3 weights with GCD-normalized exact-unit allocation and a saved rotating remainder cursor. Every allocated raw unit belongs to an NFT; no allocated rounding remainder remains after all eligible claims. Recovery2 assigns reviewed unallocated units at current active weights. Initial/prefund/zero-cohort and token-failure limits remain. No royalty converter; current owners inherit unpaid rights; ERC2981 requests5%, without universal payment enforcement. | [Exact allocation](EXACT_ROYALTY_ALLOCATION.md), [current audit](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/last24h-audit-20261105/REVIEW.md) |
 | Compounding | Existing range, both-leg NAV and separate interval after last compound/rebalance; keeper waits for in-range main below the adjustment threshold/no pending geometry. Entrants cannot spend incumbent idle/compound. | [Coordination](KEEPER_COORDINATION.md) |

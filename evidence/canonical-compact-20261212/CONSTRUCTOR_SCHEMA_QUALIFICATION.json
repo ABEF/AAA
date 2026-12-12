@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "build_profile": "canonical-compact-20261212",
+  "v10_binding_inventory": 112,
+  "unchanged_common_binding_checks": 112,
+  "v11_binding_inventory": 113,
+  "verified_unique_canonical_schema_wire_reads": 1,
+  "v11_schema_observation_refusals": [
+    "missing binding",
+    "wrong binding value",
+    "missing wire read",
+    "wrong wire response",
+    "duplicate wire read"
+  ],
+  "rpc_calls": 0,
+  "transactions": 0,
+  "unchanged_tests_rerun": 0
+}

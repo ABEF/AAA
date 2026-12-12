@@ -1,0 +1,17 @@
+{
+  "fixture_path": "test/LPCompactCanonical.t.sol",
+  "fixture_sha256": "374781ee85106d5454404a3c319c9ac25331c6afda55e388d4d626febd3c4fe9",
+  "focused_methods": {
+    "testEmptyPageChecksRootsAndRejectsBadFraming()": "pass",
+    "testSparseRoundTripPreservesWideCarryDirectCreditsAndClaims()": "pass"
+  },
+  "forge": "1.4.4",
+  "lp_codec_sha256": "bb153441b2c077d0891bf20ea7ddaef42d431cd3fc3d8ece506703789a9f9c06",
+  "method_total_gas_includes_fixture_work": true,
+  "scope": [
+    "First empty page still checks all roots. Refuses short/long/zero/out-of-order/invalid tail and carry overflow payloads.",
+    "Preserves nonzero high and >128-bit low carry, funded direct credits, full raw tree digest and both exact owner claims."
+  ],
+  "solc": "0.8.26",
+  "unchanged_tests_rerun": 0
+}

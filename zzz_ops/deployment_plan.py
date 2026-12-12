@@ -11,6 +11,7 @@ from zzz_ops.abi import keccak256
 ROOT=Path(__file__).resolve().parents[1]
 BUILD='reports/manual-reference-swap-fix-20261115/build'
 PROFILE='schema17/mint2/V10/execution1/LP3'
+COMPACT_PROFILE='schema17/mint2/V11/execution1/LP3'
 ZERO='0x'+'0'*40
 MAX_INPUT=64*1024;MAX_BUILD=64*1024*1024;MAX_OUTPUT=16*1024*1024
 LIMITS={'runtime_bytes':24576,'full_initcode_bytes':49152}
@@ -33,6 +34,7 @@ ROYALTY_BUILD_PROFILE='royalty-rounds-20261118'
 ACTIVATION_BUILD_PROFILE='activation-gas-20261118'
 FINAL_SIX_BUILD_PROFILE='activation-final-six-20261118'
 DEFAULT_BUILD_PROFILE='activation-bitmap-20261202'
+COMPACT_BUILD_PROFILE='canonical-compact-20261212'
 TRUSTED_BUILDS={
  LEGACY_BUILD_PROFILE:{'directory':BUILD,'files':BUILD_PINS,
   'source_inventory':'source-manifest.json','source_key':'exact_source_sha256','gates':'production-size-gates.json'},
@@ -78,7 +80,14 @@ TRUSTED_BUILDS={
  'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json'},
  DEFAULT_BUILD_PROFILE:{'directory':'evidence/activation-q03-20261202/build',
  'files':{'compiler-input.json.gz': '5937ca7e8b735d983ee70af06676675536ce6be016437af30a7459707a105189', 'compiler-output.json.gz': '7c2da047f9dd67cd9aaa08439b46062412cba2e283a2b51f47d2b6facefc1ebf', 'normal-size-evidence.json': 'a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69', 'START.json': '8f94c7e1fbc99d666e060c0c440067bc1de6d8fff0448c32783637b9fedb4173'},
- 'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json'}}
+ 'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json'},
+ COMPACT_BUILD_PROFILE:{'directory':'evidence/canonical-compact-20261212/build',
+ 'files':{'compiler-input.json.gz':'66bc576e2b7fa014658b0e7222105ec0d2d9c2d2f765b5dac9be6e6b21299a73',
+          'compiler-output.json.gz':'cd2d88e48502db6485e107209a49b6390ec2d889d426da938d43e7248a64db3e',
+          'normal-size-evidence.json':'13e7034d891edd93439522305ee9f80310bf05e249f101f0de8581ec1c493067',
+          'START.json':'01dddbd595e328eb9e5211ada16f0a9f8cecd35c3df0fb82c0fb01c4510916f9'},
+ 'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json',
+ 'preparation_profile':COMPACT_PROFILE}}
 NATIVE={
  'pool_manager':'0x8366a39cc670b4001a1121b8f6a443a643e40951',
  'position_manager':'0x58daec3116aae6d93017baaea7749052e8a04fa7',
@@ -179,16 +188,19 @@ def _uint(value,bits=256,positive=False):
     if int(value)>=1<<bits or positive and int(value)==0:fail('integer_bounds')
     return value
 
-def template():
-    return {'schema':1,'profile':PROFILE,'chain_id':'4663','planned_addresses':{role:None for role,_,_ in TOP},
+def preparation_profile(build_profile):
+    return trusted_build(build_profile).get('preparation_profile',PROFILE)
+
+def template(*,profile=PROFILE):
+    return {'schema':1,'profile':profile,'chain_id':'4663','planned_addresses':{role:None for role,_,_ in TOP},
         'inputs':{key:None for key in INPUT_KEYS},'qualification_evidence':{key:None for key in QUALIFICATIONS}}
 
-def validate(raw):
+def validate(raw,*,profile=PROFILE):
     _keys(raw,('schema','profile','chain_id','planned_addresses','inputs','qualification_evidence'))
-    if type(raw['schema']) is not int or raw['schema']!=1 or raw['profile']!=PROFILE:fail('unsupported_profile')
+    if type(raw['schema']) is not int or raw['schema']!=1 or raw['profile']!=profile:fail('unsupported_profile')
     if _uint(raw['chain_id'],positive=True)!='4663':fail('wrong_chain_profile')
     _keys(raw['planned_addresses'],(role for role,_,_ in TOP));_keys(raw['inputs'],INPUT_KEYS);_keys(raw['qualification_evidence'],QUALIFICATIONS)
-    result=template();seen=set()
+    result=template(profile=profile);seen=set()
     for role,value in raw['planned_addresses'].items():
         if value is not None:
             value=_address(value)
@@ -339,7 +351,8 @@ def construction_order():
     return steps
 
 def prepare(raw,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE):
-    value=validate(raw);artifacts=Artifacts(root,build_profile);rows=[];ledger=bytes.fromhex(artifacts.contract('ZZZRoyaltyRewards')[1]['evm']['bytecode']['object']);parts=(ledger[:24573],ledger[24573:])
+    profile=preparation_profile(build_profile)
+    value=validate(raw,profile=profile);artifacts=Artifacts(root,build_profile);rows=[];ledger=bytes.fromhex(artifacts.contract('ZZZRoyaltyRewards')[1]['evm']['bytecode']['object']);parts=(ledger[:24573],ledger[24573:])
     if not ledger or len(ledger)>49146:fail('royalty_code_parts')
     specs=[(role,name,'top_level',None,args,None) for role,name,args in TOP]+[(role,name,'internal_create_only',parent,args,getter) for role,name,parent,args,getter in INTERNAL]+[(f'royalty_data_part{i}','ZZZRoyaltyCodeData','inert_internal_create_only','royalty_factory',(f'd:{i}',),f'RoyaltyFactory.part{i}()') for i in range(2)]
     for role,name,mode,parent,refs,getter in specs:
@@ -362,7 +375,7 @@ def prepare(raw,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE):
         rows.append(row)
     missing=[f'inputs.{key}' for key,v in value['inputs'].items() if v is None]+[f'planned_addresses.{key}' for key,v in value['planned_addresses'].items() if v is None]
     top_complete=all(row['constructor_payload_complete'] for row in rows if row['mode']=='top_level')
-    result={'schema':1,'kind':'offline_deployment_preparation','profile':PROFILE,'build_profile':artifacts.profile,'offline_only':True,'ready_for_submission':False,'production_approved':False,
+    result={'schema':1,'kind':'offline_deployment_preparation','profile':profile,'build_profile':artifacts.profile,'offline_only':True,'ready_for_submission':False,'production_approved':False,
         'transaction_submitted':False,'rpc_performed':False,'simulation_performed':False,'address_predictions_performed':False,
         'status':'offline_inputs_and_top_level_payloads_complete_pending_live_verification' if top_complete and not missing else 'blocked_preview_missing_inputs',
         'input_sha256':sha(canonical(value)),'inputs':value,'accepted_build':{'profile':artifacts.profile,'directory':str(artifacts.directory.relative_to(artifacts.root)).replace('\\','/'),'files_sha256':artifacts.file_pins,'source_count':100,'production_sources':61,'normal_size_gates':48,'compiler_settings':artifacts.input['settings']},

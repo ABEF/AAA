@@ -82,7 +82,7 @@ contract SeaDropFullHandoffTest is Test {
     address private constant GUARDIAN=address(0x600D);
     address private constant CREATOR=address(0xCAFE);
     address private constant PLATFORM=address(0xFEE);
-    bytes32 private constant REVIEW=keccak256("TEST ONLY whole V10 SeaDrop handoff");
+    bytes32 private constant REVIEW=keccak256("TEST ONLY whole V11 SeaDrop handoff");
 
     function setUp() public {
         vm.chainId(4663);vm.warp(1_000_000);
@@ -144,7 +144,7 @@ contract SeaDropFullHandoffTest is Test {
         s.nft.updateAllowedFeeRecipient(address(seaDrop),PLATFORM,true);
         CanonicalFixture.bind(address(s.access));
         s.handoff=ZZZCanonicalHandoff(s.access.canonicalHandoff());
-        assertEq(s.handoff.SCHEMA(),keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10"));
+        assertEq(s.handoff.SCHEMA(),keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11"));
         if(sealNow)s.access.seal();
     }
 
@@ -281,7 +281,7 @@ contract SeaDropFullHandoffTest is Test {
         assertEq(s.rewards.claimable(r.dormant,address(0)),0);
     }
 
-    function testBoundSeaDropWholeV10CommitCarriesActualLPAndRoyaltyClaimsToCurrentOwner() public {
+    function testBoundSeaDropWholeV11CommitCarriesActualLPAndRoyaltyClaimsToCurrentOwner() public {
         // Preserve the expected baseline across the separate transaction-frame
         // driver, rather than retaining a caller-memory pointer through it.
         _seed();assertGt(expectedRights.second,0);
@@ -306,10 +306,10 @@ contract SeaDropFullHandoffTest is Test {
         assertEq(token.balanceOf(BOB),beforeToken+r.secondTokenRoyalty);
         vm.prank(BOB);vm.expectRevert();source.rewards.claim(r.second,address(0));
         vm.prank(BOB);vm.expectRevert();source.royalties.claim(r.second,address(0));
-        emit log_named_uint("whole V10 commit peak bounded step gas",peakStepGas);
+        emit log_named_uint("whole V11 commit peak bounded step gas",peakStepGas);
     }
 
-    function testBoundSeaDropFundedV10AbortReturnsBackingAndPreservesOriginalMintBooks() public {
+    function testBoundSeaDropFundedV11AbortReturnsBackingAndPreservesOriginalMintBooks() public {
         _seed();assertGt(expectedRights.second,0);
         _freezeAndSettle(expectedRights);_exportImportFund();
         _govern(address(source.handoff),abi.encodeCall(source.handoff.abort,()));
@@ -331,6 +331,6 @@ contract SeaDropFullHandoffTest is Test {
         vm.prank(BOB);vm.expectRevert();destination.royalties.claim(r.second,address(0));
         vm.expectRevert();destination.handoff.completeImport();
         assertEq(destination.mint.totalMinted(),3);assertEq(destination.mint.lifetimeMinted(ALICE),3);
-        emit log_named_uint("whole V10 funded abort peak bounded step gas",peakStepGas);
+        emit log_named_uint("whole V11 funded abort peak bounded step gas",peakStepGas);
     }
 }

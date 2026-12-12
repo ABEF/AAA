@@ -372,6 +372,96 @@ cutover, sustained target-chain access and complete fees remain qualification
 work. This fixture has two same-release peers and externally owned holders.
 Deployment, downstream cutover and independent approval remain open.
 
+## E18 compact V11 handoff
+
+Compact V11 groups the 1,000 artwork entries into 32 bounded pages and 2,023
+logical LP nodes into 253 bounded pages. The LP source computes every presence
+bit from its frozen pending funds and full-width carry. Import re-reads the
+exact source bytes and restores the original weights and direct credits before
+any node page. Each original valid nonzero record still reaches the same
+parent writer. Inactive pristine defaults keep their exact logical meaning.
+Mixed V10/V11 peer configurations refuse before preparation or funding. The
+classified backing, one-use legs, atomic commit and fully restored abort
+remain the original procedures. [Wire format and operation](../docs/CANONICAL_HANDOFF.md).
+
+The exact 100-source Solidity 0.8.26 build passes all 48 normal size gates.
+Public ABI and semantic storage layouts match the prior build. Executable
+runtime changes are confined to the coordinator and three companion codecs.
+Access, Rewards and Vault templates also have new compiler metadata suffixes.
+Rewards constructor bytes include its new compact child. Ordinary NFT mint and
+draw bytecode and the royalty factory payload stay exact. No old runtime pin
+can stand in for the new build. [Compiler evidence](../evidence/canonical-compact-20261212/build/REFERENCE_BUILD.json).
+
+The explicit unsigned V11 constructor and sequence profiles bind that build.
+The isolated exact 39-instance constructor rehearsal reconciled 44 included
+receipts, 113 binding observations and the V11 `SCHEMA()` wire response.
+Its 14,194,368 peak padded gas covers construction, with separate handoff gas
+below. The rehearsal stopped with no pending transaction. Prospective CREATE
+addresses matched all 25 observed top-level local instances. Production
+inventory, readers, pre-seal and project-wide workload/static gates retain
+their earlier source identities pending separate review.
+
+Two matched V11 Foundry fixtures minted and revealed all 1,000 NFTs and moved
+7,303 ordered wire rows per handoff. The six actual canonical domains used a
+controlled one-bucket venue, ETH and fixed ZZZ for LP, and ETH plus one fixture
+royalty ERC-20. The sparse case had two active NFTs and one populated LP node.
+The dense case had 1,000 active NFTs, 1,499 populated logical nodes, 1,998 nonzero
+high carry words, 1,998 nonzero low carry words and 500 funded direct-credit
+entries. Both cases compared all 1,000 NFTs' ownership, shares, eligibility,
+entitlements, traits and backing at commit and after a two-leg funded abort.
+The transferred NFT's current holder received the exact next LP and royalty
+claims on each operating peer. The source stayed paused and parked after abort.
+
+| 1,000-NFT case | Wire rows | Freeze through commit calls | Commit-path call-frame gas | Funded abort-path call-frame gas | Peak call frame |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sparse | 7,303 | 1,849 | 1,718,573,138 | 1,716,846,544 | 4,411,307 |
+| Dense | 7,303 | 2,791 | 2,740,442,474 | 2,738,715,880 | 4,411,307 |
+
+These are measured EVM call-frame costs in the focused Foundry suite, with
+known module addresses cooled between calls. The dense relay uses two LP wire
+rows per call and the sparse relay uses up to eight. Each populated export and
+import was executed. Full 25% padding of the measured peak is 5,514,134 as a
+local screen. Fresh direct estimates, the exact provider, included fees and
+maximum live operating budgets need separate proof. Totals exclude setup,
+notice, park, claim verification and test assertions. Both paths share their
+import prefix. The V10 three-NFT receipt totals above have a different workload
+and measurement scope.
+
+A separate actual native-v4 three-NFT V11 rehearsal used the same domain
+dimensions as the V10 receipt baseline. It parked both physical legs and
+verified all 1,000 draw slots, all 2,023 reconstructed LP nodes, eight backing
+legs, both exact abort returns and two actual holder payouts per branch. The
+logical LP-node digest and all compared monetary fields matched across runs.
+
+| Matched three-NFT path | V10 transactions | V11 transactions | V10 receipt gas | V11 receipt gas |
+| --- | ---: | ---: | ---: | ---: |
+| Freeze through commit | 787 | 103 | 716,957,721 | 312,655,467 |
+| Freeze through funded abort | 784 | 100 | 715,223,130 | 310,919,477 |
+
+Wire rows fell from 3,062 to 324. Successful cutover used **56.39% less gas**
+and **86.91% fewer transactions**. The highest V11 receipt used 4,600,848 gas
+with a fresh estimate padded to 5,788,759, above the V10 peak padded 3,868,910
+and within the same 24M ceiling. Totals exclude notice, parking, fixture setup
+and separate claims, consistent with the V10 comparison. Both were independent
+fresh local chains. [Direct gas and backing evidence](../evidence/canonical-compact-20261212/MATCHED_RECEIPT_COMPARISON.json).
+
+The separate 999-mint fixture computed the last artwork draw from the original
+inventory and matched it against the actual legal 1,000th mint on an open-sale
+branch. The imported inventory and restored source yielded the same result.
+Both operating peers then refused minting after the cutoff. The standalone LP
+round-trip also paid exact claims with a nonzero high carry and a low carry
+wider than 128 bits. The initial maximum test attempt stopped at a fixture gas
+metering issue. An isolated negative control reproduced it and the corrected
+test kept the product bytecode unchanged.
+
+An offline candidate Slither run over the already compiled V11 AST emitted
+610 records. The eight changed descriptions covered bounded calls, assembly
+memory handling and import complexity. None changed High or Medium
+descriptions. Those results are separate from the existing static admission.
+Higher currency or bucket counts, real provider fees and finality, contract
+holders, live successor adoption and independent review remain open.
+[Candidate build, measurements and focused proof](../evidence/canonical-compact-20261212/INDEX.json).
+
 ## Refreshed bitmap static analysis
 
 At source baseline `83134af1`, actual offline Slither0.11.6/crytic-compile0.4.2

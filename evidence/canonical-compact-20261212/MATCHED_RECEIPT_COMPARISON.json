@@ -1,0 +1,134 @@
+{
+  "V11_receipt_summary_hashes": {
+    "HANDOFF_ABORT.json": "f0884e8309084109d37bfd393f46f33797e58cd2c223c7d355255770d19ab18c",
+    "HANDOFF_COMMIT.json": "5b6e20a7212b5cea48056ca289f606d519e7af6b161ee46107241d333e27bbbd",
+    "HANDOFF_SHARED.json": "6e28b947d201b229ce94b31beefad6eff3c25e887f1407ce41f0bb979381703c"
+  },
+  "V11_state_root": "0xd19b1ef43a96e87f8f2567cdf941a556c279382f42a8bda8b6a08d0299ece705",
+  "abort_returned_legs": 2,
+  "active_NFTs": 2,
+  "claim_probes_per_branch": 8,
+  "claim_receipts_by_branch": {
+    "abort": {
+      "gas_used_total": 540521,
+      "padded_gas_peak": 505523,
+      "receipts": 2
+    },
+    "commit": {
+      "gas_used_total": 518621,
+      "padded_gas_peak": 505523,
+      "receipts": 2
+    }
+  },
+  "closed_physical_venue_legs_per_fixture": 2,
+  "decoded_artwork_slots": 1000,
+  "decoded_logical_LP_nodes": 2023,
+  "fresh_V11_node_stopped": true,
+  "gas": {
+    "complete_abort": {
+      "V10": {
+        "gas_used_largest_call": 3048169,
+        "gas_used_total": 715223130,
+        "padded_gas_peak": 3868910,
+        "receipts": 784
+      },
+      "V11": {
+        "gas_used_largest_call": 4600848,
+        "gas_used_total": 310919477,
+        "padded_gas_peak": 5788759,
+        "receipts": 100
+      },
+      "gas_used_saved": 404303653,
+      "gas_used_saved_pct": 56.5283,
+      "transactions_saved": 684,
+      "transactions_saved_pct": 87.2449
+    },
+    "complete_success": {
+      "V10": {
+        "gas_used_largest_call": 3048169,
+        "gas_used_total": 716957721,
+        "padded_gas_peak": 3868910,
+        "receipts": 787
+      },
+      "V11": {
+        "gas_used_largest_call": 4600848,
+        "gas_used_total": 312655467,
+        "padded_gas_peak": 5788759,
+        "receipts": 103
+      },
+      "gas_used_saved": 404302254,
+      "gas_used_saved_pct": 56.3914,
+      "transactions_saved": 684,
+      "transactions_saved_pct": 86.9123
+    },
+    "shared": {
+      "V10": {
+        "gas_used_largest_call": 3048169,
+        "gas_used_total": 713402653,
+        "padded_gas_peak": 3868910,
+        "receipts": 778
+      },
+      "V11": {
+        "gas_used_largest_call": 4600848,
+        "gas_used_total": 309099084,
+        "padded_gas_peak": 5788759,
+        "receipts": 94
+      },
+      "gas_used_saved": 404303569,
+      "gas_used_saved_pct": 56.6726,
+      "transactions_saved": 684,
+      "transactions_saved_pct": 87.9177
+    }
+  },
+  "gas_budget": {
+    "gas_cap": 24000000,
+    "padding_bps": 2500
+  },
+  "historical_summary_sha256": "6c9d0998fe4c164e65e4ed9de81c97d06869404630f17a0ccf9fb8c3d61ab793",
+  "holding_addresses": 2,
+  "matched_dimensions": {
+    "aliases": 1,
+    "buckets": 1,
+    "lp_currencies": 2,
+    "nfts": 3,
+    "royalty_currencies": 2
+  },
+  "nonzero_funding_legs": 8,
+  "old_test_bodies_rerun": 0,
+  "populated_LP_nodes": 2,
+  "populated_artwork_slots": 3,
+  "public_transactions": 0,
+  "reconciler_sha256": "abee6a4fb1560defab079d186b10e5a05ff2bde33108212da8a2c27f3515e068",
+  "record_counts": {
+    "V10": {
+      "fees": 5,
+      "membership": 4,
+      "nft": 1004,
+      "rewards": 2029,
+      "royalties": 12,
+      "vault": 8
+    },
+    "V11": {
+      "fees": 5,
+      "membership": 4,
+      "nft": 36,
+      "rewards": 259,
+      "royalties": 12,
+      "vault": 8
+    }
+  },
+  "rights_and_backing_preserved_within_each_V11_branch": true,
+  "same_canonical_financial_snapshot_digest_between_runs": false,
+  "same_logical_LP_node_digest_between_runs": true,
+  "scope": "Matched-domain three-NFT direct receipts on separate owned test chains; maxima are separately qualified",
+  "scope_exclusions": [
+    "two 39-instance peer deployments",
+    "fixture preparation",
+    "notice and parking",
+    "separate holder payouts"
+  ],
+  "total_record_counts": {
+    "V10": 3062,
+    "V11": 324
+  }
+}

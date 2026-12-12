@@ -42,6 +42,9 @@ contract ZZZNFTCanonical is ZZZModule {
     }
     IZZZNFTCanonicalState public immutable nft;
     uint256 private cursor;
+    uint256 private constant ARTWORK_ITEMS = 1000;
+    uint256 private constant ARTWORK_PAGE_ENTRIES = 32;
+    uint256 private constant ARTWORK_PAGES = (ARTWORK_ITEMS + ARTWORK_PAGE_ENTRIES - 1) / ARTWORK_PAGE_ENTRIES;
     constructor(address controller, address collection) ZZZModule(controller) {
         if (collection.code.length == 0 || IZZZNFTCanonicalState(collection).access() != controller) revert InvalidConfiguration();
         nft = IZZZNFTCanonicalState(collection);
@@ -147,7 +150,7 @@ contract ZZZNFTCanonical is ZZZModule {
             uint256(nft.rarityRemaining(0)) + nft.rarityRemaining(1) + nft.rarityRemaining(2) != nft.remainingToReveal()) revert InvalidState();
     }
     function canonicalSettle() external onlyHandoff {}
-    function canonicalCount() public view returns (uint256) { return 1001 + nft.mintedCount(); }
+    function canonicalCount() public view returns (uint256) { return 1 + nft.mintedCount() + ARTWORK_PAGES; }
     function canonicalExport(uint256 row) external view returns (bytes memory) {
         if ((access.canonicalState() != 1 && access.canonicalState() != 3) || row >= canonicalCount()) revert InvalidState();
         if (row == 0) {
@@ -166,8 +169,15 @@ contract ZZZNFTCanonical is ZZZModule {
             return abi.encode(CanonicalNFTRecord(id,nft.ownerOf(id),nft.rarityOf(id),nft.colorOf(id),nft.paletteOf(id),
                 nft.patternOf(id),nft.requestOf(id),nft.requestEpochOf(id),rarityWord,colorWord,originalRecipient,mintStage));
         }
-        (uint8 rarity, uint256 item) = _inventoryRow(row - count - 1);
-        return abi.encode(rarity,item,nft.canonicalArtwork(rarity,item));
+        (uint256 start,uint256 entries) = _inventoryPage(row - count - 1);
+        bytes memory page = new bytes(2 * entries);
+        for (uint256 offset; offset < entries; ++offset) {
+            (uint8 rarity,uint256 item) = _inventoryRow(start + offset);
+            uint16 value = nft.canonicalArtwork(rarity,item);
+            page[2 * offset] = bytes1(uint8(value >> 8));
+            page[2 * offset + 1] = bytes1(uint8(value));
+        }
+        return page;
     }
     function canonicalImport(uint256 row, bytes calldata record) external onlyHandoff {
         if (access.canonicalState() != 2 || row != cursor++) revert InvalidState();
@@ -193,11 +203,23 @@ contract ZZZNFTCanonical is ZZZModule {
                 value.mintStage<1 || value.mintStage>3))revert InvalidState();
             nft.canonicalWriteRecord(row,value); return;
         }
-        (uint8 rarity,uint256 item,uint16 value) = abi.decode(record,(uint8,uint256,uint16));
-        (uint8 expectedRarity,uint256 expectedItem) = _inventoryRow(row - count - 1);
-        uint256 limit = rarity == 0 ? 600 : rarity == 1 ? 300 : 100;
-        if (rarity != expectedRarity || item != expectedItem || value > limit) revert InvalidState();
-        nft.canonicalWriteArtwork(rarity,item,value);
+        (uint256 start,uint256 entries) = _inventoryPage(row - count - 1);
+        if (record.length != 2 * entries) revert InvalidState();
+        for (uint256 offset; offset < entries; ++offset) {
+            uint16 value = (uint16(uint8(record[2 * offset])) << 8) | uint16(uint8(record[2 * offset + 1]));
+            // The inert importer starts unused. No draw can run here, and the
+            // sealed NFT's only artwork writer processes each slot once in order.
+            if (value == 0) continue;
+            (uint8 rarity,uint256 item) = _inventoryRow(start + offset);
+            uint256 limit = rarity == 0 ? 600 : rarity == 1 ? 300 : 100;
+            if (value > limit) revert InvalidState();
+            nft.canonicalWriteArtwork(rarity,item,value);
+        }
+    }
+    function _inventoryPage(uint256 page) private pure returns (uint256 start,uint256 entries) {
+        start = page * ARTWORK_PAGE_ENTRIES;
+        uint256 remaining = ARTWORK_ITEMS - start;
+        entries = remaining < ARTWORK_PAGE_ENTRIES ? remaining : ARTWORK_PAGE_ENTRIES;
     }
     function _inventoryRow(uint256 row) private pure returns (uint8 rarity, uint256 item) {
         if (row < 600) return (0,row);

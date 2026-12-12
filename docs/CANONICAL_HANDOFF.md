@@ -1,15 +1,15 @@
 # Canonical handoff: same-chain implementation
 
-V10 additionally preserves each original mint recipient/phase and lifetime mint
-limits through owner transfers. Both deployments must match the reviewed mint plan
-and fixed SeaDrop policy. See [mint profile](OPENSEA_MINT.md); V9 NFT records
-are not extended implicitly. LP and royalty domain formats retain their own
-accounting7/royalty4 rules.
+Compact V11 retains the original mint recipient, phase and lifetime mint limits
+through owner transfers. Both peers must match the reviewed mint plan and fixed
+SeaDrop policy. V11 compresses the artwork inventory and LP node records. The
+LP and royalty ledgers retain their accounting7/royalty4 rules. [Mint profile](OPENSEA_MINT.md).
 
 ## Current exact-LP and exact-royalty compatibility
 
-Fresh canonicalV10 uses ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10; V9 and older
-peers are rejected. The royalty header remains five words (currency count, NFT
+Fresh compact V11 uses `ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11` at both
+ends. V10 peers retain their separate wire identity and full-row procedures. The
+royalty header remains five words (currency count, NFT
 count, total weight, closed mint end, capacity). Royalty asset rows are192bytes
 (asset, raw allocation cursor, accounted, liabilities, unallocated, backing).
 NFT weight rows are128bytes (id, weight, activation ordinal, ticket start).
@@ -35,16 +35,16 @@ candidate. It is not release approval. The [central Todo](../TODO.md#task-securi
 owns remaining work; the [canonical migration design](CANONICAL_HANDOFF.md) records deferred
 future-chain questions, not an implemented transport. Current schema/profile
 evidence is linked from [features](IMPLEMENTATION_STATUS.md) and the
-[current V10 rehearsal](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+[compact V11 rehearsal](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
 Older handoff reports retain their original source scope. **Production NOT APPROVED.**
 
 ## Supported boundary
 
 The current coordinator binds
-`SCHEMA = keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10")`, matching
-fresh accounting7 eight-word local Positions and LP-only fee intake1. Both peers must
-expose this exact schema. Older WETH/native V1/V2/V3/V4 codecs are rejected, not
-reinterpreted. Native ETH is asset zero; every admitted principal, reserve and
+`SCHEMA = keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11")`, matching
+fresh accounting7 eight-word local Positions and LP-only fee intake1. Read the
+schema and reviewed deployment commitment on both peers. A sealed V10 source
+requires a V10 successor and V10 evidence. Native ETH is asset zero. Each admitted principal, reserve and
 reward currency remains explicit. Current Positions contain no remote location
 or composition-epoch fields. See [the profile](POSITION_V7.md). Matching wire schema is necessary, not proof
 that a proposed different-code successor is economically compatible.
@@ -108,14 +108,16 @@ does not authorize a finality, backing or source-retirement override.
 | Fund | Each one-use leg transfers the exact captured asset into its fixed peer module/companion first. Principal and each reward/reserve class stay separate. | The coordinator verifies the actual receipt, then calls `canonicalAccept` with zero `msg.value`. Companions forward already-funded ETH once; prefunds cannot replace a funding leg. |
 | Commit | Governance checks all legs and roots, permanently retires the source. | In the same transaction, validates complete records/backing and activates once. Any failure rolls back both transitions. |
 
-Exports include zero rows and the complete finite domain, rather than a relay's
-chosen Merkle snapshot. Existing IDs, mint ordinals, owners, traits, quota/draw
+Exports commit complete ordered coverage, including default entries represented
+by compact records. The coordinator derives those records from settled on-chain
+state and re-reads the source when authenticating each import. Existing IDs,
+mint ordinals, owners, traits, quota/draw
 inventory, VRF provenance, shares, activation, exact LP pending/phase/direct books, exact whole
 royalty entitlements, reserves, admitted assets and protected unallocated balances
-survive. Historical request namespaces stay authenticated. Current V10 retains the requirement that the sale
-and one-hour opening to be complete and imports that closed end; unused draw
-inventory is preserved for integrity, not permission to mint again. Neither
-replacement activation nor changing future mint-price policy reopens the sale.
+survive. Historical request namespaces stay authenticated. V11 requires the
+sale and one-hour royalty opening to finish before capture. The successor
+preserves the closed end and unused draw inventory. A full collection has zero
+draws left. For a partially minted collection the successor also remains closed.
 Operator approvals are deliberately not imported. Existing minted IDs retain
 the original collection/Vault identity; current custody routing is remapped to
 the replacement. Ordinary holder redemption remains unavailable;
@@ -130,37 +132,64 @@ Four bucket slots do not cap `L`; same-pair moves can add aliases over time.
 
 | Ordered domain | Exact rows |
 | --- | --- |
-| NFT | `1001 + N` (fixed draw inventory plus minted rows) |
+| NFT | `33 + N` (header, minted rows and 32 artwork pages) |
 | Vault | `1 + B + L + N + A` |
 | Membership | `1 + N` |
-| LP rewards | `1 + A + N + K`, where `K=2023` if `N>0`, otherwise0 |
+| LP rewards | `1 + A + N + K`, where `K=253` if `N>0`, otherwise `0` |
 | Royalties | `1 + R + N * (1 + R)` |
 | Fees | `1 + A + B * A` |
 
 Read coordinator `recordCount(slot)` and each bound module's `canonicalCount()`
 once captured and reconcile them to this
 schema; a future different codec requires its own calculation. Total rows are
-`1006 + 5N + NR + 3A + AB + B + R + L + K`. With separate direct calls and
+`38 + 5N + NR + 3A + AB + B + R + L + K`. With separate direct calls and
 maximum eight rows per export/import, those two phases need at least
 `2 * sum(ceil(domainRows / 8))` calls, plus `3A+R` funding legs, freeze,
 six settlements, completeImport and commit. Zero-value legs still need their
 authenticated acknowledgment. Preparation, parking, deployment, confirmation
 waits, receipts and retries are additional work.
 
-For `N=1000, B=1, L=1, A=2, R=1`:9040rows,2268export/import calls,7funding legs
-and 9control calls, or2284direct calls before those additional operations.
-These are function-call counts, not measured gas, guaranteed transaction counts
-or target-chain qualification; a reviewed batching relay would need separate
-simulation and gas bounds. Rehearse the actual dimensions and abort budget
+For `N=1000, B=1, L=1, A=2, R=1`, V11 has 6,302 rows. Using up to eight rows
+per call gives 1,582 export/import calls, seven funding legs and nine control
+calls, for 1,598 direct calls before preparation, parking and retries. Gas may
+require a smaller page, particularly during dense imports. The V10 comparison
+is 9,040 rows and 2,284 direct calls under those same dimensions and page limits.
+Rehearse the actual dimensions and abort budget
 before freezing. Preserve cursors, roots and backing; do not omit history or
 increase batch limits just to reduce the estimate. No silent lifetime-alias cap
 or emergency import override exists.
 
-### LP V9 record order
+### Compact V11 record order
 
-The LP child exports an eight-word header, ten-word asset records, eight-word NFT seeds and 31-word raw nodes. Tree 0 is equal collective. Trees 1–4 follow captured bucket order and hold separate ETH and ZZZ books. Restore all minted ordinal weights and direct credits before pending, high and low node words. Preserving both the original phase and flattened claimables would change future rights. Each asset reconciles direct liabilities, tree outstanding and actual backing. Prefunds remain separate. The 2,023-node domain excludes permanently unused tree padding and needs 253 node pages even with one minted NFT. [Exact layout](POSITION_V7.md).
+The NFT domain retains its header and full minted records. It groups the 1,000
+draw slots into consecutive 32-entry pages of big-endian `uint16` values. The last
+page has eight entries. Index ranges 0–599, 600–899 and 900–999 correspond to the
+three rarities. Zero is an identity mapping entry and remains zero on the inert
+importer. Other values restore the exact draw overrides.
 
-The current three-NFT rehearsal measured all 385 export and 385 import pages through actual receipts. Peak padded gas was 993,032 for an export and 3,868,910 for an import. Measure both the largest call and the complete sequence for the exact target population, currency set, aliases and provider before freezing. [Measured scope](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+The LP child retains its eight-word header, ten-word asset records and eight-word
+NFT seeds. It covers all 2,023 logical nodes in 253 ordered pages of up to eight
+indices. Each page begins with a bitmap byte, low bit first. For every set bit,
+the next payload is the original 31-word ABI node, ordered by index. Any node
+with nonzero pending funds or either nonzero carry limb is included. An empty page
+is one zero byte. The tail has seven indices. All weights and direct credits
+are seeded before the first LP page, including when that page is empty.
+
+Zero artwork slots and empty LP nodes stay pristine under the sealed importer
+lifecycle and its ordered one-use writers. The source supplies and authenticates
+the complete packed values and presence bits. Individual and collective trees,
+full-width carry, per-currency liabilities, outstanding and direct totals,
+prefunds and classified backing still reconcile separately. [Exact layout](POSITION_V7.md).
+
+The 1,000-NFT V11 fixtures each carried 7,303 rows. The sparse run used up to
+eight wire rows per relay call. The dense run used two LP rows per call. Both
+measured a 4,411,307 gas peak inside their EVM call frames. Budget live work
+from fresh direct estimates and complete fees. [V11 measurements](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+
+The historical V10 three-NFT rehearsal measured 385 export and 385 import calls
+through included receipts. Peak padded gas was 993,032 for export and 3,868,910
+for import. Measure the largest call and the complete sequence for the exact
+V11 population, currency set, aliases and provider before freezing. [V10 evidence](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
 
 ## Backing, cutoffs and late receipts
 

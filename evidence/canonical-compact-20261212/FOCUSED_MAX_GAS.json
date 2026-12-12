@@ -1,0 +1,137 @@
+{
+  "fixture": "Two actual six-domain accounting coordinators; deterministic venue, token, fees, VRF and direct-credit funding seam",
+  "fixture_source_sha256": "6a9ee30b33422a5bfe0d097a6ab0ba6d250cbd15d6751bcffb3912a7cc80c2d0",
+  "focused_raw_outcome_sha256": "348740bf7d21a8af20e0740926808ac3db158c3cb6b23979b8c2bf95235302b2",
+  "independent_log_reconciliation": true,
+  "initial_nonpass_raw_sha256": "b235ba87dde25194fad4b5ecf093a80ecf1b0e41d32d001b5d6e410ce62dea21",
+  "initial_nonpass_scope": "Gas-meter reset after calldata allocation sent empty calldata in the test harness. Preserved original failures and minimal reproduction. Product source remained identical.",
+  "methods": {
+    "testCompactE18DenseThousandCommitAndFundedAbort()": {
+      "aggregate_cold_call_frame": {
+        "commit": {
+          "calls": 2791,
+          "gas": 2740442474
+        },
+        "funded_abort": {
+          "calls": 2788,
+          "gas": 2738715880
+        },
+        "shared": {
+          "calls": 2782,
+          "gas": 2737145334
+        }
+      },
+      "cold_call_frame": {
+        "commit branch calls": 9,
+        "commit branch peak cold call-frame gas": 1044024,
+        "commit branch total cold call-frame gas": 3297140,
+        "export calls": 1387,
+        "export peak cold call-frame gas": 1979581,
+        "export total cold call-frame gas": 603959519,
+        "funded abort branch calls": 6,
+        "funded abort branch peak cold call-frame gas": 491633,
+        "funded abort branch total cold call-frame gas": 1570546,
+        "import calls": 1387,
+        "import peak cold call-frame gas": 4411307,
+        "import total cold call-frame gas": 2129650456,
+        "nonzero LP high carry words": 1998,
+        "nonzero LP low carry words": 1998,
+        "populated LP nodes": 1499,
+        "shared freeze settlement completion calls": 8,
+        "shared freeze settlement completion peak cold call-frame gas": 2536869,
+        "shared freeze settlement completion total cold call-frame gas": 3535359
+      },
+      "duration": "48s 514ms 189\u00b5s 700ns",
+      "reason": null,
+      "status": "Success"
+    },
+    "testCompactE18LastDrawMatchesOriginalWithoutReopeningMint()": {
+      "aggregate_cold_call_frame": {
+        "commit": {
+          "calls": 1843,
+          "gas": 1716917745
+        },
+        "funded_abort": {
+          "calls": 1840,
+          "gas": 1715191151
+        },
+        "shared": {
+          "calls": 1834,
+          "gas": 1713620605
+        }
+      },
+      "cold_call_frame": {
+        "commit branch calls": 9,
+        "commit branch peak cold call-frame gas": 1044024,
+        "commit branch total cold call-frame gas": 3297140,
+        "export calls": 913,
+        "export peak cold call-frame gas": 4241593,
+        "export total cold call-frame gas": 521091905,
+        "funded abort branch calls": 6,
+        "funded abort branch peak cold call-frame gas": 491633,
+        "funded abort branch total cold call-frame gas": 1570546,
+        "import calls": 913,
+        "import peak cold call-frame gas": 4411307,
+        "import total cold call-frame gas": 1188993341,
+        "nonzero LP high carry words": 0,
+        "nonzero LP low carry words": 0,
+        "populated LP nodes": 1,
+        "shared freeze settlement completion calls": 8,
+        "shared freeze settlement completion peak cold call-frame gas": 2536869,
+        "shared freeze settlement completion total cold call-frame gas": 3535359
+      },
+      "duration": "13s 514ms 948\u00b5s 700ns",
+      "reason": null,
+      "status": "Success"
+    },
+    "testCompactE18SparseThousandCommitAndFundedAbort()": {
+      "aggregate_cold_call_frame": {
+        "commit": {
+          "calls": 1849,
+          "gas": 1718573138
+        },
+        "funded_abort": {
+          "calls": 1846,
+          "gas": 1716846544
+        },
+        "shared": {
+          "calls": 1840,
+          "gas": 1715275998
+        }
+      },
+      "cold_call_frame": {
+        "commit branch calls": 9,
+        "commit branch peak cold call-frame gas": 1044024,
+        "commit branch total cold call-frame gas": 3297140,
+        "export calls": 916,
+        "export peak cold call-frame gas": 4241593,
+        "export total cold call-frame gas": 521587589,
+        "funded abort branch calls": 6,
+        "funded abort branch peak cold call-frame gas": 491633,
+        "funded abort branch total cold call-frame gas": 1570546,
+        "import calls": 916,
+        "import peak cold call-frame gas": 4411307,
+        "import total cold call-frame gas": 1190153050,
+        "nonzero LP high carry words": 0,
+        "nonzero LP low carry words": 0,
+        "populated LP nodes": 1,
+        "shared freeze settlement completion calls": 8,
+        "shared freeze settlement completion peak cold call-frame gas": 2536869,
+        "shared freeze settlement completion total cold call-frame gas": 3535359
+      },
+      "duration": "16s 801ms 137\u00b5s 300ns",
+      "reason": null,
+      "status": "Success"
+    }
+  },
+  "normal_executable_body_sha256": {
+    "ZZZCanonicalHandoff": "c0f15ec74310e19bc0364279b1586604cc5bde3bbc04fe2db6e3b2e6f6b3209b",
+    "ZZZNFTCanonical": "b7598c8f9448bbc8ff7ec833202c03e7bf39c3943b1f298c9b2ded6e0dd409ff",
+    "ZZZRewardsCanonical": "fdf0c1e67ae626f68c1ca9f69ca542af0c5e0fad2463a0d65178148b2334b1c0",
+    "ZZZVaultCanonical": "be73de7ac922fab9840653b6a6767fde7afab3268daa08c45a142c01aa9a7685"
+  },
+  "normal_output_sha256": "7e1e13f2ec2ec68173ab40e4e47d012a906f950e661c13dd3b8519ab80b7da38",
+  "production_approved": false,
+  "rpc_requests": 0,
+  "unchanged_tests_run": 0
+}
