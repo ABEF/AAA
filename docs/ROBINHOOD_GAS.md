@@ -42,7 +42,7 @@ unchanged12M default would not admit the full padded Active C/D calls. This
 rehearsal neither raises defaults nor approves any production fee ceiling.
 
 
-The [latest external qualification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/predeployment-qualification-20261113/REVIEW.md)
+The [broader external RPC campaign](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/predeployment-qualification-20261113/REVIEW.md)
 now proves independently derived genesis and all13 existing RPC checks through
 a paced helper call. Specific historical state/logs and tiny code-only override
 simulation work. Full-work provider caps/plan, real financial inputs, exact current
@@ -73,6 +73,51 @@ establishes32M execution parameters despite the synthetic `1 << 50` header.
 BlockVectra's public tier has a900-block history limit and rejects hash-state/
 tracing; Daybreak accepts cheap hash calls but lacks tracing. Their failures
 remain preserved, without weaker fallback or automatic provider adoption.
+
+## Compact V11 read-only fee qualification
+
+V10 remains the baseline. The compact V11 three-NFT native-v4 rehearsal supplied
+109 captured coordinator envelopes (94 shared, nine commit and six funded-abort
+tail). All 49 distinct unsigned call inputs received Robinhood posting quotes
+through Pinax `NodeInterface.gasEstimateL1Component` at canonical block
+136,036,658 on 12 December 2026 at 03:31:23 UTC. The prospective base fee was
+20,078,000 wei/gas. Posting gas and estimated L1 price were both zero. Four of
+the same inputs returned positive posting prices at historical block
+113,263,446 (7,601,580,000–33,563,590,000 wei per call). Refresh the quote
+for every operation. [Captured observations](../evidence/canonical-v11-robinhood-20261212/INDEX.json).
+
+Both chain execution parameters were 32M. The highest local direct V11
+estimate was 4,631,007, or 5,788,759 gas with full 25% padding. The public
+observations do not establish that the RPC can execute the largest real page.
+The 1,000-NFT fixtures measured call-frame gas. They did not supply exact
+Robinhood transaction envelopes for either path.
+
+Before any V11 freeze, rehearse both paths with two matched V11 peers and
+review the runtime bindings, authority/relay envelope, row counts, backing and
+starting state. Model each dependent operation at its actual predecessor state,
+including funding and return legs. During a separately approved handoff, refresh
+each exact estimate and simulation after the preceding step reaches the
+reviewed finality. Keep the 24M ceiling and full 25% padding:
+`paddedGas = ceil(estimateGas * 125 / 100)`. A 24M ceiling therefore admits at
+most 19.2M inclusive estimated gas before any tighter chain or provider bound.
+Keep the operator's separate fee and liquidity limits. Budget preparation and
+parking separately and include the shared import prefix once in each possible
+outcome. Reconcile the next cursor and roots before preparing dependent calls.
+
+For a posting-only quote, at the same canonical hash use the exact unsigned
+envelope and call `gasEstimateL1Component(to,false,data)` at virtual
+`0x00000000000000000000000000000000000000c8`. Multiply its posting gas by
+its own prospective L2 base fee. A complete inclusive estimate already contains
+the posting gas. Verify the provider's execution result, runtime and request
+capacity before using its complete estimate for the fee budget.
+
+Official Robinhood and dRPC estimated harmless overridden code at 21,183 gas,
+above the 21,000 plain estimate. `gasEstimateComponents` returned 21,000 for
+both cases. Its override response cannot establish full synthetic execution.
+Use confirmed deployed state or a reviewed private Nitro rehearsal with exact
+pre-states and verified timestamp support before treating synthetic gas as
+target-semantic evidence. Reserve actual provider and operating qualification
+for the exact launch graph. [Remaining qualification](../reports/CURRENT_REVIEW.md#compact-v11-robinhood-fee-qualification).
 
 ## Read the limits before choosing a budget
 

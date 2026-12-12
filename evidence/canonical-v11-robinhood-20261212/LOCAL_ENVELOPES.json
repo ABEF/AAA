@@ -1,0 +1,234 @@
+{
+  "V10": {
+    "abort_from_freeze": {
+      "calls": 784,
+      "local_estimate_total": 730638959,
+      "local_gas_used_total": 715223130,
+      "max_calldata_bytes": 8548,
+      "max_calldata_label": "importRows/rewards/8",
+      "max_local_estimate": 3095128,
+      "max_local_padded": 3868910,
+      "total_calldata_bytes": 2370784,
+      "total_calldata_zero_bytes": 2350022
+    },
+    "abort_including_preparation_and_claims": {
+      "calls": 789,
+      "local_estimate_total": 733012517,
+      "local_gas_used_total": 717325026,
+      "max_calldata_bytes": 8548,
+      "max_calldata_label": "importRows/rewards/8",
+      "max_local_estimate": 3095128,
+      "max_local_padded": 3868910,
+      "total_calldata_bytes": 2371540,
+      "total_calldata_zero_bytes": 2350399
+    },
+    "by_phase": {
+      "abort_payouts": {
+        "calls": 2,
+        "local_estimate_total": 559935,
+        "local_gas_used_total": 540521,
+        "max_calldata_bytes": 68,
+        "max_calldata_label": "E18:abort:verified-holder-claim:rewards",
+        "max_local_estimate": 421269,
+        "max_local_padded": 505523,
+        "total_calldata_bytes": 136,
+        "total_calldata_zero_bytes": 44
+      },
+      "abort_tail": {
+        "calls": 6,
+        "local_estimate_total": 1893013,
+        "local_gas_used_total": 1820477,
+        "max_calldata_bytes": 68,
+        "max_calldata_label": "fund/vault/0",
+        "max_local_estimate": 580320,
+        "max_local_padded": 725400,
+        "total_calldata_bytes": 280,
+        "total_calldata_zero_bytes": 252
+      },
+      "commit_payouts": {
+        "calls": 2,
+        "local_estimate_total": 542835,
+        "local_gas_used_total": 518621,
+        "max_calldata_bytes": 68,
+        "max_calldata_label": "E18:commit:verified-holder-claim:rewards",
+        "max_local_estimate": 421269,
+        "max_local_padded": 505523,
+        "total_calldata_bytes": 136,
+        "total_calldata_zero_bytes": 44
+      },
+      "commit_tail": {
+        "calls": 9,
+        "local_estimate_total": 3733261,
+        "local_gas_used_total": 3555068,
+        "max_calldata_bytes": 68,
+        "max_calldata_label": "fund/vault/0",
+        "max_local_estimate": 1160626,
+        "max_local_padded": 1450783,
+        "total_calldata_bytes": 548,
+        "total_calldata_zero_bytes": 500
+      },
+      "preparation": {
+        "calls": 3,
+        "local_estimate_total": 1813623,
+        "local_gas_used_total": 1561375,
+        "max_calldata_bytes": 452,
+        "max_calldata_label": "configure:migration:park((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+        "max_local_estimate": 1321875,
+        "max_local_padded": 1652344,
+        "total_calldata_bytes": 620,
+        "total_calldata_zero_bytes": 333
+      },
+      "shared": {
+        "calls": 778,
+        "local_estimate_total": 728745946,
+        "local_gas_used_total": 713402653,
+        "max_calldata_bytes": 8548,
+        "max_calldata_label": "importRows/rewards/8",
+        "max_local_estimate": 3095128,
+        "max_local_padded": 3868910,
+        "total_calldata_bytes": 2370504,
+        "total_calldata_zero_bytes": 2349770
+      }
+    },
+    "commit_from_freeze": {
+      "calls": 787,
+      "local_estimate_total": 732479207,
+      "local_gas_used_total": 716957721,
+      "max_calldata_bytes": 8548,
+      "max_calldata_label": "importRows/rewards/8",
+      "max_local_estimate": 3095128,
+      "max_local_padded": 3868910,
+      "total_calldata_bytes": 2371052,
+      "total_calldata_zero_bytes": 2350270
+    },
+    "commit_including_preparation_and_claims": {
+      "calls": 792,
+      "local_estimate_total": 734835665,
+      "local_gas_used_total": 719037717,
+      "max_calldata_bytes": 8548,
+      "max_calldata_label": "importRows/rewards/8",
+      "max_local_estimate": 3095128,
+      "max_local_padded": 3868910,
+      "total_calldata_bytes": 2371808,
+      "total_calldata_zero_bytes": 2350647
+    }
+  },
+  "V11": {
+    "abort_from_freeze": {
+      "calls": 100,
+      "local_estimate_total": 312328550,
+      "local_gas_used_total": 310919477,
+      "max_calldata_bytes": 3332,
+      "max_calldata_label": "importRows/rewards/0",
+      "max_local_estimate": 4631007,
+      "max_local_padded": 5788759,
+      "total_calldata_bytes": 47376,
+      "total_calldata_zero_bytes": 44167
+    },
+    "abort_including_preparation_and_claims": {
+      "calls": 105,
+      "local_estimate_total": 314702096,
+      "local_gas_used_total": 313021361,
+      "max_calldata_bytes": 3332,
+      "max_calldata_label": "importRows/rewards/0",
+      "max_local_estimate": 4631007,
+      "max_local_padded": 5788759,
+      "total_calldata_bytes": 48132,
+      "total_calldata_zero_bytes": 44545
+    },
+    "by_phase": {
+      "abort_payouts": {
+        "calls": 2,
+        "local_estimate_total": 559935,
+        "local_gas_used_total": 540521,
+        "max_calldata_bytes": 68,
+        "max_calldata_label": "E18:abort:verified-holder-claim:rewards",
+        "max_local_estimate": 421269,
+        "max_local_padded": 505523,
+        "total_calldata_bytes": 136,
+        "total_calldata_zero_bytes": 44
+      },
+      "abort_tail": {
+        "calls": 6,
+        "local_estimate_total": 1892929,
+        "local_gas_used_total": 1820393,
+        "max_calldata_bytes": 68,
+        "max_calldata_label": "fund/vault/0",
+        "max_local_estimate": 580236,
+        "max_local_padded": 725295,
+        "total_calldata_bytes": 280,
+        "total_calldata_zero_bytes": 252
+      },
+      "commit_payouts": {
+        "calls": 2,
+        "local_estimate_total": 542835,
+        "local_gas_used_total": 518621,
+        "max_calldata_bytes": 68,
+        "max_calldata_label": "E18:commit:verified-holder-claim:rewards",
+        "max_local_estimate": 421269,
+        "max_local_padded": 505523,
+        "total_calldata_bytes": 136,
+        "total_calldata_zero_bytes": 44
+      },
+      "commit_tail": {
+        "calls": 9,
+        "local_estimate_total": 3734598,
+        "local_gas_used_total": 3556383,
+        "max_calldata_bytes": 68,
+        "max_calldata_label": "fund/vault/0",
+        "max_local_estimate": 1162035,
+        "max_local_padded": 1452544,
+        "total_calldata_bytes": 548,
+        "total_calldata_zero_bytes": 500
+      },
+      "preparation": {
+        "calls": 3,
+        "local_estimate_total": 1813611,
+        "local_gas_used_total": 1561363,
+        "max_calldata_bytes": 452,
+        "max_calldata_label": "configure:migration:park((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+        "max_local_estimate": 1321863,
+        "max_local_padded": 1652329,
+        "total_calldata_bytes": 620,
+        "total_calldata_zero_bytes": 334
+      },
+      "shared": {
+        "calls": 94,
+        "local_estimate_total": 310435621,
+        "local_gas_used_total": 309099084,
+        "max_calldata_bytes": 3332,
+        "max_calldata_label": "importRows/rewards/0",
+        "max_local_estimate": 4631007,
+        "max_local_padded": 5788759,
+        "total_calldata_bytes": 47096,
+        "total_calldata_zero_bytes": 43915
+      }
+    },
+    "commit_from_freeze": {
+      "calls": 103,
+      "local_estimate_total": 314170219,
+      "local_gas_used_total": 312655467,
+      "max_calldata_bytes": 3332,
+      "max_calldata_label": "importRows/rewards/0",
+      "max_local_estimate": 4631007,
+      "max_local_padded": 5788759,
+      "total_calldata_bytes": 47644,
+      "total_calldata_zero_bytes": 44415
+    },
+    "commit_including_preparation_and_claims": {
+      "calls": 108,
+      "local_estimate_total": 316526665,
+      "local_gas_used_total": 314735451,
+      "max_calldata_bytes": 3332,
+      "max_calldata_label": "importRows/rewards/0",
+      "max_local_estimate": 4631007,
+      "max_local_padded": 5788759,
+      "total_calldata_bytes": 48400,
+      "total_calldata_zero_bytes": 44793
+    }
+  },
+  "local_only": true,
+  "new_unchanged_tests": 0,
+  "rpc_requests": 0,
+  "source_addresses_are_fixture_only": true
+}

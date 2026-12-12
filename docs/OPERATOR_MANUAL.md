@@ -1855,6 +1855,16 @@ Prepare each real operation against exact current runtimes and state, retain
 20% contribution/25% keeper padding and refresh the fee envelope before signing.
 No approved fee hash or operator spending ceiling is invented here.
 
+For compact V11, Pinax priced the exact captured three-NFT coordinator envelopes
+for posting at a canonical Robinhood block. A second, historical anchor gave
+positive posting quotes. Keep V10 as the baseline. A complete V11 quote still
+requires exact execution state and verified provider capacity. For each
+prospective phase, review exact calldata and authority, use the complete
+inclusive estimate for the 24M/full 25% gas limit and refresh the separate fee
+ceiling. Run the independent execution proof before approving a freeze. Treat an
+empty address, unverified override or expired block as an unavailable estimate.
+[V11 gas and fee procedure](ROBINHOOD_GAS.md#compact-v11-read-only-fee-qualification).
+
 A new explicit future-only keeper `submission_fee_profile:2` is restricted to
 Robinhood4663 and inclusive receipt accounting. It prepares/simulates type2
 transactions with priority0, passes the same envelope to Cast, and requires that
@@ -4896,6 +4906,12 @@ and dense LP state. The dense fixture used two LP wire rows per relay call.
 Choose the live row count from fresh estimates and the reviewed gas envelope
 for the exact source and receiver. Aggregate cost and timeout planning remain
 necessary even when a single page fits. [V11 gas and proof scope](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+
+Before starting preparation for an actual V11 handoff, qualify the exact
+provider, complete fees and worst-call gas for both paths. Include preparation,
+parking and all dependent funding or return calls in the operator budget. Keep
+V10 as the baseline until the V11 qualification is complete.
+[Fee and gas gates](ROBINHOOD_GAS.md#compact-v11-read-only-fee-qualification).
 
 The historical V10 rehearsal used 778 shared coordinator transactions
 from freeze through completed import, plus nine for funding and commit or six

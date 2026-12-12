@@ -1,0 +1,46 @@
+{
+  "status": "not_qualified",
+  "private_state_or_runtime_sent": false,
+  "node_started_or_state_mutated": false,
+  "unchanged_tests_run": 0,
+  "freeze": {
+    "authenticated_predecessor_block": 188,
+    "local_inclusion_block": 189,
+    "recorded_predecessor_timestamp_utc": "2026-12-19T03:48:36Z",
+    "recorded_sale_end_utc": "2026-12-19T02:48:29Z",
+    "snapshot_seconds_after_royalty_opening": 7,
+    "private_snapshot_document_bytes": 8071663,
+    "decoded_document_with_history_bytes": 20255789,
+    "private_snapshot_sha256": "8dde9fbef3a445881dd0497d9a50ac8836aaae47323d6e4299f8fb67a8a6d0e5",
+    "account_count": 101,
+    "code_bearing_accounts": 96,
+    "runtime_bytes": 1430708,
+    "storage_slots": 830,
+    "normalized_account_override_json_bytes_before_wrapper": 2986133,
+    "local_direct_estimate_gas": 2652042,
+    "local_receipt_gas": 2638692,
+    "exact_frozen_state_cannot_execute_before_royalty_opening": true
+  },
+  "import": {
+    "first_import_local_block": 239,
+    "first_import_preceding_coordinator_operations": 50,
+    "peak_estimate_import_local_block": 262,
+    "peak_estimate_import_preceding_coordinator_operations": 73,
+    "intermediate_dump_available": false,
+    "retained_prestate_or_state_diff_available": false,
+    "rpc_record_archive_sha256": "3448bb9806a7c67b9ead1d9f6d12928d65aba36b397f19f5d63cfd9bcac164a3"
+  },
+  "conditions_for_future_nitro_execution_evidence": [
+    "Qualify the selected provider's exact direct eth_estimateGas state and time override semantics, body size, execution caps and deadlines or use an owned private Robinhood-compatible Nitro environment.",
+    "Keep real chain 4663 ArbOS state and precompiles; preserve a canonical header anchor. Verify the exact fixture's runtime, accounting and immutable micro-state and its required clock. Do not patch any checks or use fixture state to infer a deployed PoPL quote.",
+    "Estimate complete execution directly and independently prove the expected path executed. Recheck the anchor, candidate fee envelope, 24M total and full 25 percent padding. Verify that an archive fallback did not discard a required override.",
+    "For import, reconstruct predecessor state from recorded exact calls and reconcile every derived original block/root. An input record or receipt cannot substitute for intermediate contract state.",
+    "Never forward the private local snapshot, state projection, signer material or runtime package to a third party under this scope."
+  ],
+  "primary_sources": [
+    "https://github.com/OffchainLabs/go-ethereum/blob/master/internal/ethapi/api.go#L867-L945",
+    "https://github.com/OffchainLabs/go-ethereum/blob/master/internal/ethapi/override/override.go#L30-L117",
+    "https://github.com/OffchainLabs/nitro/blob/v3.13.0/execution/nodeinterface/node_interface.go#L467-L486",
+    "https://app.pinax.network/docs/rpc"
+  ]
+}

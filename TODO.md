@@ -1074,7 +1074,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
 
 <a id="task-security-chain-recovery"></a>
 
-- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. Compact V11 preserved exact rights, backing and funded abort in sparse and dense 1,000-NFT fixtures. The 999-mint differential matched the last draw and retained sale closure. Qualify higher currency and bucket counts, escrow holders, direct target fees and operating cutover. Collective holder exit permanently blocks this importer.
+- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. Compact V11 preserved exact rights and funded abort in sparse and dense 1,000-NFT fixtures. Robinhood posting quotes cover the matched three-NFT coordinator envelopes. Complete execution gas and fees, broader workloads, escrow holders and operating cutover remain open. Keep the V10 baseline.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -1085,7 +1085,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
   - Compact V11 is pre-terminal-exit only and requires a matched V11 source and replacement. V10 peers retain their separate wire, artifacts and journals. Future-chain/post-halt and post-exit royalty-only successors remain unsupported.
   - If future-chain support is separately designed, require independently qualified chain-specific finalized source-retirement proof/commitment before irreversible destination rights, with exact verifier/provider/configuration and a new compatibility boundary; do not import historical bridge rows as current state.
   - Approved code hashes do not prove honest successor economics. Import without ERC721 callbacks cannot prove an old escrow releases a replacement NFT; retain read-only holder/code inventory and unresolved holders.
-  - Use the [compact V11 measurements](reports/CURRENT_REVIEW.md#e18-compact-v11-handoff) at their recorded fixture and gas scopes. Qualify actual escrow holders, fresh direct gas and complete costs, production dimensions, interruption/recovery, matching runtime consumers and independent review.
+  - Use the [V11 gas and fee procedure](docs/ROBINHOOD_GAS.md#compact-v11-read-only-fee-qualification) with exact execution state, approved authority/relay envelopes and fresh inclusive estimates for both terminal paths. Qualify actual escrow holders, complete fees, production dimensions, interruption/recovery, matching runtime consumers and independent review before promoting V11.
 
   </details>
 
@@ -1273,4 +1273,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `e4b0f1bce7e91d46a2ec34f006fadb9d2d98de634b313c09cabe96d41c71be6c`.
+Snapshot SHA-256: `266963b810e509768da87bf98de383a1ab1175095da9c8baa8b1b2f123c64e75`.

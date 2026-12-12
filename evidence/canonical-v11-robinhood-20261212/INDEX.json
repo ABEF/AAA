@@ -1,0 +1,109 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1809,
+      "path": "HISTORICAL_CONTROL.json",
+      "sha256": "f526f0baf3092e7c96357cdf174b95746f1ea55ea978e8ea072f1154879c1523"
+    },
+    {
+      "bytes": 2871,
+      "path": "HISTORICAL_WIRE_HASHES.jsonl",
+      "sha256": "3832281ec5cf7f7f6d16bfef256833d847906bd4aa873830387b1a5dd49719cc"
+    },
+    {
+      "bytes": 8072,
+      "path": "LOCAL_ENVELOPES.json",
+      "sha256": "611652d29d7333b28ca14c4d299195769bfeed4939a077fbb29bdfa50108ecdb"
+    },
+    {
+      "bytes": 2863,
+      "path": "OVERRIDE_SCOPE.json",
+      "sha256": "c7edf12d5b7445d8fb4724a91ba6416e733d6c2079fa461918d084ff35446342"
+    },
+    {
+      "bytes": 2967,
+      "path": "OVERRIDE_WITNESS.json",
+      "sha256": "1662c40f8ee4a69b6baea73858caa077189c2317c98898e243c3bae9c945edab"
+    },
+    {
+      "bytes": 57344,
+      "path": "POSTING.json",
+      "sha256": "efe39059e42a71edab9441c8f190e340a539efa4ae6faa30ee3a57329e543cce"
+    },
+    {
+      "bytes": 18319,
+      "path": "POSTING_WIRE_HASHES.jsonl",
+      "sha256": "a82dccac84d7bc8ea2dd0bbfe384b0aded498835e95247a42fa4c63ae4471716"
+    },
+    {
+      "bytes": 1690,
+      "path": "PROVIDER_CAPABILITIES.json",
+      "sha256": "1d9a856ca62210c610addd74ebe3d8845f52b810fd485ce97eafc02409a3e5e0"
+    }
+  ],
+  "baseline": "8b070e678e034d55e0e28cf7c91c14c724ddd7ac",
+  "candidate": "canonical-compact-20261212",
+  "complete_v11_execution_and_fees": "unqualified",
+  "fresh_anchor_timestamp_utc": "2026-12-12T03:31:23+00:00",
+  "headline": {
+    "fresh_posting_wei_commit": "0",
+    "fresh_posting_wei_funded_abort": "0",
+    "historical_control_max_wei": "33563590000",
+    "historical_control_min_wei": "7601580000",
+    "live_block_cap": 32000000,
+    "live_tx_cap": 32000000,
+    "local_peak_direct_estimate": 4631007,
+    "local_peak_full_25_percent_padding": 5788759,
+    "selected_maintenance_ceiling": 24000000
+  },
+  "mainnet_chain_id": 4663,
+  "priced_phases": {
+    "abort_tail": 6,
+    "commit_tail": 9,
+    "shared": 94,
+    "unique": 49
+  },
+  "prior_evidence": [
+    {
+      "bytes": 5132,
+      "path": "evidence/canonical-compact-20261212/INDEX.json",
+      "sha256": "d878825309908b68aa943cd66d4d9dfe2dd700554fa6aa9b6f0c1d605085c214"
+    },
+    {
+      "bytes": 3799,
+      "path": "evidence/canonical-compact-20261212/MATCHED_RECEIPT_COMPARISON.json",
+      "sha256": "96a06a0996e85eea0838428a3e59307153ec44545a1b1fe422f63192904ef7d3"
+    },
+    {
+      "bytes": 38103,
+      "path": "evidence/canonical-compact-20261212/matched/HANDOFF_SHARED.json",
+      "sha256": "6e28b947d201b229ce94b31beefad6eff3c25e887f1407ce41f0bb979381703c"
+    },
+    {
+      "bytes": 8064,
+      "path": "evidence/canonical-compact-20261212/matched/HANDOFF_COMMIT.json",
+      "sha256": "5b6e20a7212b5cea48056ca289f606d519e7af6b161ee46107241d333e27bbbd"
+    },
+    {
+      "bytes": 7673,
+      "path": "evidence/canonical-compact-20261212/matched/HANDOFF_ABORT.json",
+      "sha256": "f0884e8309084109d37bfd393f46f33797e58cd2c223c7d355255770d19ab18c"
+    }
+  ],
+  "public_transactions": 0,
+  "read_only": true,
+  "request_pacing_seconds": {
+    "configured_monotonic": 1.5,
+    "minimum_fresh_wall_interval": 1.488997,
+    "minimum_historical_wall_interval": 1.495066
+  },
+  "retained_private_tool_sha256": {
+    "historical_posting_control.py": "ac780ef5d87572a07051e9edf366522a289db554777a8f8cfb34d274aba75b7d",
+    "quote_v11.py": "f65b5c76e6d50cce2aca3ee4bf029861621e8155d81adf3c05e4c4b904504764"
+  },
+  "schema": 1,
+  "scope": "Exact captured synthetic three-NFT coordinator envelopes, freeze through commit or funded abort. Posting component only.",
+  "sealing": false,
+  "unchanged_tests_rerun": 0,
+  "v10_baseline_retained": true
+}

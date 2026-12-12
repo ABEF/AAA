@@ -1,6 +1,7 @@
 # Current project review
 
-Current E18 review dated 12 December 2026 uses AAA baseline `10b52418`. The earlier review below retains its exact source scopes.
+The 12 December 2026 E18 Robinhood fee follow-through uses AAA baseline
+`8b070e67`. The earlier E18 source review uses baseline `10b52418`.
 
 Reviewed 11 December 2026; Q03 fault/recovery and aged accounting use baseline `a61ee707`; earlier real-control Q03 gas follow-through uses baseline `63bf5415`; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
@@ -461,6 +462,36 @@ descriptions. Those results are separate from the existing static admission.
 Higher currency or bucket counts, real provider fees and finality, contract
 holders, live successor adoption and independent review remain open.
 [Candidate build, measurements and focused proof](../evidence/canonical-compact-20261212/INDEX.json).
+
+### Compact V11 Robinhood fee qualification
+
+The read-only public campaign priced posting for every captured coordinator
+envelope from the matched native-v4 three-NFT V11 rehearsal. Pinax completed
+49 distinct quotes covering 109 envelopes across the shared prefix and both
+terminal branches. Both paths had zero quoted posting at the same rechecked
+canonical Robinhood block 136,036,658, with a 20,078,000 wei/gas prospective
+base fee and zero estimated L1 price. Four of these V11 inputs returned
+378–1,669 posting gas at block 113,263,446 (7,601,580,000–33,563,590,000 wei).
+Preparation, parking, holder claims and the 1,000-NFT cases are outside this
+posting campaign. The representative transaction shape and price can change.
+
+The 32M transaction and block execution parameters were observed independently
+on Pinax and PublicNode. Pinax traced the harmless identity call with log
+capture enabled. PublicNode refused that method and later restricted the
+historical state read. The official RPC returned a complete 21,296-gas estimate
+for that identity call, including zero posting gas at that block. On official
+Robinhood and dRPC a small code override changed direct gas estimation by
+183 gas. It left the complete-fee endpoint's
+execution estimate unchanged. The retained freeze pre-state alone would need
+a roughly 3 MB account override and a compatible clock. An exact import
+pre-state would require replay and reconciliation of the preceding stages.
+No private fixture state was sent. The matched local maximum was 5,788,759
+padded gas and is useful for sizing the future campaign.
+
+Complete V11 execution gas, total costs, provider capacity and live cutover
+remain open. V10 remains the admitted baseline. No execution limits were
+changed, no unchanged suites reran and no public transactions or sealing took
+place. [Evidence and source pins](../evidence/canonical-v11-robinhood-20261212/INDEX.json).
 
 ## Refreshed bitmap static analysis
 

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "scope": "Sanitized projection of the auxiliary provider probe observations. The raw transcripts of this auxiliary round were not retained.",
+  "chain_id": 4663,
+  "anchor": {
+    "number": 136035452,
+    "hash": "0xbb88ef8fc6c86206ac5c0cfdb269979eb2404b310718a9766b2115976056d4a2",
+    "epoch_seconds": 1797046144,
+    "header_gas_limit": 1125899906842624,
+    "header_base_fee_wei": 20012000,
+    "unchanged_on_recheck": true
+  },
+  "pinax_and_publicnode": {
+    "transaction_execution_cap": 32000000,
+    "block_execution_cap": 32000000,
+    "gas_accounting_params": [7000000, 32000000, 32000000],
+    "arb_sys_reported_version": 116,
+    "identity_precompile_estimate_gas": 21296,
+    "identity_confirmed_by_hash": true,
+    "requested_gas_fields": [24000000, 32000000],
+    "gas_left_in_cheap_override_call": [23978998, 31978998],
+    "posting_component_tuple": [0, 20020000, 0],
+    "first_complete_component_attempt": "Observation discarded by an incorrect local nonzero-posting assertion. This did not demonstrate provider refusal."
+  },
+  "pinax": {
+    "numbered_trace_call": "Harmless identity precompile returned the expected bytes under callTracer withLog true.",
+    "trace_gas_used": 21130,
+    "logs_expected": 0
+  },
+  "publicnode": {
+    "trace_rpc_error": -32601,
+    "later_historical_state_http_status": 403
+  },
+  "official_robinhood": {
+    "identity_precompile_complete_components": [21296, 0, 20020000, 0],
+    "identity_rpc_gas_field": 24000000,
+    "scope": "One harmless identity precompile estimate at the same rechecked block."
+  },
+  "exact_v11_target_execution_observed": false,
+  "sustained_capacity_or_provider_adoption_proven": false
+}

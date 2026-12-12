@@ -177,6 +177,10 @@ records compiler delta and scope limits; this is not independent audit or full C
   Frozen V10 sources, profiles, checkpoints and evidence retain their identities.
   Project-wide workload/static admission and production operating profiles need
   separate qualification. [Candidate scope](reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+  Keep the V10 baseline. The public Robinhood V11 follow-through prices only
+  posting for 49 distinct captured three-NFT inputs at one anchor. Four of
+  those inputs have a positive historical posting control. Complete gas, fees
+  and provider capacity remain open. [Fee scope](docs/ROBINHOOD_GAS.md#compact-v11-read-only-fee-qualification).
 
 - E18 `canonical-e18-20261212` covers both bitmap/payload7 V10 peers with
   three NFTs, 3,062 rows, both actual physical positions parked, eight funded

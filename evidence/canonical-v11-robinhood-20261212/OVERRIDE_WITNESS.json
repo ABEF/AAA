@@ -1,0 +1,83 @@
+{
+  "block_hash": "0xbb88ef8fc6c86206ac5c0cfdb269979eb2404b310718a9766b2115976056d4a2",
+  "block_number": 136035452,
+  "completed_utc": "2026-12-12T03:33:25.878949+00:00",
+  "providers": [
+    {
+      "anchor_unchanged": true,
+      "estimate_gas_override_distinct": true,
+      "node_override_distinct_execution_gas": false,
+      "original_code": "0x",
+      "overridden_call": "0x000000000000000000000000000000000000000000000000000000000000002a",
+      "overridden_estimate_gas": 21183,
+      "overridden_node_components": {
+        "l1_base_fee_estimate_wei": 0,
+        "posting_gas": 0,
+        "prospective_l2_price_wei": 20020000,
+        "total_gas": 21000
+      },
+      "plain_call": "0x",
+      "plain_estimate_gas": 21000,
+      "plain_node_components": {
+        "l1_base_fee_estimate_wei": 0,
+        "posting_gas": 0,
+        "prospective_l2_price_wei": 20020000,
+        "total_gas": 21000
+      },
+      "post_anchor": [
+        "0x81bbc7c",
+        "0xbb88ef8fc6c86206ac5c0cfdb269979eb2404b310718a9766b2115976056d4a2",
+        20012000
+      ],
+      "pre_anchor": [
+        "0x81bbc7c",
+        "0xbb88ef8fc6c86206ac5c0cfdb269979eb2404b310718a9766b2115976056d4a2",
+        20012000
+      ],
+      "provider": "dRPC",
+      "public_read_requests": 9,
+      "return_42_confirmed": true
+    },
+    {
+      "anchor_unchanged": true,
+      "estimate_gas_override_distinct": true,
+      "node_override_distinct_execution_gas": false,
+      "original_code": "0x",
+      "overridden_call": "0x000000000000000000000000000000000000000000000000000000000000002a",
+      "overridden_estimate_gas": 21183,
+      "overridden_node_components": {
+        "l1_base_fee_estimate_wei": 0,
+        "posting_gas": 0,
+        "prospective_l2_price_wei": 20020000,
+        "total_gas": 21000
+      },
+      "plain_call": "0x",
+      "plain_estimate_gas": 21000,
+      "plain_node_components": {
+        "l1_base_fee_estimate_wei": 0,
+        "posting_gas": 0,
+        "prospective_l2_price_wei": 20020000,
+        "total_gas": 21000
+      },
+      "post_anchor": [
+        "0x81bbc7c",
+        "0xbb88ef8fc6c86206ac5c0cfdb269979eb2404b310718a9766b2115976056d4a2",
+        20012000
+      ],
+      "pre_anchor": [
+        "0x81bbc7c",
+        "0xbb88ef8fc6c86206ac5c0cfdb269979eb2404b310718a9766b2115976056d4a2",
+        20012000
+      ],
+      "provider": "official Robinhood",
+      "public_read_requests": 9,
+      "return_42_confirmed": true
+    }
+  ],
+  "requested_gas": 24000000,
+  "schema": 1,
+  "scope": "Harmless synthetic, unsigned, read-only public RPC capability witness on chain 4663. A run with a 10-byte code override returning 42 does not qualify exact PoPL calls, execution fees, or operational reliability.",
+  "started_utc": "2026-12-12T03:33:15.502885+00:00",
+  "witness_address": "0x1110000000000000000000000000000000002612",
+  "witness_code": "0x602a60005260206000f3"
+}

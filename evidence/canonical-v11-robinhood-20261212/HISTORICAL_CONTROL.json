@@ -1,0 +1,49 @@
+{
+  "arb_gas_info_l1_base_fee_estimate_wei": "2932929",
+  "full_operation_estimates": false,
+  "historical_block": 113263446,
+  "historical_hash": "0x2c662ff9ff253f4ea68a1dbd6affdc9547b4c0c8a3bb33f44832c63d3f79bfd5",
+  "public_transactions": 0,
+  "requests": 9,
+  "rows": [
+    {
+      "base_fee_wei": "20110000",
+      "calldata_bytes": 4,
+      "calldata_sha256": "165d204f1521d145ef015c5458e8966f995145f680ad19799a9eb408fe88ef6e",
+      "l1_price_per_unit_wei": "2932929",
+      "label": "freeze",
+      "poster_gas": 378,
+      "posting_estimate_wei": "7601580000"
+    },
+    {
+      "base_fee_wei": "20110000",
+      "calldata_bytes": 68,
+      "calldata_sha256": "f90b790c7f3aed2cfc0e9db82e493b25044af326b083ed8f08bb5268790989fc",
+      "l1_price_per_unit_wei": "2932929",
+      "label": "exportRows/rewards/0",
+      "poster_gas": 546,
+      "posting_estimate_wei": "10980060000"
+    },
+    {
+      "base_fee_wei": "20110000",
+      "calldata_bytes": 3332,
+      "calldata_sha256": "7393d74898e3fa97034ad564cded203d34d33e5e02c4750577095a1f8c1df903",
+      "l1_price_per_unit_wei": "2932929",
+      "label": "importRows/rewards/0",
+      "poster_gas": 1669,
+      "posting_estimate_wei": "33563590000"
+    },
+    {
+      "base_fee_wei": "20110000",
+      "calldata_bytes": 68,
+      "calldata_sha256": "affe7664b8abc683bbcbc3693138a03b35f4d3f01633e2515b2b2efc3093271a",
+      "l1_price_per_unit_wei": "2932929",
+      "label": "returnFunds/vault/0",
+      "poster_gas": 546,
+      "posting_estimate_wei": "10980060000"
+    }
+  ],
+  "scope": "Historical posting-component control for four synthetic V11 envelopes",
+  "source_manifest_sha256": "24bd7f51fd38c0f715c0ef250b778251deb4c1de722853d31de61aaccdf7302c",
+  "status": "historical_posting_observed"
+}
