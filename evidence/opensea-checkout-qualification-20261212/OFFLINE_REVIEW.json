@@ -1,0 +1,90 @@
+{
+  "actual_opensea_checkout_payloads": 0,
+  "checked_capsule_file_hashes": {
+    "src/ZZZNFT.sol": "52fd583638a42d7314bd31a340f80a1102833ce27f889614e77f2834673650c5",
+    "src/ZZZProtocolPolicy.sol": "7db2035133252c6dbcadfa5ec7b4dafc26741019455e4de145edf6b264067388",
+    "src/ZZZSeaDropMint.sol": "58944a3e8130a573b49271e67d756a505f56f93e7816fc45d4a3d2c0084603f4",
+    "src/interfaces/IZZZSeaDrop.sol": "e04b4cd8723fc10f15fab4bac043f2c5aef714544dca481944be94650cea6540"
+  },
+  "cli_sha256": "356a628dfc4b107ee2ad6c5c09e0bdf9f1481b66a9c3e1b66b93ec0f8fd3b782",
+  "compiler_abi_static_read": {
+    "controller_present": [
+      "canConfigure"
+    ],
+    "nft_absent": [
+      "multiConfigure",
+      "owner"
+    ],
+    "nft_present": [
+      "artworkAtOrdinal",
+      "artworkOrderHash",
+      "getMintStats",
+      "mintSeaDrop",
+      "royaltyInfo",
+      "updateAllowList",
+      "updateDropURI",
+      "updatePublicDrop"
+    ],
+    "source_pinned_compiler_output_sha256": "c720e17e9e41619252d04bd187bea06c6c1c35c763bf18af330aad2725ce7fd9"
+  },
+  "direct_negative_check_for_reconciliation": 1,
+  "network_calls": 0,
+  "new_offline_cli_invocations": 4,
+  "production_approved": false,
+  "retained_upstream_abi_sha256": "b64b0900ed04920443dd266b668961570cb6b7b38a1146ed3f6499e772b5c360",
+  "reused_input_proof_sha256": "8637aa23669a98f9264c5a9229833dd16e8014844d72e425f4eec188ea736515",
+  "reviewer_sha256": "dcca44c8f0c19daa8b021b36f9f3b583c5609f0d01478a033845cce38ec759e0",
+  "schema": 1,
+  "scope": "Fixed-artwork source-bound CLI review of newly encoded synthetic unsigned checkout data",
+  "sealing_calls": 0,
+  "source_capsule_receipt_sha256": "4c122d94249088c99277b2ea6d260c77e0e871aadbc101c3dcc1e55092d1c80f",
+  "source_pin_count": 106,
+  "synthetic_phase_matches": {
+    "allowlist": {
+      "all_live_readiness_flags_false": true,
+      "calldata_bytes": 516,
+      "calldata_sha256": "1886fe105f66f3b2036b1420388647404067fa960ce1e3e594e879c8e6184820",
+      "exit_code": 0,
+      "gross_value_wei": "50000000000000000",
+      "input_sha256": "bdc27ea1d201e5c2c50d2176e436c3706d6c208d90bf2991397c7edc26ee9541",
+      "output_sha256": "511509e984c35f7447375325f76f836f651c1d23bb1a2aba806552aff88b1181",
+      "retained_unsigned_transaction": true,
+      "review_hash": "0xdf5c944f5f35ac5fa47d61550110df17b6021d09b819497315e2718767ffffcb",
+      "signature": "mintAllowList(address,address,address,uint256,(uint256,uint256,uint256,uint256,uint256,uint256,uint256,bool),bytes32[])"
+    },
+    "public": {
+      "all_live_readiness_flags_false": true,
+      "calldata_bytes": 132,
+      "calldata_sha256": "669fc87a6d1d1cb6d3e55169340a34ba0e73e06aa72e229edcb31fef72938ec2",
+      "exit_code": 0,
+      "gross_value_wei": "50000000000000000",
+      "input_sha256": "f188994014930b07be7731e4ec6703a37c2afc4c7bf71d48074bfe03cb95e8d9",
+      "output_sha256": "b2ba5ddfb785a47ba2d7becbe84f81212414df2be50697a44cde47006db085f8",
+      "retained_unsigned_transaction": true,
+      "review_hash": "0x8d21d11e9969ea77eb6c3b3d820170acb9b0f3819b870317fc4009d5ec585c5c",
+      "signature": "mintPublic(address,address,address,uint256)"
+    },
+    "team": {
+      "all_live_readiness_flags_false": true,
+      "calldata_bytes": 484,
+      "calldata_sha256": "a49825a3c0713133fbf3faf1897c4ab879e7649846004ce164da2d7927a9b336",
+      "exit_code": 0,
+      "gross_value_wei": "0",
+      "input_sha256": "235bf604c372158cbc95be517645b92ae5497bb31bae162fd0cf850730bd63c3",
+      "output_sha256": "2c69037e62b0c26145ed0286c50fbc299c6407ee050364587c96ea7b2390356e",
+      "retained_unsigned_transaction": true,
+      "review_hash": "0x009751a9f9a868be5042486a6957a87267b6bf58752aba432f3036eba2d90743",
+      "signature": "mintAllowList(address,address,address,uint256,(uint256,uint256,uint256,uint256,uint256,uint256,uint256,bool),bytes32[])"
+    }
+  },
+  "synthetic_price_refusal": {
+    "cli_exact_exit_code_and_stderr_not_saved": true,
+    "cli_exit_nonzero_observed": true,
+    "input_sha256": "ad0155a8eae913a0f7b84ed3f4067504b6af80ab753962ef39683c5b7dfaaa0b",
+    "new_direct_offline_check_refusal": "Gross native mint value differs from reviewed price",
+    "no_review_written": true,
+    "reconciliation_reason": "CLI sanitizes reason text, while the initial harness expected internal exception text"
+  },
+  "transactions_submitted": 0,
+  "unchanged_tests_rerun": 0
+}

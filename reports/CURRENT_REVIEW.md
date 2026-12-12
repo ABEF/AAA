@@ -707,6 +707,52 @@ services, signers and journals were preserved. No unchanged tests ran.
 [Operator checks](../docs/OPERATOR_MANUAL.md#fixed-artwork-at-mint) ·
 [Evidence](../evidence/fixed-artwork-20261212/INDEX.json).
 
+## Fixed-artwork OpenSea checkout qualification
+
+The documented standard Studio path fails the compatibility review for
+`fixed-artwork-20261212`. Its editor refuses Merkle presales and requires
+adjacent stages to share a timestamp. The candidate uses disjoint inclusive
+windows. Studio publishes via `multiConfigure` from the collection's on-chain
+owner. The candidate exposes individual setters through typed Access,
+without NFT `owner()` or `multiConfigure`. Its signed-mint setter reverts.
+SeaDrop V1 itself supports Merkle mints. [Studio stage rules](https://docs.opensea.io/reference/save_drop_edits) ·
+[Publish rules](https://docs.opensea.io/reference/build_drop_publish_transaction) ·
+[Custom contracts](https://docs.opensea.io/docs/customize-a-seadrop-contract) ·
+[SeaDrop V1](https://docs.opensea.io/docs/seadrop).
+
+The published existing-contract adapters require a delegated mint function or
+pre-minted inventory and still use Studio publication. They supply no evidence
+for direct checkout through PoPL's bound helper and original-recipient book.
+[Existing-contract adapters](https://docs.opensea.io/docs/drop-from-an-existing-contract).
+
+The unsigned mint builder requires an admitted drop slug and API key. It
+targets the active stage and accepts an expected stage UUID and maximum
+total wei. The documented SDK forwards to that builder. Robinhood NFT
+listings and other drops provide chain-level evidence. They cannot supply
+this collection's authority, Merkle proof delivery or original checkout
+payloads. [Builder](https://docs.opensea.io/reference/build_drop_mint_transaction) ·
+[SDK](https://github.com/ProjectOpenSea/opensea-sdk/blob/main/src/api/drops.ts) ·
+[Robinhood on OpenSea](https://blog-v3.opensea.io/articles/robinhood-chain-is-live-on-opensea).
+
+The exact fixed-artwork `review-mint` CLI matched three newly encoded
+synthetic transactions using the retained proof and assembled sources.
+TEAM and ALLOWLIST used `mintAllowList`, while PUBLIC used `mintPublic`.
+The original calldata was retained. Gross wei was 0 for TEAM and
+50,000,000,000,000,000 for each paid mint. A one-wei shortfall refused and
+produced no review. All readiness flags remained false. The ABI check
+confirmed the supported mint and individual configuration functions along
+with the absence of `owner()` and `multiConfigure`. No unchanged tests,
+public transactions or sealing calls ran.
+[Offline checkout evidence](../evidence/opensea-checkout-qualification-20261212/OFFLINE_REVIEW.json).
+
+No supported custom route, project drop slug or original platform payload
+for this build was found in the reviewed sources. OpenSea must confirm how
+to bind the collection and publish typed settings and its Merkle proofs.
+Then obtain one original unsigned payload each for TEAM, ALLOWLIST and
+PUBLIC, or record any deployment prerequisite for separate approval.
+Pool selection is independent. Local exact evidence and the capture
+procedure remain available. [Operator procedure](../docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
+
 ## V10 launch dependency qualification
 
 The 12 December scope is the retained V10 launch baseline: bitmap/payload7,

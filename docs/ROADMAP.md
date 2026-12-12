@@ -248,9 +248,10 @@ Use the verified V1 singleton identity as the protocol prerequisite. The
 custom Merkle product decision still needs an OpenSea-supported publication and
 checkout path with all three stages. [Platform acceptance](MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
 
-Resume on the fixed-artwork build with the unsigned checkout review while
-production pool selection remains deferred. Reuse the local mint and proof
-evidence. [OpenSea checkout procedure](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
+The fixed-artwork review established a standard Studio incompatibility.
+Get OpenSea's custom publishing confirmation and one platform-generated
+unsigned payload per stage using the matching build. This action is
+independent of production pool selection. [Checkout evidence](../reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification).
 
 Owning Todo: [`opensea-mint`](../TODO.md#task-opensea-mint).
 

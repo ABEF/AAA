@@ -7,11 +7,13 @@ apply. The manifest and transaction review must use the matching fresh
 sources. The VRF procedures and mint2 compatibility requirements below
 apply to the frozen earlier source profiles.
 
-Resume with [unsigned OpenSea checkout qualification](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
-The existing local mint and proof checks supply the contract-side evidence.
-The next evidence is an actual supported publishing path and OpenSea-generated
-unsigned calldata for TEAM, ALLOWLIST and PUBLIC. This can proceed independently
-of production pool selection.
+The [checkout qualification](../reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification)
+confirms that the documented Studio publishing path is incompatible with the
+selected sale. SeaDrop V1 accepts Merkle mints, while Studio's editor refuses
+Merkle stages and its standard publish workflow assumes `multiConfigure`
+and an on-chain contract owner. Ask OpenSea to confirm a supported custom
+path and supply unsigned examples for TEAM, ALLOWLIST and PUBLIC. Production
+pool selection is independent. [Operator procedure](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
 
 For the fixed-artwork capsule, use these unsigned proof commands from the
 repository root. Use the emitted source profile in the request and a fresh
@@ -126,11 +128,13 @@ The reviewed path is:
 2. SeaDrop checks proof/window/payment, recipient lifetime allowance, fees and
    approved payer, then calls `NFT.mintSeaDrop(minter,quantity)` with **zero ETH**.
 3. The fixed `ZZZSeaDropMint` reserves the complete batch's lifetime/phase counts
-   before receiver callbacks. The Vault records canonical hashed IDs; the NFT
-   requests one original two-word VRF result per NFT and safely mints to the buyer.
-   Final policy/runtime/end checks must still match.
+   before receiver callbacks. The Vault records canonical hashed IDs. The
+   fixed-artwork NFT safely mints to the buyer and assigns the next artwork
+   slot in the same transaction. The historical mint2 path requests an
+   original two-word VRF result instead. Final policy/runtime/end checks
+   must still match.
 4. SeaDrop pays its actual fee and the creator's net proceeds. Failure anywhere
-   reverts the complete mint, payment and request bookkeeping. The NFT/helper
+   reverts the complete mint, payment and sale bookkeeping. The NFT/helper
    never holds the sale proceeds or receives LP custody authority.
 
 The NFT's checks finish before SeaDrop's fee/creator callbacks. SeaDrop caches
@@ -153,9 +157,10 @@ primary mint or treat mint proceeds as LP/royalty income.
 
 ## Deployment and compatibility
 
-The fresh graph uses canonical **V10**, mint integration2/helper1 and inventory17.
-V9/16 and source9 tools remain explicit historical profiles; no runtime, receipt
-or journal is relabeled. Fresh deployment order includes:
+Use the [fixed-artwork build and planner](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+for the selected fresh graph. It uses mint3, helper1, ProtocolPolicy2 and
+fixed-artwork canonical V12. V10/mint2, V9/16 and source9 tools remain exact
+historical profiles. The common deployment order includes:
 
 1. Deploy/bind Access and ProtocolPolicy as usual.
 2. Separately deploy `ZZZNFTMetadata(controller)`; deploy
@@ -174,7 +179,7 @@ The SeaDrop implementation/helper cannot be rotated after seal. Signed and
 token-gated minting, changing max supply or changing the allowed singleton through
 `updateAllowedSeaDrop` are unsupported and revert.
 
-V10 records both **current owner** and **original recipient/phase**. Imports
+The fixed-artwork codec and V10 record both **current owner** and **original recipient/phase**. Imports
 rebuild lifetime counters from original recipients, never current owners. Peers
 must match the mint configuration and implementation policy; old V9 NFT records
 are rejected. The fixed NFT codec also binds the helper/runtime/configuration
@@ -182,7 +187,7 @@ into the deployment commitment. Ordinary LP accounting and reward economics are
 unchanged. Actual complete handoff, service and marketplace cutover qualification
 must match this exact release.
 
-V10 also requires the **same SeaDrop address and runtime hash across peers**.
+Both profiles require the **same SeaDrop address and runtime hash across peers**.
 Canonical replacement cannot rotate a failed or obsolete mint transport. Record
 acceptance of that boundary before sealing; supporting another transport needs
 a separately reviewed design, not a new address in the current handoff inputs.
@@ -258,9 +263,9 @@ the exact platform transaction and then deliberately unpause. Changing only the
 Policy price does not update an existing proof root. A completed transaction must
 never be resent because a later read failed.
 
-New settings cannot repair a failed original VRF request or reset minted counts.
-Follow [original-result recovery](MINT_INTEGRATION_QUALIFICATION.md) for provider
-outages. LP claims, royalties, transfers and independent maintenance keep their
+New settings cannot reset minted counts. For historical mint2 provider outages,
+follow [original-result recovery](MINT_INTEGRATION_QUALIFICATION.md).
+LP claims, royalties, transfers and independent maintenance keep their
 own existing guards. No public deployment, signing or service change is
 authorized by this procedure.
 

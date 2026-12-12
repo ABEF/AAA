@@ -4818,16 +4818,33 @@ Start from the [published fixed-artwork build](https://github.com/ABEF/AAA/tree/
 Reuse its Foundry and proof-planner evidence. Checkout review can proceed
 while the production LP pool is undecided.
 
-1. Establish whether OpenSea supports hosted checkout for the exact Robinhood
-   custom Merkle and typed governance path. Record how it verifies collection
-   authority, publishes the reviewed terms and delivers Merkle proofs.
+1. Obtain OpenSea's supported route for the Robinhood custom drop. Confirm
+   typed Access governance, runtime and collection binding, the single
+   Merkle root for TEAM and ALLOWLIST, and how OpenSea would supply proofs.
+   The documented Studio editor refuses Merkle presales, requires shared
+   stage endpoints, and publishes from the contract owner using
+   `multiConfigure`. PoPL has disjoint inclusive windows and typed setters.
+   [Studio edits](https://docs.opensea.io/reference/save_drop_edits) ·
+   [Studio publishing](https://docs.opensea.io/reference/build_drop_publish_transaction) ·
+   [Custom contract requirements](https://docs.opensea.io/docs/customize-a-seadrop-contract).
 2. Obtain one original unsigned platform payload for each of the three
    stages. Expect free TEAM, same-price paid ALLOWLIST and PUBLIC in their own
    inclusive windows. Record the platform fee recipient, exact fee and payer
    conditions. The last public stage end must equal `mintEnd()`.
+   The documented unsigned builder requires an admitted drop slug and an
+   API key. Where it is supported for this drop, pass the independently
+   reviewed `expected_stage_uuid` and `max_mint_price` as total native wei:
+   `"0"` for TEAM and quantity × reviewed unit price for paid stages
+   (`"50000000000000000"` for one default-price mint). Gas is separate.
+   Save the observed stage UUID, type and UTC window with each payload.
+   Resolve missing stage data before accepting a match.
+   [Unsigned mint builder](https://docs.opensea.io/reference/build_drop_mint_transaction).
 3. Keep the original payloads privately and normalize each for the
    [offline reviewer](#review-a-saved-mint-transaction-offline). Check chain,
    NFT, SeaDrop, sender, minter, quantity, proofs, phase and gross wei.
+   Bind the sender from the actual checkout or reviewed wallet intent,
+   since the documented mint response supplies no sender. Verify the fee
+   recipient and payout terms against the accepted drop configuration.
    Record the source, manifest and payload hashes and exact result. Compare
    the expected platform fee and creator net within the gross price.
 
@@ -4835,12 +4852,14 @@ while the production LP pool is undecided.
 python scripts/prepare-opensea-drop.py review-mint /review/checkout-review.json --source-capsule /review/NEW-fixed-artwork-source --output /review/NEW-checkout-review-result.json
 ```
 
-If OpenSea requires a deployed collection or the compatible unsigned examples
-are unavailable, keep platform qualification open with that specific blocker.
-Synthetic payloads can check local decoding. Actual checkout, ownership,
-payment and metadata delivery require their own platform or execution evidence.
-This procedure uses unsigned data and leaves deployment and sealing for
-separate authorization.
+The custom path is currently blocked on OpenSea confirmation. No project
+drop slug or original unsigned OpenSea payload has been recorded. Ask for
+pre-deployment confirmation of the custom publishing path and whether OpenSea
+can supply unsigned staging payloads for all three stages. If OpenSea needs a
+deployed collection, record that prerequisite for a separate decision.
+An offline intent match leaves hosted checkout, executed payment and ownership,
+and live metadata delivery to their respective qualification steps.
+[OpenSea developer support](https://support.opensea.io/en/articles/8867137-do-you-offer-technical-support-for-developers).
 
 Before irreversible mint-transport binding, obtain OpenSea's supported route for
 this custom Merkle collection and its Access authority. Ask for the actual

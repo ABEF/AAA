@@ -6,10 +6,10 @@ Custom OpenSea Merkle intake and actual checkout remain required. The
 following VRF records apply to the pinned mint2 paths and retain their
 original scope.
 
-The [next unsigned checkout review](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification)
-uses the published fixed-artwork build and requires actual OpenSea-generated
-stage payloads. Local SeaDrop execution and synthetic proofs can be reused
-for their original scope.
+The [fixed-artwork checkout qualification](../reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification)
+records the documented Studio incompatibility and the supporting local
+evidence. The custom route still needs OpenSea confirmation and an original
+unsigned platform payload for each stage.
 
 ## V10 qualification, 12 December 2026
 
