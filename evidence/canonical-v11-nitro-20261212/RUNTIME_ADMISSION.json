@@ -1,0 +1,6 @@
+{
+  "help_exit": 0,
+  "isolated_loopback_only": true,
+  "unprivileged": true,
+  "version": "Version: v3.11.3-beb2108, time: 2026-08-03T18:54:57-06:00"
+}

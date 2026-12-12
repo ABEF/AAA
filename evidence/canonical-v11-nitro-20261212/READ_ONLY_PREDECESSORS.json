@@ -1,0 +1,84 @@
+{
+  "abort_operations_including_shared": 100,
+  "commit_operations_including_shared": 103,
+  "distinct_operations": 109,
+  "exact_retained_execution_clocks": {
+    "abort": 4,
+    "commit": 2,
+    "shared": 2
+  },
+  "other_execution_clocks": "interpolated and checked against archived receipt results and retained roots",
+  "owned_cleanup": {
+    "existing_environment_contacted": false,
+    "owned_listener_stopped": true,
+    "public_transactions": 0,
+    "uncertain_submission": false
+  },
+  "phase_sizes": {
+    "abort": 6,
+    "commit": 9,
+    "shared": 94
+  },
+  "prior_exact_envelope_sha256": "24bd7f51fd38c0f715c0ef250b778251deb4c1de722853d31de61aaccdf7302c",
+  "private_delta_bytes": 188445,
+  "private_delta_sha256": "c1208ea2de430cc646f4310cb09afceab838910b65b62506596c075c0651dd90",
+  "retained_roots_matched": [
+    {
+      "derived_application_root": "0xc885bda9ddfe66e61457f7f8a6a01a3e1bb5647466134ce9b01dabdfb63b37de",
+      "original_state_root": "0x846414d84959ed208e15eca89db24b040973cce5c81e84f7f24126fa61e70b58",
+      "phase": "shared",
+      "retained_hash": "0x46e57479e94ab84758ad37965bcacb32c1cca8496456b515c5da7dc5cd9406d3",
+      "source_block": 195
+    },
+    {
+      "derived_application_root": "0x3e60b1287428b9e6b9cfe668c0fb09630aedacbaff0decfeaeebc3c0bd0d0e50",
+      "original_state_root": "0x3fb5d95efbce541ebaaef009939c40bfb0c4ee6539a889ec6da5ab4827fbd170",
+      "phase": "shared",
+      "retained_hash": "0x1815bcb45d6c7d1349816235328770d92d9a5f9c484afeda18dafd1e1c34e79a",
+      "source_block": 282
+    },
+    {
+      "derived_application_root": "0x26d8a1a8b1099873dfa9aa44a164a531818fba406f24b3378bd6bef11f9bd913",
+      "original_state_root": "0x7981e2dc4108ecb6e114d3155e2ab03d25c5089d5b406ba1cb0c379140cbe344",
+      "phase": "commit",
+      "retained_hash": "0x2848e0af2f50a33d91a78cf4ae6fd80e18ba7f54d344d7434e9e425c45960f1d",
+      "source_block": 290
+    },
+    {
+      "derived_application_root": "0x95904e7611bf959d81933e4eff5e3c0e3245e76d5c507a5d4b8b173e32129ae7",
+      "original_state_root": "0xa3e6b870cc99c4779242b75c3dda9227c65ddccd05c7e9c166e9b13accc97984",
+      "phase": "commit",
+      "retained_hash": "0x1812d0106e71da9ff9c71cd09188aa4b62606c724bfa92049c7e0a38c5d59980",
+      "source_block": 291
+    },
+    {
+      "derived_application_root": "0x62d390cf752e95f5406917fdcc071185e6b197c8f4b4ac901f6ef4795046859d",
+      "original_state_root": "0x331f2309cd13aa3c2115c637797dedf9707cfea1f189a318acfde77f3570c552",
+      "phase": "abort",
+      "retained_hash": "0x2b8c5788af7d0f759b00cf7476c5e69ddc097863aceef37a8fc446d214788b89",
+      "source_block": 284
+    },
+    {
+      "derived_application_root": "0x00ce71e734fb1230ad7988a8aa02a17d4db1294bf3ade2259b1d2e6a8bc7e54d",
+      "original_state_root": "0x913b6cf4406d3b9c636e6eb298b1a018e21803d8a355f9201252b3042e4d53fe",
+      "phase": "abort",
+      "retained_hash": "0xbe401378db561871619553e5e5b1c9d5260b59ce187fec3b388dd910248edc00",
+      "source_block": 285
+    },
+    {
+      "derived_application_root": "0x80293b4563d268a9fca2dcfa6034936c7dbb1d6e34057c2030caa474fc33c8d9",
+      "original_state_root": "0x926b78aa986c7cd568ccd89defed1669280eefe0a2c26077c16df24b3fa925ea",
+      "phase": "abort",
+      "retained_hash": "0x1ce348a744d59ad69f470ab47abfab86f75751d5ee68a5295cee584ea596984b",
+      "source_block": 287
+    },
+    {
+      "derived_application_root": "0xe7ab2e598b0719eae69a355089a771f1b9d1743e144d0ba504cc70652b6463fe",
+      "original_state_root": "0x22368269ea71076da6216b38271ed3376c6a66dba0b2dbb48ea562ff5b8aa67d",
+      "phase": "abort",
+      "retained_hash": "0xf4718ba4c4b7fd1f2250603313f35d830a65979f75998401d63b5bea84716642",
+      "source_block": 288
+    }
+  ],
+  "verified_envelope_and_log_matches": 109
+}

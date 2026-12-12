@@ -1,8 +1,8 @@
 # Current project review
 
-The 12 December 2026 E18 Robinhood exact-state follow-through uses AAA
-baseline `8618638f`. The posting campaign uses `8b070e67` and the earlier
-E18 source review uses `10b52418`.
+The 12 December 2026 isolated Nitro follow-through uses AAA baseline
+`c3c1ca01`. The prior exact-state follow-through uses `8618638f`, the posting
+campaign uses `8b070e67` and the earlier E18 source review uses `10b52418`.
 
 Reviewed 11 December 2026; Q03 fault/recovery and aged accounting use baseline `a61ee707`; earlier real-control Q03 gas follow-through uses baseline `63bf5415`; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
@@ -528,6 +528,41 @@ The eventual provider quote also depends on the deployed bindings, exact outer
 caller and live predecessor state. V10 remains the baseline. This follow-through
 used no public transactions, sealing or unchanged test reruns.
 [Evidence](../evidence/canonical-v11-exact-state-20261212/INDEX.json).
+
+### Isolated Nitro admission and predecessor proof
+
+The owned Ubuntu host started the digest-pinned Nitro 3.11.3 executable
+without a container installation. An unprivileged transient unit used a
+network namespace with only loopback, an isolated database and disabled
+sequencing, forwarding, validation and batch posting. The node reported
+ArbOS 61 and 32M for both chain execution caps. Its standalone fee model
+used 100,000,000 wei/gas and 50,000,000,000 wei per posting data unit. A
+harmless complete estimate returned 1,330,152 gas including 1,297,450 gas
+of posting. The node returned the same complete gas from the direct
+estimator and NodeInterface. It refused a temporary override of the
+protected ArbOS state. The published Robinhood bootstrap example and
+historical posting-price input cannot establish the lab's current pricing.
+
+The separate local application replay verified 109 distinct operations in
+read-only traces. The 94 shared steps precede nine commit calls or six funded
+abort calls. Both terminal application states matched the archive. Eight
+original roots reconciled, including completed import, final commit and
+`finishAbort`. Each derived predecessor retains its source-envelope and
+event digest. Intermediate clocks without a retained header are identified
+as derived and checked against execution effects. To authenticate the
+original Anvil roots, the preparation retained explicit zero cache leaves.
+The canonical application projection for Nitro independently omits those
+leaves. The authenticated allocation contains 101 accounts, 96 runtimes
+and 830 recorded storage words.
+
+Automatic approval review blocked transferring the private fixture to the
+owned Ubuntu host pending separate approval for that destination and data.
+The fixture stayed local. Both owned replay and Nitro processes stopped.
+The complete V11 paths have no Nitro gas estimate in this follow-through,
+and launch pricing requires same-anchor fee readbacks on an exact supported
+environment. V10 remains the baseline. No public transactions, sealing or
+unchanged test reruns took place.
+[Nitro and local predecessor evidence](../evidence/canonical-v11-nitro-20261212/INDEX.json).
 
 ## Refreshed bitmap static analysis
 

@@ -1,0 +1,51 @@
+{
+  "artifacts": [
+    {
+      "bytes": 854,
+      "path": "APPLICATION_STATE_ADMISSION.json",
+      "sha256": "296bba9b6db0ae8182f54246c21f83567738443faca61d31d4cedad195e28b54"
+    },
+    {
+      "bytes": 1375,
+      "path": "NITRO_IDENTITY_FEE_CONTROL.json",
+      "sha256": "87945a8d070bc0ca359c33c85e86b54f997fb89c4460e821e10d8ce432efc75a"
+    },
+    {
+      "bytes": 1188,
+      "path": "PUBLIC_RUNTIME_ACQUISITION.json",
+      "sha256": "372b225fa66c6540b720b579b73490308ae4d16626c2ec2612744ed0b40ef0a8"
+    },
+    {
+      "bytes": 3750,
+      "path": "READ_ONLY_PREDECESSORS.json",
+      "sha256": "168c12b4f4c1b109b666648a6deba7cd2db39c3295274486d5744f2922573829"
+    },
+    {
+      "bytes": 153,
+      "path": "RUNTIME_ADMISSION.json",
+      "sha256": "50444adf6dd75937a2e99f6b98810920c65cf469387135e0877282cc08822130"
+    },
+    {
+      "bytes": 561,
+      "path": "SCOPED_STARTUP_DIAGNOSTICS.json",
+      "sha256": "8c1a45a62e0b931b8aaba06ccd11bfa8663003a016b7fbe118559da071a3a749"
+    }
+  ],
+  "baseline": "c3c1ca01e159988919b92d9521b8aa1aa0b4cfa5",
+  "complete_robinhood_fees": "unqualified",
+  "execution_scope": "Owned isolated stock Nitro identity and fee controls plus exact local application-state reconstruction",
+  "prior_evidence": [
+    {
+      "bytes": 2545,
+      "path": "evidence/canonical-v11-exact-state-20261212/INDEX.json",
+      "sha256": "cde02745c9cfbd1bd12959866f192749aaa411a6980be4f2d0f4a0e931f5b44a"
+    }
+  ],
+  "private_fixture_transfer": "not performed; explicit destination approval required",
+  "public_transactions": 0,
+  "schema": 1,
+  "sealing": false,
+  "unchanged_tests_rerun": 0,
+  "v10_baseline_retained": true,
+  "v11_full_nitro_estimates": "unavailable"
+}

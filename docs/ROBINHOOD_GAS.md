@@ -157,6 +157,38 @@ The private rehearsal would qualify the reproduced fixture under reviewed
 target rules. Provider capacity, live addresses and full operating dimensions
 still need separate proof. Keep V10 as the baseline.
 
+### Admit an isolated Nitro runtime and fee model
+
+The isolated Ubuntu host ran the publisher's Linux amd64 Nitro
+`v3.11.3-beb2108` with ArbOS 61 and 32M transaction and block parameters.
+The portable binary and consensus files were verified against the publisher
+image manifest. For an ArbOS 61 lab use 3.11.3 or a separately validated newer
+runtime. Robinhood's published startup example still names 3.11.2.
+[Elara version requirements](https://docs.arbitrum.io/run-a-node/arbos-releases/arbos61).
+
+Use a fresh private data directory, an unprivileged user and a network
+namespace containing only loopback. Keep the driver in that same namespace
+with a read-only RPC method list. Disable both sequencers, forwarding, feeds,
+batch posting, validation and the L1 reader. Use a sanitized chain profile and
+the genesis file's `serializedChainConfig` field. Keep the signer separate
+and stop the unit when the evidence is captured.
+
+Read both pricing components back before qualifying fees. The standalone
+node returned 100,000,000 wei/gas as its base floor and 50,000,000,000 wei per
+posting data unit despite the supplied historical initialization value.
+Its identity-call estimate was 1,330,152 inclusive gas, including 1,297,450
+posting gas. The runtime refused a direct override of the protected ArbOS
+state address. Keep that refusal and use a supported, independently verified
+historical pricing environment before interpreting the lab fees as Robinhood
+pricing. Never use the standalone bootstrap rate as the launch fee budget.
+
+For restored Anvil 1.4.4 files, verify the original source-model state root
+including the recorded zero cache leaves. Then independently reconstruct the
+canonical EVM application projection for Nitro. Check all account balance,
+nonce, code-hash and storage-root fingerprints after import. A whole-block
+Nitro root includes ArbOS state. Compare the application projection
+separately. Keep snapshot data and derived overlays private.
+
 ## Read the limits before choosing a budget
 
 Use one recent numbered block, record its hash, read the precompiles at that block, and recheck the same header afterward. Complete the sequence within the provider's history window. Respect its request-rate limit; do not repeatedly retry access denials or a non-retryable history error.

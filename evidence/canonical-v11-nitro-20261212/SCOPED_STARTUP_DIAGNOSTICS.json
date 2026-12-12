@@ -1,0 +1,27 @@
+[
+  {
+    "attempt": 1,
+    "outcome": "unsupported IPC option",
+    "owned_nitro_stopped": true
+  },
+  {
+    "attempt": 2,
+    "outcome": "default validator requires L1",
+    "owned_nitro_stopped": true
+  },
+  {
+    "attempt": 3,
+    "outcome": "initial L1 estimate expects integer",
+    "owned_nitro_stopped": true
+  },
+  {
+    "attempt": 4,
+    "outcome": "serialized chain configuration required",
+    "owned_nitro_stopped": true
+  },
+  {
+    "attempt": 5,
+    "outcome": "inert call gas below bootstrap posting cost",
+    "owned_nitro_stopped": true
+  }
+]

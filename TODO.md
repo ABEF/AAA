@@ -1074,7 +1074,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
 
 <a id="task-security-chain-recovery"></a>
 
-- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. Compact V11 preserved exact rights and funded abort in sparse and dense 1,000-NFT fixtures. Robinhood posting quotes cover the matched three-NFT coordinator envelopes. Direct estimator state/time controls pass on small public inputs. Exact V11 execution gas and fees still require qualified Nitro execution. Keep the V10 baseline.
+- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. The isolated ArbOS 61 runtime and complete-fee control passed. All 109 matched three-NFT predecessor records now replay locally with eight original roots reconciled. Full Nitro execution requires approval to transfer the private fixture and a qualified fee model. Keep the V10 baseline.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -1085,7 +1085,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
   - Compact V11 is pre-terminal-exit only and requires a matched V11 source and replacement. V10 peers retain their separate wire, artifacts and journals. Future-chain/post-halt and post-exit royalty-only successors remain unsupported.
   - If future-chain support is separately designed, require independently qualified chain-specific finalized source-retirement proof/commitment before irreversible destination rights, with exact verifier/provider/configuration and a new compatibility boundary; do not import historical bridge rows as current state.
   - Approved code hashes do not prove honest successor economics. Import without ERC721 callbacks cannot prove an old escrow releases a replacement NFT; retain read-only holder/code inventory and unresolved holders.
-  - Use the [exact-state V11 procedure](docs/ROBINHOOD_GAS.md#estimate-both-v11-terminal-paths-from-exact-state) with verified predecessor states, approved outer authority/relay envelopes and fresh inclusive estimates for both terminal paths. Qualify actual escrow holders, complete fees, production dimensions, interruption/recovery, matching runtime consumers and independent review before promoting V11.
+  - Use the [Nitro admission procedure](docs/ROBINHOOD_GAS.md#admit-an-isolated-nitro-runtime-and-fee-model) and [verified predecessors](reports/CURRENT_REVIEW.md#isolated-nitro-admission-and-predecessor-proof) with approved outer authority/relay envelopes and fresh inclusive estimates for both paths. Qualify actual escrow holders, complete fees, production dimensions, interruption/recovery, matching runtime consumers and independent review before promoting V11.
 
   </details>
 
@@ -1273,4 +1273,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `11864137702d2a5a80550b2111fb2e654d4ae435d9d68e163e5b63815bbbbcda`.
+Snapshot SHA-256: `1b1d58f28406dd70e63852aa9d9ea0f662d16532d87c3e35759e20e134b2f5d0`.

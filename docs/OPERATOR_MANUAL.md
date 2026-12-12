@@ -1873,6 +1873,14 @@ small RPC probe establishes support for those arguments. Use a qualified private
 Nitro environment for replaying and estimating the full captured graph.
 [Exact-state procedure](ROBINHOOD_GAS.md#estimate-both-v11-terminal-paths-from-exact-state).
 
+On the isolated Nitro host, verify the runtime and fee model before loading any
+fixture. A default standalone startup can return the right ArbOS version and
+execution caps while using different posting rates and a different base fee.
+Read back both values and validate the posting split on a harmless call.
+Authenticate the application state projection separately from the whole Nitro
+state root. Scope any off-host transfer of the private fixture to the reviewed
+destination. [Nitro admission](ROBINHOOD_GAS.md#admit-an-isolated-nitro-runtime-and-fee-model).
+
 A new explicit future-only keeper `submission_fee_profile:2` is restricted to
 Robinhood4663 and inclusive receipt accounting. It prepares/simulates type2
 transactions with priority0, passes the same envelope to Cast, and requires that

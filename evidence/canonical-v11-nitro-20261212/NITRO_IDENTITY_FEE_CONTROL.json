@@ -1,0 +1,57 @@
+{
+  "anchor": {
+    "baseFeePerGas": "0x5f5e100",
+    "hash": "0x96ba5e99769195f53e2d6b038cd0b8baf51e2160b0bc21a264d1a6923643ce44",
+    "number": "0x0",
+    "stateRoot": "0x0ddcf9cc8148d17eef52acd20fb3e4016a5508d2e8d3f48255c233291062979c",
+    "timestamp": "0x0"
+  },
+  "complete_identity_fee_wei": "133015200000000",
+  "default_identity_complete": [
+    1330152,
+    1297450,
+    100000000,
+    50000000000
+  ],
+  "default_identity_posting": [
+    1297450,
+    100000000,
+    50000000000
+  ],
+  "identity_posting_fee_wei": "129745000000000",
+  "inclusive_identity_estimate_gas": 1330152,
+  "isolated_loopback_only": true,
+  "owned_nitro_stopped": true,
+  "precompiles": {
+    "arbos_version": [
+      116
+    ],
+    "base_components": [
+      112000000000000,
+      800000000000,
+      2000000000000,
+      100000000,
+      0,
+      100000000
+    ],
+    "block_limit": [
+      32000000
+    ],
+    "l1_posting_price_per_unit_wei": [
+      50000000000
+    ],
+    "min_base_price_wei": [
+      100000000
+    ],
+    "transaction_limit": [
+      32000000
+    ]
+  },
+  "private_fixture_loaded": false,
+  "process_status": 0,
+  "public_transactions": 0,
+  "read_only_pricing_override_outcome": "reserved ArbOS address refused (-32000)",
+  "run_as_unprivileged": true,
+  "scope": "stock private ArbOS 61 bootstrap fee model, no V11 application accounts",
+  "signer_loaded": false
+}

@@ -1,0 +1,21 @@
+{
+  "application_account_count": 101,
+  "archived_state_root": "0x9ff65be056ad7c8e5fce2a8ad0b674b66029ea439ca7bbb2c1d7ee98e2a0ea90",
+  "canonical_application_root": "0xf03b89a78a92ebd0f0e2b5060c1d5d7dbfebd7b3266eafa1bba2600872a8e957",
+  "private_projection_sha256": "0d3d3924b9d2d1e6c5412fc0c1efd08231a1f62cdffb4d962ac6b59c8a7c910d",
+  "source_snapshot_sha256": "8dde9fbef3a445881dd0497d9a50ac8836aaae47323d6e4299f8fb67a8a6d0e5",
+  "summary": {
+    "account_count": 101,
+    "canonical_root_deliberately_differs": true,
+    "exactly_reconstructed_archived_root": true,
+    "nonzero_trie_slots": 541,
+    "public_transactions": 0,
+    "raw_storage_words_preserved": true,
+    "reserved_collisions": 0,
+    "runtime_count": 96,
+    "serialized_readback_matches": true,
+    "slot_count": 830,
+    "source_block": 188,
+    "stage": "parked_geth_alloc"
+  }
+}

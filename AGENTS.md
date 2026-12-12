@@ -184,6 +184,11 @@ records compiler delta and scope limits; this is not independent audit or full C
   Pinax confirmed small exact-state/time estimation and unsigned state carry.
   Qualified private Nitro execution and live full-path estimates remain open.
   [Exact-state gates](docs/ROBINHOOD_GAS.md#estimate-both-v11-terminal-paths-from-exact-state).
+  Owned Nitro v3.11.3/ArbOS61 boots with verified caps and positive bootstrap
+  posting. Those bootstrap prices differ from Robinhood. The 109 local
+  predecessor records reconcile eight archived roots. Fixture transfer needs
+  explicit destination approval and full-path Nitro estimates remain open.
+  [Isolated Nitro evidence](evidence/canonical-v11-nitro-20261212/INDEX.json).
 
 - E18 `canonical-e18-20261212` covers both bitmap/payload7 V10 peers with
   three NFTs, 3,062 rows, both actual physical positions parked, eight funded
