@@ -179,6 +179,10 @@ records compiler delta and scope limits; this is not independent audit or full C
   original meanings. Never relabel an old proof, deployment or history.
   Custom OpenSea checkout, live observers and operating acceptance remain
   separate. [Operator procedure](docs/OPERATOR_MANUAL.md#fixed-artwork-at-mint).
+  Next work is [unsigned OpenSea checkout qualification](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
+  Reuse fixed-artwork build evidence at `cd397826` and preserve Merkle eligibility
+  and royalty weights. Production pool selection is independent. Platform-generated
+  unsigned checkout evidence remains open. Skip unchanged tests.
 
 - The `canonical-compact-20261212` source candidate uses matched canonical V11
   peers. Artwork uses 32 pages and LP nodes use 253 full-coverage bitmap pages.

@@ -1059,6 +1059,11 @@ Use the existing preparation tool's new current-profile reviewer:
 python scripts/prepare-opensea-drop.py review-mint REVIEW_INPUT.json --output NEW_REVIEW.json
 ```
 
+For `fixed-artwork-20261212`, add `--source-capsule` with the exact source
+directory produced by the [fixed-artwork assembler](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+Embed the matching proof artifact in the request. The default command above
+uses the source profile of the repository tree.
+
 `REVIEW_INPUT.json` is a strict normalized offline object, not an assumed OpenSea
 API/SDK response. Retain the original platform response separately. Extract the
 exact fields below without altering calldata, recipient, payer or payment to
@@ -4806,6 +4811,36 @@ ordinal. The new NFT canonical writers are internal module calls.
 Keep the Merkle team/allowlist proofs and public checkout. Obtain actual
 OpenSea custom publication and unsigned checkout confirmation for those
 stages. Follow the fee, payer and expiry checks in the sale procedure below.
+
+#### Resume unsigned OpenSea checkout qualification
+
+Start from the [published fixed-artwork build](https://github.com/ABEF/AAA/tree/cd3978263dd84f5caccbc5187632eb4dc61edff2/profiles/fixed-artwork).
+Reuse its Foundry and proof-planner evidence. Checkout review can proceed
+while the production LP pool is undecided.
+
+1. Establish whether OpenSea supports hosted checkout for the exact Robinhood
+   custom Merkle and typed governance path. Record how it verifies collection
+   authority, publishes the reviewed terms and delivers Merkle proofs.
+2. Obtain one original unsigned platform payload for each of the three
+   stages. Expect free TEAM, same-price paid ALLOWLIST and PUBLIC in their own
+   inclusive windows. Record the platform fee recipient, exact fee and payer
+   conditions. The last public stage end must equal `mintEnd()`.
+3. Keep the original payloads privately and normalize each for the
+   [offline reviewer](#review-a-saved-mint-transaction-offline). Check chain,
+   NFT, SeaDrop, sender, minter, quantity, proofs, phase and gross wei.
+   Record the source, manifest and payload hashes and exact result. Compare
+   the expected platform fee and creator net within the gross price.
+
+```text
+python scripts/prepare-opensea-drop.py review-mint /review/checkout-review.json --source-capsule /review/NEW-fixed-artwork-source --output /review/NEW-checkout-review-result.json
+```
+
+If OpenSea requires a deployed collection or the compatible unsigned examples
+are unavailable, keep platform qualification open with that specific blocker.
+Synthetic payloads can check local decoding. Actual checkout, ownership,
+payment and metadata delivery require their own platform or execution evidence.
+This procedure uses unsigned data and leaves deployment and sealing for
+separate authorization.
 
 Before irreversible mint-transport binding, obtain OpenSea's supported route for
 this custom Merkle collection and its Access authority. Ask for the actual

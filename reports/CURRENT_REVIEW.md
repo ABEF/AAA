@@ -695,6 +695,13 @@ produces none. Missing content evidence blocks sale configuration and a
 wrong mint source digest rejects the proof artifact. All transaction and
 seal readiness flags remain false.
 
+The next qualification uses this exact published build for OpenSea-supported
+custom Merkle checkout on Robinhood. The local EVM mint and synthetic unsigned
+proof evidence above retain their scope. No platform-generated TEAM, ALLOWLIST
+or PUBLIC payload has been qualified. Continue with the
+[unsigned checkout procedure](../docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
+Production pool selection remains a separate decision.
+
 This work used no seal invocation or public transaction. Existing chains,
 services, signers and journals were preserved. No unchanged tests ran.
 [Operator checks](../docs/OPERATOR_MANUAL.md#fixed-artwork-at-mint) ·

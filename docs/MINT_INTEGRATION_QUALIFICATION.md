@@ -6,6 +6,11 @@ Custom OpenSea Merkle intake and actual checkout remain required. The
 following VRF records apply to the pinned mint2 paths and retain their
 original scope.
 
+The [next unsigned checkout review](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification)
+uses the published fixed-artwork build and requires actual OpenSea-generated
+stage payloads. Local SeaDrop execution and synthetic proofs can be reused
+for their original scope.
+
 ## V10 qualification, 12 December 2026
 
 The official V1 SeaDrop deployment on Robinhood 4663 returned the pinned

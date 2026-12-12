@@ -111,7 +111,7 @@ Custody, ownership and reward accounting.
 
 <a id="task-opensea-mint"></a>
 
-- [ ] **[Qualify OpenSea primary mint integration](docs/OPENSEA_MINT.md)** - In progress. Fresh mint3 keeps the reviewed SeaDrop V1 runtime and Merkle proof design. Initial20 free team/500 same-price allowlist(one per distinct address)/480 public. Unused allowlist supply rolls public and unused team stays reserved. Fixed artwork and royalty rarity are assigned at mint. Actual custom onboarding, authority, unsigned payloads, fee/payer, chain gas and metadata delivery remain open. [Fixed-artwork qualification](reports/CURRENT_REVIEW.md#fixed-artwork-at-mint-candidate).
+- [ ] **[Qualify OpenSea primary mint integration](docs/OPENSEA_MINT.md)** - In progress. Next work: qualify unsigned OpenSea checkout for fixed-artwork build cd397826 while production pool selection is deferred. Reuse the local SeaDrop and proof checks. Preserve the Merkle allowlist, free team and exact paid terms, lifetime limits, immutable artwork and royalty weights. Obtain custom publishing confirmation and actual unsigned TEAM, ALLOWLIST and PUBLIC payloads. Hosted checkout, gas and metadata delivery remain open. [Resume checkout qualification](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -122,7 +122,7 @@ Custody, ownership and reward accounting.
   - Use mint3/helper1/ProtocolPolicy2/fixed-artwork canonical V12 and the existing three-argument NFT constructor. Canonical peers need matching artwork, content and SeaDrop identities.
   - Obtain actual collection/drop URL, accepted unsigned payloads for all three stages, buyer ownership, artwork/royalty weight and operating evidence. Confirm custom Merkle and typed Access publishing without expanding mint authority.
   - Offline review-mint checks saved public/Merkle calldata against reviewed source-bound manifest and normalized caller/minter/phase/quantity/time intent only; chain/runtime/authority/simulation/platform/readiness flags remain false. Changed self-source manifests need explicit rebuild/review, never edited hashes.
-  - Match every sale-stage end to NFT's final end and preserve original-recipient/phase books, fixed5% ERC2981 request(without universal enforcement), original journals/source9 consumers and null public signer. Matching source10/site/provider/wallet adoption and any public transaction require separate approval.
+  - Keep inclusive team, allowlist and public windows strictly disjoint. Match the final public end to NFT mintEnd and preserve the one-hour royalty activation window, original-recipient/phase books and fixed5% ERC2981 request. Preserve the original journals, existing consumers and null public signing. Public transactions and sealing require separate approval.
 
   </details>
 
@@ -1272,4 +1272,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `65df55c01a47f240b681101f4c085ddf7b1a744e7aeb7fc485ca5148e6a57cbf`.
+Snapshot SHA-256: `0b2842a919ba3cf7ceabe3d2a2a7c99772c8476ec167e8bb392c4114b06442ff`.

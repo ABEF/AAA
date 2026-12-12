@@ -7,6 +7,12 @@ apply. The manifest and transaction review must use the matching fresh
 sources. The VRF procedures and mint2 compatibility requirements below
 apply to the frozen earlier source profiles.
 
+Resume with [unsigned OpenSea checkout qualification](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
+The existing local mint and proof checks supply the contract-side evidence.
+The next evidence is an actual supported publishing path and OpenSea-generated
+unsigned calldata for TEAM, ALLOWLIST and PUBLIC. This can proceed independently
+of production pool selection.
+
 For the fixed-artwork capsule, use these unsigned proof commands from the
 repository root. Use the emitted source profile in the request and a fresh
 output path.
@@ -19,10 +25,10 @@ python scripts/prepare-opensea-drop.py check /review/NEW-proof.json --source-cap
 
 ## Selected path: custom Merkle integration
 
-The operator selected custom OpenSea qualification using the CURRENT Merkle design.
-Preserve exact free-team/paid prices, quotas and original requests; standard signed
-adaptation is not selected. Offline current-source TEAM/ALLOWLIST examples support
-preparation, not actual OpenSea acceptance.
+The operator selected custom OpenSea qualification using the existing Merkle
+design. Preserve exact free-team and paid prices, quotas, fixed artwork and
+royalty weights. The unsigned proof examples establish preparation. Actual
+OpenSea acceptance is separate.
 
 See the [new compatibility diagnostics and preparation](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/recommendations-execution-20261120/platform/REVIEW.md) and [recorded decision](../reports/recommendations-execution-20261120/DECISIONS.json). No platform approval, signed mint authority, contract or live deployment change follows.
 
