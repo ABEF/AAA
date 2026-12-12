@@ -24,18 +24,27 @@ are refused; the planner does not install packages or fetch replacement evidence
 
 ## Select the exact reviewed build
 
-The default trusted build is **`activation-final-six-20261118`**, using the accepted
-normal compiler family and fresh Factory6/allocation2 immutable Royalty bytes. Exact logical LP/royalty rights and canonicalV10 wire records remain unchanged. Private LP carry uses a MAX128 sentinel/full256-bit spill; royalty books use223 compact coefficient bits/full256-bit spill and16-bit bounded status fields. Pricing Basis/marks/list share the transaction-only execution scope and clear explicitly per operation, without an extra operator step. Chain/URI, artwork-root, reservation identity, source/control and financial guards remain. See the [current review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md).
-Input `profile` stays `schema17/mint2/V10/execution1/LP3`;
-the distinct build ID authenticates exact bytes. Output `build_profile` and
-`accepted_build.profile` record it. Unknown IDs, mixed artifacts or changed
-source bytes fail; there is no fallback to an older build to bypass drift.
+Use **`activation-bitmap-20261202`** with
+`schema17/mint2/V10/execution1/LP3` for the retained launch baseline. The
+stock unsigned planner admits all 61 project sources from the [pinned V10
+revision](https://github.com/ABEF/AAA/tree/7b55c8900f657e29416c887f8223673b128081e9),
+39 exact installed dependencies and four build evidence files. Use that
+complete reviewed source view with its own tools. The current compact
+checkout differs in four canonical sources and fails V10 byte admission as
+intended. [Verified source identity](../evidence/canonical-v11-maximum-screen-20261212/V10_SOURCE_ADMISSION.json).
 
 ```powershell
-python scripts/prepare-deployment.py --build-profile activation-final-six-20261118 --input path/to/reviewed-input.json --output path/to/new-plan.json
+python scripts/prepare-deployment.py --build-profile activation-bitmap-20261202 --input path/to/reviewed-input.json --output path/to/new-plan.json
 ```
 
-The closed registry also retains **`activation-gas-20261118`** (Factory5), **`royalty-rounds-20261118`**, **`q03-allocation-20261117`**, **`operator-seal-20261117`**, **`metadata2-20261116`** and
+The compact candidate uses **`canonical-compact-20261212`** with
+`schema17/mint2/V11/execution1/LP3` and its own exact source view. Review it
+only as a separate unsigned candidate. Select the intended handoff schema
+before sealing. Both peers must match. See the
+[compatibility boundary](CANONICAL_HANDOFF.md#supported-boundary).
+
+The closed registry also retains **`activation-final-six-20261118`**,
+**`activation-gas-20261118`** (Factory5), **`royalty-rounds-20261118`**, **`q03-allocation-20261117`**, **`operator-seal-20261117`**, **`metadata2-20261116`** and
 **`manual-reference-20261115`** with their original pins. Historical planning
 requires the corresponding exact old source checkout; selecting an older family
 in the current checkout correctly refuses source drift. Old local evidence can

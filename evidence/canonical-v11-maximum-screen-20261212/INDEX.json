@@ -1,0 +1,44 @@
+{
+  "artifacts": [
+    {
+      "bytes": 12823,
+      "path": "MAXIMUM_ENVELOPE_SCREEN.json",
+      "sha256": "8a7c3d85d815e2361921caa64b21e7c2da62e6d4187a4448f8e43a706cbdda09"
+    },
+    {
+      "bytes": 9558,
+      "path": "RPC_CANDIDATES.json",
+      "sha256": "f1a1f349ee93d3fd925348a25330d458435aaa80c2607b060791072d59408eb0"
+    },
+    {
+      "bytes": 392,
+      "path": "V10_PREFLIGHT_PREVIEW.json",
+      "sha256": "f40557bd87690356c37374929a67c04bf368b5df9298d30060a47c463dbbba8f"
+    },
+    {
+      "bytes": 1045,
+      "path": "V10_SOURCE_ADMISSION.json",
+      "sha256": "cb84c653388e358a1a69ed72672bd5dc50abdbfe1aa79f839a8ee4c7934350ee"
+    }
+  ],
+  "baseline": "f1aafadf1d49d253c1c8585e468812fbcce6702c",
+  "maximum_nitro_estimates": "not measured; missing full-state archive",
+  "prior_evidence": [
+    {
+      "bytes": 5598,
+      "path": "evidence/canonical-compact-20261212/FOCUSED_MAX_GAS.json",
+      "sha256": "ca129d94349d0b01b261ab76a474dc7ad76e1f3d6b75c73eee8729b95cf9940f"
+    },
+    {
+      "bytes": 723,
+      "path": "evidence/canonical-v11-nitro-replay-20261212/FRESH_ROBINHOOD_PRICES.json",
+      "sha256": "4eb0dbeb111c6852db903828949f97d611fc0964ab952a8892a7005dccd68e11"
+    }
+  ],
+  "production_rpc_qualified": false,
+  "public_transactions": 0,
+  "schema": 1,
+  "sealing": false,
+  "unchanged_tests_rerun": 0,
+  "v10_baseline_retained": true
+}

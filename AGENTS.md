@@ -190,6 +190,12 @@ records compiler delta and scope limits; this is not independent audit or full C
   uses bootstrap prices. Separate compute estimates are projected at canonical
   Robinhood block136067201. Preserve distinct runtime, fee and workload scopes.
   [Isolated Nitro replay](evidence/canonical-v11-nitro-replay-20261212/INDEX.json).
+  Retain V10 for launch preparation. The stock unsigned planner admits the
+  exact 100-source V10 view at project revision `7b55c890`, with pinned
+  dependencies and artifacts. A sealed V10 source requires matching V10 peers.
+  The recovered 1,000-NFT V11 calldata proves an offline planning screen only.
+  Keep independent launch gates moving and revisit full V11 work on a concrete
+  release-selection or operating requirement. [Baseline and provider scope](reports/CURRENT_REVIEW.md#v10-launch-baseline-and-v11-maximum-screen).
 
 - E18 `canonical-e18-20261212` covers both bitmap/payload7 V10 peers with
   three NFTs, 3,062 rows, both actual physical positions parked, eight funded

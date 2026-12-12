@@ -1,0 +1,10 @@
+{
+  "approved_inputs_supplied": false,
+  "compatibility_example_bytes_preserved": true,
+  "creation_and_both_data_child_hashes_match_stock_artifact": true,
+  "factory_section_parser_matched": true,
+  "production_inventory_status": "blocked",
+  "retained_release_build": "activation-bitmap-20261202",
+  "selected_factory_payload_version": 7,
+  "source_inputs_uncopied_to_live_configs": true
+}

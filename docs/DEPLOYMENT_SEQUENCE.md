@@ -23,12 +23,12 @@ The new tool uses that same schema and existing64KiB input/16MiB output bounds.
 | `--deployer` | Public nonzero address of the assumed **direct EOA** that will create Access and send all44 ordinary transactions. This is not automatically the governance/keeper address. Known protocol/dependency addresses reject. |
 | `--starting-nonce` | Exact nonnegative decimal string for the first creation's sender nonce: no hex, sign, leading zeros, Boolean or guessed live state. |
 | `--output` | A new exclusive file in an existing owner-controlled directory. Existing/dangling paths are never replaced. |
-| `--build-profile` | Optional exact closed trusted build ID; default `activation-final-six-20261118`. Unknown IDs fail and source drift never falls back to older artifacts. |
+| `--build-profile` | Exact closed build ID. For the V10 baseline use `activation-bitmap-20261202` in its pinned [source view](DEPLOYMENT_PREPARATION.md#select-the-exact-reviewed-build). The planner refuses source drift. |
 
 From the repository root, replace every placeholder:
 
 ```sh
-python scripts/prepare-deployment-sequence.py --input /review/constructor-input.json --deployer REVIEWED_PUBLIC_EOA_ADDRESS --starting-nonce REVIEWED_DECIMAL_NONCE --output /review/new-sequence.json
+python scripts/prepare-deployment-sequence.py --build-profile activation-bitmap-20261202 --input /review/constructor-input.json --deployer REVIEWED_PUBLIC_EOA_ADDRESS --starting-nonce REVIEWED_DECIMAL_NONCE --output /review/new-sequence.json
 ```
 
 No private key or RPC URL belongs in these inputs. Rejected argument values are

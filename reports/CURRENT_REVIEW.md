@@ -1,7 +1,8 @@
 # Current project review
 
-The 12 December 2026 V11 Nitro execution follow-through uses AAA baseline
-`f7d2465a`. Nitro admission uses `c3c1ca01`, the exact-state follow-through
+The 12 December 2026 V10 launch baseline and V11 maximum screen use AAA
+baseline `f1aafadf`. V11 Nitro execution uses `f7d2465a`. Nitro admission
+uses `c3c1ca01`, the exact-state follow-through
 uses `8618638f`, the posting campaign uses `8b070e67` and the earlier
 E18 source review uses `10b52418`.
 
@@ -608,6 +609,48 @@ still need separate admission.
 The three isolated fixture units stopped and their private directories are
 owner-only. V10 remains the baseline. No public transactions, sealing or
 unchanged suites ran. [Replay, fees and cleanup evidence](../evidence/canonical-v11-nitro-replay-20261212/INDEX.json).
+
+### V10 launch baseline and V11 maximum screen
+
+V10 and V11 encode the same-chain whole-collection handoff. V11 compresses
+the relay records. The wire version is separate from ordinary holder
+operations. The retained launch preparation baseline is V10. Keep the
+handoff choice explicit before sealing because an operating V10 source
+requires a V10 successor. New approval for V11 would require matching
+release configuration, consumers, source review and exact operating evidence.
+
+The stock unsigned planner admitted a fresh V10 source view containing
+61 project files from `7b55c8900f657e29416c887f8223673b128081e9`, 39
+pinned npm dependency files and four pinned build evidence files. It checked
+all 100 sources and the retained 48 size gates. Four canonical Solidity
+files differ in current compact main. The exact V10 source view preserves
+those original bytes for preparation. Its bitmap/payload7 creation object
+and both data-child hashes also match the stock preflight artifact. The
+unsigned preview preserves unknown fields and stays blocked on actual inputs.
+
+The existing sparse and dense V11 fixtures each retained all 7,303 relay
+rows in their logs. Their commitments, ordered record identities, batch
+boundaries and inner calldata were reconstructed without running the fixtures.
+Maximum calldata was 3,684 bytes for sparse and 16,164 bytes for dense.
+The dense frame-plus-ordinary-intrinsic screen was 2,818,027,766 aggregate
+gas through commit and 2,816,236,860 through funded abort. At the historical
+20,002,000 wei/gas zero-posting anchor, those screens give approximately
+0.05637 and 0.05633 ETH. These are planning figures using the recorded call
+frames. Exact top-level gas, fees and authority calldata still need a live
+provider or an authenticated full-state rehearsal for the chosen workload.
+
+The QuickNode documentation endpoint independently authenticated the
+historic WETH runtime and logged a discarded Approval transaction simulation
+at canonical block 113,263,446. Its same-hash estimate refused with `-32000`.
+SwiftNodes and OnFinality estimated 34,144 gas and refused the trace at HTTP
+403 and 429. None of those endpoints completed both checks on that block.
+The public matrix can guide selection of a dedicated provider. It does not
+qualify the actual launch provider, its numerical workload budgets or its
+availability. Advance pool/feed/route and OpenSea/VRF qualification while
+keeping the exact V10 release review separate from V11 candidate benchmarks.
+
+No public transactions, sealing or unchanged suites were run.
+[Scope and evidence](../evidence/canonical-v11-maximum-screen-20261212/INDEX.json).
 
 ## Refreshed bitmap static analysis
 

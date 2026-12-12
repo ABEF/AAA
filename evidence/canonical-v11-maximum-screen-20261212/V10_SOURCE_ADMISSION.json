@@ -1,0 +1,27 @@
+{
+  "all_exact_sources_verified": 100,
+  "build_hashes": {
+    "START.json": "8f94c7e1fbc99d666e060c0c440067bc1de6d8fff0448c32783637b9fedb4173",
+    "compiler-input.json.gz": "5937ca7e8b735d983ee70af06676675536ce6be016437af30a7459707a105189",
+    "compiler-output.json.gz": "7c2da047f9dd67cd9aaa08439b46062412cba2e283a2b51f47d2b6facefc1ebf",
+    "normal-size-evidence.json": "a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69"
+  },
+  "build_profile": "activation-bitmap-20261202",
+  "current_checkout_differences": [
+    "src/ZZZCanonicalHandoff.sol",
+    "src/ZZZNFTCanonical.sol",
+    "src/ZZZRewardsCanonical.sol",
+    "src/ZZZVaultCanonical.sol"
+  ],
+  "identity_counts": {
+    "exact_dependency": 39,
+    "git_v10_project": 61
+  },
+  "input_profile": "schema17/mint2/V10/execution1/LP3",
+  "production_inputs_approved": false,
+  "public_transactions": 0,
+  "sealing": false,
+  "size_gates_in_verified_bundle": 48,
+  "stock_planner_source_admitted": true,
+  "v10_source_revision": "7b55c8900f657e29416c887f8223673b128081e9"
+}

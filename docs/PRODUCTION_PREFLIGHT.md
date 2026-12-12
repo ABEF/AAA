@@ -17,7 +17,15 @@ any fresh deployment; source publication never upgrades existing Anvil, service,
 website, inventory or journal identities.
 Real dependencies, operating rehearsals and independent audit remain open.
 
-Fresh source uses explicit integer `factory_payload_version:6` inside each chain record. It selects [payload6/allocation2](FACTORY_CODE_STORAGE.md), still code-storage FORMAT2; omission/3 and explicit4/5 retain historical identities. Payload5 and6 require same-block actual `royalty_read_policy` observations (Policy, activation balance-read cap and gas revision), while the original four-word gas policy/fingerprint remain checked. The read-policy fingerprint is computed off-chain, not a contract getter. Unknown/mixed/unobserved values reject; examples remain unapproved. The exact old payload5 template is preserved separately.
+The [pinned bitmap V10 baseline](DEPLOYMENT_PREPARATION.md#select-the-exact-reviewed-build)
+uses explicit integer `factory_payload_version:7` inside each chain record.
+Use the [payload7 source-owned artifact](../config/factory-code-storage-v7.json)
+for expected creation and data-child identities in a reviewed copy of the
+inventory. The shipped example selects historical payload6. Keep actual
+addresses, observations and approvals unset until independently established.
+Payloads 5–7 require same-block `royalty_read_policy` observations (Policy,
+activation balance-read cap and gas revision) and the existing four-word gas
+policy checks. The read-policy fingerprint is computed off-chain.
 
 The [schema17 example](../config/production.example.json) is deliberately
 unqualified. Unknown deployment/authority/provider addresses, source/route
@@ -233,9 +241,14 @@ liabilities but cannot become fabricated income or allocated principal.
 
 ## Exact build provenance
 
-The current factory-code artifact is derived from the final closed normal
-`activation-final-six-20261118` compiler output and its complete100-source/settings
-snapshot. Its payload6 receiver creation hash is
+For bitmap V10 the pinned build verifies both payload7 runtime child hashes
+and the complete creation object against the stock artifact. A reviewed
+inventory preview with these expected pins is structurally compatible and
+remains blocked on actual release inputs.
+[V10 inventory check](../evidence/canonical-v11-maximum-screen-20261212/V10_PREFLIGHT_PREVIEW.json).
+
+The historical payload6 artifact derives from the closed
+`activation-final-six-20261118` normal build. Its receiver creation hash is
 `0xbb0f8ce9cf2c332313c08da26f70174276182fd2202e7b308d4352525207c9e4`.
 Forge can normalize source line endings or add unused auto-detected remappings
 to metadata, producing different
@@ -350,4 +363,4 @@ SeaDrop setup. Constructor/sequence tools and old evidence stay unchanged;
 no configuration is installed, no seal call prepared and no release approved.
 
 
-The fresh `activation-final-six-20261118` build preserves public accounting7/LP-allocation1/schema17/canonicalV10 and original-currency exact royalty rights. Payload6/allocation2 has new private Royalty packing, LP carry sentinel encoding and transaction-scoped pricing state. New exact source/runtime pins are mandatory; never copy historical raw storage or relabel a deployment, snapshot or journal. All13 controlled cold20M contribution calls and full20% padded calls pass; worst16,460,899 raw/19,753,079 padded. This is finite controlled gas evidence, not real-market/provider/fee, operating or release approval. See the [current source and verification scope](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md).
+The historical `activation-final-six-20261118` build preserves public accounting7/LP-allocation1/schema17/canonicalV10 and original-currency exact royalty rights. Payload6/allocation2 uses private Royalty packing, LP carry sentinel encoding and transaction-scoped pricing state. New exact source/runtime pins are mandatory; never copy historical raw storage or relabel a deployment, snapshot or journal. All13 controlled cold20M contribution calls and full20% padded calls pass; worst16,460,899 raw/19,753,079 padded. This finite controlled gas evidence retains its original scope. See the [source-specific report](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md).

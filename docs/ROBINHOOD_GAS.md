@@ -215,6 +215,27 @@ padding are separate. Refresh the actual provider, complete fees and
 execution evidence before approving a real handoff.
 [Branch fee formulas and anchor](../evidence/canonical-v11-nitro-replay-20261212/BRANCH_FEE_SUMMARY.json).
 
+### Recovered 1,000-NFT V11 calldata and fee screen
+
+The retained archive reconstructs all 7,303 rows for each tested sparse and
+dense V11 fixture and reproduces their source and destination commitments.
+Largest coordinator calldata is 3,684 bytes for sparse and 16,164 for dense.
+The dense call exceeds the earlier posting probe's 4,000-byte harness limit.
+Review the actual body and response allowance for the intended endpoint.
+
+| Fixture | Commit calls | Funded abort calls | Peak padded planning gas | Commit fee screen | Abort fee screen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Sparse | 1,849 | 1,846 | 5,565,449 | 0.03536529 ETH | 0.03532947 ETH |
+| Dense | 2,791 | 2,788 | 5,633,909 | 0.05636619 ETH | 0.05633037 ETH |
+
+These are planning figures using measured call-frame gas, recovered standard
+intrinsic calldata gas and the historical 20,002,000 wei/gas zero-posting
+anchor. The aggregate fee screens precede padding and exclude preparation,
+parking, separate claims and cutover. The archive has no full predecessor
+world states, exact outer authority envelopes or top-level receipts for these
+fixtures. A direct estimate still needs a source-matched predecessor, complete
+transaction and verified provider fee inputs. [Measurement scope](../evidence/canonical-v11-maximum-screen-20261212/MAXIMUM_ENVELOPE_SCREEN.json).
+
 ## Read the limits before choosing a budget
 
 Use one recent numbered block, record its hash, read the precompiles at that block, and recheck the same header afterward. Complete the sequence within the provider's history window. Respect its request-rate limit; do not repeatedly retry access denials or a non-retryable history error.

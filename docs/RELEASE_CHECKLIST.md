@@ -14,6 +14,11 @@ journals, checkpoints or failure records. Recover a saved hash before retrying.
 
 ## Current candidate and evidence limits
 
+Prepare the V10 baseline against its [exact source and build](DEPLOYMENT_PREPARATION.md#select-the-exact-reviewed-build).
+The compact V11 source remains a separate candidate. If selected, qualify its
+bound modules, matching successors and operating evidence before sealing.
+Version selection does not approve any deployment or opening.
+
 | Boundary | Current requirement |
 | --- | --- |
 | Identity | Accounting7/LP-allocation1/ProtocolPolicy1/portfolio2/maintenance3/confirmation3/compound4/custody5/emergency2/LP-routing3/execution-price1; Entry routing3/pricing2/review2/governance2/fee1. Eight-word Position; royalty4/recovery2, inventory17/mint2/reporting5/canonicalV10. Same-chain capture requires both physical legs closed and exact royalty/backing rows. [Profile](POSITION_V7.md). |

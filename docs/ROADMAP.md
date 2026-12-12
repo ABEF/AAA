@@ -116,6 +116,12 @@ Owning Todo: [`pons-qualification`](../TODO.md#task-pons-qualification), [`lp-ex
 
 Verify current chain/genesis/version, required Cancun/transient behavior, actual transaction/block execution limits and selected provider call/estimate/trace/body/log/archive/rate/deadline limits. Tiny overrides and synthetic headers do not establish full operation capacity.
 
+The QuickNode documentation endpoint supplied an independent archived
+Approval log, while its same-hash estimate refused. SwiftNodes and OnFinality
+supplied the matching estimate and refused the trace. Use one reviewed
+authenticated endpoint to qualify the complete path and a second provider for
+the independent reads. [Provider evidence](RPC_PREPARATION_QUALIFICATION.md#observed-tracing-candidate-and-scope).
+
 Qualify exact32M/full20% contribution and24M/full25% maintenance payloads, canonical-hash reads, missing-state rejection, reorgs, failover and outage/grace policy. Distinguish L2 inclusion from posted/finalized state; document sequencer inclusion limitations.
 
 Reconcile complete Nitro execution plus posting fees with exact estimates and later receipts; count posting once. Separately approve fee-price/per-operation/day/ETH-funding limits and feed/VRF costs. Documented chain capabilities do not relax PoPL's strict24576 runtime/49152 initcode gates.
@@ -206,9 +212,12 @@ The historical three-NFT V10 fixture completed both paths with actual holder pay
 Compact V11 now preserves exact rights and funded abort in sparse and dense
 1,000-NFT fixtures. The matched three-NFT run passed both isolated Nitro
 paths with complete lab fees and a separate Robinhood-rate projection.
-Next, qualify the actual provider, production workload and exact authority
-envelopes against current state. Keep V10 as the baseline.
-[V11 replay and fee evidence](../reports/CURRENT_REVIEW.md#verified-v11-nitro-commit-and-funded-abort).
+The recovered maximum calldata adds a planning screen. Keep V10 as the
+launch preparation baseline, with the exact archived source proven by the
+stock planner. Continue the independent market, dependency and production
+provider work while V11 remains a separate candidate. If V11 is selected for
+launch before sealing, qualify its exact predecessor states, provider and outer
+authority envelopes as part of that selection. [Version and scope decision](../reports/CURRENT_REVIEW.md#v10-launch-baseline-and-v11-maximum-screen).
 
 Preserve full-width IDs, original mint-recipient/stage counts, ownership, inventory, shares, LP raw phase/pending and every royalty class/cutoff/history/backing category. Cover incomplete/duplicate imports, wrong pins, faults and escrow-contract compatibility.
 

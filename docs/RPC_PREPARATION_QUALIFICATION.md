@@ -31,6 +31,16 @@ including the null L1 deployment receipt and separate-provider trust; this is no
 a locally verified consensus/genesis rebuild. Never derive the expected pin
 from the candidate endpoint merely to make the check pass.
 
+Three additional public candidates authenticated the older Robinhood block
+113,263,446 and its WETH runtime via a canonical block hash. QuickNode's
+documentation endpoint traced a discarded `approve(0)` and emitted the
+matching Approval log. Its hash-bound gas estimate returned `-32000`.
+SwiftNodes and OnFinality each estimated the call at 34,144 gas. Their trace
+requests stopped at HTTP 403 and 429 respectively. These are endpoint-specific
+observations. Choose an authenticated production plan and run the complete
+canonical-hash, 32M/24M workload, archive, failover and fee checks against that
+endpoint. [Observed matrix](../evidence/canonical-v11-maximum-screen-20261212/RPC_CANDIDATES.json).
+
 This result invokes unchanged `keeper.probe.probe()` through a recording transport
 paced at1.5seconds. The [exact runner source](../reports/predeployment-qualification-20261113/rpc/profile-runner.py.txt)
 is inert evidence with local paths. At that source the stock CLI had no pacing

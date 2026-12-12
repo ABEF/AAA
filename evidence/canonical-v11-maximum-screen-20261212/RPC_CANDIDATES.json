@@ -1,0 +1,231 @@
+{
+  "private_fixture_sent": false,
+  "providers": [
+    {
+      "anchor": {
+        "baseFeePerGas": "0x132b3a0",
+        "hash": "0x2c662ff9ff253f4ea68a1dbd6affdc9547b4c0c8a3bb33f44832c63d3f79bfd5",
+        "number": "0x6c04356",
+        "stateRoot": "0xffb73fd7ddfbea73f6f2fecfec13b60beb6a0bc9329278ea170ee274ecf13c09",
+        "timestamp": "0x6af6dd78"
+      },
+      "archive_canonical_runtime_matches": true,
+      "block_chain_gas_cap": 32000000,
+      "canonical_approve_simulation_true": true,
+      "canonical_trace_approval_log": true,
+      "chain_genesis_match": true,
+      "hash_estimate_gas": null,
+      "header_rechecked": true,
+      "observed": [
+        {
+          "http_status": 200,
+          "method": "eth_chainId",
+          "request_sha256": "6f995035e3112c38cdc0554a2a830a63a9d32ee180c34c33cddd4a474359d221",
+          "response_sha256": "1fb0f19b45a4203bd13cb5be1e8ad3aa569f42905377cd4643fc8bc07ecd3aa3",
+          "step": "chain"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getBlockByNumber",
+          "request_sha256": "31a01534fa2cf24be61aeb8c5d2ecf443631ddf3ede02673aae190501a4fa1c7",
+          "response_sha256": "d0b7d8164b27278f0fb1c3928f44c0bccb2a943c2d15e3a9fee2d85af9166389",
+          "step": "genesis"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getBlockByNumber",
+          "request_sha256": "f9e6a25d5881edde69d5158bc0d7b1aad69dbada28f4699ccce9e004d78bad39",
+          "response_sha256": "80aa46e68ae3d47979ff49d0551b85c5721b7657ea6cd50be6703f8e946409ca",
+          "step": "archived_header"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getCode",
+          "request_sha256": "c90336d1ff90ab5525bd8b8251cc5a56a70461ce2efc2a45d029bd2a57810708",
+          "response_sha256": "0523da2e3bd9c2543584db5adf8bdb4593d58ee15a8aebac6f18d606d253d92f",
+          "step": "archive_hash_code"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_call",
+          "request_sha256": "7db7fbd54b0afe2d75587d63cddee3bc910f4cdcd22f74e886f118a71f7e856a",
+          "response_sha256": "d77f8d499000ff878249a6208ff0e85352c332f4c060aff7b35531b258f9590e",
+          "step": "canonical_call"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_estimateGas",
+          "provider_rpc_error": -32000,
+          "request_sha256": "83a2ae62432564dd243454900c0696845068a0473eac01a346b9824bf7c1f314",
+          "response_sha256": "0cbb7b0f125cb5e645671a49271098ff6117796855249c6b084af09553cf141a",
+          "step": "canonical_estimate"
+        },
+        {
+          "http_status": 200,
+          "method": "debug_traceCall",
+          "request_sha256": "56bc00443b0a896107cd2d22554fa05b79d45ca00f7afc91e86e4793373d900b",
+          "response_sha256": "94e3250c743bf350b4c65293166d251f6dcf2327c6e625e7ecae3fb4d43f9196",
+          "step": "canonical_trace"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_call",
+          "request_sha256": "2d70609657c6edddae79f19605639ea711ef2a2f2debf1f3a44a0d1c8b326431",
+          "response_sha256": "de7c0c1848b01be1c812c4010636418abcd65b7c0f625cad9fdb319a48500d78",
+          "step": "tx_parameter"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_call",
+          "request_sha256": "8f68686f6cc109ca43f8af94810e38baeab256124176e55baf18bd482effe2e6",
+          "response_sha256": "d1d0ca93e2ee1a94fef601f5697933b093a489d4a89f67417369d64329230d8f",
+          "step": "block_parameter"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getBlockByNumber",
+          "request_sha256": "473989a9705f8e20c878d7a72b716319f7dfd96374e515d43b322c9c5ec964c6",
+          "response_sha256": "672ed8efda99f3117831b11e4ba551563c2c8cfab5130d9d327d5e3a3ffe9c56",
+          "step": "anchor_recheck"
+        }
+      ],
+      "private_fixture_sent": false,
+      "provider": "quicknode-docs",
+      "tx_chain_gas_cap": 32000000
+    },
+    {
+      "anchor": {
+        "baseFeePerGas": "0x132b3a0",
+        "hash": "0x2c662ff9ff253f4ea68a1dbd6affdc9547b4c0c8a3bb33f44832c63d3f79bfd5",
+        "number": "0x6c04356",
+        "stateRoot": "0xffb73fd7ddfbea73f6f2fecfec13b60beb6a0bc9329278ea170ee274ecf13c09",
+        "timestamp": "0x6af6dd78"
+      },
+      "archive_canonical_runtime_matches": true,
+      "canonical_approve_simulation_true": true,
+      "chain_genesis_match": true,
+      "hash_estimate_gas": 34144,
+      "observed": [
+        {
+          "http_status": 200,
+          "method": "eth_chainId",
+          "request_sha256": "6f995035e3112c38cdc0554a2a830a63a9d32ee180c34c33cddd4a474359d221",
+          "response_sha256": "1fb0f19b45a4203bd13cb5be1e8ad3aa569f42905377cd4643fc8bc07ecd3aa3",
+          "step": "chain"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getBlockByNumber",
+          "request_sha256": "31a01534fa2cf24be61aeb8c5d2ecf443631ddf3ede02673aae190501a4fa1c7",
+          "response_sha256": "d0b7d8164b27278f0fb1c3928f44c0bccb2a943c2d15e3a9fee2d85af9166389",
+          "step": "genesis"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getBlockByNumber",
+          "request_sha256": "f9e6a25d5881edde69d5158bc0d7b1aad69dbada28f4699ccce9e004d78bad39",
+          "response_sha256": "80aa46e68ae3d47979ff49d0551b85c5721b7657ea6cd50be6703f8e946409ca",
+          "step": "archived_header"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getCode",
+          "request_sha256": "c90336d1ff90ab5525bd8b8251cc5a56a70461ce2efc2a45d029bd2a57810708",
+          "response_sha256": "0523da2e3bd9c2543584db5adf8bdb4593d58ee15a8aebac6f18d606d253d92f",
+          "step": "archive_hash_code"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_call",
+          "request_sha256": "7db7fbd54b0afe2d75587d63cddee3bc910f4cdcd22f74e886f118a71f7e856a",
+          "response_sha256": "d77f8d499000ff878249a6208ff0e85352c332f4c060aff7b35531b258f9590e",
+          "step": "canonical_call"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_estimateGas",
+          "request_sha256": "83a2ae62432564dd243454900c0696845068a0473eac01a346b9824bf7c1f314",
+          "response_sha256": "50e0483d4329acb60828b4d58b4c64f995fc44ab618cecf683b0194ec1154ef5",
+          "step": "canonical_estimate"
+        },
+        {
+          "http_status": 403,
+          "method": "debug_traceCall",
+          "request_sha256": "56bc00443b0a896107cd2d22554fa05b79d45ca00f7afc91e86e4793373d900b",
+          "step": "canonical_trace"
+        }
+      ],
+      "private_fixture_sent": false,
+      "provider": "swiftnodes-demo",
+      "stopped": "HTTP 403"
+    },
+    {
+      "anchor": {
+        "baseFeePerGas": "0x132b3a0",
+        "hash": "0x2c662ff9ff253f4ea68a1dbd6affdc9547b4c0c8a3bb33f44832c63d3f79bfd5",
+        "number": "0x6c04356",
+        "stateRoot": "0xffb73fd7ddfbea73f6f2fecfec13b60beb6a0bc9329278ea170ee274ecf13c09",
+        "timestamp": "0x6af6dd78"
+      },
+      "archive_canonical_runtime_matches": true,
+      "canonical_approve_simulation_true": true,
+      "chain_genesis_match": true,
+      "hash_estimate_gas": 34144,
+      "observed": [
+        {
+          "http_status": 200,
+          "method": "eth_chainId",
+          "request_sha256": "6f995035e3112c38cdc0554a2a830a63a9d32ee180c34c33cddd4a474359d221",
+          "response_sha256": "1fb0f19b45a4203bd13cb5be1e8ad3aa569f42905377cd4643fc8bc07ecd3aa3",
+          "step": "chain"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getBlockByNumber",
+          "request_sha256": "31a01534fa2cf24be61aeb8c5d2ecf443631ddf3ede02673aae190501a4fa1c7",
+          "response_sha256": "d0b7d8164b27278f0fb1c3928f44c0bccb2a943c2d15e3a9fee2d85af9166389",
+          "step": "genesis"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getBlockByNumber",
+          "request_sha256": "f9e6a25d5881edde69d5158bc0d7b1aad69dbada28f4699ccce9e004d78bad39",
+          "response_sha256": "80aa46e68ae3d47979ff49d0551b85c5721b7657ea6cd50be6703f8e946409ca",
+          "step": "archived_header"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_getCode",
+          "request_sha256": "c90336d1ff90ab5525bd8b8251cc5a56a70461ce2efc2a45d029bd2a57810708",
+          "response_sha256": "0523da2e3bd9c2543584db5adf8bdb4593d58ee15a8aebac6f18d606d253d92f",
+          "step": "archive_hash_code"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_call",
+          "request_sha256": "7db7fbd54b0afe2d75587d63cddee3bc910f4cdcd22f74e886f118a71f7e856a",
+          "response_sha256": "d77f8d499000ff878249a6208ff0e85352c332f4c060aff7b35531b258f9590e",
+          "step": "canonical_call"
+        },
+        {
+          "http_status": 200,
+          "method": "eth_estimateGas",
+          "request_sha256": "83a2ae62432564dd243454900c0696845068a0473eac01a346b9824bf7c1f314",
+          "response_sha256": "50e0483d4329acb60828b4d58b4c64f995fc44ab618cecf683b0194ec1154ef5",
+          "step": "canonical_estimate"
+        },
+        {
+          "http_status": 429,
+          "method": "debug_traceCall",
+          "request_sha256": "56bc00443b0a896107cd2d22554fa05b79d45ca00f7afc91e86e4793373d900b",
+          "step": "canonical_trace"
+        }
+      ],
+      "private_fixture_sent": false,
+      "provider": "onfinality-public",
+      "stopped": "HTTP 429"
+    }
+  ],
+  "public_transactions": 0,
+  "scope": "Small unsigned reads and approve(0) simulations only."
+}

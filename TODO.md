@@ -498,7 +498,7 @@ The data and services behind the app.
 
   - Deploy only matching reviewed API/proxy/frontend/indexer/configuration/runtime profiles; read/preparation API never hosts a signer, public configuration stays null and unconfigured integration cannot use demo data or expose local Anvil.
   - Qualify actual Linux/TLS/default-host/CDN/origin policy, strict Nginx GET/unsigned-preparation allowlists, client identity/shared-NAT fairness, rate/concurrency/connection/body/response/work limits, bounded independent workers and aggregate provider quotas.
-  - Qualify explicit redundant RPC/archive/trace endpoints with chain/genesis recheck, canonical-hash logs/traces, discarded Approval(0) witness, numerical32M/24M/full-operation/fee capacity and exact gas/time/body/rate/trace-weight/plan/SLA/submission terms. Reject redirects; timeout/rate/ambiguous errors do not prove missing hash or archive completeness.
+  - Qualify explicit redundant RPC/archive/trace endpoints with chain/genesis recheck, canonical-hash logs/traces, discarded Approval(0) witness, numerical32M/24M/full-operation/fee capacity and exact gas/time/body/rate/trace-weight/plan/SLA/submission terms. The [public RPC matrix](evidence/canonical-v11-maximum-screen-20261212/RPC_CANDIDATES.json) has split capabilities. Require the complete path on the intended authenticated endpoint. A refusal does not establish missing state or archive completeness.
   - Require complete deployment/predecessor backfill, exact runtime/ABI/semantics/retirement-cutoff history, raw reconciliation and independently proved bounded rollback. Invalid/duplicate logs, bad start anchors or poisoned DB evidence must be preserved; configuration edits never authorize guessed rollback or silent repair.
   - Qualify DNS/headers/chunk metadata/stalled-read containment, progress watchdog/failover, worker disconnect/termination and sanitized total timeout handling; a socket timeout is not a total work deadline. Never return partial financial results or leave backend work after timeout.
   - Qualify actual SQLite/WAL/index build/disk backups, canonical source-bound checkpoint rebuild, full raw-day retention, independent new-file restore/off-host fencing and lifetime/max-lineage load; preserve partial outputs and original DB/journals/services.
@@ -520,7 +520,7 @@ The data and services behind the app.
   - Read actual current governed values/revisions, not constructor provenance or guessed defaults: buyback maximum, main/residual mode/floor/gap(default half-side5000; reviewed1–10000), confirmation600/300, terminal/canonical state and explicit reinvest1/raw-exit1; keeper principal_distribution is rejected on5.
   - Keep schema16 and schema14/10/9/8/6 historical inspection and per-peer LP2 omission0 versus execution-price1/LP3 explicit; freshly collect changed observations rather than relabel old source/private slots/payloads.
   - Unsigned pre-seal planning orders typed configuration families and exact units/orientation/native/decimal/ZZZ/venue/converter/VRF/OpenSea fields. Unknown own/dependent values block/null calldata; bootstrap/getter helpers/code/state/authority/simulation/readiness remain unverified until actually observed.
-  - Use current F6/payload6 exact source/build pins and reviewed configured contribution budget/full20%, keeping legacy12M/24M maintenance and internal allowances; size/readback or example configuration does not qualify constructors, gas, selected currencies or actual fees.
+  - Use the [verified V10 source/build pins](docs/DEPLOYMENT_PREPARATION.md#select-the-exact-reviewed-build) with bitmap/payload7 and the reviewed contribution budget/full20%. Preserve legacy12M defaults, 24M maintenance and internal allowances. Size and source admission do not qualify constructors, markets, gas or actual fees.
   - Qualify independently established chain4663 genesis, real addresses/dependencies/authority wallets, archive/trace/provider capacities, complete transaction/day/native funding policies and matching consumer/host/writer-checker operation before named release approval.
 
   </details>
@@ -1074,7 +1074,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
 
 <a id="task-security-chain-recovery"></a>
 
-- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. Both matched three-NFT V11 branches passed isolated Nitro replay with verified predecessors and complete lab fees. Peak padded gas was 12,130,634. The observed Robinhood rate gives a separate anchored projection. Qualify the launch provider, live outer envelopes and broader workloads. Keep the V10 baseline.
+- [ ] **[Whole-protocol recovery & canonical chain loss](docs/CANONICAL_HANDOFF.md)** - In progress. Both matched three-NFT V11 branches passed isolated Nitro. Archived calldata now gives a 1,000-NFT planning screen for commit and abort. Keep the exact V10 launch baseline and advance independent launch gates. A V11 selection requires separate exact-state maximum gas, fee and operating admission before sealing.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -1085,7 +1085,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
   - Compact V11 is pre-terminal-exit only and requires a matched V11 source and replacement. V10 peers retain their separate wire, artifacts and journals. Future-chain/post-halt and post-exit royalty-only successors remain unsupported.
   - If future-chain support is separately designed, require independently qualified chain-specific finalized source-retirement proof/commitment before irreversible destination rights, with exact verifier/provider/configuration and a new compatibility boundary; do not import historical bridge rows as current state.
   - Approved code hashes do not prove honest successor economics. Import without ERC721 callbacks cannot prove an old escrow releases a replacement NFT; retain read-only holder/code inventory and unresolved holders.
-  - Use the [matched Nitro replay and fee results](reports/CURRENT_REVIEW.md#verified-v11-nitro-commit-and-funded-abort) within their recorded scope. Require current provider estimates for the actual outer authority/relay envelopes and both terminal paths. Qualify actual escrow holders, full workload dimensions, interruption/recovery, matching runtime consumers and independent review before promoting V11.
+  - Use the [maximum calldata and fee screen](docs/ROBINHOOD_GAS.md#recovered-1000-nft-v11-calldata-and-fee-screen) and [matched Nitro evidence](reports/CURRENT_REVIEW.md#verified-v11-nitro-commit-and-funded-abort) within their recorded scopes. For a selected V11 release, require complete estimates at exact predecessors for both paths, actual escrow compatibility, full workload dimensions, recovery, matching consumers and independent review. Keep V10 successors matched to a sealed V10 source.
 
   </details>
 
@@ -1273,4 +1273,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `6ecc31204bdb2b1dea651b51110b127697dd79b2a3b96b7098045e859c433797`.
+Snapshot SHA-256: `6eb77c358770997fb5e4548718b35c8d11f1caf5d105e444a7d854c85a76efa5`.

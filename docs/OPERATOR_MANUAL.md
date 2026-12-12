@@ -2013,6 +2013,11 @@ submission and not production approved; live prerequisites and actual address,
 nonce, runtime, gas and binding reconciliation are separate. Follow the owning
 guide for typed inputs, output preservation and the pre-seal boundary.
 
+For V10 preparation, use the exact `activation-bitmap-20261202` source and
+artifact set in the owning guide. Keep the compact V11 checkout separate.
+Changing the planner's build argument alone cannot bridge the four source
+differences. The stock planner has verified the pinned V10 file closure.
+
 ### Prepare deployment addresses and nonces
 
 Use the separate [conditional sequence planner](DEPLOYMENT_SEQUENCE.md). A contract
@@ -2023,7 +2028,7 @@ exact44-call phase and feeds them to the unchanged strict constructor reviewer.
 | Tool/action | Required inputs | Example | Effect |
 | --- | --- | --- | --- |
 | Prepare conditional sequence | Existing constructor JSON, public direct-EOA sender, canonical decimal starting nonce, new output file | `python scripts/prepare-deployment-sequence.py --input /review/input.json --deployer REVIEWED_PUBLIC_EOA --starting-nonce REVIEWED_DECIMAL_NONCE --output /review/new-sequence.json` | Review conditional deployment sequence |
-| Select trusted build | Explicit closed build ID | Add `--build-profile activation-final-six-20261118` | Select exact reviewed artifacts |
+| Select trusted build | Explicit closed build ID on matching source | Add `--build-profile activation-bitmap-20261202` | Select exact reviewed artifacts |
 
 Replace placeholders; no private key/RPC is used. All44 calls must be ordinary
 successful transactions from the actual same bootstrap EOA, with no unexpected
@@ -4898,6 +4903,12 @@ Artwork URI is fixed once configured: `setBaseURI` can populate an initially emp
 
 This is a separately reviewed operation, not routine LP maintenance. Current implementation supports **same-chain** replacement only, with every minted draw finalized, buckets parked/None, no outstanding principal or royalty custody plans. Read [the exact handoff sequence](CANONICAL_HANDOFF.md) before any attempt.
 
+Choose the handoff schema before selecting and sealing a release. Retain the
+verified V10 baseline for launch preparation. Compact V11 is an alternative
+source candidate. A sealed V10 source requires a matching V10 successor. A
+release can defer executing the handoff while still reviewing the canonical
+module bindings and their effect on recovery.
+
 Run the [read-only holder inventory and escrow cutover procedure](HOLDER_PREFLIGHT.md) before preparation and again after freeze. Every code-bearing owner requires a review of its ability to release and claim for the exact replacement; a complete inventory is not approval.
 
 1. Independently review the proposed successor's code, economic compatibility and deployment commitment, including when both peers use the same release. Governance is trusted to approve the exact replacement. Inventory every contract or escrow that owns an NFT and confirm it can release and claim for the new contract address. Rehearse the cutover while the old system is still usable. Never rewrite owners to work around an incompatible escrow.
@@ -4929,6 +4940,10 @@ backing legs before funding. [Formats and counts](CANONICAL_HANDOFF.md#workflow-
 
 The isolated V11 1,000-NFT tests passed commit and funded abort with both sparse
 and dense LP state. The dense fixture used two LP wire rows per relay call.
+The retained export logs now give a planning screen for both paths, including
+a 16,164-byte dense import. Review the intended provider's exact request sizes
+and re-estimate from the matching predecessor state before approving that
+operation. [Maximum-fixture screen](ROBINHOOD_GAS.md#recovered-1000-nft-v11-calldata-and-fee-screen).
 Choose the live row count from fresh estimates and the reviewed gas envelope
 for the exact source and receiver. Aggregate cost and timeout planning remain
 necessary even when a single page fits. [V11 gas and proof scope](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
