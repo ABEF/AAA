@@ -1,4 +1,4 @@
-# Qualify randomness and OpenSea primary mint
+# Qualify OpenSea primary mint and fixed artwork
 
 The selected [fixed-artwork candidate](OPERATOR_MANUAL.md#fixed-artwork-at-mint)
 uses immutable mint ordinals for artwork and requires no randomness service.
@@ -10,6 +10,30 @@ The [fixed-artwork checkout qualification](../reports/CURRENT_REVIEW.md#fixed-ar
 records the documented Studio incompatibility and the supporting local
 evidence. The custom route still needs OpenSea confirmation and an original
 unsigned platform payload for each stage.
+
+## Standard Studio compatibility review
+
+**12 December 2026. Pursue the standard integration first.** Qualify Creator
+Studio signed presales for free TEAM and paid ALLOWLIST followed by public
+FCFS. Reuse could simplify development and long-term operation considerably.
+Compare the custom code, verification work, signer dependencies, on-call
+responsibilities, availability and recovery procedures for both options.
+Keep V12's Merkle implementation pending verification and an explicit
+replacement decision. No new signer or ownership change has been approved.
+
+| Question | Evidence and decision |
+| --- | --- |
+| Can the standard editor publish our proofs? | [Studio stage rules](https://docs.opensea.io/reference/save_drop_edits) reject `merkle_presale`. SeaDrop itself accepts Merkle mints. Check any newly documented support against the real Robinhood drop. |
+| Can Studio publish through the current permissions? | Compare [publish calldata](https://docs.opensea.io/reference/build_drop_publish_transaction) and [custom contract requirements](https://docs.opensea.io/docs/customize-a-seadrop-contract) with [typed token configuration](../src/base/ZZZSeaDropToken.sol) and [the helper](../src/ZZZSeaDropMint.sol). Studio expects owner-based `multiConfigure`. V12 keeps Access control and excludes signed stages. |
+| Would a signed list preserve prices? | [SeaDrop V1](../reports/opensea-integration-20261109/official-seadrop/verified-sources/src/SeaDrop.sol) checks the exact payment for the signed ticket. Signer validation sets a minimum mint price. A free minimum permits a positive price and a paid minimum permits a higher price. The NFT callback receives only minter and quantity. A [buyer's request ceiling](https://docs.opensea.io/reference/build_drop_mint_transaction) alone cannot enforce the sale-wide rule. |
+| Can the supply and timing rules be represented? | Check cumulative caps, lifetime counts after transfer, inclusive on-chain endpoints and Studio's contiguous stages. At each transition check the second before, at and after it. With 13 TEAM and 400 ALLOWLIST mints, 7 team slots remain reserved and 580 paid public slots are available. A total supply cap alone cannot express this. |
+
+For a simpler alternative require documented support, authenticated unsigned
+publication and checkout examples, exact stage/price enforcement and a review
+of any new signing, censorship, revocation and outage risks. If a guarantee
+would change, document the smallest necessary change and obtain a decision
+before switching. Keep the three original V12 captures and their reviewer
+separate. Never transform signed calldata into Merkle evidence.
 
 ## V12 custom checkout evidence to request
 
@@ -53,7 +77,7 @@ unsigned configuration and payloads once those inputs exist.
 
 ## Selected path: custom Merkle integration
 
-The operator selected custom OpenSea qualification using the CURRENT Merkle design.
+The earlier mint2 decision selected custom OpenSea qualification with Merkle proofs.
 Preserve exact free-team/paid prices, quotas and original requests; standard signed
 adaptation is not selected. Offline current-source TEAM/ALLOWLIST examples support
 preparation, not actual OpenSea acceptance.

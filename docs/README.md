@@ -8,7 +8,7 @@
 | What should we work on next? | [Sole Todo](../TODO.md), [qualification roadmap](ROADMAP.md) |
 | What is implemented? | [Capability catalog](IMPLEMENTATION_STATUS.md) |
 | How do I operate, pause, force, recover or change settings? | [Operator manual](OPERATOR_MANUAL.md) |
-| Which functions can be called, with which inputs and outputs? | [Generated function reference](CONTRACT_FUNCTIONS.md), [short call tables](OPERATOR_MANUAL.md#operator-call-tables) |
+| Which functions can be called, with which inputs and outputs? | [V12 overrides](../profiles/fixed-artwork/FUNCTIONS.md), [base reference](CONTRACT_FUNCTIONS.md), [short call tables](OPERATOR_MANUAL.md#operator-call-tables) |
 | Is a release approved? | [Release decision record](RELEASE_CHECKLIST.md) |
 
 Implementation, source-scoped verification, installed-service adoption and
@@ -22,7 +22,7 @@ for procedures rather than copying instructions out of an old report.
 | --- | --- |
 | Architecture and module jobs | [Architecture](ARCHITECTURE.md), [components](ARCHITECTURE.md#component-responsibilities), [current profile7](POSITION_V7.md), [simplified scope](SIMPLIFIED_RELEASE.md), [fixed factory data storage](FACTORY_CODE_STORAGE.md) |
 | Exact-unit LP upgrade | [Integrated whole-unit LP books, claims and unchanged raw LP domain inside V10](EXACT_LP_ALLOCATION.md); original V9 evidence and earlier6/V8 readers remain separately scoped. |
-| Economic rights and fee meaning | [Economics](ECONOMICS.md), [NFT traits/reveal](NFT_METADATA.md), [royalty settlement](ROYALTY_SETTLEMENT.md), [exact-unit allocation](EXACT_ROYALTY_ALLOCATION.md), [claims](CLAIM_ROUTER.md) |
+| Economic rights and fee meaning | [Economics](ECONOMICS.md), [NFT traits and artwork assignment](NFT_METADATA.md), [royalty settlement](ROYALTY_SETTLEMENT.md), [exact-unit allocation](EXACT_ROYALTY_ALLOCATION.md), [claims](CLAIM_ROUTER.md) |
 | Contribution and actual added LP | [Direct Entry and routing](ACTIVATION_ENTRY.md), [minimums](CONTRIBUTION_MINIMUMS.md), [dynamic valuation](DYNAMIC_LIQUIDITY.md) |
 | Prices and conversion | [Two-source security](PRICE_SECURITY.md), [optional Pyth reader](PYTH_PRICE_SOURCE.md), [typed routes](TYPED_V4_ROUTES.md), [ETH fee settlement](LP_ETH_SETTLEMENT.md) |
 | LP execution and upkeep | [Policy3/Budget4, optional LP routing3 and confirmation3](LP_EXECUTION_POLICY.md); bounded reviewed venues, atomic sizing, entrant isolation and sampled85%-threshold confirmation. Distinguish source implementation from live operating qualification. |
@@ -58,7 +58,7 @@ authority risk and does not grant a keeper fallback or deployment approval.
 | Disposable local rehearsals | [Test stack](LOCAL_TEST_STACK.md), [local website](LOCAL_WEBSITE.md), [local API rehearsal](LOCAL_API_REHEARSAL.md), [browser wallets](BROWSER_WALLET.md). Commands are explicitly historical/versioned; no claim that a saved port/session is running now. |
 | Small-value/integration research | [$1 governed rehearsal](ONE_DOLLAR_REHEARSAL.md), [integration campaign boundaries](INTEGRATION_CAMPAIGN.md). Test substitutes never relax production minima or qualify real services. |
 
-The [whole-project audit brief](WHOLE_PROJECT_AUDIT_PROMPT.md) is the maintained
+The [fixed-artwork V12 audit and improvement prompt](WHOLE_PROJECT_AUDIT_PROMPT.md) is the maintained
 starting point for an audit. Earlier third-pass and passive-inventory/implementation
 plans are exact-Git historical pointers. They do not override current source,
 operator procedures or the sole Todo.
@@ -69,7 +69,7 @@ operator procedures or the sole Todo.
 | --- | --- |
 | Exact-release decision and sequence | [Approval record](RELEASE_CHECKLIST.md), [roadmap](ROADMAP.md), [sole Todo maintenance](TODO_WORKFLOW.md) |
 | Actual service/deployment qualification | [Service decisions](PRODUCTION_SERVICES.md), [address inventory](DEPLOYMENT_ADDRESSES.md), [versioned preflight](PRODUCTION_PREFLIGHT.md), [RPC probes](RPC_PREPARATION_QUALIFICATION.md) |
-| Minting, randomness and content hosting | [OpenSea/VRF qualification](MINT_INTEGRATION_QUALIFICATION.md), [artwork bundle/publication](ARTWORK_PUBLICATION.md) |
+| Minting and content hosting | [V12 OpenSea checkout and historical mint2 randomness](MINT_INTEGRATION_QUALIFICATION.md), [artwork bundle/publication](ARTWORK_PUBLICATION.md) |
 | Audit and development | [Security model](SECURITY.md), [seven audit workstreams](SECURITY_AUDIT_PLAN.md), [schema4 frozen review export, with original1/2/3 verification](FROZEN_REVIEW_BUNDLE.md), [development](DEVELOPMENT.md) |
 | Current consolidated findings | [Mechanisms, historical corrections and remaining limits](AUDIT_FINDINGS.md); task status stays in the sole Todo. |
 | Current state and evidence | [Consolidated review](../reports/CURRENT_REVIEW.md), [findings](AUDIT_FINDINGS.md) and [historical retrieval manifest](../evidence/documentation-consolidation-20261127/RETIRED_DOCUMENTS.json) |

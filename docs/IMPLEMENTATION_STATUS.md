@@ -6,6 +6,11 @@ offline three-stage checkout reviewer and a scoped unsealed sale reader.
 Both closed-sale replacement paths have local evidence. Real platform and
 full V12 operating admission remain open.
 
+V12 uses SeaDrop Merkle eligibility and public FCFS. The [standard Studio
+comparison](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review)
+documents the signed-stage price and authority differences. V12 has no
+signed-presale integration.
+
 The earlier Q03 uses the separate `activation-bitmap-20261202` build and
 explicit payload7. Four-word royalty enrollment keeps exact full-width births
 and all financial guards. The original recorded cold blocker and four NEW

@@ -36,7 +36,16 @@ Use a fresh output path with `--output` for a changed candidate. Review source
 changes before accepting a new digest. Never replace historical inventory files.
 A matching inventory gives no runtime, static-analysis or deployment approval.
 
+The V12 baseline covers 62 project sources, 49 concrete objects and 40 callable
+contracts with 948 functions, 40 constructors and 13 receive hooks. It records
+1,047 implemented Solidity definitions, 29 modifiers and 204 Python files
+with 2,297 named definitions. These counts overlap. Use them to reconcile
+the [audit scope](WHOLE_PROJECT_AUDIT_PROMPT.md).
+
 ## Function and implementation scope
+
+The counts below refer to the earlier bitmap V10 inventory. Keep its callable
+surface and test evidence scoped to that release.
 
 - 40 callable objects:968 functions,40 constructors and13 receive hooks.
 - 1,056 implemented project Solidity definitions and29 modifiers from the

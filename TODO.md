@@ -111,7 +111,7 @@ Custody, ownership and reward accounting.
 
 <a id="task-opensea-mint"></a>
 
-- [ ] **[Qualify OpenSea primary mint integration](docs/OPENSEA_MINT.md)** - In progress. Standard Studio cannot publish the selected Merkle sale. The [V12 reviewer](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification) checks original request/response pairs offline. Obtain custom publishing confirmation and genuine unsigned TEAM, ALLOWLIST and PUBLIC captures. Verify the actual sender, gross price, fees, payout and delivery separately. Pool selection is independent.
+- [ ] **[Qualify OpenSea primary mint integration](docs/OPENSEA_MINT.md)** - In progress. First qualify [standard OpenSea Studio](docs/MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review) signed presales and public FCFS for simpler development and operation. Verify exact prices, authority, timing and supply before any Merkle replacement. Current V12 still needs supported custom publishing, [three original unsigned checkouts](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification) and actual settlement evidence.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -124,6 +124,7 @@ Custody, ownership and reward accounting.
   - Offline review-mint checks saved public/Merkle calldata against reviewed source-bound manifest and normalized caller/minter/phase/quantity/time intent only; chain/runtime/authority/simulation/platform/readiness flags remain false. Changed self-source manifests need explicit rebuild/review, never edited hashes.
   - Keep inclusive team, allowlist and public windows strictly disjoint. Match the final public end to NFT mintEnd and preserve the one-hour royalty activation window, original-recipient/phase books and fixed5% ERC2981 request. Preserve the original journals, existing consumers and null public signing. Public transactions and sealing require separate approval.
   - Bind three independent stage IDs and exact UTC windows to one sale manifest. Require the original request price guard, payer, ABI/proof and gross wei including fee. Resolve absent or incompatible platform fields without rewriting captures. Recheck the royalty deadline and configured sale at a fresh confirmed hash.
+  - Prioritize the standard signed TEAM and ALLOWLIST plus public flow. Compare who enforces each rule, owner and signer powers, revocation, exact prices, stage transitions, lifetime limits, reserved supply, support and recovery costs. Preserve the selected V12 Merkle path until an explicit switch decision and separate qualification.
 
   </details>
 
@@ -1275,4 +1276,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `5510e269c7953185338f13e4c61f7459d0d8719cfb8faa8913a45ff029d5370f`.
+Snapshot SHA-256: `c91babf49802ecc37acc821bf33114fb04d87a02d248423c6b3bf961e80a39f6`.

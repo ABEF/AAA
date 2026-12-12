@@ -201,7 +201,7 @@
           "id": "opensea-mint",
           "status": "progress",
           "title": "Qualify OpenSea primary mint integration",
-          "text": "Standard Studio cannot publish the selected Merkle sale. The [V12 reviewer](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification) checks original request/response pairs offline. Obtain custom publishing confirmation and genuine unsigned TEAM, ALLOWLIST and PUBLIC captures. Verify the actual sender, gross price, fees, payout and delivery separately. Pool selection is independent.",
+          "text": "First qualify [standard OpenSea Studio](docs/MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review) signed presales and public FCFS for simpler development and operation. Verify exact prices, authority, timing and supply before any Merkle replacement. Current V12 still needs supported custom publishing, [three original unsigned checkouts](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification) and actual settlement evidence.",
           "href": "docs/OPENSEA_MINT.md",
           "acceptance": [
             "Qualify the selected custom OpenSea path with the current Merkle design; preserve initial20free TEAM/500same-price AL(one per distinct listed address)/480public, unused AL rollover, unused TEAM reservation and lifetime original-recipient public limits. Counts/supply do not reset; standard signed adaptation is not selected.",
@@ -211,7 +211,8 @@
             "Obtain OpenSea confirmation of custom Merkle proof delivery and typed Access publishing. Bind the actual drop and capture one original unsigned payload per verified stage. Record authenticated stage UUID/type/windows, reviewed caller, fee recipient and gross wei, then review the payload offline with the exact source capsule. Preserve buyer ownership, artwork/royalty weight and operating evidence in separately authorized execution qualification.",
             "Offline review-mint checks saved public/Merkle calldata against reviewed source-bound manifest and normalized caller/minter/phase/quantity/time intent only; chain/runtime/authority/simulation/platform/readiness flags remain false. Changed self-source manifests need explicit rebuild/review, never edited hashes.",
             "Keep inclusive team, allowlist and public windows strictly disjoint. Match the final public end to NFT mintEnd and preserve the one-hour royalty activation window, original-recipient/phase books and fixed5% ERC2981 request. Preserve the original journals, existing consumers and null public signing. Public transactions and sealing require separate approval.",
-            "Bind three independent stage IDs and exact UTC windows to one sale manifest. Require the original request price guard, payer, ABI/proof and gross wei including fee. Resolve absent or incompatible platform fields without rewriting captures. Recheck the royalty deadline and configured sale at a fresh confirmed hash."
+            "Bind three independent stage IDs and exact UTC windows to one sale manifest. Require the original request price guard, payer, ABI/proof and gross wei including fee. Resolve absent or incompatible platform fields without rewriting captures. Recheck the royalty deadline and configured sale at a fresh confirmed hash.",
+            "Prioritize the standard signed TEAM and ALLOWLIST plus public flow. Compare who enforces each rule, owner and signer powers, revocation, exact prices, stage transitions, lifetime limits, reserved supply, support and recovery costs. Preserve the selected V12 Merkle path until an explicit switch decision and separate qualification."
           ]
         },
         {

@@ -31,6 +31,10 @@ changes the following scopes without closing their external dependencies.
 - **Q05** has an offline three-stage capture reviewer and a scoped unsealed
   sale observer. Two configured local snapshots matched. Synthetic bodies and local state leave real custom
   publication, checkout, sender, settlement and metadata delivery open.
+  The [standard Studio comparison](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review)
+  is the first evaluation priority. Q05 stays open. Exact payment for a signed ticket and a signer price floor
+  still allow a different price from the approved stage. Verify operator
+  authority, timing and reserved supply before considering any change.
 - **Q06/Q07** require explicit V12 inventory and consumer support. The existing
   keeper admission and health checks still expect ProtocolPolicy1. The scoped
   mint reader cannot replace the full production observer or qualify an older

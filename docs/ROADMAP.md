@@ -250,21 +250,25 @@ Owning Todo: [`security-chain-recovery`](../TODO.md#task-security-chain-recovery
 
 ### P14 — Actual OpenSea primary sale
 
-Confirm actual Robinhood custom-drop onboarding and pinned SeaDrop singleton/helper compatibility before irreversible binding. Establish payer/platform-fee terms: buyer gross0.05ETH, recipient net after platform fee, gas separate.
+**First, qualify the standard OpenSea integration.** Compare Creator Studio's
+signed TEAM and ALLOWLIST stages plus public FCFS with V12 using the
+[compatibility review](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review).
+Measure what code and ongoing work it would remove and what signer, support
+and outage risks it would add. Require an enforcement point for every rule.
+This can proceed while the operator selects the pool.
 
-Verify initial20 free team/500 same-price allowlist(one per listed address)/480 publicFCFS, proofs, variable future counts/windows, lifetime original-recipient limits, unused allowlist rollover and reserved unused team slots.
+Verify 20 free TEAM, 500 paid ALLOWLIST (one per listed address), 480 PUBLIC,
+future counts and windows, lifetime original-recipient limits, unused allowlist
+rollover and reserved team slots. Check exact gross price (initially 0.05 ETH),
+platform fee, net proceeds, gas, payer, rollback and sale-end synchronization
+with the one-hour royalty window. ERC-2981 requests 5% on secondary sales.
 
-Exercise stage/time/payment rollback and mirror the final OpenSea end to the royalty window. ERC2981 requests5% royalties; actual marketplace payment enforcement is external, not a guarantee supplied by ERC721 or ERC2981.
-
-Use the verified V1 singleton identity as the protocol prerequisite. The
-custom Merkle product decision still needs an OpenSea-supported publication and
-checkout path with all three stages. [Platform acceptance](MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
-
-The fixed-artwork review established a standard Studio incompatibility.
-Get OpenSea's custom publishing confirmation and one platform-generated
-unsigned payload per stage using the matching build. This action is
-independent of production pool selection. [Reconcile all six original bodies](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification)
-and independently verify sender, execution and payout. [Checkout evidence](../reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification).
+The current Studio editor rejects V12's Merkle stages. Keep the existing
+implementation until the comparison is complete and a switch is approved.
+For this V12 path, require [custom publication support](MINT_INTEGRATION_QUALIFICATION.md#v12-custom-checkout-evidence-to-request)
+and [three original unsigned request/response pairs](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
+Verify actual sender, execution and payout separately. A verified singleton
+alone leaves [checkout acceptance](../reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification) open.
 
 Owning Todo: [`opensea-mint`](../TODO.md#task-opensea-mint).
 

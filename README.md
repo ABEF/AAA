@@ -20,8 +20,8 @@ source-scoped verification, operating adoption and launch approval.
 | Ownership, mint and metadata | ERC-721 ownership, dormant minting, fixed artwork at mint in the fresh candidate, and confirmed LP evolution. Custom OpenSea checkout still needs qualification. | [Fresh NFT source](profiles/fixed-artwork/src/ZZZNFT.sol), [SeaDrop mint](src/ZZZSeaDropMint.sol), [metadata](src/ZZZNFTMetadata.sol), [mint guide](docs/OPENSEA_MINT.md) |
 | Principal and LP execution | Authenticate ETH/fixed-ZZZ contributions, checkpoint incumbents, deploy actual marginal LP and issue shares. Manage one main and optionally one residual in the same pool. | [Entry](src/ZZZActivationEntry.sol), [Vault](src/ZZZVault.sol), [LiquidityManager](src/ZZZLiquidityManager.sol), [Balancer](src/ZZZLPBalancer.sol), [portfolio profile](docs/POSITION_V7.md) |
 | Funded income | Allocate collected LP receipts, maintain exact-unit NFT claims, reinvest designated compound and buy/burn ZZZ. Keep royalty receipts and entitlements separate. | [FeeController](src/ZZZFeeController.sol), [Rewards](src/ZZZRewards.sol), [Membership](src/ZZZMembership.sol), [Compounder](src/ZZZCompounder.sol), [Buyback](src/ZZZBuyback.sol), [RoyaltyRewards](src/ZZZRoyaltyRewards.sol) |
-| Policy and safeguards | Direct governance permissions, bounded pool/route/source configuration, independent valuation, strategy, confirmation and execution controls. | [Access](src/ZZZAccessController.sol), [Registry](src/ZZZPoolRegistry.sol), [ProtocolPolicy](src/ZZZProtocolPolicy.sol), [PortfolioPolicy](src/ZZZPortfolioPolicy.sol), [Oracle](src/ZZZOracle.sol), [Strategy](src/ZZZStrategy.sol) |
-| Recovery and replacement | Governed same-pair LP movement, parking, residual consolidation, irreversible holder return and compatible pre-exit same-chain replacement. | [Migration](src/ZZZMigration.sol), [budget](src/ZZZMigrationBudget.sol), [canonical coordinator](src/ZZZCanonicalHandoff.sol), [recovery matrix](docs/CHANGE_AND_RECOVERY.md) |
+| Policy and safeguards | Direct governance permissions, bounded pool/route/source configuration, independent valuation, strategy, confirmation and execution controls. | [Access](profiles/fixed-artwork/src/ZZZAccessController.sol), [Registry](src/ZZZPoolRegistry.sol), [ProtocolPolicy](profiles/fixed-artwork/src/ZZZProtocolPolicy.sol), [PortfolioPolicy](src/ZZZPortfolioPolicy.sol), [Oracle](src/ZZZOracle.sol), [Strategy](src/ZZZStrategy.sol) |
+| Recovery and replacement | Governed same-pair LP movement, parking, residual consolidation, irreversible holder return and compatible pre-exit same-chain replacement. | [Migration](src/ZZZMigration.sol), [budget](src/ZZZMigrationBudget.sol), [canonical coordinator](profiles/fixed-artwork/src/ZZZCanonicalHandoff.sol), [recovery matrix](docs/CHANGE_AND_RECOVERY.md) |
 | Backend and operations | Read confirmed state, index history, prepare exact unsigned transactions, and run authorized maintenance with durable recovery. | [Keeper](keeper/monitor.py), [indexer](indexer/monitor.py), [read API](docs/FRONTEND_API.md), [history](docs/EARNINGS_HISTORY.md), [operations](docs/OPERATIONS.md) |
 | Website consumer | Present confirmed holdings, value, rewards and unsigned reviews. Demo and versioned integration environments remain separate; public signing is disabled. | [Website repository](https://github.com/ABEF/AAA-website), [environment map](docs/SITE_ENVIRONMENTS.md), [source10 consumer](docs/SOURCE10_WEBSITE_PROFILE.md) |
 
@@ -82,6 +82,11 @@ The same Merkle eligibility, exact payments and activation-based royalty
 weights apply. [Local construction and recovery](reports/CURRENT_REVIEW.md#v12-launch-and-recovery)
 are separate from [OpenSea checkout qualification](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
 V10, compact V11 and existing operating profiles keep their original identities.
+
+Use the [V12 audit and improvement prompt](docs/WHOLE_PROJECT_AUDIT_PROMPT.md)
+with the [changed V12 functions](profiles/fixed-artwork/FUNCTIONS.md).
+The [standard Studio review](docs/MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review)
+explains where existing OpenSea components can be reused and what still requires confirmation.
 
 Final production-pool selection is deferred. The supplied native ETH/ZZZ pool
 remains an isolated test target, including explicitly synthetic liquidity;

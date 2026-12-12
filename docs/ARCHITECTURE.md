@@ -1,9 +1,9 @@
 # Shared permanent-liquidity architecture
 
-**Undeployed candidate; production NOT APPROVED.** The current source uses native
-ETH accounting7 / LP-allocation1, direct governance V2 and the same-chain canonical V10
-schema. This fresh-deployment ABI/storage change does not upgrade existing Anvil
-contracts or reinterpret their historical profiles. See [profile boundaries](POSITION_V7.md)
+**Undeployed candidate. Production NOT APPROVED.** The selected release uses native
+ETH accounting7 / LP-allocation1, direct governance V2 and [fixed-artwork V12](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+with mint3 and ProtocolPolicy2. Its V10 base plus overlay leaves existing Anvil
+contracts and historical profiles unchanged. See [profile boundaries](POSITION_V7.md)
 and [current feature/evidence boundaries](IMPLEMENTATION_STATUS.md). Earlier
 [pruning review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/architecture-pruning-20261025/REVIEW.md) remains historical.
 
@@ -20,14 +20,14 @@ Aliases and returns reuse their slot; reserved None-state entries have no
 principal or shares and are skipped by maintenance. Admission does not qualify market depth, conversion routes or service operation. See [evolution and trust boundaries](ARCHITECTURE_EVOLUTION.md)
 and its [source-scoped evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/architecture-evolution/VERIFICATION.md). Current selected-pool changes have separate [verification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/hookless-pool/VERIFICATION.md).
 
-Current undeployed candidate:1,000 NFTs; exact600/300/100 random rarities; free TEAM and governed-price AL/public dormant mints(default0.05ETH gross, gas separate); $100 original gross source activation with the captured contribution floor (97% at default 3%) and gas separate; 80/10/5/5 LP allocation; equal activated collective membership; separate 5% marketplace royalties. See the [feature and evidence reference](IMPLEMENTATION_STATUS.md).
+The 1,000 fixed slots include 600 Commun, 300 Rare and 100 Legendary. TEAM mints free. ALLOWLIST and PUBLIC use the governed gross price, initially 0.05 ETH plus separate gas. NFTs start dormant. Activation starts at $100 gross with a 97% deployed floor at the default 3% limit. Actual LP fees use 80/10/5/5, including equal activated collective membership. ERC-2981 requests 5% separately. See the [feature and evidence reference](IMPLEMENTATION_STATUS.md).
 
 Paused governance [same-main consolidation](OPERATOR_MANUAL.md#same-main-residual-consolidation)
 closes only the residual, reinvests attributed idle and applies modeOFF without
 changing main ID/ticks/shares/centre/rebalance clock. New residual-reinvest1
 participants and inventory17 require matching runtime review; old14 stays explicit.
 
-The internal [exact-unit LP engine](EXACT_LP_ALLOCATION.md) is connected to Rewards, post-write Vault/Membership hooks, whole claims/conversion and canonicalV10. Its immutable constructor-created [RewardsCanonical](../src/ZZZRewardsCanonical.sol) handles typed capture/import/backing outside the near-limit parent. No generic executor, arbitrary recipient or delegatecall is added. Earlier6/V8 runtimes and journals retain their original interpretation.
+The [exact-unit LP engine](EXACT_LP_ALLOCATION.md) connects Rewards, Vault/Membership updates, claims and conversion. Fixed-artwork V12 uses the [V10 base RewardsCanonical](https://github.com/ABEF/AAA/blob/7b55c8900f657e29416c887f8223673b128081e9/src/ZZZRewardsCanonical.sol) for full-row typed capture, import and backing. Compact V11 has a different codec. Use the [V12 assembly procedure](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
 
 ## Shared implementation boundaries
 
@@ -85,7 +85,7 @@ explicit; wire phase values and financial ordering are unchanged. See the
 
 ## Identity and custody
 
-Only the canonical chain issues NFTs. On fresh Mint2, pinned SeaDrop validates the free-team or paid AL/public transaction, then calls the NFT with zero ETH. The NFT records canonical hashed IDs, requests one original two-word verifiable result per NFT and safely mints dormant ERC-721s with no LP or rewards. SeaDrop then pays the actual platform fee and creator net; any mint/payment/request failure rolls the transaction back atomically. Actual OpenSea custom-drop onboarding and fee/payer/provider operation remain unqualified. The NFT enforces the 1,000 cap and excludes royalty/mint-receiver collisions. Before canonical sealing, the randomness configuration must exist; actual provider availability remains a deployment gate.
+Only the canonical chain issues NFTs. Pinned SeaDrop validates TEAM, ALLOWLIST or PUBLIC terms and calls the NFT with zero ETH. The NFT records the hashed ID, ordinal and original recipient. After the receiver callback it rechecks the mint pause and sale end, fixes the slot's traits and emits metadata updates. The NFT starts dormant. SeaDrop settles platform fees and creator proceeds. A failed mint or payment rolls back the transaction. [OpenSea onboarding and checkout](MINT_INTEGRATION_QUALIFICATION.md#v12-custom-checkout-evidence-to-request) remain open.
 
 Each approved pool has one bucket, one physical main LP NFT and at most one
 associated residual in the same pool. Many collection NFTs share this bounded
@@ -141,9 +141,9 @@ review/admission first;ERC20 capacity starts16 and can be increased up to64 plus
 need no price feed; optional USD reporting and LP reward conversion are separate.
 See [current settlement](ROYALTY_SETTLEMENT.md).
 
-VRF callbacks only store request-bound words. Permissionless reveal follows mint order, drawing without replacement to exact 600/300/100 quotas. A separate word draws a fixed artwork entry without replacement within that rarity. Eight base colors form 58 palettes, combined with four patterns: Flowing arcs, Segmented panels, Orbital rings and Twin circuit routes. Rarity, palette and pattern remain immutable; palette/pattern do not affect rewards, while rarity sets only the separate royalty weight. The 1,000-entry inventory has 200 monochrome, 500 bicolor and 300 tricolor slots, each with the 60/30/10 rarity mix; identical palette/pattern/rarity finishes occur at most four times and all 100 Legendary looks are unique. Missing earlier fulfillment blocks later reveal; no reroll/cancellation bypass exists. [NFT details](NFT_METADATA.md).
+In V12 the public mint order determines each slot. Upcoming traits are predictable and a partial sale need not match full-supply rarity proportions. Eight base colors form 58 palettes, combined with four patterns: Flowing arcs, Segmented panels, Orbital rings and Twin circuit routes. Rarity, palette and pattern remain immutable; palette/pattern do not affect rewards, while rarity sets only the separate royalty weight. The 1,000-entry inventory has 200 monochrome, 500 bicolor and 300 tricolor slots, each with the 60/30/10 rarity mix; identical palette/pattern/rarity finishes occur at most four times and all 100 Legendary looks are unique. A failed mint consumes no ordinal. V12 has no delayed reveal or reroll. [NFT details](NFT_METADATA.md).
 
-The renderer selects among 2,784 supported palette/pattern/rarity/evolution SVG states, separate from the NFT supply. It values current local LP amounts, attributed idle and compound budgets using approved oracles, multiplied by shares/supply. Enhanced starts at $1,000 and Singularity at $10,000; market losses can downgrade artwork. Parked custody or stale dependencies report unavailable, with labelled fallback art. Terminal Exited status has verified zero LP and explicit `LP exited` metadata, while royalty eligibility survives. Metadata never gates claims/migration. Reveal/contributions emit ERC-4906 notifications. Permissionless per-token and bounded ordinal-range calls notify actual hashed IDs without price reads. An optional confirmed-block watcher uses the existing keeper's serial budgeted transaction path; permanent content publication, staged watcher operation and marketplace cache integration remain production work.
+The renderer selects among 2,784 supported palette/pattern/rarity/evolution SVG states, separate from the NFT supply. It values current local LP amounts, attributed idle and compound budgets using approved oracles, multiplied by shares/supply. Enhanced starts at $1,000 and Singularity at $10,000; market losses can downgrade artwork. Parked custody or stale dependencies report unavailable, with labelled fallback art. Terminal Exited status has verified zero LP and explicit `LP exited` metadata, while royalty eligibility survives. Metadata never gates claims/migration. Mint and contributions emit ERC-4906 notifications. Permissionless per-token and bounded ordinal-range calls notify actual hashed IDs without price reads. An optional confirmed-block watcher uses the existing keeper's serial budgeted transaction path; permanent content publication, staged watcher operation and marketplace cache integration remain production work.
 
 ## Maintenance and migration
 
@@ -178,7 +178,7 @@ read current owners and retain failed liabilities for owner fallback.
 
 Exited5 is distinct from Dormant3. Attached LP value becomes known zero, while
 principal return is a separate ledger, never fee income. Unpause cannot reopen
-LP or canonical replacement; current V10 handoff is allowed only before exit. Normal
+LP or canonical replacement; current V12 handoff is allowed only before exit. Normal
 same-pair pool moves/parking remain before exit. Production Registry no longer
 admits ERC20-only LP pairs; other assets remain possible conversion venues or
 royalty currencies, not principal pool currencies.
@@ -220,14 +220,14 @@ on seal. Governance approval cannot prove replacement code or dependencies safe;
 immediate governance remains an accepted trust boundary. No arbitrary custody
 recipient is available in the current source.
 
-The [same-chain canonical handoff](CANONICAL_HANDOFF.md) freezes ownership and accounting, imports exact state and classified backing, and atomically retires the source/activates one replacement. It supports exact abort restoration before retirement and late funding afterward. Current schema is `ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10`; older schemas are rejected. Exact group records are 12 words / 384 bytes, with malformed/trailing layouts rejected. Funds transfer before zero-value acknowledgment, with separate Vault, Fees, Rewards and royalty backing. It requires revealed mints, parked local custody, complete classified accounting and `lpExitStarted == false`. It remains
+The [same-chain canonical handoff](CANONICAL_HANDOFF.md) freezes ownership and accounting, imports exact state and classified backing, and atomically retires the source/activates one replacement. It supports exact abort restoration before retirement and late funding afterward. Current schema is `ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_FIXED_ART_V12`; older schemas are rejected. Exact group records are 12 words / 384 bytes, with malformed/trailing layouts rejected. Funds transfer before zero-value acknowledgment, with separate Vault, Fees, Rewards and royalty backing. Require matching artwork and peers, a closed sale, synchronized royalty opening after the one-hour window, parked custody, complete classified accounting and `lpExitStarted == false`. It remains
 permanently blocked after collective LP exit begins. No integrated future-chain transport or post-halt recovery is provided. Missing immutable capabilities require a separately reviewed replacement while the source works, not a configuration edit.
 
 Production LP admission supports initialized static hookless native ETH/fixedZZZ fee tiers on pinned Robinhood dependencies. Generic ERC20-only LP admission is removed; separate conversion venues retain their own explicit checks. The existing integration target has a static 1.002% LP fee and a dated approximately 1.101% combined swap fee; final production-pool selection is deferred; only actual earned LP fees are PoPL revenue. Actual ETH identity is preserved. Other native pairs, dynamic native fees, hooks and pairs without fixed ZZZ are rejected.
 
 Use the [feature/evidence reference](IMPLEMENTATION_STATUS.md) for completed checks
 and their exact source scopes, and the [callable reference](CONTRACT_FUNCTIONS.md)
-for the current public surface. Historical test counts, bytecode sizes and old
+with [V12 changes](../profiles/fixed-artwork/FUNCTIONS.md) for the public surface. Historical test counts, bytecode sizes and old
 profiles are evidence for their recorded revision, not release approval.
 
 [Native custody](NATIVE_ETH_ARCHITECTURE.md) uses WETH only for reviewed operations
@@ -236,13 +236,13 @@ predates current accounting7 and retains that source scope. Atomic ETH/WETH
 conversion and old-schema import are unsupported. Actual route/provider/inventory
 qualification remains open. ZZZ conversion at the default 1% needs a cheaper
 qualified route; the recorded integration target does not qualify at reference prices. Actual
-independent feeds, proof-verifying VRF, authority wallets, OpenSea primary mint,
+independent feeds, fixed artwork verification, authority wallets, OpenSea primary mint,
 native wallet/service operation, maximal gas/strategy economics, recovery
 rehearsals and independent audit/remediation remain open. Production NOT APPROVED.
 
 ## Exact royalty source boundary
 
-Royalty4/reporting5/schema17/canonicalV10 uses internal whole-unit allocation.
+Royalty4/reporting5/schema17/canonicalV12 uses internal whole-unit allocation.
 The allocator adds no deployed helper; Factory storage2 adds exactly two inert
 code-data children outside the20 callable-helper roles. RoyaltyFactory stores only fixed
 compiled creation bytes, authenticates them with immutable royaltyCodeHash,
@@ -261,9 +261,9 @@ the callable and operator references retain exact inputs, outputs and permission
 
 | Component | Current job | Remaining qualification |
 | --- | --- | --- |
-| [AccessController](../src/ZZZAccessController.sol) | Direct governance2, keeper/guardian permissions,16 sealed module bindings, two-step wallet handover and irreversible `lpExitStarted`. | Actual authorities, recovery, configuration/code trust and operating acceptance. |
-| [ProtocolPolicy](../src/ZZZProtocolPolicy.sol) | Fixed bound noncustodial policy helper for scoped future terms/gas/metadata/drainedVRF controls. | Independent economic/authority/provider/gas review; runtime/config pins and rehearsal. |
-| [Vault](../src/ZZZVault.sol) | Records hashed dormant identities for the authenticated zero-ETH NFT mint callback; direct paid mint cannot bypass a bound Mint2 helper. Governed minima(default$100/$5), shared LP/per-NFT shares and exact principal settlement to fixed Migration remain. New principal work ends permanently at exit. | Actual venue behavior, accounting/callback composition, maximal gas and independent review. |
+| [AccessController](../profiles/fixed-artwork/src/ZZZAccessController.sol) | Direct governance2, keeper/guardian permissions,16 sealed module bindings, two-step wallet handover and irreversible `lpExitStarted`. | Actual authorities, recovery, configuration/code trust and operating acceptance. |
+| [ProtocolPolicy](../profiles/fixed-artwork/src/ZZZProtocolPolicy.sol) | Fixed bound noncustodial policy helper for scoped future terms, gas and metadata controls. | Independent economic/authority/provider/gas review; runtime/config pins and rehearsal. |
+| [Vault](../src/ZZZVault.sol) | Records hashed dormant identities for the authenticated zero-ETH NFT mint callback; direct paid mint cannot bypass the bound SeaDrop helper. Governed minima(default$100/$5), shared LP/per-NFT shares and exact principal settlement to fixed Migration remain. New principal work ends permanently at exit. | Actual venue behavior, accounting/callback composition, maximal gas and independent review. |
 | [ActivationAssets](../src/ZZZActivationAssets.sol) | One pre-seal fixed ZZZ plus native ETH, source-policy review and dependency-independent disabling. | Actual token/proxy/runtime/decimals and independent feed evidence. |
 | [PoolRegistry](../src/ZZZPoolRegistry.sol) | One contribution pool, pinned static hookless native ETH/fixedZZZ LP admission and supported fee-tier replacements. Generic ERC20 LP admission is removed. After terminal Ready, validated deposits-disabled venues may be restored/admitted for buyback reserves; principal stays closed. | Actual initialized pools, venue bindings, execution depth and deposit/operation controls. |
 | [ActivationEntry](../src/ZZZActivationEntry.sol) | Direct Entry3: current owner, exact pair input/fixed Vault call, captured USD/caller loss maximum, exact approvals and callback-safe context; no preliminary conversion child/routes. | Actual input/balancing funding, matching fresh browser/API profile and target-chain execution. |
@@ -305,17 +305,17 @@ USD-loss promise. Source currency stays source currency until actually converted
 
 | Component | Current job | Remaining qualification |
 | --- | --- | --- |
-| [NFT](../src/ZZZNFT.sol) | ERC721/2981/4906,1,000 cap, authenticated dormant SeaDrop issuance, one original two-word VRF request per NFT, exact quota/inventory draw and immutable revealed traits/transferable ownership. | Actual VRF, custom OpenSea onboarding and operating acceptance. |
+| [NFT](../profiles/fixed-artwork/src/ZZZNFT.sol) | ERC-721/2981/4906, 1,000 cap, authenticated dormant mint, immutable ordinal artwork and transferable ownership. | Content availability, predictable ordering, OpenSea qualification and operating acceptance. |
 | [SeaDropMint](../src/ZZZSeaDropMint.sol) | Pre-seal-bound fixed NFT/SeaDrop policy, reviewed phase quotas and exact original-recipient lifetime books. TEAM is free; AL/public use the governed gross price(default0.05ETH). SeaDrop pays actual fee/creator net atomically; the helper holds neither proceeds nor LP. | Actual proofs, windows, wallet/batch limits, platform fee/payers, source-matching runtime/configuration and operation. |
 | [NFTMetadata](../src/ZZZNFTMetadata.sol) | Predeploy with the same controller and pass to the three-argument NFT constructor. Current LP NAV selects four visual stages; unavailable data stays explicit. Exited LP has verifiedzero and terminal `LP exited` stage4 using existing artwork. | Permanent hosting, feed/cache refresh and current-profile display. |
-| [Factories](../src/ZZZRoyaltyFactory.sol),[Assets factory](../src/ZZZActivationAssetsFactory.sol) | Fixed typed helper creation and parent/controller bindings; RoyaltyFactory storage2 reconstructs unchanged ledger code from2 immutable inert data children. | Schema17/mint2/reinvest1 release inventory, actual returned code/runtime/initcode and target gas. |
+| [Factories](../src/ZZZRoyaltyFactory.sol),[Assets factory](../src/ZZZActivationAssetsFactory.sol) | Fixed typed helper creation and parent/controller bindings; RoyaltyFactory storage2 reconstructs unchanged ledger code from2 immutable inert data children. | Schema17/mint3/reinvest1 release inventory, actual returned code/runtime/initcode and target gas. |
 | [Migration](../src/ZZZMigration.sol),[parking validation](../src/ZZZCustodyValidation.sol) | Before exit, same-pair moves/reversible parking and separate paused-governance [manual emergency redeployment](EMERGENCY_REBALANCE.md). Terminal exit allocates actual ETH/ZZZ by shares with bounded current-owner payouts/fallback. | Economic bypass trusts governance and can lose almost all principal. Maximal gas, services/UI, operation and independent review remain open; no custodian/bridge/return ingress. |
-| [CanonicalHandoff](../src/ZZZCanonicalHandoff.sol) | Six-domain same-chain capture/import/backing, funded abort and atomic source retirement/replacement activation, only before LP exit. | Exact V10 compatible peers, original-recipient/phase import, escrow cutover, funding/interruption/gas and independent review. |
-| [NFTCanonical](../src/ZZZNFTCanonical.sol),[VaultCanonical](../src/ZZZVaultCanonical.sol),[FeesCanonical](../src/ZZZFeesCanonical.sol),[RewardsCanonical](../src/ZZZRewardsCanonical.sol) | Sealed typed codecs for ownership, shares, exact LP pending/phase/direct books and classified backing. The principal V6-format group rows and exact LP V9-format rows are retained within V10; NFT rows additionally preserve original mint recipients/phases independently of current owners. | Actual source/successor manifest and complete operated rehearsal. |
+| [CanonicalHandoff](../profiles/fixed-artwork/src/ZZZCanonicalHandoff.sol) | Six-domain same-chain capture/import/backing, funded abort and atomic source retirement/replacement activation, only before LP exit. | Exact V12 compatible peers, original-recipient/phase import, escrow cutover, funding/interruption/gas and independent review. |
+| [NFTCanonical](../profiles/fixed-artwork/src/ZZZNFTCanonical.sol),[VaultCanonical](../profiles/fixed-artwork/src/ZZZVaultCanonical.sol),[FeesCanonical](../src/ZZZFeesCanonical.sol),[RewardsCanonical](https://github.com/ABEF/AAA/blob/7b55c8900f657e29416c887f8223673b128081e9/src/ZZZRewardsCanonical.sol) | Sealed typed codecs for ownership, shares, exact LP pending/phase/direct books and classified backing. The principal V6-format group rows and exact LP V9-format rows are retained within V12; NFT rows additionally preserve original mint recipients/phases independently of current owners. | Actual source/successor manifest and complete operated rehearsal. |
 
 Rarity affects royalties only; color/pattern affect neither ledger. Exited NFTs
 retain transfers, earned rewards and future royalty rights; unpaid principal
-follows current ownership until permanently marked paid. Current V10 canonical
+follows current ownership until permanently marked paid. Current V12 canonical
 replacement cannot run after exit starts because its importer does not carry
 terminal payout accounting. No integrated bridge, remote ledger or post-halt
 recovery is provided. [Exit details](HOLDER_COLLECTIVE_EXIT.md).
@@ -337,13 +337,13 @@ authenticated accounting7 lineage: one exact epoch cursor plus raw later events,
 with the full rolling day retained. A separate offline importer can extend a
 reviewed compatible exact2/shorter3 prefix into a matching graph without changing
 the semantic readers/builder. The separate [history recovery tool](HISTORY_RECOVERY.md) snapshots all retained raw rows and exact checkpoint/review bytes, verifies integrity and restores new files only. Other readers remain raw; actual archive retention and maximum-workload/host operation remain open.
-Fresh V10 backend reads/owned claims explicitly select mint_integration_version2
+Earlier V10 backend reads/owned claims explicitly select mint_integration_version2
 on accounting7 with fixed SeaDrop/helper pins. Omitted/default1 stays V9;
 source9 website configuration, served accounting3 poplint and old local
 deployments are not relabelled or upgraded. Public deployment stays
 null, browser signing Anvil-only, popldemo unchanged.
 
-Actual feeds/routes/VRF/authorities, OpenSea, artwork hosting, accounting7 wallet/
+Actual feeds/routes/authorities, OpenSea, artwork hosting, V12 wallet/
 service acceptance, target gas/strategy/operations and independent audit remain
 open. Earlier [reports](../reports/CURRENT_REVIEW.md#evidence-and-history) do not verify later source changes.
-Maintain the [callable reference](CONTRACT_FUNCTIONS.md) for ABI/permission changes.
+Read the [V12 function changes](../profiles/fixed-artwork/FUNCTIONS.md) alongside the [base callable reference](CONTRACT_FUNCTIONS.md).

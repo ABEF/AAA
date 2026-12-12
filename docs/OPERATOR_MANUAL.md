@@ -4858,6 +4858,23 @@ Keep the Merkle team/allowlist proofs and public checkout. Obtain actual
 OpenSea custom publication and unsigned checkout confirmation for those
 stages. Follow the fee, payer and expiry checks in the sale procedure below.
 
+#### Check whether standard Studio fits
+
+First evaluate signed TEAM and ALLOWLIST followed by public FCFS. Use the
+[compatibility checks](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review).
+Record the chain, drop, build, stage type, UTC seconds, payer, minter,
+quantity, gross wei, fee basis points and recipient. Identify who enforces
+each term. Check each transition at the exact second and one second before
+and after. With the initial quotas, 13 TEAM and 400 ALLOWLIST mints leave
+580 public slots and 7 reserved team slots.
+
+For existing V12, stop if Studio requests a signer, owner transfer,
+`multiConfigure` or a signed presale. Keep the unsigned response private and
+record the mismatch. A signed ticket can still differ from the governed
+price. Do not authorize a signer, change Access or edit calldata. Resume
+the Merkle review below with compatible evidence. This review requires
+no transaction, restart or rollback.
+
 #### Resume unsigned OpenSea checkout qualification
 
 Start from the [published fixed-artwork build](https://github.com/ABEF/AAA/tree/cd3978263dd84f5caccbc5187632eb4dc61edff2/profiles/fixed-artwork).

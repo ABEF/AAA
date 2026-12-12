@@ -15,6 +15,11 @@ and an on-chain contract owner. Ask OpenSea to confirm a supported custom
 path and supply unsigned examples for TEAM, ALLOWLIST and PUBLIC. Production
 pool selection is independent. [Operator procedure](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
 
+**First evaluate standard OpenSea Studio** with two signed presales and public
+FCFS. Compare its maintenance and operational costs with custom eligibility
+and verify [every sale rule](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review).
+Until a replacement is approved, keep the Merkle configuration below.
+
 For the fixed-artwork capsule, use these unsigned proof commands from the
 repository root. Use the emitted source profile in the request and a fresh
 output path.

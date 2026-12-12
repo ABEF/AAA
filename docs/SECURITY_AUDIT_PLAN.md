@@ -6,7 +6,10 @@ retains its source/ABI/storage/static findings; the [26 November keeper audit](h
 adds separately scoped source and operating evidence. None is independent production approval.
 
 
-Current fresh source: **accounting7 / custody5 / portfolio2 / canonical mint2/V10**.
+Use the [V12 audit prompt](WHOLE_PROJECT_AUDIT_PROMPT.md) for the selected
+[fixed-artwork candidate](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+with accounting7, custody5, portfolio2, mint3, ProtocolPolicy2 and canonical V12.
+Rebuild its V10 base plus overlay. Scope mint2 randomness checks to legacy builds.
 [Collective holder return](HOLDER_COLLECTIVE_EXIT.md) replaces external principal
 and royalty custody exits. Governance permanently ends LP and pays actual
 ETH+ZZZ by shares; NFTs retain transfers, future royalties and earned rewards.
@@ -56,7 +59,7 @@ market/feed/ordering; local fixture passes are not an independent audit.
 | Gate | Required decision or evidence |
 | --- | --- |
 | Before sealing | Approve immutable economics, authorities, dependency/recovery design and canonical-chain-loss policy. Resolve any requirement needing code changes before fixing bindings. |
-| Before launch or real funds | Independent review and remediation of frozen source/configuration; all three testing layers; qualified tokens, routes, feeds, VRF and operating rehearsals. Creator-payment intake is removed; selected hookless LP fees come from actual venue collections. Token-issuer powers still require review. |
+| Before launch or real funds | Independent review and remediation of frozen source/configuration; all three testing layers; qualified tokens, routes, feeds, OpenSea checkout, fixed artwork and operating rehearsals. Creator-payment intake is removed; selected hookless LP fees come from actual venue collections. Token-issuer powers still require review. |
 | Before collective holder return | Review irreversible governance initiation, actual ETH/ZZZ backing/minima, per-NFT shares and bounded current-owner payouts. Rehearse failed receivers, transfer/claim ordering and owner fallback while preserving earned rewards and future royalties. No external custody recipient or bridge is available. |
 | Only if future protocol-managed remote operation is proposed | A separately reviewed implementation would need destination obligations, authenticated finality/channel closure, backing and transport qualification. No integrated proof intake or remote ledger remains. This is outside the current holder-return release. |
 
@@ -250,7 +253,7 @@ PoPL revenue. Pons creator inboxes and remote fee intake are removed from curren
 contracts; historical readers/evidence do not re-enable them.
 
 - Review selected static hookless v4 dependencies, token-issuer and optional conversion-wrapper upgrade/admin powers, transfer taxes, rebases,
-  blacklist/freeze behavior, oracles, VRF proof verification and provider outages.
+  blacklist/freeze behavior, oracles, content availability and provider outages.
   Code hashes alone do not describe mutable proxy/storage behavior.
 - Reconcile actual receipts per asset; test prefund quarantine, duplicate/delayed
   funding, partial/no-op burns, failed swaps and rollback with healthy claims intact.
@@ -260,7 +263,11 @@ contracts; historical readers/evidence do not re-enable them.
   organic trading volume, and exclude past harvested income from newcomers. Separately review ZZZ
   issuer upgrade, freeze, blacklist and migration powers; removing creator-payment
   integration does not remove those dependency risks.
-- Qualify live VRF fulfillment and blocked ordered reveal. An admitted broken
+- Verify ordinal order, partial-sale rarity mix, receiver callbacks, predictable
+  next slots, batch rollback and original-recipient limits after transfer.
+  Compare [standard Studio](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review)
+  with the authorized Merkle flow. Verify exact gross prices and reserved slots.
+- An admitted broken
   optional royalty asset defers only new eligibility for that currency; verify old-cohort receipts, successful activation and recovery. Exact unreadable backing can still block canonical handoff.
 
 ## 6. Protocol availability and long-term recoverability
@@ -283,8 +290,8 @@ expand that admission. A future compatible destination needs dependency review.
   Unsupported cross-chain canonical activation must continue to fail closed;
   do not imply sealed code can acquire that design from a configuration change.
 - Audit successor admissibility, authentic owners,
-  immutable traits, eligibility/shares, per-asset liabilities/exact raw phases, pending
-  VRF and in-flight/late receipts. Prove single active ownership/claim rights,
+  immutable traits, eligibility/shares, per-asset liabilities/exact raw phases, fixed
+  artwork order, closed sale, royalty opening and in-flight/late receipts. Prove single active ownership/claim rights,
   a terminal source commit and no timeout resurrection. No principal execution
   budget, including a governance-raised cap, may haircut funded reward
   liabilities. Separately assess lost governance
@@ -358,7 +365,7 @@ token balances and allowances, other-bucket/donation isolation, current and
 historical compound, entry marginal NAV, local fee dust/late venue receipts, composition
 epochs and successor import. Authenticate complete records and exact classified
 backing; native receiver protection must not be counted twice. Whole-collection
-capture rejects lpExitStarted permanently; canonical V10 does not import the
+capture rejects lpExitStarted permanently; canonical V12 does not import the
 terminal principal payout ledger. Repeated successor and
 funded-abort paths need version-compatible source/destination code and actual
 dependency qualification.

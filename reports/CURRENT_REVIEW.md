@@ -9,6 +9,19 @@ output from [the fixed build](#fixed-artwork-at-mint-candidate). Root V11,
 earlier VRF approvals/refusals and bitmap test results stay scoped to those
 sources. No contract, holder right, loss ceiling or service was changed.
 
+### Standard checkout follow-up
+
+The [12 December comparison](../docs/MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review)
+checks Studio's documented stages against the pinned SeaDrop implementation.
+Its exact ticket payment check leaves discretion above the signer's minimum.
+Pursue standard signed presales and public FCFS first to assess potential
+development and operational savings. Verify equivalent safeguards before any
+replacement decision. V12 still excludes signed presets. Keep Q05 open for Merkle publication,
+three original unsigned checkouts and settlement verification. This document
+review adds no live platform response, execution result or release approval.
+Use the [full audit prompt](../docs/WHOLE_PROJECT_AUDIT_PROMPT.md) to trace
+this and the remaining cross-profile risks before adoption.
+
 ### What changed and what was checked
 
 - **Sale feasibility.** The [standard Studio limitation](#fixed-artwork-opensea-checkout-qualification)
