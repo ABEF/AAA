@@ -91,6 +91,214 @@ class V12Observation(unittest.TestCase):
     def run_read(self, rpc, plan=None):
         return readback['observe'](plan or self.plan, self.manifest, self.source, rpc)
 
+    def operating_plan(self):
+        contracts = deepcopy(self.plan['contracts'])
+        for i, role in enumerate(readback['LP_ROLES'], 20):
+            target = D.NATIVE['zzz'] if role == 'zzz' else addr(i)
+            contracts[role] = dict(address=target, runtime_keccak256=digest(role.encode()))
+        return dict(self.plan, schema=2, contracts=contracts, lp_rewards=dict(
+            keeper=addr(202), converter_enabled=False, conversion_loss_bps='100', zzz_decimals='18'),
+            policy2=dict(
+            configuration_hash='0x'+'88'*32, configuration_revision='4', royalty_balance_gas='51000',
+            entry=dict(minimum_activation_usd_18=str(105*10**18), minimum_growth_usd_18=str(5*10**18),
+                       maximum_idle_bps='600', revision='2'),
+            maintenance=dict(maximum_idle_bps='500', revision='1'),
+            gas=dict(payout_gas='180000', source_call_gas='500000', royalty_sync_gas='1000000', revision='2'),
+            metadata=dict(enhanced_usd_18=str(1100*10**18), singularity_usd_18=str(10000*10**18), revision='2')))
+
+    def operating_rpc(self):
+        # Build the additional responses without calling the new expectations.
+        rpc = Snapshot(self.plan, self.manifest)
+        target = rpc.by_role['protocol_policy']
+        address_word = int(target, 16).to_bytes(32, 'big')
+        for domain, values in (
+            ('entry', (105*10**18, 5*10**18, 600, 2)), ('maintenance', (500, 1)),
+            ('gas', (180000, 500000, 1000000, 2)), ('metadata', (1100*10**18, 10000*10**18, 2)),
+        ):
+            raw = b''.join(v.to_bytes(32, 'big') for v in values)
+            rpc.rows[target, calldata(domain+'Policy()')] = '0x'+raw.hex()
+            rpc.rows[target, calldata(domain+'Fingerprint()')] = digest(address_word + raw)
+        for sig, value in (('payoutGas()', 180000), ('sourceCallGas()', 500000), ('royaltySyncGas()', 1000000),
+                           ('royaltyBalanceGas()', 51000), ('configurationRevision()', 4)):
+            rpc.rows[target, calldata(sig)] = '0x'+value.to_bytes(32, 'big').hex()
+        rpc.rows[target, calldata('configurationHash()')] = '0x'+'88'*32
+        # Use the actual public getter signatures and raw ABI words independently
+        # of the observer's LP call builder and its module identifier map.
+        plan = self.operating_plan()
+        a = rpc.by_role
+        for role in readback['LP_ROLES']:
+            a[role] = plan['contracts'][role]['address']
+            rpc.code[a[role]] = '0x'+role.encode().hex()
+
+        def getter(role, signature, result, *args):
+            raw = keccak256(signature.encode())[:4] + b''.join(v.to_bytes(32, 'big') for v in args)
+            value = int(result,16) if isinstance(result,str) else result
+            rpc.rows[a[role], '0x'+raw.hex()] = '0x'+value.to_bytes(32,'big').hex()
+        getter('access','keepers(address)',1,202)
+        getter('access','keeperAuthorized(address)',0,202)
+        getter('access','canConfigure(address)',0,101)
+        for role, name in (('pools','ZZZPoolRegistry'), ('rewards','ZZZRewards'),
+                           ('buyback','ZZZBuyback'), ('migration','ZZZMigration')):
+            module = int(digest(name.encode()),16)
+            getter('access','module(bytes32)',a[role],module)
+            getter('access','moduleAuthorized(bytes32,address)',0,module,int(a[role],16))
+        for role in ('pools','rewards','buyback','migration','activation_assets_factory',
+                     'activation_assets','lp_converter','rewards_canonical'):
+            getter(role,'access()',a['access'])
+        getter('access','activationAssetsFactory()',a['activation_assets_factory'])
+        getter('activation_assets_factory','assetsOf(address)',a['activation_assets'],int(a['pools'],16))
+        getter('pools','activationAssets()',a['activation_assets'])
+        getter('activation_assets','registry()',a['pools'])
+        getter('activation_assets','zzz()',a['zzz'])
+        getter('buyback','zzz()',a['zzz'])
+        getter('migration','currentZZZ()',a['zzz'])
+        getter('migration','zzzCodeHash()',digest(b'zzz'))
+        getter('zzz','decimals()',18)
+        getter('rewards','LP_ALLOCATION_VERSION()',1)
+        getter('rewards','MAX_ASSETS()',2)
+        getter('rewards','canonicalModule()',a['rewards_canonical'])
+        getter('canonical','moduleAt(uint8)',a['rewards_canonical'],3)
+        getter('rewards_canonical','rewards()',a['rewards'])
+        getter('rewards','assetCount()',2)
+        getter('rewards','assets(uint256)',0,0)
+        getter('rewards','assets(uint256)',a['zzz'],1)
+        getter('rewards','isAsset(address)',1,0)
+        getter('rewards','isAsset(address)',1,int(a['zzz'],16))
+        getter('rewards','converter()',a['lp_converter'])
+        getter('lp_converter','ledger()',a['rewards'])
+        getter('lp_converter','wrapper()',0)
+        getter('lp_converter','v4Executor()',a['lp_v4_executor'])
+        getter('lp_v4_executor','parent()',a['lp_converter'])
+        getter('lp_converter','enabled()',0)
+        getter('lp_converter','conversionLossBps()',100)
+        getter('zzz','allowance(address,address)',0,int(a['rewards'],16),int(a['lp_converter'],16))
+        return rpc
+
+    def test_policy2_snapshot_matches_at_one_anchor_without_live_admission(self):
+        rpc = self.operating_rpc()
+        result = readback['observe'](self.operating_plan(), self.manifest, self.source, rpc, with_policy=True)
+        self.assertEqual(result['schema'], 2)
+        self.assertEqual(result['protocol_policy_version'], 2)
+        self.assertEqual(result['scope'], 'unsealed_v12_configured_sale_policy_and_lp_bindings_only')
+        self.assertTrue(result['policy_snapshot_matched'])
+        self.assertTrue(result['lp_reward_bindings_matched'])
+        self.assertEqual(result['runtime_count'], 19)
+        self.assertEqual(result['configuration_revision'], '4')
+        self.assertEqual(result['getter_count'], len(rpc.rows))
+        self.assertFalse(any(result[k] for k in ('full_inventory_verified', 'production_approved',
+                                                 'configuration_history_verified', 'sealing_authorized',
+                                                 'lp_conversion_routes_verified', 'keeper_service_approved',
+                                                 'ready_for_submission', 'opensea_accepted')))
+
+    def test_policy2_template_and_downgrade_refusal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'new.json'
+            self.assertEqual(readback['main'](['--template','--with-policy','--output',str(path)]), 0)
+            skeleton = drop.decode(path.read_bytes())
+            self.assertEqual(skeleton['schema'], 2)
+            self.assertEqual(skeleton['lp_rewards'], dict.fromkeys(self.operating_plan()['lp_rewards']))
+            self.assertEqual(set(skeleton['contracts']),set(self.operating_plan()['contracts']))
+            expected = self.operating_plan()['policy2']
+            self.assertEqual(skeleton['policy2'], {k:dict.fromkeys(v) if isinstance(v,dict) else None
+                                                   for k,v in expected.items()})
+        for plan, flag in ((self.plan, True), (self.operating_plan(), False),
+                           (dict(self.operating_plan(), schema=1), True)):
+            with self.assertRaises(ValueError):
+                readback['observe'](plan, self.manifest, self.source, None, with_policy=flag)
+
+    def test_policy2_refuses_wrong_revision_or_unreviewed_terms(self):
+        for domain, key, value in (
+            ('entry','maximum_idle_bps','4001'), ('entry','minimum_activation_usd_18',str(1<<128)),
+            ('entry','minimum_growth_usd_18',str(106*10**18)), ('entry','revision',True),
+            ('gas','payout_gas','99999'), ('gas','revision','1'),
+            ('maintenance','revision','0'), ('metadata','enhanced_usd_18',str(10000*10**18)),
+            (None,'configuration_revision','3'), (None,'royalty_balance_gas','1000001'),
+            (None,'configuration_hash','0x'+'00'*32), (None,'royalty_balance_gas','051000'),
+            (None,'vrf_revision','1')):
+            with self.subTest(domain=domain, field=key, bad=value):
+                plan = self.operating_plan()
+                section = plan['policy2']
+                (section[domain] if domain else section)[key] = value
+                with self.assertRaises(ValueError):
+                    readback['policy_terms'](plan)
+
+    def test_policy2_refuses_child_and_external_payment_collisions(self):
+        for field, role in (('creator_payout_address','royalty_rewards'), ('fee_recipient','royalty_rewards'),
+                            ('fee_recipient','metadata_renderer'),('fee_recipient','lp_v4_executor'),
+                            ('creator_payout_address','rewards')):
+            with self.subTest(field=field, role=role):
+                plan = deepcopy(self.operating_plan())
+                plan['contracts'][role]['address'] = self.manifest['request'][field]
+                with self.assertRaisesRegex(ValueError,'collision|sale identity'):
+                    readback['observe'](plan, self.manifest, self.source, None, with_policy=True)
+        for role in ('bootstrap','governance'):
+            plan = dict(self.operating_plan(), **{role:D.NATIVE['pool_manager']})
+            with self.assertRaisesRegex(ValueError,'authority collision'):
+                readback['observe'](plan, self.manifest, self.source, None, with_policy=True)
+        shared = self.manifest['request']['creator_payout_address']
+        plan = dict(self.operating_plan(), governance=shared, bootstrap=shared)
+        readback['validate'](plan, self.manifest, self.source, with_policy=True)
+
+    def test_lp_refuses_missing_or_mixed_plan_and_bad_keeper(self):
+        for issue in ('missing','hash','token','runtime','keeper','enabled','loss','decimals'):
+            with self.subTest(issue=issue):
+                plan = self.operating_plan()
+                contracts = plan['contracts']
+                if issue=='missing': del contracts['lp_converter']
+                if issue=='hash': del contracts['lp_v4_executor']['runtime_keccak256']
+                if issue=='token': contracts['zzz']['address']=addr(903)
+                if issue=='runtime': contracts['rewards_canonical']['runtime_keccak256']=digest(b'wrong')
+                if issue=='keeper': plan['lp_rewards']['keeper']=contracts['rewards']['address']
+                if issue=='enabled': plan['lp_rewards']['converter_enabled']=0
+                if issue=='loss': plan['lp_rewards']['conversion_loss_bps']='1001'
+                if issue=='decimals': plan['lp_rewards']['zzz_decimals']='19'
+                with self.assertRaises(ValueError):
+                    readback['observe'](plan, self.manifest, self.source,
+                                        self.operating_rpc() if issue=='runtime' else None, with_policy=True)
+
+    def test_initial_zero_end_stays_interim_even_with_lp_bindings(self):
+        rpc = self.operating_rpc()
+        plan = dict(self.operating_plan(), mint_end_revision=0)
+        for sig in ('mintEnd()', 'mintEndRevision()', 'royaltiesOpenAt()'):
+            rpc.rows[rpc.by_role['royalty_rewards'], calldata(sig)] = '0x'+'00'*32
+        result = readback['observe'](plan, self.manifest, self.source, rpc, with_policy=True)
+        self.assertTrue(result['interim_without_deadline'])
+        self.assertFalse(result['mint_end_set'] or result['ready_for_submission'] or result['sealing_authorized'])
+        rpc.rows[rpc.by_role['canonical'], calldata('moduleAt(uint8)',3)] = '0x'+'00'*32
+        with self.assertRaisesRegex(ValueError, 'canonical.moduleAt'):
+            readback['observe'](plan, self.manifest, self.source, rpc, with_policy=True)
+
+    def test_lp_listing_parentage_permissions_and_allowance(self):
+        rpc = self.operating_rpc()
+        a = rpc.by_role
+        for role, sig, args in (
+            ('rewards','assetCount()',()), ('rewards','assets(uint256)',(1,)),
+            ('rewards','isAsset(address)',(a['zzz'],)), ('rewards','converter()',()),
+            ('lp_converter','ledger()',()), ('lp_converter','access()',()),
+            ('lp_v4_executor','parent()',()), ('migration','zzzCodeHash()',()),
+            ('activation_assets','zzz()',()), ('access','keeperAuthorized(address)',(addr(202),)),
+            ('zzz','allowance(address,address)',(a['rewards'],a['lp_converter']))):
+            key = a[role], calldata(sig,*args)
+            raw = rpc.rows[key]
+            with self.subTest(role=role, signature=sig):
+                rpc.rows[key] = '0x'+format(int(raw,16)^1,'064x')
+                with self.assertRaisesRegex(ValueError, role+'.'+sig.split('(')[0]):
+                    readback['observe'](self.operating_plan(), self.manifest, self.source, rpc, with_policy=True)
+                rpc.rows[key] = raw
+
+    def test_policy2_refuses_same_block_mismatch_before_success(self):
+        rpc = self.operating_rpc()
+        target = rpc.by_role['protocol_policy']
+        for sig in ('gasFingerprint()', 'royaltyBalanceGas()', 'payoutGas()', 'entryPolicy()',
+                    'configurationHash()', 'configurationRevision()'):
+            key = target, calldata(sig)
+            raw = rpc.rows[key]
+            with self.subTest(signature=sig):
+                rpc.rows[key] = '0x'+format(int(raw,16)^1, f'0{len(raw)-2}x')
+                with self.assertRaisesRegex(ValueError, 'protocol_policy.'+sig.split('(')[0]):
+                    readback['observe'](self.operating_plan(), self.manifest, self.source, rpc, with_policy=True)
+                rpc.rows[key] = raw
+
     def test_exact_pins_sale_and_royalty_deadline_without_approval(self):
         for revision in (0, 1):
             plan = dict(self.plan, mint_end_revision=revision)
@@ -114,11 +322,14 @@ class V12Observation(unittest.TestCase):
     def test_actual_compiler_abi_contains_all_expected_reads(self):
         build = D.Artifacts(build_profile=D.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=self.source)
         names = {role:name for role,name,_ in D.TOP}
-        names['royalty_rewards']='ZZZRoyaltyRewards'
-        abis = {role:build.contract(names[role])[1]['abi'] for role in readback['ROLES']}
+        names.update({role:name for role,name,*_ in D.INTERNAL})
+        abis = {role:build.contract(names[role])[1]['abi'] for role in
+                self.operating_plan()['contracts'] if role!='zzz'}
+        abis['zzz']=next(file['IERC20Metadata']['abi'] for file in build.output['contracts'].values()
+                         if 'IERC20Metadata' in file)
         abis['seadrop']=build.output['contracts']['src/interfaces/IZZZSeaDrop.sol']['IZZZSeaDrop']['abi']
-        rpc = Snapshot(self.plan,self.manifest)
-        for role, signature, data, result in readback['expected'](self.plan,self.manifest,rpc.by_role):
+        rpc = self.operating_rpc()
+        for role, signature, data, result in readback['expected'](self.operating_plan(),self.manifest,rpc.by_role):
             possible = [a for a in abis[role] if a.get('type')=='function' and
                         a['name']+'('+','.join(t['type'] for t in a['inputs'])+')' == signature]
             self.assertEqual(len(possible),1,(role,signature))

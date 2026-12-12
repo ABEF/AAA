@@ -1,0 +1,260 @@
+{
+  "artwork": {
+    "distinct_paths": 2168,
+    "order_keccak": "0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646",
+    "rarity_counts": {
+      "commun": 600,
+      "legendary": 100,
+      "rare": 300
+    },
+    "relevant_git_blobs_sha256": "9da79022c404c37075844f13cc6c524806fa4a06b5d62e77fb21b16c1b41a715",
+    "scope": "Tracked filenames, nonempty blob lengths and decoded traits only. No rendering, hosting or cache proof.",
+    "slots": 1000,
+    "stage_lookups": 4000,
+    "website_revision": "f4e5dcbebf9e2683331526a624aaa6ca3d2ba7a7"
+  },
+  "economics": {
+    "canonical_examples": [
+      {
+        "batches_each_way": 260,
+        "commit": 537,
+        "full_abort": 546,
+        "funding_legs": 8,
+        "nfts": 3,
+        "rows": 2062,
+        "royalty_assets": 2
+      },
+      {
+        "batches_each_way": 1009,
+        "commit": 2034,
+        "full_abort": 2042,
+        "funding_legs": 7,
+        "nfts": 1000,
+        "rows": 8040,
+        "royalty_assets": 1
+      },
+      {
+        "batches_each_way": 3011,
+        "commit": 6054,
+        "full_abort": 6078,
+        "funding_legs": 23,
+        "nfts": 1000,
+        "rows": 24056,
+        "royalty_assets": 17
+      },
+      {
+        "batches_each_way": 9017,
+        "commit": 18114,
+        "full_abort": 18186,
+        "funding_legs": 71,
+        "nfts": 1000,
+        "rows": 72104,
+        "royalty_assets": 65
+      }
+    ],
+    "deployed_min_usd18": "99910000000000000000",
+    "lower_usd18": "100000000000000000000",
+    "nav_min_at_200bp_venue_usd18": "100940000000000000000",
+    "scope": "Illustrative marked values and direct-call lower bounds. No live prices, gas or performance.",
+    "upper_usd18": "103000000000000000000"
+  },
+  "package_tasks": {
+    "P01": [
+      "adaptive-range-policy",
+      "immediate-governance",
+      "lp-only-simplification",
+      "native-production-preflight",
+      "post-seal-configuration"
+    ],
+    "P02": [
+      "audit-release",
+      "local-verification",
+      "security-dependencies"
+    ],
+    "P03": [
+      "creator-zzz-price",
+      "dual-price-qualification",
+      "pool-spot-price-source",
+      "price-security"
+    ],
+    "P04": [
+      "creator-input-liquidity",
+      "creator-market-controls",
+      "lp-execution-routing",
+      "pons-qualification",
+      "typed-v4-conversion"
+    ],
+    "P05": [
+      "deployment-initcode",
+      "host-services",
+      "native-production-preflight"
+    ],
+    "P06": [
+      "activation-gas-six-cases",
+      "activation-quotes",
+      "claim-batch-planner",
+      "royalty-factory-gas",
+      "security-share-accounting"
+    ],
+    "P07": [
+      "activation-assets",
+      "liquidity-placement-idle",
+      "reviewed-contribution-policy",
+      "security-share-accounting",
+      "shared-custody"
+    ],
+    "P08": [
+      "asset-liveness-dust",
+      "lp-eth-settlement",
+      "lp-exact-unit-allocation",
+      "reward-ledgers"
+    ],
+    "P09": [
+      "asset-liveness-dust",
+      "royalty-eth-settlement",
+      "royalty-reporting",
+      "security-ownership-rewards"
+    ],
+    "P10": [
+      "governed-loss-limits",
+      "passive-inventory",
+      "rebalance-confirmation-buffer",
+      "security-external-manipulation",
+      "security-keeper-manipulation",
+      "security-strategy"
+    ],
+    "P11": [
+      "authorities-prices",
+      "callable-reference",
+      "manual-emergency-rebalance",
+      "manual-lp-diagnostics",
+      "manual-recovery-gas-rehearsal",
+      "manual-reference-swap-proof",
+      "operation-review",
+      "operator-management-preparation",
+      "operator-stop-controls",
+      "parked-emergency-preparation",
+      "security-governance"
+    ],
+    "P12": [
+      "custody-composition",
+      "destination-slots",
+      "migration-framework",
+      "native-custody-recovery"
+    ],
+    "P13": [
+      "holder-preflight",
+      "security-chain-recovery"
+    ],
+    "P14": [
+      "opensea-mint"
+    ],
+    "P15": [
+      "fair-draw",
+      "nft-lifecycle"
+    ],
+    "P16": [
+      "metadata-ops"
+    ],
+    "P17": [
+      "api-client-admission",
+      "host-services",
+      "portfolio",
+      "read-api"
+    ],
+    "P18": [
+      "financial-history",
+      "live-history-ui"
+    ],
+    "P19": [
+      "portfolio",
+      "preview",
+      "purchase-rights",
+      "transaction-ui",
+      "unsigned-actions",
+      "wallet"
+    ],
+    "P20": [
+      "keeper-guardrails",
+      "keeper-recovery",
+      "operation-review"
+    ],
+    "P21": [
+      "host-services",
+      "keeper-recovery",
+      "security-integration"
+    ],
+    "P22": [
+      "deployment-initcode",
+      "native-production-preflight",
+      "post-seal-configuration"
+    ],
+    "P23": [
+      "audit-release",
+      "capacity-campaign",
+      "economic-rights-audit",
+      "historical-findings",
+      "local-browser-stack",
+      "local-dollar-rehearsal",
+      "mainnet-fork",
+      "mainnet-rehearsal-retirement",
+      "testnet-rehearsal"
+    ]
+  },
+  "production_approved": false,
+  "sale": {
+    "after_one_allowlist_mint": {
+      "additive_four_public_room": 4,
+      "project_public_room": 3
+    },
+    "initial_public_limit_example": 4,
+    "partial_sale_states": 10521,
+    "price_cases": [
+      {
+        "approved_wei": "0",
+        "buyer_ceiling_if_set_to_approved": true,
+        "exact_project_terms": true,
+        "signer_floor_and_payment": true,
+        "ticket_wei": "0"
+      },
+      {
+        "approved_wei": "0",
+        "buyer_ceiling_if_set_to_approved": false,
+        "exact_project_terms": false,
+        "signer_floor_and_payment": true,
+        "ticket_wei": "1"
+      },
+      {
+        "approved_wei": "50000000000000000",
+        "buyer_ceiling_if_set_to_approved": true,
+        "exact_project_terms": true,
+        "signer_floor_and_payment": true,
+        "ticket_wei": "50000000000000000"
+      },
+      {
+        "approved_wei": "50000000000000000",
+        "buyer_ceiling_if_set_to_approved": false,
+        "exact_project_terms": false,
+        "signer_floor_and_payment": true,
+        "ticket_wei": "50000000000000001"
+      }
+    ],
+    "scope": "Arithmetic and source predicates. No signatures, live stage encoding, provider or OpenSea acceptance.",
+    "seadrop_sha256": "1e1c55f85debe55feb001a63a169125207b41aae5f358b306e86be5a35ce52d8",
+    "supply_only_would_overrelease": 10020,
+    "unchanged_end_start_active_windows": [
+      [
+        199,
+        1
+      ],
+      [
+        200,
+        2
+      ],
+      [
+        201,
+        1
+      ]
+    ]
+  }
+}

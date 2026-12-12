@@ -55,6 +55,16 @@ profiles remain explicit and are never silently rewritten.
 
 Exact-unit LP integration retains authenticated Vault/Membership synchronization, whole current-owner claims and same-NFT conversion. V11 carries the same logical pending, high and low words and direct credits as V10 in compact pages. Earlier profiles and checkpoints retain their original identities. [Allocation](EXACT_LP_ALLOCATION.md) · [Checkpoints](EARNINGS_CHECKPOINTS.md).
 
+### V12 release checks
+
+The [23-package review](../reports/CURRENT_REVIEW.md#v12-package-review)
+records separate public checkout, strict reproduction, address planning,
+optional [policy and LP readback](OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings)
+and [holder-return validation](HOLDER_COLLECTIVE_EXIT.md#operator-procedure).
+The [artwork screen](../evidence/v12-audit-20261213/CHECKS.json) verifies
+file coverage only. OpenSea checkout, full live admission, service rollout
+and production approval remain outstanding.
+
 ## Smart contracts
 
 | Capability | Implemented behavior | Reference |

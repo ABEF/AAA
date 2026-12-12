@@ -26,6 +26,7 @@ STAGE_FIELDS = ('stage_uuid', 'path', 'caller', 'minter', 'quantity', 'review_ti
 RESPONSE_FIELDS = ('chain', 'to', 'data', 'value', 'stage_uuid', 'stage_type',
                    'stage_start_time', 'stage_end_time')
 REVIEW_DOMAIN = b'ZZZ_POPL_V12_OPENSEA_CHECKOUT_REVIEW_V1\n'
+PUBLIC_DOMAIN = b'ZZZ_POPL_V12_OPENSEA_PUBLIC_ONLY_V1\n'
 MAX_BODY = 64 * 1024
 
 
@@ -48,9 +49,9 @@ def utc_seconds(text):
     return str(difference.days * 86400 + difference.seconds)
 
 
-def check_plan(plan, manifest):
+def check_plan(plan, manifest, *, public_only=False):
     drop._keys(plan, ('schema', 'slug', 'manifest_review_hash', 'mint_end', 'stages'))
-    if (type(plan['schema']) is not int or plan['schema'] != 1
+    if (type(plan['schema']) is not int or plan['schema'] != (2 if public_only else 1)
             or not isinstance(plan['slug'], str)
             or not re.fullmatch(r'[A-Za-z0-9_-]{1,255}', plan['slug'])):
         raise ValueError('Invalid plan or slug')
@@ -62,7 +63,13 @@ def check_plan(plan, manifest):
             or declared['release_unused_team_to_public'] is not False
             or plan['mint_end'] != declared['public_window']['end']):
         raise ValueError('Review hash, singleton, reservation or final end differs')
-    drop._keys(plan['stages'], PHASES)
+    # A PUBLIC example must never stand in for the two presale proofs. Bind
+    # selection in the plan itself, the CLI, the output kind and hash domain.
+    drop._keys(plan['stages'], ('public',) if public_only else PHASES)
+    blocked = {declared['nft_contract'], deployment.SEADROP, *deployment.NATIVE.values()}
+    if (declared['creator_payout_address'] in blocked or
+            (int(declared['fee_bps']) and declared['fee_recipient'] in blocked)):
+        raise ValueError('Settlement recipient is a known contract role')
     ids = set()
     for stage in plan['stages'].values():
         drop._keys(stage, STAGE_FIELDS)
@@ -124,6 +131,8 @@ def review_stage(phase, expected, manifest, captures, source_capsule):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('plan', type=Path)
+    parser.add_argument('--public-only', action='store_true',
+                        help='Separate schema 2 PUBLIC compatibility check. Does not qualify the presale or publication.')
     for name in ('manifest', 'source-capsule', 'captures', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
     args = parser.parse_args(argv)
@@ -131,9 +140,9 @@ def main(argv=None):
     try:
         plan, plan_hash = read_body(args.plan)
         manifest, proof_hash = read_body(args.manifest, drop.MAX_OUTPUT)
-        check_plan(plan, manifest)
+        check_plan(plan, manifest, public_only=args.public_only)
         rows = {}
-        for phase in PHASES:
+        for phase in (('public',) if args.public_only else PHASES):
             step = phase + ' request, response and source-bound intent'
             rows[phase] = review_stage(phase, plan['stages'][phase], manifest,
                                        args.captures, args.source_capsule)
@@ -149,7 +158,14 @@ def main(argv=None):
                       stages=rows, boundaries=dict(drop.BOUNDARIES, platform_origin_authenticated=False,
                           wallet_sender_verified=False, actual_payout_verified=False,
                           production_approved=False))
-        result['review_hash'] = '0x' + digest(REVIEW_DOMAIN + drop.canonical(result))
+        domain = REVIEW_DOMAIN
+        if args.public_only:
+            domain = PUBLIC_DOMAIN
+            result.update(schema=2, kind='popl_v12_public_checkout_only',
+                          missing_phases=['team', 'allowlist'])
+            result['boundaries'].update(three_stage_review_complete=False,
+                                        studio_publication_verified=False)
+        result['review_hash'] = '0x' + digest(domain + drop.canonical(result))
         drop.publish(args.output, drop.render(result))
         return 0
     except (OSError, KeyError, TypeError, ValueError, RecursionError):

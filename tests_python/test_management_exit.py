@@ -202,6 +202,15 @@ class ManagementExitTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'settlement'):
             self.observe('allocate_principal', {'maximum': '1'})
 
+    def test_distribution_rejects_empty_paid_allocation_even_with_other_eligible_ids(self):
+        self.terminal(3)
+        parameters = {'nft_ids': [str(i) for i in self.ids]}
+        payout = self.observe('distribute_principal', parameters)['controls']['payout']
+        self.assertEqual(['eligible', 'eligible', 'zero'], [r['status'] for r in payout['selected_entries']])
+        self.put('principal_exit', 'principalOf(uint256)', [0, 0, 1, 1], self.ids[-1])
+        with self.assertRaisesRegex(ManagementBlocked, 'Paid NFT has no principal allocation'):
+            self.observe('distribute_principal', parameters)
+
     def test_distribution_same_owner_multiple_nfts_preserves_zero_and_paid_classification(self):
         self.terminal(3)
         self.put('access', 'paused()', 0)

@@ -279,6 +279,16 @@ def validate(raw,*,profile=PROFILE):
     if inputs['governance'] in set(NATIVE.values())|{SEADROP}:fail('governance_is_external_dependency')
     if inputs['mint_recipient'] is not None and inputs['mint_recipient'] in {addresses[k] for k in ('access','protocol_policy','vault','nft','fees','rewards','migration')} - {None}:fail('excluded_mint_recipient')
     if seen.intersection(NATIVE.values()) or SEADROP in seen:fail('planned_address_is_external_dependency')
+    if profile==FIXED_ARTWORK_PROFILE:
+        # A supplied feed is a dependency too. The explicit zero sentinel means
+        # no sequencer feed. Unknown children still require actual readback.
+        dependencies=set(NATIVE.values()) | {SEADROP}
+        if inputs['sequencer'] not in (None,ZERO):
+            if inputs['sequencer'] in seen | dependencies:fail('sequencer_is_known_contract_role')
+            dependencies.add(inputs['sequencer'])
+        blocked=seen | dependencies
+        for wallet in ('governance','keeper','guardian','mint_recipient'):
+            if inputs[wallet] in blocked:fail(wallet+'_is_known_contract_role')
     return result
 
 def encode_constructor(types,values):

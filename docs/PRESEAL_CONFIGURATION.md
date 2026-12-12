@@ -21,6 +21,16 @@ This follows the [constructor reviewer](DEPLOYMENT_PREPARATION.md) and optional
 and bindings; the new tool covers the subsequent twelve configuration families.
 All are preparation, not authorization to submit transactions.
 
+For V12, keep `release_unused_team_to_public=false`. A confirmed mismatch
+requires correction of the reviewed sale terms and regeneration of the proof
+manifest. Check all top-level addresses and discovered children before planning.
+The planner rejects child collisions with assigned keepers and guardians,
+a nonzero sequencer colliding with bootstrap or a child, and known contract
+targets used for creator or positive fee payments. Unknown addresses stay
+unresolved. A plan cannot verify the intended wallet or a payment callback.
+Use [confirmed readback](OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings)
+after separately authorized setup.
+
 ## Inputs and command
 
 Copy the V12 example above into a new private review file. Keep unknown

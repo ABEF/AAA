@@ -10,6 +10,13 @@ snapshots and test transcripts are archived in Git, rather than repeated here.
 Unknown launch inputs remain blocked. Deployment, sealing and public opening
 require separate explicit approval; this roadmap authorizes none of them.
 
+See the [13 December package matrix](../reports/CURRENT_REVIEW.md#v12-package-review)
+for reviewed evidence, source changes and the next missing proof per package.
+Prioritize P14 unsigned publication compatibility and [PUBLIC review](OPERATOR_MANUAL.md#review-public-separately-while-presale-support-is-pending).
+Keep P03–P05 market and provider work independent. In parallel prepare matching
+P17–P21 readers and P22 [Policy2 and LP readback](OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings).
+None of these partial checks advances the release to sealing.
+
 ## Requirements that this plan preserves
 
 Only native ETH and one fixed ZZZ fund LP. Royalties are paid in original currencies;

@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from zzz_ops.deployment_plan import FIXED_ARTWORK_BUILD_PROFILE as PROFILE, MAX_BUILD, trusted_build
 from zzz_ops.function_reference import _constructor_bounds
 
 BASE = ROOT / "evidence/activation-q03-20261202/build"
@@ -19,7 +20,6 @@ REFERENCE_INPUT_SHA = "5937ca7e8b735d983ee70af06676675536ce6be016437af30a7459707
 REFERENCE_GATES_SHA = "a662db79f6bfcb600e3e200dbf216915e5a5709e7ad14b34901178f76cf4ce69"
 MANIFEST_SHA = "ab1bcdcf3bb1b1effb1967e6d3e53a2bf4271f70d8b76b25d99951ffda91b5d0"
 REVISION = "7b55c8900f657e29416c887f8223673b128081e9"
-PROFILE = "fixed-artwork-20261212"
 SOLC_WINDOWS_SHA = "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
 CONTROLS = ("foundry.toml", "package.json", "package-lock.json", "scripts/install-deps.sh")
 FIXED_LIBRARY = "src/libraries/ZZZFixedArtwork.sol"
@@ -29,11 +29,30 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def read_pinned(path, digest):
-    raw = path.read_bytes()
-    if sha(raw) != digest:
+def read_pinned(path, digest, limit=512 * 1024):
+    if path.resolve(strict=True) != path or not path.is_file():
+        raise ValueError(f"Expected regular in-place file: {path.name}")
+    size = path.stat().st_size
+    if not 0 < size <= limit:
+        raise ValueError(f"File outside size bounds: {path.name}")
+    with path.open("rb") as stream:
+        raw = stream.read(size + 1)
+    if len(raw) != size or sha(raw) != digest:
         raise ValueError(f"Hash mismatch: {path.name}")
     return raw
+
+
+def compiler_sources(capsule, expected_names, reviewed):
+    """Recheck the complete compiler source set at both ends of a reproduction."""
+    found = {p.relative_to(capsule).as_posix() for directory in ("src", "node_modules")
+             for p in (capsule / directory).rglob("*.sol")}
+    if found != expected_names:
+        raise ValueError("Unexpected compiler source inventory in the capsule")
+    sources = {name: read_pinned(capsule / name, reviewed[name]).decode("utf-8")
+               for name in sorted(expected_names)}
+    for name in CONTROLS:
+        read_pinned(capsule / name, reviewed[name])
+    return sources
 
 
 def save(path, value):
@@ -50,7 +69,22 @@ def execution_environment(solc):
 
 
 def size_evidence(start, input_bytes, output_bytes, prior):
+    # A same-size object can have different behavior. Reproduction requires the
+    # exact reviewed standard JSON streams, independent of gzip library metadata.
+    spec = trusted_build(PROFILE)
+    gates_file = spec["gates"]
+    directory = ROOT / spec["directory"]
+    reviewed = json.loads(read_pinned(directory / gates_file, spec["files"][gates_file]))
+    if start != json.loads(read_pinned(directory / "START.json", spec["files"]["START.json"])):
+        raise ValueError("Build identity differs from reviewed V12")
+    input_hash, output_hash = sha(input_bytes), sha(output_bytes)
+    if input_hash != reviewed["compiler_input_sha256"] or start["input_sha256"] != input_hash:
+        raise ValueError("Compiler input differs from reviewed V12")
+    if output_hash != reviewed["compiler_output_sha256"]:
+        raise ValueError("Compiler output differs from reviewed V12")
     compiled = json.loads(output_bytes)
+    if any(row["severity"] == "error" for row in compiled.get("errors", ())):
+        raise ValueError("Compiler reported errors. Keep this output separate for diagnosis.")
     names = set(start["compiler_content_sha256"])
     if set(compiled["sources"]) != names:
         raise ValueError("Compiler returned an unexpected source inventory")
@@ -80,13 +114,13 @@ def size_evidence(start, input_bytes, output_bytes, prior):
         raise ValueError("Normal size gate failed: " + ", ".join(refused))
     project = {name: pin for name, pin in start["compiler_content_sha256"].items() if name.startswith("src/")}
     dependencies = {name: pin for name, pin in start["compiler_content_sha256"].items() if name not in project}
-    return {
+    result = {
         "schema": 1, "all_pass": True, "all_49_size_pass": True, "errors": [],
         "settings": start["settings"], "gates": gates,
         "source_sha256": project, "dependency_source_sha256": dependencies,
         "build_input_sha256": start["normal_build_control_sha256"],
         "compiler_content_sha256": start["compiler_content_sha256"],
-        "compiler_input_sha256": sha(input_bytes), "compiler_output_sha256": sha(output_bytes),
+        "compiler_input_sha256": input_hash, "compiler_output_sha256": output_hash,
         "source_count": len(names), "compiled_source_count": len(names),
         "solc_executable_sha256": start["compiler_sha256"], "solc_exit_code": 0,
         "closed_input_inventory": True, "unchanged_before_build": True,
@@ -94,6 +128,9 @@ def size_evidence(start, input_bytes, output_bytes, prior):
         "unexpected_implicit_sources": [], "missing_compiled_sources": [],
         "unchanged_tests_rerun": 0, "production_approved": False,
     }
+    if result != reviewed:
+        raise ValueError("Generated size evidence differs from reviewed V12")
+    return result
 
 
 def compile_capsule(capsule, solc, output):
@@ -107,17 +144,11 @@ def compile_capsule(capsule, solc, output):
         raise ValueError("Fixed artwork compiler source closure differs from the frozen build")
     if len(expected_names) != 101 or manifest.get("base_revision") != REVISION:
         raise ValueError("Unexpected fixed artwork source profile")
-    sources = {name: read_pinned(capsule / name, reviewed[name]).decode("utf-8")
-               for name in sorted(expected_names)}
-    if {p.relative_to(capsule).as_posix() for p in (capsule / "src").rglob("*.sol")} != {
-            name for name in sources if name.startswith("src/")}:
-        raise ValueError("Unexpected project source in the capsule")
-    controls = {name: sha(read_pinned(capsule / name, reviewed[name])) for name in CONTROLS}
+    sources = compiler_sources(capsule, expected_names, reviewed)
+    controls = {name: reviewed[name] for name in CONTROLS}
     template["sources"] = {name: {"content": sources[name]} for name in template["sources"]}
     template["sources"][FIXED_LIBRARY] = {"content": sources[FIXED_LIBRARY]}
-    compiler_hash = sha(solc.read_bytes())
-    if compiler_hash != SOLC_WINDOWS_SHA:
-        raise ValueError("Use the reviewed Windows solc 0.8.26 executable")
+    read_pinned(solc, SOLC_WINDOWS_SHA, MAX_BUILD)
 
     output.mkdir(exist_ok=False)
     original_input = json.dumps(template, separators=(",", ":"), ensure_ascii=True).encode("ascii")
@@ -126,23 +157,21 @@ def compile_capsule(capsule, solc, output):
     (output / "stderr.txt").write_bytes(captured.stderr)
     (output / "compiler-input.json.gz").write_bytes(gzip.compress(original_input, mtime=0))
     (output / "compiler-output.json.gz").write_bytes(gzip.compress(captured.stdout, mtime=0))
-    result = json.loads(captured.stdout)
-    errors = [row for row in result.get("errors", ()) if row["severity"] == "error"]
-    if captured.returncode or errors:
-        raise ValueError("Normal compiler refused:\n" + "\n".join(row["formattedMessage"] for row in errors))
+    if captured.returncode:
+        raise ValueError("Compiler refused. Keep this output separate for diagnosis.")
     start = {
         "schema": 1, "candidate_build_id": PROFILE, "baseline": REVISION,
         "compiler_content_sha256": {name: reviewed[name] for name in sorted(expected_names)},
-        "normal_build_control_sha256": controls, "compiler_sha256": compiler_hash,
+        "normal_build_control_sha256": controls, "compiler_sha256": SOLC_WINDOWS_SHA,
         "input_sha256": sha(original_input), "settings": template["settings"],
     }
-    for name in (*expected_names, *CONTROLS):
-        read_pinned(capsule / name, reviewed[name])
-    read_pinned(solc, compiler_hash)
+    compiler_sources(capsule, expected_names, reviewed)
+    read_pinned(solc, SOLC_WINDOWS_SHA, MAX_BUILD)
     report = size_evidence(start, original_input, captured.stdout, prior)
     save(output / "START.json", start)
     save(output / "normal-size-evidence.json", report)
-    print(f"{PROFILE}: {len(sources)} sources compiled, {len(report['gates'])} normal size gates passed.")
+    print(f"{PROFILE}: exact compiler input/output reproduced, {len(sources)} sources, "
+          f"{len(report['gates'])} normal size gates passed.")
 
 
 def main():

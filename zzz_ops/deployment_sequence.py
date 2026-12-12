@@ -1,6 +1,6 @@
 """Conditional direct-EOA CREATE sequencing, never deployment or nonce adoption.
 
-The existing constructor reviewer stays byte-identical. This wrapper supplies
+The constructor reviewer also checks derived role collisions. This wrapper supplies
 only the 25 conditional top-level addresses; factory children remain unknown.
 One ordinary successful transaction per step is an explicit unverified premise.
 """
@@ -125,6 +125,8 @@ def prepare(raw, deployer, starting_nonce, root=D.ROOT, build_profile=D.DEFAULT_
     profile=D.preparation_profile(build_profile)
     sequence=derive(deployer,starting_nonce,profile=profile);producer=producer_sources()
     value=D.validate(copy.deepcopy(raw),profile=profile);original=copy.deepcopy(value)
+    if profile==D.FIXED_ARTWORK_PROFILE and value['inputs']['sequencer']==sequence['deployer']:
+        D.fail('deployer_is_sequencer')
     for role,predicted in sequence['predicted_addresses'].items():
         assigned=value['planned_addresses'][role]
         if assigned is not None and assigned!=predicted:D.fail('predicted_address_mismatch')

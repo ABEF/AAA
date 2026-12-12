@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from zzz_ops import deployment_plan as D, opensea_drop as drop
 from zzz_ops import production_observer as chain
 from zzz_ops.abi import address, calldata, keccak256, word
+from zzz_ops.protocol_policy import DOMAINS
 from zzz_ops.production_v15 import CONFIG_TYPES, configuration_hashes
 from zzz_ops.rpc import Rpc
 from zzz_ops.work_budget import Budget, request_scope
@@ -21,15 +22,26 @@ from zzz_ops.work_budget import Budget, request_scope
 ROLES = ('access', 'protocol_policy', 'canonical', 'vault', 'nft', 'metadata_renderer',
          'royalty_rewards', 'seadrop_mint')
 REVISIONS = ('sale_revision', 'helper_revision', 'mint_end_revision')
+POLICY_DOMAINS = ('entry', 'maintenance', 'gas', 'metadata')
+LP_MODULES = ('rewards', 'pools', 'migration', 'buyback')
+LP_CONTROLLED = LP_MODULES + ('activation_assets_factory', 'activation_assets', 'rewards_canonical', 'lp_converter')
+LP_ROLES = LP_CONTROLLED + ('lp_v4_executor', 'zzz')
 
 
-def template():
-    return dict(schema=1, build=D.FIXED_ARTWORK_BUILD_PROFILE, chain_id=4663,
+def template(*, with_policy=False):
+    roles = ROLES + LP_ROLES if with_policy else ROLES
+    plan = dict(schema=2 if with_policy else 1, build=D.FIXED_ARTWORK_BUILD_PROFILE, chain_id=4663,
                 genesis_hash=None, observed_block=dict(number=None, hash=None, timestamp=None),
                 minimum_confirmations=None, bootstrap=None, governance=None,
                 content_uri=None, manifest_review_hash=None, mint_paused=None, protocol_paused=None,
                 **{name: None for name in REVISIONS},
-                contracts={role: dict(address=None, runtime_keccak256=None) for role in ROLES})
+                contracts={role: dict(address=None, runtime_keccak256=None) for role in roles})
+    if with_policy:
+        # Sale terms already come from the exact reviewed manifest and sale_revision.
+        plan['policy2'] = dict(configuration_hash=None, configuration_revision=None, royalty_balance_gas=None,
+                               **{d: dict.fromkeys(DOMAINS[d][2]) for d in POLICY_DOMAINS})
+        plan['lp_rewards'] = dict(keeper=None, converter_enabled=None, conversion_loss_bps=None, zzz_decimals=None)
+    return plan
 
 
 class Mismatch(ValueError):
@@ -41,9 +53,10 @@ def require(ok, label):
         raise Mismatch(label)
 
 
-def validate(plan, manifest, capsule):
-    drop._keys(plan, template())
-    require(capsule is not None and type(plan['schema']) is int and plan['schema'] == 1
+def validate(plan, manifest, capsule, *, with_policy=False):
+    schema = template(with_policy=with_policy)
+    drop._keys(plan, schema)
+    require(capsule is not None and type(plan['schema']) is int and plan['schema'] == schema['schema']
             and plan['build'] == D.FIXED_ARTWORK_BUILD_PROFILE and type(plan['chain_id']) is int
             and plan['chain_id'] == 4663, 'profile')
     drop._keys(plan['observed_block'], ('number', 'hash', 'timestamp'))
@@ -60,7 +73,7 @@ def validate(plan, manifest, capsule):
     require(type(plan['mint_paused']) is bool, 'mint pause')
     require(type(plan['protocol_paused']) is bool, 'protocol pause')
     D.validate_artwork_directory(plan['content_uri'])
-    drop._keys(plan['contracts'], ROLES)
+    drop._keys(plan['contracts'], schema['contracts'])
     addresses = {}
     for role, record in plan['contracts'].items():
         drop._keys(record, ('address', 'runtime_keccak256'))
@@ -76,7 +89,110 @@ def validate(plan, manifest, capsule):
             and req['seadrop'] == D.SEADROP and req['seadrop_runtime_keccak256'] == D.SEADROP_HASH
             and req['nft_contract'] == addresses['nft'] and req['release_unused_team_to_public'] is False
             and req['creator_payout_address'] not in addresses.values(), 'sale identity')
+    if with_policy:
+        lp = plan['lp_rewards']
+        drop._keys(lp, schema['lp_rewards'])
+        require(type(lp['converter_enabled']) is bool, 'converter enabled')
+        drop._uint(lp['conversion_loss_bps'], 1000)
+        drop._uint(lp['zzz_decimals'], 18)
+        # A reviewed recipient can also be the operator, but payment to a fixed
+        # dependency or a discovered child can strand or misclassify proceeds.
+        dependencies = set(D.NATIVE.values())
+        require(addresses['zzz'] == D.NATIVE['zzz'], 'fixed ZZZ')
+        require(dependencies.intersection(addresses.values()) == {addresses['zzz']}, 'dependency collision')
+        reserved = dependencies.union(addresses.values())
+        require(reserved.isdisjoint((address(plan['bootstrap']), address(plan['governance']), address(lp['keeper']))),
+                'authority collision')
+        require(req['creator_payout_address'] not in reserved, 'mint recipient collision')
+        require(not int(req['fee_bps']) or req['fee_recipient'] not in reserved, 'fee recipient collision')
     return addresses
+
+
+def policy_terms(plan):
+    """Match the Policy2 ABI, constructor domains and setter bounds before RPC."""
+    section = plan['policy2']
+    drop._keys(section, template(with_policy=True)['policy2'])
+    revision = drop._uint(section['configuration_revision'], 2**64 - 1)
+    cap = drop._uint(section['royalty_balance_gas'], 1_000_000, minimum=10_000)
+    commitment = chain._hash(section['configuration_hash'])
+    terms = {}
+    # Policy2 retains the five static tuple layouts. The historical Policy1
+    # identity and VRF readers must never be used for this release.
+    for domain in POLICY_DOMAINS:
+        _, _, names, widths = DOMAINS[domain]
+        fields = section[domain]
+        drop._keys(fields, names)
+        values = tuple(drop._uint(fields[name], 2**width - 1)
+                       for name, width in zip(names, widths, strict=True))
+        require(values[-1] > 0, domain + ' revision')
+        terms[domain] = values
+    activation, growth, idle, _ = terms['entry']
+    require(10**18 <= growth <= activation and idle <= 4000, 'entry terms')
+    require(terms['maintenance'][0] <= 4000, 'maintenance terms')
+    require(all(100_000 <= v <= 1_000_000 for v in terms['gas'][:-1]), 'gas terms')
+    require(0 < terms['metadata'][0] < terms['metadata'][1], 'metadata terms')
+    # Every setter advances exactly one domain and the global revision.
+    # setRoyaltyBalanceGas increments the gas revision, including cap-only edits.
+    require(revision == plan['sale_revision'] - 1 + sum(v[-1] - 1 for v in terms.values()),
+            'configuration revision')
+    return terms, cap, revision, commitment
+
+
+def policy_expectations(add, plan, target):
+    terms, cap, revision, commitment = policy_terms(plan)
+    for domain, values in terms.items():
+        getter, fingerprint, _, _ = DOMAINS[domain]
+        raw = bytes.fromhex(''.join(chain._word(x) for x in (target, *values)))
+        add('protocol_policy', getter, values)
+        add('protocol_policy', fingerprint, '0x' + keccak256(raw).hex())
+    for getter, value in zip(('payoutGas()', 'sourceCallGas()', 'royaltySyncGas()'), terms['gas'][:-1], strict=True):
+        add('protocol_policy', getter, value)
+    add('protocol_policy', 'royaltyBalanceGas()', cap)
+    add('protocol_policy', 'configurationRevision()', revision)
+    add('protocol_policy', 'configurationHash()', commitment)
+
+
+def lp_expectations(add, plan, a):
+    """Prove the two LP books and converter bindings before the setup paths close."""
+    lp = plan['lp_rewards']
+    keeper = address(lp['keeper'])
+    add('access', 'keepers(address)', 1, keeper)
+    # Configured membership does not authorize an unsealed keeper to trade.
+    add('access', 'keeperAuthorized(address)', 0, keeper)
+    if address(plan['governance']) != address(plan['bootstrap']):
+        add('access', 'canConfigure(address)', 0, plan['governance'])
+    for role in LP_MODULES:
+        module = '0x' + keccak256(chain.MODULE_IDS[role].encode()).hex()
+        add('access', 'module(bytes32)', a[role], module)
+        add('access', 'moduleAuthorized(bytes32,address)', 0, module, a[role])
+    for role in LP_CONTROLLED:
+        add(role, 'access()', a['access'])
+    add('access', 'activationAssetsFactory()', a['activation_assets_factory'])
+    add('activation_assets_factory', 'assetsOf(address)', a['activation_assets'], a['pools'])
+    add('pools', 'activationAssets()', a['activation_assets'])
+    add('activation_assets', 'registry()', a['pools'])
+    add('activation_assets', 'zzz()', a['zzz'])
+    add('buyback', 'zzz()', a['zzz'])
+    add('migration', 'currentZZZ()', a['zzz'])
+    add('migration', 'zzzCodeHash()', plan['contracts']['zzz']['runtime_keccak256'])
+    add('zzz', 'decimals()', int(lp['zzz_decimals']))
+    add('rewards', 'LP_ALLOCATION_VERSION()', 1)
+    add('rewards', 'MAX_ASSETS()', 2)
+    add('rewards', 'canonicalModule()', a['rewards_canonical'])
+    add('canonical', 'moduleAt(uint8)', a['rewards_canonical'], 3)
+    add('rewards_canonical', 'rewards()', a['rewards'])
+    add('rewards', 'assetCount()', 2)
+    for index, asset in enumerate((D.ZERO, a['zzz'])):
+        add('rewards', 'assets(uint256)', asset, index)
+        add('rewards', 'isAsset(address)', 1, asset)
+    add('rewards', 'converter()', a['lp_converter'])
+    add('lp_converter', 'ledger()', a['rewards'])
+    add('lp_converter', 'wrapper()', D.ZERO)
+    add('lp_converter', 'v4Executor()', a['lp_v4_executor'])
+    add('lp_v4_executor', 'parent()', a['lp_converter'])
+    add('lp_converter', 'enabled()', int(lp['converter_enabled']))
+    add('lp_converter', 'conversionLossBps()', int(lp['conversion_loss_bps']))
+    add('zzz', 'allowance(address,address)', 0, a['rewards'], a['lp_converter'])
 
 
 def expected(plan, manifest, a):
@@ -98,7 +214,13 @@ def expected(plan, manifest, a):
     def add(role, signature, values, *args):
         if not isinstance(values, tuple):
             values = (values,)
-        calls.append((role, signature, calldata(signature, *args), '0x' + ''.join(chain._word(x) for x in values)))
+        # Native ETH is only a currency sentinel. Keep the general address
+        # encoder strict for contracts, authorities and all other arguments.
+        if role == 'rewards' and signature == 'isAsset(address)' and args == (D.ZERO,):
+            data = '0x' + keccak256(signature.encode()).hex()[:8] + '00'*32
+        else:
+            data = calldata(signature, *args)
+        calls.append((role, signature, data, '0x' + ''.join(chain._word(x) for x in values)))
 
     for role in ('vault', 'nft', 'canonical'):
         add('access', 'module(bytes32)', a[role], '0x' + keccak256(chain.MODULE_IDS[role].encode()).hex())
@@ -117,6 +239,9 @@ def expected(plan, manifest, a):
     add('protocol_policy', 'validateMintRecipient()', ())
     for sig in ('mintFingerprint()', 'saleFingerprint()'):
         add('protocol_policy', sig, '0x' + mint.hex())
+    if plan['schema'] == 2:
+        policy_expectations(add, plan, a['protocol_policy'])
+        lp_expectations(add, plan, a)
     for sig, value in (('canonicalChainId()', 4663), ('sequence()', 0), ('mintPrice()', price),
                        ('mintProceedsRecipient()', recipient)):
         add('vault', sig, value)
@@ -162,8 +287,8 @@ def expected(plan, manifest, a):
     return calls
 
 
-def observe(plan, manifest, capsule, rpc):
-    addresses = validate(plan, manifest, capsule)
+def observe(plan, manifest, capsule, rpc, *, with_policy=False):
+    addresses = validate(plan, manifest, capsule, with_policy=with_policy)
     calls = expected(plan, manifest, addresses)
     reader = chain.Observer(rpc, plan)
     start = int(manifest['mint_config']['teamStart'])
@@ -185,7 +310,7 @@ def observe(plan, manifest, capsule, rpc):
             require(result.lower() == wanted.lower(), role + '.' + signature)
         reader.finish()
         require(reader.head['timestamp'] < start, 'sale started during read')
-    return dict(schema=1, scope='unsealed_v12_configured_sale_only', build=plan['build'],
+    result = dict(schema=plan['schema'], scope='unsealed_v12_configured_sale_only', build=plan['build'],
                 anchor=reader.start, final_head=reader.head, runtime_count=len(addresses), getter_count=len(calls),
                 plan_sha256=D.sha(drop.canonical(plan)), manifest_review_hash=manifest['review_hash'],
                 expectation_sha256=D.sha(drop.canonical(calls)), mint_end_set=bool(plan['mint_end_revision']),
@@ -194,6 +319,14 @@ def observe(plan, manifest, capsule, rpc):
                 prelaunch_snapshot_matched=True, production_approved=False,
                 opensea_accepted=False, full_inventory_verified=False, ready_for_submission=False,
                 sealing_authorized=False)
+    if with_policy:
+        result.update(scope='unsealed_v12_configured_sale_policy_and_lp_bindings_only',
+                      protocol_policy_version=2, policy_snapshot_matched=True,
+                      configuration_revision=plan['policy2']['configuration_revision'],
+                      configuration_hash=plan['policy2']['configuration_hash'],
+                      configuration_history_verified=False, lp_reward_bindings_matched=True,
+                      lp_conversion_routes_verified=False, keeper_service_approved=False)
+    return result
 
 
 class Parser(argparse.ArgumentParser):
@@ -205,6 +338,8 @@ def main(argv=None):
     parser = Parser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--template', action='store_true')
+    parser.add_argument('--with-policy', action='store_true',
+                        help='Require schema 2 with reviewed policy and LP reward bindings.')
     for key in ('input', 'manifest', 'source-capsule'):
         parser.add_argument('--' + key, type=Path)
     parser.add_argument('--rpc-env')
@@ -213,7 +348,7 @@ def main(argv=None):
         inputs = (args.input, args.manifest, args.source_capsule, args.rpc_env)
         if args.template:
             require(not any(inputs), 'unexpected template options')
-            output = template()
+            output = template(with_policy=args.with_policy)
         else:
             require(all(inputs) and re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}', args.rpc_env)
                     and not re.search(r'PRIVATE|SECRET|PASSWORD|MNEMONIC|SIGNER|KEY', args.rpc_env), 'missing inputs')
@@ -221,7 +356,8 @@ def main(argv=None):
                 plan = drop.decode(f.read(drop.MAX_INPUT+1))
             with args.manifest.open('rb') as f:
                 manifest = drop.decode(f.read(drop.MAX_OUTPUT+1), drop.MAX_OUTPUT)
-            output = observe(plan, manifest, args.source_capsule, Rpc([os.environ[args.rpc_env]], 4663, retries=2))
+            output = observe(plan, manifest, args.source_capsule, Rpc([os.environ[args.rpc_env]], 4663, retries=2),
+                             with_policy=args.with_policy)
         drop.publish(args.output, drop.render(output))
         return 0
     except Mismatch as error:

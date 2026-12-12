@@ -420,7 +420,7 @@ def _holder_exit(g,chain,path):
         bid=g.num(n.get('bucket'),np+'.bucket'); shares=g.num(n.get('shares'),np+'.shares')
         eth=g.num(n.get('eth'),np+'.eth'); zzz=g.num(n.get('zzz'),np+'.zzz'); allocated=n.get('allocated');paid=n.get('paid')
         g.check(type(allocated) is bool and type(paid) is bool,np,'exit.boolean','Allocation/paid flags must be booleans.')
-        g.check(not paid or allocated and phase==3,np,'exit.paid','Only a ready allocated entitlement may be paid.')
+        g.check(not paid or (allocated and phase==3 and bool(eth or zzz)),np,'exit.paid','Only a nonzero ready allocated entitlement may be paid.')
         g.check(allocated or (eth==zzz==0 and paid is False),np,'exit.unallocated','Unallocated entries cannot contain principal or paid flags.')
         if ordinal is not None and phase is not None: g.check(allocated == (phase==3 or phase==2 and ordinal<cursor),np,'exit.cursor_membership','Allocation must match the frozen cursor.')
         if shares is not None and bid is not None:

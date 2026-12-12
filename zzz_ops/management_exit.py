@@ -168,6 +168,8 @@ def _principal(reader, identifier):
     allocated, paid = _bool(row[2]), _bool(row[3])
     if not allocated and (eth or zzz or paid):
         raise ManagementBlocked('principal_ledger_inconsistent', 'Unallocated NFT has principal or paid status')
+    if paid and not (eth or zzz):
+        raise ManagementBlocked('principal_ledger_inconsistent', 'Paid NFT has no principal allocation')
     return dict(eth_amount=str(eth), zzz_amount=str(zzz), allocated=allocated, paid=paid)
 
 

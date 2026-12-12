@@ -1,6 +1,6 @@
 # Project Todo
 
-**Reviewed 2026-12-12 | Contracts undeployed | Not approved for production**
+**Reviewed 2026-12-13 | Contracts undeployed | Not approved for production**
 
 The single task list for the whole PoPL project. Open a task's acceptance criteria for the detailed release requirements. There is no Todo page on the public website.
 
@@ -106,12 +106,13 @@ Custody, ownership and reward accounting.
   - Rejecting/gas-consuming recipients cannot block other payouts; unpaid liabilities remain backed for current-owner fallback. Qualify1,000 distinct holders and mixed-wallet grouped sums, token/venue faults, batching and recovery at target gas.
   - Fresh custody5 disables/rejects keeper principal_distribution; earlier optional custody4 keeper distribution is historical only. Authenticate exact current graph/runtime/version, explicit API/keeper/lineage and separate principal/history/metadata; do not count payouts as earned fees.
   - Same-pair movement/parking is pre-exit only; current canonical replacement is permanently blocked after exit starts. Preserve old codecs/journals and qualify final-source residual/terminal interaction, actual services, maximum gas and independent approval.
+  - For Ready, a paid allocation requires ETH or ZZZ originally positive. Keep single-leg and zero-unpaid cases distinct. Reconcile every ID after low-gas batch stops, even without a deferral event. The current owner can use fallback before any batch.
 
   </details>
 
 <a id="task-opensea-mint"></a>
 
-- [ ] **[Qualify OpenSea primary mint integration](docs/OPENSEA_MINT.md)** - In progress. First qualify [standard OpenSea Studio](docs/MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review) signed presales and public FCFS for simpler development and operation. Verify exact prices, authority, timing and supply before any Merkle replacement. Current V12 still needs supported custom publishing, [three original unsigned checkouts](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification) and actual settlement evidence.
+- [ ] **[Qualify OpenSea primary mint integration](docs/OPENSEA_MINT.md)** - In progress. Qualify [standard OpenSea publication](docs/MINT_INTEGRATION_QUALIFICATION.md#v12-checkout-decision) first. Check an authentic [PUBLIC-only payload](docs/OPERATOR_MANUAL.md#review-public-separately-while-presale-support-is-pending) separately. Keep V12 Merkle TEAM and ALLOWLIST while exact prices, authority, timing and reserved supply lack a verified standard equivalent. Obtain supported publication, all three original checkouts and actual settlement evidence.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -125,6 +126,7 @@ Custody, ownership and reward accounting.
   - Keep inclusive team, allowlist and public windows strictly disjoint. Match the final public end to NFT mintEnd and preserve the one-hour royalty activation window, original-recipient/phase books and fixed5% ERC2981 request. Preserve the original journals, existing consumers and null public signing. Public transactions and sealing require separate approval.
   - Bind three independent stage IDs and exact UTC windows to one sale manifest. Require the original request price guard, payer, ABI/proof and gross wei including fee. Resolve absent or incompatible platform fields without rewriting captures. Recheck the royalty deadline and configured sale at a fresh confirmed hash.
   - Prioritize the standard signed TEAM and ALLOWLIST plus public flow. Compare who enforces each rule, owner and signer powers, revocation, exact prices, stage transitions, lifetime limits, reserved supply, support and recovery costs. Preserve the selected V12 Merkle path until an explicit switch decision and separate qualification.
+  - Keep schema 2 public-only evidence separate from complete schema 1. Reject a signer-floor-only price, overlapping inclusive phases, paid settlement into protocol dependencies and release of any unused TEAM slot. Verify 13 TEAM and 400 ALLOWLIST permit 580 public with 7 still reserved.
 
   </details>
 
@@ -512,7 +514,7 @@ The data and services behind the app.
 
 <a id="task-native-production-preflight"></a>
 
-- [ ] **[Qualify the accounting7 production inventory and preflight](docs/PRODUCTION_PREFLIGHT.md)** - In progress. The [V12 construction and sale review](reports/CURRENT_REVIEW.md#v12-launch-and-recovery) covers isolated bindings, unsigned planning and two confirmed local sale snapshots using the real V12 getters. Full V12 production inventory, observer, keeper/API/consumer admission, real markets, RPC, custom checkout and independent review remain open. No legacy profile substitutions.
+- [ ] **[Qualify the accounting7 production inventory and preflight](docs/PRODUCTION_PREFLIGHT.md)** - In progress. [V12 sale and Policy2 readback](docs/OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings) has optional LP asset and converter checks. Only the original sale scope has isolated snapshots. Qualify real configured controls and the complete V12 graph, actual services, providers, markets and checkout before release.
 
   <details>
   <summary>Acceptance criteria</summary>
@@ -523,6 +525,7 @@ The data and services behind the app.
   - Unsigned pre-seal planning orders typed configuration families and exact units/orientation/native/decimal/ZZZ/venue/converter/artwork/OpenSea fields. Unknown own/dependent values block/null calldata; bootstrap/getter helpers/code/state/authority/simulation/readiness remain unverified until actually observed.
   - Use the [assembled V12 pins](docs/DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate) with bitmap/payload7 and the reviewed contribution budget/full20%. Preserve legacy12M defaults, 24M maintenance and internal allowances. Size and source admission do not qualify constructors, markets, gas or actual fees.
   - Qualify independently established chain4663 genesis, real addresses/dependencies/authority wallets, archive/trace/provider capacities, complete transaction/day/native funding policies and matching consumer/host/writer-checker operation before named release approval.
+  - Require independent intent and confirmed deployed reads for 19 pins, Policy2 domain revisions and configuration history, fixed LP assets, converter and authority links. A successful scoped check or an interim unset deadline cannot substitute for full admission.
 
   </details>
 
@@ -672,6 +675,7 @@ The data and services behind the app.
   - Raw closes remain price-independent, guarded resume retains financial protections, and distribution uses explicit reviewed gas/count budget while preserving every selected ID, current-owner right and original caller floors/expiry.
   - Use confirmed/latest controls and exact simulations with frozen gas/fee/funding, cursor/owner revalidation and actual receipt reconciliation; ABI cannot pin later ownership/cursor. Refuse occupied/dangling output before input/RPC; preserve exclusive uncertain artifacts.
   - Contract-wallet envelopes, actual provider/fees/gas/host operation and independent acceptance remain separate; new preparers do not change underlying authority or existing journals/services.
+  - Rebuild unsigned management reviews against the selected tool hashes. Refuse empty paid allocations independently of matching totals and reconcile all submitted IDs before a retry.
 
   </details>
 
@@ -729,6 +733,7 @@ What holders see and use.
   - 27November approved500k LP reads/three-NFT groups retain24M total and all API/financial limits. Actual normal32NFT/65-currency checkpoint construction passes3098reads/6194POST/5.400401s with exact rights; original failures remain. The original eight-card Source10 journey expires after33requests/117.628s before final assertions. New request-local raw/digest reuse completes the actual32NFT/66-descriptor wallet plus eight cards in83.708s/36GETs with independent raw totals and final freshness; all limits remain. First83.825s capture remains NONPASS from artifact size, followed by output-only bounded capture correction. This finite fixed-head local pass does not qualify full1000F6/lineage/provider/moving-chain operation; CWR09 now has separate explicit fixed-block source and finite moving-head proof; sustained/provider/maximum acceptance stays open. Use the source-scoped F6/consumer/provider outcomes in reports/CURRENT_REVIEW.md. The1000NFT/66-descriptor model fits individual requests but17pages take121.438s without physicalHTTP; those earlier sources do not qualify complete120s/maximum-normal-F6. The newer R10 finite normal1000-NFT/66-descriptor/eight-card pass is recorded in the current review; lineage/provider/concurrency/adoption remain open.
   - CWR09 implemented through explicit fixed_block_nft_view_profile1: detail/history use the same captured number AND hash, legacy omitted profile remains. Nine NEW checks plus actual normal32NFT/eight-card36GET moving-head/indexer-lag-ahead proof complete84.262s; final age114.514s leaves5.486s under unchanged120. Keep exact accounting/full86400/canonical/depth/cancel checks; match NEW checkpoint/API/worker/proxy/consumer before separate adoption. This finite proof does not qualify sustained/provider/1000NFT operation.
   - CWR07 acceptance: qualify the genuine normal1000-NFT/66-descriptor wallet and eight cards within actual120s including final independent raw totals/canonical checks and full86400-second history. Retain every own monetary/identity/code/pin proof, 15-ID completed groups, source-bound reviewed catalogue/checkpoint, typed default-off admission/summary selectors, independent metric unavailability and unchanged request/cache/gas/memory/queue/signing limits. Keep original failures/source scopes; do not relabel old checkpoints or repeat passed construction/suites. Correctly bound wrapper gas and matching browser-prefix routing are required. Provider, lineage, residual, concurrency and site/service/checkpoint adoption remain separately qualified. Current finite outcomes: reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07.
+  - Validate exit payment against original raw principal in the API and consumer, including one positive leg, zero unpaid and inconsistent paid-zero data. Qualify actual mint3/Policy2 consumers with matching checkpoints before adoption.
 
   </details>
 
@@ -903,6 +908,7 @@ Three required testing layers, with source-bound evidence.
   - Qualify actual independent feeds/routes/authorities/OpenSea/content/current consumers, provider complete fees/trace/archive capacities, real Linux/key/host/storage/restore/alerts/sustained operation and matching rollout before final configuration approval.
   - Frozen review packages bind committed Git/tree/source/dependency/required-input identities and preserve historical schemas, with independently authenticated Git for reproduction; no extraction, arbitrary execution, overwrite, source-hash bypass or forged readiness.
   - Follow all83 stable task owners and23 ordered acceptance packages with separate deployment, unsealed runtime/immutable/role readback, full seal readiness and public-opening approvals. Local consistency/internal consolidation is not independent security or real-funds authorization.
+  - Resolve [V12 package review](reports/CURRENT_REVIEW.md#v12-package-review) blockers against the exact release, with independent review of dependency assumptions, changing service pins and all irreversible setup decisions. No carryover of older runtime approvals.
 
   </details>
 
@@ -1087,6 +1093,7 @@ Seven audit workstreams. Local checks are partial evidence; independent review a
   - If future-chain support is separately designed, require independently qualified chain-specific finalized source-retirement proof/commitment before irreversible destination rights, with exact verifier/provider/configuration and a new compatibility boundary; do not import historical bridge rows as current state.
   - Approved code hashes do not prove honest successor economics. Import without ERC721 callbacks cannot prove an old escrow releases a replacement NFT; retain read-only holder/code inventory and unresolved holders.
   - Use the [maximum calldata and fee screen](docs/ROBINHOOD_GAS.md#recovered-1000-nft-v11-calldata-and-fee-screen) and [matched Nitro evidence](reports/CURRENT_REVIEW.md#verified-v11-nitro-commit-and-funded-abort) within their recorded scopes. For a selected V11 release, require complete estimates at exact predecessors for both paths, actual escrow compatibility, full workload dimensions, recovery, matching consumers and independent review. Keep V10 successors matched to a sealed V10 source.
+  - At actual minted count and currency breadth, budget full V12 export, import, funding and abort by domain including all aliases. At 1,000 NFTs and 17 royalty currencies even a one-bucket example requires at least 6,054 commit or 6,078 funded-abort calls. Obtain real time and fee estimates.
 
   </details>
 
@@ -1184,6 +1191,7 @@ Decisions and rehearsals before real funds.
   - Stage actual cold tokenURI/source-call gas and final chain/collection/media plus OpenSea JSON/SVG/cache/ERC4906/initial assignment/activation/growth/transfer/exit refresh and eventual delivery; synthetic20case reads or preloaded assets do not qualify marketplace behavior.
   - Optional metadata_refresh.lifecycle_version2 requires exact accounting7/renderer/runtime and durable identity, with legacy0 separate; watcher uses confirmed read limits/serial keeper nonce/gas/pending recovery, up-to50batch work and20-or-more passes for1,000NFTs, backlog/outage/restart/reorg review and unchanged-repeat suppression.
   - Keep notifications/read-only lenses in their fixed companion without new custody authority or wire reinterpretation; actual provider/host/watcher/site rollout and independent qualification remain open, with no public signer/service/Anvil/journal change.
+  - Keep the [4,000 file lookups](evidence/v12-audit-20261213/CHECKS.json) separate from the release directory proof. Verify actual served bytes, tokenURI, gateway availability, marketplace refresh and activated artwork with LP-exited status.
 
   </details>
 
@@ -1237,6 +1245,7 @@ Decisions and rehearsals before real funds.
   - Before adoption require actual bootstrap/role/module/helper/token/venue/artwork/mint/policy/readback, the complete 39-instance graph and all 124 V12 construction reads plus configured settings and complete source/receipt/runtime/immutables; unknown values remain blocked/null/unverified, not guessed from an offline plan.
   - Qualify complete target constructor/calldata/setup fees and actual maximum cold workload with fresh full padding, original gas/fee/day/native-funding and internal allowances. Historical2.5M keeper example/body measurements/local constructor doubles cannot justify raising limits or imply public deployment acceptance.
   - Keep separately authorized stages: fresh exact construction/bindings, actual deployed readback, complete seal readiness and public opening. Old private slots/payloads/journals, mint/rarity inventory and local rehearsal addresses are never relabelled as final; independent approval remains required.
+  - Require exact V12 compiler input/output and object identity in addition to size. Refuse collisions between known contracts, sequencer, paid recipients and authority roles before transaction planning. Independently validate unknown children, wallet control and payment acceptance.
 
   </details>
 
@@ -1276,4 +1285,4 @@ Current source-chain custody and destination qualification, plus explicitly defe
 
 Generated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.
 
-Snapshot SHA-256: `c91babf49802ecc37acc821bf33114fb04d87a02d248423c6b3bf961e80a39f6`.
+Snapshot SHA-256: `7281a1f6a52b713c53a924393f223290a6bfc8a9bdf413df7a9bb0a9821ffd40`.

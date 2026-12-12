@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "build": "fixed-artwork-20261212",
+  "review": "2026-12-13",
+  "baseline": "ec0335fab4cee5ccab9188912b3d1e4e2c09be8c",
+  "website_source": "46ed375e5042dc6294c5297aca4ca6d03541ed0e",
+  "sha256": {
+    "frontend_api/principal_return.py": "b42bca1e9736e7641732f3701baa9706b7fb53be550627bc1070d9ec30bae6a5",
+    "scripts/build-fixed-artwork.py": "19d7f0a81f80264bfb5325c5e1a110ceba7ebce1f4b8786058d8d7329990dc84",
+    "scripts/observe-fixed-artwork-mint.py": "84d2bbd412f40e3b1de80caecadf5eb9a54704606875a093cf43ce5ed82cf392",
+    "scripts/review-opensea-checkout.py": "ab78880ca8d05a94e11685ea10f8a80d07c58b6da9bf4f6825fa584dc36219b0",
+    "zzz_ops/deployment_plan.py": "362d5c470b0575c199a4a20799727e64b03c2aca641b26c83ec64930b8345f5d",
+    "zzz_ops/deployment_sequence.py": "4eb43145f22b9fe4513e289425fd2f1949e4eea3241e90647a7e32e4edc305a7",
+    "zzz_ops/management_exit.py": "41f9b4cb7b9584fc5a4210c9267b98bb8837854a60265268efce34867e2dc5a2",
+    "zzz_ops/preseal_plan.py": "738f8014fc91afd42921aad83663ab90c578ccfc786d7a489011baa59ab1d5e7",
+    "zzz_ops/production_v6.py": "acde6a6a9d3177863189268c527c54d8b974df6e3bfdb48f65e58bfb3c2789a0",
+    "tests_python/test_deployment_authority_inputs.py": "52dcf73f7cf7de3fb7d62a4f97f2290eb10e4fea10d8461b1406adeb4ab1369a",
+    "tests_python/test_fixed_mint_observation.py": "1b7792d1d330a9d88726ccab021e6552cb727c1527590c66bfa08cdd908a89a4",
+    "tests_python/test_inventory_custody.py": "29f0973f24c8bc07b33a235c2471ca4fb96c0401dbe42a480a510596438da92a",
+    "tests_python/test_management_exit.py": "e4f08b334ff9d7323f649d7d732f119da0620cceaa76c68df3f694802aae83fd",
+    "tests_python/test_opensea_checkout.py": "dd2a08960b9d0db92d5ee52cfe6c733e4ae20a1553c86c7fd5f05c3685cd0919",
+    "tests_python/test_production_v6.py": "9ecbfce02a698857785e7d0b8c9777b2c0697cac8ab733b049435376c1bd5e10",
+    "tests_python/test_fixed_artwork_reproduction.py": "8df55d0014def062060c24a9c1ca9c707df657381c1108a8236e619720847e66",
+    "evidence/v12-audit-20261213/INVENTORY.json": "aa3ad2043320f8bfd8b4bb2d724da9df22b618274678f3e6aa0d9441e8573736",
+    "evidence/v12-audit-20261213/CHECKS.json": "c207d6efdfc5bd6442a13dc1a8ff7e672c3c8c5d7c2f35813914a73cc3b3c00b",
+    "evidence/v12-audit-20261213/verify.py": "664a981b3e6bfd8a6d0ffc579509cdf7206560451d4e76d64487c4dd3728f170"
+  },
+  "inventory": {
+    "old_named": 2297,
+    "named": 2301,
+    "same_except": [
+      "python_definitions",
+      "python_digest"
+    ],
+    "command": "python scripts/check-fixed-artwork-workload.py --source-capsule /review/NEW-fixed-artwork-source --check evidence/v12-audit-20261213/INVENTORY.json"
+  },
+  "screen": "python -B evidence/v12-audit-20261213/verify.py (stdout JSON, requires sibling website with pinned artwork commit)",
+  "checks": {
+    "checkout_and_known_roles": {
+      "passed": 7,
+      "replay": "python -B -m unittest -v tests_python.test_deployment_authority_inputs.DeploymentAuthorityInputTests.test_v12_wallets_exclude_every_top_level_target_and_known_dependency tests_python.test_deployment_authority_inputs.DeploymentAuthorityInputTests.test_v12_allows_unresolved_preview_and_real_wallet_reuse tests_python.test_deployment_authority_inputs.DeploymentAuthorityInputTests.test_v12_derived_collision_stops_before_reading_artifacts tests_python.test_opensea_checkout.OpenSeaCheckoutTests.test_scoped_public_uses_only_original_pair_and_never_qualifies_presales tests_python.test_opensea_checkout.OpenSeaCheckoutTests.test_scoped_public_keeps_price_window_and_calldata_guards tests_python.test_opensea_checkout.OpenSeaCheckoutTests.test_known_payment_targets_refused_even_with_a_rebuilt_manifest tests_python.test_opensea_checkout.OpenSeaCheckoutTests.test_exact_v12_three_stages_bind_wire_and_round_fee_on_batch"
+    },
+    "child_and_sale_plan": {
+      "passed": 2,
+      "replay": "python -B -m unittest -v tests_python.test_deployment_authority_inputs.DeploymentAuthorityInputTests.test_v12_child_and_sequencer_roles_cannot_substitute_for_wallets tests_python.test_opensea_checkout.OpenSeaCheckoutTests.test_preseal_rejects_team_rollover_and_payments_to_actual_children"
+    },
+    "reproduction": {
+      "passed": 4,
+      "replay": "python -B -m unittest discover -s tests_python -p test_fixed_artwork_reproduction.py -v",
+      "scope": "Retained V12 compiler streams, changed input, profile, same-length bytes and added dependency. No solc invocation."
+    },
+    "policy_binding_readback": {
+      "stages": [
+        {
+          "passed": 6,
+          "replay": "python -B -m unittest -v tests_python.test_fixed_mint_observation.V12Observation.test_policy2_snapshot_matches_at_one_anchor_without_live_admission tests_python.test_fixed_mint_observation.V12Observation.test_policy2_template_and_downgrade_refusal tests_python.test_fixed_mint_observation.V12Observation.test_policy2_refuses_wrong_revision_or_unreviewed_terms tests_python.test_fixed_mint_observation.V12Observation.test_policy2_refuses_child_and_external_payment_collisions tests_python.test_fixed_mint_observation.V12Observation.test_policy2_refuses_same_block_mismatch_before_success tests_python.test_fixed_mint_observation.V12Observation.test_actual_compiler_abi_contains_all_expected_reads"
+        },
+        {
+          "passed": 6,
+          "replay": "python -B -m unittest -v tests_python.test_fixed_mint_observation.V12Observation.test_policy2_snapshot_matches_at_one_anchor_without_live_admission tests_python.test_fixed_mint_observation.V12Observation.test_policy2_template_and_downgrade_refusal tests_python.test_fixed_mint_observation.V12Observation.test_policy2_refuses_child_and_external_payment_collisions tests_python.test_fixed_mint_observation.V12Observation.test_actual_compiler_abi_contains_all_expected_reads tests_python.test_fixed_mint_observation.V12Observation.test_lp_refuses_missing_or_mixed_plan_and_bad_keeper tests_python.test_fixed_mint_observation.V12Observation.test_lp_listing_parentage_permissions_and_allowance"
+        },
+        {
+          "passed": 2,
+          "replay": "python -B -m unittest -v tests_python.test_fixed_mint_observation.V12Observation.test_actual_compiler_abi_contains_all_expected_reads tests_python.test_fixed_mint_observation.V12Observation.test_initial_zero_end_stays_interim_even_with_lp_bindings"
+        }
+      ],
+      "unique_methods": 9,
+      "scope": "Successive changes to the unsealed reader. Synthetic canonical responses plus actual compiler getter ABI. Repeat appearances count once. No V12 chain run or full admission."
+    },
+    "holder_exit": {
+      "passed": 4,
+      "replay": "python -B -m unittest -v tests_python.test_inventory_custody.InventoryCustodyTests.test_paid_return_requires_at_least_one_nonzero_original_leg tests_python.test_inventory_custody.InventoryCustodyTests.test_terminal_return_remains_separate_from_rewards_and_has_no_stale_idle tests_python.test_management_exit.ManagementExitTests.test_distribution_rejects_empty_paid_allocation_even_with_other_eligible_ids tests_python.test_production_v6.PolicyProductionV6Tests.test_shared_exit_inventory_rejects_paid_zero_even_when_all_totals_match"
+    },
+    "website": {
+      "passed": 3,
+      "repository": "ABEF/AAA-website",
+      "replay": "node --test --test-reporter=spec --test-name-pattern=\"paid exit requires|allocated pending payout and zero|actual backend source9 DTO validates: principal_paid\" tests/source9-data.test.mjs tests/metadata-fallback.test.mjs"
+    }
+  },
+  "prior_failures": [
+    "V12 top-level known contract substitutions admitted offline for keeper/guardian (31 each) and mint recipient (24).",
+    "Three negative principal tests accepted impossible paid-zero records before correction.",
+    "A same-size object could satisfy size-only recorder checks.",
+    "Standard publication of these Merkle stages is unsupported in the reviewed Studio API. Original platform payloads are absent."
+  ],
+  "scope": "Review record and targeted outcomes, not full CI or approval. No executed unchanged suites, no public transactions, no deployment or sealing. Source-only website changes. No rewritten prior inventory.",
+  "production_approved": false
+}

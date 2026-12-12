@@ -14,8 +14,9 @@ def read(p, identifier, status, shares, owner, lifecycle, block):
     row = p._call(p.contracts['principal_exit'].address, 'principalOf(uint256)', identifier, block=block, words=4)
     eth, token = int(row[0], 16), int(row[1], 16)
     allocated, paid = _bool(row[2]), _bool(row[3])
+    # Cumulative rounding can allocate zero. Migration skips those rows without paying them.
     if ((not allocated and (eth or token or paid)) or (phase < 2 and allocated) or
-            (phase == 3 and not allocated) or (paid and phase != 3) or
+            (phase == 3 and not allocated) or (paid and (phase != 3 or not (eth or token))) or
             (shares == 0 and (eth or token)) or (status == 5 and phase == 0) or
             (phase >= 2 and shares != 0 and status != 5)):
         raise ProjectionError('Inconsistent NFT principal-return accounting')

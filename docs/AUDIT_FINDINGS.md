@@ -1,6 +1,6 @@
 # Consolidated audit findings
 
-The single current findings register, reviewed 12 December 2026. Consolidation baseline `fdd599c7698d0e1c0709a4a8b50130e5557ba508`, wallet follow-through `4ecfadf3`, CWR07 `4bd22419`, Q03 fault/aged follow-through `a61ee707` and E18 `10b52418` retain their source-specific scopes.
+The single current findings register, reviewed 13 December 2026. Consolidation baseline `fdd599c7698d0e1c0709a4a8b50130e5557ba508`, wallet follow-through `4ecfadf3`, CWR07 `4bd22419`, Q03 fault/aged follow-through `a61ee707` and E18 `10b52418` retain their source-specific scopes.
 
 The [V10 launch recheck](../reports/CURRENT_REVIEW.md#v10-launch-dependency-qualification)
 keeps Q01, Q02 and Q05 open. Q01 adds a demonstrated timestamp incompatibility
@@ -44,6 +44,33 @@ changes the following scopes without closing their external dependencies.
   opening synchronization are prerequisites. A failed currency can delay
   cutover. Neither path reopens minting. V12 uses full LP node records.
   Maximum gas, operational downtime and escrow compatibility remain unverified.
+
+## V12 decision update
+
+See the [current review by package](../reports/CURRENT_REVIEW.md#v12-package-review)
+and [scoped evidence](../evidence/v12-audit-20261213/INDEX.json). These are
+updates to existing findings. No release blocker was closed by a source check.
+
+- **Q05 / P14–16.** Prefer standard integration when equivalent. A signer floor
+  plus ticket payment still permits an incorrect ticket. An overall cap alone
+  loses team reservations under partial sales. V12 keeps both Merkle presales.
+  Public-only evidence has its own identity. Require supported publication,
+  three authentic responses and fee, settlement and metadata delivery evidence.
+- **Q04 / P02, P11, P22.** Corrected size-only reproduction acceptance, known
+  control/payee collisions and release of unused TEAM in pre-seal planning.
+  Policy2 and LP preflight now cover additional unsealed getters. Prove real
+  authorities, complete dependencies, ordered configuration and post-setup state.
+- **Q06 / CWR / P12.** Corrected acceptance of an impossible paid-zero allocation
+  in the API, inventory, distribution preparation and source consumer. It could
+  misreport or skip a row despite balanced totals. No evidence of lost principal
+  or a contract payout fault. Recreate tool reviews and qualify the matched
+  V12 host, readers and consumer independently before adoption.
+- **Q01–03 / MW01 / CF-DEP-01 / E18.** Retain market, provider, resource and
+  dependency qualifications. Full-width V12 can require thousands of governance
+  transactions. Estimate both terminal branches at actual breadth. Recovery
+  approval cannot rely on compact V11, a three-NFT run or a row-count model.
+- **Q07.** Independent audit, remediation, release review and separate
+  deployment, sealing and opening decisions remain outstanding.
 
 ## Current actionable findings and qualification
 

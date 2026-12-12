@@ -50,6 +50,12 @@ journeys retain all limits and exact accounting. These are local source/data
 checks; served sites, both null public configs and shared signer are unchanged.
 Actual full normal F6/V10/provider/history/financial latency remains open.
 
+The source-side exit reader now refuses an impossible payment with both
+original amounts zero. Keep the two consumer checks and the corresponding
+API and inventory admission together on any future release. The current
+served profiles, wallet policy, signer, journals and services are unchanged.
+V12 still requires separate mint3 and Policy2 consumer qualification.
+
 ## Version and data boundaries
 
 The separately served historical website manifest is explicitly schema3: accounting3, direct governance2,

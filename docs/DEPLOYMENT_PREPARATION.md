@@ -92,6 +92,24 @@ hashes as the trust root. V12 passes 49 normal size gates. NFT runtime is
 48-gate, 48,580-byte Access result retains its original source scope.
 [Earlier size evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/test-seal-deep-review-20261117/REVIEW.md).
 
+### V12 reproduction and address checks
+
+`scripts/build-fixed-artwork.py` now requires exact pinned compiler input and
+output bytes, build controls, source membership and all 49 recorded object
+rows. Use absolute reviewed capsule and compiler paths and a fresh output
+directory. Equal sizes alone cannot establish identity. Preserve failure
+streams and investigate differences before preparing a new directory.
+Never substitute a locally generated hash for an approved pin.
+
+In V12 the unsigned planners reject governance, guardian, keeper or mint
+recipient collisions with predicted contract addresses and fixed dependencies,
+including a configured nonzero sequencer. Check bootstrap, discovered children
+and paid recipient bindings again in the sequence and pre-seal reviews.
+Keep unused TEAM supply reserved. A successful plan cannot prove control,
+receiver acceptance, future implementation or trust independence. After setup
+use the [extended readback](OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings)
+and retain a separate full-graph launch gate.
+
 ## Inputs and outputs
 
 Start with the deliberately incomplete

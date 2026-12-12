@@ -65,13 +65,36 @@ class InventoryCustodyTests(unittest.TestCase):
         with self.assertRaisesRegex(ProjectionError,'canonical custody'):
             wallet_read(p,OWNER,90,0)
 
-    def test_terminal_return_remains_separate_from_rewards_and_has_no_stale_idle(self):
+    def ready_exit(self):
         f=self.fixture;c=f.c
         f.rpc.put(c['access'],'lpExitStarted()',values=(1,))
         f.rpc.put(c['principal_exit'],'exitPhase()',values=(3,))
         f.rpc.put(c['vault'],'nftStatus(uint256)',(self.identifier,),(5,))
         f.q.position[1]=0;f.q.position[2]=0;f.q.position[3]=0;f.q.position[7]=5
         f.rpc.put(c['nft'],'currentLPValue(uint256)',(self.identifier,),(1,0))
+
+    def test_paid_return_requires_at_least_one_nonzero_original_leg(self):
+        self.ready_exit()
+        f=self.fixture;exit_address=f.c['principal_exit']
+        f.rpc.put(exit_address,'claimablePrincipal(uint256)',(self.identifier,),(0,0))
+        for eth,zzz,paid in ((0,0,False),(1,0,True),(0,1,True),(0,0,True)):
+            f.rpc.put(exit_address,'principalOf(uint256)',(self.identifier,),(eth,zzz,1,int(paid)))
+            for name,call in (('nft',lambda:self.p.nft(self.identifier)),
+                    ('collection',lambda:self.p.collection(99)['positions'][0])):
+                with self.subTest(endpoint=name,eth=eth,zzz=zzz,paid=paid):
+                    if paid and not (eth or zzz):
+                        with self.assertRaisesRegex(ProjectionError,'Inconsistent NFT principal-return accounting'):
+                            call()
+                        continue
+                    result=call()['principal_return']
+                    self.assertIs(paid,result['paid'])
+                    self.assertEqual([str(eth),str(zzz)],[a['allocated_raw'] for a in result['assets']])
+                    self.assertEqual(['0','0'],[a['claimable_raw'] for a in result['assets']])
+                    self.assertFalse(result['holder_claim_available_by_lifecycle'])
+
+    def test_terminal_return_remains_separate_from_rewards_and_has_no_stale_idle(self):
+        self.ready_exit()
+        f=self.fixture;c=f.c
         f.rpc.put(c['principal_exit'],'principalOf(uint256)',(self.identifier,),(123,456,1,0))
         f.rpc.put(c['principal_exit'],'claimablePrincipal(uint256)',(self.identifier,),(123,456))
         detail=self.p.nft(self.identifier)

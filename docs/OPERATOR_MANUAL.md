@@ -1423,7 +1423,7 @@ artifact expiry is not a contract deadline on begin/allocation/distribution;
 actual cursor/beneficiary are determined at inclusion. Readiness remains false.
 See [verification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/operator-management-20261109/REVIEW.md).
 
-Fresh deployment inventories use chain-local `factory_payload_version:6`, `ROYALTY_ALLOCATION_VERSION()==2` and reviewed [payload6 pins](FACTORY_CODE_STORAGE.md) from `activation-final-six-20261118`. Factory6 selects new exact immutable Royalty bytes; allocation2 rights and wire records remain unchanged. This is not an after-seal upgrade. Existing payload3/4/5 configurations, deployments and journals remain historical. Use fresh source/runtime pins; never copy old private storage or rewrite saved reviews.
+The earlier F6 build uses `factory_payload_version:6` and [payload6 pins](FACTORY_CODE_STORAGE.md). Fixed-artwork V12 requires the bitmap factory payload **7** and `ROYALTY_ALLOCATION_VERSION()==2`. Verify constructor bytes, runtime pins and separate source identity before setup. Allocation version alone cannot identify storage. Never reuse an earlier private storage image, config or journal.
 
 ## Whole-project workload review and large-wallet reads
 
@@ -2451,8 +2451,12 @@ finding a provider or quote. Review these points before preparing a new policy:
   alone does not make it usable.
   Converter rules and native principal rules remain separate; wrapperzero
   cannot gain v3 after sealing, and current automated conversion is native-v4 only.
-- Keep the3% marginal-LP budget separate from3% source agreement. Hypothetical
-  upper/lower1.03 consumes almost that entire LP budget before trading costs.
+- Compare the two values used by `ZZZContributionPricing.finish`. With
+  hypothetical lower $100 and upper $103, 3% source agreement can pass but
+  97% of the upper value requires **$99.91** in each of marginal physical LP
+  and net NAV. A tighter 2% venue limit can independently require **$100.94**
+  of net NAV. Inspect actual integer floors and rounding, plus idle and caller
+  minima. Requote or await better execution when a guard fails.
 - Verify archive **state**, not just headers. The public RPC later refused an
   eleven-minute-old state while retaining its header. Use a separately qualified
   archive/trace provider; never merge a later observation into an older review.
@@ -3111,6 +3115,13 @@ For the pool and review commitment described above, governance calls
 `PortfolioPolicy.setMode(POOL,true,reviewHash)` to request hybrid mode, or
 `setMode(POOL,false,reviewHash)` to request single-main mode. Confirm the setter
 receipt, desired mode and pending geometry revision. This call moves no funds.
+
+Before retrying a geometry change, reconcile the original receipt and read
+`PortfolioPolicy.geometryRevision(pool)`, `appliedRevision(mainPositionId)`
+and `configurationPending(bucket)` together. While residual mode is enabled
+even a repeated same-value `configureMainAllocation` or `configureResidualGap`
+increments geometry revision and can schedule a replacement. A pending
+configuration is a reason to check execution, not to submit the setter again.
 
 The keeper applies the request through a successful ordinary `Vault.rebalance`
 only after the configured hard cooldown—initially **12 hours since the last
@@ -4062,9 +4073,9 @@ royalty-custody drains. Normal moves and parking remain reversible before exit.
 | Switch to another same-pair pool | Admit the reviewed native ETH/fixedZZZ fee tier. Simulate governance Migration.moveFunds(bucket,pool,minLP,deadline); verify actual LP/ticks, unchanged shares, retained value and deliberate sole contribution-pool cutover. No external recipient. |
 | Temporarily park LP | Pause; use exact Migration.park(ParkingRequest), current nonce/epoch/LP/shares/currencies and raw minima. Principal remains attributed in the Vault. No USD oracle required; venue/token checks remain. |
 | Restart parked LP | Before collective exit, revalidate feeds/venue/limits, unpause and call Migration.resume(bucket,pool,minLP,deadline). Verify actual LP and unchanged shares. |
-| End collection LP | Pause and review irreversible shutdown. Governance beginCollectiveExit(reviewHash), then closeBucket for each bucket with raw ETH/ZZZ minima. No conversion or custody recipient. Pending compound joins principal; earned rewards and buyback backing remain separate. |
-| Deliver principal without holder action | Governance calls allocatePrincipal(max32) to completion, then distributePrincipal(max32 IDs). Current owners receive exact allocated ETH+ZZZ. Inspect paid/deferred markers; low gas can leave later IDs unprocessed. |
-| Rejected owner payment | Other payouts continue. Retry unpaid IDs, or actual owner claimPrincipal(id,recipient). ERC721 approval/operator authority cannot redirect funds. Both assets stay backed on failure. |
+| End collection LP | Governance pauses and calls `Migration.beginCollectiveExit(reviewHash)` once. Requires at least one funded bucket. Irreversible. Enumerate `settlementBucketCount()` and `settlementBucketAt(index)` from zero. Call `closeBucket(id,minimumETH,minimumZZZ,deadline)` only for outstanding snapshots. Raw principal units, Unix deadline within ten minutes, no swap. |
+| Deliver principal without holder action | Governance waits for `remainingBuckets()==0` then calls `allocatePrincipal(maximum)` for 1–32 ordinals until Ready. Call `distributePrincipal(ids)` for 1–32 NFT IDs. Reconcile each `principalOf(id)` and `claimablePrincipal(id)` plus both remaining totals. A successful batch can stop early without a deferred event. |
+| Rejected or pending owner payment | Both legs remain owed on rejection. Retry unpaid IDs after receipt review. In Ready the current owner can call `claimPrincipal(id,recipient)` for a positive unpaid allocation even before a batch. No governance or ERC721 operator redirection. [Exit reconciliation](HOLDER_COLLECTIVE_EXIT.md#operator-procedure). |
 | Token/chain migration | Exit returns assets to holders; no protocol bridge, issuer exchange or external treasury custody remains. A fresh project/deployment does not inherit these principal rights automatically. |
 
 The exit is permanent: unpause cannot reopen minting, activation, growth,
@@ -4510,7 +4521,7 @@ with `lp_routing_version:3` for the fresh execution-source capability; omission/
 retains the separately reviewed historical LP2 profile. Exact module/Budget/helper
 runtime pins and reciprocal parents; the complete new policy/math/physical
 executor graph; explicit 60–240 second main loop and new private state paths.
-Current schema17/mint2 production observation is separate from keeper live
+Earlier schema17/mint2 production observation is separate from keeper live
 configuration; an inventory schema is not a keeper version or journal upgrade.
 Leave live review/runtime pins unset and dry run enabled until real deployment
 bindings, gas/spend limits, providers and schedules are qualified. Enable
@@ -4875,6 +4886,32 @@ price. Do not authorize a signer, change Access or edit calldata. Resume
 the Merkle review below with compatible evidence. This review requires
 no transaction, restart or rollback.
 
+#### Review PUBLIC separately while presale support is pending
+
+First compare [standard Studio publication and checkout](MINT_INTEGRATION_QUALIFICATION.md#v12-checkout-decision).
+Preserve the V12 proof manifest and both reserved stages. Never enable a signer or
+change contract ownership to obtain an example. An authenticated PUBLIC example
+can be reviewed independently of TEAM and ALLOWLIST.
+
+Use the same fields, units, byte limits and source checks in the next procedure.
+In a fresh private plan set integer `schema` to `2` and include **only** the
+`public` member inside `stages`. Keep the full manifest. The only required capture
+pair is `public.request.json` and `public.response.json`. Use the actual stage UUID,
+wallet intent and reviewed inclusive public window. For one default mint the
+builder request has integer quantity 1 and `max_mint_price` string `"50000000000000000"`.
+
+~~~text
+python scripts/review-opensea-checkout.py /review/PUBLIC.json --public-only --manifest /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source --captures /review/private-bodies --output /review/NEW-public.json
+~~~
+
+Expect `popl_v12_public_checkout_only` with two missing phases and a separate
+digest. This cannot clear either presale, authenticate a body or prove settlement.
+A mismatch stops review. Keep the refusal and investigate the original bytes,
+caller, price, publication and recipient bindings. For full review collect all
+three pairs and use schema 1 without the flag. Both forms reject the NFT,
+SeaDrop and fixed native dependencies as creator or positive-fee recipients.
+Check the full graph and actual payment acceptance separately.
+
 #### Resume unsigned OpenSea checkout qualification
 
 Start from the [published fixed-artwork build](https://github.com/ABEF/AAA/tree/cd3978263dd84f5caccbc5187632eb4dc61edff2/profiles/fixed-artwork).
@@ -4992,6 +5029,40 @@ inspect the named getter or input, verify chain, confirmation depth, time,
 runtime and permissions, then use a fresh reviewed anchor and output. Never
 substitute latest state or change a reviewed expectation to fit the result.
 If TEAM has begun, a pre-sale snapshot can no longer qualify that sale.
+
+#### Extend the sale check to Policy2 and LP bindings
+
+Use this opt-in read after the related roles, LP assets and conversion controls
+are configured, while **unsealed**, with no mints and before TEAM. Make new
+files for the template, filled review and result. The RPC argument names the
+environment variable. No signing, setter, approval or service restart is involved.
+
+~~~text
+python scripts/observe-fixed-artwork-mint.py --template --with-policy --output /review/NEW-v12-policy.json
+python scripts/observe-fixed-artwork-mint.py --with-policy --input /review/reviewed-policy.json --manifest /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_REVIEW_RPC --output /review/NEW-policy-observation.json
+~~~
+
+Use integer schema 2 with all the preceding core fields and types. Obtain intended
+values from independent approved records and resolve immutable runtime bytes
+from the actual build. Never copy a failed observation back as its own expectation.
+
+| Extra input | Units and source |
+| --- | --- |
+| `contracts` | Add address and Keccak runtime pins for `rewards`, `rewards_canonical`, `lp_converter`, `lp_v4_executor`, `pools`, `activation_assets`, `activation_assets_factory`, `buyback`, `migration` and fixed `zzz`. Include the matching child at `Handoff.moduleAt(3)`. SeaDrop remains pinned by the tool. |
+| `policy2.entry` / `maintenance` | Canonical decimal strings for each template field including positive domain revision. Use USD × 10¹⁸ for activation and growth, basis points for idle (e.g. `"500"` for 5%). Compare the two distinct idle limits. |
+| `policy2.gas` / `royalty_balance_gas` | Decimal strings in gas units. Payout, source call and royalty sync each 100,000–1,000,000. Separate balance cap 10,000–1,000,000. Include the gas revision even for a balance-only change. |
+| `policy2.metadata` | Increasing positive enhanced and singularity thresholds in USD × 10¹⁸, plus revision, all decimal strings. |
+| `policy2.configuration_revision` / `configuration_hash` | Decimal string equal to the sum of all five domain revisions minus five. Sale comes from the manifest and top-level sale revision. Independently review the ordered changes and nonzero bytes32 commitment. Matching the getter does not prove event history. |
+| `lp_rewards` | Expected limited `keeper` address, Boolean `converter_enabled`, decimal strings `conversion_loss_bps` (0–1,000, e.g. `"100"`) and `zzz_decimals` (0–18). Use the exact reviewed token, never its symbol alone. |
+
+Expect 19 pins and `lp_reward_bindings_matched=true`. Verify ETH then fixed ZZZ,
+LP ledger and canonical peer, converter, executor, zero wrapper, zero ZZZ
+allowance and pre-seal keeper enrollment. Enrollment alone does not permit
+operation while unsealed. Missing deadline, stale blocks, changed code, broken
+links, mismatched revisions or a failed read keep launch blocked. Correct setup
+only under separate authority, then regenerate at a fresh confirmed anchor.
+Schema 1 is the narrower sale check. Neither qualifies routes, full deployment,
+platform acceptance, history, services or sealing.
 
 #### Configure and recover the original V12 sale
 

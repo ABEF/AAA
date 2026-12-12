@@ -1,8 +1,8 @@
 # Collective LP exit to NFT holders
 
-Fresh source candidate: accounting **7**, custody **5**, exact-LP canonical
-**V10** for mint2. Original V9 deployments retain their own peer boundary. Production is **NOT APPROVED**. External principal and royalty custody
-exits are removed. Existing deployments are not upgraded or relabelled.
+The fixed-artwork V12 candidate uses accounting 7 and custody 5.
+Keep the mint2 V10 and earlier V9 peer identities separate. Production is
+**NOT APPROVED**. Existing deployments and evidence keep their original scope.
 
 ## Rights and authority
 
@@ -90,6 +90,9 @@ review changes nothing. [Source verification](https://github.com/ABEF/AAA/blob/f
    `Migration.beginCollectiveExit(reviewHash)` as governance. It validates all
    funded buckets before setting the irreversible `Access.lpExitStarted` lock
    through the Vault's reentrancy barrier. Guardian pause alone cannot start exit.
+   At least one bucket must be funded. Read `settlementBucketCount()` and
+   `settlementBucketAt(i)` for zero-based indices at a confirmed anchor.
+   Skip unused reservations. Reconcile any previously closed snapshots.
 3. Simulate/call `closeBucket(bucketId,minimumETH,minimumZZZ,deadline)` for every
    snapshotted bucket. The operation harvests/closes both actual main/residual
    positions; no auxiliary may remain. Minimums are raw **total principal** including idle and
@@ -109,10 +112,15 @@ review changes nothing. [Source verification](https://github.com/ABEF/AAA/blob/f
    Each payout is isolated and gas-bounded. A low-gas batch may stop early:
    inspect `PrincipalPaid`, `PrincipalDeferred` and `principalOf(id)`, then retry
    unpaid IDs. Do not assume every submitted ID was paid.
+   The loop can break below `payoutGas + 60000` without emitting a deferral.
+   In Ready, a paid entry must have at least one positive original leg. A zero
+   allocation stays unpaid and requires no retry. A single positive leg is valid.
+   Compare `claimablePrincipal(id)`, both remaining totals and the final receipts.
+   Refuse inconsistent data even if the global amounts balance.
 6. If a receiver rejects payment, its complete ETH+ZZZ payout reverts and stays
    backed; other owners still receive theirs. Retry, or the actual current owner
    calls `claimPrincipal(nftId,recipient)` for a compatible recipient. ERC721
-   approval grants no redirect authority. There is no operator seizure/override.
+   approval grants no redirect authority. The owner fallback is available for any unpaid positive allocation in Ready without waiting for a failed payment.
 7. Reconcile all allocations, payouts, remainingETH/remainingZZZ and actual
    backing. Unsolicited prefunds stay excluded and have no sweep. Continue NFT
    ownership, future royalty receipts and existing reward/royalty claims.

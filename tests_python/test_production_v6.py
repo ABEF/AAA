@@ -12,6 +12,23 @@ class PolicyProductionV6Tests(unittest.TestCase):
             context.start();self.addCleanup(context.stop)
         self.cfg=F.fixture()
     def result(self,cfg=None):return P.validate(cfg or self.cfg,expected_commit=F.COMMIT,now=F.NOW)
+    def test_shared_exit_inventory_rejects_paid_zero_even_when_all_totals_match(self):
+        chain=F.H.F.exited(self.cfg,count=201)['chains'][0]
+        obs=chain['holder_exit']['observed']
+        obs['buckets'][0]['portfolio']=None
+        # 201 equal shares of 100 / 200 units. The first gets nothing, the second one ZZZ unit.
+        empty,one=obs['nfts'][:2]
+        self.assertEqual((0,0,0,1),(empty['eth'],empty['zzz'],one['eth'],one['zzz']))
+        one.update(paid=True,claimable=[0,0])
+        obs['remaining_zzz']-=1
+        obs['balance_zzz']-=1
+        for paid in (False,True):
+            empty['paid']=paid
+            gate=P.V.Gate(F.COMMIT)
+            P._holder_exit(gate,chain,'chains[0]')
+            expected=['release.principal_exit_terminal']+(['exit.paid'] if paid else [])
+            self.assertEqual(expected,[issue['code'] for issue in gate.issues])
+
     def test_exact_schema8_twentyone_helpers_never_approve_release(self):
         r=self.result();self.assertTrue(r['inventory_consistent'],r['issues'])
         self.assertEqual(21,len(self.cfg['chains'][0]['helpers']))

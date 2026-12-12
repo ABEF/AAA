@@ -9,6 +9,8 @@ import unittest
 from unittest.mock import patch
 
 from zzz_ops import deployment_plan as D
+from zzz_ops import deployment_sequence as sequence
+from zzz_ops import preseal_plan as preseal
 
 
 def reviewed_input():
@@ -22,6 +24,61 @@ def reviewed_input():
 
 
 class DeploymentAuthorityInputTests(unittest.TestCase):
+    def test_v12_child_and_sequencer_roles_cannot_substitute_for_wallets(self):
+        profile = D.FIXED_ARTWORK_PROFILE
+        account = '0x' + 'eb' * 20
+        for child in preseal.CHILDREN:
+            for role in ('keeper', 'guardian', 'sequencer'):
+                plan = preseal.example(profile=profile)
+                plan['child_addresses'][child] = account
+                plan['constructor_input']['inputs'][role] = account
+                expected = 'preseal_sequencer_collision' if role == 'sequencer' else 'preseal_authority_child_collision'
+                with self.subTest(role=role, child=child), self.assertRaisesRegex(D.PlanError, expected):
+                    preseal.validate(plan, profile=profile)
+        plan = preseal.example(profile=profile)
+        plan['constructor_input']['inputs']['sequencer'] = plan['bootstrap'] = account
+        with self.assertRaisesRegex(D.PlanError, 'preseal_sequencer_collision'):
+            preseal.validate(plan, profile=profile)
+        with self.assertRaisesRegex(D.PlanError, 'deployer_is_sequencer'):
+            sequence.prepare(plan['constructor_input'], account, '0', build_profile=D.FIXED_ARTWORK_BUILD_PROFILE)
+
+    def test_v12_wallets_exclude_every_top_level_target_and_known_dependency(self):
+        profile = D.FIXED_ARTWORK_PROFILE
+        value = D.template(profile=profile)
+        planned = value['planned_addresses'] = reviewed_input()['planned_addresses']
+        targets = (*planned.values(), *D.NATIVE.values(), D.SEADROP)
+        feed = '0x' + 'ed' * 20
+        value['inputs']['sequencer'] = feed
+        for key in ('keeper', 'guardian', 'mint_recipient', 'governance'):
+            for target in (*targets, feed):
+                with self.subTest(key=key, target=target):
+                    raw = dict(value, inputs=dict(value['inputs'], **{key: '0x' + target[2:].upper()}))
+                    with self.assertRaisesRegex(D.PlanError, '^(' + key + '_is_|excluded_mint_recipient)'):
+                        D.validate(raw, profile=profile)
+        for target in targets:
+            with self.assertRaisesRegex(D.PlanError, '^sequencer_is_known_contract_role$'):
+                D.validate(dict(value, inputs=dict(value['inputs'], sequencer=target)), profile=profile)
+
+    def test_v12_allows_unresolved_preview_and_real_wallet_reuse(self):
+        profile = D.FIXED_ARTWORK_PROFILE
+        value = D.template(profile=profile)
+        self.assertEqual(value, D.validate(value, profile=profile))
+        operator = '0x' + 'ba' * 20
+        value['inputs'].update(governance=operator, guardian=operator, mint_recipient=operator,
+                               keeper='0x' + 'ea' * 20, sequencer=D.ZERO)
+        self.assertEqual(value, D.validate(value, profile=profile))
+
+    def test_v12_derived_collision_stops_before_reading_artifacts(self):
+        profile = D.FIXED_ARTWORK_PROFILE
+        sender = '0x' + 'ba' * 20
+        address = sequence.derive(sender, '73', profile=profile)['predicted_addresses']['seadrop_mint']
+        for key in ('keeper', 'guardian', 'mint_recipient', 'sequencer'):
+            raw = D.template(profile=profile)
+            raw['inputs'][key] = address
+            with self.subTest(key=key), patch.object(D, 'prepare', side_effect=AssertionError):
+                with self.assertRaisesRegex(D.PlanError, '^' + key + '_is_known_contract_role$'):
+                    sequence.prepare(raw, sender, '73', build_profile=D.FIXED_ARTWORK_BUILD_PROFILE)
+
     def test_every_other_planned_protocol_contract_is_not_governance(self):
         for role, _name, _args in D.TOP:
             if role == 'access':

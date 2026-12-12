@@ -14,6 +14,7 @@ from tests_python.test_opensea_drop import addr
 from tests_python.test_opensea_mint_review import allow_data, public_data
 from zzz_ops import deployment_plan as deployment
 from zzz_ops import opensea_drop as drop
+from zzz_ops import preseal_plan as preseal
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,14 +80,72 @@ class OpenSeaCheckoutTests(unittest.TestCase):
     def write(self, name, data):
         (self.directory / (name + '.json')).write_bytes(drop.render(data))
 
-    def run_review(self, *, capsule=None):
+    def run_review(self, *, capsule=None, public_only=False):
         self.write('plan', self.plan)
         self.error = io.StringIO()
         with redirect_stderr(self.error), patch('socket.create_connection', side_effect=AssertionError):
             return checkout['main']([
                 str(self.directory / 'plan.json'), '--manifest', str(self.directory / 'manifest.json'),
                 '--source-capsule', str(capsule or self.capsule), '--captures', str(self.directory),
-                '--output', str(self.output)])
+                '--output', str(self.output)] + (['--public-only'] if public_only else []))
+
+    def test_scoped_public_uses_only_original_pair_and_never_qualifies_presales(self):
+        for phase in ('team', 'allowlist'):
+            for kind in ('request', 'response'):
+                (self.directory / f'{phase}.{kind}.json').unlink()
+        self.assertEqual(self.run_review(), 1)
+        self.assertEqual(self.run_review(public_only=True), 1)
+        self.plan['schema'] = 2
+        self.assertEqual(self.run_review(public_only=True), 1)
+        self.plan['stages'] = {'public': self.plan['stages']['public']}
+        self.assertEqual(self.run_review(), 1)
+        self.assertFalse(self.output.exists())
+        self.assertEqual(self.run_review(public_only=True), 0, self.error.getvalue())
+        report = drop.decode(self.output.read_bytes())
+        self.assertEqual((report['schema'], report['kind']), (2, 'popl_v12_public_checkout_only'))
+        self.assertEqual(report['missing_phases'], ['team', 'allowlist'])
+        self.assertEqual(set(report['stages']), {'public'})
+        self.assertFalse(any(v for k, v in report['boundaries'].items() if k != 'offline_only'))
+        self.assertFalse(report['boundaries']['three_stage_review_complete'])
+        row = report['stages']['public']
+        self.assertEqual(row['expected_fee_wei'], '4995000000000001')
+        self.assertEqual(row['response_body_sha256'], hashlib.sha256(
+            (self.directory / 'public.response.json').read_bytes()).hexdigest())
+        review_hash = report.pop('review_hash')
+        self.assertEqual(review_hash, '0x' + hashlib.sha256(
+            b'ZZZ_POPL_V12_OPENSEA_PUBLIC_ONLY_V1\n' + drop.canonical(report)).hexdigest())
+
+    def test_scoped_public_keeps_price_window_and_calldata_guards(self):
+        self.plan.update(schema=2, stages={'public': self.plan['stages']['public']})
+        original = drop.decode((self.directory / 'public.response.json').read_bytes())
+        for field, value in (('stage_type', 'signed_presale'), ('value', str(int(original['value']) + 1)),
+                             ('stage_start_time', iso8601(299)), ('data', original['data'] + '00')):
+            self.write('public.response', dict(original, **{field: value}))
+            with self.subTest(field=field):
+                self.assertEqual(self.run_review(public_only=True), 1)
+                self.assertFalse(self.output.exists())
+
+    def test_known_payment_targets_refused_even_with_a_rebuilt_manifest(self):
+        for field, target in (('fee_recipient', addr(81)), ('creator_payout_address', deployment.NATIVE['zzz'])):
+            manifest = drop.prepare(dict(self.manifest['request'], **{field: target}),
+                                    source_capsule=self.capsule)
+            plan = dict(self.plan, manifest_review_hash=manifest['review_hash'])
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'Settlement recipient'):
+                checkout['check_plan'](plan, manifest)
+
+    def test_preseal_rejects_team_rollover_and_payments_to_actual_children(self):
+        value = preseal.example(profile=deployment.FIXED_ARTWORK_PROFILE)
+        value['child_addresses']['royalty_rewards'] = addr(111)
+        for changes, error in (({'release_unused_team_to_public': True}, 'preseal_team_reservation'),
+                               ({'fee_recipient': addr(111)}, 'preseal_sale_payment_collision'),
+                               ({'creator_payout_address': addr(111)}, 'preseal_sale_payment_collision')):
+            req = dict(self.manifest['request'], mint_price_wei=preseal.INITIAL_MINT_PRICE, **changes)
+            raw = drop.render(drop.prepare(req, source_capsule=self.capsule))
+            path = self.directory / 'sale.json'
+            path.write_bytes(raw)
+            value['settings']['seadrop_terms'] = dict(artifact_path=str(path), artifact_sha256=deployment.sha(raw))
+            with self.subTest(changes=changes), self.assertRaisesRegex(deployment.PlanError, error):
+                preseal.prepare(value, build_profile=deployment.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=self.capsule)
 
     def test_exact_v12_three_stages_bind_wire_and_round_fee_on_batch(self):
         self.assertEqual(self.run_review(), 0, self.error.getvalue())

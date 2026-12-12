@@ -90,11 +90,11 @@ and remaining finding subclaims with current source. Trace aliases to one owning
 item. Preserve rejected features, user decisions, superseded designs, accepted
 risks and historical failures. Reopen a closed item only on current evidence.
 
-Check the [V12 inventory](../evidence/fixed-artwork-launch-20261212/INVENTORY.json)
+Check the [V12 inventory](../evidence/v12-audit-20261213/INVENTORY.json)
 against the capsule. Its starting scope is 62 project sources, 49 concrete
 objects, 40 callable contracts, 948 functions, 40 constructors, 13 receive
 hooks, 1,047 implemented Solidity definitions, 29 modifiers and 204 Python files
-with 2,297 named definitions. These counts overlap. Add internal helpers,
+with 2,301 named definitions. These counts overlap. Add internal helpers,
 inherited paths, fallbacks, external dependencies, scripts, workers, database
 migrations, manifests, web modules, configuration and operator procedures.
 Regenerate a separate source-bound inventory if inputs changed. Explain deltas.

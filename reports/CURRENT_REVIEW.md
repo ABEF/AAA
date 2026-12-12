@@ -1,5 +1,109 @@
 # Current project review
 
+## V12 package review
+
+**13 December 2026 · NOT APPROVED.** Reviewed the fixed-artwork V12 candidate
+from [ec0335fa](https://github.com/ABEF/AAA/tree/ec0335fab4cee5ccab9188912b3d1e4e2c09be8c)
+and [website f4e5dcb](https://github.com/ABEF/AAA-website/tree/f4e5dcbebf9e2683331526a624aaa6ca3d2ba7a7).
+[Evidence and focused commands](../evidence/v12-audit-20261213/INDEX.json) ·
+[package owners and arithmetic](../evidence/v12-audit-20261213/CHECKS.json) ·
+[build inventory](../evidence/v12-audit-20261213/INVENTORY.json) ·
+[remaining findings](../docs/AUDIT_FINDINGS.md#v12-decision-update).
+All 83 tasks have a roadmap owner. Review covered all 23 packages at different
+depths. The [workload map](../docs/WORKLOAD_COVERAGE.md#fixed-artwork-v12),
+[operator manual](../docs/OPERATOR_MANUAL.md) and
+[V12 function delta](../profiles/fixed-artwork/FUNCTIONS.md) describe the
+operation surfaces. An inventory entry is not an individual execution or
+line-by-line assurance. No Solidity, permissions, NFT entitlements, transaction
+limits, public signing or live environments changed.
+
+### Decisions and corrections
+
+1. **Launch blocker, checkout.** Started with [standard Studio](../docs/MINT_INTEGRATION_QUALIFICATION.md#v12-checkout-decision).
+   Preserve Merkle TEAM and ALLOWLIST. A public checkout can be checked
+   independently. Neither the usual signed-ticket price floor nor a simple
+   supply limit guarantees our exact three-phase terms. A partial response
+   can never become a complete review through missing fields, a changed flag
+   or reuse of its hash. Get unsigned original evidence before adopting a path.
+2. **High consequence before irreversible setup.** The previous build recorder
+   could accept different same-length bytes. It now checks exact V12 identity
+   around compilation, including every row. The former offline constructor validator
+   accepted all 31 known targets as keeper or guardian and 24 as recipient.
+   The V12 planners now refuse these substitutions, including additional
+   known children and configured sequencer where visible. The pre-seal plan
+   also rejects release of unused TEAM slots and known paid-recipient collisions.
+   Guardrails apply to these tools. A raw contract call can bypass tooling.
+3. **Incomplete setup evidence.** The optional [extended observer](../docs/OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings)
+   verifies 19 runtime pins, 14 additional Policy2 reads and 45 or 46 LP and
+   authority reads depending on shared bootstrap/governance. It compares
+   revisions, policy fingerprints, gas controls and the supplied commitment
+   at one canonical anchor. It checks both LP books and child, token identity,
+   keeper enrollment, converter links and zero allowance. It cannot certify
+   event completeness, swap execution or sealing. A missing deadline stays interim.
+4. **Incorrect reporting during holder return.** A contradictory Ready row
+   could pass aggregate checks and appear paid with neither asset assigned.
+   In `ZZZMigration.sol` distribution skips empty rows. The three new Python
+   negative controls reproduced acceptance before correction. API, management
+   preparation, shared inventory and [website source](https://github.com/ABEF/AAA-website/commit/46ed375e5042dc6294c5297aca4ca6d03541ed0e)
+   now reject paid-zero. With 201 equal shares of 100 raw ETH units and 200
+   raw ZZZ units, a zero row can exist even when totals balance. It remains
+   unpaid. Either single positive leg is valid. No on-chain principal moved.
+
+### Coverage and next proof
+
+| Package | Checked scope and result | Owner and next acceptance evidence |
+| --- | --- | --- |
+| P14 OpenSea | **New offline checks.** All 10,521 partial-fill count pairs. A supply-only solution overreleases in 10,020. Shared inclusive endpoints overlap. Exact signed-ticket payment can exceed a price floor by one wei. PUBLIC has a distinct schema 2 and digest. | Operator and OpenSea to supply supported Robinhood publication, caller authority and authentic original staged requests and responses. Verify gross, fee, net and receiver settlement. |
+| P01 Identity | **Checked.** Reassembled the pinned 106-file capsule from V10 plus overlay. Mint3, Policy2, payload7 and canonical V12 remain distinct from root, V10 and V11. Only Python digest and named count changed in the new inventory. | Release owner to pin the full proposed runtime, settings, operators and dependencies. |
+| P02 Build | **Corrected and checked on retained streams.** 101 production Solidity inputs, 49 size rows. Vault has 32 runtime bytes left, MigrationBudget 69 and RoyaltyRewards 94. Reviewed compiler exposure below. | Build owner to reproduce the final exact build independently, review fresh dependency advisories and run matched static admission before freeze. |
+| P03 Prices | **Inspected.** Placement uses venue spot. Independent valuation needs actual distinct ZZZ risk. The recorded shared feed path and failed timestamp qualification remain insufficient. | Market operator to supply two reviewed exposures, token scale, sequencer, freshness, update and disagreement evidence at coherent blocks. |
+| P04 Liquidity | **Inspected.** Deferred launch pool. Historical selected pool without active depth and synthetic substitutes supply no launch liquidity proof. Same-reference execution snapshots still require downstream consistency. | Operator to choose the pool and qualify actual usable depth excluding both owned ranges, both directions, hooks, live fees, approvals and post-close quotes. |
+| P05 Network | **Reused with limits.** [RPC and gas history](../docs/ROBINHOOD_GAS.md) preserves refusals and older exact-state experiments. Header access cannot certify state retention. | Infrastructure owner to demonstrate archive, estimates, trace, finality, outage and full posting plus execution cost at matching V12 predecessors. |
+| P06 Workloads | **Inventory checked.** Earlier Q03/MW01 includes 27,622,400 padded gas and a selected 6,494,308 mixed claim batch. No transfer of gas acceptance to V12. | Reconcile changed runtime paths under 32M including the full 20% padding, maintenance 24M with 25%, claims 12M with 20%, including faulty currencies, recovery, dense work and actual providers. |
+| P07 Contributions | **Source and integer screen.** `ZZZContributionPricing.finish` uses upper input for net NAV and marginal deployed floors. $100/$103 bounds give $99.91 at 3%, while a separate 2% venue guard can require $100.94 net. Correct refusal can occur with valid feeds. | Market owner to measure feasible spreads, idle, existing LP repricing, entrant-only placement and one↔two-position transitions with the chosen pools. Keep all floors. |
+| P08 Harvest | **Inspected.** Separate actual fee harvest from 80/10/5/5 split, same-NFT ZZZ conversion, reserve reinvestment and fixed-ZZZ burn. The new observer proves only selected preconditions. | Verify actual routes and both-position fee deltas. Resolve CF-DEP-01 for admitted token, Permit2 and periphery behavior before relying on late-fee classification. |
+| P09 Royalties | **Inspected.** Original currencies, activated weights 1/2/3, opening at final end + 3,600 seconds, zero cohort and failed currency cohorts remain. [ERC-2981](https://eips.ethereum.org/EIPS/eip-2981) quotes do not establish actual receipts. | Reconcile real marketplace settlement, registered currencies and opening sync. Verify actual payout receipts and faults for the approved capacity. |
+| P10 Strategy | **Inspected.** Same-side 85% threshold, 600s sampling, 300s maximum gap, 240s polling, 12h initial floor and 60–300s service delay. Price reversals between observations remain possible. Repeated geometry writes can mark a replacement pending. | Keeper owner to reconcile receipt, revision and pending state before any retry. Verify actual inclusion delays, price disagreement, post-close routes and adversarial execution costs. |
+| P11 Authority | **Corrected.** Preserved shared roles where permitted, blocked known address collisions and added a readback for pre-seal enrollment. Emergency economic exceptions remain manual. | Governance to prove control, contract-wallet execution, receiver behavior, revocation, successor readiness and actual transaction envelopes. |
+| P12 Holder exit | **Corrected.** Payment is a per-NFT fact. Reconcile positive original amounts even with balanced totals. A gas break before the next ID can leave no deferral event. Owner fallback in Ready does not require prior rejection. | Operator to reconcile every snapshot, ordinal, unpaid ID, receipt and both remaining totals. Qualify maximum batches and rejecting receivers in isolation. Never exercise terminal exit on launch funds. |
+| P13 Handoff | **New arithmetic**, plus prior three-NFT commit and funded abort. At 1,000 NFTs and ETH + 16 royalty tokens the [one-bucket lower bound](../docs/CANONICAL_HANDOFF.md) is 6,054 or 6,078 calls. At 65 currencies it is 18,114 or 18,186. | Governance to budget both branches with actual aliases, escrow compatibility, backing, custody downtime and operator availability. Compact V11 cannot substitute. |
+| P15 Assignment | **New cross-check.** Pinned order and decoded traits agree with website catalogue multiplicities across 600 Commun, 300 Rare and 100 Legendary. Public order permits timing preferences. | Operator to verify intended ordering and actual immutable directory before first mint. No VRF dependency on this profile. |
+| P16 Content | **New Git evidence.** Four evolution lookups for each of 1,000 slots resolve to 2,168 distinct nonempty tracked files. LP exit keeps activated artwork with distinct status. | Content owner to verify actual bytes, URI, gateway and marketplace [ERC-4906](https://eips.ethereum.org/EIPS/eip-4906) refresh after tier changes and exit. No rendering proof here. |
+| P17 Portfolio | **Corrected paid status.** `frontend_api/service.py`, `portfolio_v6.py` and `mint_readiness.py` still contain older mint/Policy1 assumptions. Prior R10 single-owner journey used 35 GETs in 98.23s. | API owner to add exact V12 admission, re-pin runtime, verify canonical reads, mixed owners, residuals and sustained four-way journeys within 120s. |
+| P18 History | **Inspected.** `lineage.py` inherits policy expectations across earlier profiles. Three changed controls are runtime dependencies. Preserve old checkpoint identities and the full 86,400-second suffix. | Indexer owner to demonstrate matched original and predecessor profiles, checkpoint review, reorg and restore with identical raw totals. Rebuild where identities change. |
+| P19 Wallet | **Source corrected and focused checks passed.** Shared Source9/10 validators refuse inconsistent returns. `deployment-source10.js` retains older mint2/Policy1 pins. Public config stays null and signing Anvil-only. | Product owner to approve a production submission approach separately and verify V12 reads, account changes, exact approvals, recovery and confirmed evolution. No rollout. |
+| P20 Keeper | **Inspected.** Monitor, health and compound policy retain earlier version assumptions. Keep pending-first recovery, independent hourly harvest and software-only compound wait. | Keeper owner to prepare a matching source/config release and prove actual loop, interruption, timing and no duplicate send on isolated Ubuntu. |
+| P21 Host | **Inspected.** Old recovery bundles and journals keep original pins. Mixed R11 worker evidence is narrower than four complete journeys. Desktop heartbeat stays paused. | Host owner to validate a new kit, off-host restore, fencing, stale backup detection and independent alert delivery. No service adoption or reset. |
+| P22 Construction | **Corrected** address and sale guards, optional extended preflight. Existing constructor and sale rehearsals retain their original scope. `production_observer_v15.py` cannot admit the complete V12 graph. | Deployment reviewer to finish profile-specific full-graph admission and separately obtain actual role, code, history and binding evidence before any seal decision. |
+| P23 Release | **Blocked.** No independent approval, live evidence or completed release record. | Release owner to close qualification, freeze exact artifacts, obtain independent review and remediate. Require separate closed deployment, sealing and opening decisions. |
+
+### Evidence limits and operating consequences
+
+Reviewed [Solidity advisories](https://docs.soliditylang.org/en/latest/bugs.html)
+against the retained 0.8.26 via-IR, Cancun, optimizer runs 1 and disabled Yul
+optimizer configuration. For the inspected warnings the optimizer prerequisite
+of SOL-2026-10 is absent. The retained AST screen covered 84,466 IDs, 1,325
+implemented functions and modifiers including dependencies, 2,033 internal
+calls, 72 structs, 39 layouts and two Yul scopes. No unresolved internal
+target, recursive array pattern, named-error require or explicit slot
+reassignment was identified by that screen. This is a scoped applicability
+review. A new compile, comprehensive static rerun and independent audit were
+outside these changed checks.
+
+Focused verification used saved compiler bytes, synthetic anchored RPC responses
+and genuine getter ABI, offline checkout bodies, new Python exit fixtures and
+three affected Node cases. No public call was submitted and no gas spent.
+The new [inventory](../evidence/v12-audit-20261213/INVENTORY.json) covers 62
+project Solidity files, 948 callable functions, 1,047 implemented definitions,
+29 modifiers and 204 Python files with 2,301 named definitions. Counts overlap.
+No unchanged contract, keeper or browser campaigns were run. Acceptance of an
+individual scoped check never overrides an unsupported profile.
+
+Refresh the reviewed tooling manifest for `zzz_ops/management_exit.py` and
+related readers before using new unsigned reviews. Keep served sites, the
+Anvil-only signer, current host, old evidence, chains, logs and recovery state
+unchanged. No release flag or service setting has been authorized by this audit.
+
 ## V12 launch and recovery
 
 **12 December 2026, baseline `29de5520`. Production is NOT APPROVED.**

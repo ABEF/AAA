@@ -43,6 +43,17 @@ fresh anchor and output path. Never substitute latest state. A
 submission, sealing and production approval false. Independently qualify
 [checkout](OPENSEA_MINT.md), content, full bindings and operating services.
 
+### Optional Policy2 and LP scope
+
+Run the [extended procedure](OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings)
+with `--with-policy` at template and observation time. Scope includes 19 runtime
+pins, the four additional policy domains, gas aliases, revisions, configuration
+commitment, enrolled limited keeper and irreversible LP asset, child, custody
+and conversion bindings. Use independently reviewed configuration and current
+canonical state. Even a match leaves event provenance, routes, full inventory,
+service adoption and release approval open. The earlier rehearsal covers only
+the original sale scope. Keep zero-deadline observations interim.
+
 ## Earlier mint2 inventory and tool scope
 
 The [20November market capture](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/market-route-qualification-20261120/REVIEW.md) is diagnostic,

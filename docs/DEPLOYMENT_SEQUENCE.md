@@ -2,9 +2,14 @@
 
 Use `scripts/prepare-deployment-sequence.py` to derive the25 top-level CREATE
 addresses for the current44-transaction fresh-deployment phase, then feed them
-into the unchanged [constructor reviewer](DEPLOYMENT_PREPARATION.md). This is
+into the [constructor reviewer](DEPLOYMENT_PREPARATION.md). This is
 offline preparation: **no RPC, key, signature, transaction submission, nonce
 reservation, configuration adoption or sealing** is performed.
+
+For V12 a declared nonzero sequencer address cannot also be the deployer.
+Revalidate the derived contracts against all known authority, payment and
+dependency inputs. Refusal means stop and review the genuine role or nonce
+evidence. Never advance a nonce to evade a failed configuration check.
 
 Contract addresses depend on the creating account and its transaction nonce.
 Bindings consume sender nonces too, even though they create no top-level contract.

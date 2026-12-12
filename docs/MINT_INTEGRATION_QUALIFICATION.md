@@ -2,7 +2,7 @@
 
 The selected [fixed-artwork candidate](OPERATOR_MANUAL.md#fixed-artwork-at-mint)
 uses immutable mint ordinals for artwork and requires no randomness service.
-Custom OpenSea Merkle intake and actual checkout remain required. The
+As implemented, V12 needs supported Merkle publication and actual checkout. The
 following VRF records apply to the pinned mint2 paths and retain their
 original scope.
 
@@ -34,6 +34,27 @@ of any new signing, censorship, revocation and outage risks. If a guarantee
 would change, document the smallest necessary change and obtain a decision
 before switching. Keep the three original V12 captures and their reviewer
 separate. Never transform signed calldata into Merkle evidence.
+
+## V12 checkout decision
+
+**13 December 2026. Reuse PUBLIC where proven. Keep the existing Merkle
+presales until equivalent support is demonstrated.** The simplest next
+step is a read-only comparison with OpenSea's actual Robinhood publication
+proposal and an original unsigned public checkout. Neither is in hand.
+
+| Gate | Finding and smallest discriminating check |
+| --- | --- |
+| Eligibility | [Studio](https://docs.opensea.io/reference/save_drop_edits) documents signed presales and public sale, lists public first and runs it last. V12 disables signing and uses two Merkle stages with one root. Require actual support for this NFT, stage encoding, price and recipient proof. A successful public mint cannot certify either list. |
+| Authority | [Publication](https://docs.opensea.io/reference/build_drop_publish_transaction) expects an owner and `multiConfigure`. Decode the actual unsigned target, caller, fee recipients, signers, payers and every update against typed Access and the helper. Reject unsupported calls. No compatibility shim, key or change of custody is approved. |
+| Price and availability | [SeaDrop V1](../reports/opensea-integration-20261109/official-seadrop/verified-sources/src/SeaDrop.sol) can enforce the ticket amount while the signer's floor still allows 1 wei for TEAM or 50,000,000,000,000,001 wei for a 0.05 ETH paid mint. A buyer [checkout ceiling](https://docs.opensea.io/reference/build_drop_mint_transaction) protects that request only. Require exact on-chain free and paid terms even with other callers, inclusive fees and separate gas. Signed service availability, refusal, replay and revocation also need review. |
+| Supply | The [offline enumeration](../evidence/v12-audit-20261213/CHECKS.json) covers all 10,521 pairs of TEAM and ALLOWLIST fill counts at defaults. A bare overall cap exposes team reserves in 10,020. After 13 TEAM and 400 ALLOWLIST, public must stop at 580 even with 7 unminted. Check actual stage caps, lifetime counts after transfer, payer vs recipient and public rollover independently. This is a counterexample to a cap-only design, not an observed platform sale. |
+| Timing | Copying a common boundary second into two inclusive windows activates both. Verify the actual publication encoding at −1, 0, +1 seconds, final end and the one-hour royalty opening. Neither a visible countdown nor a remaining-mints response proves on-chain eligibility. |
+| Operations | [Review PUBLIC alone](OPERATOR_MANUAL.md#review-public-separately-while-presale-support-is-pending) using a distinct unsigned artifact. Require separate TEAM and ALLOWLIST captures for the full check, original provenance, wallet sender and funded settlement proof. Refuse silent changes to signing, roots, royalties or current-owner rights. |
+
+Stop before a binding change. If the standard route demonstrably preserves every
+term, present a reviewed simplification and migration cost for approval. Otherwise
+obtain a supported custom route, or keep minting blocked if neither works.
+No drop editing, authentication, signer enrollment or publishing is part of this review.
 
 ## V12 custom checkout evidence to request
 

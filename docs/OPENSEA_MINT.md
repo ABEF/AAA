@@ -47,6 +47,12 @@ Retain this exact manifest and source capsule for two distinct reviews.
 Neither review proves OpenSea supports the drop, that a checkout settled or
 that a seal can proceed. Preserve failures and use fresh output names.
 
+See the [current checkout decision](MINT_INTEGRATION_QUALIFICATION.md#v12-checkout-decision).
+A [public-only capture](OPERATOR_MANUAL.md#review-public-separately-while-presale-support-is-pending)
+now has its own schema, digest and explicit missing phases. Reserve all unused
+TEAM slots. The V12 pre-seal planner refuses release-to-public even when a
+lower-level configuration can represent it.
+
 ## Selected path: custom Merkle integration
 
 The operator selected custom OpenSea qualification using the existing Merkle

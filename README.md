@@ -13,6 +13,12 @@ Start with the [current review](reports/CURRENT_REVIEW.md),
 [qualification roadmap](docs/ROADMAP.md). They distinguish implementation,
 source-scoped verification, operating adoption and launch approval.
 
+The [V12 package review](reports/CURRENT_REVIEW.md#v12-package-review)
+covers all 23 launch packages and their remaining evidence. Start with the
+[OpenSea decision](docs/MINT_INTEGRATION_QUALIFICATION.md#v12-checkout-decision)
+and the [operator checks](docs/OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings).
+Public sale review alone cannot qualify the two presales.
+
 ## Architecture
 
 | Layer | Responsibility | Main components |

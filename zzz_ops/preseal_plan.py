@@ -189,6 +189,12 @@ def validate(raw,*,profile=PROFILE):
     if len(used)!=len(set(used)) or set(used)&(top|set(D.NATIVE.values())|{D.SEADROP}):D.fail('preseal_child_collision')
     if result['bootstrap'] in top|set(used)|set(D.NATIVE.values())|{D.SEADROP}:D.fail('preseal_bootstrap_collision')
     if c['inputs']['governance'] in set(used) or c['inputs']['mint_recipient'] in set(used):D.fail('preseal_authority_child_collision')
+    if profile==D.FIXED_ARTWORK_PROFILE:
+        if any(c['inputs'][role] in used for role in ('keeper','guardian')):
+            D.fail('preseal_authority_child_collision')
+        feed=c['inputs']['sequencer']
+        if feed not in (None,D.ZERO) and (feed in used or feed==result['bootstrap']):
+            D.fail('preseal_sequencer_collision')
     dual=s['dual_usd']
     if dual is not None:
         for p in dual.values():
@@ -499,6 +505,14 @@ def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE,*,source_capsu
     assigned={**a,**value['child_addresses']};rows=[];completed=set();all_missing=[];drop=None;drop_raw=None;pool_ids={}
     if _known(s['seadrop_terms']):
         drop,drop_raw=_drop(s['seadrop_terms'],c,root,source_capsule=source_capsule)
+        if fixed_artwork:
+            request=drop['request']
+            if request['release_unused_team_to_public'] is not False:
+                D.fail('preseal_team_reservation')
+            reserved=set(assigned.values()) | set(D.NATIVE.values()) | {D.SEADROP,i['sequencer'],request['nft_contract']}
+            if request['creator_payout_address'] in reserved or (
+                    int(request['fee_bps']) and request['fee_recipient'] in reserved):
+                D.fail('preseal_sale_payment_collision')
     # Validate known cross-family relations even when another family is unknown.
     if s['native_pools'] is not None and s['native_pools']['pools'] is not None:
         for item in s['native_pools']['pools']:
