@@ -1,7 +1,8 @@
 # Current project review
 
-The 12 December 2026 E18 Robinhood fee follow-through uses AAA baseline
-`8b070e67`. The earlier E18 source review uses baseline `10b52418`.
+The 12 December 2026 E18 Robinhood exact-state follow-through uses AAA
+baseline `8618638f`. The posting campaign uses `8b070e67` and the earlier
+E18 source review uses `10b52418`.
 
 Reviewed 11 December 2026; Q03 fault/recovery and aged accounting use baseline `a61ee707`; earlier real-control Q03 gas follow-through uses baseline `63bf5415`; bitmap static follow-through uses baseline `83134af1`; CWR07 source follow-through uses AAA baseline `4bd22419` and website baseline `a0a4a4e0`; the R10 consumer changes remain source-only without rollout. R11 four-worker follow-through uses AAA baseline `6c06cdb3` and unchanged website `f4e5dcbe`. Earlier 27 November card/history follow-through against contract baseline `0510bd7c` and unchanged website baseline `cccaa5fb`. Earlier F6/provider follow-through retains baseline `4ecfadf3`. Earlier wallet-read implementation used `bf5c91fc` / `89a8219b`. Earlier documentation reconciliation retains baseline `fdd599c7`. PoPL is an undeployed production candidate. **Production is NOT APPROVED.** Publishing source or this consolidation authorizes no deployment, seal, public transaction, signer adoption, website rollout, service restart or chain reset.
 
@@ -492,6 +493,41 @@ Complete V11 execution gas, total costs, provider capacity and live cutover
 remain open. V10 remains the admitted baseline. No execution limits were
 changed, no unchanged suites reran and no public transactions or sealing took
 place. [Evidence and source pins](../evidence/canonical-v11-robinhood-20261212/INDEX.json).
+
+### Compact V11 exact-state fee follow-through
+
+Pinax honored combined code, storage and clock overrides in direct
+`eth_estimateGas` at canonical Robinhood block 136,046,261. A harmless
+timestamp-sensitive call estimated 23,476 gas. Wrong-time and wrong-storage
+controls both returned execution reverts. The independent trace returned
+the expected timestamp and a two-call unsigned simulation preserved its
+intermediate write. The official public endpoint returned HTTP 403 at its
+first request in a separate attempt. The earlier unqualified override
+result for `gasEstimateComponents` retains its original scope.
+
+An owned Anvil restored the exact parked block 188, before `freeze`. The
+snapshot's 189 archived headers, latest state root and 96 executable account
+runtimes reconciled. The 94 ordered shared calls and both terminal tails are
+available. Exact original headers are absent for some intermediate operations,
+including the predecessor of the peak import call. Bind any derived state to
+the recorded settled and completed-import barriers before estimating dependent
+calls. The first local replay stopped at an impersonation response-shape
+mismatch. The next stopped when its first receipt lookup returned null. That
+lookup was earlier than the original driver's bounded receipt polling window.
+Both instances stopped and the unresolved local attempt was preserved without
+a resend. Neither replay qualified a branch.
+An independent read-only run at the same exact restored block reproduced
+`freeze()`'s return and its local estimate of 2,652,042 gas. Full 25% padding
+gives 3,315,053. The block and sender nonce stayed unchanged and the owned
+instance stopped cleanly.
+
+A full-target Nitro environment was unavailable. The small public witnesses
+are evidence about RPC semantics, with complete V11 execution gas and fees
+still open. An owned private Nitro replay can advance the fixture qualification.
+The eventual provider quote also depends on the deployed bindings, exact outer
+caller and live predecessor state. V10 remains the baseline. This follow-through
+used no public transactions, sealing or unchanged test reruns.
+[Evidence](../evidence/canonical-v11-exact-state-20261212/INDEX.json).
 
 ## Refreshed bitmap static analysis
 

@@ -599,3 +599,4 @@ evidence/canonical-e18-20261212/** -text whitespace=cr-at-eol
 # Preserve the compact canonical candidate and its exact verification bytes.
 evidence/canonical-compact-20261212/** -text whitespace=cr-at-eol
 evidence/canonical-v11-robinhood-20261212/** -text whitespace=cr-at-eol
+evidence/canonical-v11-exact-state-20261212/** -text whitespace=cr-at-eol

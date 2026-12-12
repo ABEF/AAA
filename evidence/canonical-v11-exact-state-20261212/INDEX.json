@@ -1,0 +1,80 @@
+{
+  "artifacts": [
+    {
+      "bytes": 400,
+      "path": "LOCAL_EXACT_FREEZE.json",
+      "sha256": "097d7dd79fb4f4a4997472a4f31af32b238ae9227c4053a8e3de1d2f86a49177"
+    },
+    {
+      "bytes": 141,
+      "path": "LOCAL_EXACT_FREEZE_CLEANUP.json",
+      "sha256": "dbeaa0d13606c7902c48cd905a3c98e9cc251c090b38506ad0990466dd78640b"
+    },
+    {
+      "bytes": 230,
+      "path": "OFFICIAL_RPC_REFUSAL.jsonl",
+      "sha256": "6c9c255d9f3e78d98e823fdbf17a5a286b6be7ed89ccd2f7f8607417ba329da3"
+    },
+    {
+      "bytes": 199,
+      "path": "PARKED_STATE_LOAD.json",
+      "sha256": "93770ea5729eb936fcc9b25bdf4ec36b97d0b35fe98c2e65d45f54369e885171"
+    },
+    {
+      "bytes": 141,
+      "path": "PARKED_STATE_LOAD_CLEANUP.json",
+      "sha256": "dbeaa0d13606c7902c48cd905a3c98e9cc251c090b38506ad0990466dd78640b"
+    },
+    {
+      "bytes": 476,
+      "path": "PINAX_TIME_CALL.json",
+      "sha256": "b2262c71666a7eaf1e47b9e992ba62bc3dc5fa7b42be75c79faeca307b27bc52"
+    },
+    {
+      "bytes": 2272,
+      "path": "PINAX_TIME_CALL_WIRE.jsonl",
+      "sha256": "09ca5236bf0e9a8cff3c72d464f52db0b059cceae461d8925f1ff341eb9cb3ad"
+    },
+    {
+      "bytes": 3507,
+      "path": "PINAX_TIME_ESTIMATE.json",
+      "sha256": "ee28eafc827c820b458431a0b18d6eeed34610cd4d8266cfce5831bb969d5116"
+    },
+    {
+      "bytes": 141,
+      "path": "REPLAY_002_CLEANUP.json",
+      "sha256": "dbeaa0d13606c7902c48cd905a3c98e9cc251c090b38506ad0990466dd78640b"
+    },
+    {
+      "bytes": 65,
+      "path": "REPLAY_002_REFUSAL.json",
+      "sha256": "28704e20d4c2dfe166c3120d5bf81ca77aacaa5acc0a426a7c79c12764258631"
+    },
+    {
+      "bytes": 140,
+      "path": "REPLAY_003_CLEANUP.json",
+      "sha256": "9cb7ccfeb9d20866cd38d97d995019054ce539729783c1bef237914929a1ccb4"
+    },
+    {
+      "bytes": 67,
+      "path": "REPLAY_003_REFUSAL.json",
+      "sha256": "fa5ed815c0e0d2b7bbb9ffecc40928abbbcdfc08e21170ee322c00b4787dcf4d"
+    }
+  ],
+  "baseline": "8618638f9a9db1dd646d4e0e4bc529f7917f3257",
+  "complete_v11_robinhood_execution_and_fees": "unqualified",
+  "prior_evidence": [
+    {
+      "bytes": 3706,
+      "path": "evidence/canonical-v11-robinhood-20261212/INDEX.json",
+      "sha256": "62f04c0a10c0b8c98eaeb89f19a746e57f11c6bff2892985de5c9dfe04d70cf4"
+    }
+  ],
+  "private_state_sent_to_public_provider": false,
+  "public_transactions": 0,
+  "schema": 1,
+  "scope": "Small inert public controls and exact-state fixture admission. No real full-path fee estimates.",
+  "sealing": false,
+  "unchanged_tests_rerun": 0,
+  "v10_baseline_retained": true
+}

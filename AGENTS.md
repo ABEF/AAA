@@ -181,6 +181,9 @@ records compiler delta and scope limits; this is not independent audit or full C
   posting for 49 distinct captured three-NFT inputs at one anchor. Four of
   those inputs have a positive historical posting control. Complete gas, fees
   and provider capacity remain open. [Fee scope](docs/ROBINHOOD_GAS.md#compact-v11-read-only-fee-qualification).
+  Pinax confirmed small exact-state/time estimation and unsigned state carry.
+  Qualified private Nitro execution and live full-path estimates remain open.
+  [Exact-state gates](docs/ROBINHOOD_GAS.md#estimate-both-v11-terminal-paths-from-exact-state).
 
 - E18 `canonical-e18-20261212` covers both bitmap/payload7 V10 peers with
   three NFTs, 3,062 rows, both actual physical positions parked, eight funded

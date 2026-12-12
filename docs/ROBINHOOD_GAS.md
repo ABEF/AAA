@@ -111,13 +111,51 @@ its own prospective L2 base fee. A complete inclusive estimate already contains
 the posting gas. Verify the provider's execution result, runtime and request
 capacity before using its complete estimate for the fee budget.
 
-Official Robinhood and dRPC estimated harmless overridden code at 21,183 gas,
-above the 21,000 plain estimate. `gasEstimateComponents` returned 21,000 for
-both cases. Its override response cannot establish full synthetic execution.
-Use confirmed deployed state or a reviewed private Nitro rehearsal with exact
-pre-states and verified timestamp support before treating synthetic gas as
-target-semantic evidence. Reserve actual provider and operating qualification
-for the exact launch graph. [Remaining qualification](../reports/CURRENT_REVIEW.md#compact-v11-robinhood-fee-qualification).
+### Estimate both V11 terminal paths from exact state
+
+Pinax's direct `eth_estimateGas` accepted combined storage and timestamp
+overrides for a harmless 23,476-gas call. Changing the clock or omitting the
+storage word correctly reverted. A separate trace returned the expected
+timestamp, and a two-call unsigned simulation preserved its intermediate write.
+These controls establish method behavior for small requests. The earlier
+`gasEstimateComponents` control ignored the outer state override on official
+Robinhood and dRPC. The documented Nitro node's estimator forwards neither
+override through `gasEstimateComponents`. [Exact-state follow-through](../reports/CURRENT_REVIEW.md#compact-v11-exact-state-fee-follow-through) ·
+[NodeInterface implementation](https://github.com/OffchainLabs/nitro/blob/v3.11.2/execution/nodeinterface/node_interface.go#L467-L486).
+
+1. Use confirmed deployed state or an owned, isolated Robinhood-compatible
+   Nitro node with verified chain ID, ArbOS version, fork rules, execution
+   parameters and precompiles. Keep private state and signer recovery separate.
+   Record the exact source and destination bindings, accounts, clocks and
+   configuration. Verify a positive-posting Nitro fee witness before relying on
+   a new private environment's fee calculation. [Robinhood node requirements](https://docs.robinhood.com/chain/run-a-full-node/).
+2. Authenticate the parked snapshot before loading it. For the retained
+   matched fixture, verify block 188, then the retained settled and imported
+   roots at blocks 195 and 282. Derive and check intermediate states from the
+   ordered envelopes. Keep the two branch tails independent at completed import.
+   A receipt proves inclusion in its recorded block. Reconstructed states need
+   their own provenance when the original predecessor header is absent. If the
+   replay cannot prove inclusion, preserve that attempt and stop advancing the
+   cursor until the original transaction state is reconciled.
+3. Before each transition, estimate its exact outer call, including any
+   governance wallet wrapper, value and sender. For a synthetic state, use
+   direct `eth_estimateGas` with the exact canonical hash, reviewed state and
+   execution clock. Record the predecessor hash and the simulated inclusion
+   clock separately. Stop if the provider ignores a required override or
+   falls back to an estimator that omits it. Independently trace the expected
+   path and reconcile each phase, cursor, root, holder right and backing leg.
+   Receipt-like simulation gas helps validate the replay. Use the inclusive
+   direct estimate to apply the gas ceiling.
+4. Require the exact estimate to fit 19.2M before full 25% padding, the padded
+   limit to fit 24M, and the reviewed fee ceiling to fit the operator's funding
+   limits. Record posting as a component of the inclusive estimate once. Use
+   `paddedGas × maxFeePerGas` for the network-fee reserve and fund any outer
+   transaction value separately. Recheck live estimates and the fee basis before any
+   separately approved operation.
+
+The private rehearsal would qualify the reproduced fixture under reviewed
+target rules. Provider capacity, live addresses and full operating dimensions
+still need separate proof. Keep V10 as the baseline.
 
 ## Read the limits before choosing a budget
 

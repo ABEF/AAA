@@ -1,0 +1,88 @@
+{
+  "anchor": {
+    "hash": "0x7b7dad18db73474351e88050f705debb4d3ff5bfee88e92df4cd746dc00ec71c",
+    "number": "0x81be6b5",
+    "stateRoot": "0x80cea13f5ae6bbcb8589a323f9d7002b8f614eef8c3916b5074b8aba3eed01d9",
+    "timestamp": "0x6b1cc444"
+  },
+  "anchor_rechecked": true,
+  "bad_state_reverted": true,
+  "bad_time_reverted": true,
+  "combined_estimate": 23476,
+  "observations": [
+    {
+      "http_status": 200,
+      "method": "eth_chainId",
+      "request_sha256": "6f995035e3112c38cdc0554a2a830a63a9d32ee180c34c33cddd4a474359d221",
+      "response_sha256": "1fb0f19b45a4203bd13cb5be1e8ad3aa569f42905377cd4643fc8bc07ecd3aa3"
+    },
+    {
+      "http_status": 200,
+      "method": "eth_getBlockByNumber",
+      "request_sha256": "31a01534fa2cf24be61aeb8c5d2ecf443631ddf3ede02673aae190501a4fa1c7",
+      "response_sha256": "d0b7d8164b27278f0fb1c3928f44c0bccb2a943c2d15e3a9fee2d85af9166389"
+    },
+    {
+      "http_status": 200,
+      "method": "eth_getBlockByNumber",
+      "request_sha256": "2b394b0ced149f4bd7fd693fe3c6e1b6ddd66dd8149190b4bdcb89e7d68c0739",
+      "response_sha256": "65576e9b9d591eba7d24690679b6ae8fd818e39b6498a6044b9ec6ea4a08f2fb"
+    },
+    {
+      "http_status": 200,
+      "method": "eth_getCode",
+      "request_sha256": "79349f626c26a85343eb2a61b93b92b76416ec148abedb9906094e8e5865ea8d",
+      "response_sha256": "4aa057413e1b170cfd7d7c65db1c6be280d6080d00172a319c9c0292940c5561"
+    },
+    {
+      "http_status": 200,
+      "method": "eth_estimateGas",
+      "request_sha256": "13bc464e9a1985fe3389a8977f656938df66c346945fb175495888e23c03a95e",
+      "response_sha256": "704c36b85d8edf6b14038820db1f851e9f889afbfb3816641738bbc49064c633"
+    },
+    {
+      "error_code": 3,
+      "http_status": 200,
+      "method": "eth_estimateGas",
+      "request_sha256": "18646460df74e789fcaea73d81bee2f4b3c3fc09bfa98f6374e087529f9d6596",
+      "response_sha256": "1a2c2d533777621f9ba6e52591f5d6de9d6de89ceb2ba11ec8610fadcdda0907",
+      "reverted": true
+    },
+    {
+      "error_code": 3,
+      "http_status": 200,
+      "method": "eth_estimateGas",
+      "request_sha256": "0d4d3dc0d04f96f36ed4f5e0bace6b72eb684317ec8c0f2814761437aaf05331",
+      "response_sha256": "0c072836a1ad081a0308db2bed50b445ddec99b638f7bc3052ade8077fa115f6",
+      "reverted": true
+    },
+    {
+      "http_status": 200,
+      "method": "debug_traceCall",
+      "request_sha256": "81e7b5f509632ee51b08ca0b603a1fd83ce277fdf9680227a45457379ccc07a2",
+      "response_sha256": "0594f4b6bc59b586c4cfd0f9520a6e4ecf3a97e4ae641522698af1f869676e65"
+    },
+    {
+      "http_status": 200,
+      "method": "eth_simulateV1",
+      "request_sha256": "04b9cbe4e9da9521c29c1e77db93aea5ceb313a53df051f633b69242daf4c40f",
+      "response_sha256": "c9e879d44d17e273db92f308a1545e21cd36c04205daf6b073fae5015c7f3475"
+    },
+    {
+      "http_status": 200,
+      "method": "eth_getBlockByNumber",
+      "request_sha256": "ef1386b0b30fb080be8d7995bf72ed96114e0e18fb0f37a9cbc18caf067210ff",
+      "response_sha256": "9ba8308b1d353c2b15c1b733d20803492e89bd1c4240c3bf6a7e73b20e3290c4"
+    },
+    {
+      "http_status": 200,
+      "method": "eth_getCode",
+      "request_sha256": "40aa1569039b0c1584db957838038df4c6d47b5451233ea6fe35675342066fb4",
+      "response_sha256": "e44b77072fb20f80e30229ae8f640c2b39147084aa5154c47bfc2e00c64ceb7e"
+    }
+  ],
+  "provider": "pinax",
+  "read_only": true,
+  "state_carry": true,
+  "traced_exact_output": true
+}

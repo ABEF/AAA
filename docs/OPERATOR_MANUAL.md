@@ -1865,6 +1865,14 @@ ceiling. Run the independent execution proof before approving a freeze. Treat an
 empty address, unverified override or expired block as an unavailable estimate.
 [V11 gas and fee procedure](ROBINHOOD_GAS.md#compact-v11-read-only-fee-qualification).
 
+For an exact-state rehearsal, first authenticate the parked state and retain
+separate successors at the completed-import cursor. Estimate the exact outer
+envelope at each predecessor, including the actual governance wrapper if used.
+The direct estimator's timestamp and storage checks must both pass. A positive
+small RPC probe establishes support for those arguments. Use a qualified private
+Nitro environment for replaying and estimating the full captured graph.
+[Exact-state procedure](ROBINHOOD_GAS.md#estimate-both-v11-terminal-paths-from-exact-state).
+
 A new explicit future-only keeper `submission_fee_profile:2` is restricted to
 Robinhood4663 and inclusive receipt accounting. It prepares/simulates type2
 transactions with priority0, passes the same envelope to Cast, and requires that

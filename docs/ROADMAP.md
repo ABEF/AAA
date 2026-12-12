@@ -207,7 +207,7 @@ Compact V11 now preserves exact rights and funded abort in sparse and dense
 1,000-NFT fixtures. The matched three-NFT coordinator envelopes have public
 posting quotes. Complete gas and fees still require exact execution state and
 provider capacity. Keep the V10 baseline until V11 qualification is complete.
-[V11 qualification](../reports/CURRENT_REVIEW.md#compact-v11-robinhood-fee-qualification).
+[V11 qualification](../reports/CURRENT_REVIEW.md#compact-v11-exact-state-fee-follow-through).
 
 Preserve full-width IDs, original mint-recipient/stage counts, ownership, inventory, shares, LP raw phase/pending and every royalty class/cutoff/history/backing category. Cover incomplete/duplicate imports, wrong pins, faults and escrow-contract compatibility.
 

@@ -1,0 +1,16 @@
+{
+  "anchor": {
+    "baseFeePerGas": "0x13255e0",
+    "gasLimit": "0x4000000000000",
+    "hash": "0x62318a1a0c8d8c3a7123adf4b7cad1faf5aad5b8db00ebe4f12f94fc5644b517",
+    "number": "0x81be201",
+    "timestamp": "0x6b1cc3be"
+  },
+  "anchor_rechecked": true,
+  "matching_state_and_time": true,
+  "observed_utc_epoch": 1797047236,
+  "provider": "pinax",
+  "read_only": true,
+  "wrong_state": "RPC refused with code 3",
+  "wrong_time": "RPC refused with code 3"
+}

@@ -1,0 +1,16 @@
+{
+  "all_sends": 0,
+  "cap": 24000000,
+  "estimate": 2652042,
+  "exact_archived_parked_prestate": true,
+  "full_padded": 3315053,
+  "head_and_nonce_unchanged": true,
+  "local_only": true,
+  "original_estimate": 2652042,
+  "padding_bps": 2500,
+  "prestate_block": 188,
+  "public_transactions": 0,
+  "receipt_replayed": false,
+  "simulation_return_matches": true,
+  "stage": "exact_read_only_freeze"
+}
