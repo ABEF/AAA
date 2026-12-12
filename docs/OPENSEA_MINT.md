@@ -1,5 +1,22 @@
 # OpenSea primary mint: fresh source profile
 
+For the [fixed-artwork candidate](OPERATOR_MANUAL.md#fixed-artwork-at-mint),
+artwork assignment completes in the mint transaction. The exact same
+SeaDrop helper, Merkle stage proofs, prices, allocations and authority rules
+apply. The manifest and transaction review must use the matching fresh
+sources. The VRF procedures and mint2 compatibility requirements below
+apply to the frozen earlier source profiles.
+
+For the fixed-artwork capsule, use these unsigned proof commands from the
+repository root. Use the emitted source profile in the request and a fresh
+output path.
+
+```text
+python scripts/prepare-opensea-drop.py profile --source-capsule /review/NEW-fixed-artwork-source --output /review/NEW-proof-profile.json
+python scripts/prepare-opensea-drop.py prepare /review/reviewed-drop-request.json --source-capsule /review/NEW-fixed-artwork-source --output /review/NEW-proof.json
+python scripts/prepare-opensea-drop.py check /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source
+```
+
 ## Selected path: custom Merkle integration
 
 The operator selected custom OpenSea qualification using the CURRENT Merkle design.

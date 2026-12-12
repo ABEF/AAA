@@ -11,6 +11,7 @@ from zzz_ops import deployment_plan as D
 MAX_ACCOUNT_NONCE = (1 << 64)-1
 TRANSACTION_COUNT = 44
 EXPECTED_ORDER_SHA256 = 'cc20f3dee4bf1893c67ec970369589e007616dcffe27a32ad07fed951da5a498'
+EXPECTED_FIXED_ARTWORK_ORDER_SHA256 = 'bd2fedc402bbc7ce02707da9110c3f86b50f8b9dee58c2b5e1bcfaee9615fd1a'
 EXPECTED_GRAPH_SHA256 = '9b77ae9780bb3c16478bfa260c7894ca4e83bd77ae92a51932ddee0b88c84188'
 PRODUCER_FILES = ('zzz_ops/deployment_sequence.py', 'scripts/prepare-deployment-sequence.py',
                   'zzz_ops/deployment_plan.py', 'zzz_ops/abi.py')
@@ -45,12 +46,20 @@ def create_address(deployer, nonce):
     return '0x'+D.keccak256(bytes([0xc0+len(payload)])+payload)[12:].hex()
 
 
-def _order():
+def _order_pin(profile):
+    if profile==D.FIXED_ARTWORK_PROFILE:
+        return EXPECTED_FIXED_ARTWORK_ORDER_SHA256
+    if profile in (D.PROFILE,D.COMPACT_PROFILE):
+        return EXPECTED_ORDER_SHA256
+    D.fail('unsupported_profile')
+
+
+def _order(*,profile=D.PROFILE):
     graph={'top':D.TOP,'internal':D.INTERNAL,'modules':D.MODULES}
     if D.sha(D.canonical(graph))!=EXPECTED_GRAPH_SHA256:
         D.fail('sequence_constructor_graph_changed')
-    rows=D.construction_order()
-    if D.sha(D.canonical(rows))!=EXPECTED_ORDER_SHA256:
+    rows=D.construction_order(profile=profile)
+    if D.sha(D.canonical(rows))!=_order_pin(profile):
         D.fail('sequence_construction_order_changed')
     transactions=[row for row in rows if row['kind'] in TRANSACTION_KINDS]
     kinds={kind:sum(row['kind']==kind for row in transactions) for kind in TRANSACTION_KINDS}
@@ -60,9 +69,9 @@ def _order():
     return transactions,[row for row in rows if row['kind']=='unverified_setup_checklist']
 
 
-def derive(deployer, starting_nonce):
+def derive(deployer, starting_nonce, *, profile=D.PROFILE):
     sender,start=validate_sender_nonce(deployer,starting_nonce)
-    order,setup=_order()
+    order,setup=_order(profile=profile)
     predicted={row['role']:create_address(sender,start+n) for n,row in enumerate(order)
                if row['kind']=='conditional_constructor'}
     if len(predicted)!=25 or len(set(predicted.values()))!=25 or sender in predicted.values() or \
@@ -97,7 +106,7 @@ def derive(deployer, starting_nonce):
         'last_nonce':str(start+TRANSACTION_COUNT-1),'next_nonce':str(start+TRANSACTION_COUNT),
         'remaining_legal_transactions':str(MAX_ACCOUNT_NONCE-start-TRANSACTION_COUNT),
         'transaction_count':44,'creation_count':25,'binding_count':19,
-        'construction_order_sha256':EXPECTED_ORDER_SHA256,'constructor_graph_sha256':EXPECTED_GRAPH_SHA256,
+        'construction_order_sha256':_order_pin(profile),'constructor_graph_sha256':EXPECTED_GRAPH_SHA256,
         'predicted_addresses':predicted,'transactions':transactions,'unprepared_setup_checklist':copy.deepcopy(setup),
         'prediction_scope':'Conditional direct-EOA top-level CREATE only; not observed, reserved or simulated.',
         'child_address_predictions_performed':False,'factory_nonce_assumed':False,'nonce_reserved':False,
@@ -112,17 +121,17 @@ def derive(deployer, starting_nonce):
             'Later configuration and sealing calls consume additional unplanned nonces; remaining capacity is not approval.']}
 
 
-def prepare(raw, deployer, starting_nonce, root=D.ROOT, build_profile=D.DEFAULT_BUILD_PROFILE):
+def prepare(raw, deployer, starting_nonce, root=D.ROOT, build_profile=D.DEFAULT_BUILD_PROFILE, *, source_capsule=None):
     profile=D.preparation_profile(build_profile)
-    sequence=derive(deployer,starting_nonce);producer=producer_sources()
+    sequence=derive(deployer,starting_nonce,profile=profile);producer=producer_sources()
     value=D.validate(copy.deepcopy(raw),profile=profile);original=copy.deepcopy(value)
     for role,predicted in sequence['predicted_addresses'].items():
         assigned=value['planned_addresses'][role]
         if assigned is not None and assigned!=predicted:D.fail('predicted_address_mismatch')
         value['planned_addresses'][role]=predicted
     value=D.validate(value,profile=profile)  # Preserve constructor/authority/native collisions after derivation.
-    plan=D.prepare(value,root=root,build_profile=build_profile)
-    if plan['profile']!=profile or plan['inputs']!=value or plan['construction_order']!=D.construction_order() or \
+    plan=D.prepare(value,root=root,build_profile=build_profile,source_capsule=source_capsule)
+    if plan['profile']!=profile or plan['inputs']!=value or plan['construction_order']!=D.construction_order(profile=profile) or \
             plan['counts']!={'top_level':25,'internal_helpers':12,'inert_data_children':2,'total_instances':39}:
         D.fail('sequence_constructor_plan_differs')
     if any(plan[flag] is not False for flag in ('rpc_performed','simulation_performed','ready_for_submission',
@@ -143,7 +152,7 @@ def prepare(raw, deployer, starting_nonce, root=D.ROOT, build_profile=D.DEFAULT_
         'status':'offline_sequence_and_top_level_payloads_complete_pending_live_verification' if complete else 'blocked_preview_missing_inputs',
         'original_input_sha256':D.sha(D.canonical(original)),
         'sequence_input_sha256':D.sha(D.canonical({'deployer':sequence['deployer'],'starting_nonce':sequence['starting_nonce'],
-            'constructor_input':value,'construction_order_sha256':EXPECTED_ORDER_SHA256,'build_profile':build_profile})),
+            'constructor_input':value,'construction_order_sha256':sequence['construction_order_sha256'],'build_profile':build_profile})),
         'constructor_plan':plan,
         'constructor_plan_scope':'Unmodified component regards its input addresses as assignments; only this wrapper derives conditional top-level addresses.',
         'release_prerequisites':[
@@ -151,8 +160,10 @@ def prepare(raw, deployer, starting_nonce, root=D.ROOT, build_profile=D.DEFAULT_
             'Verify actual CREATE receipts, address availability, bootstrap/getters, runtime immutables and every binding before relying on them.',
             'Any changed/failed/unplanned/cancelled/replaced transaction requires reviewed reconciliation; this fresh-phase tool cannot resume a partial deployment or shift saved nonces.',
             'Read every factory-created child from actual authenticated getters; predictions do not freeze permissionless factory nonces.',
-            'Review remaining configuration, additional nonces, gas/fees, feeds/routes/VRF/OpenSea/content/services and independent release approval.']}
-    if derive(deployer,starting_nonce)!=sequence_without_payload(sequence) or producer_sources()!=producer:
+            ('Review remaining configuration, additional nonces, fees, feeds, routes, fixed artwork, OpenSea, services and independent release approval.'
+             if profile==D.FIXED_ARTWORK_PROFILE else
+             'Review remaining configuration, additional nonces, gas/fees, feeds/routes/VRF/OpenSea/content/services and independent release approval.')]}
+    if derive(deployer,starting_nonce,profile=profile)!=sequence_without_payload(sequence) or producer_sources()!=producer:
         D.fail('sequence_source_or_graph_changed_during_preparation')
     result['manifest_sha256']=D.sha(D.canonical(result))
     return result

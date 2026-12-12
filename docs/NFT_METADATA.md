@@ -1,5 +1,14 @@
 # NFT traits, royalties and live artwork
 
+For the [fixed-artwork candidate](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate),
+one public order maps the first through the thousandth completed mint to
+prepared artwork slots. A successful mint fixes rarity, palette, pattern
+and primary color in that transaction. At full supply the catalogue still
+contains 600 Commun, 300 Rare and 100 Legendary slots. Rarity sets the
+displayed and eventual royalty weight, with entitlement starting at
+activation. Transfers and LP evolution preserve those traits. The older
+random reveal procedures on this page apply to pinned mint2 builds.
+
 The [selective metadata2 rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/metadata2-rehearsal-20261116/REVIEW.md)
 measures actual current constructor/binding code and 20 cold read snapshots on a
 fresh isolated node. Worst tested read: 826,831 gas (992,198 with 20% padding),

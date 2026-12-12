@@ -23,6 +23,13 @@ Production remains NOT APPROVED.
 
 ## Current profile
 
+The [fixed-artwork candidate](OPERATOR_MANUAL.md#fixed-artwork-at-mint) is the
+selected fresh mint build. It has an explicit mint3 and fixed-artwork canonical
+profile. Its public artwork order and royalty rarity are assigned at mint.
+The existing runtime consumers and the mint2 references below retain their
+original profile. Custom OpenSea checkout and matching live reads remain
+qualification work.
+
 Fresh **accounting7 / LP-allocation1 / portfolio2 / maintenance3 / confirmation3 / compound4 /
 custody5 / emergency2 / LP routing3 / execution-price1**, with pricing2, Entry routing3, reviewed
 policy2, direct governance2 and fee intake1. The eight-word Position remains.

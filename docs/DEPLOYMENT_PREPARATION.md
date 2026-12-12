@@ -24,6 +24,33 @@ are refused; the planner does not install packages or fetch replacement evidence
 
 ## Select the exact reviewed build
 
+### Fixed artwork release candidate
+
+The selected fresh source family is **`fixed-artwork-20261212`** with
+`schema17/mint3/V12/execution1/LP3`. It applies a reviewed source overlay
+to the pinned V10 base. V12 identifies the fixed-artwork canonical records.
+The earlier compact handoff remains deferred. Build the isolated capsule
+into a new directory and use only the matching planner profile.
+
+```text
+python scripts/prepare-fixed-artwork-source.py --output /review/NEW-fixed-artwork-source
+python scripts/build-fixed-artwork.py --capsule /review/NEW-fixed-artwork-source --solc REVIEWED_WINDOWS_SOLC --output /review/NEW-fixed-artwork-build
+python scripts/prepare-deployment.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-input.json --output /review/NEW-constructor-plan.json
+```
+
+Start from the [fixed-artwork input example](../config/deployment-preparation.fixed-artwork.example.json).
+Keep unknown values null. The unsigned planner authenticates the published
+compiler artifacts against the assembled source capsule.
+
+The builder reuses the normal compiler settings and checks the exact source
+and dependency closure and normal bytecode limits. A build does not verify
+actual deployment arguments or provide authority to act. Verify the matching
+artwork order and content review alongside the sale terms before configuration.
+See the [operator checks](OPERATOR_MANUAL.md#fixed-artwork-at-mint) and
+[qualification scope](../reports/CURRENT_REVIEW.md#fixed-artwork-at-mint-candidate).
+
+### Frozen mint2 preparation profiles
+
 Use **`activation-bitmap-20261202`** with
 `schema17/mint2/V10/execution1/LP3` for the retained launch baseline. The
 stock unsigned planner admits all 61 project sources from the [pinned V10

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "baseline": "b6d809aa0f8d43e705536e4ccc4750c9d1685da7",
+  "frozen_v10_source": "7b55c8900f657e29416c887f8223673b128081e9",
+  "candidate": "fixed-artwork-20261212",
+  "profile": "schema17/mint3/V12/execution1/LP3",
+  "source_manifest": {
+    "path": "profiles/fixed-artwork/manifest.json",
+    "bytes": 18851,
+    "sha256": "ab1bcdcf3bb1b1effb1967e6d3e53a2bf4271f70d8b76b25d99951ffda91b5d0"
+  },
+  "artwork_order_hash": "0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646",
+  "artifacts": [
+    {
+      "path": "build/compiler-input.json.gz",
+      "bytes": 199333,
+      "sha256": "eaadc47a303c2bdacf4da4515ec60163ed69e55ca520431e7b026391eeb78cf4"
+    },
+    {
+      "path": "build/compiler-output.json.gz",
+      "bytes": 3062925,
+      "sha256": "c720e17e9e41619252d04bd187bea06c6c1c35c763bf18af330aad2725ce7fd9"
+    },
+    {
+      "path": "build/normal-size-evidence.json",
+      "bytes": 48414,
+      "sha256": "c018ef35f508710cea9a5b26ef3f415bd80ed9904cf8f141f84bb29e691a6b0e"
+    },
+    {
+      "path": "build/START.json",
+      "bytes": 13395,
+      "sha256": "2907c7cf43dce953094059d9adbd320bdc747439f574642d06aa2d762795c0d0"
+    },
+    {
+      "path": "FOCUSED_FIXED_ARTWORK_SUMMARY.json",
+      "bytes": 2636,
+      "sha256": "9372b5076467251466e9666a75b47c89d076bcec7bdf7685ea96328944f89887"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 1560,
+      "sha256": "9c7aecb6d57aa3d1f1a9b21e2df50a4549b34e64056f337b963ec02705458cbb"
+    },
+    {
+      "path": "SOURCE_ASSEMBLY.json",
+      "bytes": 228,
+      "sha256": "4c122d94249088c99277b2ea6d260c77e0e871aadbc101c3dcc1e55092d1c80f"
+    },
+    {
+      "path": "SOURCE_PINS.json",
+      "bytes": 6708,
+      "sha256": "a5d0f2c9b8336d60b4f8a99f078ac01e0b3546d25e0875a355fcb86566a593a3"
+    },
+    {
+      "path": "UNSIGNED_PLANNER_SUMMARY.json",
+      "bytes": 690,
+      "sha256": "7e24baa94a4aa155db4fe8486d5fee712cab6711f3b7ac38f5be99844018fe52"
+    }
+  ],
+  "public_transactions": 0,
+  "seal_invocations": 0,
+  "unchanged_tests_rerun": 0,
+  "production_approved": false
+}

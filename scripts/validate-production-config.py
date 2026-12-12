@@ -22,6 +22,13 @@ sys.path.insert(0,str(ROOT))
 def validate(config: Any, *, expected_commit: str | None = None, now: int | None = None) -> dict[str,Any]:
     """Evaluate current release only; old configuration never enters legacy code."""
     if isinstance(config,dict) and type(config.get('schema_version')) is int and config['schema_version']==17:
+        from zzz_ops.deployment_plan import is_fixed_artwork_inventory
+        if is_fixed_artwork_inventory(config):
+            return {'schema_version':17,'status':'blocked','ready':False,'deployment_authorized':False,
+                'current_release_gate':True,'production_qualification_supported':False,
+                'issues':[{'code':'fixed_artwork_live_observer_unavailable','path':'current_release_profile',
+                    'message':'Use the explicit mint3/V12 unsigned planners. This inventory gate requires a matching fixed-artwork observer before live qualification.'}],
+                'limitations':['Offline constructor and pre-seal artifacts supply no actual deployment or approval.']}
         from zzz_ops.production_v15 import validate as validate_current
         return validate_current(config,expected_commit=expected_commit,now=now)
     # Fresh portfolio accounting must never inherit a historical single-LP pass.

@@ -1,5 +1,11 @@
 # Qualify randomness and OpenSea primary mint
 
+The selected [fixed-artwork candidate](OPERATOR_MANUAL.md#fixed-artwork-at-mint)
+uses immutable mint ordinals for artwork and requires no randomness service.
+Custom OpenSea Merkle intake and actual checkout remain required. The
+following VRF records apply to the pinned mint2 paths and retain their
+original scope.
+
 ## V10 qualification, 12 December 2026
 
 The official V1 SeaDrop deployment on Robinhood 4663 returned the pinned

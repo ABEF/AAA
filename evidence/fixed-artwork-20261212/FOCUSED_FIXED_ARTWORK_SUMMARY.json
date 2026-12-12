@@ -1,0 +1,70 @@
+{
+  "access_seal_invocations": 0,
+  "distinct_visual_tuples_from_independent_source_check": 542,
+  "existing_anvil_touched": false,
+  "fixed_commitment": "0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646",
+  "fixed_profile_selectors_present": [
+    "MINT_ARTWORK_PROFILE",
+    "artworkAtOrdinal",
+    "artworkOrderHash"
+  ],
+  "focused_test_count": 5,
+  "forge_binary_sha256": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+  "inventory_slots": 1000,
+  "methods": {
+    "testExactOrdinalOrderPreservesAllCatalogueMultiplicitiesAndRarityCounts()": {
+      "isolated_test_gas_not_transaction_estimate": 36973092,
+      "status": "Success"
+    },
+    "testMintedTraitsEnableImmediateRarityWeightOnlyAfterAuthorizedShares()": {
+      "isolated_test_gas_not_transaction_estimate": 9811312,
+      "status": "Success"
+    },
+    "testOrdinalLookupRejectsOutsideOneThroughOneThousand()": {
+      "isolated_test_gas_not_transaction_estimate": 19365,
+      "status": "Success"
+    },
+    "testRealTeamMerkleAllowlistAndPublicMintCompleteTraitsAndPaymentsAtomically()": {
+      "isolated_test_gas_not_transaction_estimate": 2935353,
+      "status": "Success"
+    },
+    "testSecondReceiverRejectionRollsBackBothOrdinalsAndAllPaymentAndBooks()": {
+      "isolated_test_gas_not_transaction_estimate": 2730565,
+      "status": "Success"
+    }
+  },
+  "mint_payment_paths": [
+    "free team Merkle",
+    "paid allowlist Merkle",
+    "paid public"
+  ],
+  "nft_initcode_bytes": 27541,
+  "nft_runtime_bytes": 21463,
+  "normal_test_suites_rerun": 0,
+  "old_test_selector_examples_absent": [
+    "finalizeTraits",
+    "nextToFinalize",
+    "randomnessCoordinator",
+    "rarityRemaining",
+    "rawFulfillRandomWords",
+    "remainingToReveal",
+    "requestEpochOf",
+    "requestOf"
+  ],
+  "public_transactions": 0,
+  "rarity_counts": [
+    600,
+    300,
+    100
+  ],
+  "raw_results_sha256": "9c7aecb6d57aa3d1f1a9b21e2df50a4549b34e64056f337b963ec02705458cbb",
+  "ring_scope": [
+    "genuine NFT, Vault issuance, canonical Vault validation, mint helper and royalty ledger",
+    "runtime etch is local and reports the matched SeaDrop V1 execution, not hosted OpenSea checkout",
+    "synthetic share boundary proves royalty admission once authorized shares exist; no LP order simulated"
+  ],
+  "schema": 1,
+  "scope": "Isolated fresh source fixed-artwork Foundry suite; pinned SeaDrop V1 runtime and synthetic Access/share boundary",
+  "solc_binary_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+  "source_inventory_sha256": "a5d0f2c9b8336d60b4f8a99f078ac01e0b3546d25e0875a355fcb86566a593a3"
+}

@@ -1,5 +1,16 @@
 # Unsigned fresh pre-seal configuration planner
 
+Use the [fixed-artwork example](../config/preseal-preparation.fixed-artwork.example.json)
+for the selected fresh build. Its artwork settings require the exact order hash,
+the reviewed content URI and its evidence. The planner emits the one-time
+`NFT.setBaseURI` input only when the explicit constructor URI is empty.
+The SeaDrop configuration is conditional on this artwork review. The previous
+randomness family applies only to the earlier mint2 example.
+
+```text
+python scripts/prepare-preseal.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-preseal.json --output /review/NEW-fixed-artwork-review.json
+```
+
 `scripts/prepare-preseal.py` turns explicit reviewed inputs into a conditional,
 ordered configuration review for the current schema17/mint2/V10/execution1/LP3
 source. It uses the exact trusted `activation-final-six-20261118` build and current ABI.

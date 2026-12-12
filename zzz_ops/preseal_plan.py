@@ -18,6 +18,7 @@ SCHEMA=1
 PROFILE=D.PROFILE
 STEPS=('dual_usd','fixed_zzz','lp_asset','migration_zzz','execution_sources',
        'native_pools','routes','confirmation','randomness','seadrop_terms','seadrop_upstream','mint_end')
+ARTWORK_SETTING={'content_uri':'uri','order_hash':'hash'}
 CHILDREN=tuple(row[0] for row in D.INTERNAL)
 PRODUCER_FILES=('zzz_ops/preseal_plan.py','scripts/prepare-preseal.py',
                 'zzz_ops/deployment_plan.py','zzz_ops/abi.py','zzz_ops/opensea_drop.py',
@@ -62,9 +63,19 @@ def _blank(spec):
     return {k:_blank(v) for k,v in spec.items()} if isinstance(spec,dict) else None
 
 
-def setting_templates():
+def _settings(profile):
+    if profile==PROFILE:
+        return SETTINGS
+    if profile==D.FIXED_ARTWORK_PROFILE:
+        return {('artwork' if name=='randomness' else name):
+                (ARTWORK_SETTING if name=='randomness' else spec)
+                for name,spec in SETTINGS.items()}
+    D.fail('preseal_profile')
+
+
+def setting_templates(*,profile=PROFILE):
     """Typed object skeletons; null never installs a policy/default."""
-    return {k:_blank(v) for k,v in SETTINGS.items()}
+    return {k:_blank(v) for k,v in _settings(profile).items()}
 
 
 def source_template():return _blank(SOURCE)
@@ -72,10 +83,10 @@ def pool_template():return _blank(POOL)
 def route_template():return _blank(ROUTE)
 
 
-def example():
-    return {'schema':SCHEMA,'profile':PROFILE,'chain_id':'4663','constructor_input':D.template(),
+def example(*,profile=PROFILE):
+    return {'schema':SCHEMA,'profile':profile,'chain_id':'4663','constructor_input':D.template(profile=profile),
             'bootstrap':None,'child_addresses':{name:None for name in CHILDREN},
-            'settings':{name:None for name in STEPS}}
+            'settings':{name:None for name in _settings(profile)}}
 
 
 def producer_sources():
@@ -158,16 +169,17 @@ def _pool(key,zzz,*,principal):
     _bounds(key['tickSpacing'],1,32767,'preseal_tick_spacing')
 
 
-def validate(raw):
+def validate(raw,*,profile=PROFILE):
     keys=('schema','profile','chain_id','constructor_input','bootstrap','child_addresses','settings')
     D._keys(raw,keys+('royalty_balance_policy',) if isinstance(raw,dict) and 'royalty_balance_policy' in raw else keys)
-    if type(raw['schema'])is not int or raw['schema']!=SCHEMA or raw['profile']!=PROFILE or raw['chain_id']!='4663':D.fail('preseal_profile')
-    result=example();result['constructor_input']=D.validate(raw['constructor_input'])
+    if type(raw['schema'])is not int or raw['schema']!=SCHEMA or raw['profile']!=profile or raw['chain_id']!='4663':D.fail('preseal_profile')
+    result=example(profile=profile);result['constructor_input']=D.validate(raw['constructor_input'],profile=profile)
     result['bootstrap']=None if raw['bootstrap'] is None else D._address(raw['bootstrap'])
-    D._keys(raw['child_addresses'],CHILDREN);D._keys(raw['settings'],STEPS)
+    settings=_settings(profile)
+    D._keys(raw['child_addresses'],CHILDREN);D._keys(raw['settings'],settings)
     for name,value in raw['child_addresses'].items():
         result['child_addresses'][name]=None if value is None else D._address(value)
-    for name,spec in SETTINGS.items():result['settings'][name]=_normal(raw['settings'][name],spec)
+    for name,spec in settings.items():result['settings'][name]=_normal(raw['settings'][name],spec)
     if 'royalty_balance_policy' in raw:
         result['royalty_balance_policy']=_normal(raw['royalty_balance_policy'],BALANCE_POLICY)
         if result['royalty_balance_policy'] is not None:
@@ -249,12 +261,23 @@ def validate(raw):
         _bounds(conf['maximumGap'],0,302400,'preseal_confirmation_gap')
         if conf['maximumGap'] is not None and conf['secondsRequired'] is not None and int(conf['maximumGap'])>int(conf['secondsRequired'])//2:D.fail('preseal_confirmation_gap')
         if conf['requireReferenceExit'] is False:D.fail('preseal_reference_guard_required')
-    vrf=s['randomness']
-    if vrf is not None:
-        if vrf['coordinator'] in top|set(used):D.fail('preseal_vrf_is_protocol_address')
-        _bounds(vrf['subscriptionId'],1,(1<<256)-1,'preseal_vrf_subscription')
-        _bounds(vrf['confirmations'],3,200,'preseal_vrf_confirmations')
-        _bounds(vrf['callbackGas'],200000,10000000,'preseal_vrf_callback')
+    if profile==D.FIXED_ARTWORK_PROFILE:
+        artwork=s['artwork']
+        if artwork is not None:
+            _equal(artwork['order_hash'],D.FIXED_ARTWORK_ORDER_HASH,'preseal_fixed_artwork_order')
+            content=artwork['content_uri']
+            if content is not None and (not content.startswith(('ipfs://','ar://')) or content in ('ipfs://','ar://')):
+                D.fail('preseal_fixed_artwork_uri')
+            constructor_uri=c['inputs']['base_uri']
+            if constructor_uri:
+                _equal(content,constructor_uri,'preseal_artwork_constructor_uri_mismatch')
+    else:
+        vrf=s['randomness']
+        if vrf is not None:
+            if vrf['coordinator'] in top|set(used):D.fail('preseal_vrf_is_protocol_address')
+            _bounds(vrf['subscriptionId'],1,(1<<256)-1,'preseal_vrf_subscription')
+            _bounds(vrf['confirmations'],3,200,'preseal_vrf_confirmations')
+            _bounds(vrf['callbackGas'],200000,10000000,'preseal_vrf_callback')
     up=s['seadrop_upstream']
     if up is not None:
         for name in ('existingFeeRecipients','existingPayers','existingSigners','existingTokenGated'):
@@ -331,13 +354,13 @@ class _ABI:
         return '0x'+D.keccak256(_encode(item,key)).hex()
 
 
-def _drop(value,constructor,root):
+def _drop(value,constructor,root,*,source_capsule=None):
     file=Path(value['artifact_path'])
     try:
         if not file.is_file() or file.stat().st_size>DROP.MAX_OUTPUT:D.fail('preseal_drop_unavailable_or_invalid')
         with file.open('rb') as stream:raw=stream.read(DROP.MAX_OUTPUT+1)
         if len(raw)>DROP.MAX_OUTPUT or D.sha(raw)!=value['artifact_sha256']:D.fail('preseal_drop_digest')
-        artifact=DROP.decode(raw,DROP.MAX_OUTPUT);DROP.check(artifact,root)
+        artifact=DROP.decode(raw,DROP.MAX_OUTPUT);DROP.check(artifact,root,source_capsule=source_capsule)
     except D.PlanError:raise
     except Exception as exc:raise D.PlanError('preseal_drop_unavailable_or_invalid') from exc
     request=artifact['request'];a=constructor['planned_addresses'];i=constructor['inputs']
@@ -349,7 +372,7 @@ def _drop(value,constructor,root):
     return artifact,raw
 
 
-def _seal_boundary_review(construction,assigned,*,royalty_balance_supported=False):
+def _seal_boundary_review(construction,assigned,*,royalty_balance_supported=False,artwork=None):
     """Expose irreversible prerequisites; offline assignments never prove them."""
     constructors=[]
     for row in construction['instances']:
@@ -362,24 +385,34 @@ def _seal_boundary_review(construction,assigned,*,royalty_balance_supported=Fals
             'assigned_address':assigned.get(row['role']),'constructor_arguments':arguments,
             'actual_identity_verified':False,
             'recovery':'Wrong fixed identity requires reviewed reconstruction before use; source publication does not replace a deployed module.'})
+    artwork_check=('artwork','nft',['artworkBaseURI()','metadataRenderer()'],
+        'Nonempty reviewed immutable content root and matching renderer; constructor-empty setup needs the one-time setBaseURI before seal. Nonempty is not content proof.')
+    if artwork is not None:
+        artwork_check=('artwork','nft',['MINT_ARTWORK_PROFILE()','artworkOrderHash()','artworkAtOrdinal(uint256)',
+            'artworkBaseURI()','metadataRenderer()','mintedCount()'],
+            'Check profile3, the exact 1,000-slot order, the reviewed content root and renderer, and zero mints on the actual deployment.')
     checks=[
         ('chain','vault',['canonicalChainId()'],'Must equal the actual deployment chain4663; an immutable wrong home is not repaired by unpause.'),
         ('module_graph','access',['bootstrap()','isSealed()','protocolPolicy()','module(bytes32)'],'Verify all16 unique modules, policy and reciprocal controller/companion identities from actual deployed code.'),
-        ('artwork','nft',['artworkBaseURI()','metadataRenderer()'],'Nonempty reviewed immutable content root and matching renderer; constructor-empty setup needs the one-time setBaseURI before seal. Nonempty is not content proof.'),
+        artwork_check,
         ('seadrop_binding','nft',['seaDropMint()'],'For this OpenSea release the exact collection-specific helper must already be bound. Zero-helper direct mint is only a separate explicit local profile; seal cannot be undone to add the helper.'),
         ('seadrop_identity','seadrop_mint',['nft()','seaDrop()','seaDropCodeHash()','configured()','mintConfig()'],'Verify NFT/controller and exact reviewed SeaDrop runtime, all sale/proof/payment/payer settings and actual platform acceptance. The immutable SeaDrop cannot be rotated in place.'),
         ('lp_converter_binding','rewards',['converter()'],'The exact reciprocal LP converter must be bound before seal; otherwise fixed-ZZZ LP fees cannot become ETH through this deployment.'),
         ('lp_converter_identity','lp_converter',['ledger()','access()'],'Verify the current Rewards/controller and reviewed native conversion capability; routes may be configured later, the converter binding may not.'),
         ('fixed_zzz','migration',['currentZZZ()'],'Contribution identity, Rewards asset, Buyback target and holder-return token must all be the single reviewed fixed ZZZ.'),
         ('native_venue','liquidity',['poolManager()','stateView()','permit2()','balancingRouter()'],'Verify the complete fixed core/periphery/child graph against the admitted native deployment; an internally coherent wrong graph may still be permanently unusable.'),
-        ('randomness','nft',['randomnessConfigured()','randomnessCoordinator()','nextToFinalize()','mintedCount()'],'Configure and qualify the original provider/subscription/consumer/callback before minting. Future rotation requires all old draws finalized; pending results cannot be rerolled.'),
+    ]
+    if artwork is None:
+        checks.append(('randomness','nft',['randomnessConfigured()','randomnessCoordinator()','nextToFinalize()','mintedCount()'],
+            'Configure and qualify the original provider/subscription/consumer/callback before minting. Future rotation requires all old draws finalized; pending results cannot be rerolled.'))
+    checks.extend([
         ('launch_role','access',['canonicalState()','preparationActive()','lpExitStarted()'],'This planner is for a fresh standalone launch: operating state0, no preparation and no terminal exit. A replacement importer needs its own reviewed pre-seal prepareImport sequence.'),
         ('sale_end','royalty_rewards',['mintEnd()','mintEndRevision()','royaltiesOpenAt()','royaltiesOpen()'],'Before enabling sale, verify the final end is future at execution and matches OpenSea. Opening finalization is private: use authenticated RoyaltyOpeningFinalized event/state history; royaltiesOpen is a time predicate, not proof of finalization. An unset end may be initialized after seal; a previously configured nonzero end that expires during bootstrap cannot currently be reset, even before any mint.'),
         ('bucket_reservations','vault',['bucketCount()','bucketAt(uint256)','poolBucket(bytes32)'],'New bucket IDs must equal VaultCanonical.bucketIdentity(pool); existing registered aliases remain valid for pool moves. Inspect every retained slot before irreversible reservation; there is no unreserve and capacity stays four.'),
         ('reservation_validator','migration',['validation()'],'Before a first reservation, verify the fixed CustodyValidation parent/controller and reviewed runtime. Its public validReservationIdentity is only a read, not full pool admission or authority; an empty registered alias is not a new activation domain.'),
         ('royalty_workload','royalty_rewards',['assetCapacity()','MAX_ERC20_ASSETS()','MAX_ASSETS()','assetCount()','assets(uint256)'],'Enumerate the actual admitted currencies, with native ETH at index0. The initial capacity is16 ERC20 currencies plus native ETH, not17 already-admitted assets; reviewed capacity can expand to64 ERC20s plus ETH. Capacity alone is not aggregate gas qualification. Measure healthy, pending-receipt and gas-consuming fault workloads before currency admission or any capacity increase, preserving exact entitlements.'),
         ('gas_policy','protocol_policy',['gasPolicy()','payoutGas()','sourceCallGas()','royaltySyncGas()','gasFingerprint()'],'Verify actual per-call gas settings and their fingerprint. A per-currency sync budget is not a whole-transaction guarantee. Qualify aggregate work, exact calls and estimates, full20% activation-policy2 or25% maintenance headroom, selected service budgets, actual block bounds and complete fees. No gas limit, capacity, setting or operating approval is adopted by this checklist.'),
-    ]
+    ])
     if royalty_balance_supported:
         checks.append(('royalty_allocation_profile','royalty_rewards',
             ['ROYALTY_ALLOCATION_VERSION()','ROYALTY_SETTLEMENT_VERSION()'],
@@ -407,17 +440,22 @@ def _seal_boundary_review(construction,assigned,*,royalty_balance_supported=Fals
                 'format':'canonical unsigned decimal string','range':'0 <= index < observed assetCount()',
                 'first_index':'0','source':'Enumerate the observed current ledger; no count is assumed.'}}}}
                 if key=='royalty_workload' else {}),
+            **({'expected_artwork':artwork,'required_read_inputs':{'artworkAtOrdinal(uint256)':
+                {'ordinal':{'type':'uint256','range':'1..1000','examples':['1','1000']}}}}
+                if key=='artwork' and artwork is not None else {}),
             'status':'unverified','verified':False} for key,role,reads,requirement in checks],
         'settings_are_offline_assignments':True,
     }
 
 
-def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE):
-    D.trusted_build(build_profile)
-    if build_profile!=D.DEFAULT_BUILD_PROFILE:D.fail('preseal_current_build_required')
-    value=validate(copy.deepcopy(raw));producer=producer_sources()
-    construction=D.prepare(value['constructor_input'],root=root,build_profile=build_profile)
-    artifacts=D.Artifacts(root,build_profile);abi=_ABI(artifacts)
+def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE,*,source_capsule=None):
+    profile=D.preparation_profile(build_profile)
+    if build_profile not in (D.DEFAULT_BUILD_PROFILE,D.FIXED_ARTWORK_BUILD_PROFILE):D.fail('preseal_current_build_required')
+    value=validate(copy.deepcopy(raw),profile=profile);producer=producer_sources()
+    steps=tuple(_settings(profile))
+    fixed_artwork=profile==D.FIXED_ARTWORK_PROFILE
+    construction=D.prepare(value['constructor_input'],root=root,build_profile=build_profile,source_capsule=source_capsule)
+    artifacts=D.Artifacts(root,build_profile,source_capsule=source_capsule);abi=_ABI(artifacts)
     _,policy_object,_=artifacts.contract('ZZZProtocolPolicy')
     balance_supported=any(item.get('type')=='function' and item.get('name')=='setRoyaltyBalanceGas'
                           for item in policy_object['abi'])
@@ -429,7 +467,8 @@ def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE):
             D.fail('preseal_native_registry_pin_drift')
     c=value['constructor_input'];a=c['planned_addresses'];i=c['inputs'];s=value['settings'];bootstrap=value['bootstrap']
     assigned={**a,**value['child_addresses']};rows=[];completed=set();all_missing=[];drop=None;drop_raw=None;pool_ids={}
-    if _known(s['seadrop_terms']):drop,drop_raw=_drop(s['seadrop_terms'],c,root)
+    if _known(s['seadrop_terms']):
+        drop,drop_raw=_drop(s['seadrop_terms'],c,root,source_capsule=source_capsule)
     # Validate known cross-family relations even when another family is unknown.
     if s['native_pools'] is not None and s['native_pools']['pools'] is not None:
         for item in s['native_pools']['pools']:
@@ -437,19 +476,20 @@ def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE):
                 pid=abi.pool_id(item['config']['key'])
                 if pid in pool_ids:D.fail('preseal_duplicate_pool')
                 pool_ids[pid]=item['config']
-                if item['config']['depositsEnabled'] is True and pid!=SELECTED_POOL:D.fail('preseal_initial_contribution_pool')
+                if not fixed_artwork and item['config']['depositsEnabled'] is True and pid!=SELECTED_POOL:
+                    D.fail('preseal_initial_contribution_pool')
     if s['routes'] is not None and s['routes']['execution_pool_ids'] is not None and s['native_pools'] is not None and _known(s['native_pools']):
         for pid in s['routes']['execution_pool_ids']:
             if pid is not None and (pid not in pool_ids or pool_ids[pid]['operationsEnabled'] is not True):D.fail('preseal_execution_pool_not_admitted')
     if drop is not None and s['mint_end'] is not None:_equal(s['mint_end']['end'],drop['mint_config']['publicEnd'],'preseal_mint_end_mismatch')
-    specs={row['id'].split(':',1)[1]:row for row in D.construction_order() if row['kind']=='unverified_setup_checklist'}
-    if tuple(specs)!=STEPS:D.fail('preseal_setup_graph_changed')
-    dependencies={name:[d.split(':',1)[1] for d in specs[name]['requires'] if d.startswith('configure:')] for name in STEPS}
+    specs={row['id'].split(':',1)[1]:row for row in D.construction_order(profile=profile) if row['kind']=='unverified_setup_checklist'}
+    if tuple(specs)!=steps:D.fail('preseal_setup_graph_changed')
+    dependencies={name:[d.split(':',1)[1] for d in specs[name]['requires'] if d.startswith('configure:')] for name in steps}
     dependencies['native_pools']=list(dict.fromkeys(dependencies['native_pools']+['migration_zzz']))
     dependencies['seadrop_upstream']=['seadrop_terms'];dependencies['mint_end']=['seadrop_terms','seadrop_upstream']
     def add(calls,role,contract,name,args):
         calls.append((role,contract,name,args))
-    for step in STEPS:
+    for step in steps:
         setting=s[step];missing=_missing(setting,'settings.'+step);calls=[]
         if bootstrap is None:missing.append('bootstrap')
         if not construction['input_assignments_complete']:missing+=['constructor_input.'+x for x in construction['missing_inputs']]
@@ -457,6 +497,8 @@ def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE):
             if dep not in completed:missing.append('requires.configure:'+dep)
         needs_drop=step in ('seadrop_terms','seadrop_upstream','mint_end')
         if needs_drop and drop is None:missing.append('requires.reviewed_seadrop_manifest')
+        if step=='artwork' and c['qualification_evidence']['metadata'] is None:
+            missing.append('constructor_input.qualification_evidence.metadata')
         if _known(setting) and (not needs_drop or drop is not None):
             if step=='dual_usd':
                 for asset,token in (('eth',D.ZERO),('zzz',i['zzz'])):
@@ -479,6 +521,8 @@ def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE):
                 add(calls,'rebalance_confirmation','ZZZRebalanceConfirmation','configure',[setting['secondsRequired'],setting['maximumGap'],setting['reviewed']])
                 add(calls,'rebalance_confirmation','ZZZRebalanceConfirmation','setRequireReferenceExit',[setting['requireReferenceExit'],setting['referenceReview']])
             elif step=='randomness':add(calls,'protocol_policy','ZZZProtocolPolicy','configureRandomness',[setting[k] for k in SETTINGS[step]])
+            elif step=='artwork' and i['base_uri']=='':
+                add(calls,'nft','ZZZNFT','setBaseURI',[setting['content_uri']])
             elif step=='seadrop_terms':add(calls,'seadrop_mint','ZZZSeaDropMint','configure',[drop['mint_config'],drop['request']['mint_price_wei'],drop['review_hash']])
             elif step=='seadrop_upstream':
                 add(calls,'nft','ZZZNFT','updatePublicDrop',[i['seadrop'],drop['public_drop']])
@@ -509,7 +553,7 @@ def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE):
             'inputs_prepared':prepared,'requires':['configure:'+d for d in dependencies[step]],'missing_inputs':missing,
             'calls':planned,'live_preconditions_verified':False,
             'construction_assumptions':specs[step]['requires']})
-    complete=len(completed)==len(STEPS)
+    complete=len(completed)==len(steps)
     optional_balance={'requested':False,'status':'not_requested','inputs_prepared':False,'calls':[],
         'live_preconditions_verified':False,'setting_adopted':False}
     if 'royalty_balance_policy' in value:
@@ -542,7 +586,14 @@ def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE):
             if not p['config']['operationsEnabled']:
                 stopped.append('Pool '+abi.pool_id(p['config']['key'])+' has ordinary LP operations disabled; '
                     'contributions, compounding and ordinary rebalancing are stopped for that pool.')
-    result={'schema':SCHEMA,'kind':'offline_preseal_configuration_review','profile':PROFILE,'chain_id':'4663',
+    artwork=None
+    if fixed_artwork:
+        art=s['artwork']
+        artwork={'mint_artwork_profile':3,'order_hash':D.FIXED_ARTWORK_ORDER_HASH,
+            'protocol_policy_version':2,'canonical_schema':12,
+            'content_uri':None if art is None else art['content_uri'],
+            'content_review_sha256':c['qualification_evidence']['metadata'],'actual_onchain_verified':False}
+    result={'schema':SCHEMA,'kind':'offline_preseal_configuration_review','profile':profile,'chain_id':'4663',
         'build_profile':build_profile,'offline_only':True,**{name:False for name in FALSE_FLAGS},
         'configuration_inputs_complete':complete,
         'status':'complete_unsigned_preseal_review_pending_live_verification' if complete else 'blocked_preview_missing_inputs',
@@ -555,7 +606,8 @@ def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE):
             'principal_pools_per_review':4,'conversion_routes_per_review':4,'execution_sources_per_review':2,
             'array_encoding_per_call':16,'bounds_scope':'Local review workload bounds, not lifetime on-chain pool/route capacity.'},
         'bootstrap':bootstrap,'settings_scope':'Fresh unsealed zero-mint graph only; no resume or adoption of existing configuration.',
-        'seal_boundary_review':_seal_boundary_review(construction,assigned,royalty_balance_supported=balance_supported),
+        'seal_boundary_review':_seal_boundary_review(construction,assigned,
+            royalty_balance_supported=balance_supported,artwork=artwork),
         'optional_royalty_balance_policy':optional_balance,
         'steps':rows,'missing_inputs':sorted(set(all_missing)),'abi_functions':abi.used,
         'explicit_operating_stops':stopped,
@@ -567,18 +619,26 @@ def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE):
             'position_trigger_bps':'8500','hybrid_enabled':False,'adaptive_keeper_range_enabled':False,
             'live_defaults_verified':False},
         'release_prerequisites':[
-            'Verify NFT.artworkBaseURI is nonempty and matches reviewed content before sealing. An empty constructor root requires the one-time bootstrap NFT.setBaseURI first; this configuration planner emits neither that call nor seal.',
+            ('Verify the exact fixed order, nonempty immutable NFT.artworkBaseURI, renderer and reviewed content before opening minting. The only possible artwork write in this plan fills an explicitly empty constructor URI.'
+             if fixed_artwork else
+             'Verify NFT.artworkBaseURI is nonempty and matches reviewed content before sealing. An empty constructor root requires the one-time bootstrap NFT.setBaseURI first; this configuration planner emits neither that call nor seal.'),
             'Independently verify chain4663, all creation receipts/runtime immutables/getters and bindings, zero mintedCount, unsealed actual bootstrap/canConfigure and canonical operating/no preparation/exit state.',
             'Every emitted call is conditional unsigned calldata, not a transaction envelope or permission to send. Reconcile actual current state, simulate exact calls, estimate full fees and separately authorize execution.',
             'Qualify live token/source code, decimals, round freshness/age/agreement, genuine independent valuation paths and publication/liveness. Supplied source IDs/hashes are not proof of independence.',
             'Execution references must prove actual external markets, avoid duplicate reference cores/pools and principal-as-reference. Route admission is not best execution, useful depth or full-operation loss qualification.',
             'Validate initialized native pools, live protocol fees and all quote/deployment/output budgets. Empty execution lists disable swaps; gap0 stops confirmation; disabled conversion is not ETH-settlement readiness.',
-            'Qualify supported VRF subscription funding/consumer/callback, exact pinned SeaDrop onboarding/code, actual upstream empty lists and sale/payer/fee/payment terms.',
+            ('Verify the exact pinned SeaDrop onboarding/code, actual upstream empty lists and sale/payer/fee/payment terms.'
+             if fixed_artwork else
+             'Qualify supported VRF subscription funding/consumer/callback, exact pinned SeaDrop onboarding/code, actual upstream empty lists and sale/payer/fee/payment terms.'),
             'Before each call, recheck current salePolicy mintPrice remains 0.05ETH, its recipient, helper/root/payer/upstream settings and sale windows. NFT.setMintEnd end must remain strictly later than its inclusion-block timestamp and match the reviewed final publicEnd; no local clock or offline plan proves that timing.',
-            'Keep public signing disabled and existing chains/journals/sites/services/heartbeat unchanged. Metadata, providers, 20M/24M gas profiles, hosting/recovery and independent release approval remain separate.'],
+            ('Keep public signing disabled and existing chains, journals, sites, services and heartbeat unchanged. Metadata, providers, gas profiles, hosting, recovery and independent release approval remain separate.'
+             if fixed_artwork else
+             'Keep public signing disabled and existing chains/journals/sites/services/heartbeat unchanged. Metadata, providers, 20M/24M gas profiles, hosting/recovery and independent release approval remain separate.')],
         'excluded_capabilities':['No RPC/signing/submission, gas/nonce planning or authority adoption.',
             'No seal, public deployment, arbitrary selector/target, integrated bridge, principal movement, reward swap or contract upgrade.',
             'No source/default/limit changes, arbitrary prior configuration clearing, partial-deployment resume or production approval.']}
+    if fixed_artwork:
+        result['expected_artwork']=artwork
     artifacts.check_sources()
     if producer_sources()!=producer:D.fail('preseal_source_changed_during_preparation')
     if drop is not None:

@@ -4771,6 +4771,42 @@ faults even when the separate healthy-currency balance view still works.
 
 ## OpenSea primary-mint management
 
+### Fixed artwork at mint
+
+For the fresh release use `fixed-artwork-20261212`, with mint artwork
+profile 3, ProtocolPolicy 2 and the fixed-artwork canonical schema. Assemble
+the exact source into a new directory. Prior mint2 builds still use their
+original policy and procedures below. [Fresh build procedure](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+
+| Call or check | Inputs and example | Purpose |
+| --- | --- | --- |
+| `NFT.MINT_ARTWORK_PROFILE()` | None. Expect `3`. | Verify mint profile |
+| `NFT.artworkOrderHash()` | None. Expect `0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646`. | Verify fixed artwork order |
+| `NFT.artworkAtOrdinal(ordinal)` | One-based `uint256` mint index, e.g. `1`. Range `1…1000`. Returns rarity, palette, pattern and primary color. | Inspect assigned artwork |
+| `NFT.setBaseURI(baseURI)` | Governance configuration while unsealed, only once if initially empty. Use the reviewed `ipfs://…/` or `ar://…/` artwork root. | Bind reviewed artwork storage |
+| `NFT.setMintPaused(state)` | Governance, Boolean. For a sale or metadata incident use `true`, recheck verified inputs and use `false` when resolved. | Stop or resume minting |
+
+Review the catalogue, the order hash, the immutable artwork root and the full
+Merkle sale plan before publication. The artwork assigned is the next global
+ordinal across all sale stages. Buyers can preview future rarities. Publish the
+fixed order so this behavior is clear before mint. At transaction completion
+verify `mintOrdinalOf(tokenId)`, `traitsReady(tokenId)`, the four trait getters
+and `tokenURI(tokenId)`. An IPFS or marketplace rendering delay does not affect
+assignment. NFT evolution still follows confirmed LP. Dormant NFTs have a
+visible rarity weight and earn royalties only once activated.
+
+On failure, check the exact receipt and then the on-chain ordinal and owner.
+A reverted mint batch preserves the original ordinal, sale counts and ETH
+payments. A confirmed mint uses its fixed artwork immediately. There is no
+provider or reveal job to restart. Same-chain replacement needs an exact
+fixed-artwork peer with the same order and continues from the next imported
+ordinal. The new NFT canonical writers are internal module calls.
+[Changed callable signatures and exact inputs](../profiles/fixed-artwork/FUNCTIONS.md).
+
+Keep the Merkle team/allowlist proofs and public checkout. Obtain actual
+OpenSea custom publication and unsigned checkout confirmation for those
+stages. Follow the fee, payer and expiry checks in the sale procedure below.
+
 Before irreversible mint-transport binding, obtain OpenSea's supported route for
 this custom Merkle collection and its Access authority. Ask for the actual
 ownership proof, typed-setter publication path and a saved unsigned mint payload

@@ -1,0 +1,15 @@
+{
+  "all_transaction_and_seal_readiness_false": true,
+  "alternative_synthetic_pool_accepted_for_review": true,
+  "artwork_configured_after_empty_constructor_calls": 1,
+  "artwork_configured_at_constructor_calls": 0,
+  "complete_setup_families": 12,
+  "files_sha256": {
+    "preseal-complete.synthetic.json": "3430a3bd743437dfbaa61d859d0623668104c09a47683af78ddc845c3fc95f8a",
+    "preseal-constructor-content.synthetic.json": "ebd502d26aa6b01dac1f50f4843c1f510778119ffe2aec2950a4ffb2be11b4f2"
+  },
+  "fixed_seadrop_merkle_proofs": 3,
+  "metadata_digest_absence_blocks_sale": true,
+  "mismatched_mint_source_refused": true,
+  "scope": "source-exact synthetic unsigned preseal plans only"
+}

@@ -12,6 +12,9 @@ ROOT=Path(__file__).resolve().parents[1]
 BUILD='reports/manual-reference-swap-fix-20261115/build'
 PROFILE='schema17/mint2/V10/execution1/LP3'
 COMPACT_PROFILE='schema17/mint2/V11/execution1/LP3'
+FIXED_ARTWORK_PROFILE='schema17/mint3/V12/execution1/LP3'
+FIXED_ARTWORK_ORDER_HASH='0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646'
+FIXED_ARTWORK_CANONICAL_SCHEMA='ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_FIXED_ART_V12'
 ZERO='0x'+'0'*40
 MAX_INPUT=64*1024;MAX_BUILD=64*1024*1024;MAX_OUTPUT=16*1024*1024
 LIMITS={'runtime_bytes':24576,'full_initcode_bytes':49152}
@@ -35,6 +38,7 @@ ACTIVATION_BUILD_PROFILE='activation-gas-20261118'
 FINAL_SIX_BUILD_PROFILE='activation-final-six-20261118'
 DEFAULT_BUILD_PROFILE='activation-bitmap-20261202'
 COMPACT_BUILD_PROFILE='canonical-compact-20261212'
+FIXED_ARTWORK_BUILD_PROFILE='fixed-artwork-20261212'
 TRUSTED_BUILDS={
  LEGACY_BUILD_PROFILE:{'directory':BUILD,'files':BUILD_PINS,
   'source_inventory':'source-manifest.json','source_key':'exact_source_sha256','gates':'production-size-gates.json'},
@@ -87,7 +91,15 @@ TRUSTED_BUILDS={
           'normal-size-evidence.json':'13e7034d891edd93439522305ee9f80310bf05e249f101f0de8581ec1c493067',
           'START.json':'01dddbd595e328eb9e5211ada16f0a9f8cecd35c3df0fb82c0fb01c4510916f9'},
  'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json',
- 'preparation_profile':COMPACT_PROFILE}}
+ 'preparation_profile':COMPACT_PROFILE},
+ FIXED_ARTWORK_BUILD_PROFILE:{
+ 'directory':'evidence/fixed-artwork-20261212/build',
+ 'files':{'compiler-input.json.gz':'eaadc47a303c2bdacf4da4515ec60163ed69e55ca520431e7b026391eeb78cf4',
+          'compiler-output.json.gz':'c720e17e9e41619252d04bd187bea06c6c1c35c763bf18af330aad2725ce7fd9',
+          'normal-size-evidence.json':'c018ef35f508710cea9a5b26ef3f415bd80ed9904cf8f141f84bb29e691a6b0e',
+          'START.json':'2907c7cf43dce953094059d9adbd320bdc747439f574642d06aa2d762795c0d0'},
+ 'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json',
+ 'preparation_profile':FIXED_ARTWORK_PROFILE,'source_count':101,'production_sources':62,'normal_size_gates':49}}
 NATIVE={
  'pool_manager':'0x8366a39cc670b4001a1121b8f6a443a643e40951',
  'position_manager':'0x58daec3116aae6d93017baaea7749052e8a04fa7',
@@ -191,16 +203,26 @@ def _uint(value,bits=256,positive=False):
 def preparation_profile(build_profile):
     return trusted_build(build_profile).get('preparation_profile',PROFILE)
 
+def is_fixed_artwork_inventory(value):
+    return isinstance(value,dict) and (
+        value.get('canonical_schema')==FIXED_ARTWORK_CANONICAL_SCHEMA or
+        value.get('protocol_policy_version')==2 or value.get('mint_artwork_profile')==3 or
+        value.get('current_release_profile')==FIXED_ARTWORK_PROFILE)
+
 def template(*,profile=PROFILE):
+    evidence_keys=tuple(key for key in QUALIFICATIONS if profile!=FIXED_ARTWORK_PROFILE or key!='vrf')
     return {'schema':1,'profile':profile,'chain_id':'4663','planned_addresses':{role:None for role,_,_ in TOP},
-        'inputs':{key:None for key in INPUT_KEYS},'qualification_evidence':{key:None for key in QUALIFICATIONS}}
+        'inputs':{key:None for key in INPUT_KEYS},'qualification_evidence':{key:None for key in evidence_keys}}
 
 def validate(raw,*,profile=PROFILE):
     _keys(raw,('schema','profile','chain_id','planned_addresses','inputs','qualification_evidence'))
     if type(raw['schema']) is not int or raw['schema']!=1 or raw['profile']!=profile:fail('unsupported_profile')
     if _uint(raw['chain_id'],positive=True)!='4663':fail('wrong_chain_profile')
-    _keys(raw['planned_addresses'],(role for role,_,_ in TOP));_keys(raw['inputs'],INPUT_KEYS);_keys(raw['qualification_evidence'],QUALIFICATIONS)
-    result=template(profile=profile);seen=set()
+    result=template(profile=profile)
+    _keys(raw['planned_addresses'],result['planned_addresses'])
+    _keys(raw['inputs'],INPUT_KEYS)
+    _keys(raw['qualification_evidence'],result['qualification_evidence'])
+    seen=set()
     for role,value in raw['planned_addresses'].items():
         if value is not None:
             value=_address(value)
@@ -259,9 +281,13 @@ def argument_length(types,values):
     return total
 
 class Artifacts:
-    def __init__(self,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE):
+    def __init__(self,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE,*,source_capsule=None):
         spec=trusted_build(build_profile)
         self.profile=build_profile;self.root=Path(root).resolve();self.directory=self.root/spec['directory'];self.file_pins={};raws={}
+        if source_capsule is not None and build_profile!=FIXED_ARTWORK_BUILD_PROFILE:
+            fail('unexpected_source_capsule')
+        self.source_root=self.root if source_capsule is None else Path(source_capsule).resolve()
+        if not self.source_root.is_dir():fail('source_capsule_path')
         for name,pin in spec['files'].items():
             path=self.directory/name
             with path.open('rb') as stream:raw=stream.read(MAX_BUILD+1)
@@ -272,19 +298,62 @@ class Artifacts:
             return decode(raw,MAX_BUILD)
         self.input=unpack('compiler-input.json.gz');self.output=unpack('compiler-output.json.gz')
         manifest=decode(raws[spec['source_inventory']],MAX_BUILD);self.source_pins=manifest[spec['source_key']]
-        if len(self.input['sources'])!=100 or len(self.source_pins)!=100 or set(self.input['sources'])!=set(self.source_pins):fail('source_closure')
+        self.source_count=spec.get('source_count',100)
+        self.production_sources=spec.get('production_sources',61)
+        self.normal_size_gates=spec.get('normal_size_gates',48)
+        if (len(self.input['sources'])!=self.source_count or len(self.source_pins)!=self.source_count
+            or set(self.input['sources'])!=set(self.source_pins)):
+            fail('source_closure')
+        if (build_profile==FIXED_ARTWORK_BUILD_PROFILE
+            and sum(name.startswith('src/') for name in self.source_pins)!=self.production_sources):
+            fail('production_source_closure')
         settings=self.input['settings']
         if settings.get('evmVersion')!='cancun' or settings.get('viaIR') is not True or settings.get('optimizer')!={'enabled':True,'runs':1,'details':{'yul':False}}:fail('compiler_settings')
         if any(error.get('severity')=='error' for error in self.output.get('errors',[])):fail('compiler_errors')
         # The hash-pinned compiler report includes a fractional elapsed-time
         # measurement; constructor/user numbers still use strict integer JSON.
         gates=json.loads(raws[spec['gates']],object_pairs_hook=_pairs,parse_constant=lambda _:fail('nonfinite_json'))['gates']
-        if len(gates)!=48 or not all(g['runtime_ok'] and g['creation_ok'] for g in gates):fail('normal_size_gates')
+        if len(gates)!=self.normal_size_gates or not all(g['runtime_ok'] and g['creation_ok'] for g in gates):fail('normal_size_gates')
         self.check_sources()
+        if build_profile==FIXED_ARTWORK_BUILD_PROFILE:
+            self.check_fixed_artwork()
+    def check_fixed_artwork(self):
+        source=self.input['sources'].get('src/libraries/ZZZFixedArtwork.sol',{}).get('content','')
+        order=re.search(r'bytes private constant ORDER = hex"([a-f0-9]{4000})";',source)
+        if order is None or '0x'+keccak256(bytes.fromhex(order[1])).hex()!=FIXED_ARTWORK_ORDER_HASH:
+            fail('fixed_artwork_order_hash_changed')
+        canonical=self.input['sources']['src/ZZZCanonicalHandoff.sol']['content']
+        if f'keccak256("{FIXED_ARTWORK_CANONICAL_SCHEMA}")' not in canonical:
+            fail('fixed_artwork_canonical_schema_changed')
+        nft_source=self.input['sources']['src/ZZZNFT.sol']['content']
+        policy_source=self.input['sources']['src/ZZZProtocolPolicy.sol']['content']
+        if (re.search(r'\buint8 public constant MINT_ARTWORK_PROFILE\s*=\s*3;',nft_source) is None
+            or re.search(r'\buint256 public constant PROTOCOL_POLICY_VERSION\s*=\s*2;',policy_source) is None):
+            fail('fixed_artwork_profile_version_changed')
+        nft_abi=self.contract('ZZZNFT')[1]['abi']
+        policy_abi=self.contract('ZZZProtocolPolicy')[1]['abi']
+        read_functions=(
+            (nft_abi,'MINT_ARTWORK_PROFILE',(),('uint8',),('view','pure')),
+            (nft_abi,'artworkOrderHash',(),('bytes32',),('pure',)),
+            (nft_abi,'artworkAtOrdinal',('uint256',),('uint8',)*4,('pure',)),
+            (policy_abi,'PROTOCOL_POLICY_VERSION',(),('uint256',),('view','pure')),
+        )
+        for abi,name,inputs,outputs,mutability in read_functions:
+            rows=[row for row in abi if row.get('type')=='function' and row.get('name')==name]
+            if (len(rows)!=1 or rows[0]['stateMutability'] not in mutability
+                or tuple(arg['type'] for arg in rows[0]['inputs'])!=inputs
+                or tuple(arg['type'] for arg in rows[0]['outputs'])!=outputs):
+                fail('fixed_artwork_abi_changed')
+        for abi,names in ((nft_abi,{'randomnessConfigured','randomnessCoordinator','randomnessEpoch',
+                                  'canonicalRandomness','canonicalArtwork','rawFulfillRandomWords'}),
+                          (policy_abi,{'configureRandomness','vrfPolicy','vrfRevision',
+                                     'rotateRandomness','setRandomnessRequestSettings'})):
+            if any(row.get('type')=='function' and row.get('name') in names for row in abi):
+                fail('fixed_artwork_stale_randomness_abi')
     def check_sources(self):
         for name,pin in self.source_pins.items():
-            path=(self.root/name).resolve()
-            if not path.is_relative_to(self.root) or not path.is_file():fail('source_path')
+            path=(self.source_root/name).resolve()
+            if not path.is_relative_to(self.source_root) or not path.is_file():fail('source_path')
             expected=len(self.input['sources'][name]['content'].encode('utf-8'))
             if path.stat().st_size!=expected:fail('source_changed')
             with path.open('rb') as stream:raw=stream.read(expected+1)
@@ -309,7 +378,7 @@ def _resolve(ref,value,parts):
     if prefix=='d':return parts[int(name)]
     return None # Named getter discoveries stay unknown, never zero-filled.
 
-def construction_order():
+def construction_order(*,profile=PROFILE):
     steps=[]
     for role,name,_ in TOP:
         dependencies=[]
@@ -337,8 +406,11 @@ def construction_order():
         ('native_pools','PoolRegistry.configureNative(reviewedPoolConfig)',('bind:pools','bind:liquidity','configure:lp_asset','configure:dual_usd')),
         ('routes','Balancer.configureExecutionPools(reviewedPools,reviewHash); LPConverter route/enable review',('configure:execution_sources','configure:native_pools','bind:lp_converter')),
         ('confirmation','RebalanceConfirmation.configure(reviewedDuration,reviewedMaxGap,reviewHash)',('bind:strategy','create:rebalance_confirmation')),
-        ('randomness','ProtocolPolicy.configureRandomness(reviewedProvider,settings)',('bind:protocol_policy','bind:nft')),
-        ('seadrop_terms','SeaDropMint.configure(reviewedTerms,price,reviewHash)',('bind:seadrop_mint',)),
+        (('artwork','Verify NFT.artworkOrderHash(); setBaseURI only if constructor used an empty URI',('bind:nft',))
+         if profile==FIXED_ARTWORK_PROFILE else
+         ('randomness','ProtocolPolicy.configureRandomness(reviewedProvider,settings)',('bind:protocol_policy','bind:nft'))),
+        ('seadrop_terms','SeaDropMint.configure(reviewedTerms,price,reviewHash)',
+         ('bind:seadrop_mint','configure:artwork') if profile==FIXED_ARTWORK_PROFILE else ('bind:seadrop_mint',)),
         ('seadrop_upstream','NFT-keyed upstream SeaDrop payout/drop/root/payer synchronization',('configure:seadrop_terms',)),
         ('mint_end','NFT.setMintEnd(final publicEnd)',('configure:seadrop_terms','configure:seadrop_upstream')))
     steps.extend({'id':'configure:'+key,'kind':'unverified_setup_checklist','call':call,'requires':list(deps),
@@ -350,9 +422,10 @@ def construction_order():
     if len([step for step in steps if step['kind']=='bootstrap_module_binding'])!=16:fail('graph_module_bindings')
     return steps
 
-def prepare(raw,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE):
+def prepare(raw,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE,*,source_capsule=None):
     profile=preparation_profile(build_profile)
-    value=validate(raw,profile=profile);artifacts=Artifacts(root,build_profile);rows=[];ledger=bytes.fromhex(artifacts.contract('ZZZRoyaltyRewards')[1]['evm']['bytecode']['object']);parts=(ledger[:24573],ledger[24573:])
+    fixed_artwork=profile==FIXED_ARTWORK_PROFILE
+    value=validate(raw,profile=profile);artifacts=Artifacts(root,build_profile,source_capsule=source_capsule);rows=[];ledger=bytes.fromhex(artifacts.contract('ZZZRoyaltyRewards')[1]['evm']['bytecode']['object']);parts=(ledger[:24573],ledger[24573:])
     if not ledger or len(ledger)>49146:fail('royalty_code_parts')
     specs=[(role,name,'top_level',None,args,None) for role,name,args in TOP]+[(role,name,'internal_create_only',parent,args,getter) for role,name,parent,args,getter in INTERNAL]+[(f'royalty_data_part{i}','ZZZRoyaltyCodeData','inert_internal_create_only','royalty_factory',(f'd:{i}',),f'RoyaltyFactory.part{i}()') for i in range(2)]
     for role,name,mode,parent,refs,getter in specs:
@@ -378,16 +451,24 @@ def prepare(raw,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE):
     result={'schema':1,'kind':'offline_deployment_preparation','profile':profile,'build_profile':artifacts.profile,'offline_only':True,'ready_for_submission':False,'production_approved':False,
         'transaction_submitted':False,'rpc_performed':False,'simulation_performed':False,'address_predictions_performed':False,
         'status':'offline_inputs_and_top_level_payloads_complete_pending_live_verification' if top_complete and not missing else 'blocked_preview_missing_inputs',
-        'input_sha256':sha(canonical(value)),'inputs':value,'accepted_build':{'profile':artifacts.profile,'directory':str(artifacts.directory.relative_to(artifacts.root)).replace('\\','/'),'files_sha256':artifacts.file_pins,'source_count':100,'production_sources':61,'normal_size_gates':48,'compiler_settings':artifacts.input['settings']},
+        'input_sha256':sha(canonical(value)),'inputs':value,'accepted_build':{'profile':artifacts.profile,'directory':str(artifacts.directory.relative_to(artifacts.root)).replace('\\','/'),'files_sha256':artifacts.file_pins,'source_count':artifacts.source_count,'production_sources':artifacts.production_sources,'normal_size_gates':artifacts.normal_size_gates,'compiler_settings':artifacts.input['settings']},
         'limits':LIMITS,'counts':{'top_level':25,'internal_helpers':12,'inert_data_children':2,'total_instances':39},'instances':rows,
         'top_level_constructor_payloads_complete':top_complete,'all_instance_constructor_payloads_complete':all(row['constructor_payload_complete'] for row in rows),
-        'input_assignments_complete':not missing,'binding_order_defined':True,'binding_addresses_verified':False,'construction_order':construction_order(),'missing_inputs':missing,
+        'input_assignments_complete':not missing,'binding_order_defined':True,'binding_addresses_verified':False,'construction_order':construction_order(profile=profile),'missing_inputs':missing,
         'bootstrap_identity':'Actual Access constructor CREATE sender; not assumed to equal governance/keeper/guardian. Read actual bootstrap and canConfigure before binding.',
         'native_profile':{'chain_id':'4663','required_addresses':NATIVE,'live_runtime_and_getter_checks':'not_performed'},
         'factory_interleaving':'RoyaltyFactory.create and AssetsFactory.create are permissionless. No fixed factory nonce or child address is predicted. Read actual NFT/Registry/factory getters.',
         'qualification_evidence':{key:{'sha256':evidence,'status':'missing' if evidence is None else 'supplied_unverified','verified':False} for key,evidence in value['qualification_evidence'].items()},
-        'release_prerequisites':['Reconcile actual deployed addresses, constructor returns, immutable values and actual runtime hashes.','Bind all16 module IDs with actual bootstrap; policy binding is separate.','Bind LP converter and SeaDrop helper before sealing; sealing alone does not validate either readiness.','Qualify ETH/fixedZZZ dual feeds, source independence and liveness, then configure fixedZZZ before execution sources/pools.','Add fixedZZZ to Rewards; bind identical ZZZ in Migration and Buyback; validate exact initialized native pools/routes.','Configure VRF funding/provider and SeaDrop upstream NFT-keyed settings; match NFT mintEnd to publicEnd.','RebalanceConfirmation starts with maxObservationGap0 (stopped); separately review configure(600,300,reviewHash), range/timing/keeper policy. No setting is adopted by this plan.','Qualify metadata content, operating services, full gas/fees and independent audit.'],
-        'excluded_capabilities':['No deployer/nonce planning or CREATE predictions','No RPC, code discovery, provider qualification or signer','No seal calldata or administrative transaction payloads','No price-adapter creation or market/VRF/sale configuration manifests']}
+        'release_prerequisites':['Reconcile actual deployed addresses, constructor returns, immutable values and actual runtime hashes.','Bind all16 module IDs with actual bootstrap; policy binding is separate.','Bind LP converter and SeaDrop helper before sealing; sealing alone does not validate either readiness.','Qualify ETH/fixedZZZ dual feeds, source independence and liveness, then configure fixedZZZ before execution sources/pools.','Add fixedZZZ to Rewards; bind identical ZZZ in Migration and Buyback; validate exact initialized native pools/routes.',
+            ('Verify the immutable artwork order and reviewed content root. Configure SeaDrop upstream NFT-keyed settings and match NFT mintEnd to publicEnd.'
+             if fixed_artwork else 'Configure VRF funding/provider and SeaDrop upstream NFT-keyed settings; match NFT mintEnd to publicEnd.'),
+            'RebalanceConfirmation starts with maxObservationGap0 (stopped); separately review configure(600,300,reviewHash), range/timing/keeper policy. No setting is adopted by this plan.','Qualify metadata content, operating services, full gas/fees and independent audit.'],
+        'excluded_capabilities':['No deployer/nonce planning or CREATE predictions','No RPC, code discovery, provider qualification or signer','No seal calldata or administrative transaction payloads',
+            'No price-adapter creation or market/sale configuration manifests.' if fixed_artwork else
+            'No price-adapter creation or market/VRF/sale configuration manifests']}
+    if fixed_artwork:
+        result['expected_artwork']={'mint_artwork_profile':3,'order_hash':FIXED_ARTWORK_ORDER_HASH,
+            'ordinals':1000,'canonical_schema':12,'protocol_policy_version':2,'actual_onchain_verified':False}
     if value['inputs']['base_uri']=='':result['release_prerequisites'].append('Empty metadata URI is constructor-valid, but Access.seal rejects until bootstrap sets a nonempty NFT.setBaseURI root. Verify NFT.artworkBaseURI and reviewed content before sealing; this plan emits neither that setup call nor seal.')
     artifacts.check_sources();result['manifest_sha256']=sha(canonical(result));return result
 
@@ -414,13 +495,15 @@ def main(argv=None):
         def error(self,message):fail('invalid_cli_arguments')
     parser=Parser(description=__doc__);parser.add_argument('--input',required=True,type=Path);parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--build-profile',default=DEFAULT_BUILD_PROFILE,help='Exact trusted build identifier; no automatic fallback.')
+    parser.add_argument('--source-capsule',type=Path,help='Exact assembled fixed-artwork Solidity sources only.')
     stage='input';publishing=False
     try:
         args=parser.parse_args(argv)
         trusted_build(args.build_profile)
         if os.path.lexists(args.output):fail('existing_output_preserved')
         with args.input.open('rb') as stream:value=decode(stream.read(MAX_INPUT+1))
-        stage='offline_preparation';result=prepare(value,build_profile=args.build_profile);stage='rendering';raw=render(result);stage='publication';publishing=True;write_exclusive(args.output,raw)
+        stage='offline_preparation';result=prepare(value,build_profile=args.build_profile,
+            source_capsule=args.source_capsule);stage='rendering';raw=render(result);stage='publication';publishing=True;write_exclusive(args.output,raw)
         print(json.dumps({'created':True,'status':result['status'],'build_profile':result['build_profile'],'ready_for_submission':False,'top_level_constructor_payloads_complete':result['top_level_constructor_payloads_complete']}))
         return 0 if result['top_level_constructor_payloads_complete'] and result['input_assignments_complete'] else 2
     except Exception as exc:

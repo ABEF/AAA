@@ -250,7 +250,17 @@ checkout path with all three stages. [Platform acceptance](MINT_INTEGRATION_QUAL
 
 Owning Todo: [`opensea-mint`](../TODO.md#task-opensea-mint).
 
-### P15 — Live randomness and pending requests
+### P15 — Immutable artwork assignment at mint
+
+For the selected fresh build, reconcile the compiled order commitment with
+the public catalogue and all 1,000 ordinal assignments. Verify exact
+artwork/royalty weight after each completed stage and marketplace metadata
+delivery. Continue the same ordinal in a same-order canonical replacement.
+The historically qualified or refused provider checks below apply only to
+mint2 builds. [Operator procedure](OPERATOR_MANUAL.md#fixed-artwork-at-mint).
+
+**Frozen mint2 profile.** Retain the following provider requirements only for
+review and recovery of those exact historical builds.
 
 Qualify supported coordinator/subscription/key settings, consumer/funding, request and callback gas, confirmations and proof delivery. A deployment address alone is not a supported operating service.
 

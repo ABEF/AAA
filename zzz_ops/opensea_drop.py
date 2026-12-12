@@ -170,10 +170,28 @@ def team_list_hash(team):
     return '0x' + keccak256(bytes.fromhex(encoded + first + second)).hex()
 
 
-def source_identity(root=ROOT, additional=()):
+def source_identity(root=ROOT, additional=(), *, source_capsule=None):
     result = {}
     names = set(SOURCE_PATHS) | set(additional)
     root = Path(root).resolve()
+    if source_capsule is not None:
+        from zzz_ops import deployment_plan as deployment
+        artifacts = deployment.Artifacts(root, deployment.FIXED_ARTWORK_BUILD_PROFILE,
+                                         source_capsule=source_capsule)
+        tooling = {name for name in SOURCE_PATHS if not name.endswith('.sol')}
+        if not names <= set(artifacts.source_pins) | tooling:
+            raise ValueError('Fixed-artwork proof source is outside the admitted build and tooling')
+        result.update(artifacts.source_pins)
+        for name in tooling:
+            path = (root / name).resolve()
+            if not path.is_relative_to(root) or not path.is_file():
+                raise ValueError('Source binding is unavailable or outside repository')
+            with path.open('rb') as stream:
+                raw = stream.read(MAX_SOURCE + 1)
+            if len(raw) > MAX_SOURCE:
+                raise ValueError('Source binding exceeds limit')
+            result[name] = hashlib.sha256(raw).hexdigest()
+        return result
     # Bind the entire fresh source graph, including modules reached by typed
     # external calls rather than a Solidity import from the mint entry point.
     names.update(path.relative_to(root).as_posix() for path in (root / 'src').rglob('*.sol'))
@@ -233,7 +251,7 @@ def _parameters(price, wallet, window, phase, ceiling, fee):
         window['end'], str(phase), str(ceiling), str(fee), True)))
 
 
-def prepare(request, root=ROOT):
+def prepare(request, root=ROOT, *, source_capsule=None):
     """Validate explicit public inputs and produce a source-bound offline record."""
     if (not isinstance(request, dict) or not REQUIRED <= set(request) or
             set(request) - REQUIRED - OPTIONAL or type(request.get('schema')) is not int or
@@ -300,7 +318,7 @@ def prepare(request, root=ROOT):
         raise ValueError('Required implementation source bindings are missing')
     for expected in sources.values():
         _hex(expected)
-    actual_sources = source_identity(root, sources)
+    actual_sources = source_identity(root, sources, source_capsule=source_capsule)
     if sources != actual_sources:
         raise ValueError('Source bytes differ from the reviewed manifest')
     records = []
@@ -354,10 +372,10 @@ def prepare(request, root=ROOT):
     return result
 
 
-def check(artifact, root=ROOT):
+def check(artifact, root=ROOT, *, source_capsule=None):
     if not isinstance(artifact, dict) or 'request' not in artifact:
         raise ValueError('Malformed proof artifact')
-    rebuilt = prepare(artifact['request'], root)
+    rebuilt = prepare(artifact['request'], root, source_capsule=source_capsule)
     if canonical(artifact) != canonical(rebuilt):
         raise ValueError('Proof artifact differs from its source-bound reconstruction')
     return dict(artifact_matches=True, review_hash=rebuilt['review_hash'],
@@ -371,7 +389,7 @@ def _mint_address(value, *, zero=False):
     return '0x' + f'{value:040x}'
 
 
-def review_mint(request, root=ROOT):
+def review_mint(request, root=ROOT, *, source_capsule=None):
     """Review saved calldata against explicit intent, never establish live readiness.
 
     The input is this tool's normalized offline format, not an assumed OpenSea
@@ -383,7 +401,7 @@ def review_mint(request, root=ROOT):
     if type(request['schema']) is not int or request['schema'] != 1:
         raise ValueError('Unsupported mint-intent review schema')
     manifest = request['manifest']
-    manifest_review = check(manifest, root)
+    manifest_review = check(manifest, root, source_capsule=source_capsule)
     intent, transaction = request['intent'], request['unsigned_transaction']
     _keys(intent, ('caller', 'minter', 'phase', 'quantity', 'review_timestamp'))
     _keys(transaction, ('chain_id', 'from', 'to', 'value', 'data'))
@@ -546,14 +564,16 @@ def main(argv=None, *, root=ROOT):
     sub = parser.add_subparsers(dest='command', required=True)
     profile = sub.add_parser('profile')
     profile.add_argument('--output', type=Path)
+    profile.add_argument('--source-capsule', type=Path, help='Exact assembled fixed-artwork Solidity sources only.')
     for command in ('prepare', 'check', 'review-mint'):
         selected = sub.add_parser(command)
         selected.add_argument('input', type=Path)
         selected.add_argument('--output', type=Path)
+        selected.add_argument('--source-capsule', type=Path, help='Exact assembled fixed-artwork Solidity sources only.')
     args = parser.parse_args(argv)
     try:
         if args.command == 'profile':
-            result = dict(schema=SCHEMA, source_sha256=source_identity(root),
+            result = dict(schema=SCHEMA, source_sha256=source_identity(root, source_capsule=args.source_capsule),
                           allocation_defaults=dict(team_allocation='20', allowlist_allocation='500'),
                           required_fields=sorted(REQUIRED), boundaries=dict(BOUNDARIES))
         else:
@@ -561,9 +581,10 @@ def main(argv=None, *, root=ROOT):
             with args.input.open('rb') as stream:
                 request = decode(stream.read(maximum + 1), maximum)
             if args.command == 'review-mint':
-                result = review_mint(request, root)
+                result = review_mint(request, root, source_capsule=args.source_capsule)
             else:
-                result = prepare(request, root) if args.command == 'prepare' else check(request, root)
+                action = prepare if args.command == 'prepare' else check
+                result = action(request, root, source_capsule=args.source_capsule)
         raw = render(result)
         if args.output:
             publish(args.output, raw)

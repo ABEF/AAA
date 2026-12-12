@@ -652,6 +652,54 @@ keeping the exact V10 release review separate from V11 candidate benchmarks.
 No public transactions, sealing or unchanged suites were run.
 [Scope and evidence](../evidence/canonical-v11-maximum-screen-20261212/INDEX.json).
 
+## Fixed artwork at mint candidate
+
+The selected fresh source family `fixed-artwork-20261212` uses mint3,
+ProtocolPolicy2 and fixed-artwork canonical V12. It is an isolated source
+overlay on frozen V10. The historical tree, proofs and deployment profiles
+stay separately reproducible. The compact V11 work is deferred.
+
+The published order commitment is
+`0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646`.
+All 1,000 ordinal slots are fixed before sale and buyers can predict the
+next rarity. After the ERC-721 receiver accepts, the same mint transaction
+stores immutable traits. A reverting receiver or platform payout rolls back
+the entire issuance and its ordinal. The same SeaDrop helper and Merkle
+eligibility paths remain. Commun, Rare and Legendary retain weights ×1/×2/×3,
+with actual royalty participation beginning after activation. Metadata
+evolution retains the on-chain LP lifecycle.
+
+The new source removes the subscription, per-mint request, callback, pending
+reveal and operator randomness configuration. The prospective seal requires
+the fixed profile and artwork content binding. The same-chain handoff pins the
+artwork order and replays token ID, ordinal, current owner, original recipient
+and sale stage. The destination derives traits from the fixed order and must
+match the source order. The NFT domain has one header and one row per minted NFT.
+
+The exact normal 0.8.26/Cancun build compiled 62 project and 39 dependency
+sources and passed all 49 emitted-object size gates. NFT runtime is 21,463
+bytes and Access initcode with fixed arguments is 48,562 bytes. The affected
+test pass used five newly written Foundry methods in isolation. They match
+all 1,000 ordinals and catalogue multiplicities, exercise actual SeaDrop V1
+runtime for free team, paid Merkle and paid public mint paths, and prove atomic
+rollback on the second NFT's receiver rejection. The royalty test verifies the
+actual ledger against synthetic authorized shares. No LP execution, hosted
+OpenSea checkout, full V12 handoff or provider gas quotation was proved by
+these tests. Original RPC, feed, liquidity and independent-audit gates remain.
+
+The unsigned tools admit the exact source capsule and compiler artifacts.
+The null example stays blocked. A synthetic complete setup verifies all
+12 configuration families and three Merkle proofs. An explicitly empty NFT
+constructor URI produces one `setBaseURI` call. A bound constructor URI
+produces none. Missing content evidence blocks sale configuration and a
+wrong mint source digest rejects the proof artifact. All transaction and
+seal readiness flags remain false.
+
+This work used no seal invocation or public transaction. Existing chains,
+services, signers and journals were preserved. No unchanged tests ran.
+[Operator checks](../docs/OPERATOR_MANUAL.md#fixed-artwork-at-mint) ·
+[Evidence](../evidence/fixed-artwork-20261212/INDEX.json).
+
 ## V10 launch dependency qualification
 
 The 12 December scope is the retained V10 launch baseline: bitmap/payload7,

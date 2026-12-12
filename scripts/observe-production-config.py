@@ -12,6 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from zzz_ops.production_observer import observe, read_manifest, write_observation
+from zzz_ops.deployment_plan import is_fixed_artwork_inventory
 from zzz_ops.rpc import Rpc
 
 
@@ -37,6 +38,8 @@ def main(argv=None):
                 word in args.rpc_env for word in ('PRIVATE', 'SECRET', 'PASSWORD', 'MNEMONIC', 'SIGNER', 'KEY')):
             raise ValueError('Use an explicitly named read RPC URL variable')
         config = read_manifest(args.config)
+        if is_fixed_artwork_inventory(config):
+            raise ValueError('Fixed-artwork mint3/V12 requires a matching live inventory observer')
         if args.config.resolve() == args.output.resolve():
             raise ValueError('Keep observations separate from the reviewed input inventory')
         if (args.block_number is None) != (args.expected_block_hash is None):

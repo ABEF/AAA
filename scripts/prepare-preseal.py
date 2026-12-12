@@ -31,9 +31,9 @@ def completeness(result, build_profile):
     """Never publish a malformed internal result as an approved transaction."""
     if (type(result) is not dict or type(result.get('configuration_inputs_complete')) is not bool or
             result.get('offline_only') is not True or result.get('build_profile') != build_profile or
-            any(result.get(flag) is not False for flag in (
-                'ready_for_submission', 'production_approved', 'transaction_submitted',
-                'rpc_performed', 'simulation_performed', 'authority_verified'))):
+            result.get('profile') != D.preparation_profile(build_profile) or
+            any(result.get(flag) is not False for flag in P.FALSE_FLAGS) or
+            result.get('seal_boundary_review', {}).get('seal_calldata') is not None):
         D.fail('invalid_preseal_result')
     complete = result['configuration_inputs_complete']
     expected = ('complete_unsigned_preseal_review_pending_live_verification' if complete else
@@ -50,6 +50,7 @@ def main(argv=None):
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--build-profile', default=D.DEFAULT_BUILD_PROFILE,
                         help='Exact trusted build identifier; no automatic fallback.')
+    parser.add_argument('--source-capsule', type=Path, help='Exact assembled fixed-artwork Solidity sources only.')
     stage = 'input'; publishing = False
     try:
         args = parser.parse_args(argv)
@@ -58,7 +59,7 @@ def main(argv=None):
         with args.input.open('rb') as stream:
             value = D.decode(stream.read(D.MAX_INPUT+1))
         stage = 'offline_preseal_preparation'
-        result = P.prepare(value, build_profile=args.build_profile)
+        result = P.prepare(value, build_profile=args.build_profile, source_capsule=args.source_capsule)
         complete = completeness(result, args.build_profile)
         stage = 'rendering'; raw = D.render(result)
         stage = 'publication'; publishing = True

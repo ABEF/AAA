@@ -9,6 +9,11 @@ Q02 adds two public RPC access refusals and identifies two dedicated archive
 plan candidates for qualification. Q05 adds a fresh canonical SeaDrop runtime
 match and confirms the custom Merkle path and original-request VRF remain
 external dependencies.
+
+The selected [fixed-artwork build](../reports/CURRENT_REVIEW.md#fixed-artwork-at-mint-candidate)
+supersedes the mint2 VRF requirement for a fresh release. Q05 still tracks
+actual custom Merkle admission, exact checkout terms and live metadata
+delivery. The older VRF refusals remain evidence for the frozen profiles.
 The [sole Todo](../TODO.md) owns all83 task statuses (35done/40progress/7todo/1excluded). Finding IDs below are stable provenance, not a new vulnerability or test count. Historical checks were not rerun for consolidation. The subsequent affected wallet checks and new isolated F6/provider observations have separate source scopes in the current review; they do not relabel old results.
 
 ## Current actionable findings and qualification

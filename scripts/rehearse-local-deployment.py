@@ -267,6 +267,8 @@ class Rehearsal:
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--anvil',required=True,type=Path);parser.add_argument('--output',required=True,type=Path)
     parser.add_argument('--build-profile',default=P.DEFAULT_BUILD_PROFILE,help='Exact trusted build identifier; never reuses historical objects implicitly.');args=parser.parse_args(argv)
+    if args.build_profile==P.FIXED_ARTWORK_BUILD_PROFILE:
+        P.fail('fixed_artwork_requires_matching_local_rehearsal')
     P.trusted_build(args.build_profile)
     require(not os.path.lexists(args.output),'Exclusive new evidence folder required');output=args.output.resolve();require(not output.exists(),'Exclusive new evidence folder required')
     artifacts=P.Artifacts(build_profile=args.build_profile);initial,dependencies=genesis();pins={name:sha((ROOT/name).read_bytes())for name in ('scripts/rehearse-local-deployment.py','zzz_ops/deployment_plan.py','zzz_ops/abi.py')}

@@ -1,5 +1,11 @@
 # Production service decisions
 
+The selected [fixed-artwork candidate](OPERATOR_MANUAL.md#fixed-artwork-at-mint)
+assigns the public artwork order at mint. Its required mint dependencies are
+custom Merkle checkout, correct SeaDrop terms and immutable artwork storage
+with verified delivery. VRF funding and provider records on this page refer
+to the preserved mint2 builds.
+
 The [12 December V10 qualification](../reports/CURRENT_REVIEW.md#v10-launch-dependency-qualification)
 records fresh provider, market, price and mint checks for the exact launch
 baseline. Use those observations for the next screening round. The November

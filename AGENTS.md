@@ -169,6 +169,17 @@ records compiler delta and scope limits; this is not independent audit or full C
 
 ## Current implementation and required rights
 
+- The selected fresh mint candidate is **fixed-artwork-20261212**, assembled
+  from the frozen V10 source with the reviewed overlay under
+  `profiles/fixed-artwork`. It uses mint3, ProtocolPolicy2 and fixed-artwork
+  canonical V12. One immutable public order assigns all 1,000 slots during
+  mint. No VRF request/reveal remains in that profile. Keep the existing
+  Merkle stages, exact payment rules and royalty weights ×1/×2/×3 after
+  activation. Mint2 V10/V11 source, runtime and prior evidence retain their
+  original meanings. Never relabel an old proof, deployment or history.
+  Custom OpenSea checkout, live observers and operating acceptance remain
+  separate. [Operator procedure](docs/OPERATOR_MANUAL.md#fixed-artwork-at-mint).
+
 - The `canonical-compact-20261212` source candidate uses matched canonical V11
   peers. Artwork uses 32 pages and LP nodes use 253 full-coverage bitmap pages.
   V11 preserves mint cutoff, canonical order and exact LP phase/direct rights,

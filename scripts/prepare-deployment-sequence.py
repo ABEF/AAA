@@ -35,6 +35,7 @@ def main(argv=None):
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--build-profile', default=D.DEFAULT_BUILD_PROFILE,
                         help='Exact trusted build identifier; no automatic fallback.')
+    parser.add_argument('--source-capsule', type=Path, help='Exact assembled fixed-artwork Solidity sources only.')
     stage = 'input'; publishing = False
     try:
         args = parser.parse_args(argv)
@@ -45,7 +46,7 @@ def main(argv=None):
             value = D.decode(stream.read(D.MAX_INPUT+1))
         stage = 'offline_sequence_preparation'
         result = S.prepare(value, args.deployer, args.starting_nonce,
-                           build_profile=args.build_profile)
+                           build_profile=args.build_profile, source_capsule=args.source_capsule)
         plan = result['constructor_plan']
         complete = plan['input_assignments_complete'] and plan['top_level_constructor_payloads_complete']
         stage = 'rendering'; raw = D.render(result)
