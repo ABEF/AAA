@@ -1,6 +1,12 @@
 # Implemented capability catalog
 
-Source-current Q03 uses the separate `activation-bitmap-20261202` build and
+[V12 launch preparation](../reports/CURRENT_REVIEW.md#v12-launch-and-recovery)
+adds immutable directory checks, a source-bound construction rehearsal, an
+offline three-stage checkout reviewer and a scoped unsealed sale reader.
+Both closed-sale replacement paths have local evidence. Real platform and
+full V12 operating admission remain open.
+
+The earlier Q03 uses the separate `activation-bitmap-20261202` build and
 explicit payload7. Four-word royalty enrollment keeps exact full-width births
 and all financial guards. The original recorded cold blocker and four NEW
 real-Access/Registry ETH/ZZZ opening/growth cases fit32M/full20%; worst real-control
@@ -33,12 +39,12 @@ qualification work.
 Fresh **accounting7 / LP-allocation1 / portfolio2 / maintenance3 / confirmation3 / compound4 /
 custody5 / emergency2 / LP routing3 / execution-price1**, with pricing2, Entry routing3, reviewed
 policy2, direct governance2 and fee intake1. The eight-word Position remains.
-The compact V11 source candidate retains royalty4 sale end, capacity and
+The deferred compact V11 source candidate retains royalty4 sale end, capacity and
 exact-unit ticket rights. It requires a matched V11 peer. Existing V10 build
 and operating profiles retain their original scope. [Canonical formats](CANONICAL_HANDOFF.md).
 Tuple shape does not imply runtime compatibility.
 [Profile](POSITION_V7.md), [portfolio controls](OPERATOR_MANUAL.md#portfolio-management-controls).
-Production inventory is schema17/mint2 with explicit residual-reinvest1/raw-exit1 bindings; schema16 remains historical. It retains20 callable helper pins plus2 inert Factory code-data children; the exact-unit allocator is internal code. Factory storage2 authenticates exact fresh payload6 creation bytes. Allocation2 retains exact round coefficients; F6 packs private status/Book storage with full-width spill. Settlement4/event/canonical outputs remain unchanged. Historical payload3/4/5 retain their exact old code. Historical schema9/custody4 retains direct Entry3 and20helpers; schema8 keeps
+The legacy production inventory is schema17/mint2 with explicit residual-reinvest1/raw-exit1 bindings; schema16 remains historical. It retains20 callable helper pins plus2 inert Factory code-data children; the exact-unit allocator is internal code. Factory storage2 authenticates exact fresh payload6 creation bytes. Allocation2 retains exact round coefficients; F6 packs private status/Book storage with full-width spill. Settlement4/event/canonical outputs remain unchanged. Historical payload3/4/5 retain their exact old code. Historical schema9/custody4 retains direct Entry3 and20helpers; schema8 keeps
 its routed Entry2 and21-helper profile; no conversion child remains on fresh Entry. Historical accounting5/4 and inventory7/6
 profiles remain explicit and are never silently rewritten.
 
@@ -49,7 +55,7 @@ Exact-unit LP integration retains authenticated Vault/Membership synchronization
 | Capability | Implemented behavior | Reference |
 | --- | --- | --- |
 | Reference-as-swap venue | Explicit execution-price1/LP3 captures original bounds and verifies own-swap full state before settlement plus later live checks; no new helper or financial-limit change. Same-core principal destination remains separate. | [Design](REFERENCE_SWAP_EXECUTION.md), [evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/reference-execution-20261111/VERIFICATION.md) |
-| NFT identity | ERC-721, fixed artwork draw, exact1,000 rarity quotas; actual VRF provider still unqualified. | [Metadata](NFT_METADATA.md) |
+| NFT identity | V12 assigns the next public ordinal at mint, with 600 Commun, 300 Rare and 100 Legendary slots. No VRF. | [Metadata](NFT_METADATA.md) |
 | Contributions | ETH or the fixed ZZZ; future-governed minima(default$100 activation/$5 growth); checkpoint incumbents, use entrant-only budgets, verify marginal main LP, then issue shares from aggregate NAV. Residuals and rebalance centre/clock remain unchanged. | [Entry](ACTIVATION_ENTRY.md), [pricing](PRICE_SECURITY.md) |
 | Shared LP portfolio | Single main by default, optional one residual in the same pool; both NFTs remain Vault-owned. Aggregate raw principal/valuation includes both actual ranges, not a sum of their liquidity units. | [Portfolio profile](POSITION_V7.md) |
 | Ordinary replacement | Both single/hybrid reject inactive stored-tick quotes before ranking and verify the new main is physically active before/after callbacks; hybrid requires its configured6000–9999bps main floor(default60%) and complementary residual ceiling(default40%) at captured post-cost valuation. Natural placement meeting that floor needs no swap. Otherwise bounded approved-route sizing targets a rounding-safe floor. Failed sizing/mint/close reverts atomically. | [Execution policy](LP_EXECUTION_POLICY.md) |
@@ -80,7 +86,7 @@ instructions and ZIP semantics remain exact and are not operating profiles.
 | Factory deployment | Fixed creation payload moves from storage slots into exactly2 authenticated inert data children. Payload/royalty rules unchanged; current source-bound schema17 and actual returned-runtime gates required; schema16 evidence remains historical. [Storage format](FACTORY_CODE_STORAGE.md). |
 | Unsigned activation/growth | Fresh graph including actual typed-executor verification, control and portfolio review binding; exact Manager→typed child→PosM trace and entrant marginal main liquidity; no public signing added. |
 | Keeper | Fresh3 threshold/window semantics, durable jitter/reset/pending-first recovery, in-range compound wait, authenticated harvest coalescing and operation diagnostics. Raw checks during cooldown; paid observation enrollment near hard eligibility avoids waste. Late gas-enveloped full LP simulation and final policy/nonce/funding/head/deadline/day-budget checks preserve original intent before signing. |
-| Inventory | Schema17/mint2/custody5/reinvest1 validates20helpers plus2 immutable REVERT-prefixed Factory data children, both physical legs, primary mint books and exact-unit royalty4; reporting5/canonicalV10 are explicit. Schema10 converting royalties and schemas9/8/7/6 retain explicit historical inspection. Example is unqualified. |
+| Earlier inventory | Schema17/mint2/custody5/reinvest1 validates20helpers plus2 immutable REVERT-prefixed Factory data children, both physical legs, primary mint books and exact-unit royalty4; reporting5/canonicalV10 are explicit. Schema10 converting royalties and schemas9/8/7/6 retain explicit historical inspection. Example is unqualified. |
 | Manual operation preparation | [Typed preparation](MANUAL_LP_PREPARATION.md) covers park/resume/residual-only close, all collective-exit steps, schema1 Active B/C/D and explicit schema2 Parked D. Direct empty-code governance only; exact custody/control proof, original caller floors/expiry and two exact simulations. Parked rejects Active-only bits1/16 and discloses selected2/4/8 bypasses; USD still required by4. [Manual diagnostics](MANUAL_LP_PREPARATION.md#manual-lp-failure-diagnostics) expose stage/known local cause, bounded RPC/work metadata and uncertain output; opaque failures stay unknown. Successful manual artifacts remain exact; new management source commitments include the changed helper hash. No signer, queue, fallback or unpause. Distribution count/gas limits stay separate. Contract-wallet envelopes and actual provider/operator/target-gas qualification remain open. [Parked evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/parked-recovery-preparation-20261115/REVIEW.md); [earlier seven actions](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/operator-management-20261109/REVIEW.md). |
 | Complete-wallet read profile2 | Explicit `wallet_read_batch:1` separates16-ID ownership/LP/native pages from four-currency complete-wallet earnings. Same-request canonical reuse,15-ID completed proof groups and request-local royalty arithmetic retain every NFT assertion, all own code reads/pin checks and full86400-second history. Old helper3NFTs/500k LP/1M royalty/24M total and API/cache/transaction limits stay. Profile1 remains default; matching source/checkpoint adoption is separate. [Operator](OPERATOR_MANUAL.md#optional-profile2-separate-complete-wallet-earnings). |
 | Reviewed runtime catalogue | Optional exact source/configuration-bound static runtimes receive offline full Ethereum-Keccak checking and independent index/body review. Each target still reads its actual canonical code and compares every expected pin; entries share64KiB/8MiB limits and clear per request. No live financial cache or keeper adoption. [Procedure](FRONTEND_API.md#optional-reviewed-exact-runtime-catalogue). |
@@ -122,8 +128,8 @@ maximum-state, provider or operating workloads.
 
 ## Bounded post-seal flexibility
 
-[ProtocolPolicy1](ADAPTABLE_POLICY.md) governs approved future terms within fixed
-bounds; Entry3/review-policy2 binds scoped contribution terms before callbacks.
+V12 ProtocolPolicy2 retains the bounded future sale and contribution terms of [ProtocolPolicy1](ADAPTABLE_POLICY.md) without VRF.
+Entry3/review-policy2 binds scoped contribution terms before callbacks.
 [Manual controls](OPERATOR_MANUAL.md#future-operating-settings) distinguish a chain
 setter from a new runtime/worker/site rollout. Retired architecture and old
 journals remain separate. Real providers/authorities/OpenSea, source9 services/
@@ -133,5 +139,5 @@ Fresh royalty4 retains the [one-hour sale-close activation window](ROYALTY_LAUNC
 and adds [exact-unit allocation](EXACT_ROYALTY_ALLOCATION.md): GCD-normalized rarity
 weights, deterministic rotating indivisible units, and no allocated rounding
 remainder after all eligible claims. Initial holding, prefunds, zero participants,
-unsupported currencies and pathological-token failures remain distinct. Current canonicalV10
+unsupported currencies and pathological-token failures remain distinct. Fixed-artwork canonical V12
 rejects older peers; original V9 evidence retains its source scope. Actual OpenSea, gas/workloads and independent approval remain open.

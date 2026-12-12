@@ -607,3 +607,8 @@ evidence/v10-launch-20261212/** -text whitespace=cr-at-eol
 evidence/fixed-artwork-20261212/** -text whitespace=cr-at-eol
 evidence/opensea-checkout-qualification-20261212/** -text whitespace=cr-at-eol
 /profiles/fixed-artwork/** -text whitespace=cr-at-eol
+evidence/fixed-artwork-launch-20261212/** -text whitespace=cr-at-eol
+rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
+/scripts/check-fixed-artwork-workload.py -text
+/scripts/observe-fixed-artwork-mint.py -text
+/scripts/review-opensea-checkout.py -text

@@ -16,6 +16,26 @@ Use the matching archived sources for the original workload inventory and its
 checker. The V11 candidate requires a separate project-wide source admission.
 [Compact V11 scope](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
 
+## Fixed artwork V12
+
+Use the [V12 capsule](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate) and
+the Git checkout with its reviewed ancestor available. Run from the repository root.
+
+~~~bash
+python scripts/check-fixed-artwork-workload.py --source-capsule /review/NEW-fixed-artwork-source --check evidence/fixed-artwork-launch-20261212/INVENTORY.json
+~~~
+
+The [V12 inventory](../evidence/fixed-artwork-launch-20261212/INVENTORY.json)
+uses the pinned family map and original V10 catalogue from its exact Git parent.
+The fixed order library belongs to the mint family. Its new obligations include
+order and root verification, receiver rollback, confirmed assignment, proof and
+payment checks, and closed-sale replacement. VRF scenarios remain historical.
+The checker validates the compiler input against the capsule, compares all callable
+interfaces, walks the Solidity AST and records digests of the Python inventory.
+Use a fresh output path with `--output` for a changed candidate. Review source
+changes before accepting a new digest. Never replace historical inventory files.
+A matching inventory gives no runtime, static-analysis or deployment approval.
+
 ## Function and implementation scope
 
 - 40 callable objects:968 functions,40 constructors and13 receive hooks.

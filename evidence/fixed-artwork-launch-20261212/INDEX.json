@@ -1,0 +1,395 @@
+{
+  "anvil": {
+    "existing_nodes_contacted": false,
+    "failure_type": null,
+    "host": "isolated local Windows",
+    "owned_node_stopped": true,
+    "pending_submission": null,
+    "sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "version": "1.4.4"
+  },
+  "baseline": "29de5520b696728d368ee4b53efa9974a60bdd34",
+  "companion_evidence_sha256": {
+    "evidence/fixed-artwork-launch-20261212/INVENTORY.json": "2ddb094816b6ec44e78ec323b160cfd92a080a678fad1eb01fda39845223b04b",
+    "evidence/fixed-artwork-launch-20261212/SALE.json": "878a1f8f752111ef4359edafcb52f81fd00ce57d48f2bdca090b4fd97d4cc830",
+    "rehearsal/fixed-artwork-v12/RESULT.json": "977120911c39244aedd507dfb46706e57af7df0fce68953e15508faf6356d94a"
+  },
+  "compiler_evidence_sha256": {
+    "START.json": "2907c7cf43dce953094059d9adbd320bdc747439f574642d06aa2d762795c0d0",
+    "compiler-input.json.gz": "eaadc47a303c2bdacf4da4515ec60163ed69e55ca520431e7b026391eeb78cf4",
+    "compiler-output.json.gz": "c720e17e9e41619252d04bd187bea06c6c1c35c763bf18af330aad2725ce7fd9",
+    "normal-size-evidence.json": "c018ef35f508710cea9a5b26ef3f415bd80ed9904cf8f141f84bb29e691a6b0e"
+  },
+  "construction": {
+    "all_exact_normal_initcode_executions_authenticated": true,
+    "binding_receipts": 19,
+    "build_profile": "fixed-artwork-20261212",
+    "chain_id": 4663,
+    "discovered_instances": 39,
+    "existing_nodes_contacted": false,
+    "offline_planner_top_level_payloads_match_actual": true,
+    "production_approved": false,
+    "production_operating_configuration_performed": false,
+    "public_transactions": 0,
+    "release_ready": false,
+    "sealed": false,
+    "status": "controlled_local_constructor_and_binding_rehearsal_passed",
+    "top_level_create_receipts": 25,
+    "total_actual_gas": 141648812,
+    "total_receipts": 44,
+    "worst_padded_gas": 13346994
+  },
+  "construction_tool_sha256": {
+    "scripts/rehearse-local-deployment.py": "86369c6ceb80c9b72001bd8f9b2563842c0a99e7901ed96475147483bfd507ff",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/deployment_plan.py": "360ae98d5603cd44b1647b56f775f1d82c2b9af5feeaf896c9a94ae3d9482107"
+  },
+  "gas": [
+    {
+      "estimated": 10321276,
+      "padded": 12901595,
+      "step": "create:access",
+      "used": 10321276
+    },
+    {
+      "estimated": 2787849,
+      "padded": 3484812,
+      "step": "create:protocol_policy",
+      "used": 2787849
+    },
+    {
+      "estimated": 55748,
+      "padded": 69685,
+      "step": "bind:protocol_policy",
+      "used": 55748
+    },
+    {
+      "estimated": 5395258,
+      "padded": 6744073,
+      "step": "create:migration_budget",
+      "used": 5395258
+    },
+    {
+      "estimated": 5255367,
+      "padded": 6569209,
+      "step": "create:metadata_renderer",
+      "used": 5255367
+    },
+    {
+      "estimated": 4257603,
+      "padded": 5322004,
+      "step": "create:portfolio_policy",
+      "used": 4257603
+    },
+    {
+      "estimated": 3264752,
+      "padded": 4080940,
+      "step": "create:rebalance_confirmation",
+      "used": 3264752
+    },
+    {
+      "estimated": 9720392,
+      "padded": 12150490,
+      "step": "create:balancing_router",
+      "used": 9720392
+    },
+    {
+      "estimated": 9608591,
+      "padded": 12010739,
+      "step": "create:oracle",
+      "used": 9608591
+    },
+    {
+      "estimated": 58626,
+      "padded": 73283,
+      "step": "bind:oracle",
+      "used": 58626
+    },
+    {
+      "estimated": 9853867,
+      "padded": 12317334,
+      "step": "create:liquidity",
+      "used": 9853867
+    },
+    {
+      "estimated": 57086,
+      "padded": 71358,
+      "step": "bind:liquidity",
+      "used": 57086
+    },
+    {
+      "estimated": 5848476,
+      "padded": 7310595,
+      "step": "create:pools",
+      "used": 5848476
+    },
+    {
+      "estimated": 58542,
+      "padded": 73178,
+      "step": "bind:pools",
+      "used": 58542
+    },
+    {
+      "estimated": 5270790,
+      "padded": 6588488,
+      "step": "create:strategy",
+      "used": 5270790
+    },
+    {
+      "estimated": 57733,
+      "padded": 72167,
+      "step": "bind:strategy",
+      "used": 57733
+    },
+    {
+      "estimated": 5405390,
+      "padded": 6756738,
+      "step": "create:vault",
+      "used": 5405390
+    },
+    {
+      "estimated": 56767,
+      "padded": 70959,
+      "step": "bind:vault",
+      "used": 56767
+    },
+    {
+      "estimated": 9398140,
+      "padded": 11747675,
+      "step": "create:rewards",
+      "used": 9398140
+    },
+    {
+      "estimated": 57068,
+      "padded": 71335,
+      "step": "bind:rewards",
+      "used": 57068
+    },
+    {
+      "estimated": 2179867,
+      "padded": 2724834,
+      "step": "create:fees",
+      "used": 2179867
+    },
+    {
+      "estimated": 57332,
+      "padded": 71665,
+      "step": "bind:fees",
+      "used": 57332
+    },
+    {
+      "estimated": 1476976,
+      "padded": 1846220,
+      "step": "create:membership",
+      "used": 1476976
+    },
+    {
+      "estimated": 57096,
+      "padded": 71370,
+      "step": "bind:membership",
+      "used": 57096
+    },
+    {
+      "estimated": 9374631,
+      "padded": 11718289,
+      "step": "create:migration",
+      "used": 9374631
+    },
+    {
+      "estimated": 58475,
+      "padded": 73094,
+      "step": "bind:migration",
+      "used": 58475
+    },
+    {
+      "estimated": 535653,
+      "padded": 669567,
+      "step": "create:compounder",
+      "used": 535653
+    },
+    {
+      "estimated": 57576,
+      "padded": 71970,
+      "step": "bind:compounder",
+      "used": 57576
+    },
+    {
+      "estimated": 1831805,
+      "padded": 2289757,
+      "step": "create:buyback",
+      "used": 1831805
+    },
+    {
+      "estimated": 57846,
+      "padded": 72308,
+      "step": "bind:buyback",
+      "used": 57846
+    },
+    {
+      "estimated": 10677595,
+      "padded": 13346994,
+      "step": "create:nft",
+      "used": 10677595
+    },
+    {
+      "estimated": 57096,
+      "padded": 71370,
+      "step": "bind:nft",
+      "used": 57096
+    },
+    {
+      "estimated": 4176841,
+      "padded": 5221052,
+      "step": "create:nft_canonical",
+      "used": 4176841
+    },
+    {
+      "estimated": 58938,
+      "padded": 73673,
+      "step": "bind:nft_canonical",
+      "used": 58938
+    },
+    {
+      "estimated": 5367015,
+      "padded": 6708769,
+      "step": "create:vault_canonical",
+      "used": 5367015
+    },
+    {
+      "estimated": 59343,
+      "padded": 74179,
+      "step": "bind:vault_canonical",
+      "used": 59343
+    },
+    {
+      "estimated": 2279634,
+      "padded": 2849543,
+      "step": "create:fees_canonical",
+      "used": 2279634
+    },
+    {
+      "estimated": 59369,
+      "padded": 74212,
+      "step": "bind:fees_canonical",
+      "used": 59369
+    },
+    {
+      "estimated": 5347142,
+      "padded": 6683928,
+      "step": "create:canonical",
+      "used": 5347142
+    },
+    {
+      "estimated": 58948,
+      "padded": 73685,
+      "step": "bind:canonical",
+      "used": 58948
+    },
+    {
+      "estimated": 6289890,
+      "padded": 7862363,
+      "step": "create:lp_converter",
+      "used": 6289890
+    },
+    {
+      "estimated": 4585944,
+      "padded": 5732430,
+      "step": "create:seadrop_mint",
+      "used": 4585944
+    },
+    {
+      "estimated": 76733,
+      "padded": 95917,
+      "step": "bind:lp_converter",
+      "used": 73933
+    },
+    {
+      "estimated": 80546,
+      "padded": 100683,
+      "step": "bind:seadrop_mint",
+      "used": 80546
+    }
+  ],
+  "independent_offline_check": {
+    "binding_observations": 124,
+    "bindings": 19,
+    "build_profile": "fixed-artwork-20261212",
+    "compiler_runs": 0,
+    "instances": 39,
+    "legacy_mutable_transaction_request_capture": false,
+    "node_started": false,
+    "preflight_request_fields_verified_from_original_wire": true,
+    "preflight_request_scope": "V12 full-cap call, estimate and padded call match each ordered zero-value submission before nonce and gas price.",
+    "receipts": 44,
+    "rpc_calls": 0,
+    "status": "offline_reconciliation_passed",
+    "submission_receipt_trace_getters_verified": true,
+    "tests_rerun": 0,
+    "top_level_constructors": 25,
+    "total_actual_gas": 141648812,
+    "wire_requests": 3581,
+    "worst_padded_gas": 13346994
+  },
+  "limits": [
+    "Synthetic constructor arguments and native dependency fixtures. No actual market, configured sale, target fee or provider qualification.",
+    "Synthetic checkout captures. Actual unsealed sale reads in a separate disposable local chain with fixture arguments and an archived SeaDrop runtime. No platform or public deployment approval.",
+    "No V10/V11 runtime or journal reuse. The separate V12 workload inventory records source obligations only."
+  ],
+  "offline_result_sha256": "5e365e5227418ee2145fabdb9a7d2f345408f47ea470543951e0ff3c7106921d",
+  "private_capture_sha256": {
+    "RESULT.json": "1ac324556ac3318f20508c5482367ca08fa59498af736ef88733911bdcae1d49",
+    "bindings.json": "5dd83f65e26b57ca0707615060edb25c6e5d8f690d5483579930e0105f6d40f9",
+    "instances.json": "8e0b51b93027923b7796133734e3b981b133620f2c3e6b722b5c8ff4fe304985",
+    "node/rpc-records.json.gz": "ce38658cdffe8d5ddf687d47b3e663e49e63759d284492965e6bf331d61b762c",
+    "offline-plan.json": "1af9694aeb9103c343a60edf0276580adfe4ef6150dda55e32337f54f872ab80",
+    "source-stage.json": "47cab597cfbd5bb20b25f58a35142e0aa8ceac9a9f6f8b71d18910120d56d6c8"
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "published_source_sha256": {
+    "scripts/build-workload-inventory.py": "b0acc5e58138afc30e02395614a14a199bb346b7ebc8b313c5915fe0429b6f28",
+    "scripts/check-fixed-artwork-workload.py": "1f33d1ce403582b22328c9dd1a37e71a45064306f0ae391605c7da67ce2e72c8",
+    "scripts/check-local-deployment-evidence.py": "7427de68093ba771d46070e7139a4cc7fc86f4d05997ee066e4cf44676870836",
+    "scripts/observe-fixed-artwork-mint.py": "2159e34106a467dc006086bf59d5184884ffced6492cc346dc5d7e620a668a69",
+    "scripts/prepare-fixed-artwork-source.py": "8cb1c0ea610d5910a032a69d4600785fc472254adc3368cb8e7c4c6c7f0c29fd",
+    "scripts/rehearse-local-deployment.py": "86369c6ceb80c9b72001bd8f9b2563842c0a99e7901ed96475147483bfd507ff",
+    "scripts/review-opensea-checkout.py": "4cf0a5b8e00a5823a511a5c11e7b9d97ded587340fbb8d9b09e0067dc277a6c4",
+    "tests_python/test_fixed_artwork_preparation.py": "81e98429e2083afe2eead949a70405919eef15050efd691e3e3fda1d164d991a",
+    "tests_python/test_fixed_mint_observation.py": "96a9ac647fd89dd6e0c30dc02295e4aceefb26e4812e5e776e49fc5b83b9f525",
+    "tests_python/test_opensea_checkout.py": "92fa06832e60d0554fbbf76f3fc25ba52d70706a91793f65c0db501ed235972d",
+    "tests_python/test_v12_construction_evidence.py": "52afc064a7c8138a8da54fd4612287e092f9b8b1f608de5bc900ea49a0061fcb",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/deployment_plan.py": "360ae98d5603cd44b1647b56f775f1d82c2b9af5feeaf896c9a94ae3d9482107",
+    "zzz_ops/opensea_drop.py": "dcca44c8f0c19daa8b021b36f9f3b583c5609f0d01478a033845cce38ec759e0",
+    "zzz_ops/preseal_plan.py": "19e7401b4b6f0ade97d0e2a9e4ac200f0286b69a9508cedc3d9d1ef96071770a"
+  },
+  "sale_readback": {
+    "cleanup": {
+      "existing_nodes_contacted": false,
+      "failure_type": null,
+      "owned_node_stopped": true,
+      "pending_submission": null
+    },
+    "confirmed_reads_per_anchor": {
+      "eth_call": 79,
+      "eth_getCode": 9
+    },
+    "prior_attempt_wire_sha256": "32ce0983ce1e769c118e8846b59c787a766827c496b2fda6d149150e981a63a3",
+    "prior_attempts": [
+      "A preflight draft with a separate 64 MiB decoder refused the archive before node startup. Reused the existing bounded constructor evidence reader.",
+      "First disposable node stopped after one submission returned no immediate receipt. No automatic resend. A fresh lab uses bounded same-hash polling."
+    ],
+    "wire_sha256": "594979a017d209d1bb0ee0888e21b15240114373c648612d915048bb085a6589"
+  },
+  "schema": 1,
+  "seal_calls": 0,
+  "source": {
+    "base_revision": "7b55c8900f657e29416c887f8223673b128081e9",
+    "files": 106,
+    "manifest_sha256": "ab1bcdcf3bb1b1effb1967e6d3e53a2bf4271f70d8b76b25d99951ffda91b5d0",
+    "profile": "fixed-artwork",
+    "schema": 1,
+    "source_bytes": 945368
+  },
+  "unchanged_suites_rerun": 0
+}

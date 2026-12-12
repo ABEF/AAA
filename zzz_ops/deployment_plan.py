@@ -214,6 +214,28 @@ def template(*,profile=PROFILE):
     return {'schema':1,'profile':profile,'chain_id':'4663','planned_addresses':{role:None for role,_,_ in TOP},
         'inputs':{key:None for key in INPUT_KEYS},'qualification_evidence':{key:None for key in evidence_keys}}
 
+def validate_artwork_directory(value, *, error='invalid_uri'):
+    """Check V12 renderer directory syntax only. Content review is separate."""
+    # ZZZNFTMetadata appends the filename verbatim. Missing the final slash
+    # changes the content ID or filename. Never normalize a reviewed URI.
+    # Use the inventory's IPFS/Arweave ID shapes and the 4096-byte getter
+    # bound. Literal unreserved ASCII paths avoid gateway decoding ambiguity.
+    if type(value) is not str or len(value)>4096 or not value.endswith('/'):
+        fail(error)
+    if value.startswith('ipfs://'):
+        parts=value[7:].split('/')
+        if not re.fullmatch(r'Qm[1-9A-HJ-NP-Za-km-z]{44}|b[a-z2-7]{20,}',parts[0]):
+            fail(error)
+    elif value.startswith('ar://'):
+        parts=value[5:].split('/')
+        if not re.fullmatch(r'[A-Za-z0-9_-]{43}',parts[0]):
+            fail(error)
+    else:
+        fail(error)
+    if any(segment in ('.','..') or not re.fullmatch(r'[A-Za-z0-9._~-]+',segment)
+           for segment in parts[1:-1]):
+        fail(error)
+
 def validate(raw,*,profile=PROFILE):
     _keys(raw,('schema','profile','chain_id','planned_addresses','inputs','qualification_evidence'))
     if type(raw['schema']) is not int or raw['schema']!=1 or raw['profile']!=profile:fail('unsupported_profile')
@@ -236,7 +258,9 @@ def validate(raw,*,profile=PROFILE):
             if len(value)>MAX_INPUT:fail('input_size')
             try:value.encode('utf-8')
             except UnicodeError:fail('invalid_uri')
-            if value and (not value.startswith(('ipfs://','ar://')) or value in ('ipfs://','ar://')):fail('invalid_uri')
+            if value and profile==FIXED_ARTWORK_PROFILE:
+                validate_artwork_directory(value)
+            elif value and (not value.startswith(('ipfs://','ar://')) or value in ('ipfs://','ar://')):fail('invalid_uri')
         elif key=='buyback_maximum_trade_usd':value=_uint(value,128,True)
         elif key=='seadrop_codehash':value=_hash(value)
         else:value=_address(value,zero=key=='sequencer')

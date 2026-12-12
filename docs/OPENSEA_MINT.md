@@ -25,6 +25,23 @@ python scripts/prepare-opensea-drop.py prepare /review/reviewed-drop-request.jso
 python scripts/prepare-opensea-drop.py check /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source
 ```
 
+Retain this exact manifest and source capsule for two distinct reviews.
+
+1. [Review the three checkout captures offline](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification)
+   using `scripts/review-opensea-checkout.py`. It checks the original builder
+   request and response bytes against one independently approved plan.
+   The caller comes from separate wallet intent. Verify the origin of the
+   captures independently. The fee and creator net are expected amounts.
+2. [Observe the original unsealed sale](OPERATOR_MANUAL.md#observe-the-unsealed-v12-sale)
+   using `scripts/observe-fixed-artwork-mint.py` only if a separately authorized,
+   configured deployment exists. A pre-TEAM match binds the canonical block,
+   actual runtimes, policy, helper, royalty receiver and SeaDrop settings.
+   Verify both pause flags separately. An interim result without a deadline
+   still requires sale-end configuration and a fresh successful observation.
+
+Neither review proves OpenSea supports the drop, that a checkout settled or
+that a seal can proceed. Preserve failures and use fresh output names.
+
 ## Selected path: custom Merkle integration
 
 The operator selected custom OpenSea qualification using the existing Merkle
@@ -34,7 +51,7 @@ OpenSea acceptance is separate.
 
 See the [new compatibility diagnostics and preparation](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/recommendations-execution-20261120/platform/REVIEW.md) and [recorded decision](../reports/recommendations-execution-20261120/DECISIONS.json). No platform approval, signed mint authority, contract or live deployment change follows.
 
-Current [platform qualification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/platform-provider-gate-20261120/REVIEW.md)
+The [historical platform qualification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/platform-provider-gate-20261120/REVIEW.md)
 distinguishes the observed SeaDrop deployment from custom collection acceptance.
 Studio's documented signed-allowlist/`multiConfigure` route does not establish
 support for our Merkle/typed-setter/Access-authority route. Confirm the actual
@@ -55,10 +72,10 @@ not implemented or approved. Exact free-team/price enforcement, signer trust and
 stage-boundary interpretation need decisions; simply enabling a setter is not
 sufficient. Actual custom collection onboarding remains external acceptance.
 
-The existing offline tool now supports `review-mint` for current-profile saved
-public/Merkle payloads. [Inputs and limitations](OPERATOR_MANUAL.md#review-a-saved-mint-transaction-offline).
-It performs source/intent matching only, retains calldata and keeps every live
-readiness flagfalse. It does not bypass the platform decision or enable signing.
+For a single normalized public or Merkle intent, use the [offline
+`review-mint` procedure](OPERATOR_MANUAL.md#review-a-saved-mint-transaction-offline).
+It cannot replace the original three-stage captures, authenticate a builder
+or authorize signing.
 
 ## Sale rules
 
@@ -166,11 +183,14 @@ historical profiles. The common deployment order includes:
 2. Separately deploy `ZZZNFTMetadata(controller)`; deploy
    `ZZZNFT(controller,baseURI,renderer)`. The constructor validates its fixed
    renderer/controller. Predeployment avoids embedding another large creation
-   object inside the NFT's initcode.
+   object inside the NFT's initcode. The [artwork directory](OPERATOR_MANUAL.md#fixed-artwork-at-mint)
+   must include its trailing slash. Check retrieval before binding.
 3. Deploy `ZZZSeaDropMint(controller,NFT,SeaDrop,expectedRuntimeHash)` and have
    bootstrap call `NFT.setSeaDropMint(helper)` once before seal and any mint.
-4. Configure the reviewed plan, NFT-keyed SeaDrop settings, actual royalties end
-   and all ordinary protocol modules. Authenticate the whole final inventory.
+4. On the original sale, configure the reviewed plan, NFT-keyed SeaDrop settings,
+   actual royalties end and all ordinary protocol modules. Authenticate the
+   whole final inventory. See the [isolated constructor rehearsal](OPERATOR_MANUAL.md#isolated-local-construction-rehearsal)
+   and [V12 pre-seal plan](PRESEAL_CONFIGURATION.md) for separate checks.
 
 Once bound, direct paid `Vault.mintDormant` attempts cannot bypass the primary
 sale: the NFT's direct mint rejects them. The unbound direct path exists only as
@@ -192,7 +212,17 @@ Canonical replacement cannot rotate a failed or obsolete mint transport. Record
 acceptance of that boundary before sealing; supporting another transport needs
 a separately reviewed design, not a new address in the current handoff inputs.
 
+For [V12 replacement](CANONICAL_HANDOFF.md#royalty-opening-before-freeze)
+wait for the original sale end plus 3,600 seconds and complete the opening
+and each admitted currency's initial allocation. Match the fixed order,
+content URI, thresholds, helper values and actual transport settings. Leave
+the unused importer's royalty end unset. The authenticated header restores
+the expired end. No mint follows commit or funded abort, even if undersold.
+
 ## Backend consumers
+
+The following consumer instructions apply to historical mint2. The scoped
+V12 pre-sale observer is separate from API, lineage and service qualification.
 
 The read/claim API and lineage verifier support explicit
 `mint_integration_version:2` on accounting7 with pinned `seadrop_mint` and
@@ -208,7 +238,9 @@ Source9 website, live services, configs and signer are unchanged.
 
 ## Prepare the plan and proofs offline
 
-From the repository root:
+Use the [V12 source-capsule commands](#opensea-primary-mint-fresh-source-profile)
+for the selected sale. The following commands without an explicit capsule
+target the historical repository source profile only.
 
 ```text
 python scripts/prepare-opensea-drop.py profile
@@ -247,7 +279,7 @@ price change between preparation and execution cannot silently rebind old proofs
 | `NFT.updateAllowedFeeRecipient(SeaDrop,recipient,allowed)` | Actual platform recipient, boolean | Match singleton approved recipient |
 | `NFT.updatePayer(SeaDrop,payer,allowed)` | Reviewed payer address, boolean | Match exact reviewed payer set |
 | `NFT.updateDropURI(SeaDrop,uri)` | Actual OpenSea drop metadata URI | Update drop metadata |
-| `NFT.setMintEnd(publicEnd)` | Reviewed official final end | Match one-hour royalty launch |
+| `NFT.setMintEnd(publicEnd)` | Original sale only, reviewed public end in Unix seconds | Match one-hour royalty launch |
 | `NFT.setMintPaused(true/false)` | Boolean | Stop/resume new mint requests |
 
 These configuration calls use governance after seal, bootstrap before seal.
@@ -269,9 +301,7 @@ LP claims, royalties, transfers and independent maintenance keep their
 own existing guards. No public deployment, signing or service change is
 authorized by this procedure.
 
-The separate [unsigned pre-seal configuration planner](PRESEAL_CONFIGURATION.md) now
-validates/orders the twelve configuration families using the trusted current
-ABI, while leaving unknown inputs blocked and live-state/authority/readiness
-unverified. It includes human-price orientation and fixed NFT-forwarded
-SeaDrop setup. Constructor/sequence tools and old evidence stay unchanged;
-no configuration is installed, no seal call prepared and no release approved.
+The [unsigned pre-seal configuration planner](PRESEAL_CONFIGURATION.md)
+requires the explicit fixed-artwork build and capsule. It orders reviewed
+settings, including the NFT-forwarded SeaDrop calls, and blocks unknown
+inputs. Its outputs do not install configuration or authorize sealing.

@@ -42,10 +42,10 @@ required, without silently scheduling the deferred benchmark.
 | Gate | Work | Evidence needed to advance |
 | --- | --- | --- |
 | A: scope and feasibility | P01-P05, P11/P14/P15/P19 choices | Actual proposed sources/routes/platform/provider, authority-wallet and user-submission approach are supportable. Unknown inputs stay blocked. |
-| B: missing implementation and evidence | P06-P22 as applicable | Close confirmed defects and unproved launch partitions; exact accounting/rollback/resource/recovery proof, current F6 construction and matched full-stack rehearsal. |
+| B: missing implementation and evidence | P06-P22 as applicable | Close confirmed defects and unproved launch partitions; exact accounting/rollback/resource/recovery proof, V12 construction and matched full-stack rehearsal. |
 | C: freeze and independent review | P02/P23 | Frozen code/config/build/evidence, independent audit/remediation and affected rechecks; unsigned deployment package with named accepted risks. |
 | D: separately authorized deployment, closed and unsealed | P11/P22 | Actual receipts/runtime/immutables/children/roles/bindings and complete pre-seal readiness. These proofs cannot exist before deployment. |
-| E: separately authorized sealing, still closed | Actual integration portions of P03-P05/P07-P11/P14-P21/P23 | Complete necessary deployed/sealed wallet/marketplace/VRF/host observations using explicitly authorized, bounded non-destructive operations. No terminal test on final principal. |
+| E: separately authorized sealing, still closed | Actual integration portions of P03-P05/P07-P11/P14-P21/P23 | Complete necessary deployed/sealed wallet/marketplace/artwork/host observations using explicitly authorized, bounded non-destructive operations. No terminal test on final principal. |
 | F: separately approved public launch | P21/P23 | Named go/no-go, actual release/config hashes, funded services, alerts, stop/restart and residual-risk decisions. Open only qualified features. |
 
 Begin actual market/provider/platform discovery in parallel with compiler review
@@ -64,6 +64,11 @@ Read the linked operator procedures before irreversible changes.
 
 ### P01 — Launch profile and accepted decisions
 
+Use [fixed-artwork V12](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+for the fresh release. Assemble the overlay against its pinned V10 ancestor.
+The compact V11 peer stays deferred. Run the V12 inventory check against the
+capsule, never the default root checkout. No VRF dependency remains on this path.
+
 Final production-pool selection is operator-deferred as of20November2026. The
 existing integration target remains unchanged and unapproved; pool-dependent
 acceptance waits for the actual selection. No alternative is chosen automatically.
@@ -79,6 +84,10 @@ Owning Todo: [`native-production-preflight`](../TODO.md#task-native-production-p
 ### P02 — Compiler, dependencies and evidence validity
 
 The [20November compiler assessment](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/compiler-applicability-20261120/REVIEW.md) evaluates its eight then-observed registry variants against exact0.8.26/Cancun, via-IR/EVM optimization with Yul optimization DISABLED. No confirmed reachable defect requiring upgrade was found. The3December bitmap-only delta review observes a ninth registry variant, excluded by the retained viaIR pipeline; it does not renew the whole-project AST/IR proof. Re-evaluate after new advisories or source/dependency/settings changes. A version match alone is not a project defect.
+
+Reconcile the [V12 workload inventory](WORKLOAD_COVERAGE.md#fixed-artwork-v12)
+and assess changed code and dependent callers before carrying over static results.
+The earlier bitmap analysis and a matching ABI do not prove behavior on V12.
 
 Inspect exact settings, dependency source, relevant call graph and generated IR where needed; give every candidate a reviewable disposition. Do not upgrade compiler automatically.
 
@@ -130,12 +139,12 @@ the independent reads. [Provider evidence](RPC_PREPARATION_QUALIFICATION.md#obse
 
 Review the two managed archive candidates against the same required methods
 and operating envelope. Anonymous capability fragments and historical proof
-windows leave actual plan limits, failover and complete V10 fees open.
+windows leave actual plan limits, failover and complete V12 fees open.
 [V10 provider screening](../evidence/v10-launch-20261212/RPC_QUALIFICATION.json).
 
 Qualify exact32M/full20% contribution and24M/full25% maintenance payloads, canonical-hash reads, missing-state rejection, reorgs, failover and outage/grace policy. Distinguish L2 inclusion from posted/finalized state; document sequencer inclusion limitations.
 
-Reconcile complete Nitro execution plus posting fees with exact estimates and later receipts; count posting once. Separately approve fee-price/per-operation/day/ETH-funding limits and feed/VRF costs. Documented chain capabilities do not relax PoPL's strict24576 runtime/49152 initcode gates.
+Reconcile complete Nitro execution plus posting fees with exact estimates and later receipts; count posting once. Separately approve fee-price/per-operation/day/ETH-funding limits and feed and content delivery costs. Documented chain capabilities do not relax PoPL's strict24576 runtime/49152 initcode gates.
 
 Owning Todo: [`host-services`](../TODO.md#task-host-services), [`deployment-initcode`](../TODO.md#task-deployment-initcode), [`native-production-preflight`](../TODO.md#task-native-production-preflight).
 
@@ -196,7 +205,7 @@ Owning Todo: [`rebalance-confirmation-buffer`](../TODO.md#task-rebalance-confirm
 
 ### P11 — Authorities and every manual management action
 
-Select actual governance wallet/signature policy, guardian, limited keeper, mint recipient and VRF owner/funder. Verify revocation/rotation, bootstrap removal and contract-wallet envelopes if selected; direct-EOA preparation does not qualify a Safe.
+Select actual governance wallet/signature policy, guardian, limited keeper, mint recipient and bootstrap. Verify revocation/rotation, bootstrap removal and contract-wallet envelopes if selected; direct-EOA preparation does not qualify a Safe.
 
 For every operator write, verify caller, units/decimals, actual input source, tick orientation, raw minima, hashes/nonces/expiry and when inputs must be reread. Exercise pause/unpause/park/resume/move/residual-close/consolidate/force through changing markets and stale reviews.
 
@@ -216,19 +225,22 @@ Owning Todo: [`custody-composition`](../TODO.md#task-custody-composition), [`nat
 
 ### P13 — Latest complete canonical cutover and abort
 
-Qualify the compact bitmap/payload7 V11 coordinator with matched peers. Close physical legs, freeze, carry the complete artwork and LP inventories, transfer exact classified backing, then atomically retire the source and activate the replacement. On the separate funded abort path, return each moved leg before source claims reopen. Include destination prefunds as a separate balance class.
+Require matching fixed-artwork V12 peers with the same order and content.
+A closed sale, completed one-hour window and synchronized royalty opening
+are prerequisites. Qualify maximum full-node row counts, source downtime,
+fees and actual escrow holders. The [three-NFT rehearsal](../reports/CURRENT_REVIEW.md#v12-launch-and-recovery)
+covers two funded outcomes with local substitutes.
 
-The historical three-NFT V10 fixture completed both paths with actual holder payouts. Its largest coordinator call used 3,048,169 gas with a 3,868,910 padded limit. Record count, aggregate gas and confirmation time must each be qualified for V11. Check actual target fees and provider capacity before a real cutover. [V10 measured paths](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+Close physical legs, freeze, carry the complete artwork and LP inventories, transfer exact classified backing, then atomically retire the source and activate the replacement. On the separate funded abort path, return each moved leg before source claims reopen. Include destination prefunds as a separate balance class.
+
+The historical three-NFT V10 fixture completed both paths with actual holder payouts. Its largest coordinator call used 3,048,169 gas with a 3,868,910 padded limit. Record count, aggregate gas and confirmation time must each be qualified for the selected V12 profile. Check actual target fees and provider capacity before a real cutover. [V10 measured paths](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
 
 Compact V11 now preserves exact rights and funded abort in sparse and dense
 1,000-NFT fixtures. The matched three-NFT run passed both isolated Nitro
 paths with complete lab fees and a separate Robinhood-rate projection.
-The recovered maximum calldata adds a planning screen. Keep V10 as the
-launch preparation baseline, with the exact archived source proven by the
-stock planner. Continue the independent market, dependency and production
-provider work while V11 remains a separate candidate. If V11 is selected for
-launch before sealing, qualify its exact predecessor states, provider and outer
-authority envelopes as part of that selection. [Version and scope decision](../reports/CURRENT_REVIEW.md#v10-launch-baseline-and-v11-maximum-screen).
+The recovered V11 maximum calldata is a planning screen for that profile alone.
+Compact LP pages and V11 fee projections cannot size V12 handoffs.
+[Version and scope decision](../reports/CURRENT_REVIEW.md#v10-launch-baseline-and-v11-maximum-screen).
 
 Preserve full-width IDs, original mint-recipient/stage counts, ownership, inventory, shares, LP raw phase/pending and every royalty class/cutoff/history/backing category. Cover incomplete/duplicate imports, wrong pins, faults and escrow-contract compatibility.
 
@@ -251,7 +263,8 @@ checkout path with all three stages. [Platform acceptance](MINT_INTEGRATION_QUAL
 The fixed-artwork review established a standard Studio incompatibility.
 Get OpenSea's custom publishing confirmation and one platform-generated
 unsigned payload per stage using the matching build. This action is
-independent of production pool selection. [Checkout evidence](../reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification).
+independent of production pool selection. [Reconcile all six original bodies](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification)
+and independently verify sender, execution and payout. [Checkout evidence](../reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification).
 
 Owning Todo: [`opensea-mint`](../TODO.md#task-opensea-mint).
 
@@ -260,7 +273,7 @@ Owning Todo: [`opensea-mint`](../TODO.md#task-opensea-mint).
 For the selected fresh build, reconcile the compiled order commitment with
 the public catalogue and all 1,000 ordinal assignments. Verify exact
 artwork/royalty weight after each completed stage and marketplace metadata
-delivery. Continue the same ordinal in a same-order canonical replacement.
+delivery. Preserve issued ordinals through replacement and keep unsold slots closed.
 The historically qualified or refused provider checks below apply only to
 mint2 builds. [Operator procedure](OPERATOR_MANUAL.md#fixed-artwork-at-mint).
 
@@ -282,7 +295,7 @@ Owning Todo: [`fair-draw`](../TODO.md#task-fair-draw), [`nft-lifecycle`](../TODO
 
 Authenticate the1,000-entry mint inventory, its542 distinct selected base looks and all2,784 supported renderer SVG states (58palettes×4patterns×3rarities×4evolutions), immutable URI/root/content and renderer before sealing. These are different counts; nonempty content root does not prove content exists or is correct.
 
-Qualify cold tokenURI at final root/state/provider and actual marketplace retrieval/cache/ERC4906 behavior through reveal, activation, growth, value changes, unavailable prices, parking, movement and terminal LP-exited state.
+Qualify cold tokenURI at final root/state/provider and actual marketplace retrieval/cache/ERC4906 behavior through initial assignment, activation, growth, value changes, unavailable prices, parking, movement and terminal LP-exited state.
 
 LP-exited remains distinct from Dormant, with royalty rights preserved. Website image/sound waits for confirmed actual LP. No dormant-card royalty deadline. Prior controlled metadata2 reads do not qualify latest full construction or final content hosting.
 
@@ -311,7 +324,7 @@ The optional explicit `wallet_read_batch:1`/wallet profile2 now separates
 ownership/LP pages from four-currency whole-wallet earnings. The maximum core
 cross-product falls from1071 to80 GETs for1000NFTs/65–66descriptors. A pinned
 constructor-only STATICCALL reader retains live per-NFT reconciliation and fixed
-internal gas bounds. Complete provider/F6/V10/lineage/freshness/HTTP acceptance
+internal gas bounds. Complete provider/V12/lineage/freshness/HTTP acceptance
 remains open; lower request counts alone do not close it.
 Rebuild/review/re-pin matching checkpoint semantic sources before separate
 backend/worker/Nginx/website adoption. Legacy wires and all limits remain.
@@ -405,11 +418,17 @@ Owning Todo: [`host-services`](../TODO.md#task-host-services), [`keeper-recovery
 
 ### P22 — Fresh construction, deployed readback and seal
 
-The [current controlled F6 rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/f6-construction-20261120/REVIEW.md) completes25CREATE+19bindings/39instances using real Access/Registry,112binding/state plus172default reads and a distinct-role35probe fixture. Its132preflights/260nonce reads/44receipt headers are independently reconciled. Before public deployment, still freeze actual release arguments/root/fees and verify real dependencies, direct-EOA nonce assumptions and getter-discovered children; controlled constructor doubles and local addresses are not adopted.
+The [isolated V12 rehearsal](../reports/CURRENT_REVIEW.md#v12-launch-and-recovery)
+covers the selected constructors and 124 state checks in an unconfigured lab.
+The [pre-sale reader](PRODUCTION_PREFLIGHT.md#v12-pre-sale-readback) is scoped to
+an unsealed configured sale. Full V12 production inventory and deployment-specific
+readback still require separate evidence.
+
+The [historical controlled F6 rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/f6-construction-20261120/REVIEW.md) completes25CREATE+19bindings/39instances using real Access/Registry,112binding/state plus172default reads and a distinct-role35probe fixture. Its132preflights/260nonce reads/44receipt headers are independently reconciled. Before public deployment, still freeze actual release arguments/root/fees and verify real dependencies, direct-EOA nonce assumptions and getter-discovered children; controlled constructor doubles and local addresses are not adopted.
 
 After separately authorized deployment, verify actual receipts, runtime/immutables, all children/parents/reciprocal bindings, addresses/roles and no unexpected grants. Failed/inserted/replaced/delegated-wallet steps invalidate simple sequence assumptions; reconcile rather than guess resume.
 
-Before seal, verify fixedZZZ everywhere, LP converter, selected SeaDrop helper/singleton, artwork root, initial VRF, policy/gas/currency reads, standalone/importer state and viable mint schedule. Mint end may deliberately remain unset until ready; configuring it before seal is not required, and premature expiry can be irreversible. Generic seal does NOT prove complete release readiness. Wrong immutables/root, expired sale end, permanent reservations and retirement may require reconstruction.
+Before seal, verify fixedZZZ everywhere, LP converter, selected SeaDrop helper/singleton, immutable artwork directory, exact order and renderer, policy/gas/currency reads, standalone/importer state and viable mint schedule. Mint end may deliberately remain unset until ready; configuring it before seal is not required, and premature expiry can be irreversible. Generic seal does NOT prove complete release readiness. Wrong immutables/root, expired sale end, permanent reservations and retirement may require reconstruction.
 
 Owning Todo: [`deployment-initcode`](../TODO.md#task-deployment-initcode), [`native-production-preflight`](../TODO.md#task-native-production-preflight), [`post-seal-configuration`](../TODO.md#task-post-seal-configuration).
 

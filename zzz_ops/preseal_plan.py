@@ -266,8 +266,8 @@ def validate(raw,*,profile=PROFILE):
         if artwork is not None:
             _equal(artwork['order_hash'],D.FIXED_ARTWORK_ORDER_HASH,'preseal_fixed_artwork_order')
             content=artwork['content_uri']
-            if content is not None and (not content.startswith(('ipfs://','ar://')) or content in ('ipfs://','ar://')):
-                D.fail('preseal_fixed_artwork_uri')
+            if content is not None:
+                D.validate_artwork_directory(content,error='preseal_fixed_artwork_uri')
             constructor_uri=c['inputs']['base_uri']
             if constructor_uri:
                 _equal(content,constructor_uri,'preseal_artwork_constructor_uri_mismatch')
@@ -389,7 +389,7 @@ def _seal_boundary_review(construction,assigned,*,royalty_balance_supported=Fals
         'Nonempty reviewed immutable content root and matching renderer; constructor-empty setup needs the one-time setBaseURI before seal. Nonempty is not content proof.')
     if artwork is not None:
         artwork_check=('artwork','nft',['MINT_ARTWORK_PROFILE()','artworkOrderHash()','artworkAtOrdinal(uint256)',
-            'artworkBaseURI()','metadataRenderer()','mintedCount()'],
+            'artworkBaseURI()','metadataRenderer()','mintedCount()','access()','royaltyRewards()'],
             'Check profile3, the exact 1,000-slot order, the reviewed content root and renderer, and zero mints on the actual deployment.')
     checks=[
         ('chain','vault',['canonicalChainId()'],'Must equal the actual deployment chain4663; an immutable wrong home is not repaired by unpause.'),
@@ -402,9 +402,33 @@ def _seal_boundary_review(construction,assigned,*,royalty_balance_supported=Fals
         ('fixed_zzz','migration',['currentZZZ()'],'Contribution identity, Rewards asset, Buyback target and holder-return token must all be the single reviewed fixed ZZZ.'),
         ('native_venue','liquidity',['poolManager()','stateView()','permit2()','balancingRouter()'],'Verify the complete fixed core/periphery/child graph against the admitted native deployment; an internally coherent wrong graph may still be permanently unusable.'),
     ]
+    expected_reads={}
     if artwork is None:
         checks.append(('randomness','nft',['randomnessConfigured()','randomnessCoordinator()','nextToFinalize()','mintedCount()'],
             'Configure and qualify the original provider/subscription/consumer/callback before minting. Future rotation requires all old draws finalized; pending results cannot be rerolled.'))
+    else:
+        # A fresh V12 launch needs reciprocal Access bindings. Matching the
+        # artwork getter alone cannot authenticate its policy or coordinator.
+        access=assigned.get('access')
+        expected_reads={
+            'artwork':{'MINT_ARTWORK_PROFILE()':3,'artworkOrderHash()':D.FIXED_ARTWORK_ORDER_HASH,
+                       'artworkBaseURI()':artwork['content_uri'],'metadataRenderer()':assigned.get('metadata_renderer'),
+                       'mintedCount()':0,'access()':access,'royaltyRewards()':assigned.get('royalty_rewards')},
+            'fixed_policy':{'access()':access,'PROTOCOL_POLICY_VERSION()':2},
+            'fixed_canonical':{'access()':access,'SCHEMA()':'0x'+D.keccak256(D.FIXED_ARTWORK_CANONICAL_SCHEMA.encode()).hex(),
+                               'phase()':0},
+            'fixed_mint_helper':{'access()':access,'MINT_INTEGRATION_VERSION()':1,'totalMinted()':0,'minting()':False},
+            'royalty_allocation_profile':{'nft()':assigned.get('nft'),'ACTIVATION_WINDOW()':3600,
+                                          'ROYALTY_ALLOCATION_VERSION()':2,'ROYALTY_SETTLEMENT_VERSION()':4},
+        }
+        checks.extend([
+            ('fixed_policy','protocol_policy',list(expected_reads['fixed_policy']),
+             'Match Access.protocolPolicy() and the reciprocal controller. Require ProtocolPolicy2 before sealing.'),
+            ('fixed_canonical','canonical',list(expected_reads['fixed_canonical']),
+             'Require the idle fixed-artwork V12 coordinator bound to this Access. Mint2 V10/V11 schemas are incompatible.'),
+            ('fixed_mint_helper','seadrop_mint',list(expected_reads['fixed_mint_helper']),
+             'Match the fresh SeaDrop helper1 to mint3. Verify zero mints and no issuance in progress.'),
+        ])
     checks.extend([
         ('launch_role','access',['canonicalState()','preparationActive()','lpExitStarted()'],'This planner is for a fresh standalone launch: operating state0, no preparation and no terminal exit. A replacement importer needs its own reviewed pre-seal prepareImport sequence.'),
         ('sale_end','royalty_rewards',['mintEnd()','mintEndRevision()','royaltiesOpenAt()','royaltiesOpen()'],'Before enabling sale, verify the final end is future at execution and matches OpenSea. Opening finalization is private: use authenticated RoyaltyOpeningFinalized event/state history; royaltiesOpen is a time predicate, not proof of finalization. An unset end may be initialized after seal; a previously configured nonzero end that expires during bootstrap cannot currently be reset, even before any mint.'),
@@ -414,11 +438,16 @@ def _seal_boundary_review(construction,assigned,*,royalty_balance_supported=Fals
         ('gas_policy','protocol_policy',['gasPolicy()','payoutGas()','sourceCallGas()','royaltySyncGas()','gasFingerprint()'],'Verify actual per-call gas settings and their fingerprint. A per-currency sync budget is not a whole-transaction guarantee. Qualify aggregate work, exact calls and estimates, full20% activation-policy2 or25% maintenance headroom, selected service budgets, actual block bounds and complete fees. No gas limit, capacity, setting or operating approval is adopted by this checklist.'),
     ])
     if royalty_balance_supported:
-        checks.append(('royalty_allocation_profile','royalty_rewards',
-            ['ROYALTY_ALLOCATION_VERSION()','ROYALTY_SETTLEMENT_VERSION()'],
-            'Verify exact selected payload5/6/runtime identity and allocation version2; original-currency '
-            'settlement remains4. Old tree-backed payload3/4 must not be relabelled as round counters. '
-            'Neither the scalar version nor an internal review supplies release qualification.'))
+        if artwork is not None:
+            checks.append(('royalty_allocation_profile','royalty_rewards',list(expected_reads['royalty_allocation_profile']),
+                'Verify reciprocal NFT binding, 3600-second window and original-currency settlement. '
+                'Authenticate the bitmap payload7 and runtime independently. Allocation version2 alone cannot distinguish payload5/6/7.'))
+        else:
+            checks.append(('royalty_allocation_profile','royalty_rewards',
+                ['ROYALTY_ALLOCATION_VERSION()','ROYALTY_SETTLEMENT_VERSION()'],
+                'Verify exact selected payload5/6/runtime identity and allocation version2; original-currency '
+                'settlement remains4. Old tree-backed payload3/4 must not be relabelled as round counters. '
+                'Neither the scalar version nor an internal review supplies release qualification.'))
         checks.append(('royalty_balance_read_policy','protocol_policy',
             ['royaltyBalanceGas()','gasPolicy()','gasFingerprint()'],
             'Read the separate activation-only ERC20 balance-call allowance in raw gas units (10000..1000000). '
@@ -436,6 +465,7 @@ def _seal_boundary_review(construction,assigned,*,royalty_balance_supported=Fals
         'inert_data_scope':'Immutable accepted-code parts are byte-length/hash commitments here; exact bytes remain in the separately authenticated construction plan.',
         'checks':[{'id':key,'target_role':role,'assigned_target':assigned.get(role),
             'required_reads':reads,'requirement':requirement,'expected_binding':bindings.get(key),
+            **({'expected_reads':expected_reads[key]} if key in expected_reads else {}),
             **({'required_read_inputs':{'assets(uint256)':{'index':{'type':'uint256',
                 'format':'canonical unsigned decimal string','range':'0 <= index < observed assetCount()',
                 'first_index':'0','source':'Enumerate the observed current ledger; no count is assumed.'}}}}

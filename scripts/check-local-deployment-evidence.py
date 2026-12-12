@@ -6,7 +6,8 @@ ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT)not in sys.path:sys.path.insert(0,str(ROOT))
 from zzz_ops.abi import keccak256
 from zzz_ops.deployment_plan import (TOP,INTERNAL,MODULES,TYPES,BUILD,BUILD_PINS,ZERO,LEGACY_BUILD_PROFILE,
- COMPACT_BUILD_PROFILE,preparation_profile,trusted_build,validate)
+ COMPACT_BUILD_PROFILE,FIXED_ARTWORK_BUILD_PROFILE,FIXED_ARTWORK_ORDER_HASH,
+ FIXED_ARTWORK_CANONICAL_SCHEMA,preparation_profile,trusted_build,validate)
 LIMIT=128*1024*1024
 LEGACY_RUNNER='ba804ab363243762e48b478a698df538b23185d4b73351ffcb9270a0928b3eb2'
 COMPACT_SCHEMA_NAME='ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11'
@@ -56,6 +57,45 @@ def check_submission(request,actual,target):
     require(type(request['data'])is str and re.fullmatch(r'0x(?:[0-9a-fA-F]{2})*',request['data'])is not None and request['data'].lower()==actual['input'].lower(),'Exact submission calldata differs')
     for field in ('value','gas','nonce','gasPrice'):require(quantity(request[field])==quantity(actual[field]),'Exact submission '+field+' differs')
     require(quantity(actual.get('type','0x0'))==0,'Unexpected submission transaction type')
+
+def check_fixed_preflight(segment,submitted,row,factories):
+    """Bind the unpadded estimate and both exact calls to one subsequent local send."""
+    preflights=[r for r in segment if r['request']['method']=='eth_estimateGas' or
+                (r['request']['method']=='eth_call' and 'from' in r['request']['params'][0])]
+    require([r['request']['method'] for r in preflights]==['eth_call','eth_estimateGas','eth_call'],
+            'Missing or repeated V12 preflight')
+    full,estimate,padded=preflights
+    expected={k:v for k,v in submitted.items() if k not in ('nonce','gasPrice')}
+    original=dict(expected,gas=hex(32_000_000))
+    require(full['request']['params']==[original,'latest'] and estimate['request']['params']==[original]
+            and padded['request']['params']==[expected,'latest'],'V12 preflight request differs from submitted operation')
+    require(type(row['estimated_gas']) is int and quantity(estimate['response']['result'])==row['estimated_gas']
+            and row['estimated_gas']>=21000 and row['padding_bps']==12500
+            and full['response']['result']==padded['response']['result']==row['simulation_return'],
+            'V12 preflight result or estimate differs')
+    accounts=(submitted['from'],*factories)
+    before=row['nonce_before']
+    require(set(before)==set(accounts) and before[submitted['from']]==submitted['nonce'],
+            'Wrong V12 preflight nonce inventory')
+    for value in before.values():quantity(value)
+    start=segment.index(full)
+    require(start>=len(accounts) and segment[start:start+3]==preflights and start+3+len(accounts)<len(segment),
+            'Noncontiguous or incomplete V12 preflight')
+    for offset in (start-len(accounts),start+3):
+        for i,account in enumerate(accounts):
+            proof=segment[offset+i]
+            require(proof['request']['method']=='eth_getTransactionCount' and
+                    proof['request']['params']==[account,'latest'] and proof['response']['result']==before[account],
+                    'Missing or changed V12 preflight nonce')
+    gas=segment[start+3+len(accounts)]
+    require(gas['request']['method']=='eth_gasPrice' and gas['request']['params']==[]
+            and gas['response']['result']==submitted['gasPrice'],'Wrong V12 gas price')
+
+def check_fixed_trace(wire,txhash,trace,receipt,simulation):
+    actual=[r['response']['result'] for r in wire if r['request']['method']=='debug_traceTransaction'
+            and r['request']['params']==[txhash,{'tracer':'callTracer'}]]
+    require(actual==[trace] and trace['type']=='CREATE' and trace['to'].lower()==receipt['contractAddress'].lower()
+            and trace['output'].lower()==simulation.lower(),'V12 trace or simulated runtime mismatch')
 
 def check_carrier_runtime(role,ledger,actual,claimed):
     require(role in ('royalty_data_part0','royalty_data_part1'),'Unknown inert carrier role')
@@ -121,7 +161,27 @@ def expected_bindings(a,inputs,ledger,*,build_profile=LEGACY_BUILD_PROFILE):
     add('activation_assets_factory','assetsOf(address)',a['activation_assets'],(a['pools'],))
     for role in ('protocol_policy','migration_budget','metadata_renderer','portfolio_policy','rebalance_confirmation','balancing_router','oracle','liquidity','pools','strategy','vault','rewards','fees','membership','migration','compounder','buyback','nft','nft_canonical','vault_canonical','fees_canonical','canonical','lp_converter','seadrop_mint','activation_assets','activation_entry','lp_position_executor','contribution_pricing','claim_router','rewards_canonical','custody_validation'):add(role,'access()',a['access'])
     for signature in ('isSealed()','paused()','preparationActive()','lpExitStarted()','canonicalState()'):add('access',signature,0)
-    for role,signature in (('nft','mintedCount()'),('nft','randomnessConfigured()'),('seadrop_mint','configured()'),('lp_converter','enabled()'),('activation_assets','zzz()'),('migration','currentZZZ()'),('rebalance_confirmation','maxObservationGap()')):add(role,signature,0)
+    for role,signature in (('nft','mintedCount()'),('seadrop_mint','configured()'),('lp_converter','enabled()'),('activation_assets','zzz()'),('migration','currentZZZ()'),('rebalance_confirmation','maxObservationGap()')):add(role,signature,0)
+    fixed=build_profile==FIXED_ARTWORK_BUILD_PROFILE
+    if fixed:
+        add('canonical','SCHEMA()','0x'+keccak256(FIXED_ARTWORK_CANONICAL_SCHEMA.encode()).hex())
+        add('protocol_policy','PROTOCOL_POLICY_VERSION()',2)
+        add('nft','MINT_ARTWORK_PROFILE()',3)
+        add('nft','MAX_SUPPLY()',1000)
+        add('nft','artworkOrderHash()',FIXED_ARTWORK_ORDER_HASH)
+        add('nft','artworkBaseURI()','0x'+encoded(('string',),(inputs['base_uri'],)).hex())
+        # Independently decoded first and last catalogue words 0x0821 and 0x0008.
+        for ordinal,traits in (('1',(1,1,0,1)),('1000',(0,0,1,0))):
+            add('nft','artworkAtOrdinal(uint256)','0x'+encoded(('uint8',)*4,traits).hex(),(ordinal,))
+        add('royalty_rewards','mintEnd()',0)
+        add('seadrop_mint','totalMinted()',0)
+        add('seadrop_mint','MINT_INTEGRATION_VERSION()',1)
+        digest=keccak256(encoded(('address','uint128','address','address','uint64'),
+                                  (a['protocol_policy'],5*10**16,inputs['mint_recipient'],ZERO,1)))
+        for getter in ('mintFingerprint()','saleFingerprint()'):
+            add('protocol_policy',getter,'0x'+digest.hex())
+    else:
+        add('nft','randomnessConfigured()',0)
     add('vault','canonicalChainId()',4663);add('rewards','assetCount()',1);add('rewards','isAsset(address)',0,(inputs['zzz'],))
     compact=build_profile==COMPACT_BUILD_PROFILE
     if compact:add('canonical','SCHEMA()','0x'+keccak256(COMPACT_SCHEMA_NAME.encode('ascii')).hex())
@@ -129,7 +189,7 @@ def expected_bindings(a,inputs,ledger,*,build_profile=LEGACY_BUILD_PROFILE):
     add('access','keepers(address)',1,(inputs['keeper'],));add('access','guardians(address)',1,(inputs['guardian'],))
     sale='0x'+encoded(('uint256','address','address','uint256'),(5*10**16,inputs['mint_recipient'],ZERO,1)).hex()
     result[('protocol_policy','salePolicy()',())]=(sale,True)
-    require(len(result)==(113 if compact else 112),'Wrong closed binding observation inventory')
+    require(len(result)==(124 if fixed else 113 if compact else 112),'Wrong closed binding observation inventory')
     return result
 
 def check_bindings(bindings,wire,all_addresses,inputs,ledger,*,build_profile=LEGACY_BUILD_PROFILE):
@@ -147,9 +207,15 @@ def check_bindings(bindings,wire,all_addresses,inputs,ledger,*,build_profile=LEG
         else:require(row.get('expected')==wanted,'Missing or wrong independently derived binding observation expectation')
         signature=row['signature'];types=tuple(signature.split('(',1)[1][:-1].split(','))if not signature.endswith('()')else()
         request_data=call(signature,types,arguments)
-        returns=[x['response'].get('result')for x in wire if x['request']['method']=='eth_call'and x['request']['params'][0].get('to','').lower()==all_addresses[row['role']]and x['request']['params'][0].get('data')==request_data]
-        require(returns==[wanted] if key==('canonical','SCHEMA()',()) else wanted in returns,
-            'Binding observation not present in actual wire')
+        if build_profile==FIXED_ARTWORK_BUILD_PROFILE:
+            params=[{'to':all_addresses[row['role']],'data':request_data},'latest']
+            returns=[x['response']['result'] for x in wire if x['request']['method']=='eth_call'
+                     and x['request']['params']==params]
+            require(returns==[wanted],'V12 final getter wire differs')
+        else:
+            returns=[x['response'].get('result')for x in wire if x['request']['method']=='eth_call'and x['request']['params'][0].get('to','').lower()==all_addresses[row['role']]and x['request']['params'][0].get('data')==request_data]
+            require(returns==[wanted] if key==('canonical','SCHEMA()',()) else wanted in returns,
+                'Binding observation not present in actual wire')
     require(seen==set(expected),'Incomplete binding observation coverage')
 
 def reconcile(evidence,build=None):
@@ -165,6 +231,11 @@ def reconcile(evidence,build=None):
     require(all(x['expected_pid']==process['pid']and x['observed_listener_pids']==[process['pid']]and x['port']==process['port']for x in owners),'Socket ownership proof differs')
     require(obj('SOURCE_UNCHANGED.json')==stage['tool_sources_sha256'],'Source changed during transactions')
     profile=stage.get('accepted_build_profile',LEGACY_BUILD_PROFILE)
+    fixed=profile==FIXED_ARTWORK_BUILD_PROFILE
+    if fixed:
+        require(not legacy and process['public_rpc'] is False and cleanup['existing_nodes_contacted'] is False
+                and result['public_transactions']==0 and result['production_operating_configuration_performed'] is False,
+                'Wrong V12 rehearsal scope')
     spec=trusted_build(profile)
     input_profile=preparation_profile(profile)
     require(stage['accepted_build_files_sha256']==spec['files'],'Accepted build pin inventory or values differ from fixed reviewed build')
@@ -180,7 +251,14 @@ def reconcile(evidence,build=None):
     plan=obj('offline-plan.json');commit=plan.pop('manifest_sha256');require(sha(canonical(plan))==commit,'Offline plan commitment mismatch')
     actual_input=obj('actual-address-input.json');addresses=actual_input['planned_addresses'];instances=obj('instances.json');by_role={x['role']:x for x in instances}
     require(validate(actual_input,profile=input_profile)==actual_input and plan['inputs']==actual_input and plan['input_sha256']==sha(canonical(actual_input)),'Input/plan/chain binding mismatch')
-    require(profile!=COMPACT_BUILD_PROFILE or plan['profile']==input_profile,'Compact deployment plan profile mismatch')
+    require(profile not in (COMPACT_BUILD_PROFILE,FIXED_ARTWORK_BUILD_PROFILE) or plan['profile']==input_profile,'Deployment plan profile mismatch')
+    if fixed:
+        require(plan['expected_artwork']==dict(mint_artwork_profile=3,order_hash=FIXED_ARTWORK_ORDER_HASH,
+                ordinals=1000,canonical_schema=12,protocol_policy_version=2,actual_onchain_verified=False)
+                and plan['production_approved'] is False and plan['ready_for_submission'] is False
+                and plan['transaction_submitted'] is False,'Wrong V12 artwork plan or readiness')
+        require(stage['source_sha256']==json.loads(accepted[spec['source_inventory']])[spec['source_key']],
+                'V12 compiler source inventory mismatch')
     require(plan['accepted_build']['files_sha256']==spec['files'],'Plan accepted build identity differs')
     require(plan.get('build_profile',LEGACY_BUILD_PROFILE)==profile and plan['accepted_build'].get('profile',LEGACY_BUILD_PROFILE)==profile,'Missing or mismatched plan build profile')
     require(len(instances)==39 and len(by_role)==39 and len({x['address']for x in instances})==39,'Wrong instance inventory')
@@ -212,12 +290,20 @@ def reconcile(evidence,build=None):
         require(row['label']==label and tx['hash']in sends and receipt==receipt_wire[tx['hash']]and receipt['transactionHash']==tx['hash']and int(receipt['status'],16)==1,'Receipt not actual captured successful transaction')
         require(int(tx['value'],16)==0 and tx['from'].lower()==actual_input['inputs']['governance']and int(tx['nonce'],16)==n-1,'Sender/value/nonce mismatch')
         check_submission(sends[tx['hash']],tx,target)
+        if fixed:
+            require(mutations[n][1]['response']['result']==tx['hash'],'Out-of-order V12 submission')
+            transactions=[r['response']['result'] for r in wire if r['request']['method']=='eth_getTransactionByHash'
+                          and r['request']['params']==[tx['hash']]]
+            require(transactions==[tx],'V12 included transaction differs from captured wire')
+            factories=() if n==1 else (all_addresses['royalty_factory'],all_addresses['activation_assets_factory'])
+            check_fixed_preflight(wire[mutations[n-1][0]+1:mutations[n][0]],sends[tx['hash']],row,factories)
         require(row['padded_gas']==(row['estimated_gas']*12500+9999)//10000==int(tx['gas'],16)<=32000000 and int(receipt['gasUsed'],16)<=row['padded_gas'],'Gas/padding mismatch')
         require(row['simulation_nonce_unchanged']is True,'Missing no-state-change simulation proof')
         if target is not None:require(tx['to'].lower()==target and tx['input']==payload and row['simulation_return']=='0x','Binding graph or output mismatch')
         else:
             role=label[7:];require(receipt['contractAddress'].lower()==addresses[role]and tx['input']==rows[role]['full_initcode_hex'],'Constructor address/input differs from offline planner')
             trace,digest=e.zipped_json(prefix+f'{n:02d}-'+label.replace(':','-')+'-trace.json.gz')
+            if fixed:check_fixed_trace(wire,tx['hash'],trace,receipt,row['simulation_return'])
             def walk(frame):
                 require(not frame.get('error'),'CREATE trace reverted')
                 if frame['type']=='CREATE':
@@ -246,9 +332,13 @@ def reconcile(evidence,build=None):
         require('0x'+runtime.hex()in codes,'Actual runtime not observed with getCode')
         if name=='ZZZRoyaltyCodeData':check_carrier_runtime(role,ledger,'0x'+runtime.hex(),row['returned_runtime_hex'])
     bindings=obj('bindings.json')
-    check_bindings(bindings,wire,all_addresses,actual_input['inputs'],ledger,build_profile=profile)
+    final_reads=wire[mutations[-1][0]+1:] if fixed else wire
+    check_bindings(bindings,final_reads,all_addresses,actual_input['inputs'],ledger,build_profile=profile)
     require(sum(int(x['receipt']['gasUsed'],16)for x in txs)==result['total_actual_gas']and max(x['padded_gas']for x in txs)==result['worst_padded_gas'],'Gas totals differ')
-    return {'status':'offline_reconciliation_passed','build_profile':profile,'receipts':44,'top_level_constructors':25,'bindings':19,'instances':39,'binding_observations':len(bindings),'wire_requests':len(wire),'total_actual_gas':result['total_actual_gas'],'worst_padded_gas':result['worst_padded_gas'],'legacy_mutable_transaction_request_capture':legacy,'preflight_request_fields_verified_from_original_wire':False,'preflight_request_scope':'Legacy transaction dictionaries were aliased: original full-cap/estimate/padded preflight gas/nonce/gasPrice fields are source-demonstrated, not exact original wire evidence.'if legacy else 'Immutable request snapshots are available; exact preflight stage fields are not evaluated by this checker.','submission_receipt_trace_getters_verified':True,'node_started':False,'rpc_calls':0,'compiler_runs':0,'tests_rerun':0}
+    scope=('V12 full-cap call, estimate and padded call match each ordered zero-value submission before nonce and gas price.' if fixed else
+           'Legacy transaction dictionaries were aliased: original full-cap/estimate/padded preflight gas/nonce/gasPrice fields are source-demonstrated, not exact original wire evidence.' if legacy else
+           'Immutable request snapshots are available; exact preflight stage fields are not evaluated by this checker.')
+    return {'status':'offline_reconciliation_passed','build_profile':profile,'receipts':44,'top_level_constructors':25,'bindings':19,'instances':39,'binding_observations':len(bindings),'wire_requests':len(wire),'total_actual_gas':result['total_actual_gas'],'worst_padded_gas':result['worst_padded_gas'],'legacy_mutable_transaction_request_capture':legacy,'preflight_request_fields_verified_from_original_wire':fixed,'preflight_request_scope':scope,'submission_receipt_trace_getters_verified':True,'node_started':False,'rpc_calls':0,'compiler_runs':0,'tests_rerun':0}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--evidence',required=True,type=Path);p.add_argument('--build',type=Path);p.add_argument('--output',type=Path);args=p.parse_args();result=reconcile(args.evidence,args.build);raw=json.dumps(result,indent=2)+'\n'
     if args.output:

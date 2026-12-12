@@ -1,0 +1,136 @@
+{
+  "allowlist_count": 500,
+  "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+  "bootstrap_sha256": "026b8fa35a90192e6c8b209e5ba2462502dd40ac843a1d34a724c4df4d5843c2",
+  "fixture_sha256": "880683bb62d532224eca37d2b9667a6b87a3707dadfe7b27c26bde4eda2de485",
+  "graph_sha256": "6f8490f3a40d697c578f931ae56828e0f4a6b73d42566ff282eb52af80372d5b",
+  "local_configuration": [
+    {
+      "limit": 70640,
+      "step": "setMintPaused",
+      "used": 56512
+    },
+    {
+      "limit": 337628,
+      "step": "configure",
+      "used": 270102
+    },
+    {
+      "limit": 121694,
+      "step": "updatePublicDrop",
+      "used": 97355
+    },
+    {
+      "limit": 123304,
+      "step": "updateAllowList",
+      "used": 98643
+    },
+    {
+      "limit": 91248,
+      "step": "updateDropURI",
+      "used": 72998
+    },
+    {
+      "limit": 135185,
+      "step": "updateCreatorPayoutAddress",
+      "used": 108148
+    },
+    {
+      "limit": 172787,
+      "step": "updateAllowedFeeRecipient",
+      "used": 138229
+    },
+    {
+      "limit": 174069,
+      "step": "updatePayer",
+      "used": 139255
+    },
+    {
+      "limit": 152694,
+      "step": "updatePayer",
+      "used": 122155
+    },
+    {
+      "limit": 76622,
+      "step": "setMintEnd",
+      "used": 58497
+    },
+    {
+      "limit": 37652,
+      "step": "setPaused",
+      "used": 30121
+    }
+  ],
+  "observations": [
+    {
+      "anchor": {
+        "hash": "0x1aabc014c4e215e4ce2a4af0a2dbd6a2d59cada0bc78e9d5291f29275e7f00a8",
+        "number": 53,
+        "timestamp": 1797114227
+      },
+      "build": "fixed-artwork-20261212",
+      "expectation_sha256": "5334686923578aa9c9a632c9e27cc977ec5e276ee3be89f0001cfe0eff182115",
+      "final_head": {
+        "hash": "0x0baf1eca41b3167af1a4c151d804f58382389a6d1e14d3111d9f3c39a742e72c",
+        "number": 55,
+        "timestamp": 1797114227
+      },
+      "full_inventory_verified": false,
+      "getter_count": 79,
+      "interim_without_deadline": true,
+      "manifest_review_hash": "0x0a749aeeaa68e82436c4422c0ae469b2f892cf21c29a7ace97241abbee248be0",
+      "mint_end_set": false,
+      "mint_paused": true,
+      "opensea_accepted": false,
+      "plan_sha256": "f4b096ab10cf3a03bd5821147de80c2ab16589278b3a798c2fd78d4dd17753cd",
+      "prelaunch_snapshot_matched": true,
+      "production_approved": false,
+      "protocol_paused": false,
+      "ready_for_submission": false,
+      "runtime_count": 9,
+      "schema": 1,
+      "scope": "unsealed_v12_configured_sale_only",
+      "sealing_authorized": false
+    },
+    {
+      "anchor": {
+        "hash": "0xff9bf52833e971eafe8c2783667bcbbe5c459496dac5a7a743ce94332252e85d",
+        "number": 54,
+        "timestamp": 1797114227
+      },
+      "build": "fixed-artwork-20261212",
+      "expectation_sha256": "3962fb9ba87ee05a59a4c2b9086b52a054ce2ef49342c8e3d9cd7a5692869d10",
+      "final_head": {
+        "hash": "0x0baf1eca41b3167af1a4c151d804f58382389a6d1e14d3111d9f3c39a742e72c",
+        "number": 55,
+        "timestamp": 1797114227
+      },
+      "full_inventory_verified": false,
+      "getter_count": 79,
+      "interim_without_deadline": false,
+      "manifest_review_hash": "0x0a749aeeaa68e82436c4422c0ae469b2f892cf21c29a7ace97241abbee248be0",
+      "mint_end_set": true,
+      "mint_paused": true,
+      "opensea_accepted": false,
+      "plan_sha256": "c362a7e3898ba002937d10cae2b70437897ad0d4ac2eba27cb2e67b9bb36aac4",
+      "prelaunch_snapshot_matched": true,
+      "production_approved": false,
+      "protocol_paused": false,
+      "ready_for_submission": false,
+      "runtime_count": 9,
+      "schema": 1,
+      "scope": "unsealed_v12_configured_sale_only",
+      "sealing_authorized": false
+    }
+  ],
+  "payers": 2,
+  "production_approved": false,
+  "profile": "fixed-artwork-20261212",
+  "public_base": 480,
+  "public_transactions": 0,
+  "reader_sha256": "2159e34106a467dc006086bf59d5184884ffced6492cc346dc5d7e620a668a69",
+  "schema": 1,
+  "scope": "PID-owned Anvil. Real unsealed sale getters and archived SeaDrop bytecode. Synthetic inputs, no platform checkout.",
+  "sealing_calls": 0,
+  "synthetic_team": 20
+}

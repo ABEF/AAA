@@ -1,13 +1,17 @@
 # Offline deployment preparation
 
-The [current F6 construction rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/f6-construction-20261120/REVIEW.md)
+The selected **fixed-artwork V12** local rehearsal reconciled 44 receipts,
+39 instances and 124 binding/state checks on isolated Anvil. The construction-only graph stayed
+unsealed. [Rehearsal and evidence checks](#isolated-local-construction-rehearsal).
+
+The [historical F6 construction rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/f6-construction-20261120/REVIEW.md)
 verifies all25CREATE/19binding transactions,39instances,112binding/state assertions
 and172additional defaults with real normal Access/Registry. Its separate unsealed
 control fixture verifies35permission calls. Full target release arguments, real
 dependencies, fees and seal/public-opening approval remain unqualified.
 
-Use [prepare-deployment.py](../scripts/prepare-deployment.py) to review the **fresh schema17 / mint2 /
-canonicalV10 / execution-price1 / LP-routing3** construction graph. It reads the
+Use [prepare-deployment.py](../scripts/prepare-deployment.py) to review the **fresh schema17 / mint3 /
+canonical V12 / execution-price1 / LP-routing3** construction graph. It reads the
 accepted normal compiler objects and local source files; it does not compile,
 contact an RPC, read a key, sign, deploy, configure a contract or seal anything.
 Historical deployments, browser signing and running configurations are unchanged.
@@ -16,8 +20,8 @@ canonical import, a historical profile upgrade or a deployment resume.
 
 This is a construction and size review, not production approval. The separate
 [release bundle](FROZEN_REVIEW_BUNDLE.md) packages audit inputs; the separate
-[production preflight](PRODUCTION_PREFLIGHT.md) observes a real deployed graph.
-Neither is replaced by this tool.
+[production preflight](PRODUCTION_PREFLIGHT.md) describes the narrower V12 mint
+readback and the outstanding full-graph admission work.
 Use a complete checkout with the exact dependency sources installed, as described
 in [Development](DEVELOPMENT.md). Missing or changed local source/artifact bytes
 are refused; the planner does not install packages or fetch replacement evidence.
@@ -29,8 +33,9 @@ are refused; the planner does not install packages or fetch replacement evidence
 The selected fresh source family is **`fixed-artwork-20261212`** with
 `schema17/mint3/V12/execution1/LP3`. It applies a reviewed source overlay
 to the pinned V10 base. V12 identifies the fixed-artwork canonical records.
-The earlier compact handoff remains deferred. Build the isolated capsule
-into a new directory and use only the matching planner profile.
+Use the explicit build and capsule flags throughout. Omitting them selects
+the mint2 default. Assemble the capsule into a new directory. The middle
+command is optional for independent build reproduction only.
 
 ```text
 python scripts/prepare-fixed-artwork-source.py --output /review/NEW-fixed-artwork-source
@@ -52,7 +57,7 @@ See the [operator checks](OPERATOR_MANUAL.md#fixed-artwork-at-mint) and
 ### Frozen mint2 preparation profiles
 
 Use **`activation-bitmap-20261202`** with
-`schema17/mint2/V10/execution1/LP3` for the retained launch baseline. The
+`schema17/mint2/V10/execution1/LP3` only for the frozen reference. The
 stock unsigned planner admits all 61 project sources from the [pinned V10
 revision](https://github.com/ABEF/AAA/tree/7b55c8900f657e29416c887f8223673b128081e9),
 39 exact installed dependencies and four build evidence files. Use that
@@ -82,20 +87,22 @@ on-chain `reviewHash`, permission, runtime attestation or release approval.
 After a future contract change, review a new exact closed compiler/source family
 and extend the trusted registry deliberately. Never rewrite existing family pins,
 copy local addresses into production inventories or install evidence-supplied
-hashes as the trust root. The current build retains48normal size gates and the
-original compiler settings. AccessController full initcode is48,580bytes, leaving572bytes below49,152. Size admission does not verify constructors, bindings, target fees or deployment readiness. Earlier [17November source evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/test-seal-deep-review-20261117/REVIEW.md) and construction captures retain their exact original scope; no historical gas is refreshed by selecting a new build.
+hashes as the trust root. V12 passes 49 normal size gates. NFT runtime is
+21,463 bytes and Access full initcode uses 48,562 of 49,152 bytes. The older
+48-gate, 48,580-byte Access result retains its original source scope.
+[Earlier size evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/test-seal-deep-review-20261117/REVIEW.md).
 
 ## Inputs and outputs
 
 Start with the deliberately incomplete
-[input example](../config/deployment-preparation.example.json). Keep private material out of it.
+[V12 input example](../config/deployment-preparation.fixed-artwork.example.json). Keep private material out of it.
 The tool accepts only its explicit schema; no RPC URL, private key, signer or
 broadcast option is supported. Copy the example to a new local review input;
 do not fill production templates with invented values to obtain a pass.
 
 | Input group | Required review |
 | --- | --- |
-| `schema`, `profile`, `chain_id` | Integer `1`, exact `schema17/mint2/V10/execution1/LP3` and decimal string `"4663"`. The canonical home-chain argument uses that chain. A profile label cannot upgrade an old runtime. |
+| `schema`, `profile`, `chain_id` | Integer `1`, exact `schema17/mint3/V12/execution1/LP3` and decimal string `"4663"`. The canonical home-chain argument uses that chain. |
 | `planned_addresses` | Public, unique intended addresses for the 25 externally constructed instances. Each is null or a full `0x` address. These are operator assignments in this component, **not calculated CREATE addresses or observed contracts**. The separate [sequence wrapper](DEPLOYMENT_SEQUENCE.md) can fill conditional top-level predictions from a public direct-EOA sender/explicit nonce. |
 | `inputs` | Governance, keeper, guardian, future mint payee, sequencer, metadata URI, fixed ZZZ, native venue dependencies, SeaDrop/code hash and buyback ceiling. The example names every key. Native venue/ZZZ and reviewed SeaDrop identities must match this fixed source profile when supplied. |
 | `qualification_evidence` | Null or 64 hexadecimal SHA-256 characters, without `0x`, for each named external-review category. A supplied digest remains unverified; the tool does not open it or approve that review. |
@@ -120,7 +127,7 @@ currencies or silently admit a WETH principal route.
 From the repository root, after making a reviewed input copy:
 
 ```powershell
-python scripts/prepare-deployment.py --input path/to/reviewed-input.json --output path/to/new-deployment-plan.json
+python scripts/prepare-deployment.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-input.json --output /review/NEW-constructor-plan.json
 ```
 
 The output directory must already exist and the output file must be new.
@@ -144,10 +151,18 @@ execute a resumable deployment. The separate [offline sequence wrapper](DEPLOYME
 Outputs distinguish exact encoded constructor arguments/full initcode from
 unresolved symbolic getter references. Fixed-width unresolved addresses can
 still have an exact argument **length**; that does not make their **bytes**
-known. Dynamic URI length is measured in UTF-8 bytes with ABI padding. An empty
-URI is constructor-valid but does not establish artwork availability or mint
-readiness. Current renderer syntax permits empty, `ipfs://` or `ar://` URIs;
-content, persistence and availability need their separate review.
+known. Dynamic URI length includes ABI padding.
+
+For V12 use the reviewed `inputs.base_uri` directory, e.g.
+`ipfs://<CID>/art/` or `ar://<transaction-id>/`. The renderer concatenates
+filenames directly, so the final slash matters. Both planners accept up to
+4,096 ASCII bytes, IPFS identifiers matching the Qm or lowercase b forms,
+or 43-character base64url Arweave IDs. Optional subdirectories use only
+letters, digits and `._~-`. Empty, `.` and `..` path components, escapes,
+queries and fragments fail. Verify the actual identifier, files, persistence
+and retrieval separately before committing a nonempty root.
+Only an explicit empty string reserves a one-time bootstrap
+[`NFT.setBaseURI` step](PRESEAL_CONFIGURATION.md) before seal. Null means unknown.
 
 The result always retains `ready_for_submission:false` and
 `production_approved:false`. Do not paste a preview into a wallet or treat a
@@ -177,7 +192,7 @@ are not executed or verified offline.
   helpers are not offered as independent deployment transactions. All runtime
   template hashes remain templates, never observed immutable-specific pins.
 
-Current normal runtime bytes/headroom: Royalty24,562/14, Oracle23,406/1,170,
+Historical F6 runtime bytes/headroom: Royalty24,562/14, Oracle23,406/1,170,
 Rewards23,983/593, Manager24,459/117 and Vault24,544/32. Access full initcode is48,580/49,152. Tight Royalty/Vault/Manager margins remain material; no size limit is relaxed. These figures belong to the exact accepted source; any constructor, dependency or compiler change needs a fresh reviewed build. All13 controlled cold activation/growth calls fit20M with full20%, worst16,460,899 raw/19,753,079 padded, but this is not constructor/provider/fee or release approval. The12M default and all operating safeguards remain unchanged.
 
 ## Binding and setup order
@@ -194,8 +209,8 @@ Its graph contains 25 explicit constructions, 12 internally created contracts an
 | Core and companions | Bind Vault in Access **before constructing VaultCanonical**, whose constructor reads that binding. NFTCanonical and FeesCanonical must refer to the same bound NFT/Fees modules. Bind each of the16 supported module IDs exactly once; never substitute a helper for a module. |
 | Constructor children | Discover NFT royalty ledger/ClaimRouter, Registry assets/Entry, Manager executor, Balancer Math, Oracle Pricing, RewardsCanonical, Migration's CustodyValidation and Converter executor through their actual getters and receipts. Do not deploy duplicates. |
 | Fixed ZZZ | Configure reviewed dual USD policies, then ActivationAssets' fixed ZZZ, Rewards' ZZZ asset and Migration's ZZZ identity with the same immutable Buyback token. Admit execution sources only after the fixed ZZZ is established. Native ETH remains the other principal asset. |
-| Mint2 and rewards | Construct/bind the exact SeaDrop mint helper before sealing or minting. Helper configuration alone does not synchronize upstream SeaDrop: NFT-keyed drop/root/payout/fee-recipient/payer settings must match, unused signed/token-gated paths must be empty, and NFT's official mint end must match the final public stage. Bind the LP reward converter to Rewards before sealing; original-currency royalties do not use it. Recheck all constructor-bound parents and runtime identities. |
-| Operating configuration | Separately review actual pools, bounded swap routes, prices, thresholds, fees, VRF/subscription, mint phases/payers, confirmation settings, host and gas budgets. Constructor success does not supply these settings. |
+| Mint3 and rewards | Bind the SeaDrop mint helper. Match NFT-keyed drop, Merkle root, payout, fee recipient and payers. Require empty signed and token-gated paths and an official mint end matching the final public stage. Bind the LP converter to Rewards before sealing. Royalties retain their original currencies. |
+| Operating configuration | Review actual pools, swap routes, prices, thresholds, fees, fixed order and content, mint phases/payers, confirmation settings, host and gas budgets separately. |
 | Pre-seal review | Reconcile actual creation addresses/code/getters/permissions and all live prerequisites using the production inventory and release approval record. **This tool generates no seal call and does not authorize sealing.** |
 
 RoyaltyFactory and ActivationAssetsFactory expose permissionless `create()`.
@@ -203,6 +218,26 @@ Unrelated callers can advance their creation nonces between transactions.
 Accordingly, the ledger and assets addresses are getter-discovered references,
 not promises based on fresh factory nonces. The two code-data children are
 created atomically inside the factory constructor; that distinction matters.
+
+## Configured V12 sale rehearsal
+
+For a separate offline lab on Windows, use the exact constructor capture
+directory and unchanged pinned Anvil binary from the next section. Use a
+fresh directory with a private parent. The fixture accepts only the recorded
+zero-value setup and matched instance identities. It cannot attach to a
+running service. No sale key, public RPC or actual list is required.
+
+~~~text
+python rehearsal/fixed-artwork-v12/sale.py --anvil /tools/anvil.exe --source-capsule /review/NEW-fixed-artwork-source --evidence /review/ORIGINAL-construction --output /review/NEW-sale-lab
+~~~
+
+This [fixture](../rehearsal/fixed-artwork-v12/sale.py) starts its own node,
+uses disposable accounts and the archived SeaDrop runtime, configures a
+synthetic Merkle sale and compares the observer at two confirmed anchors.
+Review `SALE.json` and `node/cleanup.json`. Keep the underlying capture private.
+A mismatched input digest, pending receipt, simulation or getter refusal
+invalidates that run. Preserve it and inspect the cause. Never resume against
+another node. [Recorded scope](../reports/CURRENT_REVIEW.md#v12-launch-and-recovery).
 
 ## Isolated local construction rehearsal
 
@@ -222,10 +257,21 @@ children are part of their parent creation transaction, not extra deployments
 or extra gas to add again. The intended run has 25 creation transactions and
 19 binding transactions,44 in total, all with zero native value.
 
-### Current F6 evidence and supplementary checks
+The [offline checker](../scripts/check-local-deployment-evidence.py) accepts
+the retained V12 evidence directory directly. It reconciles the full-cap call,
+estimate and padded call with each submission, CREATE traces, receipt gas and
+124 distinct checks after the final binding, including the fixed order, first
+and last ordinals, Policy2 and V12 canonical schema. It starts no node.
+Use the retained capture before considering a new local run.
+
+```powershell
+python scripts/check-local-deployment-evidence.py --evidence /review/v12-rehearsal --output /review/NEW-v12-reconciliation.json
+```
+
+### Historical F6 evidence and supplementary checks
 
 The [20November F6 record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/f6-construction-20261120/REVIEW.md) runs the
-maintained graph unchanged against current normal objects, with no compiler run.
+maintained graph against the original F6 objects, with no compiler run.
 The worst padded NFT creation is14,214,479/32M;44transactions use144,113,280 raw
 gas in total. These are controlled local measurements, not target ETH/USD fees.
 
@@ -267,7 +313,7 @@ without code-size exemptions. External periphery dependencies are explicit
 constructor doubles; the archived exact SeaDrop runtime is seeded locally.
 Those are not public deployments or approved live dependencies. Registry's
 native runtime pins and market configuration are not qualified by these doubles.
-No live pool, price, VRF, mint phase, activation, LP, royalty or sealing campaign
+No live pool, price, mint phase, activation, LP, royalty or sealing campaign
 is performed by this rehearsal.
 
 Each transaction records estimated gas, a full 25% padded local limit, exact
@@ -292,12 +338,11 @@ it does not silently skip that check on another operating system. Example from
 the repository root, with your reviewed binary and a new evidence directory:
 
 ```powershell
-python scripts/rehearse-local-deployment.py --build-profile activation-final-six-20261118 --anvil "C:/reviewed-tools/anvil.exe" --output "C:/local-reviews/new-construction-run"
+python scripts/rehearse-local-deployment.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --anvil "C:/reviewed-tools/anvil.exe" --output /review/NEW-v12-rehearsal
 ```
 
-This example selects the new current build for a separately authorized fresh
-rehearsal; it is not a command that ran in the historical captures below.
-The current controlled F6 full graph is verified in the linked20November record; older construction captures retain their original runtime scope, with no target-release approval implied.
+The example selects V12 for a separately authorized fresh rehearsal.
+The F6 and earlier captures below retain their original source scopes.
 There is no RPC, key, existing-state, public-deployment or sealing option. The
 controlled role addresses, metadata URI and buyback ceiling are test inputs,
 not production choices. Output includes the process/genesis identity, dependencies,
@@ -325,7 +370,7 @@ The current recorder fixes this with immutable request/response snapshots; a
 new focused regression verifies the fix without repeating the 44 transactions.
 Original captures retain their source and limitation, not a corrected label.
 
-To inspect the published capture without starting a node:
+To inspect the historical capture without starting a node, use its original archive.
 
 ```powershell
 python scripts/check-local-deployment-evidence.py --evidence reports/local-deployment-rehearsal-20261115/evidence.zip --output path/to/new-offline-result.json
@@ -390,12 +435,11 @@ hashes, proxy controls, venue wiring, market depth or usable execution. Optional
 price-reader deployment and admission remain separate, qualified decisions;
 they are not silently added to the principal deployment graph.
 
-Access sealing checks policy/module presence, distinct modules, canonical
-parents, contribution/exit token identity, mint recipient and home-chain VRF
-configuration, plus a nonempty artwork base before permanently sealing it.
-That root check is structural, not a remote content/hosting check. Sealing does
-**not** qualify SeaDrop onboarding, subscription funding, independent sources,
-routes, artwork availability, deployment gas or service operation.
+V12 Access sealing checks Policy2, distinct modules, canonical parents,
+matching nonzero contribution/exit ZZZ, mint recipient, nonempty artwork base,
+mint profile 3 and a nonzero order hash. Verify the exact reviewed hash and
+directory independently. A seal permanently removes bootstrap authority and
+does not qualify OpenSea, live content, markets, deployment fees or services.
 Use the [operator manual](OPERATOR_MANUAL.md#offline-deployment-preparation),
 [address inventory](DEPLOYMENT_ADDRESSES.md),
 [OpenSea procedure](OPENSEA_MINT.md) and
@@ -412,5 +456,4 @@ The separate [unsigned pre-seal configuration planner](PRESEAL_CONFIGURATION.md)
 validates/orders the twelve configuration families using the trusted current
 ABI, while leaving unknown inputs blocked and live-state/authority/readiness
 unverified. It includes human-price orientation and fixed NFT-forwarded
-SeaDrop setup. Constructor/sequence tools and old evidence stay unchanged;
-no configuration is installed, no seal call prepared and no release approved.
+SeaDrop setup. No configuration is installed, seal call prepared or release approved.

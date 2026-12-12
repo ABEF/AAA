@@ -194,6 +194,10 @@ class Rehearsal:
         return values
     def run(self):
         self.inputs={'governance':SENDER,'keeper':KEEPER,'guardian':GUARDIAN,'mint_recipient':PAYEE,'sequencer':P.ZERO,**P.NATIVE,'seadrop':P.SEADROP,'seadrop_codehash':P.SEADROP_HASH,'base_uri':'ipfs://controlled-constructor-rehearsal/','buyback_maximum_trade_usd':str(100*10**18)}
+        if self.artifacts.profile==P.FIXED_ARTWORK_BUILD_PROFILE:
+            # Syntactically valid synthetic directory, never a hosting claim.
+            self.inputs['base_uri']='ar://'+'A'*43+'/fixture/'
+            P.validate_artwork_directory(self.inputs['base_uri'])
         for role,name,refs in P.TOP:
             obj=self.artifacts.contract(name)[1];encoded=P.encode_constructor(P.TYPES[name],self.arguments(refs));payload='0x'+obj['evm']['bytecode']['object']+encoded.hex()
             self.addresses[role]=self.transaction('create:'+role,payload)
@@ -212,7 +216,11 @@ class Rehearsal:
         for role,(parent,getter)in getters.items():children[role]=self.getter(a[parent],getter)
         for i in range(2):children['royalty_data_part'+str(i)]=self.getter(children['royalty_factory'],'part'+str(i)+'()')
         all_addresses={**a,**children};require(len(set(all_addresses.values()))==39,'Discovered instances not39 distinct addresses')
-        plan=P.template(profile=P.preparation_profile(self.artifacts.profile));plan['planned_addresses']=dict(a);plan['inputs']=dict(self.inputs);review=P.prepare(plan,build_profile=self.artifacts.profile);save(self.output/'actual-address-input.json',plan);save(self.output/'offline-plan.json',review)
+        plan=P.template(profile=P.preparation_profile(self.artifacts.profile))
+        plan['planned_addresses']=dict(a);plan['inputs']=dict(self.inputs)
+        capsule=self.artifacts.source_root if self.artifacts.profile==P.FIXED_ARTWORK_BUILD_PROFILE else None
+        review=P.prepare(plan,build_profile=self.artifacts.profile,source_capsule=capsule)
+        save(self.output/'actual-address-input.json',plan);save(self.output/'offline-plan.json',review)
         rows={row['role']:row for row in review['instances']};instances=[]
         require(set(self.creates)==set(all_addresses.values()),'Exactly39 actual CREATE trace instances required')
         for role,target in all_addresses.items():
@@ -253,7 +261,25 @@ class Rehearsal:
         check('activation_assets_factory','assetsOf(address)',a['activation_assets'],('address',),(a['pools'],))
         for role in ('protocol_policy','migration_budget','metadata_renderer','portfolio_policy','rebalance_confirmation','balancing_router','oracle','liquidity','pools','strategy','vault','rewards','fees','membership','migration','compounder','buyback','nft','nft_canonical','vault_canonical','fees_canonical','canonical','lp_converter','seadrop_mint','activation_assets','activation_entry','lp_position_executor','contribution_pricing','claim_router','rewards_canonical','custody_validation'):check(role,'access()',a['access'])
         for sig in ('isSealed()','paused()','preparationActive()','lpExitStarted()','canonicalState()'):check('access',sig,0)
-        for role,sig in (('nft','mintedCount()'),('nft','randomnessConfigured()'),('seadrop_mint','configured()'),('lp_converter','enabled()'),('activation_assets','zzz()'),('migration','currentZZZ()'),('rebalance_confirmation','maxObservationGap()')):check(role,sig,0)
+        for role,sig in (('nft','mintedCount()'),('seadrop_mint','configured()'),('lp_converter','enabled()'),('activation_assets','zzz()'),('migration','currentZZZ()'),('rebalance_confirmation','maxObservationGap()')):check(role,sig,0)
+        if self.artifacts.profile==P.FIXED_ARTWORK_BUILD_PROFILE:
+            check('canonical','SCHEMA()','0x'+keccak256(P.FIXED_ARTWORK_CANONICAL_SCHEMA.encode()).hex())
+            check('protocol_policy','PROTOCOL_POLICY_VERSION()',2)
+            check('nft','MINT_ARTWORK_PROFILE()',3)
+            check('nft','MAX_SUPPLY()',1000)
+            check('nft','artworkOrderHash()',P.FIXED_ARTWORK_ORDER_HASH)
+            check('nft','artworkBaseURI()','0x'+P.encode_constructor(('string',),(self.inputs['base_uri'],)).hex())
+            source=self.artifacts.input['sources']['src/libraries/ZZZFixedArtwork.sol']['content']
+            order=bytes.fromhex(re.search(r'ORDER = hex"([a-f0-9]{4000})";',source)[1])
+            for ordinal in (1,1000):
+                entry=int.from_bytes(order[2*ordinal-2:2*ordinal],'big')
+                traits=(entry>>11,(entry>>5)&63,(entry>>3)&3,entry&7)
+                check('nft','artworkAtOrdinal(uint256)','0x'+''.join(f'{x:064x}' for x in traits),('uint256',),(str(ordinal),))
+            check('royalty_rewards','mintEnd()',0)
+            check('seadrop_mint','totalMinted()',0)
+            check('seadrop_mint','MINT_INTEGRATION_VERSION()',1)
+        else:
+            check('nft','randomnessConfigured()',0)
         check('vault','canonicalChainId()',CHAIN);check('rewards','assetCount()',1);check('rewards','isAsset(address)',0,('address',),(P.NATIVE['zzz'],))
         if self.artifacts.profile==P.COMPACT_BUILD_PROFILE:
             check('canonical','SCHEMA()',int.from_bytes(keccak256(b'ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11'),'big'))
@@ -262,16 +288,23 @@ class Rehearsal:
         sale=self.call(a['protocol_policy'],'salePolicy()');words=[sale[2+i*64:2+(i+1)*64]for i in range(4)]
         require(len(sale)==258 and int(words[0],16)==5*10**16 and '0x'+words[1][-40:]==PAYEE and int(words[2],16)==0 and int(words[3],16)==1,'Constructor sale policy differs')
         results.append({'role':'protocol_policy','signature':'salePolicy()','actual':sale,'constructor_mint_recipient_verified':PAYEE})
+        if self.artifacts.profile==P.FIXED_ARTWORK_BUILD_PROFILE:
+            fingerprint='0x'+keccak256(bytes.fromhex(a['protocol_policy'][2:].rjust(64,'0')+sale[2:])).hex()
+            check('protocol_policy','saleFingerprint()',fingerprint)
+            check('protocol_policy','mintFingerprint()',fingerprint)
         return results
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--anvil',required=True,type=Path);parser.add_argument('--output',required=True,type=Path)
-    parser.add_argument('--build-profile',default=P.DEFAULT_BUILD_PROFILE,help='Exact trusted build identifier; never reuses historical objects implicitly.');args=parser.parse_args(argv)
-    if args.build_profile==P.FIXED_ARTWORK_BUILD_PROFILE:
-        P.fail('fixed_artwork_requires_matching_local_rehearsal')
+    parser.add_argument('--build-profile',default=P.DEFAULT_BUILD_PROFILE,help='Exact trusted build identifier; never reuses historical objects implicitly.')
+    parser.add_argument('--source-capsule',type=Path,help='Required only for the fixed-artwork build.')
+    args=parser.parse_args(argv)
     P.trusted_build(args.build_profile)
+    if (args.build_profile==P.FIXED_ARTWORK_BUILD_PROFILE)!=(args.source_capsule is not None):
+        P.fail('fixed_artwork_source_capsule_mismatch')
     require(not os.path.lexists(args.output),'Exclusive new evidence folder required');output=args.output.resolve();require(not output.exists(),'Exclusive new evidence folder required')
-    artifacts=P.Artifacts(build_profile=args.build_profile);initial,dependencies=genesis();pins={name:sha((ROOT/name).read_bytes())for name in ('scripts/rehearse-local-deployment.py','zzz_ops/deployment_plan.py','zzz_ops/abi.py')}
+    artifacts=P.Artifacts(build_profile=args.build_profile,source_capsule=args.source_capsule)
+    initial,dependencies=genesis();pins={name:sha((ROOT/name).read_bytes())for name in ('scripts/rehearse-local-deployment.py','zzz_ops/deployment_plan.py','zzz_ops/abi.py')}
     # Refused sources/dependencies must not consume an otherwise new run path.
     output.mkdir(parents=True);save(output/'dependencies.json',dependencies);save(output/'source-stage.json',{'tool_sources_sha256':pins,'request_capture':'immutable_serialized_request_and_response_snapshot','accepted_build_profile':artifacts.profile,'accepted_build_files_sha256':artifacts.file_pins,'source_sha256':artifacts.source_pins})
     try:

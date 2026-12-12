@@ -1,79 +1,93 @@
-# Canonical handoff: same-chain implementation
+# Same-chain canonical handoff
 
-Compact V11 retains the original mint recipient, phase and lifetime mint limits
-through owner transfers. Both peers must match the reviewed mint plan and fixed
-SeaDrop policy. V11 compresses the artwork inventory and LP node records. The
-LP and royalty ledgers retain their accounting7/royalty4 rules. [Mint profile](OPENSEA_MINT.md).
+The selected undeployed candidate is **fixed-artwork V12**. Use
+`fixed-artwork-20261212` and `schema17/mint3/V12/execution1/LP3` on both peers.
+The [source assembler](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+combines the pinned V10 base with the V12 overlay. The top-level Solidity
+directory by itself does not represent that build. V10 and compact V11 retain
+their own mint2, randomness and record formats. Never mix peers or proofs.
+**Production NOT APPROVED.** [Open qualifications](../TODO.md#task-security-chain-recovery).
 
 ## Current exact-LP and exact-royalty compatibility
 
-Fresh compact V11 uses `ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11` at both
-ends. V10 peers retain their separate wire identity and full-row procedures. The
-royalty header remains five words (currency count, NFT
-count, total weight, closed mint end, capacity). Royalty asset rows are192bytes
+The royalty header remains five words (currency count, NFT
+count, total weight, closed mint end, capacity). Royalty asset rows are 192 bytes
 (asset, raw allocation cursor, accounted, liabilities, unallocated, backing).
-NFT weight rows are128bytes (id, weight, activation ordinal, ticket start).
-NFT/currency rows are96bytes (id, asset, accrued whole units).
+NFT weight rows are 128 bytes (id, weight, activation ordinal, ticket start).
+NFT/currency rows are 96 bytes (id, asset, accrued whole units).
 
 Frozen view export flattens accrued plus all outstanding normalization-book
-units. Source books stay intact for abort; the importer starts empty books and
+units. Source books stay intact for abort. The importer starts empty books and
 flat accrued units. Import proves unique complete ticket/ordinal coverage,
 rarity, cursor/GCD bounds and each currency's summed claims equal liabilities.
-The coordinator binds exact source row hashes; standalone row shape alone does
-not prove arbitrary replacement code has valid economics.
+The coordinator binds exact source row hashes. Independently review the
+economics of any replacement implementation.
 
-Opening must have finalized and every admitted initial currency synchronized
-before capture. An unreadable currency can block this handoff; independent LP
-parking/terminal return does not make that currency payable. Import never
-reopens sale/grace. See [exact allocation](EXACT_ROYALTY_ALLOCATION.md).
+### Royalty opening before freeze
 
-
-
-
-This is the implementation and operating reference for the undeployed handoff
-candidate. It is not release approval. The [central Todo](../TODO.md#task-security-chain-recovery)
-owns remaining work; the [canonical migration design](CANONICAL_HANDOFF.md) records deferred
-future-chain questions, not an implemented transport. Current schema/profile
-evidence is linked from [features](IMPLEMENTATION_STATUS.md) and the
-[compact V11 rehearsal](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
-Older handoff reports retain their original source scope. **Production NOT APPROVED.**
+1. Read the source royalty ledger's `mintEnd()`, `royaltiesOpenAt()` and
+   `royaltiesOpen()`. Wait for the final sale end plus 3,600 seconds, even
+   when fewer than 1,000 NFTs sold. Reaching that timestamp alone cannot
+   finalize the cohort.
+2. Verify the original `RoyaltyOpeningFinalized(cutoff,count,weight)` event and
+   the initial allocation of **each** admitted currency. A prior replacement
+   restores these flags from authenticated records. Follow its committed
+   lineage instead of expecting a second opening event. The internal flags
+   are private. If needed, anyone can synchronize the ledger with `syncAll()`
+   or `sync(asset)` per currency, with no ETH attached. Use the zero address
+   for ETH. Check each receipt, including `InitialRoyaltiesAllocated` for the
+   currencies present at opening. Completing ETH alone cannot initialize an
+   outstanding ERC20 allocation. A currency admitted later follows its separate
+   [unallocated funds policy](ROYALTY_SETTLEMENT.md).
+3. Simulate the full freeze against the latest state. An unreadable currency
+   can still block capture after opening. Investigate it before proceeding.
+   Parking or terminal return cannot make that currency payable. After a
+   failed freeze, recheck both controllers, the preparation notice and actual
+   parked balances before retrying or cancelling the notice. The failed
+   freeze does not undo earlier parking or reopen the sale.
 
 ## Supported boundary
 
 The current coordinator binds
-`SCHEMA = keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V11")`, matching
-fresh accounting7 eight-word local Positions and LP-only fee intake1. Read the
+`SCHEMA = keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_FIXED_ART_V12")`.
+It uses accounting7, eight-word local Positions and fee intake1. Read the
 schema and reviewed deployment commitment on both peers. A sealed V10 source
-requires a V10 successor and V10 evidence. Native ETH is asset zero. Each admitted principal, reserve and
-reward currency remains explicit. Current Positions contain no remote location
-or composition-epoch fields. See [the profile](POSITION_V7.md). Matching wire schema is necessary, not proof
-that a proposed different-code successor is economically compatible.
+requires a V10 successor and V10 evidence. Native ETH is asset zero. Each
+admitted principal, reserve and reward currency remains explicit. Current
+Positions contain no remote location or composition-epoch fields. See
+[the position profile](POSITION_V7.md).
 
 The candidate transfers the collection and classified economic state to one
 replacement **on the same chain, before collective LP exit starts**. Every
 nonempty bucket must be parked at Vault, every physical main/residual closed,
-`LiquidityManager.activeSecondaryCount()==0`, and every draw complete. The retained principal V6-format
-wire carries classified parked backing, not a live residual association. Once
+`LiquidityManager.activeSecondaryCount()==0`, and every minted ID must have
+its expected fixed traits. The principal records carry classified parked
+backing. All physical positions must already be closed. Once
 `lpExitStarted` is set, preparation/transition/freeze are permanently blocked,
-even after all holder payouts: this importer does not carry terminal principal
+even after all holder payouts. This importer does not carry terminal principal
 liabilities or authorize reopening LP. No external principal/royalty custody
 request exists. [Holder exit](HOLDER_COLLECTIVE_EXIT.md) is a separate terminal path.
 
 This release has no integrated bridge, remote ledger or cross-chain canonical
-activation, and no operator-custody address can move funds externally. A future-chain protocol would
-need separately reviewed transport, verified finality and replay/ownership
-boundaries; post-halt recovery is deferred. There is no multisig-only or timeout
-override. Same-chain retirement/activation is atomic: a reorganization reverts
-both. Consumers still wait for the selected finality policy. Sealed implementations
+activation, and no operator-custody address can move funds externally. A future-chain
+protocol would need separately reviewed transport, verified finality and
+replay/ownership boundaries. Post-halt recovery is deferred. There is no
+multisig-only or timeout override. Same-chain retirement and activation share
+one atomic transaction. A reorganization reverts both. Consumers still wait
+for the selected finality policy. Sealed implementations
 cannot acquire missing code by changing configuration.
 
 ## Fixed modules and authority
 
-[ZZZCanonicalHandoff](../src/ZZZCanonicalHandoff.sol) coordinates six state domains:
-NFT, Vault, membership, LP rewards, royalty rewards and LP-only fee reserves.
-The [NFT](../src/ZZZNFTCanonical.sol), [Vault](../src/ZZZVaultCanonical.sol) and
-[Fees](../src/ZZZFeesCanonical.sol) companions are separately deployed, bound once
-and checked against their owners at sealing. The new [RewardsCanonical](../src/ZZZRewardsCanonical.sol) is constructor-created and immutable in Rewards; coordinator slot3 binds that child and verifies its parent, Access and LP-allocation1. Funds stay in Rewards outside authenticated funding legs. They keep codecs outside the
+[ZZZCanonicalHandoff](../profiles/fixed-artwork/src/ZZZCanonicalHandoff.sol)
+coordinates NFT, Vault, membership, LP rewards, royalty rewards and LP-only fee reserves.
+The [NFT](../profiles/fixed-artwork/src/ZZZNFTCanonical.sol), [Vault](../profiles/fixed-artwork/src/ZZZVaultCanonical.sol) and
+[Fees](https://github.com/ABEF/AAA/blob/7b55c8900f657e29416c887f8223673b128081e9/src/ZZZFeesCanonical.sol) companions are separately deployed, bound once
+and checked against their owners at sealing. Rewards creates its immutable
+[RewardsCanonical](https://github.com/ABEF/AAA/blob/7b55c8900f657e29416c887f8223673b128081e9/src/ZZZRewardsCanonical.sol)
+child in its constructor. Coordinator slot 3 binds that child and verifies
+its parent, Access and LP-allocation1. Funds stay in Rewards outside
+authenticated funding legs. The companions keep codecs outside the
 custody contracts to meet normal EVM code-size limits. They have no configurable
 executor, delegatecall, general withdrawal or arbitrary call facility.
 
@@ -98,30 +112,68 @@ does not authorize a finality, backing or source-retirement override.
 
 ## Sequence and point of no return
 
+For V12 compare `NFT.MINT_ARTWORK_PROFILE() == 3`, `artworkOrderHash()`,
+`artworkBaseURI()`, the metadata thresholds, helper `configurationValuesHash()`,
+SeaDrop address and code hash against the approved sale on both peers.
+Compare the actual [SeaDrop settings](OPENSEA_MINT.md) independently.
+The importer rejects a mismatched content root at header import. Check it
+**before** freezing. For an unused replacement prepared after the sale,
+configure matching historical helper terms before import and leave the
+royalty deadline unset. `NFT.setMintEnd` rejects a past end. The royalty header
+restores the expired deadline. Do not configure a new future date.
+
 | Step | Source | Replacement |
 | --- | --- | --- |
-| Prepare destination | Still operates. | Bootstrap binds modules, calls `prepareImport(sourceController)`, configures dependencies and seals. Importer remains inert. |
-| Announce | Governance-approved `startPreparation` names the already sealed importer and exact deployment/review commitments. New work stops; claims, transfers, reveal and permitted drains remain. | Bound to this source only. |
-| Drain and freeze | Reveal all existing mints and park every funded LP, then governance-approved `freeze`; `lpExitStarted` must remain false. Global state changes before any balance observations. | Receives the source handoff identity and domain sizes. |
+| Prepare destination | Still operates. | Bootstrap binds and configures the unused destination before calling `prepareImport(sourceController)`. Sealing needs separate approval. Importer remains inert. |
+| Announce | Governance-approved `startPreparation` names the already sealed importer and exact deployment/review commitments. New work stops. Claims, transfers and permitted drains remain. | Bound to this source only. |
+| Drain and freeze | Verify fixed assignments and completed royalty opening. Pause and park every funded LP before governance calls `freeze()`. Require `lpExitStarted() == false`. Global state changes before any balance observations. | Receives the source handoff identity and domain sizes. |
 | Settle cutoffs | Phase 8 keeps all rights frozen. Six ordered, permissionless `settle(slot)` calls finalize only the captured amounts; retries cannot repeat a domain. Only completion changes the source to exportable phase 1. | Remains inert; no import or funding can proceed yet. |
 | Export/import | `exportRows` commits complete settled domains in batches of at most eight. | `importRows` verifies each exact source record and builds the same rolling roots. Imported ownership and claims remain disabled. |
 | Fund | Each one-use leg transfers the exact captured asset into its fixed peer module/companion first. Principal and each reward/reserve class stay separate. | The coordinator verifies the actual receipt, then calls `canonicalAccept` with zero `msg.value`. Companions forward already-funded ETH once; prefunds cannot replace a funding leg. |
 | Commit | Governance checks all legs and roots, permanently retires the source. | In the same transaction, validates complete records/backing and activates once. Any failure rolls back both transitions. |
 
-Exports commit complete ordered coverage, including default entries represented
-by compact records. The coordinator derives those records from settled on-chain
-state and re-reads the source when authenticating each import. Existing IDs,
-mint ordinals, owners, traits, quota/draw
-inventory, VRF provenance, shares, activation, exact LP pending/phase/direct books, exact whole
-royalty entitlements, reserves, admitted assets and protected unallocated balances
-survive. Historical request namespaces stay authenticated. V11 requires the
-sale and one-hour royalty opening to finish before capture. The successor
-preserves the closed end and unused draw inventory. A full collection has zero
-draws left. For a partially minted collection the successor also remains closed.
+Exports cover every ordered record, including default entries. The coordinator
+re-reads each source row when authenticating the import. V12's NFT header
+carries minted count, artwork order hash and content root. Each 128-byte row
+carries the ID, current owner, original mint recipient and sale stage. The
+destination reconstructs fixed traits from the one-based ordinal and restores
+the original recipient's phase and lifetime books independently of transfers.
+Verify shares, activation, exact LP pending/phase/direct books, whole-unit
+royalty entitlements, reserves, admitted assets and protected unallocated balances.
+Both commit and funded abort preserve the expired sale. The next unused
+ordinal stays unused. No V12 randomness or reveal step exists.
 Operator approvals are deliberately not imported. Existing minted IDs retain
 the original collection/Vault identity; current custody routing is remapped to
 the replacement. Ordinary holder redemption remains unavailable;
 a later collective LP shutdown requires its separate governance action.
+
+### Isolated V12 verification
+
+Run the [fixture preparer](../rehearsal/fixed-artwork-v12/prepare.py) from
+the repository root with installed dependencies. Use a fresh directory
+for every new source revision. It reserves a new verified capsule and adds
+only the handoff test and its test dependencies. Do not use the test tree
+for deployment preparation.
+
+```sh
+python rehearsal/fixed-artwork-v12/prepare.py --output cache/NEW-v12
+cd cache/NEW-v12
+forge test --offline --use /path/to/verified-solc-0.8.26 --match-contract '^FixedArtworkHandoffTest$' -vv
+```
+
+The [three-NFT fixture](../rehearsal/fixed-artwork-v12/FixedArtworkHandoff.t.sol)
+uses synthetic Access live-state flags, correlated prices, a mock token and
+one simulated LP leg. It runs the actual SeaDrop V1 runtime, all six account
+domains and both V12 coordinators locally. The [scoped results](../rehearsal/fixed-artwork-v12/RESULT.json)
+show that commit and fully funded abort both passed with current-owner
+claims, parked principal and separate reserves. Freeze failed one second
+before opening, at opening before synchronization and after syncing only
+ETH. It succeeded after the remaining initial allocation. The fixture
+invokes no seal and submits no public transactions.
+
+Independent release review, maximum workloads,
+physical LP custody, escrows, provider fees and marketplace adoption remain
+separate gates.
 
 ## Workflow size and relay budget
 
@@ -130,24 +182,39 @@ NFTs `N`, permanently registered buckets `B` (including reservations), lifetime
 pool aliases `L`, admitted LP currencies `A` and royalty currencies `R` at freeze.
 Four bucket slots do not cap `L`; same-pair moves can add aliases over time.
 
-| Ordered domain | Exact rows |
-| --- | --- |
-| NFT | `33 + N` (header, minted rows and 32 artwork pages) |
-| Vault | `1 + B + L + N + A` |
-| Membership | `1 + N` |
-| LP rewards | `1 + A + N + K`, where `K=253` if `N>0`, otherwise `0` |
-| Royalties | `1 + R + N * (1 + R)` |
-| Fees | `1 + A + B * A` |
+| Ordered domain | Fixed-artwork V12 rows | Compact V11 rows |
+| --- | --- | --- |
+| NFT | `1 + N` | `33 + N` including 32 artwork pages |
+| Vault | `1 + B + L + N + A` | Same |
+| Membership | `1 + N` | Same |
+| LP rewards | `1 + A + N + K`, with `K=2023` if `N>0`, otherwise `0` | Same formula with `K=253` if `N>0` |
+| Royalties | `1 + R + N * (1 + R)` | Same |
+| Fees | `1 + A + B * A` | Same |
 
 Read coordinator `recordCount(slot)` and each bound module's `canonicalCount()`
 once captured and reconcile them to this
-schema; a future different codec requires its own calculation. Total rows are
-`38 + 5N + NR + 3A + AB + B + R + L + K`. With separate direct calls and
+schema. V12 totals `6 + 5N + NR + 3A + AB + B + R + L + K` rows.
+Compact V11 uses 38 instead of 6 and its own LP page count. With separate direct calls and
 maximum eight rows per export/import, those two phases need at least
 `2 * sum(ceil(domainRows / 8))` calls, plus `3A+R` funding legs, freeze,
 six settlements, completeImport and commit. Zero-value legs still need their
 authenticated acknowledgment. Preparation, parking, deployment, confirmation
 waits, receipts and retries are additional work.
+
+The following V12 planning examples assume one bucket and one alias, ETH
+and ZZZ in LP accounting, and ETH included in the royalty count. A fully
+funded abort replaces commit with abort, one return per funded leg and
+`finishAbort()`. These are arithmetic lower bounds. They assume eight rows
+per batch whenever possible within each domain. They do not measure gas,
+transaction fees or completion time.
+
+| Minted NFTs | Royalty currencies | Total rows | Export batches | Import batches | Calls through commit | Calls through fully funded abort |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 2 | 2,062 | 260 | 260 | 537 | 546 |
+| 1,000 | 1 | 8,040 | 1,009 | 1,009 | 2,034 | 2,042 |
+| 1,000 | 65 | 72,104 | 9,017 | 9,017 | 18,114 | 18,186 |
+
+### Historical mint2 budgets
 
 For `N=1000, B=1, L=1, A=2, R=1`, V11 has 6,302 rows. Using up to eight rows
 per call gives 1,582 export/import calls, seven funding legs and nine control
@@ -189,7 +256,7 @@ from fresh direct estimates and complete fees. [V11 measurements](../reports/CUR
 The historical V10 three-NFT rehearsal measured 385 export and 385 import calls
 through included receipts. Peak padded gas was 993,032 for export and 3,868,910
 for import. Measure the largest call and the complete sequence for the exact
-V11 population, currency set, aliases and provider before freezing. [V10 evidence](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+selected population, currency set, aliases and provider before freezing. [V10 evidence](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
 
 ## Backing, cutoffs and late receipts
 
@@ -211,10 +278,13 @@ This avoids allowing dust donations to add source freeze storage work.
 
 Destination donations remain unassigned/quarantined; pre-activation receipts
 cannot become retroactive rewards. The retired royalty ledger can still receive
-marketplace payments. Its permissionless `forwardLate(asset)` sends only a
-previously admitted currency to the fixed immediate successor; forwarding does
-not recurse across a chain of replacements. An unadmitted new ERC20 sent after
-retirement has no admission or generic rescue path. Inventory cached receivers,
+marketplace payments. Its permissionless [`forwardLate(asset)`](https://github.com/ABEF/AAA/blob/7b55c8900f657e29416c887f8223673b128081e9/src/ZZZRoyaltyRewards.sol)
+sends the actual balance of that currency to the fixed immediate successor.
+It can forward even an unadmitted ERC20 if its balance and transfer behave
+correctly. Repeat one hop at a time for retired intermediaries. Forwarding
+does not grant admission or allocate the receipt. At the active destination
+check admission, synchronization and any explicit unallocated-funds review.
+Inventory cached receivers,
 currencies and pending orders before cutover. Creator inboxes and remote fee
 intake do not exist in the current candidate. Unknown unsolicited tokens do not
 expand its bounded handoff inventory.
@@ -285,9 +355,10 @@ Target-chain gas, provider and operating qualification remain separate release w
 
 ## Integration and qualification
 
-Fresh API/keeper profiles explicitly select accounting7, custody5, portfolio2,
-maintenance3/confirmation3/Budget4/LP routing2 and fee intake1,
-and verify `Vault.ACCOUNTING_VERSION()` plus reviewed runtime pins. Legacy WETH profiles and
+V12 requires matching mint3, ProtocolPolicy2, accounting7, custody5, portfolio2,
+maintenance3, confirmation3, Budget4, execution1, LP routing3 and fee intake1.
+Qualify API, indexer and keeper consumers with exact schema, version and runtime
+checks before adoption. Legacy WETH profiles and
 predecessor epochs retain their own currency/version interpretation; saved nonce,
 receipt and pending journals cannot be reset or reinterpreted as a native upgrade.
 Historical native2/accounting3/accounting4 artifacts cannot serve accounting7 merely
@@ -316,6 +387,9 @@ freeze, and rescan frozen ownership before final review. It reports gaps and nev
 automatically approves release compatibility.
 
 ## Operator policy for pending reveals
+
+This section applies only to the historical mint2 profiles. V12 uses the
+[fixed order at mint](OPERATOR_MANUAL.md#fixed-artwork-at-mint) instead.
 
 The selected policy is qualified/funded provider operations plus stopping new
 minting and finalizing every existing draw before freeze. Use [the operator

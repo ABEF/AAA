@@ -1,0 +1,141 @@
+{
+  "assertions": {
+    "activated_weights": [
+      2,
+      1
+    ],
+    "buyback_wei": 100,
+    "commit_forwarded_late_royalties_mock_zzz_raw": 3,
+    "compound_wei": 100,
+    "dormant": 1,
+    "expired_sale_rejected_reopening": true,
+    "harvested_wei": 2000,
+    "initial_royalties_mock_zzz_raw": 101,
+    "initial_royalties_wei": "1000000000000000003",
+    "lp_claimable_wei_sum": 1800,
+    "one_per_mint_stage": [
+      "TEAM",
+      "ALLOWLIST",
+      "PUBLIC"
+    ],
+    "paid_to_transferee_each_branch": [
+      "LP ETH",
+      "royalty ETH",
+      "royalty mock ZZZ"
+    ],
+    "parked_mock_zzz_raw": 1500,
+    "parked_wei": 1500,
+    "post_sync_all_freeze": true,
+    "rejected_abort_completion_before_restoration": true,
+    "rejected_freeze": [
+      "publicEnd + 3599",
+      "publicEnd + 3600 before synchronization",
+      "publicEnd + 3600 with ETH only synchronized"
+    ],
+    "rejected_substituted_header": true,
+    "rejected_unfunded_commit": true,
+    "transfers": 2,
+    "unused_ordinal_after_closed_sale": 4
+  },
+  "calculated_only": {
+    "assumptions": "One bucket, one alias, ETH and fixed ZZZ in LP books, ETH included in royalty count. At most eight ordered rows per batch. Excludes deployment, preparation, parking, recovery, failed calls, delays and fees.",
+    "examples": [
+      {
+        "batches_each_direction": 260,
+        "funding_legs": 8,
+        "minimum_direct_calls_commit": 537,
+        "minimum_direct_calls_fully_funded_abort": 546,
+        "minted": 3,
+        "row_counts": [
+          4,
+          8,
+          4,
+          2029,
+          12,
+          5
+        ],
+        "rows": 2062,
+        "royalty_currencies": 2
+      },
+      {
+        "batches_each_direction": 1009,
+        "funding_legs": 7,
+        "minimum_direct_calls_commit": 2034,
+        "minimum_direct_calls_fully_funded_abort": 2042,
+        "minted": 1000,
+        "row_counts": [
+          1001,
+          1005,
+          1001,
+          3026,
+          2002,
+          5
+        ],
+        "rows": 8040,
+        "royalty_currencies": 1
+      },
+      {
+        "batches_each_direction": 9017,
+        "funding_legs": 71,
+        "minimum_direct_calls_commit": 18114,
+        "minimum_direct_calls_fully_funded_abort": 18186,
+        "minted": 1000,
+        "row_counts": [
+          1001,
+          1005,
+          1001,
+          3026,
+          66066,
+          5
+        ],
+        "rows": 72104,
+        "royalty_currencies": 65
+      }
+    ]
+  },
+  "development_attempts": [
+    "First test tree lacked test-only ERC20.sol and then incorrectly tried a private opening flag. Replaced with confirmed event and behavior checks.",
+    "Initial two-case fixture passed before adding independent share and reserve assertions. Do not count as separate coverage.",
+    "New fixture expectation overflowed in a narrow integer product. Use an explicit uint256 raw amount before USD18 multiplication."
+  ],
+  "fixture": "isolated Forge EVM, three NFTs, six V12 domains, one same-chain successor",
+  "forge_options": "test --offline --use <pinned-solc> --match-contract ^FixedArtworkHandoffTest$ -vv --json",
+  "forge_sha256": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+  "methods": {
+    "testV12CommitPreservesTraitsOriginalBuyersClosedSaleAndFundedRights()": {
+      "local_peak_measured_step_gas": 2801123,
+      "status": "Success"
+    },
+    "testV12FundedAbortPreservesTraitsOriginalBuyersClosedSaleAndFundedRights()": {
+      "local_peak_measured_step_gas": 2801123,
+      "status": "Success"
+    }
+  },
+  "preparer_sha256": "49de8f29340305896c1c51900e9750f40d8a6877a1c1a51c248e045a169232d6",
+  "production_approved": false,
+  "profile": "fixed-artwork-20261212",
+  "public_transactions": 0,
+  "schema": 1,
+  "scope_limits": [
+    "Test-only Access live flags, single simulated LP leg, correlated feed fixtures and a zero-decimal mock ZZZ.",
+    "Local per-step gasleft deltas from selected instrumented calls exclude intrinsic transaction gas, provider estimates, overhead and fees. No aggregate estimate.",
+    "No maximum, escrow or independent audit, real market, public checkout, provider, signer, deployment or operating qualification."
+  ],
+  "seal_invocations": 0,
+  "solc_0_8_26_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+  "source_capsule": {
+    "base_revision": "7b55c8900f657e29416c887f8223673b128081e9",
+    "files": 106,
+    "manifest_sha256": "ab1bcdcf3bb1b1effb1967e6d3e53a2bf4271f70d8b76b25d99951ffda91b5d0",
+    "profile": "fixed-artwork",
+    "schema": 1,
+    "source_bytes": 945368
+  },
+  "test_sha256": "90d42ed0a4638a361537f0929cce70ed23637d26b1ff63ebd4291c0eb434087c",
+  "test_tree_digest": {
+    "algorithm": "SHA-256 of sorted capsule-relative path:sha256 lines under src, test, lib and node_modules with LF separators and no final LF",
+    "sha256": "7fe80eb0f3a8a4a9806ce483c57061dd60dfa78841f0799365a9dd02dd07fec8",
+    "solidity_files_present": 139
+  },
+  "unchanged_suites_run": 0
+}

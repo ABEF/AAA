@@ -1,5 +1,96 @@
 # Current project review
 
+## V12 launch and recovery
+
+**12 December 2026, baseline `29de5520`. Production is NOT APPROVED.**
+The fresh build is `fixed-artwork-20261212` (mint3, ProtocolPolicy2, canonical
+V12). Reused the reviewed V10 source ancestor plus overlay and exact compiler
+output from [the fixed build](#fixed-artwork-at-mint-candidate). Root V11,
+earlier VRF approvals/refusals and bitmap test results stay scoped to those
+sources. No contract, holder right, loss ceiling or service was changed.
+
+### What changed and what was checked
+
+- **Sale feasibility.** The [standard Studio limitation](#fixed-artwork-opensea-checkout-qualification)
+  still applies. The [capture reviewer](../scripts/review-opensea-checkout.py)
+  now binds three original request/response pairs to one manifest and reviewed
+  intent. Six focused synthetic cases cover TEAM ×2, delegated ALLOWLIST ×1
+  and PUBLIC ×3, exact one-time fee rounding on gross, sender restrictions,
+  stage windows, price caps, payment shortfalls, malformed bodies and partial
+  results. No project slug, platform-generated checkout or actual payout was
+  authenticated. Obtain the supported publication path and genuine unsigned
+  captures before relying on OpenSea.
+- **Preparation.** The metadata renderer appends a filename directly. The
+  unsigned planner previously admitted a nonempty prefix without a directory
+  delimiter. V12 checks both the constructor and later one-time root path.
+  Five affected Python methods cover invalid roots, unchanged ordering and
+  expected controller, helper, policy, canonical and royalty identities.
+  Offline setup exposes expected values separately from observations. A valid
+  directory syntax does not verify its content, permanence or marketplace cache.
+- **Local construction.** In a new, owned Windows Anvil with synthetic arguments
+  and controlled native dependencies, 25 creates and 19 bindings yielded 39
+  instances. Independently reconciled 44 ordered receipts, 132 preflight reads,
+  260 nonce reads, CREATE traces and 124 final state observations from the
+  original wire record. Total actual gas was 141,648,812. NFT creation peaked
+  at 10,677,595 estimated and 13,346,994 with 25% padding. The deployment
+  remained unsealed and unconfigured. The owned node stopped. Four focused
+  Python methods also exercise capture tampering and missing/mixed sources.
+  [Local evidence and transaction gas](../evidence/fixed-artwork-launch-20261212/INDEX.json)
+  includes hashes for retained private captures. No target-chain fee estimate.
+- **Configured sale.** The [read-only pre-sale observer](../docs/PRODUCTION_PREFLIGHT.md#v12-pre-sale-readback)
+  compares nine runtime identities and bounded getters under one confirmed
+  block hash. Three focused Python methods cover compiler ABI, synthetic state,
+  interim and set deadlines, reorg, lifecycle, governance and sale mismatches.
+  A separate [local configured sale](../evidence/fixed-artwork-launch-20261212/SALE.json)
+  then used the pinned 44 setup inputs as prerequisites on a new PID-owned
+  Anvil. Eleven new zero-value configuration calls used 1,192,015 gas in
+  aggregate. The exact V12 graph and archived SeaDrop bytecode stored a
+  synthetic 20/500/480 sale with two payers inserted in reverse order.
+  Each of two confirmed block hashes returned nine runtimes and 79 exact
+  getter responses. At block 53 the deadline was unset. Block 54 recorded
+  the final public end and one-hour offset. Both had mint paused. A separate
+  global pause at 55 confirmed the reader did not substitute the head.
+  The original draft refused to decode the capture, then adopted the existing
+  bounded evidence reader. An initial disposable node stopped on a pending
+  first receipt. A fresh lab used bounded same-hash polling. Both stopped.
+  Private wire digests and limits remain in the index. This rehearsal
+  supplies no live OpenSea data, production authority, finality or fee proof.
+- **Rights after replacement.** Two new isolated Forge methods exercise
+  [V12 commit and funded abort](../rehearsal/fixed-artwork-v12/RESULT.json).
+  Three mints span all stages, two activate with weights 2 and 1, one stays
+  dormant and two transfers test original buyer versus current owner. After
+  harvesting 2,000 wei, holders retain 1,800, compound and burn retain 100
+  each. Transferees collect LP ETH and both royalty currencies on both paths.
+  Freeze refused at +3,599s, at +3,600s before synchronization and after ETH
+  alone. Full synchronization allowed freeze. A bad header, missing funding,
+  incomplete restoration and reopening were rejected. The fourth ordinal
+  remains unissued. The rehearsal corrected test-only dependency, private
+  flag and integer-width issues. It uses synthetic Access lifecycle flags,
+  one mock LP, correlated feeds and mock ZZZ. Local measured steps exclude
+  transaction overhead. The 1,000-NFT row budgets are calculations only.
+- **Source reconciliation.** The original bitmap workload check refused
+  root `src/ZZZCanonicalHandoff.sol` and its old reference pin does not match
+  the V11 catalogue. The separate [V12 check](../docs/WORKLOAD_COVERAGE.md#fixed-artwork-v12)
+  compares the assembled build to the original Git catalogue. It reconciles
+  62 project sources, 39 dependencies, 40 callable contracts, nine internal
+  objects, 1,001 callable rows, 1,047 implemented definitions and 29 modifiers.
+  Five functions were added, 25 removed and five retained input names changed.
+  The [inventory](../evidence/fixed-artwork-launch-20261212/INVENTORY.json)
+  also covers 204 production Python files and 2,297 named definitions
+  (functions and classes). These counts establish review scope. Static requalification, broad
+  V12 consumer admission and independent assurance are outstanding.
+
+No unchanged suites, public transactions, sealing or service adoption.
+The 18 focused Python methods and two Forge methods have distinct scopes above.
+No relabelling of the historical Q03, F6, V10, V11 or current-site evidence.
+The production pool remains undecided. Real independent ZZZ exposures, price
+feeds, execution depth, provider capacity and complete fees, role assignments,
+live content, keeper and wallet admission and operating recovery remain open.
+The general observer still rejects V12. Continue the [launch gates](../docs/ROADMAP.md)
+without substituting unapproved inputs or changing the Merkle design.
+
+## Earlier review baselines
+
 The 12 December 2026 V10 launch baseline and V11 maximum screen use AAA
 baseline `f1aafadf`. V11 Nitro execution uses `f7d2465a`. Nitro admission
 uses `c3c1ca01`, the exact-state follow-through
@@ -12,9 +103,9 @@ This is the current cross-project assessment. [Findings](../docs/AUDIT_FINDINGS.
 
 ## Source, architecture and financial rights
 
-The source-current normal build is `activation-bitmap-20261202` with explicit factory payload7 and a royalty enrollment bitmap, described below. The frozen normal-F6 baseline is `activation-final-six-20261118`: factory payload6/allocation2, accounting7/LP-allocation1, custody5, portfolio2, maintenance3, confirmation3, compound4, emergency2, LP-routing3/execution-price1, pricing2, direct Entry3/review2, governance2 and fee-intake1. Fresh mint2/schema17/reporting5 uses canonicalV10; earlier profiles, codecs, deployments, checkpoints and journals retain their original identities. Equal tuple length is not compatibility. Use [current identities](../docs/POSITION_V7.md) and [architecture](../docs/ARCHITECTURE.md).
+The reviewed V10 source base is `activation-bitmap-20261202` with explicit factory payload7 and a royalty enrollment bitmap, described below. The frozen normal-F6 baseline is `activation-final-six-20261118`: factory payload6/allocation2, accounting7/LP-allocation1, custody5, portfolio2, maintenance3, confirmation3, compound4, emergency2, LP-routing3/execution-price1, pricing2, direct Entry3/review2, governance2 and fee-intake1. Earlier mint2/schema17/reporting5 uses canonicalV10; earlier profiles, codecs, deployments, checkpoints and journals retain their original identities. Equal tuple length is not compatibility. Use [current identities](../docs/POSITION_V7.md) and [architecture](../docs/ARCHITECTURE.md).
 
-There are 1,000 transferable NFTs with fixed draw quotas of 600 Commun, 300 Rare and 100 Legendary. Contributions and LP principal use native ETH and one fixed ZZZ. Ordinary holders cannot redeem principal. At most four logical historical buckets are admitted; each has one main or an optional main plus one residual in the same pool, both owned by the Vault. Entrants fund the main only and cannot consume incumbent/residual/compound backing. Replacement main/residual limits of 60%/40% are admission conditions, not continuously maintained allocations.
+There are 1,000 transferable NFTs with fixed artwork totals of 600 Commun, 300 Rare and 100 Legendary. Contributions and LP principal use native ETH and one fixed ZZZ. Ordinary holders cannot redeem principal. At most four logical historical buckets are admitted; each has one main or an optional main plus one residual in the same pool, both owned by the Vault. Entrants fund the main only and cannot consume incumbent/residual/compound backing. Replacement main/residual limits of 60%/40% are admission conditions, not continuously maintained allocations.
 
 Actual LP receipts retain the fixed 80% individual shares / 10% equal activated collective / 5% compound / 5% buyback split. Rarity weights only separate royalties. Claims and exact same-NFT earned conversion preserve original entitlement and current-owner rights; principal returns, conversions and imports are not new income. Whole-unit pending/high/low phases, direct rights, reserve classifications and dust must survive canonical transfer. See [economics](../docs/ECONOMICS.md), [LP allocation](../docs/EXACT_LP_ALLOCATION.md), [royalties](../docs/EXACT_ROYALTY_ALLOCATION.md) and [history](../docs/EARNINGS_HISTORY.md).
 

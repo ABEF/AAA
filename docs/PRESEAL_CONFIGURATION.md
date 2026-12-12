@@ -1,21 +1,18 @@
 # Unsigned fresh pre-seal configuration planner
 
 Use the [fixed-artwork example](../config/preseal-preparation.fixed-artwork.example.json)
-for the selected fresh build. Its artwork settings require the exact order hash,
-the reviewed content URI and its evidence. The planner emits the one-time
-`NFT.setBaseURI` input only when the explicit constructor URI is empty.
-The SeaDrop configuration is conditional on this artwork review. The previous
-randomness family applies only to the earlier mint2 example.
+for **fixed-artwork-20261212**, `schema17/mint3/V12/execution1/LP3`.
+Assemble [the exact V12 source capsule](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+Use both `--build-profile` and `--source-capsule` for V12. The planner
+default and `randomness` family belong to mint2.
 
 ```text
 python scripts/prepare-preseal.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-preseal.json --output /review/NEW-fixed-artwork-review.json
 ```
 
-`scripts/prepare-preseal.py` turns explicit reviewed inputs into a conditional,
-ordered configuration review for the current schema17/mint2/V10/execution1/LP3
-source. It uses the exact trusted `activation-final-six-20261118` build and current ABI.
-Earlier pre-seal evidence retains its original metadata2 build/source scope;
-the current Q03 family retains all seal guards while changing the royalty payload and execution implementation pins.
+The planner orders twelve conditional configuration families using the
+selected build and ABI. Historical metadata2, F6 and bitmap V10 evidence
+retains its own scope.
 It performs **no RPC, simulation, signing, deployment, nonce reservation,
 configuration adoption or sealing**. Existing contracts and environments stay.
 
@@ -26,15 +23,11 @@ All are preparation, not authorization to submit transactions.
 
 ## Inputs and command
 
-Copy [the null example](../config/preseal-preparation.example.json). Keep unknown
+Copy the V12 example above into a new private review file. Keep unknown
 values null. JSON booleans must be `true`/`false`; ABI integers are canonical
 decimal strings, without signs/leading zeros except signed values where allowed.
 Code/review hashes use nonzero `0x` plus 64 hex characters. File SHA-256 values
 use 64 hex characters without `0x`. Do not enter a key, RPC URL or keystore.
-
-```sh
-python scripts/prepare-preseal.py --input /review/preseal-input.json --output /review/NEW-preseal-review.json
-```
 
 The input is bounded to 64KiB; output to 16MiB, and each encoded call to64KiB.
 These limits apply together. The output must be a NEW file in
@@ -68,13 +61,18 @@ names below or the source's `source_template()`, `pool_template()` and
 | `lp_asset` | `add_fixed_zzz:true` | `Rewards.addAsset(fixedZZZ)`. ETH is the existing native book; no third LP currency is added. |
 | `migration_zzz` | `codeHash`, `reviewHash` | `Migration.configureZZZ`, matching Assets, Rewards and constructor-fixed Buyback ZZZ. No custody recipient/bridge is introduced. |
 | `execution_sources` | `sources`: at most2 entries with `source`, `expectedCodeHash`, `reviewHash` | `Oracle.setExecutionSource(...,true,...)`. Each must match an admitted ZZZ primary/secondary and its pin. Enabled composite source precision must be18; its live interface/market remains unverified. |
-| `native_pools` | At most4 entries: `config` plus `orientation:"1"` | `PoolRegistry.configureNative`, then **`Strategy.setRangeOrientation(poolId,1)` for that pool**. Admission alone leaves the old raw-ratio orientation. At most one contribution pool; its initial identity must be the selected ETH/ZZZ pool. |
+| `native_pools` | At most 4 entries with `config` plus `orientation:"1"` | `PoolRegistry.configureNative`, then `Strategy.setRangeOrientation(poolId,1)`. V12 accepts at most one contribution destination. Production selection remains open. Never copy the test pool into a launch plan by default. |
 | `routes` | `execution_pool_ids`, `execution_review_hash`, `conversion_routes`, `conversion_enabled` | Configure at most4 reviewed Balancer venues; add at most4 typed native-v4 fixed-ZZZ→ETH conversion routes; explicitly set converter enabled/disabled. Execution IDs must refer to admitted operations-enabled pools. No arbitrary router calldata or WETH/v3 path. |
 | `confirmation` | `secondsRequired`, `maximumGap`, `reviewed`, `requireReferenceExit:true`, `referenceReview` | Configure confirmation and preserve independent same-side corroboration. A zero maximum gap means **stopped**, not a removed guard. No adaptive policy is enabled. |
-| `randomness` | `coordinator`, `expectedCodeHash`, `keyHash`, `subscriptionId`, `confirmations`, `callbackGas`, `nativePayment`, `reviewHash` | `ProtocolPolicy.configureRandomness` with all8arguments. Initial pre-seal setup only; no provider rotation or pending-draw retargeting. |
+| `artwork` | `order_hash`, `content_uri` and `constructor_input.qualification_evidence.metadata` | Check the fixed order and [directory format](DEPLOYMENT_PREPARATION.md#inputs-and-outputs). An empty constructor URI prepares the one-time bootstrap `NFT.setBaseURI`. A populated constructor URI must match byte for byte and emits no artwork call. |
 | `seadrop_terms` | `artifact_path`, externally reviewed `artifact_sha256` | Load/rebuild the existing source-bound [OpenSea proof artifact](OPENSEA_MINT.md#prepare-the-plan-and-proofs-offline), match NFT/SeaDrop/payee/current initial0.05ETH price, then `SeaDropMint.configure`. The private file path is not copied into output. |
 | `seadrop_upstream` | `publicKeyURIs`, `allowListURI`, `dropURI`; explicit EMPTY `existingFeeRecipients`, `existingPayers`, `existingSigners`, `existingTokenGated` | Fixed **NFT-forwarded** public-drop, allowlist, URI, payout, allowed-fee-recipient and payer updates. NFT is the target; the exact SeaDrop implementation is the first argument. Nonempty prior lists are unsupported fresh-state input, not automatically cleared. |
 | `mint_end` | `end`, exactly matching the proof artifact's `publicEnd` | `NFT.setMintEnd` after terms/upstream review. It must still be in the future at inclusion. Royalty opening remains1hour after the official final end. |
+
+Use order hash `0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646`.
+The metadata evidence SHA-256 binds a separate review of files and delivery.
+A missing digest blocks artwork and dependent sale calls. A provided digest
+does not authenticate those files automatically.
 
 Pool `config` contains `key` plus `depositsEnabled`, `operationsEnabled`,
 `rangeBps`, `triggerBps`, `maxSpotDeviationBps`, `maxSlippageBps`,
@@ -138,7 +136,7 @@ future at inclusion. Offline source review proves none of these live facts.
 
 Qualify source independence/publication/liveness and fresh observations, live
 token/dependency controls, usable pool/route depth, reference/venue compatibility,
-VRF funding/consumer/callback, OpenSea onboarding, content, complete fees and
+custom OpenSea checkout, fixed order, content, complete fees and
 operating services. Simulate exact calls against actual state and review full
 fees before separately authorizing execution. A real call may safely reject if
 the state or market has changed; never compensate by bypassing safeguards.
@@ -148,20 +146,35 @@ Public signing stays disabled; existing Anvil, journals, sites/services and the
 user-paused heartbeat remain unchanged. See the [source-scoped report](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/preseal-planner-20261116/REVIEW.md)
 and [operator procedure](OPERATOR_MANUAL.md#prepare-unsigned-pre-seal-configuration).
 
-The `seal_boundary_review` appendix covers all39 constructor instances and critical
-chain/metadata/OpenSea/converter/venue/VRF/role/end/reservation reads. It remains
-blocked pending actual observation and content review, even with complete offline
-settings. Inert bytecode uses length/hash commitments, not duplicated full payloads.
-See [irreversible setup](SEAL_READINESS.md); no seal calldata is generated.
+The V12 `seal_boundary_review` covers 39 instances and 20 unverified check
+rows. Compare `expected_reads` for artwork/renderer, Policy2, idle canonical
+V12, SeaDrop helper1 and royalty settlement4/allocation2 with the actual
+getter results. Verify reciprocal bindings, zero mints, the 3,600-second
+window and the payload7 code identity separately. For
+`artworkAtOrdinal(uint256)` supply ordinals 1 through 1,000. The
+[scoped mint read](PRODUCTION_PREFLIGHT.md#v12-pre-sale-readback)
+samples 1 and 1,000. Full production admission and content checks remain
+open. See [irreversible setup](SEAL_READINESS.md).
 
 ## Launch royalty workload and gas reads
 
 The [launch-workload review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/launch-workload-20261117/REVIEW.md) supplies separate finite gas evidence. The unsigned planner now includes unverified `royalty_workload` and `gas_policy` rows. Read the actual royalty `assetCapacity()`, `assetCount()` and `assets(index)` for every zero-based uint256 index strictly below the observed count. Capacity16 permits16 ERC20s plus ETH; it does not imply they are already admitted. Read `ProtocolPolicy.gasPolicy()`, `royaltySyncGas()`, `sourceCallGas()`, `payoutGas()` and `gasFingerprint()` from the matching deployment.
 
-Measure healthy, pending/initial-allocation and full-budget fault states for the actual list. A1M per-currency allowance is not a20M operation guarantee. Full20% activation-policy2/25% maintenance padding and actual service/block/complete-fee bounds remain;32M local diagnostics do not adopt a larger profile. All checklist flags stay false, and no RPC/configuration/seal call is added. Repeat reviewed workload qualification before later currency admission/capacity expansion.
+Measure healthy, pending, initial-allocation and full-budget fault states
+for the actual list. A per-currency allowance cannot establish aggregate fit.
+The reviewed candidates retain 32M with 20% padding for contributions, 24M
+with 25% for maintenance and 12M with 20% for claims. Check actual provider,
+block and fee limits again before increasing capacity or admitting currencies.
 
-The [current controlled workload](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) passes all13 cold20M calls and their full20% padded calls; worst16,460,899 raw/19,753,079 padded. These exact tested inputs do not qualify another selected currency list, expanded64-currency/maximumLP2 state, target provider/fees or rollout. The planner still emits no signing, deployment or seal approval.
+The [historical F6 workload](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) passed 13 cold 20M calls, worst 16,460,899 raw and 19,753,079 padded. Those inputs cannot qualify V12, another currency list or a target provider.
 
 ## Optional activation royalty-read allowance
 
-Fresh payload6/allocation2, like explicit historical5, separates the activation-only ERC20 `balanceOf` cap (default50,000gas) from the unchanged full-sync allowance (default1M). Optional input `royalty_balance_policy:{"balanceGas":"50000","reviewHash":"REVIEW_HASH"}` prepares one separate exact unsigned `setRoyaltyBalanceGas(uint32,bytes32)` call after the original twelve families. Use a real nonzero bytes32 hash; unknown inputs remain blocked/null calldata and omission requests no write. Bounds10,000-1,000,000gas are engineering limits, not target-workload approval. Verify the actual cap/gas revision and requalify full healthy/faulted calls before adoption. No signing, submission, sealing or live approval is added.
+V12 payload7/allocation2 retains the separate activation-only ERC20
+`balanceOf` cap (default 50,000 gas) and full-sync allowance (default 1M).
+Optional `royalty_balance_policy:{"balanceGas":"50000","reviewHash":"REVIEW_HASH"}`
+prepares a separate unsigned `setRoyaltyBalanceGas(uint32,bytes32)` after the
+twelve families. Supply a real nonzero bytes32 review hash. Missing values
+block the call and omission requests no write. Verify the actual cap and
+gas revision and requalify healthy and faulted workloads before adoption.
+The 10,000–1,000,000 gas bounds alone cannot establish feasibility.

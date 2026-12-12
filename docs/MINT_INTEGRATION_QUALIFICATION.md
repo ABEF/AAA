@@ -11,6 +11,26 @@ records the documented Studio incompatibility and the supporting local
 evidence. The custom route still needs OpenSea confirmation and an original
 unsigned platform payload for each stage.
 
+## V12 custom checkout evidence to request
+
+Ask OpenSea whether its Robinhood team can onboard an ERC-721 using the
+SeaDrop V1 singleton, Access-controlled typed setters and no owner-based
+multiConfigure. Request the supported verification process, an approved
+test or staging drop, and whether a deployment address is required first.
+
+Confirm that a single Merkle root can issue free team and paid allowlist
+proofs with separate inclusive windows. Public FCFS should release unused
+allowlist slots and preserve unused team slots. Confirm exact gross native
+price, fee basis points, authorized fee recipient, payer and proof delivery.
+Obtain one original unsigned request/response pair for each stage with
+independently reviewed IDs, windows and caller intent. Keep credentials,
+private lists and raw checkout bodies out of the repository.
+
+Use the [capture procedure](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
+If the route uses another payload schema, preserve the original response for
+review before changing any check. The [local rehearsal](../evidence/fixed-artwork-launch-20261212/SALE.json)
+demonstrates on-chain settings only. This request has not been sent.
+
 ## V10 qualification, 12 December 2026
 
 The official V1 SeaDrop deployment on Robinhood 4663 returned the pinned

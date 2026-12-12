@@ -4,6 +4,12 @@ Current cross-project status, source-scoped evidence and open qualification are 
 [CURRENT_REVIEW](../reports/CURRENT_REVIEW.md). This manual owns exact inputs,
 procedures, guards and recovery; its examples authorize no live action.
 
+**Selected fresh release: fixed-artwork V12.** Use the [mint3 procedure](#fixed-artwork-at-mint)
+and [V12 function changes](../profiles/fixed-artwork/FUNCTIONS.md) with the
+assembled `fixed-artwork-20261212` sources. The older mint2/V10 and V11
+examples, VRF calls, proof records and generated ABI tables remain tied to
+their own builds. No V12 request, callback, reveal or randomness setup exists.
+
 ## Keeper output, storage and source adoption
 
 Keeper logs retain every event, field, order, duplicate and flush; only JSON
@@ -1008,8 +1014,8 @@ production approval follows; the controlled graph must not be adopted.
 
 For the next launch decisions use the [Gate A evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/readiness-gate-a-20261120/REVIEW.md).
 Current compiler applicability has no confirmed reachable upgrade-requiring issue.
-Actual markets, custom OpenSea configuration and original-request VRF remain
-unqualified; do not relax guards, admit a candidate, fund a provider or seal based
+Actual markets and custom OpenSea configuration remain unqualified. Original-request
+VRF applies only to mint2. Do not relax guards, admit a candidate or seal based
 only on a deployment listing or forward quote. All existing call/role procedures remain.
 
 For launch preparation, follow the [ordered qualification plan](ROADMAP.md).
@@ -1323,7 +1329,8 @@ upgrade old services/sites or make an offline reviewHash a simulated transaction
 Production minting is intended for OpenSea; the website Mint page is a demo.
 Qualify the exact mint product, chain, contract integration and collection URL
 before sealing, following [mint integration qualification](MINT_INTEGRATION_QUALIFICATION.md).
-Existing mint pause/reveal controls still govern external mint callers.
+The [V12 mint pause](#fixed-artwork-at-mint) applies to external mint callers.
+Only historical mint2 has a separate reveal process.
 
 For full-wallet earnings and collection holder allocations, use the existing
 reviewed read API with [current-holdings totals](EARNINGS_HISTORY.md#current-holdings-totals).
@@ -1539,8 +1546,9 @@ Use the reviewed build ID `activation-bitmap-20261202` with explicit INTEGER
 These are not interchangeable byte identities. Never change an existing
 payload6 configuration, journal, checkpoint or evidence label to7 in place.
 
-The off-chain deployment/pre-seal planners now select this current source build.
-They remain unsigned: unknown authorities, feeds, venues, artwork, OpenSea/VRF,
+For this earlier bitmap build, retain the mint2 planner profile. For V12 use
+the [assembled source](#fixed-artwork-at-mint). The plans remain unsigned.
+Unknown authorities, feeds, venues, artwork, OpenSea terms, mint2-only VRF,
 fees and other required inputs stay blocked. A null template is not calldata or
 an approval. The existing gas candidate file still records its original F6
 scope; the numerical choice remains32M/full20%, not a changed12M default.
@@ -1952,12 +1960,12 @@ setter, sealing or existing Anvil reset is needed for these backend settings.
 
 ## Current accounting7 deployment boundary
 
-Fresh source uses Vault.ACCOUNTING_VERSION7, ProtocolPolicy1, Migration.CUSTODY_VERSION5,
+The selected V12 capsule uses Vault.ACCOUNTING_VERSION7, ProtocolPolicy2, Migration.CUSTODY_VERSION5,
 Strategy maintenance3 / confirmation3 / portfolio2, Budget compound4, LP routing3 / execution-price1,
 emergency2, Access.GOVERNANCE_VERSION2 and
-`SCHEMA()==keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10")`.
-Verify exact chain/runtime/module/helper pins and the [fresh profile](POSITION_V7.md).
-The [current normal/static source evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/test-seal-deep-review-20261117/VERIFICATION.md)
+`SCHEMA()==keccak256("ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_FIXED_ART_V12")`.
+Verify exact chain/runtime/module/helper pins and the [selected profile](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+The [historical normal/static source evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/test-seal-deep-review-20261117/VERIFICATION.md)
 and historical [fee-flow evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/fee-flow-audit-20261107/VERIFICATION.md)
 and [actual Entry3 follow-up](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/source9-actual-entry-20261109/VERIFICATION.md)
 retain their distinct source, fixture and execution limits. Historical Entry3
@@ -1986,7 +1994,8 @@ Parked4/Exited5. Historical profiles/Anvil/journals keep their own meanings.
 - Default single main; governance may enable at most one residual in the same
   pool. Both actual LP NFTs belong to Vault and back the same independent NFT
   shares. Disabling desired mode does not hide a live residual before safe merge.
-- Use explicit accounting7 API/keeper configuration, ProtocolPolicy1 pins and new state paths. API
+- Use explicit accounting7 API/keeper configuration and new state paths. ProtocolPolicy1
+  pins apply to mint2. V12 consumers require reviewed ProtocolPolicy2 support. API
   requires principal_exit runtime/address pins; keeper also binds access/fees/
   vault. Existing accounting3 poplint stays unconfigured and is not a profile7
   frontend. Public signing stays Anvil-only; no deployment is authorized here.
@@ -1999,15 +2008,15 @@ part of this reconciliation. Preserve existing chains, journals and websites.
 
 | Tool | Inputs | Example | Purpose |
 | --- | --- | --- | --- |
-| `prepare-deployment.py` | Reviewed input JSON, new output file; trusted build ID | `python scripts/prepare-deployment.py --build-profile activation-final-six-20261118 --input path/to/reviewed.json --output path/to/new-plan.json` | Review unsigned constructor plan |
-| `check-local-deployment-evidence.py` | Captured ZIP/directory; optional relocated trusted build directory | `python scripts/check-local-deployment-evidence.py --evidence reports/local-deployment-rehearsal-20261115/evidence.zip --output path/to/new-result.json` | Reconcile captured local construction |
+| `prepare-deployment.py` | Reviewed fixed-artwork input, assembled source and new output | `python scripts/prepare-deployment.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-input.json --output /review/NEW-plan.json` | Review unsigned constructor plan |
+| `check-local-deployment-evidence.py` | Captured local rehearsal directory and fresh output | `python scripts/check-local-deployment-evidence.py --evidence C:/local-reviews/new-run --output C:/local-reviews/NEW-result.json` | Reconcile captured local construction |
 | `check-market-evidence.py` | Exact dated16November market ZIP | `python scripts/check-market-evidence.py --evidence reports/real-market-refresh-20261116/evidence.zip` | Recompute dated market summaries |
-| `rehearse-local-deployment.py` | Reviewed Anvil executable, new directory, trusted build ID | `python scripts/rehearse-local-deployment.py --build-profile activation-final-six-20261118 --anvil C:/reviewed-tools/anvil.exe --output C:/local-reviews/new-run` | Measure isolated constructor execution |
+| `rehearse-local-deployment.py` | Reviewed Windows Anvil, assembled V12 sources and new directory | `python scripts/rehearse-local-deployment.py --build-profile fixed-artwork-20261212 --source-capsule C:/local-reviews/NEW-fixed-artwork-source --anvil C:/reviewed-tools/anvil.exe --output C:/local-reviews/new-run` | Measure isolated constructor execution |
 
-Current planning defaults to `activation-final-six-20261118`; historical
+Explicitly pass the V12 profile and capsule. The historical
 `activation-gas-20261118` (Factory5),
 `metadata2-20261116` and legacy
-`manual-reference-20261115` remains separately pinned. The checker selects only
+`manual-reference-20261115` remain separately pinned. The checker selects only
 the captured closed build identity, and admits an absent ID only with the original
 legacy pins. Neither a label nor an operator-selected `--build` directory can
 replace those trusted hashes. Historical planning also needs its old exact source
@@ -2031,7 +2040,7 @@ offline check; no running service is changed by publishing these tools.
 Use the [offline construction planner](DEPLOYMENT_PREPARATION.md) before preparing
 an actual deployment. It checks the accepted normal artifacts, exact known
 constructor payloads, EIP-170/EIP-3860 limits and required construction/binding
-order for schema17/mint2/V10/execution1/LP3. Planned addresses remain unverified
+order for `schema17/mint3/V12/execution1/LP3`. Planned addresses remain unverified
 assignments, not CREATE predictions; factory-created ledger/assets addresses must
 be discovered through actual getters. Partial inputs produce blocked previews.
 It has no RPC, signer, broadcast or seal path. All outputs remain not ready for
@@ -2053,8 +2062,7 @@ exact44-call phase and feeds them to the unchanged strict constructor reviewer.
 
 | Tool/action | Required inputs | Example | Effect |
 | --- | --- | --- | --- |
-| Prepare conditional sequence | Existing constructor JSON, public direct-EOA sender, canonical decimal starting nonce, new output file | `python scripts/prepare-deployment-sequence.py --input /review/input.json --deployer REVIEWED_PUBLIC_EOA --starting-nonce REVIEWED_DECIMAL_NONCE --output /review/new-sequence.json` | Review conditional deployment sequence |
-| Select trusted build | Explicit closed build ID on matching source | Add `--build-profile activation-bitmap-20261202` | Select exact reviewed artifacts |
+| Prepare conditional sequence | V12 constructor JSON, public direct-EOA sender, canonical decimal starting nonce, new output file | `python scripts/prepare-deployment-sequence.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-input.json --deployer REVIEWED_PUBLIC_EOA --starting-nonce REVIEWED_DECIMAL_NONCE --output /review/new-sequence.json` | Review conditional deployment sequence |
 
 Replace placeholders; no private key/RPC is used. All44 calls must be ordinary
 successful transactions from the actual same bootstrap EOA, with no unexpected
@@ -2077,13 +2085,12 @@ journal, service, Anvil, website or monitoring change is made by this tool.
 ### Prepare unsigned pre-seal configuration
 
 After reviewing constructors/bindings, use the [fresh configuration planner](PRESEAL_CONFIGURATION.md).
-It covers twelve setup families with fixed current ABI calls, actual bootstrap
+It covers the selected build's setup families with fixed ABI calls, actual bootstrap
 as the conditional pre-seal caller and missing inputs explicitly blocked.
 
 | Tool/action | Required inputs | Example | Effect |
 | --- | --- | --- | --- |
-| Prepare setup review | Reviewed copy of `config/preseal-preparation.example.json`; NEW output path | `python scripts/prepare-preseal.py --input /review/preseal.json --output /review/NEW-review.json` | Review conditional setup calls |
-| Pin current build | Exact supported current build | Add `--build-profile activation-final-six-20261118` | Freeze current ABI selection |
+| Prepare setup review | Reviewed [V12 example](../config/preseal-preparation.fixed-artwork.example.json), assembled capsule and new output | `python scripts/prepare-preseal.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-preseal.json --output /review/NEW-review.json` | Review conditional setup calls |
 | Inspect missing values | Output `missing_inputs` and each step's fields | Review `steps[].missing_inputs` | Resolve explicit setup blockers |
 | Inspect deliberate stops | Output `explicit_operating_stops` | Empty venues, converterOFF, maximumGap0, per-pool operationsOFF | Identify intentionally stopped operations |
 
@@ -2105,7 +2112,7 @@ output after late failure before choosing another new path. Manifest SHA is not
 an on-chain reviewHash or permission. No nonce/gas/signature/seal is prepared.
 
 Independently verify actual fresh/unsealed/zero-mint state, bootstrap/canConfigure,
-code/getters/bindings, feeds/markets/VRF and empty upstream SeaDrop lists. Recheck
+code/getters/bindings, feeds, markets, fixed artwork and empty upstream SeaDrop lists. Recheck
 current sale price/payee/payers/windows and future `setMintEnd` at inclusion;
 simulate and review full fees before separately authorized execution. This tool
 does not clear/restart a partial setup or adopt an old profile. Existing services,
@@ -2121,6 +2128,14 @@ point this workflow at an existing node, journal, website or public endpoint;
 controlled external dependencies do not qualify live venue/SeaDrop operation or
 Robinhood deployment fees. Follow the guide for output preservation, shutdown,
 required final reads and separate release requirements.
+
+Use the [V12 commands](#offline-audit-and-evidence-tools) with the selected
+capsule. Expect 25 local creations, 19 local binding transactions, 39 instances
+and 124 final observations. Reconcile all 44 full-cap simulations, estimates,
+padded simulations, nonce reads, receipts and CREATE traces offline. Preserve
+any failed output and start a fresh isolated run only after diagnosis. The
+constructor fixture intentionally has no configured sale. Use the
+[configured sale observer](#observe-the-unsealed-v12-sale) separately.
 
 ### Metadata2 construction and cold-read review
 
@@ -2154,7 +2169,7 @@ lifecycle and principal status. A successful RPC alone does not prove a healthy
 priced read. Explicit unavailable/Parked fallback and `LP exited` are valid only
 for their corresponding states; no Dormant or paid status may be invented.
 
-Current controlled worst is 826,831 gas (unrevealed),992,198 with 20% padding, at a
+The historical mint2 controlled worst was 826,831 gas (unrevealed),992,198 with 20% padding, at a
 41-byte test URI/full-width ID. This is an observed local budget, **not a default
 change, universal minimum, real Oracle/feed cost or OpenSea limit**. Select final
 URI/content and qualify actual source/provider/marketplace responses before
@@ -2167,15 +2182,15 @@ service or keeper restart; deploying/adopting new runtimes is separately reviewe
 Use the [complete before-seal guide](SEAL_READINESS.md) and its source inventory.
 Primary mint is OpenSea through SeaDrop; OpenSea still reads the collection's
 `tokenURI`, so its fixed artwork/renderer remain our responsibility. The new
-scheme check rejects bare `ipfs://` / `ar://`, not wrong content or unavailable
-files. Review the actual chosen URI length and every evolution path.
+V12 planner checks [directory syntax](#fixed-artwork-at-mint). Review the
+actual immutable content and every evolution path independently.
 
 The unsigned pre-seal output now includes `seal_boundary_review` for all39
 construction instances and selected critical reads. Every actual identity and
 seal-readiness field stays unverified; complete offline inputs do not authorize
 sealing. In particular, verify pre-seal SeaDrop and LP-converter bindings, the
-fixed native venue graph, correct home chain, initial VRF and still-future sale
-end. A previously configured mint end can expire during bootstrap and become
+fixed native venue graph, correct home chain, V12 order hash and the initial sale
+deadline. A previously configured mint end can expire during bootstrap and become
 unextendable even with zero NFTs. Generic `Access.seal` is not a full release
 validator and does not automatically reject every such omitted integration.
 
@@ -2194,8 +2209,8 @@ evolution paths, then independently complete every other seal prerequisite.
 The nonempty check does not validate a CID, hosted content or OpenSea retrieval.
 A rejected seal preserves bootstrap and bindings; a successful seal erases
 bootstrap and permanently prevents changing the artwork root. Do not seal merely
-because this one read succeeds. Use the fresh `activation-final-six-20261118` build
-family; older construction receipts retain their original controller scope.
+because this one read succeeds. Use the [fixed-artwork V12 capsule](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+Older construction receipts retain their original controller scope.
 
 ### Fixed ZZZ setup order
 
@@ -2220,7 +2235,7 @@ exit does not gain a conversion/buyback dependency.
 | Need | Procedure and boundary |
 | --- | --- |
 | Exact version, modules, helper runtimes and addresses | [Address inventory](DEPLOYMENT_ADDRESSES.md) and [schema17 preflight](PRODUCTION_PREFLIGHT.md), which observes17 modules/20 callable helpers and2 inert Factory data children; schema9/custody4, schema8/7/6 and older profiles are explicit historical inspection only. Observed code cannot approve its own runtime pin; retain creation-to-anchor policy history. |
-| OpenSea primary mint and VRF | [Mint qualification](MINT_INTEGRATION_QUALIFICATION.md). Buyer gross 0.05 ETH, recipient net of actual platform fee, gas separate. Fresh SeaDrop mint2 supports free team, paid allowlist and public phases; exact platform onboarding/fee/VRF qualification remains open. |
+| OpenSea primary mint and artwork | [V12 checkout](#resume-unsigned-opensea-checkout-qualification). Default paid gross is 0.05 ETH per NFT with the platform fee deducted and gas separate. Preserve free TEAM, paid ALLOWLIST and PUBLIC. Confirm custom publication, actual checkout, fee and content delivery. VRF applies only to mint2. |
 | USD providers, proxy controls and update services | [Price security](PRICE_SECURITY.md), [service decisions](PRODUCTION_SERVICES.md) and optional [Pyth reader](PYTH_PRICE_SOURCE.md). Review upstream independence, update costs, funding and recovery; a matching ABI is not provider qualification. |
 | Website read/unsigned review | [Served current3/fresh Entry3/accounting7 boundary](CURRENT_WEBSITE_PROFILE.md). Fresh profile7 readers are separate from the served accounting3 browser reader; source support is not a rollout. Neither accepts a historical accounting2 reader by relabeling. The [local source9/schema4 consumer](SOURCE9_WEBSITE_PROFILE.md) supports fresh reads/unsigned reviews; local actual Entry3 activation/growth evidence uses explicitly seeded depth; real market/provider/service/site acceptance remains open; public DEPLOYMENT is null and signing Anvil-only. |
 | RPC and exact frozen audit inputs | [Bounded RPC qualification](RPC_PREPARATION_QUALIFICATION.md) and [frozen review bundle](FROZEN_REVIEW_BUNDLE.md). A timeout is not proof of rejecting missing blocks; package export is not audit approval. |
@@ -2583,8 +2598,10 @@ Old deployments and journals retain their explicit historical profiles.
    `policyRevision`. Every reconfiguration, including change-and-restore,
    invalidates old samples. Ordinary pause permits configuration; preparation,
    canonical lifecycle and principal exit retain their locks.
-3. Use explicit accounting7/ProtocolPolicy1/portfolio2/maintenance3/confirmation3/LP2/quality1
-   keeper/API configuration, Budget4 and the complete fixed helper graph.
+3. Use the reviewed keeper/API configuration, Budget4 and the complete
+   fixed helper graph for that deployment. The older accounting7/ProtocolPolicy1/
+   portfolio2/maintenance3/confirmation3/LP2/quality1 configuration cannot
+   qualify V12. [Check keeper compatibility](#start-a-current-keeper-configuration).
    Match runtime pins and source, preserve pending/nonce/spend truth, and use
    controlled restart for local config/release changes. An on-chain setter alone
    normally needs no host restart. Preflight/health can validate policy during
@@ -4150,7 +4167,13 @@ the original journal; do not clear a retry or resend a saved transaction.
 
 ## Revenue operations
 
-Fresh [accounting7 LP rewards](EXACT_LP_ALLOCATION.md) are connected to Vault, Membership, claims, conversion and canonicalV10. You do not manually checkpoint or change weights: Vault calls `syncShares` after its atomic share writes, and Membership calls `syncMembership` after activation. Both settle old money with stored old weights first. Holder `Rewards.claim(id,asset)` or the fixed ClaimRouter pays only the actual owner; pause preserves funded claims while canonical state is operating. `claimableComponents(id,asset)` reads the whole breakdown; no price feed is needed.
+[Accounting7 LP rewards](EXACT_LP_ALLOCATION.md) connect to Vault, Membership,
+claims, conversion and the matching canonical coordinator. Vault calls `syncShares`
+after its atomic share writes. Membership calls `syncMembership` after activation.
+Both settle earlier fees with stored old weights first. No manual checkpoint or
+weight change is required. `Rewards.claim(id,asset)` or the fixed ClaimRouter
+pays only the actual owner. Pause preserves funded claims while canonical state
+is operating. `claimableComponents(id,asset)` reads the breakdown without a price feed.
 
 A real `PoolManager.donate` becomes funded fee growth and is allocated at harvest
 like other actual LP receipts. An unsolicited raw Vault balance remains a prefund,
@@ -4475,7 +4498,13 @@ The shipped `keeper/config.example.json` is a historical accounting3 template;
 `keeper/config.holder-exit.example.json` is historical accounting4. Neither is a
 ready-made profile7 operating configuration. Do not merely relabel their version.
 
-Prepare a separately reviewed configuration with accounting7, protocol_policy_version1, maintenance3,
+**V12 compatibility remains open.** The current monitor and health checks
+require `protocol_policy_version:1` for accounting7. The V12 capsule uses
+ProtocolPolicy2. Do not copy the version1 configuration, edit pins to force
+acceptance or adopt old journals. Qualify matching software, checks, runtime
+pins, new state and recovery before starting a V12 keeper.
+
+For the earlier mint2 build, prepare a separately reviewed configuration with accounting7, protocol_policy_version1, maintenance3,
 confirmation3, portfolio2 and quality1. Select explicit `execution_price_version:1`
 with `lp_routing_version:3` for the fresh execution-source capability; omission/0
 retains the separately reviewed historical LP2 profile. Exact module/Budget/helper
@@ -4524,15 +4553,16 @@ budget to hide a failed estimate; review the actual gas/capacity first.
 ### Royalty opening and capacity controls
 
 Follow [the complete window/capacity procedure](ROYALTY_LAUNCH_WINDOW.md).
-Fresh mint reviews use the Vault's composite fingerprint: core sale/VRF policy,
-NFT, receiver, mintEnd and mintEndRevision. Read `RoyaltyRewards.mintEndRevision()`
-with the sale end, then `Vault.mintPolicyFingerprint()` from the same confirmed
-snapshot. Every accepted end setter increments the revision, even the same value;
-old reviews remain invalid if you restore an old end. The Vault rechecks after
-mint-payment callbacks. `ProtocolPolicy.mintFingerprint()` alone is insufficient.
-No restart is needed for this on-chain setter; refresh pending unsigned reviews.
+For the original V12 sale, read `RoyaltyRewards.mintEnd()` and
+`mintEndRevision()` together at one confirmed block. Every successful end
+setter increments the revision even for the same value. Refresh the sale
+review and the matching SeaDrop settings after a change. No restart is needed.
+V12 `ProtocolPolicy.mintFingerprint()` binds the sale policy. The unbound
+direct-mint fixture uses `Vault.mintPolicyFingerprint()` to include the NFT,
+royalty receiver, end and revision. Neither fingerprint is an input to
+OpenSea calldata. Check the actual helper and platform terms separately.
 
-Set NFT.setMintEnd(end) to the final OpenSea stage Unix end BEFORE minting; match
+Only on the original sale, set `NFT.setMintEnd(end)` to the final OpenSea stage Unix end BEFORE minting. Match
 all mint paths. Governance can revise it while the previous sale remains open.
 After closing it is fixed. Royalty claims open1hour later, independent of LP
 claims. An activation at the deadline is late. Source's initial allocation is
@@ -4560,7 +4590,7 @@ reviewed descriptors/worker profiles. Capacity cannot decrease or remove a token
 A review hash is not a gas proof. No public-chain expansion is qualified here.
 
 Use reporting5 and explicit keeper royalty_settlement_version4 (no royalty swaps).
-Old profiles/journals remain separate. Current canonicalV10 requires initial allocation of
+Old profiles/journals remain separate. [Canonical V12](CANONICAL_HANDOFF.md#royalty-opening-before-freeze) requires initial allocation of
 every admitted currency complete before capture; sync each after opening first.
 Emergency LP/terminal return remains independent. No server restart/deployment is
 implied by a source/config edit; deploy reviewed matching services separately.
@@ -4788,8 +4818,24 @@ original policy and procedures below. [Fresh build procedure](DEPLOYMENT_PREPARA
 | `NFT.MINT_ARTWORK_PROFILE()` | None. Expect `3`. | Verify mint profile |
 | `NFT.artworkOrderHash()` | None. Expect `0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646`. | Verify fixed artwork order |
 | `NFT.artworkAtOrdinal(ordinal)` | One-based `uint256` mint index, e.g. `1`. Range `1…1000`. Returns rarity, palette, pattern and primary color. | Inspect assigned artwork |
-| `NFT.setBaseURI(baseURI)` | Governance configuration while unsealed, only once if initially empty. Use the reviewed `ipfs://…/` or `ar://…/` artwork root. | Bind reviewed artwork storage |
-| `NFT.setMintPaused(state)` | Governance, Boolean. For a sale or metadata incident use `true`, recheck verified inputs and use `false` when resolved. | Stop or resume minting |
+| `NFT.setBaseURI(baseURI)` | Bootstrap while unsealed, only once if initially empty. Use the exact reviewed directory below. | Bind reviewed artwork storage |
+| `NFT.setMintPaused(state)` | Bootstrap before seal, governance afterwards. Check `Access.canConfigure(caller)`. For a sale or metadata incident use `true`, recheck verified inputs and use `false` when resolved. | Stop or resume minting |
+
+Use the [V12 constructor profile](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate),
+[local construction rehearsal](#isolated-local-construction-rehearsal) and
+[unsigned configuration planner](PRESEAL_CONFIGURATION.md). Put the same
+directory into `inputs.base_uri` when set at construction,
+`settings.artwork.content_uri` and the observer's `content_uri`. The renderer
+appends filenames directly. Include the **final slash** and preserve case.
+
+* Use `ipfs://CID/` with `Qm` plus 44 base58 characters or `b` plus at least
+  20 lowercase base32 characters (`a–z`, `2–7`), or `ar://TRANSACTION_ID/artwork/`
+  with a 43-character ID from `[A-Za-z0-9_-]`.
+* Optional subdirectories use `[A-Za-z0-9._~-]+`. No dot or double-dot
+  segments, empty segments, percent escapes, query or fragment. The full
+  ASCII URI including scheme and trailing slash must fit 4,096 bytes.
+* Syntax does not verify availability or contents. Retrieve and check every
+  file against the reviewed catalogue before the irreversible binding.
 
 Review the catalogue, the order hash, the immutable artwork root and the full
 Merkle sale plan before publication. The artwork assigned is the next global
@@ -4803,9 +4849,9 @@ visible rarity weight and earn royalties only once activated.
 On failure, check the exact receipt and then the on-chain ordinal and owner.
 A reverted mint batch preserves the original ordinal, sale counts and ETH
 payments. A confirmed mint uses its fixed artwork immediately. There is no
-provider or reveal job to restart. Same-chain replacement needs an exact
-fixed-artwork peer with the same order and continues from the next imported
-ordinal. The new NFT canonical writers are internal module calls.
+provider or reveal job to restart. [Same-chain replacement](#whole-collection-replacement)
+requires the original sale to have ended and royalties to have opened.
+Unused ordinals stay unused. The NFT canonical writers are internal module calls.
 [Changed callable signatures and exact inputs](../profiles/fixed-artwork/FUNCTIONS.md).
 
 Keep the Merkle team/allowlist proofs and public checkout. Obtain actual
@@ -4839,87 +4885,131 @@ while the production LP pool is undecided.
    Save the observed stage UUID, type and UTC window with each payload.
    Resolve missing stage data before accepting a match.
    [Unsigned mint builder](https://docs.opensea.io/reference/build_drop_mint_transaction).
-3. Keep the original payloads privately and normalize each for the
-   [offline reviewer](#review-a-saved-mint-transaction-offline). Check chain,
-   NFT, SeaDrop, sender, minter, quantity, proofs, phase and gross wei.
-   Bind the sender from the actual checkout or reviewed wallet intent,
-   since the documented mint response supplies no sender. Verify the fee
-   recipient and payout terms against the accepted drop configuration.
-   Record the source, manifest and payload hashes and exact result. Compare
-   the expected platform fee and creator net within the gross price.
+3. Prepare the [source-bound manifest](OPENSEA_MINT.md) independently.
+   Capture the exact successful builder request and response **body bytes**
+   in a private directory as `team.request.json` and `team.response.json`,
+   then the same pair for `allowlist` and `public`. No headers, credentials,
+   SDK transformations or edits. Preserve origin evidence separately. The
+   response omits the sender. Obtain it from the actual wallet intent.
+4. Save an independent `PLAN.json` with exactly these fields. Use decimal
+   strings without padding unless a JSON integer is specified. Limit the
+   plan and each captured body to 64 KiB each and the manifest to 8 MiB.
+
+| Object | Exact inputs | Source and checks |
+| --- | --- | --- |
+| Plan | `schema`, `slug`, `manifest_review_hash`, `mint_end`, `stages` | Integer `1`, admitted drop slug (1–255 ASCII letters, digits, `_` or `-`), reviewed manifest `review_hash`, public end as Unix seconds, then exactly `team`, `allowlist` and `public` objects. |
+| Each stage | `stage_uuid`, `path` | Distinct nonzero UUID, 32 hex digits or standard hyphenation, matching the builder exactly. Recorded path `/api/v2/drops/SLUG/mint` using that slug. |
+| Each stage | `caller`, `minter`, `quantity`, `review_timestamp` | Sender and NFT recipient addresses. A different sender requires an approved payer. Quantity `"1"`–`"10"` subject to proof and sale limits. Actual review time in Unix seconds inside that phase's inclusive window. |
+| Request body | `minter`, `quantity`, `expected_stage_uuid`, `max_mint_price` | Quantity is a JSON integer here. Match the intent and exact gross wei string above. Optional `skip_balance_check` may only be `false`. No `token_id`. |
+| Response body | `chain`, `to`, `data`, `value` | Expect `robinhood`, the reviewed SeaDrop singleton, exact unsigned calldata and total wei as a decimal string. |
+| Response body | `stage_uuid`, `stage_type`, `stage_start_time`, `stage_end_time` | Require `merkle_presale` for TEAM and ALLOWLIST, `public_sale` for PUBLIC. Boundaries must match the plan exactly in whole-second UTC ISO 8601 using `Z` or `+00:00`. |
+
+Run the three-stage check **offline**. Use fresh output filenames throughout.
 
 ```text
-python scripts/prepare-opensea-drop.py review-mint /review/checkout-review.json --source-capsule /review/NEW-fixed-artwork-source --output /review/NEW-checkout-review-result.json
+python scripts/review-opensea-checkout.py /review/PLAN.json --manifest /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source --captures /review/private-bodies --output /review/NEW-result.json
 ```
 
-The custom path is currently blocked on OpenSea confirmation. No project
-drop slug or original unsigned OpenSea payload has been recorded. Ask for
-pre-deployment confirmation of the custom publishing path and whether OpenSea
-can supply unsigned staging payloads for all three stages. If OpenSea needs a
-deployed collection, record that prerequisite for a separate decision.
-An offline intent match leaves hosted checkout, executed payment and ownership,
-and live metadata delivery to their respective qualification steps.
+Preserve the original bytes with the plan, source, manifest, reviewer, request,
+response and calldata digests. Check each `intent_review_hash`, gross, expected
+fee and creator net. TEAM pays zero. Paid fee is `floor(gross × feeBps / 10000)`
+once per payment, with the balance to the creator. These are predictions.
+A missing stage, duplicate key, unknown field, stale source, altered proof,
+sender or value mismatch stops the review. Diagnose the reported step and
+obtain a consistent fresh set. Never repair original responses or substitute
+a [normalized one-mint check](#review-a-saved-mint-transaction-offline).
+A different custom API format needs its own reviewed binding.
+
+OpenSea custom publication, the project slug and the three genuine payloads
+remain outstanding. A matching file cannot authenticate the platform, prove
+the sender, establish actual settlement, or demonstrate that all wallet
+limits still fit. Request staging examples and publishing details from
 [OpenSea developer support](https://support.opensea.io/en/articles/8867137-do-you-offer-technical-support-for-developers).
+If a deployed collection is a prerequisite, record that dependency for separate
+authorization. See the [API schemas](https://github.com/ProjectOpenSea/api-types/blob/main/opensea-api.json).
 
-Before irreversible mint-transport binding, obtain OpenSea's supported route for
-this custom Merkle collection and its Access authority. Ask for the actual
-ownership proof, typed-setter publication path and a saved unsigned mint payload
-for TEAM, ALLOWLIST and PUBLIC in their respective windows. Compare each payload
-with the reviewed root, stage, lifetime cap, recipient, permitted payer, proof,
-exact gross ETH, platform fee, and creator proceeds using the [offline review](#review-a-saved-mint-transaction-offline).
-Check inclusive on-chain boundaries and match the actual last-stage end to
-`mintEnd()`. A matching SeaDrop runtime is a prerequisite. Standard Studio's
-signed-presale, boundary and publishing behavior leaves this custom route open.
-See the [current platform and provider gates](MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
+#### Observe the unsealed V12 sale
 
-Use the [complete mint procedure](OPENSEA_MINT.md) for fresh mint2/helper1,
-canonicalV10 and schema17. Initial allocations are20 free team,500 paid
-allowlist(one per distinct listed address), and480 public FCFS. Unsold
-allowlist supply rolls into public; unused team slots remain reserved
-(`releaseUnusedTeamToPublic=false`). All allocations stay within1000 and
-issued counts never reset. Wallet limits are lifetime original-recipient
-counts across all phases, even after NFT transfers.
+Use this **read-only** check on the original configured sale only, once a
+separately authorized deployment exists. The isolated constructor fixture has
+no configured sale. The observer never signs or sends transactions. Generate
+a private template and fill a separate copy from reviewed records.
 
-Deploy the fixed metadata renderer before the fresh three-argument NFT,
-then the collection-specific mint helper. Bootstrap binds that helper
-once before seal/any mint. Governance configures future plan terms after
-seal. The singleton SeaDrop/runtime and helper cannot be swapped later.
-V10 replacement also requires the same SeaDrop address/runtime across peers;
-it is not a mint-transport recovery/rotation path. Review this fixed dependency
-before sealing if a future transport change is required.
-The original two-word VRF request and dormant state are preserved; no
-LP/royalty rights are granted by a free or paid mint alone.
+The [separate local exercise](../evidence/fixed-artwork-launch-20261212/SALE.json)
+checked the same sale before and after the deadline was set. Its second
+snapshot had mint paused and global pause off. The very next block paused
+the protocol. Always check subsequent changes and use a new confirmed
+snapshot before acting. A matched block establishes only that block's state.
 
-Prepare/review the exact plan and proofs with
-`scripts/prepare-opensea-drop.py`; it never contacts a chain or submits.
-Call `Mint.configure(config,expectedMintPrice,reviewHash)` using its full
-15-field tuple and exact current governed price. Synchronize the NFT-keyed
-`updatePublicDrop`, `updateAllowList`, `updateCreatorPayoutAddress`,
-`updateAllowedFeeRecipient`, `updatePayer`, optional `updateDropURI`, and
-`setMintEnd` as described in that procedure. Partial/mismatched setup
-blocks minting rather than silently selecting another price or route.
-Schema17 preflight cross-checks `currentPhase()` against that same confirmed
-block timestamp and inclusive windows. Phase0 is valid before/between/after
-stages; it is not an error requiring the sale to open. Refresh inconsistent
-observations with the read-only observer; never edit time/phase to force a pass.
+```text
+python scripts/observe-fixed-artwork-mint.py --template --output /review/NEW-sale-template.json
+python scripts/observe-fixed-artwork-mint.py --input /review/reviewed-sale.json --manifest /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_REVIEW_RPC --output /review/NEW-observation.json
+```
 
-Before a live sale change, pause/reconcile minting, publish matching
-proofs and settings, simulate the actual platform transaction, then
-deliberately unpause. No keeper restart is required by on-chain sale
-settings. End-of-sale restrictions still apply. Direct Vault paid mints
-are disabled when the primary helper is bound; `mintSeaDrop` and the
-zero-value Vault recording branch are authenticated module callbacks,
-not operator/free-mint shortcuts. Signed/token-gated/list-rotation
-setters and max-supply changes always revert.
+Use the endpoint's **environment variable name** only. Supply the same V12
+proof manifest and capsule as above. The input limit is 512 KiB. Use JSON
+integers for the numeric fields here and actual Booleans for both pause flags.
 
-SeaDrop receives buyer gross ETH and atomically pays platform fee then
-creator net after the NFT callback. Do not infer price from
-`Vault.DormantMinted.mintPrice`: it is0 on this path because the Vault
-receives no proceeds. Rejected payment/receiver/provider calls revert
-the whole mint. The website mint remains demonstrative; no public
-signer, deployment or service rollout is authorized. Actual OpenSea
-custom-drop acceptance, exact fee/payers, VRF and operating gas remain
-unqualified.
+| Template fields | What to supply and verify |
+| --- | --- |
+| `schema`, `build`, `chain_id`, `genesis_hash` | `1`, `fixed-artwork-20261212`, `4663` and the independently verified genesis hash. Hashes use `0x` and 64 hex digits. |
+| `observed_block`, `minimum_confirmations` | Confirmed canonical header with positive uint64 `number`, `timestamp` in Unix seconds and exact `hash`. Use the reviewed depth from 1 to 1,024. Anchor and both observed heads must precede `teamStart`. |
+| `bootstrap`, `governance` | Access bootstrap and governance addresses. Require `pendingGovernance()` zero and active bootstrap configuration rights. |
+| `mint_paused`, `protocol_paused` | Independently intended `NFT.mintPaused()` and `Access.paused()`. A snapshot match does not require either flag to be true. Verify intended closure separately. |
+| `manifest_review_hash`, `content_uri` | Manifest `review_hash` and exact immutable [artwork directory](#fixed-artwork-at-mint). |
+| `sale_revision`, `helper_revision` | Positive uint64 `ProtocolPolicy.salePolicy().revision` and `SeaDropMint.revision()`. Successful `configure` and each successful NFT-forwarded SeaDrop update increment the helper revision. Read it again after setup. |
+| `mint_end_revision` | uint64 `RoyaltyRewards.mintEndRevision()`. Zero requires unset end and opening time. This produces `interim_without_deadline=true` and cannot clear the sale gate. Otherwise verify `mintEnd()==publicEnd` and `royaltiesOpenAt()==publicEnd+3600`. |
+| `contracts` | Supply distinct `address` and reviewed `runtime_keccak256` for each of `access`, `protocol_policy`, `canonical`, `vault`, `nft`, `metadata_renderer`, `royalty_rewards` and `seadrop_mint`. Hash actual runtime bytes with immutable values resolved. SeaDrop itself is pinned separately. |
+
+Compare `anchor`, `final_head`, `runtime_count`, `getter_count`, plan and
+expectation digests, pause flags and `mint_end_set`. A match checks an unsealed,
+unissued original graph, helper terms, root, payout, fee, payer set, fixed
+order and ordinal samples 1 and 1,000. The 5% royalty query verifies the
+requested recipient and rate. Marketplace payment remains external.
+`prelaunch_snapshot_matched` cannot replace full [pre-seal verification](PRESEAL_CONFIGURATION.md),
+catalogue checks, platform acceptance or a separate release decision.
+
+The check uses a canonical block hash, a 60-second budget, 256 calls, 512
+POSTs and at most 1M gas per getter. On a refusal preserve the evidence,
+inspect the named getter or input, verify chain, confirmation depth, time,
+runtime and permissions, then use a fresh reviewed anchor and output. Never
+substitute latest state or change a reviewed expectation to fit the result.
+If TEAM has begun, a pre-sale snapshot can no longer qualify that sale.
+
+#### Configure and recover the original V12 sale
+
+Follow the [complete mint procedure](OPENSEA_MINT.md). Initial allocations are
+20 free team, 500 same-price allowlist (one per listed address) and 480 public
+FCFS. Unused allowlist supply rolls into public. Keep unused team slots reserved
+(`releaseUnusedTeamToPublic=false`). Supply stays within 1,000 and lifetime
+limits track original recipients across stages even after transfers.
+
+Bind the renderer, NFT and helper in [constructor order](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+Bootstrap binds the singleton-specific helper once before sealing and any mint.
+Canonical replacement requires matching transport and cannot rotate a failed
+singleton. A free or paid mint gives fixed artwork and a Dormant NFT. LP and
+royalty participation require activation.
+
+For a separately authorized configuration, use the reviewed manifest's
+`Mint.configure(config,expectedMintPrice,reviewHash)` with the full 15-field
+tuple and exact current unit price. Match NFT-keyed `updatePublicDrop`,
+`updateAllowList`, `updateCreatorPayoutAddress`, `updateAllowedFeeRecipient`,
+`updatePayer`, optional `updateDropURI` and `setMintEnd`. Phase 0 is normal
+before, between and after inclusive stages. Review the exact on-chain state
+after changes and simulate the current platform transaction before accepting it.
+
+For a live change, pause and reconcile minting, publish matching proofs and
+settings, simulate, then deliberately unpause. No keeper restart is required.
+End-of-sale restrictions still apply. Direct Vault paid mints are disabled
+once bound. `mintSeaDrop` and the Vault recording branch are authenticated
+module callbacks. Signed, token-gated, singleton rotation and supply changes
+are unsupported.
+
+SeaDrop receives gross ETH and pays the fee and creator net atomically after
+the NFT callback. `Vault.DormantMinted.mintPrice` is zero on this path because
+the Vault receives no proceeds. Rejected payments or receivers revert the
+mint. Check receipts before retrying. The website mint remains demonstrative.
+
 
 ## Metadata lifecycle and marketplace recovery
 
@@ -4980,7 +5070,18 @@ procedure is added. Old profiles/reviews/journals remain source-scoped.
 
 ## Mint and metadata
 
-For accounting7, write randomness policy through **ProtocolPolicy**, not the NFT.
+Use [fixed artwork at mint](#fixed-artwork-at-mint) for V12.
+Governance can change display thresholds. Enhanced must be positive and
+Singularity strictly higher. Defaults are 1,000 and 10,000 USD, encoded
+with 18 decimals. Changes emit ERC4906 invalidation and preserve traits,
+balances, rarity and eligibility. Activated stage 1 comes from activation.
+The initial USD minimum does not guarantee a permanent valuation floor.
+
+### Historical mint2 randomness only
+
+These controls and readiness responses apply only to earlier builds with
+provider draws. V12 has no randomness configuration or pending draws.
+For mint2, write randomness policy through **ProtocolPolicy**.
 Configure before sealing/import preparation with the reviewed coordinator,
 expected runtime codehash, lane, subscription ID, confirmations, callback gas,
 payment mode and reviewHash. Initial defaults remain unconfigured. After all
@@ -4996,11 +5097,6 @@ and `RandomnessSettingsConfigured`. Stop new mints during an outage with
 Raising the future callback budget cannot repair an already-created request.
 New source controls do not add them to existing sealed code or select a provider.
 
-Evolution thresholds are now governed display settings; positive enhanced and
-strictly higher singularity USD18 values retain defaults1000/10000. They emit
-ERC4906 invalidation and never rewrite traits, balances, rarity or eligibility.
-Activated stage1 comes from real activation, not a permanent100USD valuation floor.
-
 The read API offers `GET /v1/mint-readiness`: confirmed minted/revealed counts, unfinished draws, earliest request/epoch, whether it awaits randomness or finalization, and the separate on-chain `mint_paused` flag. `new_minting_stopped` combines this flag with lifecycle controls; it is not a provider or gas-availability check. It checks inventory consistency and canonical deployment. It does **not** verify subscription funds, provider liveness, elapsed pending time, escrow compatibility or full handoff readiness; those fields are explicitly unverified. Correlate request/fulfillment events for latency and alert thresholds. The endpoint does not deploy a monitoring service or resume the paused chat monitor.
 
 For a provider outage, governance calls `NFT.setMintPaused(true)` directly, with no waiting period. Verify `NFT.mintPaused()` and `MintPauseChanged(true)`. This blocks new NFT mint/randomness requests, including direct Vault callers; the complete transaction reverts without spending the mint payment. Pending original fulfillment and ordered finalization continue. Existing revealed NFTs can still activate/top up, transfer, claim and undergo LP maintenance when their independent guards permit. Pausing during the NFT receiver callback also rolls back that mint atomically.
@@ -5008,6 +5104,8 @@ For a provider outage, governance calls `NFT.setMintPaused(true)` directly, with
 To restart, qualify provider funding/liveness and reconcile pending requests; governance calls `NFT.setMintPaused(false)`, verifies the event/getter and simulates the complete mint. It does not clear global pause, preparation, canonical locks, exhausted supply or broken provider conditions. The mint switch is an operational setting, not an exported economic entitlement: for a replacement explicitly set/review the successor's desired state before locking it for import (fresh deployment default is `false`). It is not copied from the source and is not automatically cleared by handoff/abort. Existing sealed deployments without this function cannot acquire it by configuration.
 
 There is **no pending-request coordinator retarget, reroll, administrator-selected trait or pending-request transfer**. Ordinary LP pool migration/rebalance has no reveal-completion requirement. Global pause remains the wider incident control; hiding the Mint button alone does not stop callers. A permanently unanswered draw still blocks whole-collection replacement.
+
+### Artwork content and marketplace refresh
 
 The current artwork revision replaces Vertical ribs with **Twin circuit routes**
 in the existing `ribs` filename/slot 3. Do not rename or reorder the packed inventory.
@@ -5023,20 +5121,37 @@ Artwork URI is fixed once configured: `setBaseURI` can populate an initially emp
 
 ## Whole-collection replacement
 
-This is a separately reviewed operation, not routine LP maintenance. Current implementation supports **same-chain** replacement only, with every minted draw finalized, buckets parked/None, no outstanding principal or royalty custody plans. Read [the exact handoff sequence](CANONICAL_HANDOFF.md) before any attempt.
+Use [the exact handoff sequence](CANONICAL_HANDOFF.md) for a separately
+reviewed, same-chain, pre-exit replacement. Match V12 peers for the selected
+build. Historical V10 and V11 each require their own exact peer. No cross-profile
+import or transport rotation is supported. Confirm no outstanding custody plans.
 
-Choose the handoff schema before selecting and sealing a release. Retain the
-verified V10 baseline for launch preparation. Compact V11 is an alternative
-source candidate. A sealed V10 source requires a matching V10 successor. A
-release can defer executing the handoff while still reviewing the canonical
-module bindings and their effect on recovery.
-
-Run the [read-only holder inventory and escrow cutover procedure](HOLDER_PREFLIGHT.md) before preparation and again after freeze. Every code-bearing owner requires a review of its ability to release and claim for the exact replacement; a complete inventory is not approval.
-
-1. Independently review the proposed successor's code, economic compatibility and deployment commitment, including when both peers use the same release. Governance is trusted to approve the exact replacement. Inventory every contract or escrow that owns an NFT and confirm it can release and claim for the new contract address. Rehearse the cutover while the old system is still usable. Never rewrite owners to work around an incompatible escrow.
-2. Require `Access.lpExitStarted() == false` and read `CanonicalHandoff.SCHEMA()` on both peers. Compact V11 and historical V10 each require an exact matching schema. Bootstrap calls `prepareImport(sourceController)` on the unused destination before its seal. Qualify actual dependencies, randomness and the source binding. Governance starts the exact preparation notice. New minting, contributions, maintenance and configuration stop. Reveals, transfers, claims and permitted parking remain available.
-3. Finish existing provider responses and ordered `finalizeTraits` calls; confirm `unfinished_draws=0`. This is the selected simple policy: reliable funded provider plus draining before replacement. Do not remove the fully-revealed check if a request is stuck. Cancel the exact notice via `cancelPreparation(noticeHash)` if postponing, then restore ordinary controls deliberately.
-4. Park each live bucket with its exact reviewed request and confirm no live LP remains. Governance calls `freeze()` to stop ownership and accounting changes before capture. Any caller can relay the six ordered `settle(slot)` calls, `exportRows(slot,count)` and `importRows(slot,records)`, `completeImport()`, and each `fund(slot,index)`. Check both coordinators' current handoff ID, cursors and roots before continuing after an interruption.
+1. Review the successor's code, deployment commitment and economic compatibility.
+   Run the [holder inventory and escrow cutover procedure](HOLDER_PREFLIGHT.md)
+   before preparation and again after freeze. Confirm each contract owner can
+   release and claim for the new collection. Never rewrite an owner.
+2. Require `Access.lpExitStarted()==false`, matching `CanonicalHandoff.SCHEMA()`,
+   `NFT.MINT_ARTWORK_PROFILE()==3`, `artworkOrderHash()`, `artworkBaseURI()`,
+   evolution thresholds, helper `configurationValuesHash()` and SeaDrop address
+   and runtime. Verify actual SeaDrop settings on both peers. On the unused
+   successor configure matching historical helper terms but **leave mintEnd
+   unset**. The royalty header imports the expired end. Do not invent a future
+   one. Bootstrap calls `prepareImport(sourceController)` before any separately
+   authorized successor seal.
+3. Before freezing, verify every original fixed assignment. Require the source
+   sale end plus 3,600 seconds, `royaltiesOpen()==true` and [completed opening
+   for every admitted currency](CANONICAL_HANDOFF.md#royalty-opening-before-freeze).
+   Check `RoyaltyOpeningFinalized` and per-currency `InitialRoyaltiesAllocated`
+   events or authenticated inherited state. Anyone may call `syncAll()` or
+   `sync(asset)` without ETH attached, using the zero address for native ETH.
+   A failed currency can still block freeze. Resolve it and simulate again.
+   Governance starts the reviewed notice against the sealed destination.
+   New work stops. Claims, transfers and permitted parking remain available.
+   To postpone before freeze, cancel the exact notice via
+   `cancelPreparation(noticeHash)` and verify actual controls and custody.
+   Commit and funded abort both preserve the expired sale. **No further mint
+   uses an unassigned ordinal**, even if fewer than 1,000 sold.
+4. Pause and park each live bucket with its exact reviewed request. Confirm no live LP remains. Governance calls `freeze()` to stop ownership and accounting changes before capture. Any caller can relay the six ordered `settle(slot)` calls, `exportRows(slot,count)` and `importRows(slot,records)`, `completeImport()`, and each `fund(slot,index)`. Check both coordinators' current handoff ID, cursors and roots before continuing after an interruption.
 5. Verify every root, owner, trait, share, liability, reserve and exact backing. Governance `commit()` atomically retires the source and activates one successor. Finality remains required before service/marketplace cutover. Update canonical address/runtime and complete predecessor-history configuration, payout routing and marketplace collection records; old ERC721 approvals are not imported.
 6. Before commit, `abort()` cancels the importer; return every funded leg via `returnFunds`, then `finishAbort()` only after full restoration. This is not immediate unlock. After successful commit the source cannot be revived by unpausing or cancelling preparation. Late royalty receipts forward one successor at a time through the supported royalty forwarding function. There is no creator-inbox forwarding path.
 
@@ -5050,6 +5165,17 @@ the exact leg. Check the restored balance after each receipt. Governance calls
 Confirm `canonicalState() == 0` and `preparationActive() == false` on the source
 Access. Check `paused()` and the parked bucket separately before reviewing LP
 resume or unpause. Holder claims can resume with the LP still parked.
+
+For V12 compare `recordCount(slot)` with each module's `canonicalCount()`
+after capture. Use the [V12 relay counts](CANONICAL_HANDOFF.md#workflow-size-and-relay-budget).
+The NFT domain contains one header plus one record per minted NFT. For any
+nonempty collection the LP rewards domain includes 2,023 flat node rows.
+Export and import at most eight rows from one domain per call. Check every
+actual gas estimate and use a smaller batch as necessary. Preserve original
+`RecordExported` order and bytes. The [isolated V12 fixture](CANONICAL_HANDOFF.md#isolated-v12-verification)
+covered three NFTs and both outcomes. It does not qualify maximum workloads.
+
+### Historical mint2 handoff comparisons
 
 For compact V11, `count` is the number of wire rows in that call, up to eight.
 A single wire row may cover 32 artwork entries or eight LP nodes. Copy the
@@ -5072,8 +5198,8 @@ necessary even when a single page fits. [V11 gas and proof scope](../reports/CUR
 
 Before starting preparation for an actual V11 handoff, qualify the exact
 provider, complete fees and worst-call gas for both paths. Include preparation,
-parking and all dependent funding or return calls in the operator budget. Keep
-V10 as the baseline until the V11 qualification is complete.
+parking and all dependent funding or return calls in the operator budget.
+V10 is the comparison baseline for this historical compact project.
 [Fee and gas gates](ROBINHOOD_GAS.md#compact-v11-read-only-fee-qualification).
 
 The historical V10 rehearsal used 778 shared coordinator transactions
@@ -5146,11 +5272,11 @@ A successful same-chain handoff does not qualify cross-chain finality, transport
 | Revoke keeper | New authorized keeper actions from that address | Permissionless claims, transfers and allowed fee synchronization remain. Governance must authorize a reviewed replacement. |
 | Disable source asset | Affected contributions | Existing LP/funded claims remain. Earned LP conversion has separate controls; royalty claims retain their original-currency rules. Re-enable only after validation and fresh quotes. |
 | Converter `setEnabled(false)` / `setRouteEnabled(id,false)` | New conversion through that converter/route | Existing earned currencies/credits stay backed; receipts and source claims keep their separate permissions. Review routes/runtime/prices and full simulation before re-enabling; an enabled getter alone is no qualification. |
-| `NFT.setMintPaused(true)` | New NFT mints and new randomness requests | Governance only. Original fulfillment/finalize, existing NFT rights and LP work retain their own guards. Resume with `false`; global/lifecycle controls remain. |
+| `NFT.setMintPaused(true)` | New NFT mints | Bootstrap before seal, governance afterwards. Existing rights and LP work retain their own guards. Resume with `false`. Global and lifecycle controls remain. |
 | `Buyback.setOperatingTradeUSD(0)` | New buyback executions only | Immediate governance; no price/reserve query. Resize/remove keeper buyback tasks to avoid deliberate simulation failures. Accrued reserves stay classified; reopen with a reviewed positive limit no higher than `maxTradeUSD`. Preparation/canonical locks still apply. |
 | `PoolRegistry.disablePool(id,stopDeposits,stopOperations)` | Pool-specific new contributions / ordinary guarded operations; no token/price/venue reads on disable | Governance only; flags only clear. Not universal pause. Reopen with full validated config; parked LP still needs resume. |
 | `AccessController.setPaused(true)` | Ordinary mint, contributions, standalone harvest, rebalance/compound/buyback and moves/resume | Existing Uniswap LP stays deployed and can accrue actual in-range fees. Transfers/funded claims/royalty receipts retain separate guards. Governance unpauses with `setPaused(false)`; no other stopped flag is changed and terminal lpExitStarted is not reversed. |
-| Canonical preparation | New economic work and normal protocol configuration | Existing claims/transfers/reveal/permitted drains; exact notice can be cancelled before freeze. Not a generic pause toggle. |
+| Canonical preparation | New economic work and normal protocol configuration | Claims, transfers and permitted drains remain available. Cancel the exact notice before freeze if postponing. |
 | Canonical freeze | Ownership and ordinary reward/accounting operations | Only handoff settlement/export/funding/abort path. Fully restore abort or complete one successor; no guardian unlock. |
 | `Migration.invalidateParking(bucket)` | An unused parking authorization at its current nonce | No funds move. Collective exit has no cancel/recover/reopen path; failed individual payments stay backed for retry or owner fallback. |
 
@@ -5425,7 +5551,7 @@ API's separate complete-history bounds/unavailable behavior remain unchanged.
 
 The API has a shared 25-second work budget, finite RPC counts and expiry checks; command-line HTTP servers use a separate request process with a 30-second supervisor deadline and bounded termination cleanup. A blocked request must not leave abandoned work running. Keep it behind authenticated/reviewed ingress as appropriate, TLS, request-size/rate/connection limits and monitoring; the loopback example is not public hosting approval. A timeout/stale quote means **retry from a new snapshot**, not increase slippage or return an old transaction. No API worker holds a signer. See [API](FRONTEND_API.md) and [activation preparation](ACTIVATION_PREPARATION.md).
 
-Watch independent heartbeat/backup age, stale heads, long-pending transactions, nonce drift, RPC failures, disk/permissions, gas balance, budget exhaustion, feed freshness, keeper authorization, range exposure, cumulative execution cost, randomness funding/latency and unexpected dependency changes. Record observation gaps honestly. The desktop chat monitor remains paused; finishing this manual does not restart it.
+Watch heartbeat and backup age, stale heads, long-pending transactions, nonce drift, RPC failures, disk and permissions, gas balance, budget exhaustion, feed freshness, keeper authorization, range exposure, cumulative execution cost and unexpected dependency changes. Monitor fixed-order assignment and metadata retrieval on V12. Monitor randomness funding and latency only on mint2. Record observation gaps. The desktop chat monitor remains paused.
 
 ### Client admission and public API ingress
 
@@ -5461,7 +5587,8 @@ website deployment or paused-monitor restart is part of this procedure update.
 | Unknown broadcast/nonce drift/reorg | Stop new signing, retain exact intent/hash and canonical anchors | Reconcile confirmed/pending transactions through recovery path; no blind resend or nonce reset. |
 | Token blacklist/pause, optional wrapper upgrade or venue unusable | Stop the affected exposure, preserve ledger, review the actual dependency and exact exit | Policy update only where implemented and safe; venue/token/runtime failure can block parking/claim/abort. A wrapper failure affects an explicitly wrapped operation, not native ETH custody. No blanket rescue function. |
 | Marketplace royalties missing | Check sale consideration, the exact royalty helper and confirmed transfers | Only payments actually received fund holder claims. Marketplace payment is not universally enforced; do not invent accrual or treat an API outage as a missing payment. |
-| VRF unfulfilled / ordered reveals blocked | Verify subscription/provider/request; stop new minting if needed | Use the mint-only governance pause, then original authenticated fulfillment and ordered finalize. Resume deliberately after service checks. No reroll; postpone whole-collection replacement if unresolved. |
+| V12 artwork mismatch | Pause new minting. Compare the receipt, ordinal, traits, order hash and exact URI against the approved catalogue. | Resolve delivery or cache issues before resuming. Escalate an on-chain discrepancy. Never reroll, remint or substitute a new root. |
+| Historical mint2 VRF unfulfilled / ordered reveals blocked | Verify subscription, provider and request. Stop new minting if needed. | Use the mint-only pause, original authenticated fulfillment and ordered finalize. Resume deliberately after service checks. Postpone replacement if unresolved. |
 | Server/disk/backup failure | Stop unsafe signing; alert off-host, preserve damaged evidence | Restore/reconcile state, permissions and storage; qualify health before new work. |
 | Venue/token fails during holder exit | Preserve exact phase, outputs, minima, receipts and liabilities; do not mark paid or erase pending | Governance must finish all bucket closes before payouts become ready. No administrator custody bypass exists. Repair the dependency if possible; lost governance or permanently broken venue/token can block progress. |
 | Bad UI/API release | Roll back the service to a compatible verified build, disable affected UI actions | Verify code/ABI/config/chain/history compatibility before reopening. This does not roll back mined transactions or sealed contracts. |
@@ -5487,6 +5614,10 @@ reconcile/dry-run/restart procedure with original journals. Wrong physical data
 is unavailable/error, never zero or permission to bypass guards.
 
 ### Unsigned mint and claim service
+
+These settings describe the earlier ProtocolPolicy1 service. V12 requires
+separate ProtocolPolicy2 and fixed-artwork reader qualification. Use the
+[V12 sale observer](#observe-the-unsealed-v12-sale) only for its scoped reads.
 
 **Authority:** the service operator enables an unhosted read-only adapter; no
 governance permission or private key is needed. Wallet signatures and contracts
@@ -5706,9 +5837,9 @@ current production integration.
 | Desired future change | Current boundary |
 | --- | --- |
 | Enable/disable ETH or fixed ZZZ; reviewed routes, prices, pool parameters, operators | Governed configuration after sealing, within code constraints; immediate authorization, no delay. |
-| Future direct mint price/recipient, entry minima, gas/idle/display policy | Governed through the bounded ProtocolPolicy helper; exact inputs and economic effects are in [future settings](#future-operating-settings). Existing payments/rights never move. |
+| Future mint price/recipient, entry minima, gas/idle/display policy | Governed through ProtocolPolicy within bounds. [Future settings](#future-operating-settings) explain inputs. For a live sale, match helper terms, proofs and SeaDrop settings before resuming. Existing payments and rights stay unchanged. |
 | Supply/rarity quotas, final traits/art root,80/10/5/5, requested5% royalty rate/weights | No ordinary post-seal setter; protected rights/identity remain. |
-| Randomness provider/lane/subscription/payment | Planned ProtocolPolicy rotation requires every draw finalized; pending requests cannot change or reroll. |
+| Historical mint2 randomness provider/lane/subscription/payment | Planned ProtocolPolicy rotation requires every draw finalized. No provider or draw exists on V12. |
 | Canonical artwork base, module/helper implementations, core strategy/adapter identity | Fixed after sealing. Bounded policy/geometry changes are not a replacement algorithm or arbitrary proxy upgrade. |
 | Future activation/growth minima | ProtocolPolicy allows reviewed USD18 minima>=1USD, growth<=activation; defaults100/5USD. Stronger pool minima and marginal LP floors remain. A smaller minimum changes future participation economics; no deployment/test action is implied. |
 | Exceed normal10% loss ceilings or lower hybrid main below60% | No ordinary configurable path. Defaults3%/1%/3%; main floor6000–9999bps or single mode. Separate paused-governance emergency manifests may explicitly bypass selected financial checks; they are not a way to raise normal caps and can lose nearly all principal. |
@@ -5909,8 +6040,9 @@ stop/restart and irreversible boundaries; the table is an index, not a bypass.
 
 ## Future operating settings
 
-Accounting6 uses the separately predeployed **ProtocolPolicy1** helper and
-PortfolioPolicy2. [Exact semantics, defaults and limitations](ADAPTABLE_POLICY.md).
+The selected V12 graph uses **ProtocolPolicy2** and PortfolioPolicy2.
+Historical mint2 uses ProtocolPolicy1. [Earlier settings and defaults](ADAPTABLE_POLICY.md)
+must be read with the [V12 changes](../profiles/fixed-artwork/FUNCTIONS.md).
 The module address is fixed after seal; bounded values remain configurable.
 Use the governance wallet (bootstrap before sealing), confirmed state, matching
 ABI/runtime pins, meaningful nonzero reviewHash and exact unsigned simulation.
@@ -5919,11 +6051,11 @@ unsealed importer. Configure the successor **before** prepareImport.
 
 | Target and function | Ordered inputs / units | Verify and recovery |
 | --- | --- | --- |
-| Access.bindProtocolPolicy | implementation address; deployed helper.access must match controller, version1 | Bootstrap only, once before consumers/seal. Verify ProtocolPolicyBound and getter. No later replacement/unbind; wrong binding needs fresh deployment. |
+| Access.bindProtocolPolicy | Implementation address with matching controller. Require version 2 for V12. | Bootstrap only, once before consumers and seal. Verify ProtocolPolicyBound and getter. A wrong binding needs fresh deployment. |
 | ProtocolPolicy.setEntryPolicy | uint128 activationUSD, uint128 growthUSD, uint16 maxIdleBps, bytes32 reviewHash | Minima USD18, each>=10^18, growth<=activation; idle0–4000bps. Default100/5USD and500bps. Verify tuple/revision/EntryPolicyConfigured. Restore reviewed values with a new revision; old reviews stay stale. Stronger pool minimum and captured marginal LP floors remain. |
 | ProtocolPolicy.setMaintenancePolicy | uint16 maxIdleBps, bytes32 reviewHash |0–4000bps, default500. Verify MaintenancePolicyConfigured/fingerprint. Relevant confirmation samples restart; does not transfer or reinvest idle itself. |
 | ProtocolPolicy.setGasPolicy | uint32 payoutGas, uint32 sourceCallGas, uint32 royaltySyncGas, bytes32 reviewHash | Each100000–1000000; defaults180000/500000/1000000. Verify GasPolicyConfigured/tuple and lean getters. Simulate actual owner/currency/provider and total transaction gas; reduce batch size if needed. No automatic widening and no change to earned backing. |
-| ProtocolPolicy.setMintPrice | uint128 price, bytes32 reviewHash | Positive native wei; default50000000000000000. Verify MintPriceConfigured, Vault.mintPrice and fresh mint fingerprint. Future direct mints only; OpenSea drop gross/net integration still unqualified. |
+| ProtocolPolicy.setMintPrice | uint128 price, bytes32 reviewHash | Positive native wei, default 50000000000000000. Verify MintPriceConfigured, Vault.mintPrice and fresh mint fingerprint. For future paid OpenSea stages reconcile the [entire sale](#configure-and-recover-the-original-v12-sale) before resuming. |
 | ProtocolPolicy.proposeMintRecipient | address candidate, bytes32 reviewHash | Candidate must be valid external payee, not accounting/custody module. Zero cancels. Verify pendingRecipient/revision/event. Proposal invalidates older mint reviews but moves no funds. |
 | ProtocolPolicy.acceptMintRecipient | No inputs; candidate itself sends | Verify MintRecipientAccepted/current recipient/pending zero. No governance rights granted. To reverse, propose/accept a later payee; never rewrite past payments. |
 | ProtocolPolicy.setEvolutionThresholds | uint128 enhancedUSD, uint128 singularityUSD, bytes32 reviewHash | USD18, 0<enhanced<singularity; defaults1000e18/10000e18. Verify metadata tuple and ERC4906 batch event; market caches may refresh later. Restore reviewed thresholds with new revision; no economic-right changes. |
@@ -5935,13 +6067,15 @@ unsealed importer. Configure the successor **before** prepareImport.
 | Buyback.setMaximumTradeUSD | uint256 limit, bytes32 reviewHash | Positive, <=uint128.max USD18, >=operatingTradeUSD. Verify event/current maximum. setOperatingTradeUSD(0) stops buys; lower operating first when lowering maximum. Fixed reserve ownership and ZZZ remain. |
 
 Read all tuple fields with ProtocolPolicy.entryPolicy/maintenancePolicy/gasPolicy/
-salePolicy/metadataPolicy/vrfPolicy. Their scoped fingerprints and configurationHash
-are separate: sale+VRF bind mint reviews; entry binds contributions; maintenance
-binds its execution; cosmetic/gas/sale changes do not reset unrelated LP evidence.
-A reviewHash is provenance, not an execution fingerprint or on-chain permission.
+salePolicy/metadataPolicy. **The three randomness rows above and `vrfPolicy`
+apply only to mint2.** On V12 the mint fingerprint binds the sale policy.
+Entry and maintenance have separate fingerprints. Cosmetic, gas and sale
+changes do not reset unrelated LP evidence. A reviewHash records provenance
+and grants no execution rights.
 
-Fresh direct mint calls `Vault.mintDormant(expectedMintPolicy)` with the exact
-current price; read Vault.mintPolicyFingerprint **before** the wallet review.
+Only in an unbound local fixture, `Vault.mintDormant(expectedMintPolicy)`
+uses the current price and `Vault.mintPolicyFingerprint()`. A bound V12
+sale uses the [OpenSea checkout](#resume-unsigned-opensea-checkout-qualification).
 Direct Entry3/review-policy2 calls `executeReviewed(request,maximumLossBps,expectedContributionPolicy)`
 using ProtocolPolicy.entryFingerprint. Stale reviews or mid-call policy changes
 revert atomically. No local/public signer extension is included. Old Anvil selectors,
@@ -5984,7 +6118,7 @@ rows cannot be called from your wallet. Follow the linked operation's guards.
 | `POOL_ID` | Admitted contribution destination | `PoolRegistry.contributionPool()` | PoolKey hash; no address |
 | `BUCKET_ID` | Existing NFT/pool bucket | `Vault.nftBucket(NFT_ID)` or `Vault.poolBucket(POOL_ID)` | Shared custody account identifier |
 | `EXPECTED_CONTRIBUTION_POLICY` | Current scoped entry policy | `ProtocolPolicy.entryFingerprint()` | Contribution policy; not reviewHash |
-| `EXPECTED_MINT_POLICY` | Current sale/VRF policy | `Vault.mintPolicyFingerprint()` | Mint policy; not reviewHash |
+| `EXPECTED_MINT_POLICY` | Unbound direct-mint fixture only | `Vault.mintPolicyFingerprint()` | Direct mint policy fingerprint |
 | `CUSTODY_HASH` | Current emergency custody | `Migration.emergencyCustodyHash(BUCKET_ID)` | Exact emergency snapshot identity |
 | `LP_TOKEN_ID` | Actual main PositionManager NFT ID | Read `Vault.group(BUCKET_ID)`; use `lpTokenId` | Physical LP; not PoPL NFT |
 | `PORTFOLIO_HASH` | Current registered physical positions | `LiquidityManager.portfolioFingerprint(LP_TOKEN_ID)` | Includes current physical liquidity |
@@ -6022,6 +6156,10 @@ permits NFT transfers, not contribution spending. Do not use unlimited approvals
 Entry `increase=false` activates; `increase=true` grows existing LP. Its example
 below shows native ETH; fixed-ZZZ input uses its exact token address and
 transaction value0. Artwork and shares change only after confirmed actual LP.
+
+The generated base tables retain their original ABI profile. For the selected
+V12 overlay, apply [the changed signatures and exact inputs](../profiles/fixed-artwork/FUNCTIONS.md).
+Skip every randomness, provider and ordered-reveal operation from mint2.
 
 <!-- BEGIN GENERATED OPERATOR CALLS -->
 

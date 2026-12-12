@@ -179,12 +179,15 @@ records compiler delta and scope limits; this is not independent audit or full C
   original meanings. Never relabel an old proof, deployment or history.
   Custom OpenSea checkout, live observers and operating acceptance remain
   separate. [Operator procedure](docs/OPERATOR_MANUAL.md#fixed-artwork-at-mint).
-  The [unsigned OpenSea checkout review](reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification)
-  confirms the standard Studio incompatibility and the exact fixed-artwork review
-  for synthetic payloads. Obtain OpenSea's custom publishing confirmation and
-  original TEAM, ALLOWLIST and PUBLIC payloads. Reuse build evidence at
-  `cd397826`, preserve Merkle eligibility and royalty weights, and skip
-  unchanged tests. Production pool selection is independent.
+  [Current V12 evidence](reports/CURRENT_REVIEW.md#v12-launch-and-recovery)
+  covers isolated construction, workload inventory, scoped unsigned sale
+  checks and three-NFT commit/abort. Both paths keep the sale closed after
+  the final sale end plus one hour and synchronization of the royalty opening.
+  Keep [OpenSea checkout](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification)
+  blocked pending supported custom publication and genuine platform responses.
+  The scoped pre-sale observer cannot approve the wider V12 inventory.
+  Use the [V12 workload check](docs/WORKLOAD_COVERAGE.md#fixed-artwork-v12)
+  with the assembled capsule. Prior V10/V11 scopes below predate V12 selection.
 
 - The `canonical-compact-20261212` source candidate uses matched canonical V11
   peers. Artwork uses 32 pages and LP nodes use 253 full-coverage bitmap pages.
@@ -207,7 +210,7 @@ records compiler delta and scope limits; this is not independent audit or full C
   uses bootstrap prices. Separate compute estimates are projected at canonical
   Robinhood block136067201. Preserve distinct runtime, fee and workload scopes.
   [Isolated Nitro replay](evidence/canonical-v11-nitro-replay-20261212/INDEX.json).
-  Retain V10 for launch preparation. The stock unsigned planner admits the
+  Retain V10 as the fixed-artwork source base. The stock unsigned planner admits the
   exact 100-source V10 view at project revision `7b55c890`, with pinned
   dependencies and artifacts. A sealed V10 source requires matching V10 peers.
   The recovered 1,000-NFT V11 calldata proves an offline planning screen only.

@@ -75,12 +75,13 @@ never automatically resends an uncertain transaction. Use the
 
 ## Release and operating boundaries
 
-The source-current normal Solidity build is `activation-bitmap-20261202`
-(explicit payload7/allocation2, accounting7, custody5, mint2/canonicalV10). Its
-royalty enrollment bitmap preserves logical rights and the public ABI. Frozen
-F6/payload6, journals, checkpoints and served sites keep their original identities.
-Use fresh source/runtime/factory pins; this is no deployment or service adoption.
-[Current scope](reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
+The selected [fixed-artwork V12 build](docs/DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+uses a pinned V10 base and an explicit overlay. Minting assigns the next
+public artwork immediately, with no VRF. Buyers can see upcoming rarities.
+The same Merkle eligibility, exact payments and activation-based royalty
+weights apply. [Local construction and recovery](reports/CURRENT_REVIEW.md#v12-launch-and-recovery)
+are separate from [OpenSea checkout qualification](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
+V10, compact V11 and existing operating profiles keep their original identities.
 
 Final production-pool selection is deferred. The supplied native ETH/ZZZ pool
 remains an isolated test target, including explicitly synthetic liquidity;
@@ -95,7 +96,7 @@ still unqualified. No public signing or running-site change is implied.
 The selected non-live contribution profile is32M gas/full20% padding;
 maintenance is24M/full25%, and claims12M/full20%. Qualification is workload-specific.
 Real prices/routes, complete provider fees/capacity, maximum states, authorities,
-custom OpenSea/VRF/content, current consumers, operating recovery and independent
+custom OpenSea checkout and content delivery, current consumers, operating recovery and independent
 audit/remediation remain open. See [current findings](docs/AUDIT_FINDINGS.md) and
 the [release checklist](docs/RELEASE_CHECKLIST.md).
 

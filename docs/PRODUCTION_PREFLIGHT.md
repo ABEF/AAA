@@ -1,13 +1,58 @@
 # Current production inventory and read-only preflight
 
+**V12 is undeployed and production remains NOT APPROVED.** Use the
+[fixed-artwork build](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+The full inventory observer and validator only admit the earlier mint2
+graph in their schema17 path. Keep V12 full-graph admission blocked.
+Never rewrite the V10 inventory, runtime pins or history to request a pass.
+
+## V12 pre-sale readback
+
+The [scoped observer](../scripts/observe-fixed-artwork-mint.py) checks a
+configured, unsealed, zero-mint sale before TEAM begins. For now, prepare
+the template offline. A [separate isolated rehearsal](../evidence/fixed-artwork-launch-20261212/SALE.json)
+verified both deadline states against real getters. No public deployment was observed.
+
+```bash
+python scripts/observe-fixed-artwork-mint.py --template --output /review/NEW-mint-plan.json
+```
+
+After an independently authorized deployment, review the following inputs.
+
+| Field | Source and format |
+| --- | --- |
+| Chain and anchor | Chain 4663 genesis hash, reviewed block number, hash and Unix timestamp, and `minimum_confirmations` from 1 to 1,024. Use JSON integers for numbers. |
+| Authorities and contracts | Actual bootstrap and governance, eight distinct contract addresses and immutable-patched runtime Keccak hashes from verified deployment records. SeaDrop is pinned separately. Both `Access.pendingGovernance()` and the pending mint recipient must be zero. |
+| Pause state | Separate JSON booleans `protocol_paused` from `Access.paused()` and `mint_paused` from `NFT.mintPaused()`. Matching a paused state does not open minting. |
+| Sale | Exact `manifest_review_hash` from the [reviewed Merkle manifest](OPENSEA_MINT.md#prepare-the-plan-and-proofs-offline), approved `content_uri` directory and positive integer `sale_revision` from `ProtocolPolicy.salePolicy().revision`. |
+| Helper | Positive integer `helper_revision` from `SeaDropMint.revision()`. Each successful `configure()` or NFT-forwarded SeaDrop update increments this separate counter. Read it again after setup. |
+| End | Integer `mint_end_revision` from `RoyaltyRewards.mintEndRevision()`. Zero gives `interim_without_deadline:true`. Require a later positive revision, exact public end and 3,600-second window before release. |
+
+Use the same source capsule and the name of a read-only RPC environment variable.
+
+```bash
+python scripts/observe-fixed-artwork-mint.py --input /review/mint-plan.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_READ_RPC --output /review/NEW-mint-read.json
+```
+
+The observer checks nine runtimes and canonical hash-pinned getters including
+Policy2, V12, order hash, ordinals 1 and 1,000, royalty recipient and 5%
+quote, helper terms and NFT-keyed SeaDrop settings. The final head must
+still precede TEAM. On disagreement or timeout, stop, investigate and review a
+fresh anchor and output path. Never substitute latest state. A
+`prelaunch_snapshot_matched` result leaves full inventory, OpenSea acceptance,
+submission, sealing and production approval false. Independently qualify
+[checkout](OPENSEA_MINT.md), content, full bindings and operating services.
+
+## Earlier mint2 inventory and tool scope
+
 The [20November market capture](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/market-route-qualification-20261120/REVIEW.md) is diagnostic,
 not an admitted inventory. Its incomplete candidate JSON contains null review/
 policy fields deliberately; never copy observations into production admission.
 Final production-pool selection is deferred. Actual independent sources, full
 operations, gas/fees and operator approval remain required.
 
-Fresh source: [accounting7 / exact LP1 / custody5 / portfolio2](POSITION_V7.md),
-canonicalV10 and inventory17. **Undeployed; production NOT APPROVED.** The
+The following inventory text and commands cover [accounting7 / exact LP1 / custody5 / portfolio2](POSITION_V7.md),
+canonical V10 and inventory17. The
 [exact-LP integration record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/exact-lp-integration-20261106/VERIFICATION.md)
 binds its changed LP ledger, typed canonical companion and consumers. Earlier
 [moving-market](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/moving-market-flows-20261106/VERIFICATION.md) and
@@ -27,7 +72,7 @@ Payloads 5–7 require same-block `royalty_read_policy` observations (Policy,
 activation balance-read cap and gas revision) and the existing four-word gas
 policy checks. The read-policy fingerprint is computed off-chain.
 
-The [schema17 example](../config/production.example.json) is deliberately
+The [mint2 schema17 example](../config/production.example.json) is deliberately
 unqualified. Unknown deployment/authority/provider addresses, source/route
 qualification and observations stay null. Intended settings and known Robinhood
 dependency references are not fresh on-chain evidence. No command below signs,
@@ -55,7 +100,9 @@ dependency addresses/runtime observations are not a production inventory, native
 venue qualification or target-chain fee approval. Never adopt them into the
 public manifest or relabel existing deployment profiles.
 
-## Current release scope
+<a id="current-release-scope"></a>
+
+## V10 inventory scope
 
 One fixed ZZZ/native ETH pair, one contribution destination at a time, independent
 NFT share/reward accounting and optional bounded main/residual custody. No creator
@@ -166,7 +213,9 @@ capacity, lifecycle and gas still need independent qualification. See the
 
 <a id="current-schema6-observation-and-offline-validation"></a>
 
-## Current schema17 observation and offline validation
+<a id="current-schema17-observation-and-offline-validation"></a>
+
+## V10 schema17 observation and offline validation
 
 [Validator](../zzz_ops/production_v15.py) and
 [observer](../zzz_ops/production_observer_v15.py) authenticate schema17/mint2/V10,
@@ -258,9 +307,11 @@ complete new build and graph. The observer never replaces these expected pins
 with live or independently rebuilt values. Local comparison gas and normal size
 checks retain their own artifact scopes; neither establishes target acceptance.
 
-## Run the current tools
+<a id="run-the-current-tools"></a>
 
-Copy the current example to a reviewed public-data inventory, independently
+## Run the mint2 V10 tools
+
+Copy the mint2 example to a reviewed public-data inventory, independently
 supply actual addresses/pins/source commit, confirmed anchor and review records.
 Keep credentials, keys and endpoints outside the manifest. Then run:
 
@@ -281,12 +332,12 @@ partial read stays unavailable; never omit records to make the budget pass.
 Actual provider capacity, cost, freshness and target-host latency remain gates.
 
 `inventory_consistent` means supplied-data consistency. `ready` and
-`deployment_authorized` stay false. The current mint2 SeaDrop-compatible source
+`deployment_authorized` stay false. The earlier mint2 SeaDrop-compatible source
 exists, but this offline gate does not approve custom-drop onboarding, actual
 platform fees/payers, wallet execution or operating acceptance. Historical
 unbound direct mint and metadata alone do not supply that integration.
-Real feeds/routes/VRF/authorities, complete history, current services/gas and
-independent audit/remediation remain mandatory.
+The earlier VRF requirement applies only to mint2. Real feeds, routes,
+authorities, history, services, gas and independent review remain required.
 
 ## Historical inspection only
 
