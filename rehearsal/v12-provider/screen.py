@@ -1,4 +1,4 @@
-"""Finite public Robinhood V12 wallet wire controls. No contract or load qualification."""
+"""Finite Robinhood V12 wallet wire controls. No contract or load qualification."""
 import argparse
 import hashlib
 import json
@@ -8,6 +8,7 @@ import sys
 import time
 from types import SimpleNamespace
 import urllib.error
+import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from frontend_api import canonical_cache, summary_batch, wallet_rpc_batch
@@ -132,8 +133,69 @@ def check_missing(rpc, method):
     raise Refused('unknown_hash_accepted')
 
 
-def screen(name):
-    client = Rpc([PROVIDERS[name]], CHAIN, timeout=5, retries=1)
+def private_endpoint(path):
+    """Single local file, restricted to this Unix account. Never return an error body."""
+    import os
+    import stat
+    import urllib.parse
+    try:
+        # Nonblocking stops a substituted FIFO from hanging startup.
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        try:
+            info = os.fstat(fd)
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
+                    or info.st_mode & 0o077 or info.st_nlink != 1 or not 1 <= info.st_size <= 4096):
+                raise ValueError
+            raw = os.read(fd, 4097)
+        finally:
+            os.close(fd)
+        url = raw.decode('ascii').removesuffix('\n')
+        parsed = urllib.parse.urlsplit(url)
+        if (len(raw) != info.st_size or not re.fullmatch(r'https://[!-~]+', url)
+                or not parsed.hostname or parsed.username is not None or parsed.fragment
+                or parsed.port not in (443, None) or '\\' in url):
+            raise ValueError
+        return url
+    except (AttributeError, OSError, TypeError, ValueError):
+        raise Refused('private_endpoint_unavailable') from None
+
+
+def grouped_control(client, block, kind):
+    """Use the exact new transport. Precompiles supply verifiable values, never NFT balances."""
+    from frontend_api import read_batch
+    summary = kind == 'summary'
+    helper = summary_batch if summary else read_batch
+    modules = MODULES if summary else tuple(f'0x{x:040x}' for x in (2, 3, 100, 108))
+    ids = tuple(range(1, helper.MAX_IDS + 1))
+    tokens = tuple(f'0x{x:040x}' for x in (0, 20, 21, 22))
+    assets = () if summary else (tokens[:2], tokens)
+    rows = wallet_rpc_batch.read_helpers(client, selector(block), kind, modules, ids, *assets)
+    chunks = [ids[i:i+3] for i in range(0, len(ids), 3)]
+    digest = hashlib.sha256()
+    for (raw, args, got), expected in zip(rows, chunks, strict=True):
+        require(got == expected and args == helper._arguments(modules, expected, *assets), 'helper_inputs')
+        parsed = helper._parse(raw, modules, expected, *assets, args, CHAIN)
+        require(len(parsed) == len(expected)*(9 if summary else 15), 'helper_rows')
+        for target, data, value in parsed:
+            addr = int(target, 16)
+            if addr in (100, 108):
+                require(value is None, 'expected_refusal')
+            else:
+                alg = {2: 'sha256', 3: 'ripemd160'}[addr]
+                body = hashlib.new(alg, bytes.fromhex(data[2:])).hexdigest().rjust(64, '0')
+                require(value == '0x'+body, 'precompile_mismatch')
+        digest.update(bytes.fromhex(raw[2:]))
+    return digest.hexdigest()
+
+
+def screen(name, *, endpoint_file=None, proofs=False):
+    private = name == 'private'
+    require(private == (endpoint_file is not None), 'private_endpoint_required')
+    endpoint = private_endpoint(endpoint_file) if private else PROVIDERS[name]
+    client = Rpc([endpoint], CHAIN, timeout=5, retries=1)
+    if private:
+        from zzz_ops.rpc import _RejectRedirects
+        client._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _RejectRedirects())
     rpc = BudgetedRPC(client)
     posts, checks = [], {}
     result = dict(provider=name, chain_expected=CHAIN, started_unix=int(time.time()), posts=posts,
@@ -147,7 +209,7 @@ def screen(name):
 
     def observed(url, body):
         nonlocal last
-        require(url == PROVIDERS[name] and len(posts) < 32, 'post_limit')
+        require(url == endpoint and len(posts) < 32, 'post_limit')
         decoded = json.loads(body)
         rows = decoded if isinstance(decoded, list) else [decoded]
         method = rows[0]['method']
@@ -218,7 +280,10 @@ def screen(name):
         require(0 <= time.time()-tip[2] and anchor[2] <= tip[2], 'clock')
         result.update(anchor=anchor, initial_tip=tip)
         step('height', lambda: check_height(rpc, anchor))
-        step('summary', lambda: check_summary(rpc, anchor))
+        if proofs or private:
+            result['summary_group_sha256'] = step('summary_group', lambda: grouped_control(client, anchor, 'summary'))
+        else:
+            step('summary', lambda: check_summary(rpc, anchor))
         step('group16', lambda: check_group(client, anchor))
         step('decimals', lambda: check_decimals(client, anchor))
         step('missing_call', lambda: check_missing(rpc, 'eth_call'), diagnostic=True)
@@ -226,7 +291,13 @@ def screen(name):
         require(anchor[2]-PAST[2] >= 86400, 'history_depth')
         step('old_header', lambda: numbered(hex(PAST[0]), PAST))
         step('old_height', lambda: check_height(rpc, PAST), diagnostic=True)
-        step('old_decimals', lambda: check_decimals(client, PAST))
+        if proofs or private:
+            result['earnings_group_sha256'] = step('earnings_group', lambda: grouped_control(client, PAST, 'earnings'))
+        if private:
+            # Precompiles establish the requested execution context, not retained state.
+            step('old_group16', lambda: check_group(client, PAST))
+        if private or not proofs:
+            step('old_decimals', lambda: check_decimals(client, PAST))
         step('recheck', lambda: numbered(hex(anchor[0]), anchor))
         final = step('final_tip', lambda: numbered('latest'))
         result['final_tip'] = final
@@ -246,7 +317,13 @@ def screen(name):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('provider', choices=PROVIDERS)
-    receipt = screen(parser.parse_args().provider)
+    parser.add_argument('provider', choices=(*PROVIDERS, 'private'))
+    parser.add_argument('--endpoint-file', type=Path, help='Private Linux HTTPS endpoint file, no URL on command line')
+    parser.add_argument('--proofs', action='store_true', help='Exercise the new grouped helpers')
+    args = parser.parse_args()
+    try:
+        receipt = screen(args.provider, endpoint_file=args.endpoint_file, proofs=args.proofs)
+    except Exception:
+        raise SystemExit('Provider setup refused. Check endpoint file permissions and format.') from None
     print(json.dumps(receipt, sort_keys=True))
     raise SystemExit(0 if receipt['controls_passed'] else 1)

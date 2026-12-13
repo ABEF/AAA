@@ -76,6 +76,7 @@ def identity(engine):
         **({'lp_allocation':1} if version==2 else {}),
         **({'runtime_catalogue':p.runtime_catalogue.identity()} if getattr(p,'runtime_catalogue',None) is not None else {}),
         **({'wallet_summary_batch':1} if getattr(p,'wallet_summary_batch',0)==1 else {}),
+        **({'wallet_proof_batch':1} if getattr(p,'wallet_proof_batch',0)==1 else {}),
         **({'wallet_rpc_batch':1} if getattr(p,'wallet_rpc_batch',0)==1 else {}),
         contracts={role:dict(address=c.address, code_hash=c.code_hash) for role,c in p.contracts.items()},
         extra={role:dict(address=c.address,code_hash=c.code_hash)

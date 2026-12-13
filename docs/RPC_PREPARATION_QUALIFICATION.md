@@ -1,9 +1,11 @@
 # Qualify RPC capabilities before deploying PoPL
 
 For wallet reads use the separate [V12 provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
-It checks the actual grouped transport and summary helper before spending
-a full journey's request budget. Its [results](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
-cannot satisfy preparation tracing, live fee or keeper requirements.
+Use `--proofs` to exercise grouped summary and earnings helpers. Private
+mode includes old contract code and decimals with the same canonical hash.
+Review the [measured limits](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
+before a complete trial. The controls cannot satisfy preparation tracing,
+live fee or keeper requirements.
 
 The existing `keeper.probe` has two explicit read-only profiles. Neither approves
 a provider, deployment, signer or release. It can run before PoPL contracts exist.

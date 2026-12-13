@@ -197,10 +197,19 @@ def grouped(projection):
             state.active and isinstance(projection.rpc, _CanonicalRPC))
 
 
-def prime(projection, block, method, items, *, token_health=False):
+def prime(projection, block, method, items, *, token_health=False, proof_stage=None):
     """Add exact same-block replies in bounded groups, before normal decoding."""
     if not grouped(projection) or type(items) is not list or len(items) > 195:
         raise ValueError('Wallet RPC groups require private admission')
+    if proof_stage is not None:
+        from frontend_api.wallet_rpc_batch import deployment_calls, _send
+        if items or token_health or method != 'eth_call' or type(block) is not dict:
+            raise ValueError('Deployment proofs require a closed plan')
+        block = block.copy()
+        if (set(block) != {'blockHash','requireCanonical'} or block['requireCanonical'] is not True
+                or type(block['blockHash']) is not str or _HASH.fullmatch(block['blockHash']) is None):
+            raise ValueError('Expected canonical deployment block')
+        items = deployment_calls(projection, proof_stage)
     from frontend_api.wallet_rpc_batch import MAX_ROWS, read
     rpc = batch_rpc(projection)
     state = _current.get()
@@ -219,7 +228,12 @@ def prime(projection, block, method, items, *, token_health=False):
     values = []
     try:
         for offset in range(0, len(rows), MAX_ROWS):
-            values.extend(read(rpc.inner, rows[offset:offset+MAX_ROWS], token_health=token_health))
+            subset = rows[offset:offset+MAX_ROWS]
+            if proof_stage is not None:
+                # Derived exclusively from reviewed roles and fixed calldata above.
+                values.extend(_send(rpc.inner, subset))
+            else:
+                values.extend(read(rpc.inner, subset, token_health=token_health))
     except WorkLimit:
         raise
     except RpcError:

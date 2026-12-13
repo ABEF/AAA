@@ -54,6 +54,15 @@ The measured round trips rule out adopting that pairing on this evidence.
 Robinhood's primary endpoint refused both clients. Neither observation
 proves a production archive, tracing, full-wallet latency or usable failover.
 
+**Follow-up.** [V12 proof grouping](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
+cuts HTTP POSTs by 65.8% for one maximum wallet and 59.1% for four
+wallets. Logical method counts remain unchanged. The shared public
+Pinax screen passed both new helper groups but its median 300 ms still
+exceeds the ideal 12.584/15.512 ms transport budgets. No regional private
+endpoint has been measured. Check actual provider accounting, response
+sizes, 24M per-call execution, aggregate batch limits, historical contract
+state and log continuity. A shared archive plan is acceptable if qualified.
+
 **Two independent constraints.** Upstream, reject any plan based only on
 GETs or batch count. Include every method, chain probe, byte limit, burst
 and actual response time. Downstream, U6 used four distinct client IPs.

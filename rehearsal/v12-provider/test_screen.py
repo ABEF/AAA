@@ -1,7 +1,9 @@
 """Offline refusal checks for the provider screen. Never open a socket."""
 import json
+import os
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -11,6 +13,67 @@ import screen
 
 
 class ProviderControls(unittest.TestCase):
+    def test_private_requires_old_state_even_when_both_helpers_succeed(self):
+        # A provider may supply headers and precompiles but lack the old trie.
+        def fake(url, body):
+            row = json.loads(body)
+            if row['method'] == 'eth_chainId':
+                value = hex(screen.CHAIN)
+            else:
+                tag = row['params'][0]
+                height = screen.PAST[0]+1000 if tag == 'latest' else int(tag, 16)
+                h = screen.PAST if height == screen.PAST[0] else (height, screen.GENESIS, int(screen.time.time()))
+                value = dict(hash=h[1], number=hex(height), timestamp=hex(h[2]))
+            return json.dumps(dict(id=row['id'], jsonrpc='2.0', result=value)).encode()
+
+        def code(client, block):
+            if block == screen.PAST:
+                raise screen.Refused('code_pin')
+
+        with patch.object(screen, 'private_endpoint', return_value='https://archive.invalid'), \
+                patch.object(screen.Rpc, '_read_http', side_effect=fake), patch.object(screen.time, 'sleep'), \
+                patch.object(screen, 'check_missing'), patch.object(screen, 'check_height'), \
+                patch.object(screen, 'check_decimals'), patch.object(screen, 'check_group', side_effect=code), \
+                patch.object(screen, 'grouped_control', return_value='simulated') as groups:
+            result = screen.screen('private', endpoint_file='test')
+            self.assertEqual(groups.call_count, 2)
+            self.assertEqual(result['stopped_at'], 'old_group16')
+            self.assertFalse(result['controls_passed'])
+
+    def test_private_provider_requires_exclusive_owner_and_https(self):
+        # Model the Linux descriptor even on non-POSIX development hosts.
+        def attempt(raw, **change):
+            fields = dict(st_uid=42, st_mode=0o100600, st_nlink=1, st_size=len(raw))
+            fields.update(change)
+            with patch.object(os, 'O_NOFOLLOW', 8, create=True), patch.object(os, 'O_NONBLOCK', 4, create=True), \
+                    patch.object(os, 'geteuid', return_value=42, create=True), patch.object(os, 'open', return_value=9), \
+                    patch.object(os, 'read', return_value=raw), patch.object(os, 'close') as close, \
+                    patch.object(os, 'fstat', return_value=SimpleNamespace(**fields)):
+                try:
+                    return screen.private_endpoint('unused')
+                finally:
+                    close.assert_called_once_with(9)
+        value = b'https://archive.invalid/opaque'
+        self.assertEqual(value.decode(), attempt(value+b'\n'))
+        for kwargs in ({'st_mode': 0o100640}, {'st_mode': 0o10600}, {'st_nlink': 2},
+                       {'st_uid': 41}, {'st_size': 4097}, {'st_size': len(value)+1}):
+            with self.assertRaisesRegex(screen.Refused, '^private_endpoint_unavailable$'):
+                attempt(value, **kwargs)
+        for raw in (b'http://archive.invalid', value+b'\nsecond', value+b'#bad', b'https://user@archive.invalid'):
+            with self.assertRaises(screen.Refused):
+                attempt(raw)
+
+    def test_private_access_error_is_sanitized_without_fallback(self):
+        url = 'https://archive.invalid/opaque'
+        with patch.object(screen, 'private_endpoint', return_value=url), patch.object(
+                screen.Rpc, '_read_http', side_effect=HTTPError(url, 403, 'opaque', {}, None)) as wire:
+            result = screen.screen('private', endpoint_file='test')
+            self.assertEqual(wire.call_count, 1)
+            self.assertEqual(result['failure'], 'http_refusal')
+            self.assertNotIn('opaque', json.dumps(result))
+            with self.assertRaises(screen.Refused):
+                screen.screen('pinax', endpoint_file='test')
+
     def attempt(self, handler):
         with patch.object(screen.Rpc, '_read_http', side_effect=handler), patch.object(screen.time, 'sleep'):
             result = screen.screen('pinax')

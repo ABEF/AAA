@@ -175,6 +175,8 @@ class Projection:
             expected.add('wallet_summary_batch')
         if isinstance(config, dict) and 'wallet_rpc_batch' in config:
             expected.add('wallet_rpc_batch')
+        if isinstance(config, dict) and 'wallet_proof_batch' in config:
+            expected.add('wallet_proof_batch')
         if isinstance(config, dict) and 'runtime_catalogue' in config:
             expected.add('runtime_catalogue')
         _keys(config, expected, 'configuration')
@@ -214,6 +216,10 @@ class Projection:
         if (type(self.wallet_rpc_batch) is not int or self.wallet_rpc_batch not in (0, 1) or
                 self.wallet_rpc_batch and (self.wallet_summary_batch != 1 or self.mint_integration_version != 3)):
             raise ValueError('Grouped RPC requires original V12 complete wallet reads')
+        self.wallet_proof_batch = config.get('wallet_proof_batch', 0)
+        if (type(self.wallet_proof_batch) is not int or self.wallet_proof_batch not in (0, 1)
+                or self.wallet_proof_batch and not self.wallet_rpc_batch):
+            raise ValueError('Proof grouping requires explicit grouped V12 RPC')
         # Builders, unsigned preparation, injected transports and unprepared
         # projections keep their ordinary scalar transport. Only the private
         # read worker has a fully checked admission and its own real client.
@@ -400,8 +406,14 @@ class Projection:
             raise ProjectionError('Runtime code differs from deployment pin')
 
     def _verify_deployment(self, block: dict[str, Any], *, allow_locked: bool = False) -> dict[str, Any]:
+        from frontend_api.canonical_cache import grouped, prime
+        proofs = grouped(self) and self.wallet_proof_batch == 1
+        if proofs:
+            prime(self, block, 'eth_getCode', [item.address for item in self.contracts.values()])
         for item in self.contracts.values():
             self._code(item.address, item.code_hash, block)
+        if proofs:
+            prime(self, block, 'eth_call', [], proof_stage='identity')
         access = self.contracts['access'].address
         if self.accounting_version in (2,3,4,5,6,7):
             if self._uint('vault', 'ACCOUNTING_VERSION()', block=block) != self.accounting_version:
@@ -435,6 +447,8 @@ class Projection:
         sealed = _bool(self._call(access, 'isSealed()', block=block)[0])
         if not sealed:
             raise ProjectionError('Deployment is not sealed')
+        if proofs:
+            prime(self, block, 'eth_call', [], proof_stage='sealed')
         for role, label in (('nft', 'ZZZNFT'), ('vault', 'ZZZVault'), ('rewards', 'ZZZRewards')):
             if self._addr(role, 'access()', block=block) != access:
                 raise ProjectionError('Inconsistent module access controller')

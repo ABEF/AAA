@@ -70,40 +70,65 @@ and the desktop heartbeat stay unchanged. [Evidence and remaining limits](../rep
 
 ## Screen a Robinhood wallet provider
 
-**Read-only operator, no wallet or key.** This is a pre-deployment transport
-screen. The [measured public results](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
-are separate from [isolated wallet acceptance](#qualify-v12-wallet-reads-on-ubuntu).
-[Robinhood's connection guide](https://docs.robinhood.com/chain/connecting/)
-lists the public endpoints and recommends archive access for historical data.
+**Read-only operator.** Neither a signing key nor a dedicated machine is
+needed. A shared archive service can qualify. Choose a provider near
+the Ubuntu backend and obtain its exact method quotas, batch limits,
+history horizon and regional routing. [Robinhood lists providers](https://docs.robinhood.com/chain/connecting/)
+and [QuickNode documents mainnet archive support](https://www.quicknode.com/docs/robinhood).
+Neither listing certifies a particular plan. For example, [dRPC's usual
+public three-item batch cap](https://drpc.org/docs/howitworks/ratelimiting)
+is smaller than the required 16-item capability. Do not probe a service
+beyond its published or agreed limits.
 
-1. Use a fresh, isolated Ubuntu process with HTTPS egress, Python 3.11+
-   with RIPEMD-160, the reviewed source and the pinned summary artifact.
-   Verify the [file hashes](../evidence/v12-provider-20261213/INDEX.json).
-   No lab ZIP, production configuration, state package or signer belongs
-   in this process. Run once from the repository root with a **new** file.
-   The only built-in choices are `pinax` and `robinhood`. Do not send secrets.
+1. On a clean Ubuntu process use Python 3.11+ with RIPEMD-160, reviewed
+   [current files](../evidence/v12-proof-groups-20261213/INDEX.json)
+   and both pinned helper artifacts. No fixture ZIP, wallet data or
+   production database. Use **one** of the commands below from the
+   repository root. Write to a new file each time. For a provisioned
+   service the operator supplies a separate regular file owned by the
+   process user, mode 0600 or 0400. Use a single private HTTPS URL on
+   port 443, at most 4,096 bytes, no symlink, hard link, HTTP userinfo
+   or fragment. Keep this file outside Git and backups of test results.
+   Pass only the path. Review the host independently. The private check
+   disables environment proxies. It does not configure or adopt the service.
+
    ~~~bash
    umask 077
    set -C
-   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py pinax > NEW-pinax.json
+   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py private --endpoint-file /private/robinhood.rpc > NEW-private.json
    ~~~
-2. Check the exit status and the receipt. Exit 0 requires all transport
-   checks. `full_wallet_qualified` and `production_approved` must remain
-   false. Check genesis, exact hash, height, time and history, unknown-hash
-   refusals, 16-row code group, decimals, constructor bytes and fresh final
-   header. The 12-block control depth is specific to this check. Production
-   needs its own confirmed-depth and finality policy. No target is deployed.
+
+   For a limited public check use `pinax` or `robinhood` with `--proofs`
+   and no credential file. Omit `--proofs` only for the earlier ungrouped
+   helper screen. No paid plan or account is created.
+
+   ~~~bash
+   umask 077
+   set -C
+   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py pinax --proofs > NEW-pinax.json
+   ~~~
+
+2. Require exit 0 and `controls_passed`. Both `full_wallet_qualified`
+   and `production_approved` must remain false. Inspect chain and genesis,
+   selected and final header, historical height, unknown-hash refusals,
+   16 code rows, grouped decimals and exact bytes from five summary and
+   six earnings helpers. Private mode also requires archived code and
+   decimals at the old pin. The probe allows at most 32 paced POSTs,
+   5 s transport attempts without retries, 25 s per stage and 120 s total
+   including anchor age. The 135 s process timeout is a final cleanup bound.
+   The 12-block control depth is separate from production finality policy.
+   A precompile response alone cannot establish historical contract state.
 3. On timeout, missing output, HTTP refusal, unsupported group, wrong
    response or stale block, stop and retain the evidence. Resolve access,
    provider capability or clock drift before a new run with a fresh file.
    Do not rotate around a quota, retry at latest or treat a failed read as zero.
    Stop only the temporary process. No service restart or rollback is needed.
-4. For a dedicated candidate verify archive logs, canonical calls, sizes,
-   execution capacity, quotas and failover under the operator's approved
-   provider plan. Count serial POSTs and method rows separately. Subtract
-   confirmed tip age and local processing from 120 seconds. Disqualify an
-   infeasible pairing before attempting a full workload. Do not run that
-   workload against a public endpoint.
+4. Before a complete workload, check [the measured request budgets](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads).
+   Subtract initial confirmed age and local processing from 120 seconds.
+   Include batch pricing, 24M per helper, maximum group size, archive
+   logs, burst and response caps, reorgs and actual failover. A provider
+   charging per method still sees every chain check. Stop if the pairing
+   cannot fit. Never run the full workload on a public endpoint.
 5. On a separately authorized matching V12 deployment, follow steps 3–5
    of the [Ubuntu procedure](#qualify-v12-wallet-reads-on-ubuntu) with
    the real reader and fresh pins. Require the exact 86,400-second history,
@@ -117,7 +142,7 @@ lists the public endpoints and recommends archive access for historical data.
 
 **Read-only operator.** Use an isolated Ubuntu host or temporary unit with
 a private loopback network. No signer, RPC credentials or existing database
-are needed for the synthetic check. See the [package and measurements](../evidence/v12-ubuntu-20261213/INDEX.json)
+are needed for the synthetic check. See the [package and measurements](../evidence/v12-proof-groups-20261213/INDEX.json)
 and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
 
 1. From the reviewed repository revision, run
@@ -165,7 +190,8 @@ and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
    batch use, empty memory event counters, all four supervisors returned,
    no surviving API process, successful unit exit and removal.
 4. For a separately approved provider trial use the real read configuration,
-   **never the lab archive**. Set the three integer wallet flags to `1`
+   **never the lab archive**. Set integer `wallet_read_batch`, `wallet_summary_batch`,
+   `wallet_rpc_batch` and `wallet_proof_batch` to `1`
    before building a new reviewed catalogue and checkpoint2. Start a fresh
    read-only listener with `--reuse-checkpoint-admission`. Verify batch
    IDs, provider size and rate limits, full raw amounts, historical logs,
@@ -177,6 +203,14 @@ and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
    Stop only the named test unit. To roll back, use the previously reviewed
    reader with its own matching configuration, catalogue and checkpoint.
    Never edit an old pin or restart the keeper to resolve a read error.
+
+**Switching modes.** Omit `wallet_proof_batch` to keep the older grouping
+behavior. Its explicit value must be integer 0 or 1. Enabling it requires
+all three earlier flags, mint3, original V12 and private read-only
+checkpoint admission. Change modes only through a separately reviewed
+reader and fresh matching catalogue and checkpoint, even if switching
+off. Recheck the new configuration digest. Preserve the old reader with
+its matching files for rollback. Neither mode changes signing or claims.
 
 ## Choose the V12 operation
 

@@ -29,12 +29,14 @@ or restoration codec for SeaDrop phase quotas and original-mint recipient books.
 
 ## V12 checkpoint and restore
 
-The [Ubuntu reader](../reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
+The [grouped Ubuntu reader](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
 binds 33 semantic files for checkpoint2, including royalty reporting, the
-grouped wallet reader and its underlying RPC transport. The V12 grouped
-read flag also changes the parsed identity. Decide this **before** creating
-a catalogue and checkpoint. The changed source hashes require new review
-even when grouping is off. Keep earlier proofs with their original releases.
+grouped wallet reader and its underlying RPC transport. The enabled
+`wallet_rpc_batch` and `wallet_proof_batch` options change the parsed
+identity. Choose all [wallet flags](FRONTEND_API.md#grouped-v12-wallet-reads)
+before creating the catalogue and checkpoint. The six changed reader
+sources require new review even when grouping is off. Keep earlier proofs
+with their original releases. Do not copy or relabel old checkpoints.
 Only private validated immutable keys and identical integer cohorts share
 storage during spawn. Each thaw produces independent accounts and sets.
 No live result survives a request.

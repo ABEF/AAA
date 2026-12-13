@@ -14,8 +14,9 @@ import json
 from pathlib import Path
 import re
 
-from frontend_api.canonical_cache import batch_rpc, cached, prefetch
+from frontend_api.canonical_cache import batch_rpc, cached, grouped, prefetch
 from zzz_ops.abi import address, calldata, keccak256
+from zzz_ops.errors import RpcError, WorkLimit
 from zzz_ops.work_budget import checkpoint
 
 ZERO = '0x'+'0'*40
@@ -170,6 +171,33 @@ def _account_cached(p,block,modules,identifier,lp_assets,royalty_assets):
     return all(cached(p,block,target,data)[0] for target,data in queries)
 
 
+def _prefetch_grouped(p, block, kind, modules, missing, encode, parse, *currencies):
+    """Validate all helper identities and rows before one atomic cache insert."""
+    from frontend_api.wallet_rpc_batch import read_helpers
+    transport = batch_rpc(p)
+    try:
+        rows = read_helpers(transport.inner, block, kind, modules, missing, *currencies)
+    except WorkLimit:
+        raise
+    except RpcError:
+        # A failed outer call or wire check cannot be an isolated token outage.
+        _fail('Cannot authenticate grouped wallet helper replies')
+    expected = tuple(missing[i:i+ACCOUNTS_PER_BATCH] for i in range(0, len(missing), ACCOUNTS_PER_BATCH))
+    if type(rows) is not tuple or len(rows) != len(expected):
+        _fail('Grouped wallet helper count differs')
+    entries = []
+    for row, group in zip(rows, expected, strict=True):
+        checkpoint()
+        if (type(row) is not tuple or len(row) != 3 or row[2] != group or
+                row[1] != encode(modules, group, *currencies)):
+            _fail('Grouped wallet helper selection differs')
+        entries.extend(parse(row[0], modules, group, *currencies, row[1], p.chain))
+    # At most 16*15 earnings rows or 15*10 summary rows. Each inner
+    # status-zero remains a failed getter, never a request to try again.
+    prefetch(p, block, entries)
+    return len(rows)
+
+
 def prefetch_accounts(p, block, ids, lp_assets, royalty_assets):
     """Seed at most16 account proofs, using fixed groups of at most3 accounts.
 
@@ -201,6 +229,8 @@ def prefetch_accounts(p, block, ids, lp_assets, royalty_assets):
     creation = _creation()
     batches = 0
     missing = tuple(i for i in ids if not _account_cached(p,captured,modules,i,pair,currencies))
+    if len(missing)>ACCOUNTS_PER_BATCH and grouped(p) and getattr(p,'wallet_proof_batch',0)==1:
+        return _prefetch_grouped(p,captured,'earnings',modules,missing,_arguments,_parse,pair,currencies)
     for start in range(0,len(missing),ACCOUNTS_PER_BATCH):
         group = missing[start:start+ACCOUNTS_PER_BATCH]
         arguments = _arguments(modules,group,pair,currencies)

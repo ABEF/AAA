@@ -1,0 +1,168 @@
+{
+  "as_of": "2026-12-13",
+  "base": "c5e92b1527c47d4b59bbd7bfc8e508e389bbd82c",
+  "checks": {
+    "affected_methods": 1,
+    "new_methods": 14,
+    "scope": "7 helper, 4 binding and 3 endpoint methods plus prior public HTTP refusal affected by import scoping. First new pin refusal assertion expected 2 instead of 4 posts. Both code groups precede the first contract call. Corrected expectation passed. No unchanged suites."
+  },
+  "cleanup": {
+    "poplread-78f2614349": {
+      "ActiveState": "inactive",
+      "LoadState": "not-found",
+      "MainPID": 0
+    },
+    "poplv12-00f95bbba7": {
+      "ActiveState": "inactive",
+      "LoadState": "not-found",
+      "MainPID": 0
+    },
+    "poplv12-f9e8622e4b": {
+      "ActiveState": "inactive",
+      "LoadState": "not-found",
+      "MainPID": 0
+    }
+  },
+  "comparisons": {
+    "g1": {
+      "baseline": "u6",
+      "exact_inventory_and_summary_match": true,
+      "extra_ms_per_post_other_times_fixed": 3.028956,
+      "ideal_mean_ms": 15.511892,
+      "method_counts_equal": true,
+      "minimum_method_rows_s": 1569.866667,
+      "minimum_posts_s": 257.866667,
+      "post_reduction_pct": 59.1121,
+      "request_change": -44736
+    },
+    "g2": {
+      "baseline": "u7",
+      "exact_inventory_and_summary_match": true,
+      "extra_ms_per_post_other_times_fixed": 5.98039,
+      "ideal_mean_ms": 12.583893,
+      "method_counts_equal": true,
+      "minimum_method_rows_s": 467.466667,
+      "minimum_posts_s": 79.466667,
+      "post_reduction_pct": 65.8453,
+      "request_change": -18384
+    }
+  },
+  "notes": "Ideal ms = 120000 * simultaneous streams / POSTs assuming no CPU or initial age. Extra delay sensitivity holds all other timing fixed. Not paid plan capacity or full-wallet provider timing.",
+  "production_approved": false,
+  "public_screen": {
+    "executed": {
+      "base": "c5e92b1527c47d4b59bbd7bfc8e508e389bbd82c",
+      "capsule_sha256": "b427f0446b1862ed0af269fa7d11599c64ffba3da4acfcd5d0ec2b5d1e32aa71",
+      "sha256": {
+        "frontend_api/__init__.py": "84dfbbce2ecec1853e266c6c8c35dfaa433ef98918b1e2186d93362d08170ba9",
+        "frontend_api/canonical_cache.py": "c55f86eb0d36e94a114618aebee8d8cf5c5877634a4b7d722cd65aa6feec4ca1",
+        "frontend_api/read_batch.py": "af0eba00672d14cfd32b96b6a0ac0d755e04048701f225272f9378f923a2cca0",
+        "frontend_api/read_batch/WalletReadBatch.json": "e528d6ae3ef71c435ad3a451c0918ce66a0d90ba4fabd7e4a16dcc769814908b",
+        "frontend_api/read_batch/WalletReadBatch.sol": "7230cfb3f72c818a0cb8f2289c19b7924d6b05222df4d5cf09ee6946c6b56700",
+        "frontend_api/read_batch/WalletSummaryBatch.json": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+        "frontend_api/read_batch/WalletSummaryBatch.sol": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22",
+        "frontend_api/summary_batch.py": "de8b23f6b00c64c886d106a8ebcf85e4dcd3bb4e8e71a2e51988e2f1c51680ed",
+        "frontend_api/wallet_rpc_batch.py": "b94d3138eee4339f34e002ae867f5b7fb4f38a1be96c666517b4d005cf141df3",
+        "rehearsal/v12-provider/screen.py": "2aaab999d495d7a60d278a1e441c0c5f2a46292407f27a9a43286dfd852c88a5",
+        "zzz_ops/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+        "zzz_ops/errors.py": "1dcc2855b45af8f806835f70f7f75200aa5b93ef84ddcf862e1e0f067aba5305",
+        "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f",
+        "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b"
+      }
+    },
+    "historical_context": "Block 135824072. Six fixed earnings helpers on public precompiles prove historical execution context, not retained contract state. Earlier decimals proof remains separate.",
+    "preexisting": "evidence/v12-provider-20261213/INDEX.json",
+    "scope": "Pinax --proofs. Precompiles only. Final wrapper separately corrects public HTTP-error import scope and adds two private-only archive checks. Original observed file hash retained. No private service or complete live wallet tested.",
+    "timing_ms_excluding_deliberate_pacing": {
+      "max": 1709.008,
+      "mean": 395.976179,
+      "median": 299.974,
+      "min": 294.296
+    }
+  },
+  "release": {
+    "checkpoint2_semantic_sources": 33,
+    "final_archive": "42ba0abc41593d82e4182d0256021def9d4388b5db0068d3d6be9947fcffebdf",
+    "fixture_only_files": 90,
+    "reader_files": 75
+  },
+  "restrictions": {
+    "public_screen_properties": [
+      "DynamicUser=yes",
+      "PrivateTmp=yes",
+      "ProtectSystem=strict",
+      "ProtectHome=yes",
+      "NoNewPrivileges=yes",
+      "RestrictSUIDSGID=yes",
+      "PrivateDevices=yes",
+      "CapabilityBoundingSet=",
+      "MemoryMax=256M",
+      "MemorySwapMax=0",
+      "TasksMax=64",
+      "Nice=5",
+      "RuntimeMaxSec=135",
+      "TimeoutStopSec=10",
+      "RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6",
+      "ProtectKernelModules=yes",
+      "ProtectKernelTunables=yes",
+      "ProtectKernelLogs=yes",
+      "ProtectClock=yes",
+      "LockPersonality=yes",
+      "LimitCORE=0",
+      "UMask=0077",
+      "CPUQuota=100%"
+    ],
+    "unit_properties": [
+      "DynamicUser=yes",
+      "PrivateNetwork=yes",
+      "PrivateTmp=yes",
+      "ProtectSystem=strict",
+      "ProtectHome=yes",
+      "NoNewPrivileges=yes",
+      "RestrictSUIDSGID=yes",
+      "PrivateDevices=yes",
+      "CapabilityBoundingSet=",
+      "MemoryMax=1024M",
+      "MemorySwapMax=0",
+      "TasksMax=64",
+      "Nice=5",
+      "Delegate=memory",
+      "RuntimeMaxSec=540",
+      "TimeoutStopSec=10",
+      "RestrictAddressFamilies=AF_UNIX AF_INET",
+      "ProtectKernelModules=yes",
+      "ProtectKernelTunables=yes",
+      "ProtectKernelLogs=yes",
+      "ProtectClock=yes",
+      "LockPersonality=yes",
+      "LimitCORE=0",
+      "UMask=0077",
+      "CPUQuota=180%"
+    ]
+  },
+  "schema": 1,
+  "scope": "Isolated Ubuntu 24.04 private loopback V12 wallets. Synthetic RPC, actual HTTP consumers and worker processes. Separate bounded Pinax mainnet transport controls, no wallet or live contract acceptance.",
+  "sha256": {
+    "evidence/v12-proof-groups-20261213/INVENTORY.json": "2aaf8313c770e1904f7284c8b32871565cccd68aabb68ddb9473c7a19c5ba512",
+    "evidence/v12-proof-groups-20261213/MANIFEST.json": "b79cf3f4af424245032d10bf628de58ff16635c5e8bd3a9bdf33a09e87136fde",
+    "evidence/v12-proof-groups-20261213/RUNS.json": "38dfdd98214ebfbacbb51f8e59821db537d947db7832c390e44063ab1e1fb0fa",
+    "evidence/v12-ubuntu-20261213/RUNS.json": "64202ceca920cf8aef3e899d4d41914eec2f2187bde72cfe27cbcd1d00ceea1b",
+    "frontend_api/canonical_cache.py": "c55f86eb0d36e94a114618aebee8d8cf5c5877634a4b7d722cd65aa6feec4ca1",
+    "frontend_api/earnings_checkpoint.py": "18e7ba0bb99ef208bc31dd4b82efe190695ad9fe340493a35473ecb969abdc4d",
+    "frontend_api/read_batch.py": "af0eba00672d14cfd32b96b6a0ac0d755e04048701f225272f9378f923a2cca0",
+    "frontend_api/service.py": "293d5fed82c9d40f1b04eb51f863fbe97df8a5f51b46b704bd795763e17c4ccc",
+    "frontend_api/summary_batch.py": "de8b23f6b00c64c886d106a8ebcf85e4dcd3bb4e8e71a2e51988e2f1c51680ed",
+    "frontend_api/wallet_rpc_batch.py": "b94d3138eee4339f34e002ae867f5b7fb4f38a1be96c666517b4d005cf141df3",
+    "rehearsal/v12-backend/bootstrap.py": "6ef3f6fcdef21e914593371979378d80f83e28058057fcadb0764c7072e50112",
+    "rehearsal/v12-backend/client.py": "64258913e25f4037e5649436bc933b847e2e442fb6d916fad910cebe80fb6f61",
+    "rehearsal/v12-backend/history.py": "96007f71e6a8e00e59607247c68ad1619bfedb598cf6207a7bf649f0a5bd3c9c",
+    "rehearsal/v12-backend/pack.py": "9a8be3cd04c07fa1cc144ae05c513b22fac12c6a4b9d845aefc77fdc02166c2f",
+    "rehearsal/v12-backend/rpc.py": "2b02777146414c9962acdd0824a9736c6ad592b571882bbcf838e7acbec7071d",
+    "rehearsal/v12-backend/run.py": "6167054a8f111655200aac3ab75c7f1e2d25ff184255809dce67006a1f429115",
+    "rehearsal/v12-provider/screen.py": "ae19f58ea6aeb6957f7ef0004e13aa5e0f47af2409b60861d77ec41e2eb99493",
+    "rehearsal/v12-provider/test_screen.py": "6cbf2101980dc01a144552fa6bdae4403d22d3347e029dc895d0c760c93886ca",
+    "tests_python/test_v12_helper_groups.py": "8ac40aa5ba0fa857579bdb3fd20ea7c07757b47b365a47dd1f748126bf36240b",
+    "tests_python/test_v12_proof_groups.py": "d8a843a66ea725f458f8c9eceb2b4b5f88421924ca99d46379baea3e0fde3cea"
+  }
+}

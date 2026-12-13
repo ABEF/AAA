@@ -147,7 +147,7 @@ def journey(lab, root, group, clients):
         t = time.time()
         result = run(port, lab, clients=clients, seconds=120)
         emit('journeys', result=result, calls=dict(lab.calls), transport_errors=list(lab.errors),
-             posts=lab.posts, batch_posts=lab.batches,
+             posts=lab.posts, batch_posts=lab.batches, helper_groups=dict(lab.helper_groups),
              api_cpu_us=cpu(group)-start[0], fixture_cpu_us=cpu(group.parent/'driver')-start[1],
              tip_age_start_s=round(t-lab.history.timestamp(99),3),
              tip_age_end_s=round(time.time()-lab.history.timestamp(99),3))
@@ -174,6 +174,9 @@ def journey(lab, root, group, clients):
     require(proc.returncode == 0 and empty and not watcher.is_alive() and not any(mem['events'].values()),
             'API supervision or resource gate failed')
     require(0 < lab.batches < lab.posts < sum(lab.calls.values()), 'grouped transport was not exercised')
+    expected = {1:(27920,56096),4:(75680,188384)}[clients]
+    require(lab.helper_groups[5] > 0 and lab.posts < expected[0] and sum(lab.calls.values()) == expected[1],
+            'expected fewer upstream requests with all prior logical checks')
     require(result['ok'] and not lab.errors and set(outcomes) == {'ok'} and
             len(latencies) == 35*clients, 'incomplete HTTP journey')
 

@@ -8,7 +8,7 @@ import subprocess
 import tarfile
 import zipfile
 
-BASE = '0651a0a24ad19cd09bfd0a8bc5904b44d7af94ec'
+BASE = 'c5e92b1527c47d4b59bbd7bfc8e508e389bbd82c'
 HERE = Path(__file__).resolve().parent
 LAB = 'rehearsal/v12-backend/'
 LAB_FILES = ('run.py','rpc.py','history.py','client.py')
@@ -18,14 +18,12 @@ SPECIAL = ('indexer/__init__.py','indexer/event_schema.json', 'scripts/build-run
 ORDER = 'profiles/fixed-artwork/src/libraries/ZZZFixedArtwork.sol'
 SUPPORT = ('scripts/observe-production-config.py','tests_python/residual_physical_fixture.py')
 CANDIDATE = {
-    'frontend_api/canonical_cache.py':'c028fd41d92c28a00b3c5aba775c3b080983310d4b80b5b9a467a73e158cd607',
-    'frontend_api/checkpoint_admission.py':'eadd83f542ad3bceebd7f6a633574b156333d998dba55c293f5dfe9aa27e3b9c',
-    'frontend_api/earnings.py':'7f11188dad445a515e02277fab04692274c771694732abae426ebabd3254a34d',
-    'frontend_api/earnings_checkpoint.py':'9c423e99af1157e193b129f34045c709b5790dba8ceadaebf4393ceb2eb12356',
-    'frontend_api/service.py':'04dc12460e7459f467f731b07536b6415dc510b70b95e396ce0a2172fc66a63b',
-    'frontend_api/worker.py':'7be7acda11eaf427117331bb507cd7f70c1071d51b23a66e4fb613bd318aab5e',
-    'frontend_api/wallet_rpc_batch.py':'e142c8b7cabefe8c5a5bdf98f4e1604cfb325b81810d38967a41a0cb60ea37d1',
-    'frontend_api/royalty_reporting.py':'57f3dae56383f7d217fc1dbb1cbdaf5c02766a523beaeb70b075a8eab15ca051',
+    'frontend_api/canonical_cache.py':'c55f86eb0d36e94a114618aebee8d8cf5c5877634a4b7d722cd65aa6feec4ca1',
+    'frontend_api/earnings_checkpoint.py':'18e7ba0bb99ef208bc31dd4b82efe190695ad9fe340493a35473ecb969abdc4d',
+    'frontend_api/read_batch.py':'af0eba00672d14cfd32b96b6a0ac0d755e04048701f225272f9378f923a2cca0',
+    'frontend_api/summary_batch.py':'de8b23f6b00c64c886d106a8ebcf85e4dcd3bb4e8e71a2e51988e2f1c51680ed',
+    'frontend_api/service.py':'293d5fed82c9d40f1b04eb51f863fbe97df8a5f51b46b704bd795763e17c4ccc',
+    'frontend_api/wallet_rpc_batch.py':'b94d3138eee4339f34e002ae867f5b7fb4f38a1be96c666517b4d005cf141df3',
 }
 
 
@@ -45,7 +43,7 @@ def assemble():
                       or f.name.startswith('frontend_api/read_batch/'))}
     for name, digest in CANDIDATE.items():
         path=HERE.parents[1]/name
-        if ((name not in files and name != 'frontend_api/wallet_rpc_batch.py') or
+        if (name not in files or
                 path.is_symlink() or path.stat().st_size>131072):
             raise ValueError('Unexpected reader overlay')
         data=path.read_bytes()

@@ -28,11 +28,10 @@ checks fixed artwork and original NFT identity across portfolio reads,
 earnings and unsigned reviews. See the [operator setup](docs/OPERATOR_MANUAL.md#prepare-a-v12-backend).
 The public site and signing restrictions are unchanged.
 
-[V12 Ubuntu reads](reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
-passed both 1,000 NFTs in one wallet and four concurrent 250-NFT wallets
-with 66 currencies on a synthetic provider. [Live RPC checks](reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
-passed selected reads on Pinax. Latency, production capacity and consumer
-qualification remain open.
+[V12 grouped reads](reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
+passed the isolated 1,000-NFT wallet in 62.9 s and four concurrent
+250-NFT wallets in 96.0 s. Pinax accepted the new RPC batches. Live
+provider latency and complete consumer qualification remain open.
 
 ## Architecture
 

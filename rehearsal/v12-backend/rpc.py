@@ -32,7 +32,7 @@ def _population(base, distinct):
         native_put(inner, target, signature, args, values)
 
     bind_v12(base.config, c, put, inner.codes)
-    base.config.update(wallet_read_batch=1, wallet_summary_batch=1, wallet_rpc_batch=1)
+    base.config.update(wallet_read_batch=1, wallet_summary_batch=1, wallet_rpc_batch=1, wallet_proof_batch=1)
     # Freeze both physical legs before the financial-history fixture layers
     # its currency/claim replies on the same plain getter dictionary.
     q.secondary, q.secondary_count, q.summed = 124, 1, (130, 240)
@@ -154,6 +154,17 @@ def _requests(payload):
         if requests[0]['method'] == 'eth_chainId':
             if any(row['method'] != 'eth_chainId' or row['params'] for row in requests):
                 raise ValueError('Invalid fixture chain checks')
+        elif (requests[0]['method'] == 'eth_call' and type(requests[0]['params'][0]) is dict
+              and 'to' not in requests[0]['params'][0]):
+            # _Batches.constructor independently decodes the reviewed creation and arguments.
+            if not 2 <= len(requests) <= 6:
+                raise ValueError('Unexpected helper count')
+            for row in requests:
+                tx, at = row['params']
+                if (row['method'] != 'eth_call' or at != requests[0]['params'][1] or type(tx) is not dict
+                        or set(tx) != {'from', 'gas', 'value', 'data'} or tx['from'] != '0x'+'0'*40
+                        or tx['gas'] != hex(24_000_000) or tx['value'] != '0x0'):
+                    raise ValueError('Unexpected grouped wallet helper')
         else:
             for row in requests:
                 method, params = row['method'], row['params']
@@ -182,6 +193,8 @@ class _ReadOnly(BaseHTTPRequestHandler):
             batch = type(payload) is list
             lab.batches += int(batch)
             requests = _requests(payload)
+            if batch and requests[0]['method'] == 'eth_call' and 'to' not in requests[0]['params'][0]:
+                lab.helper_groups[len(requests)] += 1
             answers = []
             # Deliberately reverse replies. The client must join by RPC ID.
             for request in reversed(requests):
@@ -218,6 +231,7 @@ class _Lab:
         self.history = build(root, self.inner, self.config, self.c, self.owners)
         self.rpc = _Pinned(self.history, self.inner, self.c)
         self.calls = Counter()
+        self.helper_groups = Counter()
         self.posts = self.batches = 0
         self.errors = []
 

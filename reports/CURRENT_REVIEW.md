@@ -1,5 +1,69 @@
 # Current project review
 
+## V12 grouped deployment and account reads
+
+**13 December 2026 · P05, P17–19 · isolated pass, provider open.**
+[Measured runs](../evidence/v12-proof-groups-20261213/RUNS.json) ·
+[comparisons and scope](../evidence/v12-proof-groups-20261213/INDEX.json) ·
+[reviewed files](../evidence/v12-proof-groups-20261213/MANIFEST.json) ·
+[operator procedure](../docs/OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
+
+| Ubuntu 24.04, synthetic RPC | Upstream POSTs before → after | Fewer | Method rows unchanged | Elapsed | Final age / 120 s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| G2, 1,000 NFTs in one wallet | 27,920 → 9,536 | 65.8% | 56,096 | 62.872 s | 62.971 s |
+| G1, four 250-NFT wallets | 75,680 → 30,944 | 59.1% | 188,384 | 95.990 s | 96.568 s |
+
+Compared with [U7 and U6](#v12-ubuntu-wallet-qualification), every RPC
+method count, owner inventory digest and wallet summary matched. The
+new opt-in `wallet_proof_batch` groups pinned code, then identity, then
+sealed relationships. It also packs independent three-ID helper calls
+into a bounded exchange. Reversed replies resolve by ID. Every helper
+keeps its 24M field, same hash, exact input digest, shape and inner getter
+checks. Consumers still authenticate the original rights. No cross-request
+balance reuse. Fewer HTTP exchanges do not guarantee lower per-method fees.
+
+**Measured scope.** The 75-file reader and 90 support files use
+[the prior source](https://github.com/ABEF/AAA/tree/c5e92b1527c47d4b59bbd7bfc8e508e389bbd82c)
+with six reviewed reader changes. Both isolated cases built new 33-source
+checkpoint2 prefixes and reviewed 93 runtime targets. Each wallet passed
+35 GETs, 66 descriptors, 17 earnings pages, eight card pairs, 602 independent
+getter comparisons and a complete 86,400-second window. Each case summed to
+96,000 claimable wei and 2,500,000 USD of marked fixture LP across the two
+physical legs. Maximum API memory was 137,154,560 B and 370,688,000 B
+respectively under 512 MiB. No memory events. Both labs and the separate
+provider unit were verified inactive and removed.
+
+**Actual Robinhood transport.** Pinax passed 14 controls from Ubuntu in
+41.020 seconds including pacing. At block 136745506 five summary helpers
+returned the expected records. At 135824072 six earnings helpers returned
+the expected records, including a one-ID tail. These are fixed precompile
+checks. The historical group tests execution context. The earlier
+[historical token reads](#v12-robinhood-wallet-rpc) have separate evidence.
+Neither proves full deployed balances, retention at every height or maximum
+EVM load. The public check used 28 POSTs and 78 method rows. The median
+POST took 299.974 ms excluding pacing. No public workload ran.
+
+**Capacity decision.** Even before tip age or local work, G2 allows only
+12.584 ms average serial wait and G1 allows 15.512 ms assuming balanced
+streams. At these counts the 120-second window needs at least 79.47 or
+257.87 POSTs/s respectively, and 467.47 or 1,569.87 method rows/s. With
+other observed timings fixed the added wait margin is only 5.98 or
+3.03 ms per POST. These are sizing calculations. Pinax is unsuitable for
+this pairing on the measurements. A shared archive service can qualify
+if it meets the same requirements. No provisioned regional endpoint
+was supplied. [Remaining gates](../docs/AUDIT_FINDINGS.md#v12-wallet-provider-capacity).
+
+**Focused checks.** Fourteen new methods passed across helper grouping,
+deployment parity, profile gates, refusal and private-file handling. One
+initial test expected rejection after the first code group. The corrected
+assertion verifies both code groups complete before any getter runs.
+Review also caught an import that could obscure public HTTP refusals.
+The revised wrapper passed the affected public refusal method and private
+refusal check. The new private path additionally checks archived code and
+decimals. The published receipt pins the public probe as executed before
+those wrapper corrections. No unchanged suites ran. No provider, live
+service or site adoption, public transaction, deployment or sealing.
+
 ## V12 Robinhood wallet RPC
 
 **13 December 2026 · P05, P17–19 · production provider unqualified.**

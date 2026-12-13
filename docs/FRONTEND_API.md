@@ -46,9 +46,9 @@ It cannot configure a deployment by itself.
 
 The [RPC screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
 checks selected wire behavior before a full trial. Under the measured
-[request counts](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc),
-the ideal upstream mean wait must be below 4.30 ms for a single maximum
-wallet or 6.35 ms for four parallel 250-ID wallets. Include confirmed
+[new request counts](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads),
+the ideal upstream mean wait must be below 12.584 ms for a single maximum
+wallet or 15.512 ms for four parallel 250-ID wallets. Include confirmed
 block age, client admission, CPU, ingress and final proofs in the actual
 120-second limit. Four clients sharing one IP cannot fit 140 GETs in
 that window with the current burst of 12 and one read per second.
@@ -75,7 +75,23 @@ physical POST uses the shared budget. HTTP reads retain the 8 MiB transport
 bound. A group over 1 MiB fails before JSON parsing. The reader matches
 [JSON-RPC responses by ID](https://www.jsonrpc.org/specification#batch)
 and requires a single [canonical block hash](https://eips.ethereum.org/EIPS/eip-1898).
-Headers, head checks, final proofs and fixed constructor calls stay separate.
+Headers, head checks and final proofs stay separate. With only these
+three options, fixed constructor calls also stay separate.
+
+Set the additional integer `wallet_proof_batch: 1` only with the three
+options above enabled. This groups the pinned runtimes first, then the
+identity and seal checks. Only after seal verification can the fixed
+one-word binding and lifecycle reads run. Each comparison remains in
+the original decoder. Independent static helpers use up to three NFT
+IDs per call and up to six calls at one block per group. The request
+and response each fit a 64 KiB limit for helper groups. Each helper
+still has its own 24M field. Every response must match its ID, pinned
+program, chain, argument hash, length, order and getter status before
+the entire selection can enter the request cache. An outer error
+rejects the selection. A failed inner getter stays unavailable.
+Changing sources or flags requires [new checkpoint admission](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore).
+No combined gas allowance or implicit permission for other programs
+is introduced.
 
 Missing, duplicate, foreign or malformed reply envelopes and wrong chains
 fail the grouped read. A per-row error remains unavailable for that exact

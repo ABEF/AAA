@@ -1,6 +1,6 @@
 """Opt-in fixed-block V12 transport for reviewed, read-only checkpoint workers.
 
-Only independent, bounded, single-word getters and runtime reads. Keep one
+Only independent bounded getters, runtime reads and pinned static helpers. Keep one
 chain check per row before the data POST, on the same captured endpoint.
 Neither a write transport, a public JSON-RPC endpoint nor a provider cache.
 """
@@ -9,7 +9,7 @@ import json
 import re
 import time
 
-from zzz_ops.abi import address, calldata
+from zzz_ops.abi import address, calldata, keccak256
 from zzz_ops.errors import RpcError, WorkLimit
 from zzz_ops.rpc import Rpc, _chain_quantity, _finite_float, _reject_constant, _unique_object
 from zzz_ops.work_budget import checkpoint, consume, timeout
@@ -75,10 +75,12 @@ def _capture(method, params):
     return [tx, block]
 
 
-def _exchange(rpc, url, rows, *, token_health=False):
+def _exchange(rpc, url, rows, *, token_health=False, lengths=None):
     pending = {next(rpc._ids): (method, params) for method, params in rows}
     body = json.dumps([dict(jsonrpc='2.0', id=i, method=method, params=params)
                        for i, (method, params) in pending.items()], separators=(',', ':')).encode()
+    if lengths is not None and len(body) > 65536:
+        raise RpcError('Wallet helper request exceeds bounds')
     consume('posts')
     try:
         raw = rpc._read_http(url, body)
@@ -87,7 +89,7 @@ def _exchange(rpc, url, rows, *, token_health=False):
             rpc.transport_attempt_complete()
     checkpoint()
     # Sixteen maximum reviewed code bodies in hex plus bounded envelopes.
-    if type(raw) is not bytes or len(raw) > 1024 * 1024:
+    if type(raw) is not bytes or len(raw) > (65536 if lengths is not None else 1024 * 1024):
         raise RpcError('Wallet RPC group exceeds bounds')
     try:
         replies = json.loads(raw, object_pairs_hook=_unique_object, parse_constant=_reject_constant,
@@ -96,6 +98,7 @@ def _exchange(rpc, url, rows, *, token_health=False):
         raise RpcError('Malformed wallet RPC group') from None
     if type(replies) is not list or len(replies) != len(pending):
         raise RpcError('Incomplete wallet RPC group')
+    sizes = dict(zip(pending, lengths, strict=True)) if lengths is not None else {}
     values = {}
     for row in replies:
         checkpoint()
@@ -107,7 +110,8 @@ def _exchange(rpc, url, rows, *, token_health=False):
         method = pending[i][0]
         if 'error' in row:
             error = row['error']
-            if (method == 'eth_chainId' or type(error) is not dict or type(error.get('code')) is not int or
+            if (method == 'eth_chainId' or lengths is not None or
+                    type(error) is not dict or type(error.get('code')) is not int or
                     type(error.get('message')) is not str or set(error)-{'code','message','data'}):
                 raise RpcError('Invalid wallet RPC response or chain failure')
             # Remember the failure. No implicit zero or retry at another head.
@@ -124,6 +128,10 @@ def _exchange(rpc, url, rows, *, token_health=False):
         if method == 'eth_chainId':
             if _chain_quantity(value) != rpc.chain_id:
                 raise RpcError('Wallet RPC chain mismatch')
+        elif lengths is not None:
+            if (type(value) is not str or len(value) != 2+2*sizes[i] or
+                    not re.fullmatch('0x[0-9a-fA-F]+', value)):
+                raise RpcError('Malformed wallet helper response')
         elif (type(value) is not str or
                 (method == 'eth_call' and not WORD.fullmatch(value)) or
                 (method == 'eth_getCode' and (not 4 <= len(value) <= 49154 or len(value) % 2 or
@@ -148,6 +156,12 @@ def read(rpc, requests, *, token_health=False):
         if rows and captured[1] != rows[0][1][1]:
             raise ValueError('Mixed wallet RPC blocks')
         rows.append((method, captured))
+    return _send(rpc, rows, token_health=token_health)
+
+
+def _send(rpc, rows, *, token_health=False, lengths=None):
+    if type(rpc) is not Rpc or checkpoint() is None or not 1 <= len(rows) <= MAX_ROWS:
+        raise ValueError('Expected bounded wallet RPC transport')
     for _ in rows:
         consume('calls')
     attempts = max(rpc.retries, len(rpc.urls))
@@ -155,7 +169,7 @@ def read(rpc, requests, *, token_health=False):
         url = rpc.active_url
         try:
             _exchange(rpc, url, [('eth_chainId', [])] * len(rows))
-            return _exchange(rpc, url, rows, token_health=token_health)
+            return _exchange(rpc, url, rows, token_health=token_health, lengths=lengths)
         except WorkLimit:
             raise
         except (OSError, http.client.HTTPException):
@@ -165,3 +179,111 @@ def read(rpc, requests, *, token_health=False):
                 time.sleep(timeout(min(.2 * 2**attempt, 1.5)))
                 checkpoint()
     raise RpcError('Wallet RPC transport unavailable') from None
+
+
+def read_helpers(client, block, kind, modules, ids, lp=(), royalties=()):
+    """Only the fixed static programs can enter this path. No caller-supplied bytecode."""
+    from frontend_api import read_batch, summary_batch
+    if type(block) is not dict:
+        raise ValueError('Wallet helper block required')
+    at = block.copy()
+    if (set(at) != {'blockHash', 'requireCanonical'} or at['requireCanonical'] is not True or
+            type(at['blockHash']) is not str or not re.fullmatch('0x[0-9a-f]{64}', at['blockHash'])):
+        raise ValueError('Canonical wallet helper block required')
+    if (type(kind) is not str or kind not in ('summary', 'earnings') or type(modules) is not tuple
+            or len(modules) != 4 or any(type(a) is not str or address(a) != a for a in modules)
+            or len(set(modules)) != 4 or type(lp) is not tuple or type(royalties) is not tuple):
+        raise ValueError('Invalid wallet helper profile')
+    helper = summary_batch if kind == 'summary' else read_batch
+    if (type(ids) is not tuple or not 4 <= len(ids) <= helper.MAX_IDS
+            or any(type(i) is not int or not 0 < i < 2**256 for i in ids)
+            or ids != tuple(sorted(set(ids)))):
+        raise ValueError('Invalid wallet helper IDs')
+    if kind == 'summary':
+        if lp or royalties:
+            raise ValueError('Unexpected summary assets')
+        assets = ()
+        width = 10
+    else:
+        if (len(lp) != 2 or lp[0] != helper.ZERO or len(royalties) > helper.MAX_ROYALTY_ASSETS
+                or any(type(a) is not str for a in lp+royalties) or address(lp[1]) != lp[1]
+                or any(a != helper.ZERO and address(a) != a for a in royalties)
+                or royalties != tuple(sorted(set(royalties)))):
+            raise ValueError('Invalid earnings helper assets')
+        assets = (lp, royalties)
+        width = 11 + len(royalties)
+    creation = helper._creation()
+    rows, plans, lengths = [], [], []
+    for pos in range(0, len(ids), helper.ACCOUNTS_PER_BATCH):
+        group = ids[pos:pos+helper.ACCOUNTS_PER_BATCH]
+        args = helper._arguments(modules, group, *assets)
+        code = creation + args
+        if len(code) > helper.MAX_INITCODE_BYTES:
+            raise ValueError('Wallet helper input too large')
+        tx = dict(data='0x'+code.hex(), value='0x0', gas=hex(helper.CALL_GAS))
+        tx['from'] = helper.ZERO
+        rows.append(('eth_call', [tx, at]))
+        plans.append((args, group))
+        lengths.append(128 + 96*width*len(group))
+    replies = _send(client, rows, lengths=lengths)
+    return tuple((raw, *plan) for raw, plan in zip(replies, plans, strict=True))
+
+
+# Closed V12 getter plans. No raw target, selector, tag or arguments from HTTP.
+# A missing entry still uses the ordinary checked read. A failed entry never does.
+_IDENTITY = {
+    'vault': 'ACCOUNTING_VERSION',
+    'nft': 'MINT_ARTWORK_PROFILE artworkOrderHash',
+    'handoff': 'SCHEMA',
+    'rewards': 'LP_ALLOCATION_VERSION',
+    'access': 'GOVERNANCE_VERSION governance isSealed',
+}
+_LINKS = {
+    'access': 'protocolPolicy canonicalHandoff canonicalState preparationActive paused canonicalSettling lpExitStarted',
+    'nft': 'access royaltyRewards claimRouter seaDropMint',
+    'vault': 'access canonicalChainId migrationBudget canonicalModule',
+    'rewards': 'access canonicalModule',
+    'royalties': 'nft',
+    'claim_router': 'nft royalties access',
+    'rewards_canonical': 'access rewards',
+    'seadrop_mint': 'access nft seaDrop MINT_INTEGRATION_VERSION seaDropCodeHash',
+    'principal_exit': 'access CUSTODY_VERSION EMERGENCY_REBALANCE_VERSION exitPhase',
+    'pools': 'access',
+    'strategy': ('access portfolioPolicy rebalanceConfirmation MAINTENANCE_POLICY_VERSION '
+                 'REBALANCE_CONFIRMATION_VERSION PORTFOLIO_VERSION EXECUTION_PRICE_VERSION'),
+    'liquidity': ('access balancingRouter positionOperator positionManager stateView poolManager permit2 '
+                  'PORTFOLIO_VERSION LP_ROUTING_VERSION EMERGENCY_REBALANCE_VERSION executionStrategy '
+                  'EXECUTION_PRICE_VERSION'),
+    'budget': 'access vault IDLE_COMPOUNDING_VERSION REBALANCE_CONFIRMATION_VERSION EMERGENCY_REBALANCE_VERSION',
+    'portfolio_policy': 'access strategy PORTFOLIO_VERSION',
+    'rebalance_confirmation': 'access strategy REBALANCE_CONFIRMATION_VERSION',
+    'balancing_router': 'access liquidityManager balanceMath poolManager stateView LP_ROUTING_VERSION EXECUTION_PRICE_VERSION',
+    'lp_balance_math': 'balancer LP_BALANCE_MATH_VERSION EXECUTION_PRICE_VERSION',
+    'lp_position_executor': ('access liquidityManager positionManager stateView poolManager permit2 '
+                             'balancingRouter LP_POSITION_EXECUTOR_VERSION EXECUTION_PRICE_VERSION'),
+    'protocol_policy': 'access PROTOCOL_POLICY_VERSION',
+    'state_view': 'poolManager',
+    'position_manager': 'poolManager permit2',
+    'vault_canonical': 'access vault originChain originVault',
+    'handoff': 'access phase incomingSource destinationController',
+}
+_MODULES = tuple(calldata('module(bytes32)', '0x'+keccak256(('ZZZ'+name).encode()).hex())
+                 for name in ('NFT', 'Vault', 'Rewards', 'Migration', 'PoolRegistry', 'LiquidityManager',
+                              'Strategy', 'CanonicalHandoff', 'VaultCanonical'))
+
+
+def deployment_calls(projection, phase):
+    if (getattr(projection, 'wallet_proof_batch', 0) != 1 or projection.mint_integration_version != 3
+            or projection.accounting_version != 7 or projection.execution_price_version != 1
+            or phase not in ('identity', 'sealed')):
+        raise ValueError('Expected fixed V12 deployment proof')
+
+    def request(role, data):
+        return {'to': address(projection.contracts[role].address), 'data': data}
+
+    plan = _IDENTITY if phase == 'identity' else _LINKS
+    items = [request(role, calldata(name+'()')) for role, names in plan.items() for name in names.split()]
+    if phase == 'sealed':
+        items.extend(request('access', data) for data in _MODULES)
+        items.append(request('handoff', calldata('moduleAt(uint8)', 3)))
+    return items

@@ -1,4 +1,4 @@
-"""Separate opt-in fixed STATICCALL summary reader; original helper is unchanged.
+"""Separate opt-in fixed STATICCALL summary reader.
 
 Constructor-only eth_call seeds exact ordinary getter replies. The consuming
 portfolio still authenticates every owner, ordinal, status, custody and amount.
@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 import re
 
-from frontend_api.canonical_cache import batch_rpc, cached, prefetch
+from frontend_api.canonical_cache import batch_rpc, cached, grouped, prefetch
 from zzz_ops.abi import address, calldata, keccak256
 from zzz_ops.work_budget import checkpoint
 
@@ -169,6 +169,9 @@ def prefetch_accounts(p, block, ids):
     transport = batch_rpc(p)
     creation = _creation()
     missing = tuple(i for i in ids if not _account_cached(p,captured,modules,i))
+    if len(missing)>ACCOUNTS_PER_BATCH and grouped(p) and getattr(p,'wallet_proof_batch',0)==1:
+        from frontend_api.read_batch import _prefetch_grouped
+        return _prefetch_grouped(p,captured,'summary',modules,missing,_arguments,_parse)
     batches = 0
     for start in range(0,len(missing),ACCOUNTS_PER_BATCH):
         group = missing[start:start+ACCOUNTS_PER_BATCH]
