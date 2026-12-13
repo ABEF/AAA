@@ -8,11 +8,11 @@ import hashlib
 
 from frontend_api.fixed_artwork import provenance as artwork_provenance, verify_id
 from frontend_api.history import HistoryError
-from frontend_api.service import ProjectionError, STATUS, EVOLUTION, _bool, _metadata_policy, _traits
+from frontend_api.service import ProjectionError, STATUS, EVOLUTION, _bool, _metadata_policy, _traits, selected_header
 from frontend_api.portfolio import CHUNK_SIZE
 from frontend_api.custody import read as read_custody
 from zzz_ops.errors import RpcError, WorkLimit
-from zzz_ops.work_budget import expire_at, checkpoint
+from zzz_ops.work_budget import checkpoint
 
 
 def read(p, block_number, offset):
@@ -23,9 +23,7 @@ def read(p, block_number, offset):
     safe, head, _ = p._snapshot()
     if not p.start <= block_number <= safe['number']:
         raise ProjectionError('Collection block is not confirmed')
-    header = p._header(hex(block_number))
-    p._fresh(header)
-    expire_at(header['timestamp'] + p.max_age, p.clock)
+    header = selected_header(p, safe, block_number)
     block = {'blockHash': header['hash'], 'requireCanonical': True}
     life = p._verify_deployment(block)
     lp, royalties = p._admitted(block, asset_health={})

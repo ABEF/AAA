@@ -8,12 +8,17 @@ from zzz_ops.position import decode_position, is_local_position
 
 
 def read(p, status, bucket, shares, block, *, cache=None, totals=None):
+    # The current Vault never enters the historical Outbound state.
+    if getattr(p, 'mint_integration_version', 1) == 3 and status not in (1, 3, 4, 5):
+        raise ProjectionError('Unsupported V12 custody status')
     exited = p.accounting_version in (4,5,6,7) and status == 5
     if status not in (1, p.parked_status) and not exited:
         return None
     if cache is not None and bucket in cache:
         group, decoded, supply = cache[bucket]
     else:
+        if getattr(p, 'mint_integration_version', 1) == 3 and cache is not None and len(cache) >= 4:
+            raise ProjectionError('Too many V12 custody buckets')
         group = p._position(bucket, block)
         decoded = decode_position(group, p.accounting_version)
         supply = p._uint('vault', 'bucketTotalShares(uint256)', bucket, block=block)

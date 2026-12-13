@@ -1,5 +1,69 @@
 # Current project review
 
+## V12 wallet integrity and recovery
+
+**13 December 2026.** This pass follows fixed-artwork V12 reads from the
+HTTP request through the worker, confirmed history, contract getters,
+portfolio totals, individual cards and final response. It addresses
+reader discrepancies. No contract, signing, reward rule, fee limit,
+checkpoint version or running environment changed.
+
+| Previously possible failure | Correction and remaining boundary |
+| --- | --- |
+| A fixed read could disagree with the confirmed header at the same height. A malformed cursor could look like a wallet error. | Check selected height, hash, time and deployment anchor. Reject invalid decimal IDs, addresses, fixed snapshots and misaligned cursors before dispatch. |
+| Ownership pages could return an ID inconsistent with V12 mint order. | Check original mint identity against ordered Transfer replay, including transfers and canonical successors. Keep owner and balance comparisons. |
+| A contribution replay could combine unrelated logs. | Bind share changes, initial membership and activation, and the final addition to the correct NFT and transaction at one block. Growth retains prior activation. Fix two synthetic fixtures that split receipts. |
+| A summary could count an early royalty or stop checking later claims after one failed getter. | Read the opening gate at the pinned block. Check both ETH claims per NFT. Reject a positive locked claim. An unavailable component leaves the combined total unavailable. LP fees still accrue independently. |
+| A card could accept inconsistent weighted tickets or a positive deferred-token claim. | Bound the currency prefix against activation order, the NFT's ticket interval and remaining weights. Preserve valid delayed enrollment at opening. |
+| An unsupported custody state or active shares after closing could escape summary validation. | Enforce V12 custody states, at most four represented buckets, mixed closing states and completed exit before allocation. Exited holders retain royalties. |
+| A provider could close the socket after a successful chain preflight. | New worker connections must begin with a fresh chain check. Keep bounded retries, time, call and POST limits. Require the same behavior in the direct provider screen. |
+| A result could expire during decoding, cleanup or logging. | Check wall and monotonic time through release, preserve cleanup quarantine, handle decimal configuration and cap transport age at 120 seconds. |
+
+### Ubuntu results
+
+The [first trials](../evidence/v12-integrity-20261213/FIRST.json)
+include a single-owner pass and a concurrent **refusal**. The four clients
+passed their data assertions, but only 138 of 140 worker records decoded.
+Two lines were unreadable. Unbuffered printing can interleave the JSON
+and newline across threads. The collector did not retain the malformed
+lines, so their exact contents remain unknown. Serialize request and
+quarantine records together. A forced split-write test checks all 40
+lines. Retain the refusal and the original worker digest separately.
+
+The [final trials](../evidence/v12-integrity-20261213/RUNS.json) used the
+new worker and fresh checkpoint in each private Ubuntu unit. Compare
+[W2/W1](#v12-wallet-request-reduction) at identical workload and delay
+settings. Opening verification adds three calls and three chain checks
+per wallet inside existing POSTs.
+
+| Workload | HTTP POSTs | Accepted RPC methods | Elapsed | Final age | Time left |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A2, 1,000 NFTs in one wallet | 5,076 | 31,660 | 84.575 s | 85.321 s | 34.679 s |
+| A1, four 250-NFT wallets | 14,257 | 90,640 | 94.282 s | 95.181 s | 24.819 s |
+
+A1 includes one interrupted chain preflight. Budget **122,301 attempted
+methods** across both trials. All 175 GETs and 175 worker records passed.
+Each wallet covered 17 earnings pages, 66 currencies, 86,400 seconds,
+eight card pairs and 602 independent getters. The fixture checked raw
+earnings and claim values. Inventory and totals matched W2/W1, including
+$2,500,000 of synthetic LP value and 96,000 wei claimable per workload.
+Peak API memory stayed below 512 MiB. Both temporary units stopped and
+were removed.
+
+[Evidence and source pins](../evidence/v12-integrity-20261213/INDEX.json)
+cover 36 new focused methods and two affected fixture checks. The delayed
+log-flush case was rechecked after serialization and counted once.
+The earlier provider samples retain their original scope. No unchanged
+contract, browser, keeper or general CI suite was run. No public transaction,
+deployment or activation of services occurred.
+
+Use the [operator procedure](../docs/OPERATOR_MANUAL.md#qualify-v12-wallet-reads-on-ubuntu)
+with a newly reviewed runtime, catalogue and checkpoint. The synthetic
+provider cannot establish real regional throughput, fourth-helper parity
+against deployed V12 contracts, sustained load, live reorganizations or
+browser integration. The website still needs a compatible V12 consumer.
+[Production acceptance remains open](../docs/AUDIT_FINDINGS.md#v12-wallet-provider-capacity).
+
 ## V12 wallet request reduction
 
 **13 December 2026.** The opt-in reader reduced HTTP POSTs by about 16%

@@ -16,6 +16,27 @@ from zzz_ops.work_budget import request_scope
 
 MAX_RESULT = 1024 * 1024
 HARD_SECONDS = 30
+_log_lock = threading.Lock()
+
+
+def _log_record(record):
+    # print can write the JSON and its newline separately on unbuffered
+    # stdout. Serialize both across request and quarantine supervisors.
+    line = json.dumps(record)
+    with _log_lock:
+        print(line, flush=True)
+
+
+def _release_status(started, wall_start, stamp, expiry):
+    """Include decoding and cleanup. A wall clock rollback buys no extra time."""
+    now = time.time()
+    elapsed = time.monotonic() - started
+    if elapsed >= HARD_SECONDS:
+        return 'deadline'
+    if (expiry is not None and max(now, wall_start + elapsed) >= expiry or
+            stamp is not None and stamp > now + 30):
+        return 'snapshot_expired'
+    return 'ok'
 
 
 def _send_checkpoint_admission(connection, admission, outcome):
@@ -144,6 +165,8 @@ class WorkerClient:
         else:
             p = Projection(self.config)
         self.chain = p.chain
+        # Projection validates and normalizes integer JSON/decimal-string ages.
+        self._max_age = p.max_age
         if activation_config is not None:
             from frontend_api.activation import ActivationTransactions
             ActivationTransactions(p, self.activation_config)
@@ -167,6 +190,7 @@ class WorkerClient:
         if self._unreaped is not None:
             self._lock.release()
             raise RpcError('Request worker unavailable')
+        wall_start = time.time()
         started = time.monotonic()
         event = 'failed'
         process = None
@@ -240,17 +264,19 @@ class WorkerClient:
             if set(envelope) != {'ok'} or not isinstance(envelope['ok'], dict):
                 raise RpcError('Invalid request result')
             result = envelope['ok']
-            if 'expires_at' in result and time.time() >= result['expires_at']:
-                event = 'snapshot_expired'
-                raise WorkLimit('snapshot_expired')
+            expiry = result.get('expires_at')
+            if 'expires_at' in result and type(expiry) is not int:
+                raise RpcError('Invalid worker expiry')
             provenance = result.get('provenance', {})
+            stamp = provenance.get('block_timestamp')
             if 'block_timestamp' in provenance:
-                stamp = provenance['block_timestamp']
-                if not time.time()-self.config['max_block_age_seconds'] < stamp <= time.time()+30:
-                    event = 'snapshot_expired'
-                    raise WorkLimit('snapshot_expired')
-            event = 'ok'
-            return result
+                if type(stamp) is not int:
+                    raise RpcError('Invalid worker timestamp')
+                cutoff = stamp + self._max_age
+                expiry = cutoff if expiry is None else min(expiry, cutoff)
+            event = _release_status(started, wall_start, stamp, expiry)
+            if event != 'ok':
+                raise WorkLimit(event)
         except (WorkLimit, UnknownNFT, ActivationInputError, TransactionInputError):
             raise
         except Exception:
@@ -317,10 +343,18 @@ class WorkerClient:
                     self._unreaped = self._unreaped or True
                     event = 'worker_cleanup_failed'
                 self._lock.release()
-            print(json.dumps({'event': 'api_request', 'outcome': event,
-                              'elapsed_ms': int((time.monotonic()-started)*1000)}), flush=True)
+            if event == 'ok':
+                event = _release_status(started, wall_start, stamp, expiry)
+            _log_record({'event': 'api_request', 'outcome': event,
+                         'elapsed_ms': int((time.monotonic()-started)*1000)})
             if cleanup_failed:
                 raise RpcError('Request worker cleanup failed') from None
+        # Even a delayed log flush must not release an expired success.
+        if event == 'ok':
+            event = _release_status(started, wall_start, stamp, expiry)
+        if event != 'ok':
+            raise WorkLimit(event)
+        return result
 
     def protocol(self):
         return self._request('protocol')
@@ -430,8 +464,8 @@ class WorkerPool:
             if client._unreaped is None:
                 self._available.put_nowait(client)
             else:
-                print(json.dumps({'event': 'api_worker_quarantined',
-                                  'operator_action': 'inspect_and_restart'}), flush=True)
+                _log_record({'event': 'api_worker_quarantined',
+                             'operator_action': 'inspect_and_restart'})
 
     def protocol(self):
         return self._dispatch('protocol')

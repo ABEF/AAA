@@ -47,6 +47,25 @@ class Sizing(unittest.TestCase):
             with self.assertRaises(ValueError):
                 capacity.size(dict(row, anchor_pairs={}))
 
+    def test_integrity_counts_opening_and_retry_with_no_extra_posts(self):
+        raw = capacity.INTEGRITY.read_bytes()
+        with self.assertRaises(ValueError):
+            capacity.workloads(raw, integrity=True, windows=True)
+        for invalid in (self.raw, capacity.WINDOWS.read_bytes(), raw+b' '):
+            with self.assertRaises(ValueError):
+                capacity.workloads(invalid, integrity=True)
+        current = capacity.workloads(raw, integrity=True)
+        baseline = capacity.workloads(capacity.WINDOWS.read_bytes(), windows=True)
+        for name, clients, attempts in (('a2', 1, 31660), ('a1', 4, 90641)):
+            before = capacity.size(baseline['w'+name[1]])
+            report = capacity.size(current[name], daily_calls=attempts-1)
+            self.assertEqual(report['insufficient'], ['daily_calls'])
+            self.assertEqual(report['attempted_methods'], attempts)
+            self.assertEqual(report['accepted_methods'], before['accepted_methods'] + 6*clients)
+            self.assertEqual(report['accepted_nodeflare_cu'], before['accepted_nodeflare_cu'] + 18*clients)
+            self.assertEqual(report['attempted_posts'], before['attempted_posts'])
+            self.assertFalse(report['provider_qualified'])
+
     def test_quota_age_and_rounding(self):
         row = self.runs['k2']
         limits = dict(posts_s=51, methods_s=264, daily_calls=31654, batch_limit=16)

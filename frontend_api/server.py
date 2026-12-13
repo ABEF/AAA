@@ -95,21 +95,22 @@ def handler(projection: Projection, preparer=None) -> type[BaseHTTPRequestHandle
             if not match and not wallet and not wallet_page and not summary and not summary_all and not wallet_earnings and not wallet_view and not aggregate and not protocol and not readiness and not earned and not fixed and not collection_earnings and not collection:
                 self._json(404, {'error': 'unknown_endpoint'})
                 return
+            token_path = match or earned or fixed
+            owner_path = wallet or wallet_page or summary or summary_all or wallet_earnings or wallet_view or aggregate
             try:
-                identifier = token_id((match or earned or fixed)[1]) if match or earned or fixed else address((wallet or wallet_page or summary or summary_all or wallet_earnings or wallet_view or aggregate)[1]) if wallet or wallet_page or summary or summary_all or wallet_earnings or wallet_view or aggregate else None
-                if fixed and (not 1 <= int(fixed[3]) < 1 << 63 or int(fixed[4], 16) == 0):
-                    raise ValueError('Invalid fixed NFT snapshot')
-                cursor = wallet_page or summary or wallet_earnings or wallet_view
-                if cursor and int(cursor[3]) % 16:
-                    raise ValueError('Invalid summary cursor')
-                if wallet_view and (int(wallet_view[4]) % 4 or int(wallet_view[4]) >= 2048):
-                    raise ValueError('Invalid wallet currency cursor')
-                if aggregate and (int(aggregate[3]) % 4 or int(aggregate[3]) >= 2048):
-                    raise ValueError('Invalid aggregate currency cursor')
-                if collection and int(collection[2]) % 16:
-                    raise ValueError('Invalid collection cursor')
+                identifier = (token_id(token_path[1]) if token_path else
+                              address(owner_path[1]) if owner_path else None)
             except ValueError:
-                self._json(400, {'error': 'invalid_snapshot' if fixed else 'invalid_cursor' if collection or wallet_page or wallet_view or aggregate else 'invalid_token_id' if match or earned else 'invalid_wallet_address'})
+                self._json(400, {'error': 'invalid_token_id' if token_path else 'invalid_wallet_address'})
+                return
+            if fixed and (not 1 <= int(fixed[3]) < 1 << 63 or int(fixed[4], 16) == 0):
+                self._json(400, {'error': 'invalid_snapshot'})
+                return
+            cursor = wallet_page or summary or wallet_earnings or wallet_view
+            currency = int(wallet_view[4]) if wallet_view else int(aggregate[3]) if aggregate else 0
+            if (cursor and int(cursor[3]) % 16 or collection and int(collection[2]) % 16 or
+                    currency % 4 or currency >= 2048):
+                self._json(400, {'error': 'invalid_cursor'})
                 return
             try:
                 self.begin_work()

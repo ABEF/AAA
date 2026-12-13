@@ -4,13 +4,12 @@ Clients must collect every ordered chunk of this inventory before displaying a
 total. No rolling latest-state sum, balance cache, signing or partial total.
 """
 import hashlib
-from frontend_api.service import ProjectionError, ZERO, _bool
+from frontend_api.service import ProjectionError, ZERO, _bool, selected_header
 from frontend_api.fixed_artwork import expected, provenance as artwork_provenance, verify_id
 from frontend_api.history import HistoryError
 from frontend_api.custody import read as read_custody
 from zzz_ops.abi import address
 from zzz_ops.errors import RpcError, WorkLimit
-from zzz_ops.work_budget import expire_at
 
 CHUNK_SIZE=16
 
@@ -30,6 +29,26 @@ def read(p, wallet_address, block_number, offset, *, include_history=False):
         with scope(p):
             return _read(p,wallet_address,block_number,offset,include_history=include_history)
     return _read(p,wallet_address,block_number,offset,include_history=include_history)
+
+
+def _summary_assets(p, block, header):
+    """Use the same pinned opening gate as NFT cards, once per summary."""
+    fixed = getattr(p, 'mint_integration_version', 1) == 3
+    if fixed:
+        from frontend_api.wallet_rpc_batch import prime_stage
+        prime_stage(p, block, 'summary_admission')
+    lp, royalties = p._admitted(block, asset_health={})
+    state = _new_totals(lp, royalties)
+    if fixed:
+        try:
+            state['royalties_open'] = p.royalty_reporting.opening(block, header['timestamp'])['claims_open']
+        except (WorkLimit, ProjectionError):
+            raise
+        except RpcError:
+            # Missing gate evidence invalidates the combined native total.
+            # Continue checking LP and both actual native getters on every ID.
+            state['eth_ok'] = False
+    return state, lp, royalties
 
 
 def _new_totals(lp,royalties):
@@ -81,6 +100,9 @@ def _accumulate(p,wallet,selected,block,life,state,*,history=None,minted_count=N
             shares=p._uint('vault','sharesOf(uint256)',identifier,block=block)
             if (shares>0)!=(bucket>0) or inactive!=(shares==0):
                 raise ProjectionError('Wallet custody and shares disagree')
+            if fixed and ((exited and not life['lp_exit_started']) or
+                          (life['lp_exit_phase_code'] >= 2 and shares and not exited)):
+                raise ProjectionError('Wallet custody contradicts the collective exit phase')
             custody = read_custody(p,status,bucket,shares,block,cache=custody_buckets,totals=custody_shares)
         if p.accounting_version in (5,6,7) and status == 1:
             if bucket not in verified_buckets:
@@ -106,7 +128,7 @@ def _accumulate(p,wallet,selected,block,life,state,*,history=None,minted_count=N
             lp_ok=lp_ok and available;total_lp+=amount
         except (WorkLimit,ProjectionError):raise
         except RpcError:lp_ok=False
-        if history is not None and state['eth_admitted']:
+        if state['eth_admitted']:
             # A prior unavailable metric must not conceal a later contradiction.
             # Consume BOTH actual native getters for EVERY current holding.
             amount=0
@@ -115,18 +137,12 @@ def _accumulate(p,wallet,selected,block,life,state,*,history=None,minted_count=N
                     value=p._uint(role,'claimable(uint256,address)',identifier,ZERO,block=block)
                     if inactive and value:
                         raise ProjectionError('Inactive NFT has native reward entitlement')
+                    if role == 'royalties' and value and state.get('royalties_open') is False:
+                        raise ProjectionError('Locked royalty window reports spendable rewards')
                     amount+=value
                 except (WorkLimit,ProjectionError):raise
                 except RpcError:eth_ok=False
             total_eth+=amount
-        elif eth_ok:
-            try:
-                amount=sum(p._uint(role,'claimable(uint256,address)',identifier,ZERO,block=block)
-                           for role in ('rewards','royalties'))
-                if inactive and amount:raise ProjectionError('Inactive NFT has native reward entitlement')
-                total_eth+=amount
-            except (WorkLimit,ProjectionError):raise
-            except RpcError:eth_ok=False
     state.update(total_lp=total_lp,total_eth=total_eth,lp_ok=lp_ok,eth_ok=eth_ok)
 
 
@@ -139,12 +155,11 @@ def _read(p, wallet_address, block_number, offset, *, include_history=False):
     if p.history is None:raise HistoryError('Complete indexed ownership is required')
     safe,head,_=p._snapshot()
     if not p.start<=block_number<=safe['number']:raise ProjectionError('Summary block is not confirmed')
-    header=p._header(hex(block_number));p._fresh(header)
-    expire_at(header['timestamp']+p.max_age,p.clock)
+    header=selected_header(p, safe, block_number)
     block={'blockHash':header['hash'],'requireCanonical':True}
     life=p._verify_deployment(block)
     # Currency failure must not fabricate a total, nor block unrelated ETH reads.
-    lp,royalties=p._admitted(block,asset_health={})
+    state, lp, royalties = _summary_assets(p, block, header)
     engine=_reviewed_history(p)
     # The admitted checkpoint's compact history carries ownership and payout
     # history only. Its original creation, canonical anchor and suffix checks
@@ -159,7 +174,6 @@ def _read(p, wallet_address, block_number, offset, *, include_history=False):
     if engine is not None and selected:
         from frontend_api.read_batch import prefetch_accounts
         prefetch_accounts(p,block,selected,lp,[ZERO] if ZERO in royalties else [])
-    state=_new_totals(lp,royalties)
     _accumulate(p,wallet,selected,block,life,state,minted_count=len(history.owners))
     total_lp=state['total_lp'];total_eth=state['total_eth']
     lp_ok=state['lp_ok'];eth_ok=state['eth_ok']
@@ -205,13 +219,12 @@ def read_all(p,wallet_address,block_number):
         safe,head,_=p._snapshot()
         if not p.start<=block_number<=safe['number']:
             raise ProjectionError('Complete summary block is not confirmed')
-        header=p._header(hex(block_number));p._fresh(header)
-        expire_at(header['timestamp']+p.max_age,p.clock)
+        header=selected_header(p, safe, block_number)
         block={'blockHash':header['hash'],'requireCanonical':True}
         life=p._verify_deployment(block)
         if life['predecessor_controller'] is not None:
             raise HistoryError('Complete wallet summary requires original deployment history')
-        lp,royalties=p._admitted(block,asset_health={})
+        state, lp, royalties = _summary_assets(p, block, header)
         history=engine.history_snapshot(p,header,block,lp,royalties)
         if (history.provenance.get('available') is not True or
                 history.provenance.get('through_block')!=block_number or
@@ -225,7 +238,6 @@ def read_all(p,wallet_address,block_number):
         count=p._uint('nft','balanceOf(address)',wallet,block=block)
         if count!=len(ids) or count>1000:
             raise HistoryError('Wallet inventory differs from canonical balance')
-        state=_new_totals(lp,royalties)
         for selected, entries in account_groups(p, block, ids):
             with completed_account_group(p):
                 if entries is None:

@@ -46,7 +46,7 @@ It cannot configure a deployment by itself.
 
 The [RPC screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
 checks selected wire behavior before a full trial. The [measured V12
-requests](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+requests](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
 use six static helpers per full POST and two private lanes. Verify provider
 support for the paired headers and simultaneous helper groups plus the
 actual getter costs. Include confirmed block age, client admission, CPU,
@@ -55,6 +55,29 @@ ingress, RPC burst limits and final proofs in the actual
 that window with the current burst of 12 and one read per second.
 Preserve existing admission limits and start each view with its own
 confirmed anchor. Never carry partial data into another snapshot.
+
+### Wallet consistency and failure handling
+
+Pin wallet pages, collection pages, cards and earnings to the selected
+block. A conflicting header at the same height invalidates the view.
+An invalid ID, wallet, fixed snapshot or misaligned page now has a distinct
+HTTP 400 reason. Correct the input before retrying. On chain disagreement,
+interruption beyond the retry budget or expiry, discard the view and
+reconcile ownership at a new confirmed anchor.
+
+V12 summaries read the royalty opening policy at the same hash. A locked
+royalty ledger can coexist with claimable LP fees. A positive locked
+royalty balance contradicts the contract. An unreadable opening gate or
+claim balance makes the combined native total unavailable. The reader
+still checks the other getter and remaining holdings. Card proofs enforce
+weighted ticket bounds while allowing raw and effective counts to differ
+at opening. Check earned amounts separately from current balances.
+
+The transport profile accepts at most 120 seconds of configured age.
+The supervisor checks the earlier applicable block or draft expiry and
+its own 30-second limit through cleanup and logging. An `ok` worker log
+describes the outcome before its own flush. The API can still reject
+the response if that flush crosses a deadline.
 
 ### Grouped V12 wallet reads
 
@@ -157,7 +180,9 @@ stage at the same block hash. A group never skips its chain checks. Both
 preflights must pass before either data POST. The sibling has a separate
 socket and request IDs. Both share the original budget and expiry clocks.
 Only the caller can publish results, in order, after all groups validate.
-A retry repeats the failed group's chain checks. A failed stage cannot
+A new socket must first carry chain checks, including after a successful
+reply with `Connection: close`. A retry repeats the failed group's chain
+checks. A failed stage cannot
 publish partial data. Multiple URLs retain serial failover.
 
 For a single endpoint, the [account reader](../frontend_api/read_batch.py)

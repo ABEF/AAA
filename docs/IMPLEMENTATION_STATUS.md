@@ -103,6 +103,12 @@ isolated 1,000-NFT view used 5,076 POSTs. Four concurrent 250-NFT
 wallets used 14,257 including a retry. Accepted methods and verified
 totals stayed the same. Both runs passed the original 120-second limit.
 
+The [V12 integrity pass](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
+checks original mint IDs, opening time, weighted royalties, LP event order,
+exit stages, fixed headers and worker deadlines. Reconnects require a new
+chain check. The same POST counts now include six additional methods
+per wallet. Fresh catalogue and checkpoint review remain mandatory.
+
 The [provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
 now checks the first three helpers, historical state, code and an event
 through V12's direct TLS reader. The [regional checks](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks)

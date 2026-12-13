@@ -8,7 +8,7 @@ import subprocess
 import tarfile
 import zipfile
 
-BASE = '4b942966625aa5a3d3dde122458afd218b81624f'
+BASE = '527fa485c274c8378dd43c47f46b22abe9be0a33'
 HERE = Path(__file__).resolve().parent
 LAB = 'rehearsal/v12-backend/'
 LAB_FILES = ('run.py','rpc.py','history.py','client.py')
@@ -19,13 +19,20 @@ ORDER = 'profiles/fixed-artwork/src/libraries/ZZZFixedArtwork.sol'
 SUPPORT = ('scripts/observe-production-config.py','tests_python/residual_physical_fixture.py')
 NEW_READER = ()
 CANDIDATE = {
-    'frontend_api/canonical_cache.py':'615b1fe4d2cc2897e77763a57bcbfa18924e6842a11c34cbcb6cd3d586f7b789',
-    'frontend_api/portfolio.py':'fd629f27a57074d8f8a94e836d2beecb0212c27b87c62a9f7249f55b164bc318',
-    'frontend_api/read_batch.py':'f802294e5f310f1f0066c9b042cd441c47e5cbc9e474bc9af03dba6c4b05a1a4',
-    'frontend_api/service.py':'0eb4ebc3a665d229a7400bc86245054907a0a0cbdb67625a343e1f1552606b74',
-    'frontend_api/wallet_aggregate.py':'b9d35e2cfe689a0b8f45970682b79eafad8d9d72e6addc98e3ff11f22d2b9326',
-    'frontend_api/wallet_rpc_batch.py':'a3577f595d0a1b4dfa523115d53589784fb3e8822f2b2348d7d667dc5404d35a',
-    'frontend_api/wallet_transport.py':'fdbd85e8b1309b79c682f82105cd767b11e8c8a5ace98370a3149c97f11ce540',
+    'frontend_api/collection.py':'cb4c6db38c908037523d733d6ba72710069f48a8a66f5883ff36389a27507f6b',
+    'frontend_api/custody.py':'276f8afe8053ec3c3a3d70714a747531f5b4bfaf1a6f109ab50d1493ee5ce68a',
+    'frontend_api/earnings_exact_lp.py':'d83520a04af1718df58f9ed53ba71ceb411de20f62bf8eadcef7f2120b7d087a',
+    'frontend_api/portfolio.py':'d7487778978d471b719f0b5459b1c4bea7f6aeda7cbcd74c83837e6d15772475',
+    'frontend_api/royalty_reporting.py':'78805413641228ce3c7de3a6a5a2e08b9c1820b5cf345da666782bf72e94101e',
+    'frontend_api/server.py':'1d9bc1c962791f0574a705d0243455ebca1cb8a96cf3614ac760bcc5c0907d57',
+    'frontend_api/service.py':'db04f953e8f8f44c458f5b34dbec493d2a834d135b66935cb0cd158be806efb9',
+    'frontend_api/wallet_aggregate.py':'6a88e573802d5544bbf22dbb0539c89fac79329dc96b6c168aa570faea3b49ab',
+    'frontend_api/wallet_earnings.py':'795954c96656ed4a446d69bb26673ee7c52c764aa01c60ad6196f1a970551aa1',
+    'frontend_api/wallet_http.py':'c86f73fd742adb9056e325888b5e05c76aa1bace5e0fe6d94e6b6bafdf43ac78',
+    'frontend_api/wallet_rpc_batch.py':'3d7ef24e3cccf50b02ffd0cbcc946efae1f20e1adfe7fac7398d13b18c0d827b',
+    'frontend_api/wallet_transport.py':'9badf3c641a88585d11717211b46325135400f2d3a837a88f5cbe0c7e597bb17',
+    'frontend_api/worker.py':'d9d227c9f89bb6229fffe66eea0be6d2995123bccd20abdd87f2523a7eab0818',
+    'tests_python/test_wallet_aggregate_v2.py':'9d99e90b5cea63669eeea59d1fa7f72cee0a6fd86803a661a1d920049583756e',
 }
 
 

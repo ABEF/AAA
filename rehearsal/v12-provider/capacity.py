@@ -1,4 +1,4 @@
-"""Offline V12 plan sizing from the two fixed Ubuntu transport receipts. No provider admission."""
+"""Offline V12 plan sizing from pinned Ubuntu wallet workloads. No provider admission."""
 import argparse
 from hashlib import sha256
 import json
@@ -9,13 +9,18 @@ WORKLOAD = Path(__file__).resolve().parents[2] / 'evidence/v12-transport-2026121
 DIGEST = '08fa5ff7a30f3d0291435070e654624889e0ced504e176c70197bf7e4ec97d8a'
 WINDOWS = WORKLOAD.parents[1] / 'v12-windows-20261213/RUNS.json'
 WINDOWS_DIGEST = 'dfa41fa9da3e727ece4e55f11f4083a445222fa0c2c7d80fd9ad2b96e749ee92'
+INTEGRITY = WORKLOAD.parents[1] / 'v12-integrity-20261213/RUNS.json'
+INTEGRITY_DIGEST = 'ea8c88f55e845cff5a0911a04faffeca7c24c41a4cc070ce52ce0f0748c3178e'
 # NodeFlare's 2026-12-13 rate table, only for the methods in these two journeys.
 # This is a comparable planning cost, never an invoice or another provider's rate.
 CU = {'eth_blockNumber': 1, 'eth_chainId': 1, 'eth_getBlockByNumber': 2, 'eth_getCode': 2, 'eth_call': 5}
 
 
-def workloads(raw, *, windows=False):
-    if sha256(raw).hexdigest() != (WINDOWS_DIGEST if windows else DIGEST):
+def workloads(raw, *, windows=False, integrity=False):
+    if windows and integrity:
+        raise ValueError('Choose one workload generation')
+    expected = INTEGRITY_DIGEST if integrity else WINDOWS_DIGEST if windows else DIGEST
+    if sha256(raw).hexdigest() != expected:
         raise ValueError('Reconcile the workload and source before using another receipt')
     return {k: v['observations'][4] for k, v in json.loads(raw).items()}
 
@@ -76,12 +81,16 @@ def main():
     parser.add_argument('--reserve-ms', type=int, default=0, help='Reserve for processing and other delays')
     for key in ('posts-s', 'methods-s', 'daily-calls', 'batch-limit'):
         parser.add_argument('--'+key, type=int, help='Optional comparable capacity for this workload')
-    parser.add_argument('--previous', action='store_true', help='Size the archived K2/K1 comparison instead')
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument('--previous', action='store_true', help='Size the archived K2/K1 comparison instead')
+    profile.add_argument('--windows', action='store_true', help='Size the archived W2/W1 comparison instead')
     args = parser.parse_args()
     previous = vars(args).pop('previous')
+    windows = vars(args).pop('windows')
+    path = WORKLOAD if previous else WINDOWS if windows else INTEGRITY
     try:
-        with (WORKLOAD if previous else WINDOWS).open('rb') as fixture:
-            runs = workloads(fixture.read(65537), windows=not previous)
+        with path.open('rb') as fixture:
+            runs = workloads(fixture.read(65537), windows=windows, integrity=not (previous or windows))
         report = {name: size(row, **vars(args)) for name, row in runs.items()}
     except (OSError, ValueError) as error:
         parser.error(str(error))

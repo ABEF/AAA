@@ -16,7 +16,7 @@ class _Session:
         self.client = client
         self.budget = budget
         self.budget_lock = threading.Lock()
-        self.http = WalletHTTP(client)
+        self.http = WalletHTTP(client, require_chain_on_open=True)
         # Multiple configured providers must retain the serial failover cursor.
         self.parallel = len(client.urls) == 1
         self.pool = None

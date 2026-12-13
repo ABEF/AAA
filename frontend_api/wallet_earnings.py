@@ -13,7 +13,8 @@ from frontend_api.fixed_artwork import provenance as artwork_provenance
 from frontend_api.history import HistoryError, conversion_report, merge_conversions
 from frontend_api.portfolio import CHUNK_SIZE
 from zzz_ops.abi import address
-from zzz_ops.work_budget import checkpoint, expire_at
+from frontend_api.service import selected_header
+from zzz_ops.work_budget import checkpoint
 
 
 ASSET_CHUNK_SIZE = 4
@@ -42,9 +43,7 @@ def read(engine, wallet_address, block_number, offset, *, asset_offset=None):
         raise ValueError('Invalid wallet earnings cursor')
     safe, head, _ = p._snapshot()
     require(p.start <= block_number <= safe['number'], 'Earnings block is not confirmed')
-    header = p._header(hex(block_number))
-    p._fresh(header)
-    expire_at(header['timestamp'] + p.max_age, p.clock)
+    header = selected_header(p, safe, block_number)
     block = {'blockHash': header['hash'], 'requireCanonical': True}
     life = p._verify_deployment(block)
     lp, royalties = p._admitted(block)

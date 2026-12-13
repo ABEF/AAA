@@ -114,17 +114,18 @@ def build_prefix(lab, root):
 
 
 def check_transport(lab, clients, ledger):
-    # All accepted K2/K1 methods from evidence/v12-transport-20261213 stay.
+    # All W2/W1 methods remain. Each summary adds three opening reads and
+    # their three preflights to its existing admission group.
     # Per view, 70 fresh pairs replace 140 scalar header calls. The 34
     # admissions save a group each. Nine 12-row physical groups and 82
     # replay rows save 181 more data POSTs. Helpers now fit six per group.
     # The independent client proof calls stay outside the transport counters.
     posts, batches, groups, methods = {
         1: (5076, 3758, {1:35, 4:18, 6:990},
-            dict(eth_blockNumber=70, eth_call=12090, eth_chainId=15862,
+            dict(eth_blockNumber=70, eth_call=12093, eth_chainId=15865,
                  eth_getBlockByNumber=394, eth_getCode=3238)),
         4: (14256, 8984, {1:140, 6:1008},
-            dict(eth_blockNumber=280, eth_call=30360, eth_chainId=45448,
+            dict(eth_blockNumber=280, eth_call=30372, eth_chainId=45460,
                  eth_getBlockByNumber=1576, eth_getCode=12952)),
     }[clients]
     # Inventory on summary, 17 pages, eight NFT views and eight earnings

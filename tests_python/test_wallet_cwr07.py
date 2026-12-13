@@ -229,9 +229,8 @@ def checkpoint_fixture(count=17):
     model = ExactReplay(NOW, track_all=True)
     model.begin(ROLES, [ZERO, ZZZ], fixture.events.royalties,
                 fee_intake_version=1, royalty_settlement_version=4)
-    for index, (emitter, topics, data, timestamp, transaction) in enumerate(fixture.events.rows):
-        model(emitter, topics, data, index + 1, '0x' + format(index + 1, '064x'),
-              timestamp, transaction, index)
+    for row in fixture.events.anchored_rows():
+        model(*row)
     model.finish()
     for identifier in fixture.events.ids:
         fixture.transport.put('royalties', 'ticketStart(uint256)', (identifier,),

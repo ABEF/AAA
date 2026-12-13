@@ -8,6 +8,33 @@ from zzz_ops.abi import address
 from zzz_ops.errors import RpcError, WorkLimit
 
 
+def _check_ticket_prefix(total, total_weight, ordinal, first, weight, count, supply, cursor,
+                         *, native, opened):
+    """Bound a V12 currency's contiguous activation prefix using this NFT's tickets."""
+    from frontend_api.service import ProjectionError
+    # Each activation contributes 1-3 tickets. Check the portions before
+    # and after this NFT separately where its exact interval is known.
+    low = max(count, total_weight - 3*(total-count))
+    high = min(3*count, total_weight - (total-count))
+    if weight:
+        last = first + weight - 1
+        if count < ordinal:
+            gap = ordinal - 1 - count
+            low, high = max(low, first-1-3*gap), min(high, first-1-gap)
+        else:
+            gap = count - ordinal
+            low, high = max(low, last+gap), min(high, last+3*gap)
+        if first <= supply < last:
+            raise ProjectionError('Royalty prefix splits an NFT ticket interval')
+    # At opening effectiveEligibleCount may include an unreadable ERC-20's
+    # cutoff cohort before its first allocation updates eligibleWeight. ETH
+    # always enrolls synchronously. A moving cursor requires a real allocation.
+    if opened and not native and not cursor:
+        low = 0
+    if not low <= supply <= high or (cursor and not opened):
+        raise ProjectionError('Royalty ticket supply contradicts currency eligibility')
+
+
 class Reporting:
     def __init__(self, config, projection):
         from frontend_api.service import Contract, _hash, _keys
@@ -120,6 +147,7 @@ class Reporting:
         if total > 1000 or ordinal > total or (ordinal != 0) != (weight != 0):
             raise ProjectionError('Royalty activation ordinal mismatch')
         ticket_start = None
+        fixed = self.schema == 5 and getattr(p, 'mint_integration_version', 1) == 3
         if self.schema == 5:
             ticket_start = p._uint('royalties', 'ticketStart(uint256)', token_id, block=block)
             total_weight = p._uint('royalties', 'totalWeight()', block=block)
@@ -127,6 +155,10 @@ class Reporting:
                     (weight == 0 and ticket_start != 0) or
                     (weight != 0 and (not ordinal <= ticket_start <= 3*(ordinal-1)+1 or ticket_start+weight-1 > total_weight))):
                 raise ProjectionError('Exact royalty ticket identity mismatch')
+            if fixed and weight:
+                remaining = total_weight - (ticket_start + weight - 1)
+                if not total-ordinal <= remaining <= 3*(total-ordinal):
+                    raise ProjectionError('Exact royalty ticket suffix differs from activation count')
         from frontend_api.canonical_cache import grouped
         if grouped(p):
             from frontend_api.wallet_rpc_batch import prime_royalties
@@ -167,8 +199,9 @@ class Reporting:
                 raise ProjectionError('Locked royalty window reports spendable rewards')
             if weight == 0 and item['available'] and int(item['raw']) != 0:
                 raise ProjectionError('Inactive NFT has royalty entitlement')
-            if asset == ZERO and weight != 0 and not eligible and item['available'] and int(item['raw']) != 0:
-                raise ProjectionError('Deferred native royalty entitlement predates eligibility')
+            if (fixed or asset == ZERO) and not eligible and item['available'] and int(item['raw']) != 0:
+                raise ProjectionError('Deferred royalty entitlement predates eligibility' if fixed else
+                                      'Deferred native royalty entitlement predates eligibility')
             item.update(eligible=eligible, eligibility='inactive' if not weight else 'eligible' if eligible else 'deferred',
                         settlement_currency=('ETH' if asset == ZERO else 'source_asset'),
                         unconverted_raw=item['raw'] if asset != ZERO and self.schema < 3 else None)
@@ -179,6 +212,10 @@ class Reporting:
                 cursor = p._uint('royalties', 'allocationCursor(address)', asset, block=block)
                 if (supply == 0 and cursor != 0) or (supply != 0 and cursor >= supply):
                     raise ProjectionError('Exact royalty allocation cursor mismatch')
+                if fixed:
+                    _check_ticket_prefix(total, total_weight, ordinal, ticket_start, weight,
+                                         count, supply, cursor, native=asset == ZERO,
+                                         opened=opening['claims_open'])
                 item.update(allocation_cursor=cursor)
             balances.append(item)
         result = {'available': True, 'schema': self.schema, 'activation_ordinal': ordinal,

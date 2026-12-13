@@ -38,11 +38,19 @@ parsed identity. Choose all seven [wallet flags](FRONTEND_API.md#grouped-v12-wal
 the catalogue and checkpoint. The new reader requires fresh review even
 if the option stays off. Verify earlier files with their original releases.
 Do not copy or relabel old checkpoints.
-The [grouped V12 account proofs](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
-change seven of those 41 sources. Rebuild and review both the catalogue
-and checkpoint2 on the exact new release. Preserve the previous reader
-and its separate checkpoint for rollback. Neither the old schema number
-nor matching balances prove source compatibility.
+The [wallet integrity changes](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
+change 11 of those 41 sources from the [grouped reader](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction).
+Verify the complete runtime separately, including collection and custody.
+Rebuild and review both the catalogue and checkpoint2. Preserve the prior
+reader and matching files for rollback. Matching balances or schema alone
+cannot establish source compatibility.
+
+For an exact LP history refusal, compare raw receipts at the same hash.
+Share synchronization and the matching `SharesAdded` must share one NFT,
+block, timestamp and transaction. Initial activation also needs its
+collective weight, membership and royalty activation in order. Growth
+keeps existing membership. Rebuild a missing or misordered prefix from
+verified logs. Never splice separate transactions or edit a checkpoint.
 Only private validated immutable keys and identical integer cohorts share
 storage during spawn. Each thaw produces independent accounts and sets.
 No live result survives a request.

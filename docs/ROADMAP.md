@@ -31,7 +31,10 @@ bring those workloads to 31,654 and 90,616 accepted methods respectively.
 reduce the [earlier paired runs](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
 to 5,076 and 14,257 POSTs including one interruption in the four-client
 case. The single chain checks fell to 694 per wallet. Review the new
-source and checkpoint before using this reader.
+source and checkpoint before using this reader. The
+[integrity pass](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
+keeps those POST counts. Size plans for 31,660 and 90,640 accepted methods
+plus the one interrupted check in the concurrent run.
 The [regional checks](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks)
 ruled out NodeFlare public on quota and measured Pinax persistence.
 First [size a regional plan](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)

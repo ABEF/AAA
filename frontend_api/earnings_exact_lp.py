@@ -22,6 +22,7 @@ class ExactReplay(Replay):
         self.pending_share_sync={};self.pending_member_sync={};self.ordinals={};self.lp_orphaned=defaultdict(int)
 
     def begin(self,emitters,lp_assets,royalty_assets,*args,**kwargs):
+        require(not self.pending_share_sync and not self.pending_member_sync,'Previous exact LP epoch left an unfinished contribution')
         require(len(lp_assets)==2 and lp_assets[0]==ZERO and lp_assets[1]!=ZERO,'Exact LP assets must be native ETH and fixed ZZZ')
         require(not hasattr(self,'pair') or self.pair==tuple(lp_assets),'Canonical exact LP currencies changed')
         self.pair=tuple(lp_assets)
@@ -54,6 +55,13 @@ class ExactReplay(Replay):
         if not self.started:
             return super().__call__(emitter,topics,data,block,block_hash,timestamp,transaction,log_index)
         try:
+            # Vault._join is non-reentrant. One share update encloses any first
+            # membership and royalty activation, then ends at SharesAdded. Other
+            # logs (including royalty settlements) may appear in that same call.
+            if self.pending_share_sync:
+                pending=next(iter(self.pending_share_sync.values()))
+                require(pending[4]==(block,block_hash,timestamp,transaction),
+                        'Exact LP contribution crossed block or transaction boundary')
             if exact is not None or role=='rewards' and base and base[0]=='PoolRewardsCredited':
                 checkpoint();require(not self.retired,'Exact LP event after retirement')
                 require(self.last_timestamp<=timestamp<=self.timestamp,'Exact LP chronology differs')
@@ -69,15 +77,17 @@ class ExactReplay(Replay):
                 if name=='ShareWeightSynchronized':
                     bucket=int(topics[2],16);ordinal,previous,weight,total=d
                     require(identifier in self.ordinals and self.ordinals[identifier]==ordinal and bucket!=0 and
-                        identifier not in self.pending_share_sync and weight>previous,'Invalid exact LP share sync')
+                        not self.pending_share_sync and weight>previous,'Invalid exact LP share sync')
                     prior_bucket,prior=self.shares.get(identifier,(bucket,0))
                     require(prior_bucket==bucket and prior==previous,'Exact LP old share snapshot differs')
                     tree=self.owner_trees.setdefault(bucket,Tree())
                     require(len(self.owner_trees)<=4 and tree.weight_of(ordinal)==previous,'Exact LP bucket/leaf differs')
                     require(tree.set_weight(ordinal,weight)==total,'Exact LP new denominator differs')
-                    self.pending_share_sync[identifier]=(bucket,previous,weight,total)
+                    self.pending_share_sync[identifier]=(bucket,previous,weight,total,(block,block_hash,timestamp,transaction))
                 elif name=='CollectiveWeightSynchronized':
                     ordinal,previous,weight,total=d
+                    sync=self.pending_share_sync.get(identifier)
+                    require(sync is not None and sync[1]==0,'Collective sync lacks its initial share synchronization')
                     require(self.ordinals.get(identifier)==ordinal and identifier not in self.members and previous==0 and weight==1 and
                         identifier not in self.pending_member_sync,'Invalid exact LP collective sync')
                     require(self.collective_tree.weight_of(ordinal)==0 and self.collective_tree.set_weight(ordinal,1)==total and
@@ -121,6 +131,8 @@ class ExactReplay(Replay):
                 sync=self.pending_share_sync.get(identifier)
                 require(sync is not None and len(d)==2 and sync[0]==bucket and sync[1]+d[0]==sync[2],
                     'Share addition lacks its exact LP synchronization')
+                require(identifier in self.members and identifier in self.weights,
+                        'Share addition precedes membership or royalty activation')
                 result=super().__call__(emitter,topics,data,block,block_hash,timestamp,transaction,log_index)
                 require(self.supply[bucket]==sync[3],'Share addition denominator differs from exact tree')
                 del self.pending_share_sync[identifier];return result
@@ -129,6 +141,11 @@ class ExactReplay(Replay):
                 require(identifier in self.pending_member_sync,'Membership lacks its exact LP synchronization')
                 result=super().__call__(emitter,topics,data,block,block_hash,timestamp,transaction,log_index)
                 del self.pending_member_sync[identifier];return result
+            if role=='royalties' and base and base[0] in ('RoyaltyAssetDeferred','Activated'):
+                identifier=int(topics[1],16)
+                sync=self.pending_share_sync.get(identifier)
+                require(sync is not None and sync[1]==0 and identifier in self.members,
+                        'Royalty activation lacks its initial share and membership synchronization')
             result=super().__call__(emitter,topics,data,block,block_hash,timestamp,transaction,log_index)
             if role=='nft' and base and base[0]=='Transfer' and topics[1].lower()=='0x'+'0'*64:
                 self.ordinals[int(topics[3],16)]=len(self.mints)

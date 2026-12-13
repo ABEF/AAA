@@ -82,10 +82,10 @@ beyond its published or agreed limits.
 
 **Check capacity offline first.** From the repository root run the
 [calculator](../rehearsal/v12-provider/capacity.py) with the pinned
-[W2 and W1 workload receipt](../evidence/v12-windows-20261213/RUNS.json).
-Use `--previous` for the separate K2/K1 baseline. Both versions use the
-same underlying methods. Provider billing may stay the same even though
-the current reader makes fewer POSTs.
+[A2 and A1 workload receipt](../evidence/v12-integrity-20261213/RUNS.json).
+Use `--windows` for W2/W1 or `--previous` for K2/K1. Count three opening
+reads and three chain checks per wallet above W2/W1. These six methods
+fit inside existing POSTs. Include every method in quota estimates.
 The first command prints optimistic requirements. The second illustrates
 [NodeFlare's keyless daily allowance](https://nodeflare.app/docs/rate-limits)
 and should return exit 1 for both workloads.
@@ -104,16 +104,16 @@ Exit 1 identifies an insufficient input and exit 2 rejects invalid inputs
 or changed evidence. Exit 0 means no supplied limit failed this comparison.
 No exit code grants provider approval.
 
-Each row sizes one run. Both on the same day need at least 122,271
+Each row sizes one run. Both on the same day need at least 122,301
 attempted methods including the recorded interruption. Check rolling
 limits, spikes, billing units, startup, retries and all other traffic
 separately. `equal_post_budget_us` assumes all requests take equal time and
-all eligible pairs overlap perfectly. The [grouped wallet trials](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+all eligible pairs overlap perfectly. The [grouped wallet trials](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
 use smaller HTTP request counts than the [prior regional model](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks).
 Leave margin below 120 s. Real network and processing times vary by method.
 
 1. Use a fresh isolated Ubuntu process, Python 3.11+ with RIPEMD-160
-   and the [current screen manifest](../evidence/v12-windows-20261213/PROVIDER.json).
+   and the [current screen manifest](../evidence/v12-integrity-20261213/PROVIDER.json).
    Verify all 20 file hashes, including the three helper artifacts and
    `wallet_http.py`. The earlier [18/19-file profiles](../evidence/v12-rpc-benchmark-20261213/MANIFEST.json)
    retain their own source pins. No fixture, signer, production data or
@@ -198,7 +198,7 @@ Leave margin below 120 s. Real network and processing times vary by method.
    provider capability or clock drift before a new run with a fresh file.
    Do not rotate around a quota, retry at latest or treat a failed read as zero.
    Stop only the temporary process. No service restart or rollback is needed.
-4. Compare the [current workload](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+4. Compare the [current workload](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
    with the offline results. Budget at least 264 methods/s and 43 POSTs/s for
    one maximum wallet, or 756 methods/s and 119 POSTs/s for four distinct
    250-NFT wallets, rounded up from a zero-age start. Allow for bursts,
@@ -231,7 +231,7 @@ Leave margin below 120 s. Real network and processing times vary by method.
 
 **Read-only operator.** Use an isolated Ubuntu host or temporary unit with
 a private loopback network. No signer, RPC credentials or existing database
-are needed for the synthetic check. See the [package and measurements](../evidence/v12-windows-20261213/INDEX.json)
+are needed for the synthetic check. See the [package and measurements](../evidence/v12-integrity-20261213/INDEX.json)
 and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
 
 **Before enabling connection reuse**, qualify direct TLS access. Use
@@ -333,11 +333,11 @@ a fifth activation. Never use these overrides against a live provider.
    flags below. Each full account group sends six helpers, at most three
    NFTs each. Two groups can overlap after both chain checks pass. Check
    both LP legs, tree totals and claims even when the UI shows one total.
-   In `single` inject 5 ms on all 5,076 POSTs, with 31,654 methods.
+   In `single` inject 5 ms on all 5,076 POSTs, with 31,660 methods.
    In `distinct` inject 2 ms normally, 12 ms on every 64th attempt and
    drop one initial one-row chain preflight. Require exactly 14,257
-   attempted POSTs, 90,616 accepted methods and one additional interrupted
-   chain check. Compare [receipts](../evidence/v12-windows-20261213/RUNS.json).
+   attempted POSTs, 90,640 accepted methods and one additional interrupted
+   chain check. Compare [receipts](../evidence/v12-integrity-20261213/RUNS.json).
    Verify each data POST follows a matching chain check on the same
    socket in this lab. A shared client key requires separate admission review.
 4. For a separately approved provider trial use the real read configuration,
@@ -356,8 +356,32 @@ a fifth activation. Never use these overrides against a live provider.
    reader with its own matching configuration, catalogue and checkpoint.
    Never edit an old pin or restart the keeper to resolve a read error.
 
+**Reconcile the read before resuming.**
+
+- Set `max_block_age_seconds` to 120 or less for the transport profile.
+  Include initial age, request cleanup and log flush time. A slow sink
+  can exhaust the deadline. Compare the actual HTTP responses with 35
+  readable worker outcomes per wallet. Check for merged, missing or
+  duplicate lines and quarantine events. A worker log alone cannot prove
+  the client received a fresh result.
+- If an ID, cursor or snapshot is rejected, check the exact decimal input,
+  fixed hash and page boundaries in the [API guide](FRONTEND_API.md).
+  On a reorg or lost confirmation, discard **all** pages for that view.
+- For a royalty mismatch, read `mintEnd()`, `royaltiesOpenAt()` and
+  `royaltiesOpen()` at the same block as both native `claimable` getters.
+  LP fees remain independent before opening. Never substitute zero for
+  missing amounts. Check currency enrollment and weight separately.
+  If ownership, an activation or a share increase disagrees, compare the
+  original mint order and [receipt sequence](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore).
+- During exit, compare each represented bucket with its actual state.
+  Closing may mix exited and open positions. By allocation, every funded
+  position must show exited. Preserve the NFT's royalty rights. Never
+  replay a transaction to correct a read discrepancy.
+
 **Interruption or refusal.** On a lost connection, the bounded retry
-rechecks the failed group. Never replay a view by hand against a different
+starts with chain checks on the replacement socket, including after a
+clean HTTP close. If the provider closes every preflight, reject the
+route. Never replay a view by hand against a different
 head. A certificate failure, HTTP 429 or invalid framing stops the request.
 Check endpoint health, TLS, supported response framing and quotas. Wait
 for capacity before starting a fresh view. Never raise deadlines or

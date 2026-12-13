@@ -17,11 +17,11 @@ from frontend_api.earnings_replay import require, royalty_profile
 from frontend_api.fixed_artwork import provenance as artwork_provenance
 from frontend_api.history import HistoryError, conversion_report, merge_conversions
 from frontend_api.read_batch import ACCOUNTS_PER_BATCH, MAX_IDS, account_groups, prefetch_accounts
-from frontend_api.service import ProjectionError
+from frontend_api.service import ProjectionError, selected_header
 from frontend_api.wallet_earnings import asset_page
 from zzz_ops.abi import address
 from zzz_ops.errors import RpcError, WorkLimit
-from zzz_ops.work_budget import checkpoint, expire_at
+from zzz_ops.work_budget import checkpoint
 
 
 # Internal aggregate chunks have no ownership-page wire meaning. Avoid a
@@ -212,9 +212,7 @@ def read(p, wallet_address, block_number, asset_offset=0):
     with scope([p]):
         safe, head, _ = p._snapshot()
         require(block_number <= safe['number'], 'Aggregate wallet block is not confirmed')
-        header = p._header(hex(block_number))
-        p._fresh(header)
-        expire_at(header['timestamp'] + p.max_age, p.clock)
+        header = selected_header(p, safe, block_number)
         block = {'blockHash': header['hash'], 'requireCanonical': True}
         life = p._verify_deployment(block)
         # Identity may remain independently available when a royalty currency

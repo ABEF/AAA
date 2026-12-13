@@ -18,7 +18,7 @@ from frontend_api.lifecycle import read_lifecycle
 from zzz_ops.abi import address, calldata, decode_words, keccak256
 from zzz_ops.rpc import Rpc, RpcError
 from zzz_ops.state import integer
-from zzz_ops.work_budget import BudgetedRPC, bounded_request, expire_at
+from zzz_ops.work_budget import BudgetedRPC, bounded_request, checkpoint, expire_at
 from zzz_ops.errors import WorkLimit
 from zzz_ops.position import decode_position, position_word_count, status_name
 
@@ -68,9 +68,40 @@ def token_id(value: Any) -> int:
 
 
 def _quantity(value: Any) -> int:
-    if not isinstance(value, str) or not re.fullmatch(r'0x(?:0|[1-9a-fA-F][0-9a-fA-F]*)', value):
+    # Block heights and timestamps share the signed 64-bit history domain.
+    if (type(value) is not str or len(value) > 18 or
+            not re.fullmatch(r'0x(?:0|[1-9a-fA-F][0-9a-fA-F]*)', value) or int(value, 16) >= 1 << 63):
         raise ProjectionError('Malformed RPC quantity')
     return int(value, 16)
+
+
+def selected_header(p, safe, number):
+    """Check a fresh numbered read against any anchor already seen at that height."""
+    header = p._header(hex(number))
+    if (header['number'] != number or
+            number == safe['number'] and header != safe or
+            number == p.start and header['hash'] != p.start_hash):
+        raise ProjectionError('Selected block changed since confirmation')
+    p._fresh(header)
+    expire_at(header['timestamp'] + p.max_age, p.clock)
+    return header
+
+
+def _wallet_owners(p, wallet, identifiers, history, lifecycle, block):
+    # These two ownership routes use unseeded Transfer replay. The first
+    # insertion of an ID is its mint, including ordered canonical imports.
+    # A transfer updates the owner in place. Never infer this from a sorted
+    # inventory, a checkpoint map or a paginated subset.
+    if getattr(p, 'mint_integration_version', 1) == 3:
+        selected = set(identifiers)
+        count = history.provenance['minted_count']
+        for ordinal, identifier in enumerate(history.owners, 1):
+            if identifier in selected:
+                checkpoint()
+                verify_id(lifecycle, identifier, ordinal, count)
+    for identifier in identifiers:
+        if p._addr('nft', 'ownerOf(uint256)', identifier, block=block) != wallet:
+            raise HistoryError('Indexed wallet token is not owned by the canonical wallet')
 
 
 def _bool(word: str) -> bool:
@@ -266,6 +297,8 @@ class Projection:
         self.max_age = integer(config['max_block_age_seconds'], 'max_block_age_seconds', minimum=1)
         if self.confirmations > 10000 or self.max_age > 86400:
             raise ValueError('Unbounded confirmations or accepted block age')
+        if self.wallet_transport_batch and self.max_age > 120:
+            raise ValueError('V12 wallet transport requires a snapshot age of at most 120 seconds')
         urls = config['rpc_urls']
         if not isinstance(urls, list) or not 1 <= len(urls) <= 4 or any(not isinstance(x, str) for x in urls):
             raise ValueError('One to four fixed RPC URLs are required')
@@ -709,11 +742,9 @@ class Projection:
         safe, head, _ = self._snapshot()
         if not self.start <= block_number <= safe['number']:
             raise ProjectionError('Fixed NFT block is not confirmed')
-        header = self._header(hex(block_number))
-        if header['number'] != block_number or header['hash'] != block_hash:
+        header = selected_header(self, safe, block_number)
+        if header['hash'] != block_hash:
             raise ProjectionError('Fixed NFT anchor is no longer canonical')
-        self._fresh(header)
-        expire_at(header['timestamp'] + self.max_age, self.clock)
         return header, head, {'blockHash': block_hash, 'requireCanonical': True}
 
     def _require_fixed_nft_view(self):
@@ -989,9 +1020,7 @@ class Projection:
         safe, head, _ = self._snapshot()
         if not self.start <= block_number <= safe['number']:
             raise ProjectionError('Wallet inventory block is not confirmed')
-        header = self._header(hex(block_number))
-        self._fresh(header)
-        expire_at(header['timestamp'] + self.max_age, self.clock)
+        header = selected_header(self, safe, block_number)
         block = {'blockHash': header['hash'], 'requireCanonical': True}
         lifecycle = self._verify_deployment(block)
         lp_assets, royalty_assets = self._admitted(block, asset_health={})
@@ -1003,9 +1032,7 @@ class Projection:
         if offset >= count and not (offset == count == 0):
             raise ValueError('Cursor is outside wallet inventory')
         selected = identifiers[offset:offset + chunk_size]
-        for nft_id in selected:
-            if self._addr('nft', 'ownerOf(uint256)', nft_id, block=block) != wallet:
-                raise HistoryError('Indexed wallet token is not owned by the canonical wallet')
+        _wallet_owners(self, wallet, selected, history, lifecycle, block)
         self._finish(header)
         return {'schema': 1, 'kind': 'fixed_block_wallet_inventory_page',
                 'chain_id': self.chain, 'wallet': wallet, 'nft_contract': self.contracts['nft'].address,
@@ -1042,9 +1069,7 @@ class Projection:
         count = self._uint('nft', 'balanceOf(address)', wallet, block=block)
         if count != len(identifiers) or count > 1000:
             raise HistoryError('Indexed wallet inventory differs from canonical ERC721 balance')
-        for nft_id in identifiers:
-            if self._addr('nft', 'ownerOf(uint256)', nft_id, block=block) != wallet:
-                raise HistoryError('Indexed wallet token is not owned by the canonical wallet')
+        _wallet_owners(self, wallet, identifiers, history, lifecycle, block)
         self._finish(header)
         return {'schema': 2, 'chain_id': self.chain, 'wallet': wallet, 'available': True,
                 'lifecycle': lifecycle,

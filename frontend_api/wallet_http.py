@@ -5,6 +5,7 @@ chain check on retry. This layer never redirects, retries or pools across
 requests. The two lanes each own one direct connection to one exact URL.
 """
 import http.client
+import json
 import re
 import ssl
 import threading
@@ -96,10 +97,22 @@ def _body(reply, sock, deadline):
     return bytes(body)
 
 
+def _chain_only(raw):
+    """Inspect our own serialized request only when opening a worker socket."""
+    try:
+        message = json.loads(raw)
+    except (ValueError, RecursionError):
+        raise TransportRefused('Invalid wallet transport payload') from None
+    rows = message if type(message) is list else [message]
+    return bool(rows) and all(type(row) is dict and row.get('method') == 'eth_chainId'
+                              and row.get('params') == [] for row in rows)
+
+
 class WalletHTTP:
-    def __init__(self, rpc):
+    def __init__(self, rpc, *, require_chain_on_open=False):
         self._targets = {url: _target(url) for url in rpc.urls}
         self._timeout = rpc.timeout
+        self._require_chain_on_open = require_chain_on_open
         self._lanes = {}
         self._lock = threading.Lock()
         self._closed = False
@@ -128,6 +141,11 @@ class WalletHTTP:
             if conn is None or previous != url or conn.sock is None:
                 if conn is not None:
                     conn.close()
+                # HTTP can finish a valid chain response with Connection: close.
+                # Never silently reconnect to send data. The caller owns the
+                # bounded retry, including fresh chain checks and work charges.
+                if self._require_chain_on_open and not _chain_only(raw):
+                    raise OSError('Wallet connection interrupted')
                 options = {'timeout': _remaining(deadline)}
                 if secure:
                     conn = http.client.HTTPSConnection(host, port, context=self._context, **options)

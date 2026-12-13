@@ -281,7 +281,7 @@ def screen(name, *, endpoint_file=None, proofs=False, wallet=False, transport=Fa
     if transport:
         import threading
         from frontend_api.wallet_http import WalletHTTP
-        session = WalletHTTP(client)
+        session = WalletHTTP(client, require_chain_on_open=True)
         read_http = session.read
         result.update(profile='wallet_transport', regional_capacity_qualified=False,
                       persistent_sample_passed=False)

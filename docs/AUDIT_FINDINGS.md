@@ -68,6 +68,14 @@ within 64 KiB per group, two simultaneous groups, direct TLS, burst and
 compute headroom on one approved plan. Multiple endpoints keep serial
 failover. No cross-request financial cache or clock extension is permitted.
 
+**Wallet consistency.** The [A2/A1 review](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
+addresses early royalty totals, impossible ticket prefixes, misplaced LP
+events, contradictory exits, changing headers, reconnects and late worker
+results. It also serializes worker log lines after a four-client refusal.
+Size both workloads for 122,301 attempts including the interrupted check.
+The current site's version, provider coverage, repeated load and history
+recovery under real reorgs still need separate acceptance.
+
 **Remaining exposure.** Individual chain POSTs fell to 694 per wallet.
 At the previous eight-check Pinax mean these alone would take 76.38 s.
 All grouped checks, data, processing and initial confirmed age must

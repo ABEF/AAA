@@ -391,11 +391,13 @@ def financial_calls(p, stage, context, *, widths=None, block=None):
     if stage == 'protocol':
         scalars('nft', 'mintPaused mintedCount')
         scalars('royalties', 'ROYALTY_SETTLEMENT_VERSION mintEnd mintEndRevision')
-    elif stage == 'admission':
+    elif stage in ('admission', 'summary_admission'):
         scalars('rewards', 'assetCount')
         scalars('royalties', 'assetCount')
         scalars('principal_exit', 'currentZZZ')
         scalars('nft', 'mintedCount')
+        if stage == 'summary_admission':
+            scalars('royalties', 'mintEnd royaltiesOpenAt royaltiesOpen')
         # Exact7 always requires exactly these two LP slots. The ordinary
         # count, native-first and fixed-ZZZ checks still precede admission.
         if expanded:

@@ -28,10 +28,12 @@ checks fixed artwork and original NFT identity across portfolio reads,
 earnings and unsigned reviews. See the [operator setup](docs/OPERATOR_MANUAL.md#prepare-a-v12-backend).
 The public site and signing restrictions are unchanged.
 
-The [V12 wallet reader](reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+The [V12 wallet reader](reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
 groups NFT, LP and header checks. With added delay on isolated Ubuntu,
 the 1,000-NFT view used 5,076 HTTP POSTs. Four simultaneous 250-NFT
 wallets used 14,257 including a retry. Both finished within 120 seconds.
+The reader checks royalty availability, activation history and snapshot
+freshness through the end of each request.
 [Real RPC and browser qualification](docs/AUDIT_FINDINGS.md#v12-wallet-provider-capacity)
 remain open.
 

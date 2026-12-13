@@ -1,7 +1,10 @@
 # Qualify RPC capabilities before deploying PoPL
 
 For wallet reads use the separate [V12 provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
-Start with the offline `capacity.py` check against both [current workloads](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction).
+Start with the offline `capacity.py` check against both [current workloads](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery).
+Count all methods inside each POST. Verify that every fresh connection
+can carry a chain check and its following request on the same socket.
+A provider that closes after every check cannot qualify.
 For a provisioned regional endpoint use `--wallet --transport` to check
 direct TLS reuse, summary, earnings and royalty programs, historical token
 state, code and a log. The older `--proofs` covers only summary and earnings.

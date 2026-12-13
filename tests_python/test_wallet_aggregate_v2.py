@@ -81,13 +81,14 @@ class ExactEvents:
             if identifier not in self.weights:
                 continue
             members += 1
+            tx = self.transaction()
             self.emit('rewards', 'ShareWeightSynchronized(uint256,uint256,uint256,uint256,uint256,uint256)',
-                      (identifier, 5), (ordinal, 0, 1, members), 100)
+                      (identifier, 5), (ordinal, 0, 1, members), 100, transaction=tx)
             self.emit('rewards', 'CollectiveWeightSynchronized(uint256,uint256,uint256,uint256,uint256)',
-                      (identifier,), (ordinal, 0, 1, members), 100)
-            self.emit('membership', 'MembershipActivated(uint256)', (identifier,), (), 100)
-            self.emit('royalties', 'Activated(uint256,uint256)', (identifier,), (self.weights[identifier],), 100)
-            self.emit('vault', 'SharesAdded(uint256,uint256,uint256,uint256)', (identifier, 5), (1, 100*10**18), 100)
+                      (identifier,), (ordinal, 0, 1, members), 100, transaction=tx)
+            self.emit('membership', 'MembershipActivated(uint256)', (identifier,), (), 100, transaction=tx)
+            self.emit('royalties', 'Activated(uint256,uint256)', (identifier,), (self.weights[identifier],), 100, transaction=tx)
+            self.emit('vault', 'SharesAdded(uint256,uint256,uint256,uint256)', (identifier, 5), (1, 100*10**18), 100, transaction=tx)
         self.emit('royalties', 'RoyaltyOpeningFinalized(uint256,uint256,uint256)', (),
                   (3700, self.active, self.supply), 3700)
         for wave, timestamp in enumerate(timestamps):
@@ -124,15 +125,20 @@ class ExactEvents:
                                      *['0x'+word(v) for v in indexed]],
                           '0x'+''.join(word(v) for v in values), timestamp, transaction))
 
+    def anchored_rows(self):
+        # All logs from a single synthetic transaction share one block.
+        for index, (emitter, topics, data, timestamp, transaction) in enumerate(self.rows):
+            number = int(transaction, 16)
+            yield emitter, topics, data, number, '0x'+format(number+100000, '064x'), timestamp, transaction, index
+
     def replay(self, identifiers=None, assets=None):
         selected = tuple(sorted(self.ids if identifiers is None else identifiers))
         tracked = tuple(self.assets[:4] if assets is None else assets)
         model = ExactReplay(NOW, wallet_ids=selected, tracked_assets=tracked)
         model.begin(ROLES, [ZERO, ZZZ], self.royalties,
                     fee_intake_version=1, royalty_settlement_version=4)
-        for index, (emitter, topics, data, timestamp, transaction) in enumerate(self.rows):
-            model(emitter, topics, data, index+1, '0x'+format(index+1, '064x'),
-                  timestamp, transaction, index)
+        for row in self.anchored_rows():
+            model(*row)
         model.finish()
         return model
 
@@ -344,8 +350,8 @@ class AggregateComposition:
             model=kwargs.get('consumer')
             if model is not None:
                 self.replays+=1
-                for index,(emitter,topics,data,timestamp,transaction) in enumerate(self.events.rows):
-                    model(emitter,topics,data,index+1,'0x'+format(index+1,'064x'),timestamp,transaction,index)
+                for row in self.events.anchored_rows():
+                    model(*row)
             return copy.deepcopy(self.history)
         engine.history_snapshot=snapshot
         p.earnings_history=engine
@@ -530,10 +536,9 @@ class WalletAggregateExactModelTests(unittest.TestCase):
         prefix = ExactReplay(BOUNDARY, track_all=True)
         prefix.begin(ROLES, [ZERO, ZZZ], events.royalties,
                      fee_intake_version=1, royalty_settlement_version=4)
-        for index, (emitter, topics, data, timestamp, transaction) in enumerate(events.rows):
-            if timestamp <= BOUNDARY:
-                prefix(emitter, topics, data, index+1, '0x'+format(index+1, '064x'),
-                       timestamp, transaction, index)
+        for row in events.anchored_rows():
+            if row[5] <= BOUNDARY:
+                prefix(*row)
         prefix.finish()
         payload = dict(shared={name: copy.deepcopy(getattr(prefix, name)) for name in SHARED},
             accounts=copy.deepcopy(prefix.accounts),
@@ -547,10 +552,9 @@ class WalletAggregateExactModelTests(unittest.TestCase):
         Seed('', {'number':1, 'timestamp':BOUNDARY}, {}, payload, None, 2).restore(model)
         self.assertEqual(exact_books(model), exact_books(prefix))
         self.assertTrue(all(asset in tracked for account in model.accounts.values() for _,asset in account))
-        for index, (emitter, topics, data, timestamp, transaction) in enumerate(events.rows):
-            if timestamp > BOUNDARY:
-                model(emitter, topics, data, index+1, '0x'+format(index+1, '064x'),
-                      timestamp, transaction, index)
+        for row in events.anchored_rows():
+            if row[5] > BOUNDARY:
+                model(*row)
         model.finish()
         report = model.report({a: SimpleNamespace(symbol='A', decimals=18) for a in tracked})
         for period in ('all_time', 'last_24h'):
