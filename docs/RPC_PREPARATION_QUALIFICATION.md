@@ -1,5 +1,10 @@
 # Qualify RPC capabilities before deploying PoPL
 
+For wallet reads use the separate [V12 provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
+It checks the actual grouped transport and summary helper before spending
+a full journey's request budget. Its [results](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
+cannot satisfy preparation tracing, live fee or keeper requirements.
+
 The existing `keeper.probe` has two explicit read-only profiles. Neither approves
 a provider, deployment, signer or release. It can run before PoPL contracts exist.
 The [production observer](PRODUCTION_PREFLIGHT.md) remains the separate check for

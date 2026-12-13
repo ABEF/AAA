@@ -1,0 +1,300 @@
+{
+  "pinax": {
+    "unit": "poplread-0cb1700a2b",
+    "sha256": "454e486a28923be788d37c100e8b3e53dfc6cdeebf17da665455daff3e3ded73",
+    "receipt": {
+      "anchor": [
+        136725850,
+        "0x80812f0a1731ad1a3c88dca1bf48cd1a21a2c8557f96130be4991de4fd9df82d",
+        1797123771
+      ],
+      "chain_expected": 4663,
+      "checks": {
+        "anchor": "pass",
+        "decimals": "pass",
+        "final_tip": "pass",
+        "genesis": "pass",
+        "group16": "pass",
+        "height": "pass",
+        "latest": "pass",
+        "missing_call": "pass",
+        "missing_code": "pass",
+        "old_decimals": "pass",
+        "old_header": "pass",
+        "old_height": "pass",
+        "recheck": "pass",
+        "summary": "pass"
+      },
+      "controls_passed": true,
+      "elapsed_s": 40.833996,
+      "final_age_s": 38.088403,
+      "final_tip": [
+        136726148,
+        "0x1b52f325922144c4de483b9862aa14a6d7737ca4d499e2b34aabe60faefd0a1c",
+        1797123808
+      ],
+      "full_wallet_qualified": false,
+      "initial_tip": [
+        136725861,
+        "0xe5b558a57600df675d7afc20f8d9d74336f6b868b24e39a4bc45f832e0c449ef",
+        1797123772
+      ],
+      "posts": [
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 423.781,
+          "offset_ms": 6.646,
+          "rows": 1,
+          "stage": "genesis"
+        },
+        {
+          "bytes": 1589,
+          "method": "eth_getBlockByNumber",
+          "ms": 327.597,
+          "offset_ms": 1506.856,
+          "rows": 1,
+          "stage": "genesis"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 298.11,
+          "offset_ms": 3007.078,
+          "rows": 1,
+          "stage": "latest"
+        },
+        {
+          "bytes": 1751,
+          "method": "eth_getBlockByNumber",
+          "ms": 295.818,
+          "offset_ms": 4507.292,
+          "rows": 1,
+          "stage": "latest"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 297.754,
+          "offset_ms": 6007.508,
+          "rows": 1,
+          "stage": "anchor"
+        },
+        {
+          "bytes": 1822,
+          "method": "eth_getBlockByNumber",
+          "ms": 296.742,
+          "offset_ms": 7507.691,
+          "rows": 1,
+          "stage": "anchor"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 296.622,
+          "offset_ms": 9007.905,
+          "rows": 1,
+          "stage": "height"
+        },
+        {
+          "bytes": 102,
+          "method": "eth_call",
+          "ms": 317.458,
+          "offset_ms": 10508.078,
+          "rows": 1,
+          "stage": "height"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 297.224,
+          "offset_ms": 12008.307,
+          "rows": 1,
+          "stage": "summary"
+        },
+        {
+          "bytes": 6055,
+          "method": "eth_call",
+          "ms": 299.766,
+          "offset_ms": 13508.493,
+          "result_sha256": "fe9a9281d0d6153ed7f434cb2ce975fe37e01957e4058fa9822c53d5d1f10bd4",
+          "rows": 1,
+          "stage": "summary"
+        },
+        {
+          "bytes": 705,
+          "method": "eth_chainId",
+          "ms": 328.514,
+          "offset_ms": 15008.831,
+          "rows": 16,
+          "stage": "group16"
+        },
+        {
+          "bytes": 174841,
+          "method": "eth_getCode",
+          "ms": 694.517,
+          "offset_ms": 16509.055,
+          "rows": 16,
+          "stage": "group16"
+        },
+        {
+          "bytes": 89,
+          "method": "eth_chainId",
+          "ms": 331.61,
+          "offset_ms": 18009.255,
+          "rows": 2,
+          "stage": "decimals"
+        },
+        {
+          "bytes": 209,
+          "method": "eth_call",
+          "ms": 297.775,
+          "offset_ms": 19509.484,
+          "rows": 2,
+          "stage": "decimals"
+        },
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 294.291,
+          "offset_ms": 21009.703,
+          "rows": 1,
+          "stage": "missing_call"
+        },
+        {
+          "bytes": 78,
+          "method": "eth_call",
+          "ms": 320.913,
+          "offset_ms": 22509.944,
+          "rows": 1,
+          "stage": "missing_call"
+        },
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 295.927,
+          "offset_ms": 24010.092,
+          "rows": 1,
+          "stage": "missing_code"
+        },
+        {
+          "bytes": 78,
+          "method": "eth_getCode",
+          "ms": 317.068,
+          "offset_ms": 25510.283,
+          "rows": 1,
+          "stage": "missing_code"
+        },
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 314.573,
+          "offset_ms": 27010.511,
+          "rows": 1,
+          "stage": "old_header"
+        },
+        {
+          "bytes": 1891,
+          "method": "eth_getBlockByNumber",
+          "ms": 321.673,
+          "offset_ms": 28510.785,
+          "rows": 1,
+          "stage": "old_header"
+        },
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 296.323,
+          "offset_ms": 30011.066,
+          "rows": 1,
+          "stage": "old_height"
+        },
+        {
+          "bytes": 103,
+          "method": "eth_call",
+          "ms": 305.57,
+          "offset_ms": 31511.277,
+          "rows": 1,
+          "stage": "old_height"
+        },
+        {
+          "bytes": 89,
+          "method": "eth_chainId",
+          "ms": 329.175,
+          "offset_ms": 33011.449,
+          "rows": 2,
+          "stage": "old_decimals"
+        },
+        {
+          "bytes": 209,
+          "method": "eth_call",
+          "ms": 351.755,
+          "offset_ms": 34511.636,
+          "rows": 2,
+          "stage": "old_decimals"
+        },
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 322.52,
+          "offset_ms": 36011.901,
+          "rows": 1,
+          "stage": "recheck"
+        },
+        {
+          "bytes": 1823,
+          "method": "eth_getBlockByNumber",
+          "ms": 328.345,
+          "offset_ms": 37512.116,
+          "rows": 1,
+          "stage": "recheck"
+        },
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 294.95,
+          "offset_ms": 39012.309,
+          "rows": 1,
+          "stage": "final_tip"
+        },
+        {
+          "bytes": 1752,
+          "method": "eth_getBlockByNumber",
+          "ms": 321.193,
+          "offset_ms": 40512.517,
+          "rows": 1,
+          "stage": "final_tip"
+        }
+      ],
+      "production_approved": false,
+      "provider": "pinax",
+      "started_unix": 1797123768
+    }
+  },
+  "robinhood": {
+    "unit": "poplread-ef5d929833",
+    "sha256": "454e486a28923be788d37c100e8b3e53dfc6cdeebf17da665455daff3e3ded73",
+    "receipt": {
+      "chain_expected": 4663,
+      "checks": {},
+      "controls_passed": false,
+      "elapsed_s": 0.064862,
+      "failure": "http_refusal",
+      "full_wallet_qualified": false,
+      "posts": [
+        {
+          "http_error": 403,
+          "method": "eth_chainId",
+          "ms": 58.184,
+          "offset_ms": 6.641,
+          "rows": 1,
+          "stage": "genesis"
+        }
+      ],
+      "production_approved": false,
+      "provider": "robinhood",
+      "started_unix": 1797123820,
+      "stopped_at": "genesis"
+    }
+  }
+}

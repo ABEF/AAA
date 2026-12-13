@@ -45,6 +45,33 @@ changes the following scopes without closing their external dependencies.
   cutover. Neither path reopens minting. V12 uses full LP node records.
   Maximum gas, operational downtime and escrow compatibility remain unverified.
 
+## V12 wallet provider capacity
+
+**CWR07, Q02, Q06–07 · P05, P17–19 · open.** The
+[public RPC checks](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
+confirm bounded grouped reads and selected canonical history on Pinax.
+The measured round trips rule out adopting that pairing on this evidence.
+Robinhood's primary endpoint refused both clients. Neither observation
+proves a production archive, tracing, full-wallet latency or usable failover.
+
+**Two independent constraints.** Upstream, reject any plan based only on
+GETs or batch count. Include every method, chain probe, byte limit, burst
+and actual response time. Downstream, U6 used four distinct client IPs.
+For one shared client key, [admission](../frontend_api/admission.py) starts
+with 12 reads and replenishes one per second. Four simultaneous 35-GET
+views require at least 128 seconds from first admission to last on that
+key, before response time. They cannot share one 120-second window under
+those conditions. Keep the two-active limit and trusted proxy boundary.
+Evaluate fewer client requests or stagger independently anchored views.
+Never splice two snapshots to complete one view.
+
+**Closure.** Measure a provisioned archive endpoint near the reader and
+reduce serial upstream work where exact identity and final proofs permit.
+Repeat the [complete acceptance procedure](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
+on genuine matching contracts with shared and distinct ingress, real
+confirmed age, rate and failure handling. Keep exact rights, full-day
+history, unavailable values and all existing limits.
+
 ## V12 Ubuntu wallet reads
 
 **CWR07, Q02, Q06–07 · P17–19.** The [controlled V12 check](../reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)

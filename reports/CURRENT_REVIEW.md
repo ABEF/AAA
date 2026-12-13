@@ -1,5 +1,52 @@
 # Current project review
 
+## V12 Robinhood wallet RPC
+
+**13 December 2026 · P05, P17–19 · production provider unqualified.**
+[Public receipts](../evidence/v12-provider-20261213/RUNS.json) ·
+[exact sources and capacity calculations](../evidence/v12-provider-20261213/INDEX.json) ·
+[runbook](../docs/OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
+
+Pinax passed all 14 compatibility checks from an isolated Ubuntu process.
+The main Robinhood endpoint returned HTTP 403 on the first chain check
+from both Windows and Ubuntu. That is an access result for these clients.
+Neither endpoint qualifies for the complete V12 wallet.
+
+| Pinax mainnet check | Observed result |
+| --- | --- |
+| Identity and freshness | Chain 4663, pinned genesis, anchor 136725850, initial tip 136725861, final tip 136726148. Same numbered header on final read. Final age 38.088 s. |
+| Hash selection | ArbSys returned the requested height at the anchor and block 135824072, 100,564 s earlier. Both canonical decimals batches returned 18 for ZZZ and the wrapped probe token. Unknown hash explicitly refused for call and code. |
+| V12 grouped transport | 16 chain checks followed by 16 code reads. Seven independently pinned runtimes and nine empty-code controls. Data reply 174,841 bytes. |
+| Summary helper | Actual constructor-only `eth_call` with the 24M field. SHA-256, RIPEMD-160 and deliberate unavailable rows matched all 3,008 expected bytes. The ordinary decoder and request cache processed three test IDs. |
+| Timing | 28 HTTPS POSTs, 62 method rows in 40.834 s including 1.5 s pacing. Excluding pacing, minimum 294.291 ms, median 315.821 ms, mean 329.199 ms. |
+
+The old [earnings helper witness](../evidence/wallet-f6-20261127/provider-current/provider-current__RESULT.json)
+keeps its original scope. This new check used no state overrides or real
+NFTs. The gas field does not prove 24M execution capacity. A historical
+block does not establish log completeness, reorg handling or failover.
+
+**Why full load stopped here.** Reuse the [U7 and U6 counts](#v12-ubuntu-wallet-qualification).
+Each worker waits for its upstream response. With zero initial block age,
+zero local cost and perfectly balanced streams, the maximum average wait
+is `120000 × streams / POSTs` milliseconds. Actual budgets are tighter.
+
+| Existing workload | POSTs / RPC rows | Minimum average POSTs / rows per second | Ideal mean wait ceiling |
+| --- | ---: | ---: | ---: |
+| U7, one stream | 27,920 / 56,096 | 232.67 / 467.47 | 4.298 ms |
+| U6, four streams | 75,680 / 188,384 | 630.67 / 1,569.87 | 6.342 ms |
+
+Even the fastest sampled request exceeded both ceilings. This screen
+rejects the current endpoint and transport pairing for launch. It does
+not measure sustained capacity. No public load campaign ran. The next
+experiment needs a nearby dedicated archive endpoint or substantially
+fewer sequential calls, with [unchanged acceptance gates](../docs/AUDIT_FINDINGS.md#v12-wallet-provider-capacity).
+
+Five new offline methods covered access refusals, incorrect identity or
+expiry, substituted history, ambiguous hash errors and code mismatches.
+Both temporary Ubuntu units were inactive, absent and had no main PID
+afterward. No existing suites, live services, credentials, wallet data,
+transactions, deployment or sealing were involved.
+
 ## V12 Ubuntu wallet qualification
 
 **13 December 2026 · controlled read-only pass · production NOT APPROVED.**

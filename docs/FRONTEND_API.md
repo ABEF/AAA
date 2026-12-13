@@ -42,6 +42,19 @@ It cannot configure a deployment by itself.
 }
 ~~~
 
+### Provider acceptance for V12
+
+The [RPC screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
+checks selected wire behavior before a full trial. Under the measured
+[request counts](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc),
+the ideal upstream mean wait must be below 4.30 ms for a single maximum
+wallet or 6.35 ms for four parallel 250-ID wallets. Include confirmed
+block age, client admission, CPU, ingress and final proofs in the actual
+120-second limit. Four clients sharing one IP cannot fit 140 GETs in
+that window with the current burst of 12 and one read per second.
+Preserve existing admission limits and start each view with its own
+confirmed anchor. Never carry partial data into another snapshot.
+
 ### Grouped V12 wallet reads
 
 A new opt-in transport groups independent calls on the read-only listener.

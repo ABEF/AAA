@@ -1,0 +1,252 @@
+"""Finite public Robinhood V12 wallet wire controls. No contract or load qualification."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import time
+from types import SimpleNamespace
+import urllib.error
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from frontend_api import canonical_cache, summary_batch, wallet_rpc_batch
+from zzz_ops.abi import calldata, keccak256
+from zzz_ops.errors import RemoteRPCError, RpcError
+from zzz_ops.rpc import Rpc
+from zzz_ops.work_budget import BudgetedRPC, checkpoint, expire_at, request_scope
+
+PROVIDERS = {'pinax': 'https://robinhood.rpc.pinax.network',
+             'robinhood': 'https://rpc.mainnet.chain.robinhood.com'}
+CHAIN = 4663
+GENESIS = '0xaad15f3d702aaea00caf3e9bb56395efe9127bc3b31b24921abf1eee3409305c'
+# Preserved v12-operations-20261213/DEPENDENCIES.json. One deep-state control only.
+PAST = (0x81882c8, '0xc1fcff56dcbdd58f4fe2419e405e0916a6cbfdbeeee283b8a71c4f090e73b1f0', 0x6b1c65e7)
+ZZZ = '0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a'
+WRAPPED = '0x0bd7d308f8e1639fab988df18a8011f41eacad73'
+# Public control contracts from verify-hookless-pool.py and v12-operations/RPC.json.
+# None of them is a V12 deployment or an adopted venue.
+PINS = {
+    ZZZ: '3d5ba33c3a94f655c16348011ff2c72f6ce8085239454ce4a6c4bf284e84a597',
+    WRAPPED: '5706be52f64875fee65a2cec0d80e47a23d8793cbe85d214b48445e2d05f5353',
+    '0xf3334192d15450cdd385c8b70e03f9a6bd9e673b': '7d9c591e0956fd89d98feb4ffcfe8bf1f7a62bd485edd979fa21d104b49878a6',
+    '0x58daec3116aae6d93017baaea7749052e8a04fa7': 'c873e135dc9aaec88489cfbad146b4cb49d6a32e0d80326377784b7ba17670b2',
+    '0x8366a39cc670b4001a1121b8f6a443a643e40951': 'bd3881180b547f5fe817545743cfb4343e96b1bc6640dcd70c106b0066e95626',
+    '0x000000000022d473030f116ddee9f6b43ac78ba3': '5208783f52488f7d3493e5e38311ab707c1d75457fe472a19b0b4d57d66a7fca',
+    '0x00005ea00ac477b1030ce78506496e8c2de24bf5': '53e4b9339cf624803c9a7d0195576cca5b917920813508d86b3eb93dcbabeb5c',
+}
+ROLES = ('nft', 'vault', 'royalties', 'rewards')
+MODULES = tuple(f'0x{x:040x}' for x in (100, 3, 2, 108))
+IDS = (1, 2, 3)
+MAX_SECONDS = 120
+MIN_INTERVAL = 1.5
+
+
+class Refused(Exception):
+    """Only fixed local labels may enter the public receipt."""
+
+
+def require(ok, label):
+    if not ok:
+        raise Refused(label)
+
+
+def header(value):
+    def quantity(key):
+        raw = value[key]
+        require(type(raw) is str and re.fullmatch('0x(?:0|[1-9a-f][0-9a-f]{0,15})', raw), 'quantity')
+        return int(raw, 16)
+
+    require(type(value) is dict and re.fullmatch('0x[0-9a-f]{64}', value['hash']), 'header')
+    return quantity('number'), value['hash'], quantity('timestamp')
+
+
+def selector(block):
+    return {'blockHash': block[1], 'requireCanonical': True}
+
+
+def expected_summary():
+    """Independent byte oracle. SHA256/RIPEMD160 return data, ArbSys/GasInfo refuse.
+    Empty status includes one skipped ordinal lookup per ID. No NFT data here.
+    """
+    def word(v):
+        return v.to_bytes(32, 'big')
+
+    args = b''.join(word(v) for v in (100, 3, 2, 108, 160, 3, 1, 2, 3))
+    raw = keccak256(b'POPL_WALLET_STATIC_SUMMARY_BATCH_V1') + word(CHAIN) + keccak256(args) + word(30)
+    for i in IDS:
+        raw += bytes(3 * 96)
+        for signature in ('weightOf(uint256)', 'nftStatus(uint256)', 'nftBucket(uint256)',
+                          'sharesOf(uint256)', 'claimable(uint256,address)'):
+            data = keccak256(signature.encode())[:4] + word(i)
+            if signature.startswith('claimable'):
+                raw += bytes(2 * 96)
+                data += word(0)
+            alg = 'sha256' if signature.startswith(('weightOf', 'claimable')) else 'ripemd160'
+            raw += word(1) + hashlib.new(alg, data).digest().rjust(32, b'\0') + word(0)
+    return '0x' + raw.hex()
+
+
+def check_summary(rpc, block):
+    proxy = SimpleNamespace(rpc=rpc, chain=CHAIN, contracts={
+        role: SimpleNamespace(address=target) for role, target in zip(ROLES, MODULES, strict=True)})
+    with canonical_cache.scope(proxy):
+        require(summary_batch.prefetch_accounts(proxy, selector(block), IDS) == 1, 'summary_count')
+        require(all(summary_batch._account_cached(proxy, selector(block), MODULES, i) for i in IDS),
+                'summary_capture')
+
+
+def check_group(client, block):
+    # Seven pinned positive controls and nine intentionally absent token addresses.
+    # An error envelope must never stand in for the expected empty code.
+    targets = [*PINS, *(f'0x{i:040x}' for i in range(0xf001, 0xf00a))]
+    codes = wallet_rpc_batch.read(client, [('eth_getCode', [a, selector(block)]) for a in targets],
+                                  token_health=True)
+    for target, code in zip(targets, codes, strict=True):
+        if target in PINS:
+            require(code and keccak256(bytes.fromhex(code[2:])).hex() == PINS[target], 'code_pin')
+        else:
+            require(code is None, 'empty_control')
+
+
+def check_decimals(client, block):
+    calls = [('eth_call', [{'to': a, 'data': calldata('decimals()')}, selector(block)])
+             for a in (ZZZ, WRAPPED)]
+    require(wallet_rpc_batch.read(client, calls) == (f'0x{18:064x}',) * 2, 'decimals')
+
+
+def check_height(rpc, block):
+    tx = {'to': MODULES[0], 'data': calldata('arbBlockNumber()')}
+    require(rpc.call('eth_call', [tx, selector(block)]) == f'0x{block[0]:064x}', 'wrong_height')
+
+
+def check_missing(rpc, method):
+    item = ZZZ if method == 'eth_getCode' else {'to': ZZZ, 'data': calldata('decimals()')}
+    try:
+        rpc.call(method, [item, {'blockHash': '0x'+'ff'*32, 'requireCanonical': True}])
+    except RpcError as exc:
+        error = exc.__cause__
+        if isinstance(error, RemoteRPCError) and error.reason == 'unavailable_block' and error.method == method:
+            return
+        raise
+    raise Refused('unknown_hash_accepted')
+
+
+def screen(name):
+    client = Rpc([PROVIDERS[name]], CHAIN, timeout=5, retries=1)
+    rpc = BudgetedRPC(client)
+    posts, checks = [], {}
+    result = dict(provider=name, chain_expected=CHAIN, started_unix=int(time.time()), posts=posts,
+                  checks=checks, controls_passed=False, full_wallet_qualified=False, production_approved=False)
+    start = time.monotonic()
+    read_http = client._read_http
+    last = None
+    stage = 'initial'
+    anchor = None
+    oracle = expected_summary()
+
+    def observed(url, body):
+        nonlocal last
+        require(url == PROVIDERS[name] and len(posts) < 32, 'post_limit')
+        decoded = json.loads(body)
+        rows = decoded if isinstance(decoded, list) else [decoded]
+        method = rows[0]['method']
+        require(method in ('eth_chainId', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode')
+                and 1 <= len(rows) <= 16 and all(r['method'] == method for r in rows), 'method')
+        if last is not None:
+            wait = last + MIN_INTERVAL - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+        checkpoint()
+        last = time.monotonic()
+        post = dict(stage=stage, method=method, rows=len(rows), offset_ms=round((last-start)*1000, 3))
+        posts.append(post)
+        try:
+            raw = read_http(url, body)
+        except urllib.error.HTTPError as error:
+            post['http_error'] = error.code
+            raise Refused('http_refusal') from None
+        finally:
+            post['ms'] = round((time.monotonic()-last)*1000, 3)
+        post['bytes'] = len(raw)
+        if isinstance(decoded, list):
+            require(len(raw) <= 1024*1024, 'group_size')
+            replies = json.loads(raw)
+            require(type(replies) is list and all(type(r) is dict and 'result' in r and 'error' not in r
+                                                  for r in replies), 'group_refusal')
+            if method == 'eth_getCode':
+                require(sum(r['result'] == '0x' for r in replies) == 9, 'absent_code')
+        if stage == 'summary' and method == 'eth_call':
+            require(json.loads(raw).get('result') == oracle, 'summary_bytes')
+            post['result_sha256'] = hashlib.sha256(bytes.fromhex(oracle[2:])).hexdigest()
+        return raw  # Unaltered. Stock parser, identity and deadline checks still apply.
+
+    client._read_http = observed
+
+    def step(label, action, *, diagnostic=False):
+        nonlocal stage
+        stage = label
+        with request_scope():
+            expire_at(start + MAX_SECONDS, time.monotonic)
+            if anchor:
+                expire_at(anchor[2] + MAX_SECONDS, time.time)
+            try:
+                value = action()
+            except RpcError as exc:
+                cause = exc.__cause__
+                if not isinstance(cause, RemoteRPCError):
+                    raise
+                checks[label] = cause.reason
+                # Only continue after explicit unsupported/missing historical state.
+                if not diagnostic or cause.reason not in ('unavailable_block', 'invalid_params'):
+                    raise
+                return None
+        checks[label] = 'pass'
+        return value
+
+    def numbered(number, expected=None):
+        h = header(rpc.call('eth_getBlockByNumber', [number, False]))
+        require(number == 'latest' or h[0] == int(number, 16), 'height')
+        require(expected is None or expected == h, 'anchor_changed')
+        return h
+
+    try:
+        genesis = step('genesis', lambda: numbered('0x0'))
+        require(genesis[1] == GENESIS, 'genesis_hash')
+        tip = step('latest', lambda: numbered('latest'))
+        anchor = step('anchor', lambda: numbered(hex(tip[0] - 11)))
+        require(0 <= time.time()-tip[2] and anchor[2] <= tip[2], 'clock')
+        result.update(anchor=anchor, initial_tip=tip)
+        step('height', lambda: check_height(rpc, anchor))
+        step('summary', lambda: check_summary(rpc, anchor))
+        step('group16', lambda: check_group(client, anchor))
+        step('decimals', lambda: check_decimals(client, anchor))
+        step('missing_call', lambda: check_missing(rpc, 'eth_call'), diagnostic=True)
+        step('missing_code', lambda: check_missing(rpc, 'eth_getCode'), diagnostic=True)
+        require(anchor[2]-PAST[2] >= 86400, 'history_depth')
+        step('old_header', lambda: numbered(hex(PAST[0]), PAST))
+        step('old_height', lambda: check_height(rpc, PAST), diagnostic=True)
+        step('old_decimals', lambda: check_decimals(client, PAST))
+        step('recheck', lambda: numbered(hex(anchor[0]), anchor))
+        final = step('final_tip', lambda: numbered('latest'))
+        result['final_tip'] = final
+        require(final[0] >= tip[0] and tip[2] <= final[2] <= time.time(), 'tip_regression')
+        require(all(v == 'pass' for v in checks.values()), 'partial_controls')
+        result['controls_passed'] = True
+    except Exception as exc:
+        result['stopped_at'] = stage
+        result['failure'] = str(exc) if isinstance(exc, Refused) else type(exc).__name__
+    result['elapsed_s'] = round(time.monotonic()-start, 6)
+    if anchor:
+        result['final_age_s'] = round(time.time()-anchor[2], 6)
+        if not (0 <= result['final_age_s'] < MAX_SECONDS and result['elapsed_s'] < MAX_SECONDS):
+            result.update(controls_passed=False, failure='expired')
+    return result
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('provider', choices=PROVIDERS)
+    receipt = screen(parser.parse_args().provider)
+    print(json.dumps(receipt, sort_keys=True))
+    raise SystemExit(0 if receipt['controls_passed'] else 1)

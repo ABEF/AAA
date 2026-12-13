@@ -1,0 +1,128 @@
+{
+  "as_of": "2026-12-13",
+  "chain": 4663,
+  "production_approved": false,
+  "full_wallet_qualified": false,
+  "scope": "Ubuntu, public HTTPS read-only controls on Robinhood mainnet. No V12 targets, credentials, wallet data, state overrides, signatures, deployment or load generation.",
+  "docs": "https://docs.robinhood.com/chain/connecting/",
+  "release": {
+    "base": "4f6128eb9a5bb6916e9dd895c776de989d313b97",
+    "capsule_sha256": "454e486a28923be788d37c100e8b3e53dfc6cdeebf17da665455daff3e3ded73",
+    "sha256": {
+      "frontend_api/__init__.py": "84dfbbce2ecec1853e266c6c8c35dfaa433ef98918b1e2186d93362d08170ba9",
+      "frontend_api/canonical_cache.py": "c028fd41d92c28a00b3c5aba775c3b080983310d4b80b5b9a467a73e158cd607",
+      "frontend_api/wallet_rpc_batch.py": "e142c8b7cabefe8c5a5bdf98f4e1604cfb325b81810d38967a41a0cb60ea37d1",
+      "frontend_api/summary_batch.py": "22380f82d9fecabeb155d5c643151f042bb636085b3e4d7be651def9dafd280d",
+      "frontend_api/read_batch/WalletSummaryBatch.sol": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22",
+      "frontend_api/read_batch/WalletSummaryBatch.json": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+      "zzz_ops/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+      "zzz_ops/errors.py": "1dcc2855b45af8f806835f70f7f75200aa5b93ef84ddcf862e1e0f067aba5305",
+      "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f",
+      "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b",
+      "rehearsal/v12-provider/screen.py": "18ae75df9730502968cb1bda2632f1384a2ebe5a6f0aba285732366c67705705"
+    }
+  },
+  "unit_properties": [
+    "DynamicUser=yes",
+    "PrivateTmp=yes",
+    "ProtectSystem=strict",
+    "ProtectHome=yes",
+    "NoNewPrivileges=yes",
+    "RestrictSUIDSGID=yes",
+    "PrivateDevices=yes",
+    "CapabilityBoundingSet=",
+    "MemoryMax=256M",
+    "MemorySwapMax=0",
+    "TasksMax=64",
+    "Nice=5",
+    "RuntimeMaxSec=135",
+    "TimeoutStopSec=10",
+    "RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6",
+    "ProtectKernelModules=yes",
+    "ProtectKernelTunables=yes",
+    "ProtectKernelLogs=yes",
+    "ProtectClock=yes",
+    "LockPersonality=yes",
+    "LimitCORE=0",
+    "UMask=0077",
+    "CPUQuota=100%"
+  ],
+  "cleanup": {
+    "poplread-0cb1700a2b": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "MainPID": 0
+    },
+    "poplread-ef5d929833": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "MainPID": 0
+    }
+  },
+  "sha256": {
+    "RUNS.json": "459cc300e6c3708a0ef46025b51128ca5dc3ff3faa1d7f5fbec9dc7b505d5273",
+    "evidence/v12-ubuntu-20261213/RUNS.json": "64202ceca920cf8aef3e899d4d41914eec2f2187bde72cfe27cbcd1d00ceea1b",
+    "rehearsal/v12-provider/test_screen.py": "d55636b8581770b7e1ffc71a619a56f05b43216463ab9435a9ab78ac0bde351e"
+  },
+  "preliminary_windows": {
+    "robinhood": "HTTP 403",
+    "pinax": {
+      "tip": 136722810,
+      "hash": "0xb442940cf520556b0e121a560a13c85b41508b233e96be9e65eec90b0d95cbf0",
+      "timestamp": 1797123430
+    }
+  },
+  "pinax": {
+    "checks": 14,
+    "posts": 28,
+    "method_rows": 62,
+    "min_start_interval_s": 1.5,
+    "transport_ms_excludes_pacing": {
+      "min": 294.291,
+      "median": 315.8205,
+      "mean": 329.198714,
+      "max": 694.517
+    },
+    "past_header": [
+      135824072,
+      "0xc1fcff56dcbdd58f4fe2419e405e0916a6cbfdbeeee283b8a71c4f090e73b1f0",
+      1797023207
+    ],
+    "past_age_from_anchor_s": 100564,
+    "genesis": "0xaad15f3d702aaea00caf3e9bb56395efe9127bc3b31b24921abf1eee3409305c",
+    "selected_depth_including_anchor": 12,
+    "group16": "7 pinned public code bodies and 9 empty-code controls, with 16 chain checks first. Separate 2-row decimals groups at both anchors.",
+    "summary": "3 synthetic IDs, 24M field, 30 status rows, 3008 bytes. Cheap precompile controls only. Refusals and skipped dependent rows are deliberate, never proof of a real NFT balance."
+  },
+  "workloads_reused": {
+    "u7": {
+      "streams": 1,
+      "nfts_per_wallet": 1000,
+      "upstream_posts": 27920,
+      "method_rows": 56096,
+      "chain_checks": 28083,
+      "grouped_posts": 2250,
+      "minimum_posts_s_at_zero_age": 232.666667,
+      "minimum_rows_s_at_zero_age": 467.466667,
+      "ideal_serial_budget_ms": 4.297994,
+      "extra_ms_per_post_if_other_times_are_fixed": 1.716726,
+      "seconds_if_every_post_took_fastest_sample_excluding_all_local_costs": 8216.605
+    },
+    "u6": {
+      "streams": 4,
+      "nfts_per_wallet": 250,
+      "upstream_posts": 75680,
+      "method_rows": 188384,
+      "chain_checks": 94332,
+      "grouped_posts": 9000,
+      "minimum_posts_s_at_zero_age": 630.666667,
+      "minimum_rows_s_at_zero_age": 1569.866667,
+      "ideal_serial_budget_ms": 6.342495,
+      "extra_ms_per_post_if_other_times_are_fixed": 0.501057,
+      "seconds_if_every_post_took_fastest_sample_excluding_all_local_costs": 5567.986
+    }
+  },
+  "sizing_only": "Original U7 and U6 fixture counts. Upper mean serial budget in milliseconds = 120000 * streams / POSTs assuming zero initial age, no CPU and perfect distribution. Timing sensitivity and fastest sample scenario are conditional, not measured provider workload durations or promises.",
+  "limits": "No deployed V12, full historical logs, failover, quota, complete journeys, authenticated user traffic, sustained or provider adoption proof."
+}

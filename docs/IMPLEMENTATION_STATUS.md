@@ -79,7 +79,9 @@ mint channel. Public signing and operating adoption remain disabled.
 passed the single 1,000-NFT case and four concurrent 250-NFT wallets with
 66 currencies, 17 earnings pages and eight cards each. The opt-in reader
 groups canonical RPC queries and shares immutable checkpoint structures.
-Real providers, browser adoption and sustained load still need verification.
+The [Robinhood RPC screen](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
+verified selected calls and historical groups on Pinax. Provider latency,
+live wallet acceptance, browser adoption and sustained load remain open.
 
 ## V12 operating tools
 

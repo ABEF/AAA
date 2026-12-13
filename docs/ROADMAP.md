@@ -23,9 +23,13 @@ advances P04–05, P11–12, P17 and P20–22. Keep P14 and final market selecti
 now cover P11–12 and P17–19 with a fresh three-NFT history, original-currency
 claims and unsigned preparations. The [V12 Ubuntu run](../reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
 also covers 1,000 IDs, 66 currencies and eight cards per client in a controlled
-single-owner case and four concurrent 250-ID views. Next, measure the target
-provider's exact grouped reads against an already-aged confirmed block, then
-verify the matching consumer, rolling history, lineage and sustained load.
+single-owner case and four concurrent 250-ID views. The
+[public RPC screen](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
+confirms selected Pinax hash, batch and helper support. Latency blocks
+adoption. Next, measure an archive provider near the backend and reduce
+sequential reads with the same proofs. Verify real quotas, aged confirmed
+blocks, distinct and shared client IPs, rolling history, lineage, the
+matching consumer and sustained load before accepting P05 or P17–19.
 Require full 24-hour accounting within 120 seconds. Use new matching pins
 and keep earlier sources and sites separate. P20–21 still need
 explicit writer, recovery and health admission. P22 needs complete grant

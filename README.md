@@ -30,7 +30,8 @@ The public site and signing restrictions are unchanged.
 
 [V12 Ubuntu reads](reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
 passed both 1,000 NFTs in one wallet and four concurrent 250-NFT wallets
-with 66 currencies on a synthetic provider. Live provider and consumer
+with 66 currencies on a synthetic provider. [Live RPC checks](reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
+passed selected reads on Pinax. Latency, production capacity and consumer
 qualification remain open.
 
 ## Architecture

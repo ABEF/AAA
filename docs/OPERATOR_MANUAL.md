@@ -68,6 +68,51 @@ Never reinterpret an old checkpoint, use latest as a substitute, resend a
 pending action or restart a signer to repair an API failure. Existing environments
 and the desktop heartbeat stay unchanged. [Evidence and remaining limits](../reports/CURRENT_REVIEW.md#v12-backend-integration).
 
+## Screen a Robinhood wallet provider
+
+**Read-only operator, no wallet or key.** This is a pre-deployment transport
+screen. The [measured public results](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
+are separate from [isolated wallet acceptance](#qualify-v12-wallet-reads-on-ubuntu).
+[Robinhood's connection guide](https://docs.robinhood.com/chain/connecting/)
+lists the public endpoints and recommends archive access for historical data.
+
+1. Use a fresh, isolated Ubuntu process with HTTPS egress, Python 3.11+
+   with RIPEMD-160, the reviewed source and the pinned summary artifact.
+   Verify the [file hashes](../evidence/v12-provider-20261213/INDEX.json).
+   No lab ZIP, production configuration, state package or signer belongs
+   in this process. Run once from the repository root with a **new** file.
+   The only built-in choices are `pinax` and `robinhood`. Do not send secrets.
+   ~~~bash
+   umask 077
+   set -C
+   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py pinax > NEW-pinax.json
+   ~~~
+2. Check the exit status and the receipt. Exit 0 requires all transport
+   checks. `full_wallet_qualified` and `production_approved` must remain
+   false. Check genesis, exact hash, height, time and history, unknown-hash
+   refusals, 16-row code group, decimals, constructor bytes and fresh final
+   header. The 12-block control depth is specific to this check. Production
+   needs its own confirmed-depth and finality policy. No target is deployed.
+3. On timeout, missing output, HTTP refusal, unsupported group, wrong
+   response or stale block, stop and retain the evidence. Resolve access,
+   provider capability or clock drift before a new run with a fresh file.
+   Do not rotate around a quota, retry at latest or treat a failed read as zero.
+   Stop only the temporary process. No service restart or rollback is needed.
+4. For a dedicated candidate verify archive logs, canonical calls, sizes,
+   execution capacity, quotas and failover under the operator's approved
+   provider plan. Count serial POSTs and method rows separately. Subtract
+   confirmed tip age and local processing from 120 seconds. Disqualify an
+   infeasible pairing before attempting a full workload. Do not run that
+   workload against a public endpoint.
+5. On a separately authorized matching V12 deployment, follow steps 3–5
+   of the [Ubuntu procedure](#qualify-v12-wallet-reads-on-ubuntu) with
+   the real reader and fresh pins. Require the exact 86,400-second history,
+   both LP legs, claims, royalty amounts and all eight cards. Include a
+   moving head, stale and orphaned anchors, real consumer and four distinct
+   owner journeys. Test a shared IP separately. Respect 429 and backoff.
+   If a snapshot expires, discard the whole incomplete view and begin again
+   with a new confirmed anchor. Never extend the deadline or mix balances.
+
 ## Qualify V12 wallet reads on Ubuntu
 
 **Read-only operator.** Use an isolated Ubuntu host or temporary unit with
