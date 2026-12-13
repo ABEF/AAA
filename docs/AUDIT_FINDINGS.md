@@ -48,27 +48,29 @@ changes the following scopes without closing their external dependencies.
 ## V12 wallet provider capacity
 
 **CWR07, Q02, Q06–07 · P05, P17–19 · open.** The
-[Ubuntu benchmark](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
-confirms the first three helper programs, historical contract samples and a
-selected event on Pinax. Robinhood passed the current groups but refused
-the archived state group. Seven other public endpoints had header checks
-only. No fallback or production service has qualified. Preserve the
+[regional archive checks](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks)
+establish a Frankfurt historical sample on NodeFlare and single-connection
+V12 compatibility on Pinax. NodeFlare public cannot serve even one measured
+maximum view within its daily quota. A paid plan still needs separate
+evidence of history depth, routing, logs and speed. Pinax has no verified
+regional capacity here. No fallback or production service has qualified.
+Keep the [original benchmark](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark),
 [earlier provider failures](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc),
 [grouping results](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
 and [ledger savings](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads).
 
-**Connection reuse tested in isolation.** [K2 and K1](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
+**Latency and capacity.** [K2 and K1](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
 passed with simulated delays, including K1 congestion and one lost
-preflight. Paired stages overlap independent reads. The total successful
-method demand remains unchanged. Confirm direct HTTPS compatibility,
-request-level TLS cost, two sockets per worker and quota headroom before
-adoption. Multi-endpoint failover remains serial. The single-stage
+preflight. Under ideal pairing and equal times K2 has only 22.85 ms
+per serial interval before any processing. Require direct TLS timing,
+two simultaneous groups, burst and compute headroom on one approved
+plan. Multi-endpoint failover remains serial. The single-stage
 34/109 ms comparisons cannot establish full wallet performance.
 
 **Remaining exposure.** [V12 binding reads](../reports/CURRENT_REVIEW.md#v12-binding-reads)
-cut individual chain checks from 2,199 to 1,024 per wallet. At the previous
-Pinax sample mean that changes the estimate for these checks alone from
-239 to 111 seconds. All grouped checks, data, processing and initial
+cut individual chain checks from 2,199 to 1,024 per wallet. The latest
+eight warm scalar Pinax checks imply 112.7 seconds at the same mean for
+these checks alone. All grouped checks, data, processing and initial
 confirmed age must also fit 120 seconds. Validate the fourth program's
 105 words against direct reads on a real reviewed V12 graph, including
 per-getter gas and caller independence. Verify regional capacity, compute

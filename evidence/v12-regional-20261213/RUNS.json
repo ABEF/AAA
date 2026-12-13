@@ -1,0 +1,566 @@
+{
+  "nodeflare": {
+    "unit": "poplv12-600c156678",
+    "returncode": 0,
+    "after": {
+      "MainPID": "0",
+      "LoadState": "not-found",
+      "ActiveState": "inactive"
+    },
+    "receipt": {
+      "os": "Ubuntu 24.04.3 LTS",
+      "python": "3.12.3",
+      "sha256": "8fcc6d1cb1c14af699738423a9834878eb3fa5ffb7caec75852c087ec7a4ced3",
+      "temporary_directory_removed": true,
+      "result": {
+        "provider": "nodeflare",
+        "started_unix": 1797134017,
+        "posts": [
+          {
+            "stage": "genesis",
+            "method": "eth_chainId",
+            "offset_ms": 37.149,
+            "rows": 1,
+            "route": "frankfurt",
+            "bytes": 223,
+            "ms": 32.205
+          },
+          {
+            "stage": "genesis",
+            "method": "eth_getBlockByNumber",
+            "offset_ms": 1538.371,
+            "rows": 1,
+            "route": "frankfurt",
+            "bytes": 1589,
+            "ms": 37.784
+          },
+          {
+            "stage": "latest",
+            "method": "eth_chainId",
+            "offset_ms": 3039.578,
+            "rows": 1,
+            "route": "frankfurt",
+            "bytes": 223,
+            "ms": 33.416
+          },
+          {
+            "stage": "latest",
+            "method": "eth_getBlockByNumber",
+            "offset_ms": 4540.767,
+            "rows": 1,
+            "route": "frankfurt",
+            "bytes": 1959,
+            "ms": 33.473
+          },
+          {
+            "stage": "archived_state",
+            "method": "eth_chainId",
+            "offset_ms": 6041.942,
+            "rows": 3,
+            "route": "frankfurt",
+            "bytes": 130,
+            "ms": 33.737
+          },
+          {
+            "stage": "archived_state",
+            "method": "eth_call",
+            "offset_ms": 7543.245,
+            "rows": 3,
+            "route": "frankfurt",
+            "bytes": 311,
+            "ms": 51.219
+          },
+          {
+            "stage": "recheck",
+            "method": "eth_chainId",
+            "offset_ms": 9044.465,
+            "rows": 1,
+            "route": "frankfurt",
+            "bytes": 43,
+            "ms": 182.041
+          },
+          {
+            "stage": "recheck",
+            "method": "eth_getBlockByNumber",
+            "offset_ms": 10545.682,
+            "rows": 1,
+            "route": "frankfurt",
+            "bytes": 1960,
+            "ms": 34.337
+          }
+        ],
+        "profile": "nodeflare_route_state",
+        "sample_passed": true,
+        "controls_passed": false,
+        "full_wallet_qualified": false,
+        "production_approved": false,
+        "historical": [
+          135824072,
+          "0xc1fcff56dcbdd58f4fe2419e405e0916a6cbfdbeeee283b8a71c4f090e73b1f0",
+          1797023207
+        ],
+        "regional_capacity_qualified": false,
+        "handshake_ms": 37.045,
+        "anchor": [
+          136810741,
+          "0xcb3ae36e7736b6987b26921e71ea1d8d63e7eeaac0bcf006c302ce07ddb921aa",
+          1797134022
+        ],
+        "historical_route": "frankfurt",
+        "elapsed_s": 10.58048
+      }
+    }
+  },
+  "pinax": {
+    "unit": "poplv12-88a623dcb4",
+    "returncode": 0,
+    "after": {
+      "MainPID": "0",
+      "LoadState": "not-found",
+      "ActiveState": "inactive"
+    },
+    "receipt": {
+      "os": "Ubuntu 24.04.3 LTS",
+      "python": "3.12.3",
+      "sha256": "8fcc6d1cb1c14af699738423a9834878eb3fa5ffb7caec75852c087ec7a4ced3",
+      "temporary_directory_removed": true,
+      "result": {
+        "provider": "pinax",
+        "chain_expected": 4663,
+        "started_unix": 1797134034,
+        "posts": [
+          {
+            "stage": "genesis",
+            "method": "eth_chainId",
+            "rows": 1,
+            "offset_ms": 20.31,
+            "sent_bytes": 66,
+            "batch": false,
+            "ms": 340.17,
+            "retained": true,
+            "reused": false,
+            "bytes": 42
+          },
+          {
+            "stage": "genesis",
+            "method": "eth_getBlockByNumber",
+            "rows": 1,
+            "offset_ms": 1520.544,
+            "sent_bytes": 87,
+            "batch": false,
+            "ms": 117.121,
+            "retained": true,
+            "reused": true,
+            "bytes": 1589
+          },
+          {
+            "stage": "latest",
+            "method": "eth_chainId",
+            "rows": 1,
+            "offset_ms": 3020.765,
+            "sent_bytes": 66,
+            "batch": false,
+            "ms": 109.102,
+            "retained": true,
+            "reused": true,
+            "bytes": 42
+          },
+          {
+            "stage": "latest",
+            "method": "eth_getBlockByNumber",
+            "rows": 1,
+            "offset_ms": 4521.026,
+            "sent_bytes": 90,
+            "batch": false,
+            "ms": 111.546,
+            "retained": true,
+            "reused": true,
+            "bytes": 1752
+          },
+          {
+            "stage": "anchor",
+            "method": "eth_chainId",
+            "rows": 1,
+            "offset_ms": 6021.29,
+            "sent_bytes": 66,
+            "batch": false,
+            "ms": 111.179,
+            "retained": true,
+            "reused": true,
+            "bytes": 42
+          },
+          {
+            "stage": "anchor",
+            "method": "eth_getBlockByNumber",
+            "rows": 1,
+            "offset_ms": 7521.504,
+            "sent_bytes": 93,
+            "batch": false,
+            "ms": 115.716,
+            "retained": true,
+            "reused": true,
+            "bytes": 1752
+          },
+          {
+            "stage": "height_decimals",
+            "method": "eth_chainId",
+            "rows": 3,
+            "offset_ms": 9021.724,
+            "sent_bytes": 181,
+            "batch": true,
+            "ms": 108.328,
+            "retained": true,
+            "reused": true,
+            "bytes": 130
+          },
+          {
+            "stage": "height_decimals",
+            "method": "eth_call",
+            "rows": 3,
+            "offset_ms": 10521.981,
+            "sent_bytes": 709,
+            "batch": true,
+            "ms": 108.365,
+            "retained": true,
+            "reused": true,
+            "bytes": 313
+          },
+          {
+            "stage": "royalty_group",
+            "method": "eth_chainId",
+            "rows": 3,
+            "offset_ms": 12022.198,
+            "sent_bytes": 184,
+            "batch": true,
+            "ms": 116.364,
+            "retained": true,
+            "reused": true,
+            "bytes": 133
+          },
+          {
+            "stage": "royalty_group",
+            "method": "eth_call",
+            "rows": 3,
+            "offset_ms": 13522.358,
+            "sent_bytes": 21155,
+            "batch": true,
+            "ms": 323.073,
+            "retained": true,
+            "reused": true,
+            "bytes": 30009
+          },
+          {
+            "stage": "summary_group",
+            "method": "eth_chainId",
+            "rows": 5,
+            "offset_ms": 15022.583,
+            "sent_bytes": 306,
+            "batch": true,
+            "ms": 114.888,
+            "retained": true,
+            "reused": true,
+            "bytes": 221
+          },
+          {
+            "stage": "summary_group",
+            "method": "eth_call",
+            "rows": 5,
+            "offset_ms": 16522.86,
+            "sent_bytes": 31011,
+            "batch": true,
+            "ms": 261.194,
+            "retained": true,
+            "reused": true,
+            "bytes": 30281
+          },
+          {
+            "stage": "group16",
+            "method": "eth_chainId",
+            "rows": 16,
+            "offset_ms": 18023.087,
+            "sent_bytes": 977,
+            "batch": true,
+            "ms": 106.342,
+            "retained": true,
+            "reused": true,
+            "bytes": 705
+          },
+          {
+            "stage": "group16",
+            "method": "eth_getCode",
+            "rows": 16,
+            "offset_ms": 19523.261,
+            "sent_bytes": 3393,
+            "batch": true,
+            "ms": 353.667,
+            "retained": true,
+            "reused": true,
+            "bytes": 174841
+          },
+          {
+            "stage": "missing_call",
+            "method": "eth_chainId",
+            "rows": 1,
+            "offset_ms": 21023.474,
+            "sent_bytes": 67,
+            "batch": false,
+            "ms": 115.201,
+            "retained": true,
+            "reused": true,
+            "bytes": 43
+          },
+          {
+            "stage": "missing_call",
+            "method": "eth_call",
+            "rows": 1,
+            "offset_ms": 22523.635,
+            "sent_bytes": 249,
+            "batch": false,
+            "ms": 112.519,
+            "retained": true,
+            "reused": true,
+            "bytes": 78
+          },
+          {
+            "stage": "missing_code",
+            "method": "eth_chainId",
+            "rows": 1,
+            "offset_ms": 24023.859,
+            "sent_bytes": 67,
+            "batch": false,
+            "ms": 110.851,
+            "retained": true,
+            "reused": true,
+            "bytes": 43
+          },
+          {
+            "stage": "missing_code",
+            "method": "eth_getCode",
+            "rows": 1,
+            "offset_ms": 25523.983,
+            "sent_bytes": 222,
+            "batch": false,
+            "ms": 108.288,
+            "retained": true,
+            "reused": true,
+            "bytes": 78
+          },
+          {
+            "stage": "old_header",
+            "method": "eth_chainId",
+            "rows": 1,
+            "offset_ms": 27024.187,
+            "sent_bytes": 67,
+            "batch": false,
+            "ms": 105.636,
+            "retained": true,
+            "reused": true,
+            "bytes": 43
+          },
+          {
+            "stage": "old_header",
+            "method": "eth_getBlockByNumber",
+            "rows": 1,
+            "offset_ms": 28524.411,
+            "sent_bytes": 94,
+            "batch": false,
+            "ms": 117.203,
+            "retained": true,
+            "reused": true,
+            "bytes": 1891
+          },
+          {
+            "stage": "old_height_decimals",
+            "method": "eth_chainId",
+            "rows": 3,
+            "offset_ms": 30024.625,
+            "sent_bytes": 184,
+            "batch": true,
+            "ms": 109.862,
+            "retained": true,
+            "reused": true,
+            "bytes": 133
+          },
+          {
+            "stage": "old_height_decimals",
+            "method": "eth_call",
+            "rows": 3,
+            "offset_ms": 31524.856,
+            "sent_bytes": 709,
+            "batch": true,
+            "ms": 105.668,
+            "retained": true,
+            "reused": true,
+            "bytes": 313
+          },
+          {
+            "stage": "earnings_group",
+            "method": "eth_chainId",
+            "rows": 6,
+            "offset_ms": 33025.029,
+            "sent_bytes": 367,
+            "batch": true,
+            "ms": 114.647,
+            "retained": true,
+            "reused": true,
+            "bytes": 265
+          },
+          {
+            "stage": "earnings_group",
+            "method": "eth_call",
+            "rows": 6,
+            "offset_ms": 34526.514,
+            "sent_bytes": 49913,
+            "batch": true,
+            "ms": 345.434,
+            "retained": true,
+            "reused": true,
+            "bytes": 47857
+          },
+          {
+            "stage": "old_group16",
+            "method": "eth_chainId",
+            "rows": 16,
+            "offset_ms": 36026.735,
+            "sent_bytes": 978,
+            "batch": true,
+            "ms": 109.268,
+            "retained": true,
+            "reused": true,
+            "bytes": 706
+          },
+          {
+            "stage": "old_group16",
+            "method": "eth_getCode",
+            "rows": 16,
+            "offset_ms": 37526.965,
+            "sent_bytes": 3409,
+            "batch": true,
+            "ms": 186.293,
+            "retained": true,
+            "reused": true,
+            "bytes": 174857
+          },
+          {
+            "stage": "archived_event",
+            "method": "eth_chainId",
+            "rows": 1,
+            "offset_ms": 39027.195,
+            "sent_bytes": 68,
+            "batch": false,
+            "ms": 106.093,
+            "retained": true,
+            "reused": true,
+            "bytes": 44
+          },
+          {
+            "stage": "archived_event",
+            "method": "eth_getLogs",
+            "rows": 1,
+            "offset_ms": 40527.424,
+            "sent_bytes": 327,
+            "batch": false,
+            "ms": 109.241,
+            "retained": true,
+            "reused": true,
+            "bytes": 996
+          },
+          {
+            "stage": "recheck",
+            "method": "eth_chainId",
+            "rows": 1,
+            "offset_ms": 42027.651,
+            "sent_bytes": 68,
+            "batch": false,
+            "ms": 116.05,
+            "retained": true,
+            "reused": true,
+            "bytes": 44
+          },
+          {
+            "stage": "recheck",
+            "method": "eth_getBlockByNumber",
+            "rows": 1,
+            "offset_ms": 43527.886,
+            "sent_bytes": 95,
+            "batch": false,
+            "ms": 109.364,
+            "retained": true,
+            "reused": true,
+            "bytes": 1754
+          },
+          {
+            "stage": "final_tip",
+            "method": "eth_chainId",
+            "rows": 1,
+            "offset_ms": 45028.126,
+            "sent_bytes": 68,
+            "batch": false,
+            "ms": 106.357,
+            "retained": true,
+            "reused": true,
+            "bytes": 44
+          },
+          {
+            "stage": "final_tip",
+            "method": "eth_getBlockByNumber",
+            "rows": 1,
+            "offset_ms": 46528.343,
+            "sent_bytes": 92,
+            "batch": false,
+            "ms": 118.793,
+            "retained": true,
+            "reused": true,
+            "bytes": 1824
+          }
+        ],
+        "checks": {
+          "genesis": "pass",
+          "latest": "pass",
+          "anchor": "pass",
+          "height_decimals": "pass",
+          "royalty_group": "pass",
+          "summary_group": "pass",
+          "group16": "pass",
+          "missing_call": "pass",
+          "missing_code": "pass",
+          "old_header": "pass",
+          "old_height_decimals": "pass",
+          "earnings_group": "pass",
+          "old_group16": "pass",
+          "archived_event": "pass",
+          "recheck": "pass",
+          "final_tip": "pass"
+        },
+        "controls_passed": true,
+        "full_wallet_qualified": false,
+        "production_approved": false,
+        "profile": "wallet_transport",
+        "regional_capacity_qualified": false,
+        "persistent_sample_passed": true,
+        "anchor": [
+          136810855,
+          "0x13cef6387710b92fca619021cb089d31da4d7214d2900c038a2ae4ac202ee38b",
+          1797134037
+        ],
+        "initial_tip": [
+          136810866,
+          "0xafd2b86387943f5d2ad7c97ea7a9cbf542b25092e6d94faab32146e1ed0bacc2",
+          1797134039
+        ],
+        "royalty_group_sha256": "19afd55f8bb6845f0f5f69d77e5ab61244207ed278cfff1891ed67e0e72ec84f",
+        "summary_group_sha256": "e17ce25090b534418da92874ece5896064a7691b6e51a440c1a6106f6a5ffff3",
+        "earnings_group_sha256": "8d96aa8df9424914eb42c5531d3e48d6dcfd77f4c34bd5e5959964c47bf64c1d",
+        "event_block_hash": "0x42725bcf4698622bfc8ea065c2dd68a47ae112469b1946c12912ec670c6252a7",
+        "final_tip": [
+          136811212,
+          "0x0720006a5733d804e7b07f963b3466903dfe450a35344dabb2a85e05b14dc747",
+          1797134081
+        ],
+        "elapsed_s": 46.647457,
+        "final_age_s": 44.572807,
+        "reused_posts": 31
+      }
+    }
+  }
+}

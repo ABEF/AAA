@@ -30,11 +30,12 @@ bring those workloads to 31,654 and 90,616 RPC methods respectively
 (6,042 and 16,968 POSTs). Individual chain requests fell to 1,024 per
 wallet. [Paired V12 reads](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
 passed isolated latency and interruption checks under 120 seconds.
-Measure the remaining sequential work, connection startup and burst rates
-in a regional archive trial. The [Ubuntu provider comparison](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
-covered three programs on Pinax. Verify the fourth against 105 direct
-getters on the actual reviewed graph and compare regional archive
-plans against the recorded workload. Verify quotas
+The [regional checks](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks)
+ruled out NodeFlare public on quota and measured Pinax persistence.
+First [size a regional plan](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
+against both recorded workloads. Measure sequential latency, TLS setup,
+two-lane bursts and historical coverage on that plan. Verify the fourth
+program against 105 direct getters on the actual reviewed graph. Check quotas
 per method, aged confirmed blocks, distinct and shared client IPs, rolling
 history, lineage, the matching consumer and sustained load for P05 and P17–19.
 Require full 24-hour accounting within 120 seconds. Use new matching pins

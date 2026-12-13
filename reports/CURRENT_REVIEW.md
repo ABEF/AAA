@@ -1,5 +1,57 @@
 # Current project review
 
+## V12 regional archive checks
+
+**13 December 2026. No provider qualified for full V12 wallets.**
+Two temporary Ubuntu 24.04 units ran the [same 20-file source set](../evidence/v12-regional-20261213/MANIFEST.json).
+Both removed their private directories and ended inactive with no active
+process. [Receipts](../evidence/v12-regional-20261213/RUNS.json) and
+[checks, source hashes and capacity calculations](../evidence/v12-regional-20261213/INDEX.json)
+cover only these paced read-only samples. No deployed V12 state, existing
+journal, service, signer or website was used or changed.
+
+| Endpoint | Verified from Ubuntu | Decision |
+| --- | --- | --- |
+| NodeFlare public | Eight successful POSTs, 12 methods, one TLS connection. All responses reported Frankfurt. The three historical calls at block 135,824,072 took 51.219 ms together and returned the expected height and both decimal values. The observed head matched on reread. | Reject this public plan. [Its limits](https://nodeflare.app/docs/rate-limits) allow 20,000 calls/day per IP, 50 requests per 10 s and no keyless historical log query. |
+| Pinax public | All 16 controls passed through V12 WalletHTTP. All 32 POSTs used one connection, with 31 retained reuses. The 122 methods covered historical state, code, the pool event at 65,181,311, two expected refusals and three helper programs. The anchor at 136,810,855 matched on reread. | Compatible sample. Regional routing, quotas and full-view time remain unverified. The paced 46.647 s run measured control traffic only. |
+
+[NodeFlare's route label](https://nodeflare.app/terms) identifies an upstream
+route. It cannot certify physical location or every archived block.
+[Pinax documents archive depth](https://pinax.network/chain/robinhood).
+Its eight reused scalar chain checks averaged 110.059 ms. At that mean,
+1,024 such checks alone would take 112.700 s. No throughput trial was
+sent to either public endpoint.
+
+**Capacity screen.** Reuse [K2 and K1](#v12-transport-qualification) with
+the actual [ordered client](../rehearsal/v12-backend/client.py) and
+[paired transport](../frontend_api/wallet_transport.py). Each wallet has
+1,978 scalar POSTs including royalty reads. Each binding, summary and
+earnings helper group adds two serial POSTs including its chain check.
+Give every remaining batch perfect two-way overlap. Divide the four-client
+total evenly and omit the lost preflight from timing only.
+
+| Existing workload | Attempted POSTs / methods | Ideal sequential intervals per client | Equal time per interval at 120 s | NodeFlare CU for accepted methods |
+| --- | ---: | ---: | ---: | ---: |
+| K2, one wallet of 1,000 NFTs | 6,042 / 31,654 | 5,251 | 22.85 ms | 83,646 |
+| K1, four concurrent wallets of 250 NFTs | 16,969 / 90,617 | 3,451 | 34.77 ms | 226,584 |
+
+These are optimistic planning figures. Actual calls have different costs.
+Even assigning the fastest Frankfurt observation (32.205 ms) to every
+K2 interval gives 169.108 s before processing. A faster private path may
+behave differently. The K1 retry adds one attempted method of unknown
+billing. Both runs in a day would need 122,271 attempted calls before
+other traffic. Leave room for setup, existing snapshot age, peaks, CPU,
+logs and provider compute. The 120 s and 25/30 s ceilings still apply.
+
+Six new route, transport and file checks and three offline sizing checks
+passed. The 20,000-call example correctly refused both workloads.
+No unchanged workload was replayed. Next use the
+[operator procedure](../docs/OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
+on one provisioned regional archive plan. Verify the fourth helper against
+the reviewed V12 graph separately, then time real single and concurrent
+views including 66 currencies, eight cards and all 86,400 seconds.
+Keep CWR07 open until those checks and sustained operation pass.
+
 ## V12 transport qualification
 
 **13 December 2026 · P05 and P17–19 remain open.** Request-local

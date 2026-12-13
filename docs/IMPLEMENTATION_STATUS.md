@@ -97,11 +97,12 @@ delay, including a K1 interruption and 265 congestion spikes. All 175
 requests completed and accepted method counts matched J2/J1. No service
 or wallet changes have been adopted.
 
-The [read-only provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
-checks the first three helper programs, archived code, height, decimals and an
-event. Header and connection diagnostics remain separate. The
-[Ubuntu measurements](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
-leave the 120-second full wallet unqualified on real providers.
+The [provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
+now checks the first three helpers, historical state, code and an event
+through V12's direct TLS reader. The [regional checks](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks)
+confirmed a Frankfurt historical route and Pinax connection reuse in
+separate trials. The offline capacity tool rejects insufficient quotas.
+Full wallet timing on a real regional provider remains open.
 
 ## V12 operating tools
 

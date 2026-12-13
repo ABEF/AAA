@@ -1,0 +1,120 @@
+{
+  "scope": "Ubuntu regional Robinhood archive screen for fixed-artwork V12, 2026-12-13",
+  "base": "638b0d3ecd99e1182c4934215fcb51c2ca7a5414",
+  "sha256": {
+    "rehearsal/v12-provider/connection_sample.py": "3486f99de9dfbe72010a03b7c176da3cfd9488ee57027c2b78da4f96f01750ae",
+    "rehearsal/v12-provider/screen.py": "ffdacde54aa04e28fcf35c0cb83577508c7614c22b70225cdd433d99a03e5507",
+    "rehearsal/v12-provider/test_regional.py": "7384406575ae1f692e7debca323b199e403533e4795ed93406b2944953518fa4",
+    "rehearsal/v12-provider/capacity.py": "1529ee61f188e93a66c0afea8432c3e55967114e273449a8b132d35aabc5102b",
+    "rehearsal/v12-provider/test_capacity.py": "92565dbf6666068999506e658cf1233ffb928148dcb8a62153fcc07f47df6ba1",
+    "evidence/v12-regional-20261213/MANIFEST.json": "705a9359af5369c78c264170c9cdb5813ec8cf598575e52c3a5586fdfbdc060e",
+    "evidence/v12-regional-20261213/RUNS.json": "caf619da54f9a116caa5dd38362bd650cd1a7a123298e6bbc6449f6cbe4c7538",
+    "evidence/v12-transport-20261213/RUNS.json": "08fa5ff7a30f3d0291435070e654624889e0ced504e176c70197bf7e4ec97d8a"
+  },
+  "profile": "Direct HTTPS, public read-only samples, one attempt, 1500 ms minimum spacing, 5 s transport, 25 s stage, 120 s total and anchor limit, 135 s isolated unit ceiling",
+  "nodeflare": {
+    "mode": "connection_sample.py nodeflare --route",
+    "posts": 8,
+    "methods": 12,
+    "reported_route": "frankfurt",
+    "archived_group_ms": 51.219,
+    "reference_block": 135824072,
+    "estimated_public_eligibility": "refused",
+    "reasons": [
+      "eth_getLogs requires an API key",
+      "20000 methods per day per IP is below either single measured workload",
+      "50 requests per 10s per IP is below the required average even if each batch counts once"
+    ],
+    "regional_capacity_qualified": false
+  },
+  "pinax": {
+    "mode": "screen.py pinax --wallet --transport",
+    "posts": 32,
+    "methods": 122,
+    "passed_checks": 16,
+    "retained_reuses": 31,
+    "scalar_chain_reused_samples": 8,
+    "scalar_chain_reused_mean_ms": 110.058625,
+    "if_same_mean_1024_scalar_chain_seconds": 112.700032,
+    "regional_capacity_qualified": false,
+    "limits": [
+      "No assurance of a regional upstream or quota",
+      "Single lane with paced requests",
+      "Three helper controls on known contracts and precompiles, no deployed V12 graph"
+    ]
+  },
+  "model": {
+    "command": "python3 -I -B rehearsal/v12-provider/capacity.py --daily-calls 20000",
+    "expected_exit": 1,
+    "source": "V12 K2/K1 recorded Ubuntu traffic, reused without replay",
+    "individual_run_only": true,
+    "pricing": "NodeFlare rate table on 2026-12-13 for accepted methods only. Billing of the interrupted request is unknown.",
+    "assumptions": "Equal duration per POST, ideal two-lane pairing for other batch groups, zero initial snapshot age, no TLS, queue, CPU or retry time. K1 includes one interrupted chain method for capacity only. The strict 120 s limit and per-request ceilings still apply.",
+    "runs": {
+      "k2": {
+        "available_ms": 120000,
+        "accepted_methods": 31654,
+        "attempted_methods": 31654,
+        "attempted_posts": 6042,
+        "accepted_nodeflare_cu": 83646,
+        "ideal_equal_cost_intervals": 5251,
+        "equal_post_budget_us": 22852,
+        "minimum_for_one_run": {
+          "posts_s": 51,
+          "methods_s": 264,
+          "daily_calls": 31654,
+          "batch_limit": 16
+        },
+        "insufficient": [
+          "daily_calls"
+        ],
+        "unspecified": [
+          "posts_s",
+          "methods_s",
+          "batch_limit"
+        ],
+        "provider_qualified": false
+      },
+      "k1": {
+        "available_ms": 120000,
+        "accepted_methods": 90616,
+        "attempted_methods": 90617,
+        "attempted_posts": 16969,
+        "accepted_nodeflare_cu": 226584,
+        "ideal_equal_cost_intervals": 3451,
+        "equal_post_budget_us": 34772,
+        "minimum_for_one_run": {
+          "posts_s": 142,
+          "methods_s": 756,
+          "daily_calls": 90617,
+          "batch_limit": 16
+        },
+        "insufficient": [
+          "daily_calls"
+        ],
+        "unspecified": [
+          "posts_s",
+          "methods_s",
+          "batch_limit"
+        ],
+        "provider_qualified": false
+      }
+    }
+  },
+  "references": [
+    "https://docs.robinhood.com/chain/connecting/",
+    "https://nodeflare.app/docs/rate-limits",
+    "https://nodeflare.app/docs/endpoints/robinhood",
+    "https://nodeflare.app/terms",
+    "https://pinax.network/chain/robinhood"
+  ],
+  "focused_checks": {
+    "test_regional.py": 6,
+    "test_capacity.py": 3
+  },
+  "full_wallet_qualified": false,
+  "production_approved": false,
+  "adopted": false,
+  "public_transactions": 0,
+  "deployments": 0
+}

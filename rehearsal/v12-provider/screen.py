@@ -156,7 +156,8 @@ def private_endpoint(path):
         try:
             info = os.fstat(fd)
             if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid()
-                    or info.st_mode & 0o077 or info.st_nlink != 1 or not 1 <= info.st_size <= 4096):
+                    or stat.S_IMODE(info.st_mode) not in (0o400, 0o600)
+                    or info.st_nlink != 1 or not 1 <= info.st_size <= 4096):
                 raise ValueError
             raw = os.read(fd, 4097)
         finally:
@@ -253,7 +254,9 @@ def check_log(rpc):
     return row['blockHash']
 
 
-def screen(name, *, endpoint_file=None, proofs=False, wallet=False):
+def screen(name, *, endpoint_file=None, proofs=False, wallet=False, transport=False):
+    require(type(transport) is bool and (not transport or wallet and name in ('pinax','private')),
+            'transport_profile')
     private = name == 'private'
     sample = name in HEADER_ONLY
     require(not (wallet and proofs or sample and (wallet or proofs)), 'invalid_profile')
@@ -273,7 +276,15 @@ def screen(name, *, endpoint_file=None, proofs=False, wallet=False):
     elif wallet:
         result['profile'] = 'wallet_ledger'
     start = time.monotonic()
+    session = None
     read_http = client._read_http
+    if transport:
+        import threading
+        from frontend_api.wallet_http import WalletHTTP
+        session = WalletHTTP(client)
+        read_http = session.read
+        result.update(profile='wallet_transport', regional_capacity_qualified=False,
+                      persistent_sample_passed=False)
     last = None
     stage = 'initial'
     anchor = None
@@ -297,6 +308,10 @@ def screen(name, *, endpoint_file=None, proofs=False, wallet=False):
             if wait > 0:
                 time.sleep(wait)
         checkpoint()
+        if session is not None:
+            # Observation only. No injected sockets, alternate client or transport retry.
+            owner = threading.current_thread()
+            before = session._lanes.get(owner, (None, None))[1]
         last = time.monotonic()
         post = dict(stage=stage, method=method, rows=len(rows), offset_ms=round((last-start)*1000, 3))
         if wallet or sample:
@@ -309,6 +324,10 @@ def screen(name, *, endpoint_file=None, proofs=False, wallet=False):
             raise Refused('http_refusal') from None
         finally:
             post['ms'] = round((time.monotonic()-last)*1000, 3)
+        if session is not None:
+            after = session._lanes.get(owner, (None, None))[1]
+            post['retained'] = after is not None
+            post['reused'] = before is not None and after is before
         post['bytes'] = len(raw)
         if isinstance(decoded, list):
             require(len(raw) <= 1024*1024, 'group_size')
@@ -397,6 +416,9 @@ def screen(name, *, endpoint_file=None, proofs=False, wallet=False):
     except Exception as exc:
         result['stopped_at'] = stage
         result['failure'] = str(exc) if isinstance(exc, Refused) else type(exc).__name__
+    finally:
+        if session is not None:
+            session.close()
     result['elapsed_s'] = round(time.monotonic()-start, 6)
     if anchor:
         result['final_age_s'] = round(time.time()-anchor[2], 6)
@@ -404,6 +426,14 @@ def screen(name, *, endpoint_file=None, proofs=False, wallet=False):
             result.update(controls_passed=False, failure='expired')
             if sample:
                 result['sample_passed'] = False
+    if session is not None:
+        # Keep wire compatibility, observed persistence and capacity as
+        # separate claims. A partial reply can never qualify this sample.
+        reused = sum(p.get('reused', False) for p in posts)
+        result['reused_posts'] = reused
+        result['persistent_sample_passed'] = bool(
+            result['controls_passed'] and len(checks)==16 and len(posts)==32 and reused==31
+            and all(p['retained'] for p in posts[:-1]))
     return result
 
 
@@ -413,10 +443,14 @@ if __name__ == '__main__':
     parser.add_argument('--endpoint-file', type=Path, help='Private Linux HTTPS endpoint file, no URL on command line')
     parser.add_argument('--proofs', action='store_true', help='Exercise the new grouped helpers')
     parser.add_argument('--wallet', action='store_true', help='V12 ledger, summary, earnings and archive controls')
+    parser.add_argument('--transport', action='store_true',
+                        help='Use the V12 direct TLS reader for --wallet on Pinax or an approved private endpoint')
     args = parser.parse_args()
     try:
-        receipt = screen(args.provider, endpoint_file=args.endpoint_file, proofs=args.proofs, wallet=args.wallet)
+        receipt = screen(args.provider, endpoint_file=args.endpoint_file, proofs=args.proofs, wallet=args.wallet, transport=args.transport)
     except Exception:
         raise SystemExit('Provider setup refused. Check endpoint file permissions and format.') from None
     print(json.dumps(receipt, sort_keys=True))
+    if args.transport:
+        raise SystemExit(0 if receipt['persistent_sample_passed'] else 1)
     raise SystemExit(0 if receipt['controls_passed'] or receipt.get('sample_passed') else 1)

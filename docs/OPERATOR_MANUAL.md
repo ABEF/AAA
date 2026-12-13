@@ -80,12 +80,42 @@ public three-item batch cap](https://drpc.org/docs/howitworks/ratelimiting)
 is smaller than the required 16-item capability. Do not probe a service
 beyond its published or agreed limits.
 
+**Check capacity offline first.** From the repository root run the
+[calculator](../rehearsal/v12-provider/capacity.py) with the pinned
+[K2 and K1 workload receipt](../evidence/v12-transport-20261213/RUNS.json).
+The first command prints optimistic requirements. The second illustrates
+[NodeFlare's keyless daily allowance](https://nodeflare.app/docs/rate-limits)
+and should return exit 1 for both workloads.
+
+~~~bash
+python3 -I -B rehearsal/v12-provider/capacity.py
+python3 -I -B rehearsal/v12-provider/capacity.py --daily-calls 20000
+~~~
+
+Supply comparable integers only. Use `--posts-s` for HTTP requests/s,
+`--methods-s` for methods/s counting every batch item, `--batch-limit` for
+items per request and `--daily-calls` for methods left today. Subtract
+initial snapshot age with `--age-ms` and allow for other work with
+`--reserve-ms`. Both default to zero. A missing limit stays unknown.
+Exit 1 identifies an insufficient input and exit 2 rejects invalid inputs
+or changed evidence. Exit 0 means no supplied limit failed this comparison.
+No exit code grants provider approval.
+
+Each row sizes one run. Both on the same day need at least 122,271
+attempted methods including the recorded interruption. Check rolling
+limits, spikes, billing units, startup, retries and all other traffic
+separately. `equal_post_budget_us` assumes all requests take equal time and
+all eligible pairs overlap perfectly. K2 has only 22.85 ms per interval
+even at zero age and zero overhead. Require margin for the strict 120 s
+deadline. See the [regional results](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks).
+
 1. Use a fresh isolated Ubuntu process, Python 3.11+ with RIPEMD-160
-   and the [reviewed source manifest](../evidence/v12-rpc-benchmark-20261213/MANIFEST.json).
-   Verify each SHA-256, including all three helper artifacts. The stock
-   screen uses 18 files, the connection experiment 19. No fixture, signer,
-   production data or wallet details are needed. From the repository root
-   choose **one** compatible endpoint. Use new output files for every run.
+   and the [regional source manifest](../evidence/v12-regional-20261213/MANIFEST.json).
+   Verify all 20 file hashes, including the three helper artifacts and
+   `wallet_http.py`. The earlier [18/19-file profiles](../evidence/v12-rpc-benchmark-20261213/MANIFEST.json)
+   retain their own source pins. No fixture, signer, production data or
+   wallet details are needed. Choose **one** compatible endpoint. Use new
+   output files for every run.
 
    For a provisioned archive service, put its verified URL in a separate
    process-owned regular file, mode 0600 or 0400. Use one HTTPS URL on
@@ -96,28 +126,32 @@ beyond its published or agreed limits.
    ~~~bash
    umask 077
    set -C
-   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py private --endpoint-file /private/robinhood.rpc --wallet > NEW-private.json
+   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py private --endpoint-file /private/robinhood.rpc --wallet --transport > NEW-private.json
    ~~~
 
-   For a permitted limited public check use `pinax` or `robinhood`
-   with `--wallet` and no credential file. The older `--proofs` covers
-   only two helper types. Never combine these flags.
+   Keep region and contract evidence for the **same endpoint and plan**.
+   A provider route or its advertised region cannot certify the location
+   of every upstream. Confirm allowed logs, archive depth, compute limits,
+   quotas and two simultaneous groups per worker before further testing.
 
-   ~~~bash
-   umask 077
-   set -C
-   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py pinax --wallet > NEW-pinax.json
-   ~~~
+2. Require exit 0, `profile=wallet_transport`, `controls_passed=true`,
+   16 successful checks, `persistent_sample_passed=true` and 31 retained
+   reuses over 32 POSTs. This intentionally requires the connection to
+   remain open after each reply, including the last. A clean final close
+   can fail this strict sample. Investigate it separately from wrong data.
+   Regional capacity, full wallet and production approval flags stay false.
+   Inspect chain 4663, genesis, tip, confirmed anchor, two unknown-hash
+   refusals, current and archived 16-address code groups, block heights
+   and token decimals, and the historical pool event at block 65,181,311.
+   Require all three royalty modes, five summary and six earnings calls,
+   unchanged anchor and non-regressing final head. The sampled historical
+   state at 135,824,072 and one log cannot establish complete archive coverage.
 
-2. For `wallet_ledger` require exit 0, `controls_passed` true and
-   all 16 checks passing. Both `full_wallet_qualified` and
-   `production_approved` must remain false. Inspect chain 4663, genesis,
-   tip, confirmed anchor, two unknown-hash refusals, current and archived
-   16-address code groups, block heights and token decimals, and the
-   historical pool event at block 65,181,311. Require all three royalty
-   modes, five summary and six earnings calls, unchanged anchor and
-   non-regressing final head. The sampled historical state at 135,824,072
-   and the single log cannot establish complete archive coverage.
+   For an authorized public comparison only, use `pinax --wallet --transport`
+   without a credential file. The older `--wallet` alone selects
+   `wallet_ledger` without the reuse check. It also supports `robinhood`.
+   The older `--proofs` covers only two helper types and cannot be combined
+   with `--wallet` or `--transport`.
 
    The ceiling is 32 POSTs spaced at least 1.5 s apart, 5 s transport
    attempts without retries, 25 s per stage, 120 s total and 120 s maximum
@@ -138,16 +172,26 @@ beyond its published or agreed limits.
    timeout 135s python3 -I -B rehearsal/v12-provider/connection_sample.py publicnode > NEW-session.json
    ~~~
 
-   These two modes can set only `sample_passed`. Compare individual
-   chain ID times with the separate handshake. Neither mode approves
-   archive reads or changes the application transport.
+   For a separate, permitted NodeFlare check, replace the header
+   sample with the following command. It adds no requests to the eight
+   POST ceiling. It uses 12 methods, including a historical three-call
+   group in place of a header read. It sends no logs or wallet workload.
+
+   ~~~bash
+   timeout 135s python3 -I -B rehearsal/v12-provider/connection_sample.py nodeflare --route > NEW-route.json
+   ~~~
+
+   Require `sample_passed=true` and inspect `historical_route` and each
+   post. Unknown, cache, fallback or mixed [regional labels](https://nodeflare.app/terms)
+   cannot establish a single regional route. This sample uses a reread
+   of the tip. It never grants confirmed-wallet, capacity or archive approval.
 3. On timeout, missing output, HTTP refusal, unsupported group, wrong
    response or stale block, stop and retain the evidence. Resolve access,
    provider capability or clock drift before a new run with a fresh file.
    Do not rotate around a quota, retry at latest or treat a failed read as zero.
    Stop only the temporary process. No service restart or rollback is needed.
-4. Check [current measured traffic](../reports/CURRENT_REVIEW.md#v12-binding-reads)
-   before a full run. Budget at least 264 methods/s and 51 POSTs/s for
+4. Compare the [actual plan](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks)
+   with the offline results. Budget at least 264 methods/s and 51 POSTs/s for
    one maximum wallet, or 756 methods/s and 142 POSTs/s for four distinct
    250-NFT wallets, rounded up from a zero-age start. Allow for bursts,
    billing, batch limits, logs, 24M per helper, royalty initcode up to

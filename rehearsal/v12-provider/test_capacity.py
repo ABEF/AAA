@@ -1,0 +1,54 @@
+"""Focused checks of the offline quota comparison. No network or wallet suite."""
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import capacity
+
+
+class Sizing(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.raw = capacity.WORKLOAD.read_bytes()
+        cls.runs = capacity.workloads(cls.raw)
+
+    def test_counts_include_the_lost_preflight_only_once(self):
+        for name, calls, posts, cu, slots, minimum in (
+                ('k2', 31654, 6042, 83646, 5251, (51, 264)),
+                ('k1', 90616, 16969, 226584, 3451, (142, 756))):
+            report = capacity.size(self.runs[name])
+            self.assertEqual(report['accepted_methods'], calls)
+            self.assertEqual(report['attempted_methods'], calls + int(name == 'k1'))
+            self.assertEqual(report['attempted_posts'], posts)
+            self.assertEqual(report['accepted_nodeflare_cu'], cu)
+            self.assertEqual(report['ideal_equal_cost_intervals'], slots)
+            self.assertEqual(report['minimum_for_one_run'], dict(
+                posts_s=minimum[0], methods_s=minimum[1], daily_calls=report['attempted_methods'], batch_limit=16))
+            self.assertFalse(report['provider_qualified'])
+            self.assertEqual(len(report['unspecified']), 4)
+
+    def test_quota_age_and_rounding(self):
+        row = self.runs['k2']
+        limits = dict(posts_s=51, methods_s=264, daily_calls=31654, batch_limit=16)
+        ok = capacity.size(row, **limits)
+        self.assertFalse(ok['provider_qualified'])
+        self.assertEqual(ok['insufficient'], [])
+        reduced = capacity.size(row, age_ms=2000, reserve_ms=1000, **limits)
+        self.assertEqual(reduced['insufficient'], ['posts_s', 'methods_s'])
+        self.assertLess(reduced['equal_post_budget_us'], ok['equal_post_budget_us'])
+        for name in self.runs:
+            constrained = capacity.size(self.runs[name], daily_calls=20000, batch_limit=15)
+            self.assertEqual(constrained['insufficient'], ['daily_calls', 'batch_limit'])
+
+    def test_reject_modified_workload_and_invalid_budget(self):
+        with self.assertRaises(ValueError):
+            capacity.workloads(self.raw+b' ')
+        for args in (dict(age_ms=119999, reserve_ms=1), dict(age_ms=-1), dict(reserve_ms=-1),
+                     dict(posts_s=True), dict(batch_limit=-1), dict(methods_s=0.5)):
+            with self.assertRaises(ValueError):
+                capacity.size(self.runs['k1'], **args)
+
+
+if __name__ == '__main__':
+    unittest.main()
