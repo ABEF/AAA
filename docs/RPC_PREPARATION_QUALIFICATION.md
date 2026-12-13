@@ -1,7 +1,7 @@
 # Qualify RPC capabilities before deploying PoPL
 
 For wallet reads use the separate [V12 provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
-Start with the offline `capacity.py` check against both recorded workloads.
+Start with the offline `capacity.py` check against both [current workloads](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction).
 For a provisioned regional endpoint use `--wallet --transport` to check
 direct TLS reuse, summary, earnings and royalty programs, historical token
 state, code and a log. The older `--proofs` covers only summary and earnings.
@@ -15,6 +15,9 @@ Tracing, live fees and keeper readiness require their own checks.
 For [request-scoped connections](FRONTEND_API.md#connection-reuse-and-paired-v12-reads),
 confirm direct verified TLS, HTTP/1.1 persistence, supported framing,
 two simultaneous groups per worker and peak bursts across workers.
+Verify fresh header pairs, mixed-width LP getters and six helper calls
+per POST with the real provider. Fewer HTTP exchanges do not reduce
+billing based on individual RPC methods.
 Allow for retries and connection churn across requests. A quota refusal
 stops the view. Do not retry around it. Artificial delay on loopback
 does not measure remote compute cost, TLS setup time or provider queues.

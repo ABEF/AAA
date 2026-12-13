@@ -1,0 +1,151 @@
+{
+  "checks": {
+    "rehearsal/v12-provider/test_capacity.py": [
+      "test_grouped_plan_and_baseline_have_separate_source_pins"
+    ],
+    "tests_python.test_v12_account_windows": 4,
+    "tests_python.test_wallet_header_pair": 7,
+    "tests_python.test_wallet_physical_groups": 5
+  },
+  "cleanup": {
+    "active_state": "inactive",
+    "load_state": "not-found",
+    "main_pid": 0,
+    "temporary_units_collected": true
+  },
+  "comparisons": {
+    "w1": {
+      "accepted_methods": 90616,
+      "baseline": "k1",
+      "matching_clients": 4,
+      "posts": 14257,
+      "previous_posts": 16969,
+      "saved": {
+        "admission": 272,
+        "headers": 560,
+        "helper_packing": 432,
+        "physical_legs": 792,
+        "replayed_trees_and_claims": 656
+      },
+      "snapshot_age_s": 94.002,
+      "time_left_s": 25.998
+    },
+    "w2": {
+      "accepted_methods": 31654,
+      "baseline": "k2",
+      "matching_clients": 1,
+      "posts": 5076,
+      "previous_posts": 6042,
+      "saved": {
+        "admission": 68,
+        "headers": 140,
+        "helper_packing": 396,
+        "physical_legs": 198,
+        "replayed_trees_and_claims": 164
+      },
+      "snapshot_age_s": 85.465,
+      "time_left_s": 34.535
+    }
+  },
+  "date": "2026-12-13",
+  "full_provider_qualified": false,
+  "notes": [
+    "Two fresh synthetic wallet workloads, W2 single and W1 distinct on private Ubuntu. No public traffic, signing, deployment or operating adoption.",
+    "Baseline K2 and K1 are unchanged historical runs. Only one run of each new workload. Same delay rules, fewer opportunities for congestion spikes.",
+    "All accepted method counts match. One extra preflight attempt for both K1 and W1. Fees and provider limits measured by methods do not necessarily decline.",
+    "Separate proof scopes for each checkpoint. Configuration and response digests are per lab, not compared as cross-run constants.",
+    "A failover test initially used an incorrect mock signature. Only that new test was corrected and repeated.",
+    "PROVIDER.json pins a separate compatible screening package for future use. The prior online samples did not run these source bytes."
+  ],
+  "previous_wallet_fields_compared": [
+    "client",
+    "count",
+    "inventory_sha256",
+    "summary",
+    "descriptors",
+    "pages",
+    "history_seconds",
+    "block_number",
+    "block_hash",
+    "final_head",
+    "cards",
+    "raw_getters",
+    "successes",
+    "ok",
+    "stage"
+  ],
+  "production_approved": false,
+  "profile": "V12 grouped account windows, fresh anchor pairs and typed LP proofs",
+  "release": {
+    "base": "4b942966625aa5a3d3dde122458afd218b81624f",
+    "final_archive": "f31ae84709d65047f28b4ba8a5729ea2cdb9e0ab3cf5f1e034ed96024e806b06",
+    "fixture_files": 90,
+    "normalized_sources_sha256": "303350a54434a395ec4ad3e321143f275cf7f93d30c1911c1c5fb3a62f9b0718",
+    "runtime_files": 83
+  },
+  "restrictions": {
+    "api_memory_bytes": 536870912,
+    "group_max": 16,
+    "history_s": 86400,
+    "logical_calls": 1024,
+    "read_workers": 4,
+    "request_deadline_s": 25,
+    "request_posts": 2048,
+    "snapshot_s": 120,
+    "sockets_per_request": 2,
+    "unit_properties": [
+      "DynamicUser=yes",
+      "PrivateNetwork=yes",
+      "PrivateTmp=yes",
+      "ProtectSystem=strict",
+      "ProtectHome=yes",
+      "NoNewPrivileges=yes",
+      "RestrictSUIDSGID=yes",
+      "PrivateDevices=yes",
+      "CapabilityBoundingSet=",
+      "MemoryMax=1024M",
+      "MemorySwapMax=0",
+      "TasksMax=64",
+      "Nice=5",
+      "Delegate=memory",
+      "RuntimeMaxSec=540",
+      "TimeoutStopSec=10",
+      "RestrictAddressFamilies=AF_UNIX AF_INET",
+      "ProtectKernelModules=yes",
+      "ProtectKernelTunables=yes",
+      "ProtectKernelLogs=yes",
+      "ProtectClock=yes",
+      "LockPersonality=yes",
+      "LimitCORE=0",
+      "UMask=0077",
+      "CPUQuota=180%"
+    ],
+    "worker_envelope_s": 30
+  },
+  "schema": 1,
+  "sha256": {
+    "evidence/v12-transport-20261213/RUNS.json": "08fa5ff7a30f3d0291435070e654624889e0ced504e176c70197bf7e4ec97d8a",
+    "evidence/v12-windows-20261213/INVENTORY.json": "7f757812842e56fc3bf8e122dd1e5c89f6e7bb0167ec5ee4fe1120fd18dc3074",
+    "evidence/v12-windows-20261213/MANIFEST.json": "acf7bbc997bc0481a72aaae4ef22731439fcfa1e31a880512f86597688e10421",
+    "evidence/v12-windows-20261213/PROVIDER.json": "282a81a0e81137cb7dc54eead7154684b9bcb93623157637b3ebfcc6313999ce",
+    "evidence/v12-windows-20261213/RUNS.json": "dfa41fa9da3e727ece4e55f11f4083a445222fa0c2c7d80fd9ad2b96e749ee92",
+    "frontend_api/canonical_cache.py": "615b1fe4d2cc2897e77763a57bcbfa18924e6842a11c34cbcb6cd3d586f7b789",
+    "frontend_api/portfolio.py": "fd629f27a57074d8f8a94e836d2beecb0212c27b87c62a9f7249f55b164bc318",
+    "frontend_api/read_batch.py": "f802294e5f310f1f0066c9b042cd441c47e5cbc9e474bc9af03dba6c4b05a1a4",
+    "frontend_api/service.py": "0eb4ebc3a665d229a7400bc86245054907a0a0cbdb67625a343e1f1552606b74",
+    "frontend_api/wallet_aggregate.py": "b9d35e2cfe689a0b8f45970682b79eafad8d9d72e6addc98e3ff11f22d2b9326",
+    "frontend_api/wallet_rpc_batch.py": "a3577f595d0a1b4dfa523115d53589784fb3e8822f2b2348d7d667dc5404d35a",
+    "frontend_api/wallet_transport.py": "fdbd85e8b1309b79c682f82105cd767b11e8c8a5ace98370a3149c97f11ce540",
+    "rehearsal/v12-backend/bootstrap.py": "6ef3f6fcdef21e914593371979378d80f83e28058057fcadb0764c7072e50112",
+    "rehearsal/v12-backend/client.py": "64258913e25f4037e5649436bc933b847e2e442fb6d916fad910cebe80fb6f61",
+    "rehearsal/v12-backend/history.py": "96007f71e6a8e00e59607247c68ad1619bfedb598cf6207a7bf649f0a5bd3c9c",
+    "rehearsal/v12-backend/pack.py": "3f3cfe133fb147289674f73d07f3f1e26bb94bbd088d12d51709a8d9e4c64e62",
+    "rehearsal/v12-backend/rpc.py": "94b05f5ad27f11dd3f3068451f764c1de109c53f28cbc4b224a8cb13ce090b13",
+    "rehearsal/v12-backend/run.py": "c14425f634edaba446dea7d0fe00267814af72d33ac4ae91f1bc73dd7f2d4bb2",
+    "rehearsal/v12-provider/capacity.py": "402adde36f808530e2b311b9d899017c7de96daf32d2dc25941053c803b552b7",
+    "rehearsal/v12-provider/test_capacity.py": "1786af2112373dbe6810ff72d65c5b20f23afe0a3306e9b73d6fb63fd65ff02a",
+    "tests_python/test_v12_account_windows.py": "d73ce2728798db31fac3f73646d6d097ac0c3acb78f7c206d302059a14d59b3a",
+    "tests_python/test_wallet_header_pair.py": "adb334a3639e6dbf7aa918438251104c0e12fb3bdf949e3545dee373965db9e1",
+    "tests_python/test_wallet_physical_groups.py": "0871d3909bcbb483edcd6d9aea0a05484f04d6f9c63a3618eaba86d72162a7ca"
+  }
+}

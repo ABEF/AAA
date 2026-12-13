@@ -22,10 +22,10 @@ Use the [V12 capsule](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
 the Git checkout with its reviewed ancestor available. Run from the repository root.
 
 ~~~bash
-python scripts/check-fixed-artwork-workload.py --source-capsule /review/NEW-fixed-artwork-source --check evidence/v12-transport-20261213/INVENTORY.json
+python scripts/check-fixed-artwork-workload.py --source-capsule /review/NEW-fixed-artwork-source --check evidence/v12-windows-20261213/INVENTORY.json
 ~~~
 
-The [V12 inventory](../evidence/v12-transport-20261213/INVENTORY.json)
+The [V12 inventory](../evidence/v12-windows-20261213/INVENTORY.json)
 uses the pinned family map and original V10 catalogue from its exact Git parent.
 The fixed order library belongs to the mint family. Its new obligations include
 order and root verification, receiver rollback, confirmed assignment, proof and
@@ -39,7 +39,7 @@ A matching inventory gives no runtime, static-analysis or deployment approval.
 The V12 baseline covers 62 project sources, 49 concrete objects and 40 callable
 contracts with 948 functions, 40 constructors and 13 receive hooks. It records
 1,047 implemented Solidity definitions, 29 modifiers and 211 Python files
-with 2,387 named definitions. These counts overlap. Use them to reconcile
+with 2,396 named definitions. These counts overlap. Use them to reconcile
 the [audit scope](WHOLE_PROJECT_AUDIT_PROMPT.md).
 
 Check the [call sheet](V12_CALLS.md) with

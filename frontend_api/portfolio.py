@@ -190,7 +190,9 @@ def complete_engine(p):
 def read_all(p,wallet_address,block_number):
     """One explicitly selected complete inventory, never nested page requests."""
     from frontend_api.canonical_cache import completed_account_group,scope
-    from frontend_api.summary_batch import MAX_IDS,prefetch_accounts
+    from frontend_api.read_batch import account_groups
+    from frontend_api.summary_batch import prefetch_accounts
+    from frontend_api.canonical_cache import prefetch
     engine=complete_engine(p)
     if engine is None:
         raise HistoryError('Complete wallet summary requires its explicit profile and reviewed checkpoint')
@@ -224,10 +226,12 @@ def read_all(p,wallet_address,block_number):
         if count!=len(ids) or count>1000:
             raise HistoryError('Wallet inventory differs from canonical balance')
         state=_new_totals(lp,royalties)
-        for offset in range(0,count,MAX_IDS):
-            selected=ids[offset:offset+MAX_IDS]
+        for selected, entries in account_groups(p, block, ids):
             with completed_account_group(p):
-                prefetch_accounts(p,block,selected)
+                if entries is None:
+                    prefetch_accounts(p,block,selected)
+                else:
+                    prefetch(p,block,entries)
                 _accumulate(p,wallet,selected,block,life,state,history=history)
         engine.finish_checkpoint()
         p._finish(header)

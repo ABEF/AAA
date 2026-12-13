@@ -21,19 +21,27 @@ class _Session:
         self.parallel = len(client.urls) == 1
         self.pool = None
 
-    def _run(self, client, gate, rows, proof, health):
+    def _run(self, client, gate, rows, proof, health, lengths):
         # The second thread gets the same budget and no canonical cache.
         try:
             with request_scope(self.budget):
                 if proof:
-                    return _send(client, rows, gate=gate)
+                    return _send(client, rows, gate=gate, lengths=lengths)
                 return read(client, rows, token_health=health, gate=gate)
         except BaseException:
             gate.abort()
             raise
 
-    def pair(self, left, right, proof, health):
-        if (not self.parallel or len(left) != MAX_ROWS or not 1 <= len(right) <= MAX_ROWS or
+    def pair(self, left, right, proof, health, *, helper_sizes=None):
+        sizes = (None, None)
+        width = MAX_ROWS
+        if helper_sizes is not None:
+            if (not proof or health or len(helper_sizes) != 12 or len(right) != 6
+                    or any(method != 'eth_call' or 'to' in params[0] for method, params in left + right)):
+                raise ValueError('Expected two six-call static helper groups')
+            width = 6
+            sizes = helper_sizes[:6], helper_sizes[6:]
+        if (not self.parallel or len(left) != width or not 1 <= len(right) <= width or
                 any(params[1] != left[0][1][1] for _, params in left + right)):
             raise ValueError('Expected independent groups at one canonical block')
         if self.pool is None:
@@ -47,9 +55,9 @@ class _Session:
             self.peer = peer
             self.pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix='v12-read')
         gate = threading.Barrier(2)
-        future = self.pool.submit(self._run, self.peer, gate, right, proof, health)
+        future = self.pool.submit(self._run, self.peer, gate, right, proof, health, sizes[1])
         try:
-            first = self._run(self.client, gate, left, proof, health)
+            first = self._run(self.client, gate, left, proof, health, sizes[0])
         except BaseException as exc:
             # Always join the sibling before leaving. Expired budgets take
             # precedence over a barrier cancellation from the other lane.

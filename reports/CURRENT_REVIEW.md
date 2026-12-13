@@ -1,5 +1,72 @@
 # Current project review
 
+## V12 wallet request reduction
+
+**13 December 2026.** The opt-in reader reduced HTTP POSTs by about 16%
+in both isolated Ubuntu workloads. Every accepted RPC method count matched
+[the prior K2/K1 run](#v12-transport-qualification). No accounting, contract,
+helper bytecode, admission, signing, gas or time limit changed.
+
+| Ubuntu run | POSTs before and after | Accepted methods | Elapsed | Final snapshot age | Remaining |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| W2, one wallet of 1,000 NFTs | 6,042 to 5,076 | 31,654 | 85.051 s | 85.465 s | 34.535 s |
+| W1, four 250-NFT wallets together | 16,969 to 14,257 | 90,616 | 93.890 s | 94.002 s | 25.998 s |
+
+**Where the 966 requests went in W2.** Packing six existing helpers per
+full POST saved 396. Grouping fresh header pairs saved 140. Reading the
+two fixed LP assets at admission saved 68. Grouping the main and
+residual proofs saved 198. Reward tree and exact component reconciliation
+saved 164. Each wallet sends 694 individual chain checks instead of 1,024.
+The other checks moved into groups. Every row still has a preflight.
+[Receipts](../evidence/v12-windows-20261213/RUNS.json) and
+[comparison and hashes](../evidence/v12-windows-20261213/INDEX.json)
+include both workload breakdowns.
+
+**Proof order.** Two groups of six fixed helper calls can overlap on a
+single endpoint. Each call still covers at most three NFTs with its own
+24M gas bound. Both preflights precede data. Both replies must validate
+before the first selection enters the request cache. Small selections
+are released after use. Preserve failed getters, exact widths, ordered
+IDs, canonical block and all final checks. See the [API rules](../docs/FRONTEND_API.md#connection-reuse-and-paired-v12-reads).
+The opening and closing header pairs are fresh. Any missing, changed,
+misnumbered or oversized reply stops the view. Neither pair can supply
+a financial read at another hash.
+
+**What matched.** Each fresh lab built a catalogue with 93 runtime pins
+and a new checkpoint at block 21. Across 175 successful GETs all five
+inventories, LP totals, claimable ETH, raw comparisons, block proofs and
+history dimensions matched their prior cases. Each client covered 66
+currencies, 17 earnings pages, 86,400 seconds, eight cards and 602
+independent getter checks. Each scenario totals 2,500,000 synthetic USD
+in LP and 96,000 wei claimable. The lab has no live price service.
+
+W2 added 5 ms per POST. W1 added 2 ms with 222 spikes to 12 ms and one
+interrupted preflight, counted in 90,617 attempted methods. The retry
+kept all data checks. Slowest requests took 3.877 s and 4.136 s.
+API memory peaked at 138,752,000 and 376,995,840 bytes under the
+536,870,912-byte cap. All memory events stayed zero. Both private units
+exited and were removed. Fewer POSTs also mean fewer injected spikes.
+One run per workload cannot predict sustained latency.
+
+**Verification scope.** Four new account-window tests, seven header tests,
+five LP and replay tests and one capacity test passed. One failover test
+initially used an incorrect mock signature. Only the corrected case was
+repeated. The [83 runtime and 90 fixture files](../evidence/v12-windows-20261213/MANIFEST.json)
+and [inventory](../evidence/v12-windows-20261213/INVENTORY.json) have new
+pins. Rebuild and review checkpoint2 before adoption.
+
+**Still open.** The [operator's calculator](../docs/OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
+now estimates 3,338 and 2,546 optimistic sequential intervals per client.
+It counts header pairs, binding calls and unmatched helper tails separately,
+then assumes perfect overlap for all other eligible work. Even the earlier
+32.205 ms Frankfurt minimum extended across W2 gives 107.5 s before
+processing. The public plan's daily method quota still fails. Use the
+[current compatibility manifest](../evidence/v12-windows-20261213/PROVIDER.json)
+for a future approved provider check. The earlier regional samples remain
+tied to their own sources. Actual V12 runtimes, billing, provider pressure,
+shared IPs, browser, reorgs, lineage and sustained operation remain open.
+No live endpoint, deployment, website, keeper or journal changes.
+
 ## V12 regional archive checks
 
 **13 December 2026. No provider qualified for full V12 wallets.**

@@ -263,6 +263,12 @@ def _requests(payload):
         if requests[0]['method'] == 'eth_chainId':
             if any(row['method'] != 'eth_chainId' or row['params'] for row in requests):
                 raise ValueError('Invalid fixture chain checks')
+        elif requests[0]['method'] == 'eth_getBlockByNumber':
+            if len(requests) != 2 or any(
+                    r['method'] != 'eth_getBlockByNumber' or len(r['params']) != 2 or
+                    r['params'][1] is not False or r['params'][0] not in ('0xa','0x63')
+                    for r in requests):
+                raise ValueError('Unexpected live anchor pair')
         elif (requests[0]['method'] == 'eth_call' and type(requests[0]['params'][0]) is dict
               and 'to' not in requests[0]['params'][0]):
             # _Batches.constructor independently decodes the reviewed creation and arguments.
@@ -365,6 +371,8 @@ class _ReadOnly(BaseHTTPRequestHandler):
                 if program.startswith(binding) != (len(requests) == 1):
                     raise ValueError('Wrong binding group')
             lab.helper_groups[len(requests)] += 1
+        if batch and requests[0]['method'] == 'eth_getBlockByNumber':
+            lab.anchor_pairs[tuple(r['params'][0] for r in requests)] += 1
         answers = []
         # Deliberately reverse replies. The client must join by RPC ID.
         for request in reversed(requests):
@@ -393,6 +401,7 @@ class _Lab:
         self.rpc = _Pinned(self.history, self.inner, self.c)
         self.calls = Counter()
         self.helper_groups = Counter()
+        self.anchor_pairs = Counter()
         self.posts = self.batches = self.single_chain = 0
         self.lock = threading.Lock()
         self.distinct = distinct

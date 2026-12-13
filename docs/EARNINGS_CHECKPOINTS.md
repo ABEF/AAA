@@ -38,6 +38,11 @@ parsed identity. Choose all seven [wallet flags](FRONTEND_API.md#grouped-v12-wal
 the catalogue and checkpoint. The new reader requires fresh review even
 if the option stays off. Verify earlier files with their original releases.
 Do not copy or relabel old checkpoints.
+The [grouped V12 account proofs](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+change seven of those 41 sources. Rebuild and review both the catalogue
+and checkpoint2 on the exact new release. Preserve the previous reader
+and its separate checkpoint for rollback. Neither the old schema number
+nor matching balances prove source compatibility.
 Only private validated immutable keys and identical integer cohorts share
 storage during spawn. Each thaw produces independent accounts and sets.
 No live result survives a request.

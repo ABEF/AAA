@@ -7,13 +7,15 @@ from pathlib import Path
 
 WORKLOAD = Path(__file__).resolve().parents[2] / 'evidence/v12-transport-20261213/RUNS.json'
 DIGEST = '08fa5ff7a30f3d0291435070e654624889e0ced504e176c70197bf7e4ec97d8a'
+WINDOWS = WORKLOAD.parents[1] / 'v12-windows-20261213/RUNS.json'
+WINDOWS_DIGEST = 'dfa41fa9da3e727ece4e55f11f4083a445222fa0c2c7d80fd9ad2b96e749ee92'
 # NodeFlare's 2026-12-13 rate table, only for the methods in these two journeys.
 # This is a comparable planning cost, never an invoice or another provider's rate.
 CU = {'eth_blockNumber': 1, 'eth_chainId': 1, 'eth_getBlockByNumber': 2, 'eth_getCode': 2, 'eth_call': 5}
 
 
-def workloads(raw):
-    if sha256(raw).hexdigest() != DIGEST:
+def workloads(raw, *, windows=False):
+    if sha256(raw).hexdigest() != (WINDOWS_DIGEST if windows else DIGEST):
         raise ValueError('Reconcile the workload and source before using another receipt')
     return {k: v['observations'][4] for k, v in json.loads(raw).items()}
 
@@ -33,11 +35,22 @@ def size(row, *, age_ms=0, reserve_ms=0, posts_s=None, methods_s=None, daily_cal
     attempts = sum(calls.values()) + dropped
     posts = row['posts']
     clients = len(row['result']['clients'])
-    # Each client reads 35 URLs in order. Only generic batched groups may
-    # overlap. Constructor groups of 1, 4 and 5 calls run serially with their
-    # own preflights. Scalar royalty calls already appear in the scalar count.
+    # All scalar calls stay serial. Count both POSTs of each serial
+    # group. The binding check remains separate for each of the 35 GETs.
     scalar = posts - row['batch_posts']
-    fixed = 2 * sum(row['helper_groups'].values())
+    groups = row['helper_groups']
+    fixed = 2 * sum(groups.values())
+    if 'anchor_pairs' in row:
+        # Only the six-call account groups can overlap. K2's odd last
+        # six-call group on each of 18 pages is followed by a four-call
+        # serial tail. In K1 all six-call groups are paired. Each GET has
+        # a separate opening and closing header pair outside these lanes.
+        pages = clients * 18
+        pairs, tail = divmod(groups['6'] // pages, 2)
+        if (groups['6'] % pages or (pairs,tail) != ((27,1) if clients == 1 else (7,0))
+                or sum(row['anchor_pairs'].values()) != 70 * clients):
+            raise ValueError('Unexpected paired request plan')
+        fixed += 2 * (70 * clients - 2 * pairs * pages)
     other = row['batch_posts'] - dropped - fixed
     if (row['stage'] != 'journeys' or row['result']['ok'] is not True or
             clients not in (1, 4) or set(calls) != set(CU) or other < 0):
@@ -63,10 +76,12 @@ def main():
     parser.add_argument('--reserve-ms', type=int, default=0, help='Reserve for processing and other delays')
     for key in ('posts-s', 'methods-s', 'daily-calls', 'batch-limit'):
         parser.add_argument('--'+key, type=int, help='Optional comparable capacity for this workload')
+    parser.add_argument('--previous', action='store_true', help='Size the archived K2/K1 comparison instead')
     args = parser.parse_args()
+    previous = vars(args).pop('previous')
     try:
-        with WORKLOAD.open('rb') as fixture:
-            runs = workloads(fixture.read(65537))
+        with (WORKLOAD if previous else WINDOWS).open('rb') as fixture:
+            runs = workloads(fixture.read(65537), windows=not previous)
         report = {name: size(row, **vars(args)) for name, row in runs.items()}
     except (OSError, ValueError) as error:
         parser.error(str(error))

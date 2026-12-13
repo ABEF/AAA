@@ -182,6 +182,12 @@ def _prefetch_grouped(p, block, kind, modules, missing, encode, parse, *currenci
     except RpcError:
         # A failed outer call or wire check cannot be an isolated token outage.
         _fail('Cannot authenticate grouped wallet helper replies')
+    entries = _validate_group(p, rows, modules, missing, encode, parse, *currencies)
+    prefetch(p, block, entries)
+    return len(rows)
+
+
+def _validate_group(p, rows, modules, missing, encode, parse, *currencies):
     expected = tuple(missing[i:i+ACCOUNTS_PER_BATCH] for i in range(0, len(missing), ACCOUNTS_PER_BATCH))
     if type(rows) is not tuple or len(rows) != len(expected):
         _fail('Grouped wallet helper count differs')
@@ -194,8 +200,64 @@ def _prefetch_grouped(p, block, kind, modules, missing, encode, parse, *currenci
         entries.extend(parse(row[0], modules, group, *currencies, row[1], p.chain))
     # At most 16*15 earnings rows or 15*10 summary rows. Each inner
     # status-zero remains a failed getter, never a request to try again.
-    prefetch(p, block, entries)
-    return len(rows)
+    return entries
+
+
+def account_groups(p, block, ids, *, earnings=None):
+    """Stream ordered account proofs. The caller releases each group after its checks.
+
+    An admitted V12 transport can carry two independent nine-ID selections
+    in the existing six-call frame. All other paths retain 15-ID chunks.
+    """
+    from frontend_api import summary_batch
+    from frontend_api.wallet_rpc_batch import read_windows
+    client = None
+    if (grouped(p) and getattr(p, 'wallet_transport_batch', 0) == 1
+            and p.wallet_proof_batch == 1 and p.lineage is None and len(ids) > 15):
+        transport = batch_rpc(p).inner
+        session = getattr(transport, '_wallet_session', None)
+        if session is not None and session.parallel:
+            client = transport
+    offset = 0
+    if client is not None:
+        if (type(ids) not in (tuple, list) or len(ids) > 1000 or
+                any(type(i) is not int or not 0 < i < 2**256 for i in ids) or
+                any(a >= b for a, b in zip(ids, ids[1:]))):
+            raise ValueError('Invalid account proof inventory')
+        ids = tuple(ids)
+        modules = tuple(address(p.contracts[r].address) for r in ('nft','vault','royalties','rewards'))
+        if earnings is None:
+            kind, currencies = 'summary', ()
+            cached_account, encode, parse = summary_batch._account_cached, summary_batch._arguments, summary_batch._parse
+        else:
+            kind, currencies = 'earnings', tuple(tuple(group) for group in earnings)
+            if any(a not in p.assets for group in currencies for a in group):
+                raise ValueError('Account proof assets differ from admission')
+            cached_account, encode, parse = _account_cached, _arguments, _parse
+        while len(ids) - offset > 15:
+            checkpoint()
+            # Do not fracture a three-ID constructor at a new boundary.
+            # Leave any final 1-15 IDs to the existing tail path.
+            span = 36 if len(ids) - offset >= 34 else 18
+            selected = ids[offset:offset+span]
+            windows = tuple(selected[i:i+9] for i in range(0, len(selected), 9))
+            if any(cached_account(p, block, modules, i, *currencies) for i in selected):
+                # Before any I/O for this selection, use normal missing-only planning.
+                break
+            try:
+                replies = read_windows(client, block, kind, modules, windows, *currencies)
+            except WorkLimit:
+                raise
+            except RpcError:
+                _fail('Cannot authenticate grouped wallet helper replies')
+            # Reject a corrupt last reply before publishing even the first group.
+            validated = [(chunk, _validate_group(p, rows, modules, chunk, encode, parse, *currencies))
+                         for chunk, rows in zip(windows, replies, strict=True)]
+            yield from validated
+            del validated, replies
+            offset += len(selected)
+    for start in range(offset, len(ids), 15):
+        yield ids[start:start+15], None
 
 
 def prefetch_accounts(p, block, ids, lp_assets, royalty_assets):

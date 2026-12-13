@@ -97,6 +97,12 @@ delay, including a K1 interruption and 265 congestion spikes. All 175
 requests completed and accepted method counts matched J2/J1. No service
 or wallet changes have been adopted.
 
+[V12 grouped proofs](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+pack six fixed helpers, fresh header pairs and typed LP details. The
+isolated 1,000-NFT view used 5,076 POSTs. Four concurrent 250-NFT
+wallets used 14,257 including a retry. Accepted methods and verified
+totals stayed the same. Both runs passed the original 120-second limit.
+
 The [provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
 now checks the first three helpers, historical state, code and an event
 through V12's direct TLS reader. The [regional checks](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks)

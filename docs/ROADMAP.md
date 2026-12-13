@@ -26,10 +26,12 @@ also covers 1,000 IDs, 66 currencies and eight cards per client in a controlled
 single-owner case and four concurrent 250-ID views. The
 [ledger](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads) and
 [binding](../reports/CURRENT_REVIEW.md#v12-binding-reads) improvements
-bring those workloads to 31,654 and 90,616 RPC methods respectively
-(6,042 and 16,968 POSTs). Individual chain requests fell to 1,024 per
-wallet. [Paired V12 reads](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
-passed isolated latency and interruption checks under 120 seconds.
+bring those workloads to 31,654 and 90,616 accepted methods respectively.
+[Grouped V12 proofs](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+reduce the [earlier paired runs](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
+to 5,076 and 14,257 POSTs including one interruption in the four-client
+case. The single chain checks fell to 694 per wallet. Review the new
+source and checkpoint before using this reader.
 The [regional checks](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks)
 ruled out NodeFlare public on quota and measured Pinax persistence.
 First [size a regional plan](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)

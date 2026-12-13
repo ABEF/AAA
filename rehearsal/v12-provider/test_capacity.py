@@ -28,6 +28,25 @@ class Sizing(unittest.TestCase):
             self.assertFalse(report['provider_qualified'])
             self.assertEqual(len(report['unspecified']), 4)
 
+    def test_grouped_plan_and_baseline_have_separate_source_pins(self):
+        raw = capacity.WINDOWS.read_bytes()
+        with self.assertRaises(ValueError):
+            capacity.workloads(raw)
+        with self.assertRaises(ValueError):
+            capacity.workloads(self.raw, windows=True)
+        for key, row in capacity.workloads(raw, windows=True).items():
+            old = capacity.size(self.runs[key.replace('w','k')])
+            current = capacity.size(row, daily_calls=20000)
+            self.assertEqual(current['insufficient'], ['daily_calls'])
+            self.assertFalse(current['provider_qualified'])
+            for field in ('accepted_methods','attempted_methods','accepted_nodeflare_cu'):
+                self.assertEqual(current[field], old[field])
+            self.assertEqual(current['ideal_equal_cost_intervals'], 3338 if key=='w2' else 2546)
+            self.assertEqual(current['minimum_for_one_run']['posts_s'],43 if key=='w2' else 119)
+            self.assertLess(current['attempted_posts'],old['attempted_posts'])
+            with self.assertRaises(ValueError):
+                capacity.size(dict(row, anchor_pairs={}))
+
     def test_quota_age_and_rounding(self):
         row = self.runs['k2']
         limits = dict(posts_s=51, methods_s=264, daily_calls=31654, batch_limit=16)

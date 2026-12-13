@@ -45,11 +45,12 @@ It cannot configure a deployment by itself.
 ### Provider acceptance for V12
 
 The [RPC screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
-checks selected wire behavior before a full trial. Under the measured
-[new request counts](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads),
-the ideal upstream mean wait must be below 12.584 ms for a single maximum
-wallet or 15.512 ms for four parallel 250-ID wallets. Include confirmed
-block age, client admission, CPU, ingress and final proofs in the actual
+checks selected wire behavior before a full trial. The [measured V12
+requests](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+use six static helpers per full POST and two private lanes. Verify provider
+support for the paired headers and simultaneous helper groups plus the
+actual getter costs. Include confirmed block age, client admission, CPU,
+ingress, RPC burst limits and final proofs in the actual
 120-second limit. Four clients sharing one IP cannot fit 140 GETs in
 that window with the current burst of 12 and one read per second.
 Preserve existing admission limits and start each view with its own
@@ -75,7 +76,7 @@ physical POST uses the shared budget. HTTP reads retain the 8 MiB transport
 bound. A group over 1 MiB fails before JSON parsing. The reader matches
 [JSON-RPC responses by ID](https://www.jsonrpc.org/specification#batch)
 and requires a single [canonical block hash](https://eips.ethereum.org/EIPS/eip-1898).
-Headers, head checks and final proofs stay separate. With only these
+Fresh anchor pairs require the final transport option below. With only these
 three options, fixed constructor calls also stay separate.
 
 Set the additional integer `wallet_proof_batch: 1` only with the three
@@ -157,8 +158,26 @@ preflights must pass before either data POST. The sibling has a separate
 socket and request IDs. Both share the original budget and expiry clocks.
 Only the caller can publish results, in order, after all groups validate.
 A retry repeats the failed group's chain checks. A failed stage cannot
-publish partial data. Fixed helper calls, header, lifecycle and final
-checks keep their existing order. Multiple URLs retain serial failover.
+publish partial data. Multiple URLs retain serial failover.
+
+For a single endpoint, the [account reader](../frontend_api/read_batch.py)
+packs two ordered selections of up to nine IDs into six existing static
+helpers, each with at most three IDs. Two six-call groups can overlap.
+The reader checks both sets of IDs, argument hashes, chain, reply widths
+and getter statuses before it exposes the first selection. It then
+authenticates and releases one selection at a time under the same budget.
+Small tails and already captured accounts keep their missing-only planner.
+No helper bytecode, call gas, currency page size or claim arithmetic changes.
+
+For admitted transport workers, deployment and view headers are requested
+as a fresh pair after each opening or closing depth check. Both exact
+heights are verified even when equal. No header is cached. The independent
+head, chain and final freshness checks remain. Block-hash financial reads
+stay separate from these numbered headers. The fixed LP asset slots are
+read with admission. Balance and allocation-tree replies have exact ABI
+widths. Only after the manager reports a valid secondary inventory does
+the reader group the required position reads. The ordinary decoder still
+checks both positions, including a live residual when its mode is disabled.
 
 The child joins its worker and closes its connections at request end.
 There is no cross-request socket or result reuse. This option changes

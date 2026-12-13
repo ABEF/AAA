@@ -82,7 +82,10 @@ beyond its published or agreed limits.
 
 **Check capacity offline first.** From the repository root run the
 [calculator](../rehearsal/v12-provider/capacity.py) with the pinned
-[K2 and K1 workload receipt](../evidence/v12-transport-20261213/RUNS.json).
+[W2 and W1 workload receipt](../evidence/v12-windows-20261213/RUNS.json).
+Use `--previous` for the separate K2/K1 baseline. Both versions use the
+same underlying methods. Provider billing may stay the same even though
+the current reader makes fewer POSTs.
 The first command prints optimistic requirements. The second illustrates
 [NodeFlare's keyless daily allowance](https://nodeflare.app/docs/rate-limits)
 and should return exit 1 for both workloads.
@@ -105,12 +108,12 @@ Each row sizes one run. Both on the same day need at least 122,271
 attempted methods including the recorded interruption. Check rolling
 limits, spikes, billing units, startup, retries and all other traffic
 separately. `equal_post_budget_us` assumes all requests take equal time and
-all eligible pairs overlap perfectly. K2 has only 22.85 ms per interval
-even at zero age and zero overhead. Require margin for the strict 120 s
-deadline. See the [regional results](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks).
+all eligible pairs overlap perfectly. The [grouped wallet trials](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+use smaller HTTP request counts than the [prior regional model](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks).
+Leave margin below 120 s. Real network and processing times vary by method.
 
 1. Use a fresh isolated Ubuntu process, Python 3.11+ with RIPEMD-160
-   and the [regional source manifest](../evidence/v12-regional-20261213/MANIFEST.json).
+   and the [current screen manifest](../evidence/v12-windows-20261213/PROVIDER.json).
    Verify all 20 file hashes, including the three helper artifacts and
    `wallet_http.py`. The earlier [18/19-file profiles](../evidence/v12-rpc-benchmark-20261213/MANIFEST.json)
    retain their own source pins. No fixture, signer, production data or
@@ -133,6 +136,11 @@ deadline. See the [regional results](../reports/CURRENT_REVIEW.md#v12-regional-a
    A provider route or its advertised region cannot certify the location
    of every upstream. Confirm allowed logs, archive depth, compute limits,
    quotas and two simultaneous groups per worker before further testing.
+   The 20-file screen tests only a subset. Previous public samples retain
+   their [original pins](../evidence/v12-regional-20261213/MANIFEST.json).
+   Before adoption, also verify paired numbered headers, multiword LP
+   replies and concurrent six-call helper groups on the same approved
+   endpoint with the full reader. Never infer those from the screen.
 
 2. Require exit 0, `profile=wallet_transport`, `controls_passed=true`,
    16 successful checks, `persistent_sample_passed=true` and 31 retained
@@ -190,9 +198,9 @@ deadline. See the [regional results](../reports/CURRENT_REVIEW.md#v12-regional-a
    provider capability or clock drift before a new run with a fresh file.
    Do not rotate around a quota, retry at latest or treat a failed read as zero.
    Stop only the temporary process. No service restart or rollback is needed.
-4. Compare the [actual plan](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks)
-   with the offline results. Budget at least 264 methods/s and 51 POSTs/s for
-   one maximum wallet, or 756 methods/s and 142 POSTs/s for four distinct
+4. Compare the [current workload](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+   with the offline results. Budget at least 264 methods/s and 43 POSTs/s for
+   one maximum wallet, or 756 methods/s and 119 POSTs/s for four distinct
    250-NFT wallets, rounded up from a zero-age start. Allow for bursts,
    billing, batch limits, logs, 24M per helper, royalty initcode up to
    4,088 bytes and 6,368-byte results. Subtract initial confirmed age and
@@ -223,7 +231,7 @@ deadline. See the [regional results](../reports/CURRENT_REVIEW.md#v12-regional-a
 
 **Read-only operator.** Use an isolated Ubuntu host or temporary unit with
 a private loopback network. No signer, RPC credentials or existing database
-are needed for the synthetic check. See the [package and measurements](../evidence/v12-transport-20261213/INDEX.json)
+are needed for the synthetic check. See the [package and measurements](../evidence/v12-windows-20261213/INDEX.json)
 and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
 
 **Before enabling connection reuse**, qualify direct TLS access. Use
@@ -320,12 +328,16 @@ a fifth activation. Never use these overrides against a live provider.
    no surviving API process, successful unit exit and removal.
    For this exact fixture each wallet must show 34 inventory calls,
    25 raw cohort calls, eight effective cohort calls and 35 binding
-   calls. Expect 1,024 individual chain POSTs per wallet plus grouped
-   checks. In `single` inject 5 ms on all 6,042 POSTs, with 31,654
-   methods. In `distinct` inject 2 ms normally, 12 ms on every 64th
-   attempt and drop one initial one-row chain preflight. Require exactly
-   16,969 attempted POSTs, 90,616 accepted methods and one additional
-   interrupted chain check. Compare [receipts](../evidence/v12-transport-20261213/RUNS.json).
+   calls. Require 694 single chain POSTs per wallet plus grouped checks,
+   35 fresh opening and 35 closing header pairs. Use the existing seven
+   flags below. Each full account group sends six helpers, at most three
+   NFTs each. Two groups can overlap after both chain checks pass. Check
+   both LP legs, tree totals and claims even when the UI shows one total.
+   In `single` inject 5 ms on all 5,076 POSTs, with 31,654 methods.
+   In `distinct` inject 2 ms normally, 12 ms on every 64th attempt and
+   drop one initial one-row chain preflight. Require exactly 14,257
+   attempted POSTs, 90,616 accepted methods and one additional interrupted
+   chain check. Compare [receipts](../evidence/v12-windows-20261213/RUNS.json).
    Verify each data POST follows a matching chain check on the same
    socket in this lab. A shared client key requires separate admission review.
 4. For a separately approved provider trial use the real read configuration,

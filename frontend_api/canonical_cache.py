@@ -201,6 +201,7 @@ def prime(projection, block, method, items, *, token_health=False, proof_stage=N
     """Add exact same-block replies in bounded groups, before normal decoding."""
     if not grouped(projection) or type(items) is not list or len(items) > 195:
         raise ValueError('Wallet RPC groups require private admission')
+    widths = {}
     if proof_stage is not None:
         from frontend_api.wallet_rpc_batch import deployment_calls, _send
         if items or token_health or method != 'eth_call' or type(block) is not dict:
@@ -213,7 +214,7 @@ def prime(projection, block, method, items, *, token_health=False, proof_stage=N
             items = deployment_calls(projection, proof_stage)
         else:
             from frontend_api.wallet_rpc_batch import financial_calls
-            items = financial_calls(projection, proof_stage, proof_context)
+            items = financial_calls(projection, proof_stage, proof_context, widths=widths, block=block)
     from frontend_api.wallet_rpc_batch import MAX_ROWS, read
     rpc = batch_rpc(projection)
     state = _current.get()
@@ -226,8 +227,11 @@ def prime(projection, block, method, items, *, token_health=False, proof_stage=N
             raise ValueError('Invalid wallet RPC identity')
         if key not in state.replies and key not in state.failures:
             pending[key] = (method, params)
+    def legs():
+        if proof_stage == 'physical' and getattr(projection, 'wallet_transport_batch', 0) == 1:
+            prime(projection, block, 'eth_call', [], proof_stage='legs', proof_context=proof_context)
     if not pending:
-        return
+        return legs()
     rows = list(pending.values())
     values = []
     try:
@@ -238,7 +242,7 @@ def prime(projection, block, method, items, *, token_health=False, proof_stage=N
             values = bindings(projection, block, rows, rpc.inner)
         else:
             session = getattr(rpc.inner, '_wallet_session', None)
-            width = 2*MAX_ROWS if session is not None and session.parallel else MAX_ROWS
+            width = 2*MAX_ROWS if not widths and session is not None and session.parallel else MAX_ROWS
             for offset in range(0, len(rows), width):
                 if width > MAX_ROWS and offset + MAX_ROWS < len(rows):
                     values.extend(session.pair(rows[offset:offset+MAX_ROWS],
@@ -246,7 +250,12 @@ def prime(projection, block, method, items, *, token_health=False, proof_stage=N
                                                proof_stage is not None, token_health))
                     continue
                 subset = rows[offset:offset+MAX_ROWS]
-                if proof_stage is not None:
+                if widths:
+                    # Preserve the closed getter's exact ABI width even after
+                    # removing already cached or unavailable individual rows.
+                    lengths = tuple(widths.get((tx['to'],tx['data']),32) for _, (tx, _) in subset)
+                    values.extend(_send(rpc.inner, subset, lengths=lengths))
+                elif proof_stage is not None:
                     values.extend(_send(rpc.inner, subset))
                 else:
                     values.extend(read(rpc.inner, subset, token_health=token_health))
@@ -275,6 +284,7 @@ def prime(projection, block, method, items, *, token_health=False, proof_stage=N
         else:
             state.replies[key] = result
     state.retained_bytes += size
+    legs()
 
 
 def runtime_digest(projection, block, target, raw):

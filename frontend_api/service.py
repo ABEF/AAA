@@ -343,6 +343,10 @@ class Projection:
 
     def _header(self, tag: str) -> dict[str, Any]:
         raw = self.rpc.call('eth_getBlockByNumber', [tag, False])
+        return self._decode_header(tag, raw)
+
+    @staticmethod
+    def _decode_header(tag, raw):
         if not isinstance(raw, dict):
             raise ProjectionError('Missing confirmed block header')
         try:
@@ -353,6 +357,20 @@ class Projection:
         if header['number'] != int(tag, 16):
             raise ProjectionError('Requested block header has the wrong number')
         return header
+
+    def _anchor_pair(self, number, *, closing):
+        """Only the live deployment and view headers are independent here."""
+        if not getattr(self, 'wallet_transport_batch', 0):
+            return None
+        from frontend_api.wallet_rpc_batch import read_header_pair
+        pair = read_header_pair(self, number, closing=closing)
+        if pair is None:
+            return None
+        deployment = self._decode_header(hex(self.start), pair[0])
+        view = self._decode_header(hex(number), pair[1])
+        if number == self.start and deployment != view:
+            raise ProjectionError('Inconsistent headers at deployment height')
+        return deployment, view
 
     def _call(self, target: str, signature: str, *args: Any, block: dict[str, Any], words: int = 1) -> list[str]:
         # Zero is a legitimate explicitly typed currency, never a contract
@@ -671,9 +689,11 @@ class Projection:
         safe = head - self.confirmations + 1
         if safe < self.start:
             raise ProjectionError('Insufficient confirmation depth after deployment')
-        if self._header(hex(self.start))['hash'] != self.start_hash:
+        pair = self._anchor_pair(safe, closing=False)
+        deployment = pair[0] if pair else self._header(hex(self.start))
+        if deployment['hash'] != self.start_hash:
             raise ProjectionError('Deployment anchor is no longer canonical')
-        header = self._header(hex(safe))
+        header = pair[1] if pair else self._header(hex(safe))
         if header['number'] != safe:
             raise ProjectionError('Confirmed header has the wrong block number')
         self._fresh(header)
@@ -712,7 +732,9 @@ class Projection:
         head = _quantity(self.rpc.call('eth_blockNumber', []))
         if head < header['number'] + self.confirmations - 1:
             raise ProjectionError('Confirmed projection lost its required confirmation depth')
-        if self._header(hex(header['number'])) != header or self._header(hex(self.start))['hash'] != self.start_hash:
+        pair = self._anchor_pair(header['number'], closing=True)
+        current = pair[1] if pair else self._header(hex(header['number']))
+        if current != header or (pair[0] if pair else self._header(hex(self.start)))['hash'] != self.start_hash:
             raise ProjectionError('Canonical chain changed during the projection')
         if self.rpc.call('eth_chainId', []) != self.chain:
             raise ProjectionError('RPC chain changed during the projection')

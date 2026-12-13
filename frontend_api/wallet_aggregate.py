@@ -9,14 +9,14 @@ from collections import defaultdict
 from copy import deepcopy
 from types import SimpleNamespace
 
-from frontend_api.canonical_cache import completed_account_group, scope
+from frontend_api.canonical_cache import completed_account_group, prefetch, scope
 from frontend_api.earnings import _PaidRoyalties, prime_paid
 from frontend_api.earnings_exact_lp import ExactReplay
 from frontend_api.earnings_prices import value_report
 from frontend_api.earnings_replay import require, royalty_profile
 from frontend_api.fixed_artwork import provenance as artwork_provenance
 from frontend_api.history import HistoryError, conversion_report, merge_conversions
-from frontend_api.read_batch import ACCOUNTS_PER_BATCH, MAX_IDS, prefetch_accounts
+from frontend_api.read_batch import ACCOUNTS_PER_BATCH, MAX_IDS, account_groups, prefetch_accounts
 from frontend_api.service import ProjectionError
 from frontend_api.wallet_earnings import asset_page
 from zzz_ops.abi import address
@@ -165,11 +165,13 @@ def _earnings(engine, wallet, header, block, life, history, ids, assets, lp, roy
             prime_paid(p, model, block, current_royalties, pending=True)
         for asset in current_royalties if ids else ():
             royalty_context.get(p, model, block, asset)
-        for offset in range(0, len(ids), PROOF_CHUNK_SIZE):
+        for chunk, entries in account_groups(p, block, ids, earnings=(lp, current_royalties)):
             checkpoint()
-            chunk = ids[offset:offset + PROOF_CHUNK_SIZE]
             with completed_account_group(p):
-                prefetch_accounts(p, block, chunk, lp, current_royalties)
+                if entries is None:
+                    prefetch_accounts(p, block, chunk, lp, current_royalties)
+                else:
+                    prefetch(p, block, entries)
                 for identifier in chunk:
                     ordinals[identifier] = _owner_ordinal(p, wallet, identifier, block, history)
                     _account_rights(p, identifier, block, ordinals, replayed, model, False, lp)

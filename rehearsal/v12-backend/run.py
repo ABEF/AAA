@@ -114,13 +114,16 @@ def build_prefix(lab, root):
 
 
 def check_transport(lab, clients, ledger):
-    # Exact J2/J1 counts at df4cf797, evidence/v12-binding-reads-20261213/RUNS.json.
+    # All accepted K2/K1 methods from evidence/v12-transport-20261213 stay.
+    # Per view, 70 fresh pairs replace 140 scalar header calls. The 34
+    # admissions save a group each. Nine 12-row physical groups and 82
+    # replay rows save 181 more data POSTs. Helpers now fit six per group.
     # The independent client proof calls stay outside the transport counters.
     posts, batches, groups, methods = {
-        1: (6042, 4064, {1:35, 4:18, 5:1188},
+        1: (5076, 3758, {1:35, 4:18, 6:990},
             dict(eth_blockNumber=70, eth_call=12090, eth_chainId=15862,
                  eth_getBlockByNumber=394, eth_getCode=3238)),
-        4: (16968, 9056, {1:140, 4:72, 5:1152},
+        4: (14256, 8984, {1:140, 6:1008},
             dict(eth_blockNumber=280, eth_call=30360, eth_chainId=45448,
                  eth_getBlockByNumber=1576, eth_getCode=12952)),
     }[clients]
@@ -131,12 +134,14 @@ def check_transport(lab, clients, ledger):
     require(dict(ledger.royalty_modes) == modes and dict(ledger.royalty_rows) == rows,
             'royalty helper coverage differs')
     require(ledger.binding_calls == 35*clients and dict(lab.helper_groups) == groups, 'helper coverage differs')
+    require(lab.anchor_pairs == {('0xa','0x63'):35*clients, ('0x63','0xa'):35*clients},
+            'missing live opening or closing anchor pairs')
     require(dict(lab.calls) == methods, 'unexpected logical reads or chain checks')
     # The one distinct-mode disconnection costs one additional wire POST
     # and one chain-ID row. No data row is dropped, retried or skipped.
     dropped = int(clients == 4)
     require(bool(lab.dropped) == bool(dropped) and lab.posts == posts + dropped
-            and lab.batches == batches + dropped and lab.single_chain == 1024*clients,
+            and lab.batches == batches + dropped and lab.single_chain == 694*clients,
             'unexpected transport or retry counts')
     require(2*lab.guarded == posts-70*clients and lab.inflight == 0,
             'missing same-socket chain check')
@@ -184,6 +189,7 @@ def journey(lab, root, group, clients):
         result = run(port, lab, clients=clients, seconds=120)
         ledger = lab.rpc.states[lab.rpc.hash(99)]
         emit('journeys', result=result, calls=dict(lab.calls), transport_errors=list(lab.errors),
+             anchor_pairs={','.join(pair):n for pair,n in lab.anchor_pairs.items()},
              posts=lab.posts, batch_posts=lab.batches, helper_groups=dict(lab.helper_groups),
              binding_calls=ledger.binding_calls, single_chain_posts=lab.single_chain,
              network=dict(connections=lab.connections, peak_inflight=lab.peak, guarded_data_posts=lab.guarded,

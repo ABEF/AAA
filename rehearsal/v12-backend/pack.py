@@ -8,7 +8,7 @@ import subprocess
 import tarfile
 import zipfile
 
-BASE = 'df4cf797a6c7efe7dad9786e759f8f356332c8af'
+BASE = '4b942966625aa5a3d3dde122458afd218b81624f'
 HERE = Path(__file__).resolve().parent
 LAB = 'rehearsal/v12-backend/'
 LAB_FILES = ('run.py','rpc.py','history.py','client.py')
@@ -17,15 +17,15 @@ SPECIAL = ('indexer/__init__.py','indexer/event_schema.json', 'scripts/build-run
            'scripts/build-wallet-summary-batch.py')
 ORDER = 'profiles/fixed-artwork/src/libraries/ZZZFixedArtwork.sol'
 SUPPORT = ('scripts/observe-production-config.py','tests_python/residual_physical_fixture.py')
-NEW_READER = ('frontend_api/wallet_http.py', 'frontend_api/wallet_transport.py')
+NEW_READER = ()
 CANDIDATE = {
-    'frontend_api/wallet_http.py':'ff64f44d39f73808ba127836e5c93cada820398765dd8ae179c24a9e5c40c885',
-    'frontend_api/wallet_transport.py':'e30a42a2ac628d5d36302e2be0d096e1edbaff9873aa37830b619463733ecb46',
-    'frontend_api/service.py':'f350b61a7db40f8d2032cb72928b94d6d475c40f74a9c137a24b1fd97ad57241',
-    'frontend_api/earnings_checkpoint.py':'cce2ab36ca520bca809be8db0c74aedf4a720003a65dd8ae0a3c1df25d668444',
-    'frontend_api/canonical_cache.py':'9cf9e9dccf6fff57b712fe2d6daa878404c720c35087b86b735965d626dbd612',
-    'frontend_api/worker.py':'11e4ffe76714d748cdea7172f2794e4dce9ef5b9a341873fa6d9f75f8e7c2244',
-    'frontend_api/wallet_rpc_batch.py':'ea5d60a89aa70b22c28a09941bd178a04087eeba5dc66eeed9e6f2f5ee63578e',
+    'frontend_api/canonical_cache.py':'615b1fe4d2cc2897e77763a57bcbfa18924e6842a11c34cbcb6cd3d586f7b789',
+    'frontend_api/portfolio.py':'fd629f27a57074d8f8a94e836d2beecb0212c27b87c62a9f7249f55b164bc318',
+    'frontend_api/read_batch.py':'f802294e5f310f1f0066c9b042cd441c47e5cbc9e474bc9af03dba6c4b05a1a4',
+    'frontend_api/service.py':'0eb4ebc3a665d229a7400bc86245054907a0a0cbdb67625a343e1f1552606b74',
+    'frontend_api/wallet_aggregate.py':'b9d35e2cfe689a0b8f45970682b79eafad8d9d72e6addc98e3ff11f22d2b9326',
+    'frontend_api/wallet_rpc_batch.py':'a3577f595d0a1b4dfa523115d53589784fb3e8822f2b2348d7d667dc5404d35a',
+    'frontend_api/wallet_transport.py':'fdbd85e8b1309b79c682f82105cd767b11e8c8a5ace98370a3149c97f11ce540',
 }
 
 

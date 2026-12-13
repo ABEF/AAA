@@ -59,19 +59,19 @@ Keep the [original benchmark](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchm
 [grouping results](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
 and [ledger savings](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads).
 
-**Latency and capacity.** [K2 and K1](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
-passed with simulated delays, including K1 congestion and one lost
-preflight. Under ideal pairing and equal times K2 has only 22.85 ms
-per serial interval before any processing. Require direct TLS timing,
-two simultaneous groups, burst and compute headroom on one approved
-plan. Multi-endpoint failover remains serial. The single-stage
-34/109 ms comparisons cannot establish full wallet performance.
+**Latency and capacity.** [W2 and W1](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction)
+reduced POSTs to 5,076 and 14,257 with the same accepted method counts
+as [K2 and K1](../reports/CURRENT_REVIEW.md#v12-transport-qualification).
+Under ideal pairing and equal times W2 has only 35.95 ms per interval
+before processing. Verify paired fresh headers within 1 MiB, six helpers
+within 64 KiB per group, two simultaneous groups, direct TLS, burst and
+compute headroom on one approved plan. Multiple endpoints keep serial
+failover. No cross-request financial cache or clock extension is permitted.
 
-**Remaining exposure.** [V12 binding reads](../reports/CURRENT_REVIEW.md#v12-binding-reads)
-cut individual chain checks from 2,199 to 1,024 per wallet. The latest
-eight warm scalar Pinax checks imply 112.7 seconds at the same mean for
-these checks alone. All grouped checks, data, processing and initial
-confirmed age must also fit 120 seconds. Validate the fourth program's
+**Remaining exposure.** Individual chain POSTs fell to 694 per wallet.
+At the previous eight-check Pinax mean these alone would take 76.38 s.
+All grouped checks, data, processing and initial confirmed age must
+also fit 120 seconds. Validate the fourth program's
 105 words against direct reads on a real reviewed V12 graph, including
 per-getter gas and caller independence. Verify regional capacity, compute
 billing, 16-row groups, 24M per helper, maximum request and response sizes,

@@ -1,0 +1,326 @@
+{
+  "bodyless": 502,
+  "build": "fixed-artwork-20261212",
+  "build_files": {
+    "START.json": "2907c7cf43dce953094059d9adbd320bdc747439f574642d06aa2d762795c0d0",
+    "compiler-input.json.gz": "eaadc47a303c2bdacf4da4515ec60163ed69e55ca520431e7b026391eeb78cf4",
+    "compiler-output.json.gz": "c720e17e9e41619252d04bd187bea06c6c1c35c763bf18af330aad2725ce7fd9",
+    "normal-size-evidence.json": "c018ef35f508710cea9a5b26ef3f415bd80ed9904cf8f141f84bb29e691a6b0e"
+  },
+  "callable_contracts": {
+    "ZZZAccessController": {
+      "callable_rows": 38,
+      "callable_sha256": "40e8fdda3c787c2b0ccea11948f545d9b530ce8a04cd145328faa25baf667cae",
+      "family": "deployment",
+      "source": "src/ZZZAccessController.sol"
+    },
+    "ZZZActivationAssets": {
+      "callable_rows": 16,
+      "callable_sha256": "efb8349cb93ba12e2d0f064e6a5199f71a084a0614b0d9ea55066d5d7b46491a",
+      "family": "governed_policy",
+      "source": "src/ZZZActivationAssets.sol"
+    },
+    "ZZZActivationAssetsFactory": {
+      "callable_rows": 4,
+      "callable_sha256": "210474fb626f4e095b63a4a62e0465c0fb9dfced6d7b7de68a8b63dfbc22cb0c",
+      "family": "deployment",
+      "source": "src/ZZZActivationAssetsFactory.sol"
+    },
+    "ZZZActivationEntry": {
+      "callable_rows": 10,
+      "callable_sha256": "c904b37dadf99ded35964e374b3338932f61f7efac1571965a6ab0ab2ae97ac4",
+      "family": "contributions",
+      "source": "src/ZZZActivationEntry.sol"
+    },
+    "ZZZBuyback": {
+      "callable_rows": 9,
+      "callable_sha256": "693fe3359e4743d4b2d17fd2454baf86a8199c919fbaef8c15ebe77ba3b94418",
+      "family": "conversion_burn",
+      "source": "src/ZZZBuyback.sol"
+    },
+    "ZZZCanonicalHandoff": {
+      "callable_rows": 42,
+      "callable_sha256": "acbcf6015ce6883ffe3506327d4d74e71f990964347466edf6225dc4536e9809",
+      "family": "canonical",
+      "source": "src/ZZZCanonicalHandoff.sol"
+    },
+    "ZZZClaimRouter": {
+      "callable_rows": 6,
+      "callable_sha256": "95faeda757dfb24cdbc69b2ff71d349b0882174d7ac79ed22e446e580dc9d78a",
+      "family": "lp_claims",
+      "source": "src/ZZZClaimRouter.sol"
+    },
+    "ZZZCompounder": {
+      "callable_rows": 3,
+      "callable_sha256": "b42921d9811f88990ceb95bb66eea00ccdaba64e947b558b307121f484b42478",
+      "family": "compound",
+      "source": "src/ZZZCompounder.sol"
+    },
+    "ZZZContributionPricing": {
+      "callable_rows": 26,
+      "callable_sha256": "3a7489def1436b5a2cca76542ae3b85cd1f4f89756875dad275fccfc70acd2d5",
+      "family": "contributions",
+      "source": "src/ZZZContributionPricing.sol"
+    },
+    "ZZZCustodyValidation": {
+      "callable_rows": 16,
+      "callable_sha256": "f3b415971bacccec6096403a0c978650e667a84cb6837ab6bdab83d2c4605b3f",
+      "family": "manual_exit",
+      "source": "src/ZZZCustodyValidation.sol"
+    },
+    "ZZZFeeController": {
+      "callable_rows": 19,
+      "callable_sha256": "a42ce7ec42d4a5a3866d548bd9820ab882f0f712c1c78f2718719051753f0c23",
+      "family": "fees_membership",
+      "source": "src/ZZZFeeController.sol"
+    },
+    "ZZZFeesCanonical": {
+      "callable_rows": 16,
+      "callable_sha256": "7277b4e80d069e9889dbb202ce8f982124019b09593217c04efbc76d51c87484",
+      "family": "canonical",
+      "source": "src/ZZZFeesCanonical.sol"
+    },
+    "ZZZLPBalanceMath": {
+      "callable_rows": 26,
+      "callable_sha256": "e23d1f3ad6dddf961ad1e245a78a653f8d2d3928a8f18e3575f735dc297cf381",
+      "family": "physical_lp",
+      "source": "src/ZZZLPBalanceMath.sol"
+    },
+    "ZZZLPBalancer": {
+      "callable_rows": 28,
+      "callable_sha256": "081e375c4529b0e62d4454f2ba2f32770a9367febf0dea72e5174d427bead9f4",
+      "family": "physical_lp",
+      "source": "src/ZZZLPBalancer.sol"
+    },
+    "ZZZLPPositionExecutor": {
+      "callable_rows": 23,
+      "callable_sha256": "84602c11f1daa59a4b02cbdcf6b6c565ef8f27a98c7fec34798e5e4fece31dad",
+      "family": "physical_lp",
+      "source": "src/ZZZLPPositionExecutor.sol"
+    },
+    "ZZZLPRewardConverter": {
+      "callable_rows": 22,
+      "callable_sha256": "d41cfc280e86b8e2a3c8ed734a2029c63be03753da95af9c41d6b4fe357d8673",
+      "family": "conversion_burn",
+      "source": "src/ZZZLPRewardConverter.sol"
+    },
+    "ZZZLiquidityManager": {
+      "callable_rows": 39,
+      "callable_sha256": "904b211551bb3db123b29c4d4c78e9e10bab3506f50fd96aa3eac75e48363a5e",
+      "family": "physical_lp",
+      "source": "src/ZZZLiquidityManager.sol"
+    },
+    "ZZZMembership": {
+      "callable_rows": 14,
+      "callable_sha256": "1752fc5145e4f73d86efbeb74af020b79439249feaf36f67608687bafd6a4d36",
+      "family": "fees_membership",
+      "source": "src/ZZZMembership.sol"
+    },
+    "ZZZMigration": {
+      "callable_rows": 47,
+      "callable_sha256": "2e65abf50662c323e569c2316288d76eebed6b00b88de3ea509788de8714eb24",
+      "family": "manual_exit",
+      "source": "src/ZZZMigration.sol"
+    },
+    "ZZZMigrationBudget": {
+      "callable_rows": 53,
+      "callable_sha256": "42436024210187f934edc521809220cbee547cd05b1ec8efc9d3bc866f229f41",
+      "family": "manual_exit",
+      "source": "src/ZZZMigrationBudget.sol"
+    },
+    "ZZZNFT": {
+      "callable_rows": 70,
+      "callable_sha256": "f7768a0325735ca602e471830ed3f4914e75147a4c1e85ea7e8f902dd4478125",
+      "family": "mint_draw",
+      "source": "src/ZZZNFT.sol"
+    },
+    "ZZZNFTCanonical": {
+      "callable_rows": 14,
+      "callable_sha256": "a6b21dc18912802d94df5e1e2ea2db3210805d26872bfd4f6496071b355d0455",
+      "family": "canonical",
+      "source": "src/ZZZNFTCanonical.sol"
+    },
+    "ZZZNFTMetadata": {
+      "callable_rows": 11,
+      "callable_sha256": "f24cc08c9bfe5bcd99fa8930a76b038f78de5209e5c31bc810feb3e3a886ac32",
+      "family": "metadata",
+      "source": "src/ZZZNFTMetadata.sol"
+    },
+    "ZZZOracle": {
+      "callable_rows": 38,
+      "callable_sha256": "419ca0127a86a7b4670f191e34c3be210ecc5046fc5a2e1f41db76529d8277fb",
+      "family": "prices",
+      "source": "src/ZZZOracle.sol"
+    },
+    "ZZZPoolRegistry": {
+      "callable_rows": 15,
+      "callable_sha256": "534150bb1af9d64692a816e07401b14f1fc52b7623b3aa28c25bb5d0cbc5d4a4",
+      "family": "governed_policy",
+      "source": "src/ZZZPoolRegistry.sol"
+    },
+    "ZZZPortfolioPolicy": {
+      "callable_rows": 34,
+      "callable_sha256": "4ba2c325858670a2d7c5084fcc3c88587a835898d43ee22f6d76088ecefc70e7",
+      "family": "strategy",
+      "source": "src/ZZZPortfolioPolicy.sol"
+    },
+    "ZZZProtocolPolicy": {
+      "callable_rows": 32,
+      "callable_sha256": "7ae3066d2380772c9df65185b19de7c97a57dfa62d3731757799d1cb2f59e7e1",
+      "family": "governed_policy",
+      "source": "src/ZZZProtocolPolicy.sol"
+    },
+    "ZZZPythPriceFeed": {
+      "callable_rows": 12,
+      "callable_sha256": "d54c3646b69c8dd018e007114702ed5bbf9b2655938dc0b1276d3e042b697c99",
+      "family": "prices",
+      "source": "src/ZZZPythPriceFeed.sol"
+    },
+    "ZZZRebalanceConfirmation": {
+      "callable_rows": 23,
+      "callable_sha256": "b9d34cd1fc46a9f5f2f3051cebccc0cb10be5c7fd08108154e7259c47326760f",
+      "family": "strategy",
+      "source": "src/ZZZRebalanceConfirmation.sol"
+    },
+    "ZZZRewards": {
+      "callable_rows": 33,
+      "callable_sha256": "f9bd22ab3d38c657a32cbe12520346a67eb97af3a9e5b7d20763f77988062e69",
+      "family": "lp_claims",
+      "source": "src/ZZZRewards.sol"
+    },
+    "ZZZRewardsCanonical": {
+      "callable_rows": 17,
+      "callable_sha256": "f86140f448c030c1ad12d1c68b3533da2b913d1c3c40d7791bc7a3d368511ae9",
+      "family": "canonical",
+      "source": "src/ZZZRewardsCanonical.sol"
+    },
+    "ZZZRoyaltyCodeData": {
+      "callable_rows": 1,
+      "callable_sha256": "b1de7202bebd49e7a9211e9d8c7aedfe0f14df455a8c321dcc840ce9972df2c0",
+      "family": "deployment",
+      "source": "src/ZZZRoyaltyCodeData.sol"
+    },
+    "ZZZRoyaltyFactory": {
+      "callable_rows": 10,
+      "callable_sha256": "90a8c4244516a02e8f32ab40cb4a7e4a43882e27a4c2065949221351b5547488",
+      "family": "deployment",
+      "source": "src/ZZZRoyaltyFactory.sol"
+    },
+    "ZZZRoyaltyRewards": {
+      "callable_rows": 62,
+      "callable_sha256": "d5725872bcd304e1896bd391a64e5409e7b057c620fbfe63faf7cc87ab4e1b49",
+      "family": "royalties",
+      "source": "src/ZZZRoyaltyRewards.sol"
+    },
+    "ZZZSeaDropMint": {
+      "callable_rows": 39,
+      "callable_sha256": "9cea23ab406c058fe0972eebd69802a5e5c739cbfb061e402527a7349536073a",
+      "family": "mint_draw",
+      "source": "src/ZZZSeaDropMint.sol"
+    },
+    "ZZZStrategy": {
+      "callable_rows": 33,
+      "callable_sha256": "27d0d459cfba5604ad1911b410fa0c30ae52c9d4076bd824895a24030573fd92",
+      "family": "strategy",
+      "source": "src/ZZZStrategy.sol"
+    },
+    "ZZZV4RouteExecutor": {
+      "callable_rows": 13,
+      "callable_sha256": "422ba9c3d610f242afc55d385a1f0fb89ce61d4ee2cf01c714a736c81008a861",
+      "family": "conversion_burn",
+      "source": "src/ZZZV4RouteExecutor.sol"
+    },
+    "ZZZV4SpotPriceFeed": {
+      "callable_rows": 13,
+      "callable_sha256": "a0bedd5e2ed385b39fe63f35bd58dfe4287b72f189f024f5c982d5f850134d61",
+      "family": "prices",
+      "source": "src/ZZZV4SpotPriceFeed.sol"
+    },
+    "ZZZVault": {
+      "callable_rows": 43,
+      "callable_sha256": "dd969d3db76ebace42f2a020bd6312fee210f1e8393b1a6d8614959b480383c1",
+      "family": "contributions",
+      "source": "src/ZZZVault.sol"
+    },
+    "ZZZVaultCanonical": {
+      "callable_rows": 31,
+      "callable_sha256": "8fbf3a441307f8a5fa822c7415ffc9f95b0c4df6f065883d2ec0beab9febfac3",
+      "family": "canonical",
+      "source": "src/ZZZVaultCanonical.sol"
+    }
+  },
+  "callable_kinds": {
+    "constructor": 40,
+    "function": 948,
+    "receive": 13
+  },
+  "changes": {
+    "ZZZNFT": {
+      "added": [
+        "MINT_ARTWORK_PROFILE()",
+        "artworkAtOrdinal(uint256)",
+        "artworkOrderHash()",
+        "canonicalWriteHeader(uint256)",
+        "canonicalWriteRecord(uint256,(uint256,address,address,uint8))"
+      ],
+      "parameter_renamed": [
+        "colorOf(uint256)",
+        "paletteOf(uint256)",
+        "patternOf(uint256)",
+        "rarityOf(uint256)",
+        "traitsReady(uint256)"
+      ],
+      "removed": [
+        "callbackGasLimit()",
+        "canonicalArtwork(uint8,uint256)",
+        "canonicalRandomness(uint256)",
+        "canonicalWriteArtwork(uint8,uint256,uint16)",
+        "canonicalWriteHeader(uint256,uint256,uint256,uint16[3],uint256)",
+        "canonicalWriteRecord(uint256,(uint256,address,uint8,uint8,uint8,uint8,uint256,uint256,uint256,uint256,address,uint8))",
+        "finalizeTraits(uint256)",
+        "keyHash()",
+        "nativePayment()",
+        "nextToFinalize()",
+        "randomnessConfigured()",
+        "randomnessCoordinator()",
+        "randomnessEpoch()",
+        "rarityRemaining(uint256)",
+        "rawFulfillRandomWords(uint256,uint256[])",
+        "remainingToReveal()",
+        "requestConfirmations()",
+        "requestEpochOf(uint256)",
+        "requestOf(uint256)",
+        "subscriptionId()"
+      ]
+    },
+    "ZZZProtocolPolicy": {
+      "added": [],
+      "parameter_renamed": [],
+      "removed": [
+        "configureRandomness(address,bytes32,bytes32,uint256,uint16,uint32,bool,bytes32)",
+        "rotateRandomness(address,bytes32,bytes32,uint256,uint16,uint32,bool,bytes32)",
+        "setRandomnessRequestSettings(uint16,uint32,bytes32)",
+        "vrfPolicy()",
+        "vrfRevision()"
+      ]
+    }
+  },
+  "concrete_objects": 49,
+  "dynamic_coverage": false,
+  "internal_objects": 9,
+  "inventory_only": true,
+  "legacy_catalogue_sha256": "47362482a8082b1368cc6ca28a3bbc39a36596c396d74fb6febc65c6a01613da",
+  "manifest_sha256": "ab1bcdcf3bb1b1effb1967e6d3e53a2bf4271f70d8b76b25d99951ffda91b5d0",
+  "modifiers": 29,
+  "production_approved": false,
+  "project_sources": 62,
+  "python_definitions": 2396,
+  "python_digest": "5762284f432a4b2ee6ad48329cef154327dcc3130c004d08803a6a603813e97f",
+  "python_files": 211,
+  "schema": 1,
+  "scope": "V12 assembled sources and tracked Python. Older mint scenarios excluded. No runtime or service admission.",
+  "solidity_digest": "b7c575b0322c11608ccf53f07c110bf26c7b145fc2f42ff8f299cb6ecd4b7680",
+  "solidity_implemented": 1047,
+  "v12_notes_sha256": "809fc39b5b963f607cafd44e200ab433310ed0ba7b806d4fddadc59e7b9a12fb",
+  "workload_family_map_sha256": "bcd24c7238177b91aee6c8290c87bb4e3fc79adf60856b439c570903c77ecefb"
+}

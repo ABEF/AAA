@@ -114,7 +114,11 @@ def _exchange(rpc, url, rows, *, token_health=False, lengths=None):
         method = pending[i][0]
         if 'error' in row:
             error = row['error']
-            if (method == 'eth_chainId' or lengths is not None or
+            # Only the closed direct getter plan can use a tuple of word
+            # widths. Constructor failures always invalidate the whole group.
+            direct = (type(lengths) is tuple and method == 'eth_call' and
+                      set(pending[i][1][0]) == {'to', 'data'} and sizes[i] in (32,64,96,128,192,448))
+            if (method in ('eth_chainId', 'eth_getBlockByNumber') or lengths is not None and not direct or
                     type(error) is not dict or type(error.get('code')) is not int or
                     type(error.get('message')) is not str or set(error)-{'code','message','data'}):
                 raise RpcError('Invalid wallet RPC response or chain failure')
@@ -132,6 +136,11 @@ def _exchange(rpc, url, rows, *, token_health=False, lengths=None):
         if method == 'eth_chainId':
             if _chain_quantity(value) != rpc.chain_id:
                 raise RpcError('Wallet RPC chain mismatch')
+        elif method == 'eth_getBlockByNumber':
+            # Only read_header_pair supplies these. Projection decodes each
+            # real height, hash and timestamp exactly as for scalar headers.
+            if type(value) is not dict:
+                raise RpcError('Missing wallet block header')
         elif lengths is not None:
             if (type(value) is not str or len(value) != 2+2*sizes[i] or
                     not re.fullmatch('0x[0-9a-fA-F]+', value)):
@@ -205,7 +214,7 @@ def _send(rpc, rows, *, token_health=False, lengths=None, gate=None):
     raise RpcError('Wallet RPC transport unavailable') from None
 
 
-def read_helpers(client, block, kind, modules, ids, lp=(), royalties=()):
+def _helper_plan(block, kind, modules, ids, lp=(), royalties=()):
     """Only the fixed static programs can enter this path. No caller-supplied bytecode."""
     from frontend_api import read_batch, summary_batch
     if type(block) is not dict:
@@ -249,8 +258,36 @@ def read_helpers(client, block, kind, modules, ids, lp=(), royalties=()):
         rows.append(('eth_call', [tx, at]))
         plans.append((args, group))
         lengths.append(128 + 96*width*len(group))
+    return rows, plans, lengths
+
+
+def read_helpers(client, block, kind, modules, ids, lp=(), royalties=()):
+    rows, plans, lengths = _helper_plan(block, kind, modules, ids, lp, royalties)
     replies = _send(client, rows, lengths=lengths)
     return tuple((raw, *plan) for raw, plan in zip(replies, plans, strict=True))
+
+
+def read_windows(client, block, kind, modules, windows, *currencies):
+    """Two independent selections per wire group. Never enlarge an individual proof."""
+    session = client._wallet_session
+    if (not session.parallel or len(windows) not in (2, 4)
+            or any(len(ids) != 9 for ids in windows[:-1]) or not 7 <= len(windows[-1]) <= 9
+            or any(a[-1] >= b[0] for a, b in zip(windows, windows[1:]))):
+        raise ValueError('Invalid account proof windows')
+    rows, plans, lengths = [], [], []
+    for ids in windows:
+        group, args, sizes = _helper_plan(block, kind, modules, ids, *currencies)
+        if len(group) != 3:
+            raise ValueError('Unexpected helper window size')
+        rows.extend(group)
+        plans.extend(args)
+        lengths.extend(sizes)
+    if len(rows) == 6:
+        replies = _send(client, rows, lengths=lengths)
+    else:
+        replies = session.pair(rows[:6], rows[6:], True, False, helper_sizes=lengths)
+    results = tuple((raw, *plan) for raw, plan in zip(replies, plans, strict=True))
+    return tuple(results[i:i+3] for i in range(0, len(results), 3))
 
 
 # Closed V12 getter plans. No raw target, selector, tag or arguments from HTTP.
@@ -324,8 +361,8 @@ def prime_stage(p, block, stage, context=None):
         prime(p, block, 'eth_call', [], proof_stage=stage, proof_context=context)
 
 
-def financial_calls(p, stage, context):
-    """Fixed one-word reads only. Original consumers compare every value."""
+def financial_calls(p, stage, context, *, widths=None, block=None):
+    """Fixed direct calls only. Original consumers compare every value."""
     if (not optimized(p) or p.canonical_schema != 12 or p.accounting_version != 7 or
             p.mint_integration_version != 3 or p.royalty_reporting.schema != 5):
         raise ValueError('Expected admitted exact V12 reads')
@@ -334,13 +371,18 @@ def financial_calls(p, stage, context):
         targets = {**targets, **p.earnings_history.profiles[targets['access'].address]}
     items = []
 
-    def add(role, signature, *args):
+    expanded = widths is not None and getattr(p, 'wallet_transport_batch', 0) == 1
+
+    def add(role, signature, *args, words=1):
         # Native ETH is allowed only as the last, typed asset argument.
         if args and args[-1] == '0x'+'0'*40 and signature.endswith('address)'):
             data = calldata(signature, *args[:-1], '0x'+'1'*40)[:-64] + '0'*64
         else:
             data = calldata(signature, *args)
-        items.append({'to': address(targets[role].address), 'data': data})
+        target = address(targets[role].address)
+        if words != 1:
+            widths[target, data] = words*32
+        items.append({'to': target, 'data': data})
 
     def scalars(role, names):
         for name in names.split():
@@ -354,6 +396,40 @@ def financial_calls(p, stage, context):
         scalars('royalties', 'assetCount')
         scalars('principal_exit', 'currentZZZ')
         scalars('nft', 'mintedCount')
+        # Exact7 always requires exactly these two LP slots. The ordinary
+        # count, native-first and fixed-ZZZ checks still precede admission.
+        if expanded:
+            add('rewards', 'assets(uint256)', 0)
+            add('rewards', 'assets(uint256)', 1)
+    elif stage == 'legs' and expanded:
+        from frontend_api.canonical_cache import cached
+        bucket, custody = context
+        pool, main = custody['pool_id'], int(custody['lp_token_id'])
+        if not 0 < main < 2**256 or not 0 < bucket < 2**256 or not int(pool, 16):
+            raise ValueError('Missing active physical LP')
+        # The second identifier is never an input. Obtain it from the
+        # already authenticated manager at this exact main and block.
+        def required(signature, *args):
+            found, raw = cached(p, block, targets['liquidity'].address, calldata(signature, *args))
+            if not found or raw is None:
+                raise RpcError('Missing portfolio prerequisite')
+            return int(raw, 16)
+        secondary = required('secondaryId(uint256)', main)
+        count = required('activeSecondaryCount()')
+        if secondary == main or not 0 <= secondary < 2**256 or count > 4 or (secondary and not count):
+            from frontend_api.service import ProjectionError
+            raise ProjectionError('Invalid portfolio inventory')
+        for signature in ('get(bytes32)', 'accounting(bytes32)'):
+            add('pools', signature, pool, words=14)
+        add('state_view', 'getSlot0(bytes32)', pool, words=4)
+        add('liquidity', 'portfolioAmounts(uint256)', main, words=2)
+        for token in ((main, secondary) if secondary else (main,)):
+            add('liquidity', 'ticks(uint256)', token, words=2)
+            add('position_manager', 'getPoolAndPositionInfo(uint256)', token, words=6)
+            add('liquidity', 'amounts(uint256)', token, words=2)
+        if secondary:
+            add('position_manager', 'getPositionLiquidity(uint256)', secondary)
+            add('position_manager', 'ownerOf(uint256)', secondary)
     elif stage == 'physical':
         # Called only for a verified active bucket. Query the pinned manager,
         # never a returned address. Both leg identities, ticks, liquidity and
@@ -397,6 +473,11 @@ def financial_calls(p, stage, context):
         for asset in lp:
             for name in ('directLiabilities', 'liabilities', 'orphaned'):
                 add('rewards', name+'(address)', asset)
+        if expanded:
+            if len(model.owner_trees) > 4:
+                raise ValueError('Unexpected LP tree count')
+            for bucket in (0, *sorted(model.owner_trees)):
+                add('rewards', 'allocationTree(uint256)', bucket, words=3)
         identifier = model.nft_id
         if identifier is not None and identifier in model.minted:
             add('vault', 'sharesOf(uint256)', identifier)
@@ -404,6 +485,10 @@ def financial_calls(p, stage, context):
             add('royalties', 'weightOf(uint256)', identifier)
             add('rewards', 'rewardBucket(uint256)', identifier)
             add('royalties', 'ticketStart(uint256)', identifier)
+            if expanded:
+                for asset in lp:
+                    add('rewards', 'claimableComponents(uint256,address)', identifier, asset, words=2)
+                    add('rewards', 'claimable(uint256,address)', identifier, asset)
     elif stage in ('card', 'reporting'):
         if type(context) is not int or not 0 < context < 2**256:
             raise ValueError('Expected verified NFT identifier')
@@ -428,3 +513,25 @@ def financial_calls(p, stage, context):
     else:
         raise ValueError('Unknown V12 read stage')
     return items
+
+
+def read_header_pair(p, number, *, closing):
+    """Fresh deployment/view anchors, in that return order. Never cached."""
+    from frontend_api.canonical_cache import batch_rpc
+    if not getattr(p, 'wallet_transport_batch', 0) or not optimized(p):
+        return None
+    client = batch_rpc(p).inner
+    session = getattr(client, '_wallet_session', None)
+    if session is None:
+        return None
+    if (session.client is not client or p.canonical_schema != 12 or p.lineage is not None or
+            p.mint_integration_version != 3 or p.accounting_version != 7 or
+            type(closing) is not bool or type(number) is not int or type(p.start) is not int or
+            not 0 <= p.start <= number < 1 << 63):
+        raise ValueError('Unexpected V12 snapshot anchors')
+    # Head and depth already verified. Keep both checks even when the two
+    # heights coincide, including a separate preflight per row on every retry.
+    heights = (number, p.start) if closing else (p.start, number)
+    rows = [('eth_getBlockByNumber', [hex(height), False]) for height in heights]
+    pair = _send(client, rows)
+    return pair[::-1] if closing else pair
