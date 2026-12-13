@@ -21,3 +21,5 @@ deployments/
 *.sqlite3-shm
 *.pem
 *.key
+/cache-serial-*/
+/cache-keeper-cadence-capture-*/

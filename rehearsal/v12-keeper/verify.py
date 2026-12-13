@@ -11,7 +11,11 @@ import re
 import stat
 
 
-INDEX = Path(__file__).resolve().parents[2] / "evidence/v12-keeper-20261213/INDEX.json"
+EVIDENCE = Path(__file__).resolve().parents[2] / "evidence"
+RELEASES = {
+    "268eb761bc9e924a57fe1250b9709118b32aa4d84db3cccf07ef40e816f155f7": "v12-keeper-20261213",
+    "5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c": "v12-continuity-20261214",
+}
 LIMIT = 16 * 1024 * 1024
 
 
@@ -20,7 +24,10 @@ def digest(raw):
 
 
 def verify(root, expected):
-    manifest = json.loads(INDEX.read_bytes())["keeper_sources"]
+    # A release is selected by an independent digest, never by directory
+    # recency or whatever files were found in the candidate checkout.
+    index = EVIDENCE / RELEASES[expected] / "INDEX.json"
+    manifest = json.loads(index.read_bytes())["keeper_sources"]
     encoded = json.dumps(manifest, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
     if not isinstance(manifest, dict) or len(manifest) != 38 or digest(encoded) != expected:
         raise ValueError("Unreviewed release")

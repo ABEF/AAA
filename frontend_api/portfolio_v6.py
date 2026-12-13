@@ -108,7 +108,7 @@ def _read_bucket_proof(p, bucket, block, *, accounting_version=6):
 
 def contribution_context(p,pins,pool,bucket,position,config,header,block,*,range_policy_version,
                          range_policy,maintenance_policy_version,rebalance_confirmation_version,accounting_version=6):
-    """Fresh85% trigger semantics; never reinterpret historical outside-only data."""
+    """Use the configured distance trigger, distinct from leaving the main LP range."""
     from datetime import datetime,timezone
     from frontend_api.service import _bool
     from frontend_api.liquidity_context import signed_tick
@@ -152,6 +152,18 @@ def contribution_context(p,pins,pool,bucket,position,config,header,block,*,range
                 range_pending=manual,version=3,portfolio_policy=pins['portfolio_policy'],accounting_version=accounting_version)
         except (ValueError,TypeError,KeyError) as exc:
             raise ProjectionError('Accounting6 threshold evidence or cooldown is inconsistent') from exc
+        # All three proofs describe one pinned block. A mode change is a
+        # desired configuration, independent of how many legs are open.
+        main = portfolio['physical_legs'][0]
+        if ((lower, upper) != (main['tick_lower'], main['tick_upper']) or
+                confirmation['earliest_cooldown_at'] != earliest or
+                confirmation['threshold_bps'] != threshold or
+                confirmation['portfolio_control_fingerprint'] != policy_fingerprint or
+                confirmation['enabled'] != portfolio['desired_residual_enabled'] or
+                any(confirmation[key] != portfolio[key] for key in
+                    ('configuration_pending', 'minimum_main_bps', 'maximum_residual_bps',
+                     'residual_gap_spacings', 'residual_side_bps'))):
+            raise ProjectionError('Main range, portfolio policy or cooldown differs within the contribution snapshot')
         eligible=confirmation['ready_at_snapshot'];trigger=bool(confirmation['physical_threshold_side'])
         portfolio['execution_portfolio_fingerprint']=execution_fingerprint
         reason='operator_geometry_update' if manual else 'threshold_distance' if trigger else None
@@ -168,7 +180,8 @@ def contribution_context(p,pins,pool,bucket,position,config,header,block,*,range
     elif eligible:
         timing='The guarded portfolio adjustment is eligible; execution still awaits the keeper, persisted random delay and transaction safety checks.'
     elif confirmation['status']=='reference_disagreement':
-        timing='Our pool and the independent reference do not confirm the same85%threshold side. Ordinary automatic adjustment is blocked.'
+        timing=(f'Our pool and the independent reference disagree at the {threshold//100}.{threshold%100:02d}% '
+                'centre-to-boundary threshold. Ordinary automatic adjustment is blocked.')
     elif not confirmation['cooldown_elapsed']:
         timing=f'Earliest cooldown completion: {utc}. Timely threshold observations may accumulate before that time; confirmation and execution checks still apply.'
     elif confirmation['status']=='threshold_not_met':
@@ -184,7 +197,8 @@ def contribution_context(p,pins,pool,bucket,position,config,header,block,*,range
                 'This does not prove uninterrupted price history or promise an execution time.')
     warnings=[]
     if not in_range:
-        warnings.append({'code':'LP_OUT_OF_RANGE','message':'The main LP is outside its trading range. '+timing+
+        warnings.append({'code':'LP_OUT_OF_RANGE','message':'The main LP is outside its trading range. '+
+            ('Adding liquidity keeps that range. The main earns no swap fees until price returns or the range changes. ' if existing else '')+timing+
             ' Funded claims and activated-NFT royalty eligibility remain unchanged.'})
     elif existing and (trigger or manual):
         warnings.append({'code':'PORTFOLIO_ADJUSTMENT_PENDING','message':timing+' Reprepare if the physical portfolio or policy changes.'})

@@ -24,6 +24,25 @@ no swap payload. Both simulations must agree on the plan even after tightening
 the caller floor. On drift discard the review, refresh the anchor and recheck
 all limits. A confirmed allowance alone never changes LP or artwork.
 
+For an increase to an existing main, independently compute both gross token
+debts from the change in liquidity, the pinned main ticks and the planned
+post-balancing destination square-root price (Q96). Clamp the price to the
+range and round each positive debt up to whole raw units. Require exact ETH
+and ZZZ equality even if both wrappers agree. A different swap venue's price,
+fees or residual liquidity cannot substitute for the main's inputs.
+
+Check that physical ticks, desired mode, pending revision, placement bounds,
+gap, side width, threshold, policy fingerprint and cooldown agree across the
+same block. Refresh on mismatch. The warning uses the governed threshold.
+Show `LP_OUT_OF_RANGE` before accepting an increase that may currently earn
+no swap fees. The existing range and its clock survive contributions.
+
+Parse native balances and call values as canonical hexadecimal uint256 wei.
+A balance above 9.22 ETH can exceed a signed 64-bit counter. Keep gas and
+block-number limits separate. Before adopting these sources, verify a fresh
+matching backend inventory and checkpoint. Keep prior receipts tied to their
+original sources. See the [isolated scenarios](../evidence/v12-continuity-20261214/INDEX.json).
+
 ## Optional execution-price1 / LP-routing3
 
 Explicit `execution_price_version:1` requires the matching LP3 runtime graph and

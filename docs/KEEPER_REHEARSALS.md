@@ -14,11 +14,14 @@ them. For a fresh rehearsal follow [operations](OPERATIONS.md) and
 
 ## Unsigned V12 recovery rehearsal
 
-Use [the exact 38-file release](../evidence/v12-keeper-20261213/INDEX.json)
+Use [the current 38-file release](../evidence/v12-continuity-20261214/INDEX.json)
 and the [operator steps](OPERATOR_MANUAL.md#run-the-unsigned-v12-keeper).
 From a trusted checkout obtain the reviewed digest independently of the
 candidate being inspected. Set `inactive` to the clean release root.
-For the 13 December rehearsal the expected source-set digest was
+For the receipt timing change use
+`5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c`.
+The [13 December recovery rehearsal](../evidence/v12-keeper-20261213/INDEX.json)
+used the [earlier source](https://github.com/ABEF/AAA/tree/69634911016fe2b786276bdb35a6b30cb6dbe8c6) with digest
 `268eb761bc9e924a57fe1250b9709118b32aa4d84db3cccf07ef40e816f155f7`.
 
 ~~~sh
@@ -31,6 +34,46 @@ configuration or the host. Refuse mismatches and preserve the original.
 Keep the lab captures, backups, logs, synthetic responses and all private
 configuration outside Git.
 
+### Repeat adjustments and staggered activations
+
+For the updated source, compare dry-run decisions against the
+[current capture](../evidence/v12-continuity-20261214/CAPTURE.json). Verify its source digest,
+fixture digest, simulated actions and zero submissions separately. Keep the
+two original recovery results below scoped to their earlier writer.
+
+Use a separate fresh output directory for each of `journey.py`,
+`interruptions.py`, `outside.py` and `staggered.py`. Run from the repository
+root with the reviewed graph cache, original population, pinned local Anvil
+and private reconstruction plan. The first three also require the original
+verified merged overlay. The fourth can start from the original genesis.
+A missing input blocks replay. Never reconstruct from a service journal.
+
+~~~powershell
+python -I -B rehearsal/v12-continuity/journey.py --population $population --cache $graphCache --anvil $anvil --output $fresh
+~~~
+
+Compare the [individual results](../evidence/v12-continuity-20261214/INDEX.json) by scenario.
+Check all holder totals, fee allocations, IDs, prior position retirement and
+padded gas. Retain refusals. The single wide trader move failed in the sparse
+case. The four-trade variant used the authenticated day-eight prefix. Keep
+that difference visible when assessing market depth.
+
+For the independent 28-day timing model run the following in a fresh lab.
+
+~~~sh
+python3 -I -S -B rehearsal/v12-continuity/cadence.py --restart
+~~~
+
+Compare the projection with the [Ubuntu receipt](../evidence/v12-continuity-20261214/UBUNTU.json).
+The isolated worker accepts only the 38 sources, the cadence script and
+`tests_python/test_keeper_v12_writer.py`. Encode each file as base64 in a
+compact, key-sorted JSON object by repository path, then zlib-compress once.
+Verify both compressed and [entry point](../rehearsal/v12-continuity/isolated.py)
+digests independently. Pass the approved compressed digest as the sole
+argument and the bundle on stdin under the private worker limits below.
+Keep network and signing disabled. A fresh pending reload is a simulated
+interruption. It cannot certify process termination or real inclusion times.
+
 ### Reproduce the two stages separately
 
 1. **Guarded graph.** Use fresh private outputs and the authenticated
@@ -39,7 +82,7 @@ configuration outside Git.
    population, graph cache, measured capture and matching Anvil executable.
    The script owns a disposable loopback process. Never point it at an
    operating service. Compare the resulting `capture.json` with
-   [the reference](../evidence/v12-keeper-20261213/CAPTURE.json) before
+   [the original capture](../evidence/v12-keeper-20261213/CAPTURE.json) for the earlier writer before
    approving any transfer. The prior fixture uses real guarded bytecode with
    simulated market, sender, depth and clock. It does not qualify production roles.
 

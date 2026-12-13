@@ -686,6 +686,21 @@ It writes a private journal and heartbeat. It refuses live mode and signer
 configuration. Keep the desktop monitor paused and existing services stopped
 or running exactly as found. Never point this candidate at their files.
 
+For the [updated timing release](../evidence/v12-continuity-20261214/INDEX.json) use the
+38-file digest `5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c`.
+The 13 December journal and recovery proof belong to the previous source.
+Leave them intact. Never change identity fields to pass restore. Recover
+outstanding work with its original writer before reviewing a separate cutover.
+
+With a saved transaction hash and an active observation or reset, this
+version checks the receipt again within 60 seconds of sleep under healthy
+conditions. After recording a receipt, it can wake in one second to recheck
+a due observation. It never resends. A missing hash still needs discovery.
+RPC failures retain backoff. Sleep limits exclude RPC work and block inclusion.
+Alert on a missed sample or repeated resets and record receipt delays, RPC
+latency, lost observation windows and paid reset costs separately. After a
+gap above 300 seconds, start fresh evidence. Never backdate a sample.
+
 1. In a clean, inactive checkout, [verify the 38 source files](KEEPER_REHEARSALS.md#unsigned-v12-recovery-rehearsal).
    Independently verify the deployment and authority record. Do not copy
    the diagnostic configuration or change an old journal's version.
@@ -6157,7 +6172,23 @@ Residual ticks are contained within main ticks. An active residual therefore
 implies an active main under this geometry. If price exits the main, both legs
 are outside on the same asset side. A mixed or fully crossed residual remains
 live inventory; do not delete it, force another residual or infer a missing ID
-from desired mode.60/40 is enforced at replacement, not maintained continuously.
+from desired mode. The default 60/40 bounds apply at replacement. Market
+movements and contributions can change the proportions between adjustments.
+
+**After each change**, compare the prior and confirmed block using the
+[repeated-cycle checks](../evidence/v12-continuity-20261214/INDEX.json).
+
+| Event | Verify before continuing |
+| --- | --- |
+| New activation or repeat growth | The existing main gained liquidity. Existing IDs, residual liquidity, ticks and rebalance clock stayed fixed. Reprice both positions and reconcile entrant shares and incumbent fee checkpoints. |
+| Main outside its range | Entry can still pass using one asset in the main. Warn that it earns no swap fees while outside. An activation is neither a recenter nor proof of fee generation. Check both markets again before maintenance. |
+| Desired mode changes during entry | Count actual LP IDs until a confirmed replacement. Recheck the approved revision. Keep both legs in value, fee and closure calculations, even when the residual has become mixed. |
+| Full replacement in either mode | Reconcile both old balances, including harvested fees and dust. Check zero old liquidity and retired residual mapping, new IDs, applied revision, fresh clock and conserved NFT shares. A later adjustment may open a new residual. |
+| Transfer, feed interruption, expired deadline or reversal | Discard stale preparation. Read current owner, allowance, balances, pending work and a fresh block. Verify the trigger again after jitter. Never repeat an approval or count an invalid observation. |
+
+Record the active cohort separately for each royalty receipt. A later activation
+must not inherit earlier allocated royalties. Keep previously unallocated amounts
+under the existing unallocated-funds rules and check LP claims separately.
 
 At each operating cycle, reconcile pending receipts first; read actual IDs,
 aggregate amounts, desired/applied revisions, both range states, idle/reserves,

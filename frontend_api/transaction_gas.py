@@ -10,6 +10,14 @@ DEFAULT_GAS_LIMIT = 12_000_000
 MAX_REVIEWED_GAS_LIMIT = 64_000_000
 
 
+def wei_quantity(value):
+    """Canonical JSON-RPC uint256 wei, independent of signed history heights."""
+    if (type(value) is not str or len(value) > 66 or
+            re.fullmatch(r'0x(?:0|[1-9a-fA-F][0-9a-fA-F]*)', value) is None):
+        raise ProjectionError('Malformed RPC wei quantity')
+    return int(value, 16)
+
+
 def configured_limit(value):
     if (not isinstance(value, str) or re.fullmatch(r'[1-9][0-9]{0,7}', value) is None or
             not 21000 <= int(value) <= MAX_REVIEWED_GAS_LIMIT):

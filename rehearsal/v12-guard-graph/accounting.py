@@ -50,8 +50,9 @@ def _words(raw):
     return [number(raw[k:k+64]) for k in range(2, len(raw), 64)]
 
 
-def audit_entry(local, ctx, before, after, tx, trace, incumbent_id):
-    """Check a wallet contribution to a funded main plus one existing residual."""
+def audit_entry(local, ctx, before, after, tx, trace, incumbent_id, *, expected_legs=2):
+    """Audit an increase of a funded main, preserving the expected physical portfolio."""
+    need(type(expected_legs) is int and expected_legs in (1, 2), "Expected main or main plus residual")
     a = ctx["contracts"]
     ids = {k: number(v) for k, v in a.items()}
     head = local.head()
@@ -63,7 +64,7 @@ def audit_entry(local, ctx, before, after, tx, trace, incumbent_id):
     owner = number(tx["from"])
     inputs = [amount if token == source else 0 for token in assets]
     need(source in assets and grow in (0, 1) and amount > 0 and minimum > 0 and policy and
-         cap <= 1000 and number(tx["value"]) == inputs[0] and nft != incumbent_id, "Entry request")
+         cap <= 1000 and number(tx.get("value", "0x0")) == inputs[0] and nft != incumbent_id, "Entry request")
 
     def view(ov, role, sig, *args):
         call = dict(to=a[role], gas=hex(1_000_000), data=data(sig, *args))
@@ -101,18 +102,33 @@ def audit_entry(local, ctx, before, after, tx, trace, incumbent_id):
 
     need(both("vault", "bucketCount()") == [1, 1], "Single-bucket scope")
     bucket = val(before, "vault", "bucketAt(uint256)", 0)
+    need(bucket and both("vault", "bucketAt(uint256)", 0) == [bucket] * 2 and
+         both("pools", "contributionPool()") == [pool] * 2, "Contribution pool or bucket drift")
+    config = view(before, "pools", "accounting(bytes32)", pool)
+    need(len(config) == 14 and config[5:7] == [1, 1] and config[10] <= 1000 and
+         config == view(after, "pools", "accounting(bytes32)", pool), "Deposit or venue controls")
+    terms = view(before, "protocol_policy", "entryPolicy()")
+    need(len(terms) == 4 and terms[2] <= 4000 and terms == view(after, "protocol_policy", "entryPolicy()")
+         and both("protocol_policy", "entryFingerprint()") == [policy] * 2, "Entry policy")
+    governed, final_cap = both("migration_budget", "contributionLossBps()")
+    need(governed == final_cap <= cap, "Governed loss exceeds caller review or changed")
     old, new = [view(ov, "vault", "group(uint256)", bucket) for ov in (before, after)]
     main = old[1]
     residual, other = both("liquidity", "secondaryId(uint256)", main)
     need(old[0] == pool and old[:2] == new[:2] and len(old) == 8 and old[5:] == new[5:] and old[7] == 1
-         and main and residual and residual != main and other == residual, "Portfolio identity")
+         and main and bool(residual) == (expected_legs == 2) and residual != main and other == residual
+         and both("liquidity", "activeSecondaryCount()") == [expected_legs - 1] * 2, "Portfolio identity")
+    # The executor checks both directions of the association internally.
+    # Its stable fingerprint deliberately excludes the changing main L.
+    identity, final_identity = both("liquidity", "portfolioFingerprint(uint256)", main)
+    need(identity and identity == final_identity, "Portfolio association")
     spot = view(after, "state_view", "getSlot0(bytes32)", pool)[0]
 
     def leg(token_id):
         pre, post = [view(ov, "position_manager", "getPoolAndPositionInfo(uint256)", token_id)
                      for ov in (before, after)]
         key = b"".join(w.to_bytes(32, "big") for w in pre[:5])
-        need(len(pre) == 6 and pre == post and number(digest(key)) == pool and
+        need(len(pre) == 6 and pre == post and pre[:5] == config[:5] and number(digest(key)) == pool and
              tuple(pre[:2]) == assets and pre[4] == 0 and
              both("position_manager", "ownerOf(uint256)", token_id) == [ids["vault"]] * 2 and
              both("position_manager", "subscriber(uint256)", token_id) == [0, 0], "Physical LP custody")
@@ -125,7 +141,7 @@ def audit_entry(local, ctx, before, after, tx, trace, incumbent_id):
         return bounds, l0, l1
 
     bounds, prior, final = leg(main)
-    aux, l0, l1 = leg(residual)
+    aux, l0, l1 = leg(residual) if residual else (None, 0, 0)
     delta = final - prior
     need(l0 == l1 and delta >= minimum, "Unexpected residual or main liquidity")
     debt = _amounts(bounds, spot, delta, True)
@@ -137,6 +153,18 @@ def audit_entry(local, ctx, before, after, tx, trace, incumbent_id):
     need(tuple(spent) == debt, "Real gross amounts vs settlement")
     harvests = events("vault", "FeesCollected(uint256,uint256,uint256)", [bucket])
     need(len(harvests) == 2 and all(len(row) == 2 for row in harvests), "Fee checkpoints")
+    # Each nonzero harvest gets its own basket calculation. Existing dust
+    # settles before the first receipt and each new remainder settles before
+    # the next weight change. Compare the actual per-asset event sequence.
+    allocated = digest(b"FeesAllocated(uint256,address,uint256,uint256)")
+    settled = digest(b"MembershipDustSettled(uint256,address,uint256)")
+    fee_events = {asset: [] for asset in assets}
+    for row in logs:
+        topic, *indexed = row["topics"]
+        if row["address"] == a["fees"] and topic in (allocated, settled):
+            need(len(indexed) == 2 and number(indexed[0]) == bucket and number(indexed[1]) in assets,
+                 "Fee event domain")
+            fee_events[number(indexed[1])].append((topic, _words(row["data"])))
     releases = [[], []]
     prices = []
     def tree(book):
@@ -153,6 +181,13 @@ def audit_entry(local, ctx, before, after, tx, trace, incumbent_id):
         dust = both("fees", "dust(uint256,address)", bucket, asset)
         # Membership settles earlier dust before the two independent fee flushes.
         first, later = [divmod(row[i], 20) for row in harvests]
+        expected = [(settled, [dust[0]])] if dust[0] else []
+        for baskets, remainder in (first, later):
+            if baskets or remainder:
+                expected.append((allocated, [20 * baskets, remainder]))
+            if remainder:
+                expected.append((settled, [remainder]))
+        need(fee_events[asset] == expected, "Incumbent dust or harvest checkpoint sequence")
         units = first[0] + later[0]
         releases[0].append(compound[0] + first[0])
         releases[1].append(later[0])
@@ -190,7 +225,7 @@ def audit_entry(local, ctx, before, after, tx, trace, incumbent_id):
 
     def lp_value(liquidity):
         main_raw = _amounts(bounds, spot, liquidity)
-        aux_raw = _amounts(aux, spot, l0)
+        aux_raw = _amounts(aux, spot, l0) if aux else (0, 0)
         return usd([x + y for x, y in zip(main_raw, aux_raw, strict=True)])
 
     # The existing portfolio is repriced at placement spot, with pre-swap USD marks.
@@ -201,9 +236,23 @@ def audit_entry(local, ctx, before, after, tx, trace, incumbent_id):
     marginal = final_lp - prior_lp
     net = final_lp + usd(new[2:4]) - incumbent
     gross, upper = usd(inputs), usd(inputs, True)
-    required = upper - upper * cap // 10_000
-    need(new[4] - old[4] == gross and min(net, marginal) >= required > 0 and incumbent > 0,
-         "Deposit or marginal floor")
+    # The caller ceiling admits or rejects the governed cap. It never replaces
+    # the stricter cap, or the independent venue, idle and per-NFT constraints.
+    required = upper - upper * governed // 10_000
+    venue_floor = upper * (10_000 - config[10]) // 10_000
+    paid, updated = both("vault", "contributionUSD(uint256)", nft)
+    idle_usd = usd(new[2:4])
+    need(new[4] - old[4] == updated - paid == gross >= max(terms[grow], config[12]) and
+         updated <= config[13] and min(net, marginal) >= required > 0 and net >= venue_floor and
+         idle_usd <= (final_lp + idle_usd) * terms[2] // 10_000 and incumbent > 0,
+         "Deposit, per-NFT, marginal, venue or idle floor")
+    verified, = events("contribution_pricing",
+                       "ContributionVerified(uint256,uint256,uint256,uint256,uint256,uint256,uint160,bytes32)",
+                       [nft, bucket])
+    need(len(verified) == 6 and verified[:5] == [gross, upper, marginal, net, spot] and verified[5] and
+         events("activation_entry",
+                "SourceContributed(address,uint256,bytes32,address,uint256,uint256,address,uint256,bool)",
+                [owner, nft, pool]) == [[source, amount, gross, source, amount, grow]], "Contribution receipt")
     supply, updated_supply = both("vault", "bucketTotalShares(uint256)", bucket)
     issued = supply * net // incumbent
     old_shares, new_shares = both("vault", "sharesOf(uint256)", nft)

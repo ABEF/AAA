@@ -7,6 +7,7 @@ from __future__ import annotations
 import re
 
 from frontend_api.service import ProjectionError, ZERO, _address_word, _quantity
+from frontend_api.transaction_gas import wei_quantity
 from zzz_ops.abi import address, calldata, decode_words, keccak256
 
 EXECUTE_DIRECT_V3 = 'executeReviewed((uint256,bytes32,address,uint256,uint128,uint256,bool),uint16,bytes32)'
@@ -119,7 +120,7 @@ def lp_execution_frame(mint,pins,request,create):
     executed=child(mint,pins['liquidity'],executor,method,'CALL')
     if (executed.get('input','').lower()!=mint.get('input','').lower() or
             executed.get('output')!=mint.get('output') or
-            _quantity(executed.get('value','0x0'))!=_quantity(mint.get('value','0x0'))):
+            wei_quantity(executed.get('value','0x0'))!=wei_quantity(mint.get('value','0x0'))):
         raise ProjectionError('Accounting5 typed Executor call differs from its Manager wrapper')
     return executed,executor
 
@@ -201,6 +202,24 @@ def _verify_contribution_plan(frame, plan, balances, req):
         raise ProjectionError('Same-snapshot contribution plan changed')
 
 
+def _verify_increase_debts(price, ticks, added, spent):
+    """Match both gross v4 debts for the existing main, without trusting a helper trace."""
+    from zzz_ops.tick_math import MIN_SQRT, MAX_SQRT, MIN_TICK, MAX_TICK, sqrt_price_at_tick
+    lower, upper = ticks
+    if not (MIN_SQRT <= price < MAX_SQRT and MIN_TICK <= lower < upper <= MAX_TICK and
+            0 < added < 2**128):
+        raise ProjectionError('Invalid main LP debt inputs')
+    a, b = sqrt_price_at_tick(lower), sqrt_price_at_tick(upper)
+    mark = min(b, max(a, price))
+    # v4 rounds principal owed UP, unlike portfolio valuation. For positive
+    # integers ceil(ceil(n / b) / mark) == ceil(n / (b * mark)).
+    denominator = b * mark
+    eth = ((added << 96) * (b - mark) + denominator - 1) // denominator
+    zzz = (added * (mark - a) + (1 << 96) - 1) >> 96
+    if spent != (eth, zzz):
+        raise ProjectionError('Main LP increase differs from gross ETH or ZZZ debt')
+
+
 def pricing_witness(root,vault,check,pins,req,gross,economics,verify_historical):
     """Match the native dual-price phase machine; never reinterpret old traces."""
     helper=pins['contribution_pricing'];budget=pins['budget'];bucket=req['bucket']
@@ -275,7 +294,7 @@ def pricing_witness(root,vault,check,pins,req,gross,economics,verify_historical)
         balanced=child(vault,pins['vault'],pins['liquidity'],BALANCE,'CALL')
         expected=static_data(BALANCE,req['pool'],req['old_lp_id'],req['_contribution_amount0'],req['_contribution_amount1'],req['deadline'])
         if (balanced['input'].lower()!=expected or
-                _quantity(balanced.get('value','0x0'))!=(req['_contribution_amount0'] if req['token0']==ZERO else 0) or
+                wei_quantity(balanced.get('value','0x0'))!=(req['_contribution_amount0'] if req['token0']==ZERO else 0) or
                 not index(navs[0])<index(balanced)<index(navs[1])):
             raise ProjectionError('LP balancing did not isolate the exact entrant budget')
         balances=[int(value,16) for value in words(balanced.get('output'),2)]
@@ -416,7 +435,7 @@ def measure(trace, tx, pins, request, gross, max_slippage, verify_historical=Non
         stack.extend((x, depth + 1) for x in children)
     if (root.get('type') != 'CALL' or root.get('from', '').lower() != tx['from'] or
             root.get('to', '').lower() != tx['to'] or root.get('input', '').lower() != tx['data'] or
-            _quantity(root.get('value', '0x0')) != int(tx['value'], 16) or root.get('output', '0x') != '0x'):
+            wei_quantity(root.get('value', '0x0')) != int(tx['value'], 16) or root.get('output', '0x') != '0x'):
         raise ProjectionError('Trace is not the exact unsigned Entry operation')
     gas_used = _quantity(root.get('gasUsed'))
     if not 0 < gas_used <= int(tx['gas'], 16):
@@ -452,7 +471,7 @@ def measure(trace, tx, pins, request, gross, max_slippage, verify_historical=Non
         converted=child(root,pins['entry'],req['v4_executor'],'execute(bytes32,uint256,uint256,uint256)','CALL')
         expected=calldata('execute(bytes32,uint256,uint256,uint256)',req['route'],req['amount'],req['minimum_out'],req['deadline'])
         if (converted['input'].lower()!=expected or int(words(converted.get('output'),1)[0],16)!=acquired or
-                _quantity(converted.get('value','0x0'))!=(req['amount'] if req['source']==ZERO else 0)):
+                wei_quantity(converted.get('value','0x0'))!=(req['amount'] if req['source']==ZERO else 0)):
             raise ProjectionError('Typed v4 child call differs from exact reviewed conversion')
     a0, a1 = (acquired, 0) if req['output'] == req['token0'] else (0, acquired)
     if dual_pricing:
@@ -465,7 +484,7 @@ def measure(trace, tx, pins, request, gross, max_slippage, verify_historical=Non
     vault = child(root, pins['entry'], pins['vault'], signature, 'CALL')
     if vault['input'].lower() != calldata(signature, *args) or vault.get('output', '0x') != '0x':
         raise ProjectionError('Vault did not receive the exact owner contribution')
-    if native_profile and _quantity(vault.get('value', '0x0')) != (a0 if req['token0'] == ZERO else 0):
+    if native_profile and wei_quantity(vault.get('value', '0x0')) != (a0 if req['token0'] == ZERO else 0):
         raise ProjectionError('Vault child call does not carry the exact declared native contribution')
     candidates = [x for x in vault.get('calls', []) if x.get('from','').lower()==pins['vault'] and
                   x.get('to','').lower()==pins['budget'] and
@@ -550,7 +569,7 @@ def measure(trace, tx, pins, request, gross, max_slippage, verify_historical=Non
     if native_profile:
         amount0_slot = 3 if create else 2
         expected_value = int(params[amount0_slot], 16) if req['token0'] == ZERO else 0
-        if _quantity(mint.get('value', '0x0')) != expected_value:
+        if wei_quantity(mint.get('value', '0x0')) != expected_value:
             raise ProjectionError('LP child call does not carry the exact declared native budget')
     output = words(mint.get('output'), 3 if create else 2)
     if req.get('lp_routing_version',0) in (1,2,3) and any(int(used,16)>budget for used,budget in zip(output[1:] if create else output,req['_lp_balanced'])):
@@ -578,6 +597,11 @@ def measure(trace, tx, pins, request, gross, max_slippage, verify_historical=Non
     added = values[-1] - (0 if create else values[0])
     if added < req['minimum_lp'] or added <= 0:
         raise ProjectionError('LP units do not meet the requested minimum')
+    if not create and req.get('mint_integration_version') == 3 and execution_price:
+        # Both a new activation and a top-up can increase an existing main.
+        # The selected venue's price can differ from the destination mark.
+        _verify_increase_debts(req['_contribution_plan'][6], req['_ticks'], added,
+                               tuple(int(x, 16) for x in output))
     return {'source_usd_18': gross, 'required_deployed_usd_18': floor,
             'marginal_deployed_usd_18': deployed - incumbent_deployed,
             'net_contribution_usd_18': net, 'shares_added_raw': issued,

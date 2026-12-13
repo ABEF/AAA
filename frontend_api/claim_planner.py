@@ -12,6 +12,7 @@ import re
 from functools import partial
 
 from frontend_api.service import ProjectionError, _bool, _quantity
+from frontend_api.transaction_gas import wei_quantity
 from frontend_api.fixed_artwork import provenance, verify_id
 from frontend_api.transactions import (DRAFT_LIFETIME, MAX_CLAIMS,
     MAX_SNAPSHOT_AGE, TransactionInputError, GasHeadroomError, _activation_weight, _parse)
@@ -74,11 +75,11 @@ def _opaque_execution(error, method):
     return False
 
 
-def _bounded_quantity(value):
+def _bounded_quantity(value, *, balance=False):
     if not isinstance(value, str) or len(value) > 66:
         return None
     try:
-        return _quantity(value)
+        return wei_quantity(value) if balance else _quantity(value)
     except ProjectionError:
         return None
 
@@ -150,7 +151,7 @@ class _SnapshotReads:
                 self.trial['error'] = (method, error)
             raise
         if method in ('eth_estimateGas', 'eth_gasPrice', 'eth_getBalance'):
-            self.trial[method] = _bounded_quantity(value)
+            self.trial[method] = _bounded_quantity(value, balance=method == 'eth_getBalance')
         if execution and params and isinstance(params[0], dict):
             self.trial['gas_cap'] = _bounded_quantity(params[0].get('gas'))
         if method == 'eth_getBlockByHash' and isinstance(value, dict):

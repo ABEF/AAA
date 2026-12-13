@@ -1,5 +1,6 @@
 """Synthetic, explicitly V12-only unsigned preparation at a pinned block."""
 from zzz_ops.abi import keccak256
+from zzz_ops.tick_math import sqrt_price_at_tick
 from tests_python.v12_wallet_fixture import bind_v12, put_artwork
 from tests_python.v10_website_fixture import Current7Activation, data
 from tests_python.export_v10_website_fixtures import ClaimRPC
@@ -47,6 +48,14 @@ class FixedActivation(Current7Activation):
                     output=words(self.pool,int(self.source==ZERO),self.amount-amount_out,amount_out,
                                  amount_out,2**96,2**96,1,1,2**96,0,0,10020,10**24))
         vault['calls'][4]['calls']=[plan]
+        # The older mock's 1,000 raw liquidity units cannot consume its
+        # reported ETH/ZZZ. Use v4's limiting side at this fixture's unit price.
+        q96 = 1 << 96
+        a = sqrt_price_at_tick(self.q.lower)
+        b = sqrt_price_at_tick(self.q.upper)
+        delta = min(amount_out * b // (b - q96), amount_out * q96 // (q96 - a))
+        before, after = vault['calls'][7]['calls'][0]['calls']
+        after['output'] = words(int(before['output'], 16) + delta)
         return root
 
 def setup(case,**kw):
@@ -79,6 +88,95 @@ def claims(f):
 
 
 class V12UnsignedPreparation(unittest.TestCase):
+    def test_refuse_mixed_main_and_residual_snapshots_before_simulation(self):
+        from unittest.mock import patch
+        from frontend_api import portfolio_v6
+        read = portfolio_v6._read_bucket_proof
+        for field in ('tick_lower', 'desired_residual_enabled', 'configuration_pending',
+                      'residual_side_bps', 'residual_gap_spacings'):
+            with self.subTest(field=field):
+                f = setup(self, increase=True, residual=True)
+                def inconsistent(*args, **kwargs):
+                    proof, fingerprint = read(*args, **kwargs)
+                    if field == 'tick_lower':
+                        proof['physical_legs'][0][field] -= 1
+                    elif isinstance(proof[field], bool):
+                        proof[field] = not proof[field]
+                    else:
+                        proof[field] += 1
+                    return proof, fingerprint
+                with patch.object(portfolio_v6, '_read_bucket_proof', inconsistent):
+                    with self.assertRaisesRegex(ProjectionError, 'within the contribution snapshot'):
+                        f.service.prepare(f.request)
+                self.assertEqual(0, f.trace_count)
+
+    def test_disagreement_uses_governed_threshold_for_pending_growth(self):
+        f = setup(self, increase=True, residual=True)
+        f.put(f.c['portfolio_policy'], 'thresholdBps()', values=(8125,))
+        f.put(f.c['rebalance_confirmation'], 'marketSides(uint256)', (f.bucket,), (1, 0))
+        context = f.service.prepare(f.request)['liquidity_context']
+        self.assertFalse(context['rebalance_confirmation']['cooldown_elapsed'])
+        self.assertEqual(8125, context['rebalance']['trigger_bps'])
+        self.assertFalse(context['rebalance']['eligible_at_snapshot'])
+        self.assertIn('81.25%', context['warnings'][0]['message'])
+
+    def test_money_domain_does_not_change_the_header_domain(self):
+        from frontend_api.claim_planner import _bounded_quantity
+        from frontend_api.service import _quantity
+        from frontend_api.transaction_gas import wei_quantity
+        for value in (0, (1 << 63)-1, 1 << 63, 10**21, (1 << 256)-1):
+            self.assertEqual(value, wei_quantity(hex(value)))
+            self.assertEqual(value, _bounded_quantity(hex(value), balance=True))
+        with self.assertRaises(ProjectionError):
+            _quantity(hex(1 << 63))
+        self.assertIsNone(_bounded_quantity(hex(1 << 63)))
+        for value in (None, True, 1, '1', '0x', '0x00', '-0x1', '0x-1', '0x1\n', hex(1 << 256)):
+            with self.assertRaises(ProjectionError):
+                wei_quantity(value)
+            self.assertIsNone(_bounded_quantity(value, balance=True))
+
+    def test_large_wallet_still_needs_separate_gas_and_valid_balance(self):
+        from frontend_api.activation import ActivationInputError
+        f = setup(self, increase=False, residual=True)
+        original = f.call
+        self.assertGreater(f.amount, 1 << 63)
+        # A large enough balance for the principal can still be short of gas.
+        f.call = lambda m, p: hex(f.amount) if m == 'eth_getBalance' else original(m, p)
+        with self.assertRaisesRegex(ActivationInputError, 'separate estimated gas'):
+            f.service.prepare(f.request)
+        f.call = lambda m, p: hex(1 << 256) if m == 'eth_getBalance' else original(m, p)
+        with self.assertRaisesRegex(ProjectionError, 'wei quantity'):
+            f.service.prepare(f.request)
+
+    def test_existing_main_checks_both_gross_debts_after_balancing(self):
+        for increase, residual, token_idx in ((True, True, 1), (False, False, 0)):
+            with self.subTest(increase=increase, residual=residual, token_idx=token_idx):
+                f = setup(self, increase=increase, residual=residual)
+                original = f.trace
+                def understate(tx):
+                    root = original(tx)
+                    manager = root['calls'][1]['calls'][7]
+                    pair = [f.amount * 99 // 200] * 2
+                    pair[token_idx] -= 1
+                    # The wrappers agree, both are below budget, and the LP
+                    # delta is unchanged. Neither can conceal a fee offset.
+                    manager['output'] = manager['calls'][0]['output'] = words(*pair)
+                    return root
+                f.trace = understate
+                with self.assertRaisesRegex(ProjectionError, 'gross ETH or ZZZ debt'):
+                    f.service.prepare(f.request)
+
+    def test_debt_rounding_with_one_sided_main_and_exact_boundaries(self):
+        from frontend_api.activation_trace import _verify_increase_debts
+        # At +/-1 tick and L=1 the positive debts are each under a raw
+        # unit. A correct increase rounds each nonzero obligation up.
+        for tick, expected in ((-2, (1, 0)), (-1, (1, 0)), (0, (1, 1)),
+                               (1, (0, 1)), (2, (0, 1))):
+            price = sqrt_price_at_tick(tick)
+            _verify_increase_debts(price, (-1, 1), 1, expected)
+            with self.assertRaisesRegex(ProjectionError, 'gross ETH or ZZZ debt'):
+                _verify_increase_debts(price, (-1, 1), 1, (0, 0))
+
     def test_exact_native_activation_and_fixed_token_growth(self):
         for growth, asset in [(False,ZERO),(True,addr(20))]:
             with self.subTest(growth=growth):

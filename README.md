@@ -22,6 +22,9 @@ and [current qualification results](TODO.md#evidence-by-release).
 The [V12 keeper](docs/OPERATOR_MANUAL.md#run-the-unsigned-v12-keeper) can
 simulate maintenance and recover a pending journal in isolation. It cannot sign
 or send transactions. Management records and diagnostics remain unsigned.
+The [multi-week rehearsal](evidence/v12-continuity-20261214/INDEX.json) tracks repeat contributions
+through one and two LP positions and measures the timing cost of restarts
+with simulated receipts.
 
 The [V12 backend](TODO.md#evidence-by-release) now
 checks fixed artwork and original NFT identity across portfolio reads,

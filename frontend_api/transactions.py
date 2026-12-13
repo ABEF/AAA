@@ -18,7 +18,7 @@ from frontend_api.fixed_artwork import expected, provenance, verify_id
 from zzz_ops.abi import address, calldata, decode_words, keccak256
 from zzz_ops.work_budget import bounded_request, expire_at
 from frontend_api.transaction_gas import (DEFAULT_GAS_LIMIT, GasReview,
-    configured_limit, observe as observe_gas_policy)
+    configured_limit, observe as observe_gas_policy, wei_quantity)
 
 MINT_PRICE = 50_000_000_000_000_000
 MAX_CLAIMS = 32
@@ -164,7 +164,7 @@ class Transactions:
         limit = min(cap, padded)
         if limit * price > self.config.max_fee:
             raise ProjectionError('Network fee exceeds the reviewed bound')
-        balance = _quantity(p.rpc.call('eth_getBalance', [tx['from'], block]))
+        balance = wei_quantity(p.rpc.call('eth_getBalance', [tx['from'], block]))
         if balance < int(tx['value'], 16) + limit * price:
             raise TransactionInputError('Wallet lacks native currency for value and separate estimated gas')
         return {'estimated_units': str(estimate), 'suggested_limit': str(limit), 'price_wei': str(price),

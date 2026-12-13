@@ -10,7 +10,7 @@ from frontend_api.liquidity_context import contribution_context
 from frontend_api.service import ProjectionError, UnknownNFT, ZERO, _address_word, _bool, _hash, _keys, _quantity, token_id
 from zzz_ops.abi import address, calldata, decode_words, keccak256
 from zzz_ops.work_budget import bounded_request, expire_at
-from frontend_api.transaction_gas import DEFAULT_GAS_LIMIT, GasReview, observe as observe_gas_policy
+from frontend_api.transaction_gas import DEFAULT_GAS_LIMIT, GasReview, observe as observe_gas_policy, wei_quantity
 
 GAS_CAP = DEFAULT_GAS_LIMIT  # Historical activation schema1, unchanged.
 SNAPSHOT_AGE = 120
@@ -75,7 +75,7 @@ class ActivationTransactions:
         limit = min(cap, padded)
         if self.config.schema == 2 and limit * price > self.config.max_network_fee:
             raise ProjectionError('Network fee exceeds the reviewed bound')
-        balance = _quantity(self.p.rpc.call('eth_getBalance',[tx['from'],block]))
+        balance = wei_quantity(self.p.rpc.call('eth_getBalance',[tx['from'],block]))
         if balance < int(tx['value'],16) + limit * price:
             raise ActivationInputError('Wallet lacks native currency for contribution and separate estimated gas')
         return {'estimated_units':str(estimate),'suggested_limit':str(limit),'price_wei':str(price),

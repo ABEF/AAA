@@ -690,13 +690,25 @@ class Keeper:
         # Optional-job/metadata degradation remains unhealthy, but must not
         # stretch a known confirmation's polling deadline. Actual cycle-level
         # RPC/recovery failures retain the historical exponential backoff.
-        known = (self.state.get(self._confirmation_namespace()) or self.state.get(CONFIRMATION_RESETS) or
+        recovery = (self.state.get(CONFIRMATION_RESETS) or
             any(record['awaiting_healthy_read'] for record in self.state.get(CONFIRMATION_CLEARS,{}).values()))
+        known = self.state.get(self._confirmation_namespace()) or recovery
         if self.rebalance_confirmation.version in (1,2,3) and known and not self._cycle_error:
             # Saved confirmation maturity/jitter can be sooner than the outer
             # interval. Count work since the latest validated head too; adding a
             # full sleep after slow RPCs can otherwise miss the strict gap.
-            if self.state.get('pending') or self._poll_clock is None:return interval
+            pending = self.state.get('pending')
+            if pending:
+                if not self._v12 or not pending.get('hash'):return interval
+                # A known hash occupies the only sender slot. Poll its receipt
+                # without consuming the entire four-minute sampling interval.
+                interval = min(interval,60)
+            # V12 deliberately stops after booking a receipt. A due deadline
+            # has not yet been attempted in that cycle. Wake once for fresh
+            # validation, keeping ordinary blocked retries and RPC backoff.
+            settled = self._v12 and (self._recovery_refresh_due or self.confirmed_reverts)
+            if settled and recovery:return 1
+            if self._poll_clock is None:return interval
             stamp,captured = self._poll_clock
             elapsed = time.monotonic()-captured
             if not math.isfinite(elapsed) or not 0<=elapsed<=600:return interval
@@ -707,7 +719,7 @@ class Keeper:
                 if record['execute_after']:deadline = min(deadline,record['execute_after'])
                 # An already-blocked job must not cause a one-second busy loop.
                 # Retrying a read adds no permission or paid observation itself.
-                remaining = 60 if deadline<=now else math.ceil(deadline-now)
+                remaining = (1 if settled else 60) if deadline<=now else math.ceil(deadline-now)
                 delay = min(delay,remaining)
             return max(1,delay)
         # Refresh-only recovery never supersedes a known sample/jitter deadline.

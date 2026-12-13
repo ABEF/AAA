@@ -1,0 +1,31 @@
+{
+  "adjustments": 55,
+  "days": 28,
+  "jitter_seconds": [
+    71,
+    297
+  ],
+  "journal_restored": true,
+  "live_approval": false,
+  "maximum_sample_gap_seconds": 241,
+  "reasons": {
+    "market": 27,
+    "policy": 28
+  },
+  "receipts": {
+    "observation": 144,
+    "reset": 26
+  },
+  "runtime_sends": 0,
+  "scope": "28-day projected adjustment windows. Idle spans omitted. Simulated status, LP transitions, field changes and observation/reset receipts. No pricing, trades or live timing proof.",
+  "signing": false,
+  "simulated_nonce": 170,
+  "source_set_sha256": "5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c",
+  "timing_checks": 371,
+  "transitions": {
+    "1->1": 6,
+    "1->2": 21,
+    "2->1": 21,
+    "2->2": 7
+  }
+}
