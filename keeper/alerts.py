@@ -29,6 +29,7 @@ MAX_DELIVERIES=8
 MAX_HTTP_BYTES=8192
 HTTP_SECONDS=2
 OBSERVER_SOURCE_FILES=('keeper/alerts.py','scripts/keeper-alerts.py',*recovery_bundle.PRODUCER_FILES)
+_CONFIGURED_RELEASE = object()
 REASONS=frozenset(('configuration_unavailable','input_identity_invalid','health_unavailable',
  'health_stale','health_identity_mismatch','health_not_healthy','journal_unavailable',
  'journal_identity_mismatch','pending_ambiguous','pending_prolonged','backup_unavailable',
@@ -139,10 +140,16 @@ def _event_valid(event):
     expected=_digest([1,event['scope_sha256'],event['sequence'],event['type'],event['reason_code']])
     _need(event['event_id']==expected,'sidecar_state')
 
-def _load_state(path,budget):
-    if not path.exists():return {'schema':1,'scope_sha256':None,'sequence':0,'last_observed_at':0,'active':{},'pending':None,'outbox':[]}
+def _load_state(path,budget,*,v12_identity=None):
+    # Never rebind an old outbox or pending-age clock to the V12 profile.
+    release = {}
+    if v12_identity is not None:
+        _need(_hex(v12_identity) and int(v12_identity,16)>0,'input_identity')
+        release['v12_identity'] = v12_identity
+    if not path.exists():return {'schema':1,'scope_sha256':None,'sequence':0,'last_observed_at':0,'active':{},'pending':None,'outbox':[],**release}
     state=_decode(_read(path,MAX_STATE_BYTES,budget))
-    _need(set(state)=={'schema','scope_sha256','sequence','last_observed_at','active','pending','outbox'}
+    _need(set(state)=={'schema','scope_sha256','sequence','last_observed_at','active','pending','outbox',*release}
+     and state.get('v12_identity')==v12_identity
      and type(state['schema'])is int and state['schema']==1 and
      (state['scope_sha256']is None or _hex(state['scope_sha256'])),'sidecar_state')
     _uint(state['sequence']);_uint(state['last_observed_at'])
@@ -222,7 +229,8 @@ def _pending(state,health,identity,prior,now):
 
 def run_once(config_path,*,working_directory,backup_bundle,backup_manifest_sha256,backup_config_path,
              directory,max_health_age_seconds,max_backup_age_seconds,pending_max_age_seconds,
-             receiver=None,allow_dry_run=False,now=None,max_seconds=60,max_bytes=recovery_bundle.DEFAULT_BYTES):
+             receiver=None,allow_dry_run=False,now=None,max_seconds=60,max_bytes=recovery_bundle.DEFAULT_BYTES,
+             expected_v12_identity=_CONFIGURED_RELEASE,expected_config_sha256=None):
     """Observe once, persist before delivery, and return only sanitized facts.
 
     Missing/invalid inputs cannot produce a recovery. A recorded pending grace
@@ -243,8 +251,28 @@ def run_once(config_path,*,working_directory,backup_bundle,backup_manifest_sha25
         # The first bounded read rejects FIFOs/oversized files before its reader.
         cfg_raw=_read(cfg_path,MAX_CONFIG_BYTES,budget)
         _,checked_raw,config,current_identity=recovery_bundle._configuration(cfg_path,budget)
-        _need(checked_raw==cfg_raw,'input_identity')
     except Exception:reasons.append('configuration_unavailable')
+    else:
+        _need(checked_raw==cfg_raw,'input_identity')
+    # A scheduler can pin the exact configuration, including paths and gas
+    # policy that are outside the deployment identity. Check before any lock,
+    # delivery or sidecar write, and retain the final source and byte checks.
+    if expected_config_sha256 is not None:
+        _need(_hex(expected_config_sha256) and cfg_raw is not None and
+              _sha(cfg_raw)==expected_config_sha256,'input_identity')
+    identity = current_identity.get('v12_identity') if current_identity else None
+    if expected_v12_identity is not _CONFIGURED_RELEASE:
+        _need(identity == expected_v12_identity,'input_identity')
+    if identity is not None:
+        _need(allow_dry_run and config is not None and config.get('keeper_release') == 12,'input_identity')
+    elif cfg_raw is not None and current_identity is None:
+        # A malformed or unadmitted V12 must never initialize a legacy state.
+        try:
+            candidate = _decode(cfg_raw,allow_floats=True)
+        except Exception:
+            raise AlertRefusal('input_identity') from None
+        _need('keeper_release' not in candidate and candidate.get('canonical_schema')!=12
+              and candidate.get('mint_artwork_profile')!=3,'input_identity')
     try:backup_cfg_raw=_read(backup_cfg_path,MAX_CONFIG_BYTES,budget)
     except Exception:reasons.append('backup_unavailable')
     protected=[cfg_path,backup_cfg_path,bundle]
@@ -262,7 +290,7 @@ def run_once(config_path,*,working_directory,backup_bundle,backup_manifest_sha25
     try:guard=process_lock(sidecar/'alert.lock');guard.__enter__()
     except Exception:raise AlertRefusal('sidecar_lock')from None
     try:
-        state=_load_state(sidecar/'state.json',budget)
+        state=_load_state(sidecar/'state.json',budget,v12_identity=identity)
         if now<state['last_observed_at']:reasons.append('clock_retreat')
         observed_at=max(now,state['last_observed_at'])
         if config is not None:
@@ -280,7 +308,7 @@ def run_once(config_path,*,working_directory,backup_bundle,backup_manifest_sha25
                 journal=recovery_bundle._state(journal_raw,current_identity)
             except Exception:reasons.append('journal_unavailable')
         try:
-            sources=recovery_bundle.source_hashes(budget=budget)
+            sources=recovery_bundle.source_hashes(budget=budget,config=config)
             observer_sources=recovery_bundle._sources(OBSERVER_SOURCE_FILES,budget)
         except Exception:reasons.append('source_unavailable')
         if backup_cfg_raw is not None:
@@ -317,7 +345,7 @@ def run_once(config_path,*,working_directory,backup_bundle,backup_manifest_sha25
             if backup_cfg_raw is not None:_need(_read(backup_cfg_path,MAX_CONFIG_BYTES,budget)==backup_cfg_raw,'input_identity')
             if health_raw is not None:_need(_read(health_path,MAX_HEALTH_BYTES,budget)==health_raw,'input_identity')
             if journal_raw is not None:_need(_read(journal_path,max_bytes,budget)==journal_raw,'input_identity')
-            _need(recovery_bundle.source_hashes(budget=budget)==sources,'input_identity')
+            _need(recovery_bundle.source_hashes(budget=budget,config=config)==sources,'input_identity')
             _need(recovery_bundle._sources(OBSERVER_SOURCE_FILES,budget)==observer_sources,'input_identity')
         except Exception:
             reasons.append('input_identity_invalid');health_ok=backup_ok=False;ordinary=False

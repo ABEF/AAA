@@ -110,7 +110,7 @@ def _selection(raw, context):
         value['schema'] == 1 and value['kind'] == 'popl-keeper-selected-backup' and
         value['policy_sha256'] == context['policy_sha256'] and
         value['configuration_sha256'] == context['policy']['configuration_sha256'] and
-        value['identity'] == context['identity'] and
+        recovery._json(value['identity']) == recovery._json(context['identity']) and
         type(value['generation']) is str and len(value['generation']) == 41 and
         value['generation'].startswith('snapshot-') and
         all(ch in '0123456789abcdef' for ch in value['generation'][9:]) and
@@ -119,10 +119,14 @@ def _selection(raw, context):
     return value
 
 
-def _observer(raw):
+def _observer(raw, *, v12_identity=None):
     """Validate existing schema1 bytes, without the observer's missing-file default."""
     value = alerts._decode(raw)
-    _need(set(value) == {'schema', 'scope_sha256', 'sequence', 'last_observed_at', 'active', 'pending', 'outbox'}
+    fields = {'schema', 'scope_sha256', 'sequence', 'last_observed_at', 'active', 'pending', 'outbox'}
+    if v12_identity is not None:
+        fields.add('v12_identity')
+        _need(scheduling._hash(v12_identity) and value.get('v12_identity') == v12_identity, 'source_identity')
+    _need(set(value) == fields
         and type(value['schema']) is int and value['schema'] == 1 and
         (value['scope_sha256'] is None or alerts._hex(value['scope_sha256'])))
     alerts._uint(value['sequence']); alerts._uint(value['last_observed_at'])
@@ -181,7 +185,8 @@ def _source_files(context, current):
     selection_raw = recovery._read(dirs['scheduler_directory'] / scheduling.SELECTION_NAME,
         scheduling.MAX_SELECTION_BYTES, budget)
     alert_raw = recovery._read(dirs['alert_directory'] / 'state.json', alerts.MAX_STATE_BYTES, budget)
-    selected = _selection(selection_raw, context); observer = _observer(alert_raw)
+    selected = _selection(selection_raw, context)
+    observer = _observer(alert_raw, v12_identity=context['identity'].get('v12_identity'))
     folder = dirs['backup_directory'] / selected['generation']
     _need(len(selection_raw) + len(alert_raw) + (folder / 'manifest.json').lstat().st_size +
         (folder / 'journal.json').lstat().st_size <= budget.maximum, 'resource_budget')
@@ -226,6 +231,9 @@ def _fits(raw, manifest, selected, maximum):
 
 def _same_capture(context, selected, observer, raw, producer, current):
     scheduling._stable(context)
+    if 'keeper_release' in context['identity']:
+        _need(all(producer[name] == context['policy']['source_files_sha256'][name]
+                  for name in PRODUCER_FILES), 'source_identity')
     again_selected, again_observer, again_raw = _source_files(context, current)
     _need(again_selected == selected and again_observer == observer and again_raw == raw,
         'source_snapshot_changed')
@@ -260,11 +268,15 @@ def _verified(bundle, pin, context, *, max_age_seconds, minimum_created_at, curr
         all(manifest.get(key) is value for key, value in FLAGS.items()), 'package_inventory')
     _need(manifest['policy_sha256'] == context['policy_sha256'] and
         manifest['configuration_raw_sha256'] == context['policy']['configuration_sha256'] and
-        manifest['identity'] == context['identity'] and manifest['original_paths'] == _paths(context), 'policy_identity')
+        recovery._json(manifest['identity']) == recovery._json(context['identity']) and
+        manifest['original_paths'] == _paths(context), 'policy_identity')
     _need(manifest['source_files_sha256'] == context['policy']['source_files_sha256'], 'source_identity')
     producer = manifest['producer_files_sha256']
     _need(type(producer) is dict and set(producer) == set(PRODUCER_FILES) and
         all(scheduling._hash(value) for value in producer.values()), 'package_inventory')
+    if 'keeper_release' in context['identity']:
+        _need(all(producer[name] == manifest['source_files_sha256'][name] for name in PRODUCER_FILES),
+              'source_identity')
     created = manifest['created_at']
     _need(type(created) is int and minimum_created_at <= created <= current and
         current - created <= max_age_seconds, 'package_age')
@@ -283,7 +295,8 @@ def _verified(bundle, pin, context, *, max_age_seconds, minimum_created_at, curr
         value = recovery._read(folder / name, min(row['bytes'], maximum), budget)
         _need(len(value) == row['bytes'] and _sha(value) == row['sha256'], 'package_inventory')
         raw[name] = value
-    selected = _selection(raw['selection.json'], context); observer = _observer(raw['alert-state.json'])
+    selected = _selection(raw['selection.json'], context)
+    observer = _observer(raw['alert-state.json'], v12_identity=context['identity'].get('v12_identity'))
     _need(manifest['observer_summary'] == _summary(observer), 'package_inventory')
     nested, nested_raw = _selected(folder / 'selected', selected, context, created)
     _need(nested_raw == raw['selected/journal.json'] and

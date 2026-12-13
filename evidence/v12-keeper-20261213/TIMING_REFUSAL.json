@@ -1,0 +1,35 @@
+{
+  "cause": null,
+  "code": null,
+  "entrypoint_sha256": "11abafc9b6eff98b962ebca065dcd5f645314d4b0261a72ae8d2769896995490",
+  "errors": 0,
+  "exit": null,
+  "frames": [
+    [
+      "ubuntu.py",
+      274
+    ],
+    [
+      "ubuntu.py",
+      255
+    ],
+    [
+      "replay.py",
+      16
+    ]
+  ],
+  "kind": "ValueError",
+  "requests": {
+    "eth_call": 277,
+    "eth_chainId": 413,
+    "eth_getBlockByNumber": 36,
+    "eth_getCode": 89,
+    "eth_getTransactionByHash": 1,
+    "eth_getTransactionCount": 3,
+    "eth_getTransactionReceipt": 3
+  },
+  "returncode": 1,
+  "stage": "nonce drift",
+  "success": false,
+  "transferred_sha256": "3af83e8041f89ffa70845088079fc3d38ec1440ef15b96a8db2373a7866a4a53"
+}

@@ -12,7 +12,84 @@ them. For a fresh rehearsal follow [operations](OPERATIONS.md) and
 [the recovery runbook](KEEPER_RECOVERY.md).
 
 
+## Unsigned V12 recovery rehearsal
+
+Use [the exact 38-file release](../evidence/v12-keeper-20261213/INDEX.json)
+and the [operator steps](OPERATOR_MANUAL.md#run-the-unsigned-v12-keeper).
+From a trusted checkout obtain the reviewed digest independently of the
+candidate being inspected. Set `inactive` to the clean release root.
+For the 13 December rehearsal the expected source-set digest was
+`268eb761bc9e924a57fe1250b9709118b32aa4d84db3cccf07ef40e816f155f7`.
+
+~~~sh
+python3 -I -S -B rehearsal/v12-keeper/verify.py --root "$inactive" --source-set-sha256 "$reviewed_digest"
+~~~
+
+The verifier imports no candidate modules. It checks the named files against
+the pinned map. It cannot certify extra files, the interpreter, runtime
+configuration or the host. Refuse mismatches and preserve the original.
+Keep the lab captures, backups, logs, synthetic responses and all private
+configuration outside Git.
+
+### Reproduce the two stages separately
+
+1. **Guarded graph.** Use fresh private outputs and the authenticated
+   [prior graph inputs](../evidence/v12-guard-graph-20261213/INDEX.json).
+   In the controlled Windows lab run the command below with the original
+   population, graph cache, measured capture and matching Anvil executable.
+   The script owns a disposable loopback process. Never point it at an
+   operating service. Compare the resulting `capture.json` with
+   [the reference](../evidence/v12-keeper-20261213/CAPTURE.json) before
+   approving any transfer. The prior fixture uses real guarded bytecode with
+   simulated market, sender, depth and clock. It does not qualify production roles.
+
+~~~powershell
+python -I -B rehearsal/v12-keeper/capture.py --population $population --cache $graphCache --capture $measured --anvil $anvil --output $fresh
+python -I -B rehearsal/v12-keeper/bundle.py $fresh $reviewedFixtureDigest $reviewedSourceDigest
+~~~
+
+2. **Ubuntu recovery.** The second command prints only the compressed digest.
+   For a separately authorized private run, use the reviewed
+   [bundle builder](../rehearsal/v12-keeper/bundle.py) to stream the exact
+   `build(Path(fresh), fixture_digest, source_digest)` bytes to an isolated
+   transient worker. Inspect the 38 sources, two lab scripts and one synthetic
+   response fixture before transmission. Approve both the payload digest
+   and [entry point](../rehearsal/v12-keeper/unpack.py) independently.
+   No keys, service files, private runtime inventory, real journal or host
+   backups travel with the fixture. The worker runs Python 3.12 with
+   `-I -S -B` and the entry point followed by the expected payload SHA-256.
+   Use `--recovery-only` for the separate unknown-hash branch.
+   Require a dynamic non-root user, private network with only loopback,
+   private temporary storage and devices, strict system protection, home
+   isolation, no new privileges or core dumps, 384 MiB memory, 24 tasks,
+   one CPU and 160 seconds. Dispose of the entire private unit after exit.
+
+### What to check
+
+- A real keeper process starts on fresh state, simulates compound and harvest
+  and passes only explicit dry-run health. Ubuntu uses controlled getter
+  replies and substitute code bytes. It does not rerun Anvil or access a real RPC.
+- Interrupt **only the disposable process** during lookup. Require unchanged
+  pending, journal and alert state through restore, fresh locks and the same
+  outstanding incident ID. Fail wrong pins, stale nonce floors and collisions.
+- With a missing hash, require exact discovery and reject altered calldata.
+  For both paths retain the original on an orphan, account once at confirmation
+  and stop that cycle. Check the subsequent healthy read, harvest timestamp,
+  cost delta, nonce and alert acknowledgement. A later nonce mismatch must
+  refuse new work and invalidate stale timing without rewriting accounting.
+- The [full restart](../evidence/v12-keeper-20261213/RESTART.json) used a fresh
+  copy of the release and retained both backup generations. The
+  [discovery branch](../evidence/v12-keeper-20261213/DISCOVERY.json) used an
+  earlier harness with the same release and fixture. The two earlier failed
+  checks are retained. The observer correctly alarmed on unknown canonical
+  health and the writer correctly reset timing after nonce disagreement.
+  Same-host restart leaves independent fencing, physical loss, external
+  delivery, live provider, signer and sustained operation open.
+
 ## V12 offline keeper checks
+
+The commands in this section describe the earlier [37-file checkout](https://github.com/ABEF/AAA/tree/37465f336dfa137c1dbb99b2ad3cb4263fc54037).
+Use that exact revision for the historical inventory. Its digest does not pin the unsigned 38-file release.
 
 Verify a fresh, **inactive** candidate checkout using a SHA-256 pin obtained
 from the reviewed release on an independent channel. The [example inventory](../evidence/v12-ops-review-20261213/INDEX.json)

@@ -106,6 +106,13 @@ def _private_inventory(path, names, *, required=()):
     return identity
 
 
+def _policy_sources(identity):
+    if 'keeper_release' in identity:
+        from keeper import v12_profile
+        return v12_profile.SOURCE_FILES
+    return SOURCE_FILES
+
+
 def _load(policy_path, policy_sha256, *, shared_budget=None):
     _need(os.name == 'posix', 'invalid_input')
     _need(_hash(policy_sha256), 'policy_pin')
@@ -127,8 +134,7 @@ def _load(policy_path, policy_sha256, *, shared_budget=None):
     alerts._receiver(policy['receiver'])
     _need(_hash(policy['configuration_sha256']))
     expected = policy['source_files_sha256']
-    _need(type(expected) is dict and set(expected) == set(SOURCE_FILES)
-        and all(_hash(digest) for digest in expected.values()))
+    _need(type(expected) is dict)
     if shared_budget is None:
         budget.end = start + policy['max_seconds']
         budget.maximum = policy['max_bytes']
@@ -137,6 +143,13 @@ def _load(policy_path, policy_sha256, *, shared_budget=None):
     configuration = _absolute(policy['configuration'], 'file')
     config_path, config_raw, config, identity = recovery._configuration(configuration, budget)
     _need(_sha(config_raw) == policy['configuration_sha256'], 'configuration_identity')
+    names = _policy_sources(identity)
+    _need(set(expected) == set(names) and all(_hash(digest) for digest in expected.values()),
+          'source_identity')
+    if 'keeper_release' in identity:
+        from keeper import v12_profile
+        _need(policy['allow_dry_run'] is True)
+        _need(v12_profile.keeper_identity(config, expected) == identity['v12_identity'], 'source_identity')
     journal = recovery._path(config.get('state_path', 'var/keeper.json'), base=working)
     # Metadata only: missing or malformed journal/health bytes must reach the
     # observer, rather than making a backup prerequisite for incident delivery.
@@ -152,7 +165,7 @@ def _load(policy_path, policy_sha256, *, shared_budget=None):
     for index, output in enumerate(values):
         for other in values[index + 1:]:
             _separate(output, other)
-    _need(recovery._sources(SOURCE_FILES, budget) == expected, 'source_identity')
+    _need(recovery._sources(names, budget) == expected, 'source_identity')
     return {'policy': policy, 'policy_path': path, 'policy_raw': raw,
         'policy_sha256': policy_sha256, 'configuration': config_path,
         'configuration_raw': config_raw, 'working': working, 'identity': identity,
@@ -165,7 +178,7 @@ def _stable(context):
         == context['policy_raw'], 'policy_pin')
     _need(recovery._read(context['configuration'], recovery.MAX_CONFIG_BYTES, budget)
         == context['configuration_raw'], 'configuration_identity')
-    _need(recovery._sources(SOURCE_FILES, budget) == policy['source_files_sha256'],
+    _need(recovery._sources(_policy_sources(context['identity']), budget) == policy['source_files_sha256'],
         'source_identity')
 
 
@@ -178,7 +191,7 @@ def _selection(context):
         and value['kind'] == 'popl-keeper-selected-backup'
         and value['policy_sha256'] == context['policy_sha256']
         and value['configuration_sha256'] == context['policy']['configuration_sha256']
-        and value['identity'] == context['identity']
+        and recovery._json(value['identity']) == recovery._json(context['identity'])
         and type(value['generation']) is str
         and re.fullmatch('snapshot-[0-9a-f]{32}', value['generation']) is not None
         and _hash(value['manifest_sha256'])
@@ -191,7 +204,8 @@ def _observer_state(context):
     directory = context['directories']['alert_directory']
     _private_inventory(directory, {'alert.lock', 'state.json'}, required=('alert.lock', 'state.json'))
     try:
-        alerts._load_state(directory / 'state.json', context['budget'])
+        alerts._load_state(directory / 'state.json', context['budget'],
+            v12_identity=context['identity'].get('v12_identity'))
     except Exception:
         raise ScheduleRefusal('observer_state') from None
 
@@ -249,7 +263,14 @@ def _backup(context, now, previous=None):
         verified = recovery.verify(output, pin, context['configuration'],
             max_age_seconds=context['policy']['max_backup_age_seconds'],
             max_bytes=context['policy']['max_bytes'], max_seconds=_remaining(context), now=now)
-        _need(verified == manifest, 'backup_verification')
+        # A concurrent configuration replacement can span both backup and
+        # verification and disappear before the final policy check. Refuse
+        # before publishing any selection for another configuration.
+        _need(verified == manifest and
+              manifest['configuration_raw_sha256'] == context['policy']['configuration_sha256'] and
+              recovery._json(manifest['identity']) == recovery._json(context['identity']) and
+              all(context['policy']['source_files_sha256'].get(k) == v
+                  for k,v in manifest['source_files_sha256'].items()), 'backup_verification')
     except recovery.RecoveryRefusal as exc:
         raise ScheduleRefusal('backup_verification', exc.code) from None
     value = {'schema': 1, 'kind': 'popl-keeper-selected-backup',
@@ -273,6 +294,8 @@ def _observe(context, selected, now):
             max_backup_age_seconds=policy['max_backup_age_seconds'],
             pending_max_age_seconds=policy['pending_max_age_seconds'],
             receiver=policy['receiver'], allow_dry_run=policy['allow_dry_run'],
+            expected_v12_identity=context['identity'].get('v12_identity'),
+            expected_config_sha256=policy['configuration_sha256'] if 'keeper_release' in context['identity'] else None,
             max_seconds=_remaining(context), max_bytes=policy['max_bytes'], now=now)
     except alerts.AlertRefusal as exc:
         raise ScheduleRefusal('observation', exc.code) from None

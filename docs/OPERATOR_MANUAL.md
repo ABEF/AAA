@@ -649,7 +649,8 @@ for a bounded simulation does not establish historical chain recovery.
 
 ### Inspect V12 keeper decisions
 
-After an authorized setup, use a separate read-only configuration. Keep all
+After an authorized setup, use a separate read-only configuration. Omit
+`keeper_release` from this diagnostic file. Keep all
 normal profile requirements and reviewed address and runtime pins, including
 `nft` and `canonical` in `contracts` and `code_hashes`. Require the following
 explicit integer fields and a JSON boolean `reviewed_for_live_use:false`.
@@ -677,6 +678,74 @@ and reciprocal links. There is no live V12 service to restart. Existing
 releases keep their own writers, health and recovery tools. Older journal
 reviews require a stable regular file of at most 16 MiB and unambiguous JSON.
 Preserve the original bytes on refusal. Never truncate or repair in place.
+
+### Run the unsigned V12 keeper
+
+Use this release for **isolated recovery and maintenance simulation only**.
+It writes a private journal and heartbeat. It refuses live mode and signer
+configuration. Keep the desktop monitor paused and existing services stopped
+or running exactly as found. Never point this candidate at their files.
+
+1. In a clean, inactive checkout, [verify the 38 source files](KEEPER_REHEARSALS.md#unsigned-v12-recovery-rehearsal).
+   Independently verify the deployment and authority record. Do not copy
+   the diagnostic configuration or change an old journal's version.
+2. Set `cfg` to an absolute, private JSON file in the isolated lab. Start with
+   the [keeper settings](OPERATIONS.md) and check **every** integer below.
+   Use native JSON boolean `reviewed_for_live_use: false`. Omit `keystore`
+   and `password_file`. Use no signing environment.
+3. Pin the numeric `chain_id`, checksum-verified `sender` and all 22 distinct
+   [contract roles](../keeper/v12_profile.py) under `contracts`. Include
+   `nft`, `canonical` and a separate top-level `idle_compounding_budget`
+   address. For **each**, supply `code_hashes` by name from the reviewed
+   runtime inventory (nonzero 0x-prefixed 32-byte hashes). Never learn new
+   trusted hashes from an unexpected RPC response.
+4. Use absolute, distinct private `state_path`, `health_path` and `lock_path`.
+   Match chain, profiles, source hashes and sender before restore. The
+   64-hex `v12_identity` binds these release and deployment inputs. Configuration
+   and policy digests cover mutable settings separately. A source change
+   requires new review. Policy rebind cannot migrate a release.
+
+| Field | Value | Field | Value |
+| --- | --- | --- | --- |
+| `keeper_release` | 12 | `accounting_version` | 7 |
+| `custody_version` | 5 | `fee_intake_version` | 1 |
+| `royalty_settlement_version` | 4 | `protocol_policy_version` | 2 |
+| `mint_artwork_profile` | 3 | `canonical_schema` | 12 |
+| `maintenance_policy_version` | 3 | `portfolio_version` | 2 |
+| `rebalance_confirmation_version` | 3 | `lp_routing_version` | 3 |
+| `execution_quality_version` | 1 | `execution_price_version` | 1 |
+
+**Choose one starting point.** Only a brand-new isolated sender with both
+latest and pending nonces zero and a missing journal may initialize once.
+
+~~~sh
+python3 -S -B -m keeper.monitor --config "$cfg" --initialize-state
+~~~
+
+For recovery, first fence every previous writer, [restore the exact journal](KEEPER_BACKUP.md#v12-journal-identity)
+and [restore scheduler and alert state](KEEPER_SIDECAR_RECOVERY.md#v12-release-checks)
+into fresh destinations with new locks. Preserve original package, configuration
+and journal bytes separately. Never initialize as a workaround for missing data.
+Keep signer recovery separate. From the verified release root, run one cycle
+and inspect its result before checking health.
+
+~~~sh
+python3 -S -B -m keeper.monitor --config "$cfg" --once
+python3 -S -B -m keeper.ops --config "$cfg" health --allow-dry-run
+~~~
+
+| Observed state | Operator action |
+| --- | --- |
+| `recovery_required`, hash unknown | Independently locate the original transaction and verify chain, sender, nonce, destination, amount and input against the saved intent. Only then run `python3 -S -B -m keeper.monitor --config "$cfg" --resolve-pending "$hash"` with its exact 0x-prefixed 32-byte hash. If absent or mismatched, stop. |
+| `awaiting_receipt` | Check the same saved hash on the next cycle. An orphan or insufficient confirmations cannot settle it. A known hash cannot be replaced. Missing canonical health can still raise an alarm. |
+| `degraded` after a receipt | Read the journal first. A confirmed receipt can already have advanced the nonce and spend. If verified and pending is clear, use a fresh unsigned cycle to refresh metadata. Never resend. Investigate any continuing degradation. |
+| `dry_run_v2` | Review results and the [scheduler](KEEPER_SCHEDULING.md). Dry-run health is explicit opt-in. It grants no live authority. |
+| Nonce, file, source, chain or code mismatch | Stop. Preserve originals and reconcile independently. Nonce drift can invalidate rebalance timing. Never backdate a sample, edit fees or reset a nonce. |
+
+Stop after each command on unexpected errors. A subsequent restart uses
+the same reviewed bytes and state after the cause is resolved. Never remove
+a held lock, run two writers or restore over a newer journal. Producing a
+new backup does not prove off-host recovery.
 
 ## Keeper output, storage and source adoption
 
@@ -5177,11 +5246,10 @@ The shipped `keeper/config.example.json` is a historical accounting3 template;
 `keeper/config.holder-exit.example.json` is historical accounting4. Neither is a
 ready-made profile7 operating configuration. Do not merely relabel their version.
 
-**V12 compatibility remains open.** The current monitor and health checks
-require `protocol_policy_version:1` for accounting7. The V12 capsule uses
-ProtocolPolicy2. Do not copy the version1 configuration, edit pins to force
-acceptance or adopt old journals. Qualify matching software, checks, runtime
-pins, new state and recovery before starting a V12 keeper.
+**Fixed-artwork V12 has a separate unsigned release.** Use the
+[isolated V12 procedure](#run-the-unsigned-v12-keeper). Keep old writers,
+packages and journals with their original releases. No live V12 configuration
+is approved.
 
 For the earlier mint2 build, prepare a separately reviewed configuration with accounting7, protocol_policy_version1, maintenance3,
 confirmation3, portfolio2 and quality1. Select explicit `execution_price_version:1`

@@ -1,6 +1,10 @@
 # Keeper journal backup and restore preparation
 
-The [current desktop-kit stock restart](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-clean-restart-20261127/REVIEW.md) preserves a fresh actual known-hash journal through native backup/verify/restore, then unsigned once-only receipt accounting and a fresh dry cycle. The45-file kit excludes signers; current900-second review and all native limits remain. Existing OS/runtime and the separately retained local chain remain external dependencies; the [earlier49-file synthetic reconstruction](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-reconstruction-20261127/REVIEW.md) keeps its own scope.
+Use the [V12 rules](#v12-journal-identity) for new unsigned rehearsals.
+The [historical 45-file restart](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-clean-restart-20261127/REVIEW.md)
+and [49-file reconstruction](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-reconstruction-20261127/REVIEW.md)
+used their own source pins, OS runtime and separately retained local chain.
+Neither package can supply a V12 journal.
 
 Use the [alert observer](KEEPER_ALERTS.md) to check one explicitly selected
 bundle's age and integrity against its externally retained manifest pin and
@@ -32,6 +36,27 @@ The older `keeper.ops snapshot` / `verify-snapshot` commands provide diagnostic
 normalized-state integrity/age evidence. They are **not** this exact-byte backup
 and restore package. Use `keeper-recovery.py backup/verify/restore` for current
 review-only restoration preparation; neither interface authorizes adoption.
+
+## V12 journal identity
+
+The [38-file release](../keeper/v12_profile.py) requires integer
+`keeper_release: 12` and boolean `reviewed_for_live_use: false`. Use the
+complete profile, including Policy2, mint3, canonical schema 12, explicit
+state, health and lock paths, and every reviewed runtime pin. Omit
+`keystore` and `password_file`. A read-only diagnostic configuration
+without the release field cannot capture or restore V12 state.
+
+| Before accepting a restored journal | Required evidence |
+| --- | --- |
+| Writer identity | The writer's `v12_identity` binds source bytes, deployment, sender, runtime pins and versions. Verify all 38 source hashes, including both producer files, against the independently retained release. |
+| Progress | `next_nonce` must be a nonnegative integer. A positive value requires a receipt anchor with the immediately preceding nonce. Reconcile both chain nonce getters independently. |
+| Pending work | Preserve the exact pending bytes, including the original fee review, nonce, calldata and any known hash. A missing hash blocks new work. Never substitute a different hash or recreate the fee review. |
+| Capture integrity | Use the original configuration bytes and independently retained manifest SHA-256. Inspect the restored journal digest and pending summary before any separately authorized local adoption. |
+
+If any check fails, keep the source journal, previous complete backup and
+partial output. Verify the release and original inputs first. Never add a
+marker to an old journal, replace its pins or initialize an existing sender.
+Use a new private destination for each recovery attempt.
 
 ## Scheduled capture and local selection
 
@@ -102,22 +127,22 @@ python3 scripts/keeper-recovery.py verify \
   --bundle /srv/popl-backups/snapshot-001 \
   --manifest-sha256 "$MANIFEST_SHA256" \
   --config /secure/popl/keeper-original.json \
-  --max-age-seconds 86400
+  --max-age-seconds 900
 
 python3 scripts/keeper-recovery.py restore \
   --bundle /srv/popl-backups/snapshot-001 \
   --manifest-sha256 "$MANIFEST_SHA256" \
   --config /secure/popl/keeper-original.json \
-  --max-age-seconds 86400 \
+  --max-age-seconds 900 \
   --output /srv/popl-recovery/review-001
 ```
 
-`86400` is an example capture-age policy in seconds; choose it explicitly.
+`900` seconds is the isolated rehearsal example. Review the age policy for
+the target environment. Do not extend it to accept stale input.
 Verification needs the same original configuration bytes, even when formatting
 changes preserve their JSON meaning. It does not resolve old runtime paths or
-open signer files. The selected thirteen local daemon source-file identities
-must match; producer tool hashes retain provenance without silently relabelling
-older packages as produced by a newer tool.
+open signer files. The historical profile requires its thirteen daemon source
+files and records producer provenance. V12 checks the complete release above.
 
 Restore creates only `keeper-state.json` and `RESTORE_PLAN.json` in a fresh
 private directory. The journal remains byte-identical, including hashless
@@ -155,14 +180,11 @@ preventing a FIFO substituted after `lstat` from blocking before validation.
 Regular-file snapshot checks and source identities remain. This is not a hard
 kernel-I/O deadline, protection from a hostile same-user process or host fencing.
 
-The Cast interruption correction changes one of the thirteen daemon source
-identities; reader hardening changes the backup producer's provenance hash.
 Verify old packages using their separately preserved matching release and exact
 original configuration. Do not rewrite bundles, source hashes or captured fee
 reviews to fit new software. A new writer/checker release needs separately
 reviewed adoption and canonical reconciliation, with original pending journals
-retained. Producer hashes record which tool created a package; they do not
-silently relabel it or introduce a current-producer equality requirement.
+retained.
 
 ## Before adopting a restored journal
 
@@ -178,7 +200,7 @@ silently relabel it or introduce a current-producer equality requirement.
    A fresh capture time or nonce floor cannot prove newest chain state.
 5. Run one unsigned stock cycle using
    `python3 -m keeper.monitor --config NEW_REVIEWED_CONFIG --once`, without
-   `--live`. Inspect state/health and authorize live operation separately.
+   `--live`. Inspect state and health. V12 refuses live operation.
    Hashless intent remains blocked until the existing explicit original-hash
    reconciliation procedure completes. Never initialize a used sender or
    blindly resend.
@@ -202,6 +224,10 @@ Backup verification checks the supported envelope and file integrity; the
 daemon's full configuration, runtime and canonical admission remain separate.
 
 ## Actual Ubuntu adoption evidence
+
+The following historical result predates the unsigned V12 release.
+Check the [current qualification record](../TODO.md#evidence-by-release)
+for the exact release and host scope.
 
 The [26 November rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/ubuntu-backup-recovery-20261126/REVIEW.md)
 uses a new isolated Ubuntu runtime and real locally signed known-hash pending

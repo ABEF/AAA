@@ -1,0 +1,40 @@
+{
+  "cause": null,
+  "code": null,
+  "entrypoint_sha256": "dbcaa53887362a0ccec681216461ce403f72009a54a793d1acb20a57c9ccbd4c",
+  "errors": 0,
+  "exit": null,
+  "frames": [
+    [
+      "ubuntu.py",
+      256
+    ],
+    [
+      "ubuntu.py",
+      187
+    ],
+    [
+      "ubuntu.py",
+      112
+    ],
+    [
+      "replay.py",
+      16
+    ]
+  ],
+  "kind": "ValueError",
+  "requests": {
+    "eth_call": 656,
+    "eth_chainId": 915,
+    "eth_estimateGas": 2,
+    "eth_gasPrice": 2,
+    "eth_getBlockByNumber": 33,
+    "eth_getCode": 212,
+    "eth_getTransactionCount": 4,
+    "eth_getTransactionReceipt": 2
+  },
+  "returncode": 1,
+  "stage": "scheduler pending and alarm",
+  "success": false,
+  "transferred_sha256": "6786552167bb5ebd05b5f767ecd7bf43cc6dcee2b4faf469566bcd2fb6ddd0e6"
+}

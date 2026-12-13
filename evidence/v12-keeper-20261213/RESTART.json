@@ -1,0 +1,46 @@
+{
+  "adopted": false,
+  "ambiguous_ack_recovered": true,
+  "booked_synthetic_cost_wei": 56291606,
+  "elapsed_seconds": 4.186,
+  "entrypoint_sha256": "11abafc9b6eff98b962ebca065dcd5f645314d4b0261a72ae8d2769896995490",
+  "harvest_coalesced": true,
+  "killed_at_receipt": true,
+  "next_nonce": 4,
+  "nonce_drift_refused": true,
+  "off_host_recovery": false,
+  "orphan_refused": true,
+  "pending_bytes_preserved": true,
+  "post_recovery_rotation": true,
+  "prior_schedule_invalidated": true,
+  "receipt_nonce": 3,
+  "returncode": 0,
+  "rpc": {
+    "eth_call": 933,
+    "eth_chainId": 1325,
+    "eth_estimateGas": 2,
+    "eth_gasPrice": 2,
+    "eth_getBlockByNumber": 67,
+    "eth_getCode": 301,
+    "eth_getTransactionByHash": 1,
+    "eth_getTransactionCount": 7,
+    "eth_getTransactionReceipt": 4
+  },
+  "sender_invocations": 0,
+  "separate_release_copy": true,
+  "settled_once": true,
+  "sidecar_bytes_preserved": true,
+  "signer_present": false,
+  "simulations": [
+    "compound",
+    "harvest"
+  ],
+  "statuses": [
+    "awaiting_receipt",
+    "degraded",
+    "dry_run_v2"
+  ],
+  "success": true,
+  "transferred_sha256": "5dfaee0b6b662a19260751625deeabeda73774478f3ed14cf0661ab9f36585e9",
+  "verified_discovery": false
+}

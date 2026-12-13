@@ -1,5 +1,9 @@
 # Keeper outage and server recovery
 
+For the **unsigned V12 release** use [the dedicated recovery steps](OPERATOR_MANUAL.md#run-the-unsigned-v12-keeper)
+and [Ubuntu evidence](KEEPER_REHEARSALS.md#unsigned-v12-recovery-rehearsal).
+Earlier live and signing procedures do not apply to this release.
+
 The [output and storage review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-efficiency-20261127/REVIEW.md) adds bounded diagnostic previews and exact publication/archive bounds without changing original journals, accounting or recovery rules. Use the [output/adoption procedure](OPERATOR_MANUAL.md#keeper-output-storage-and-source-adoption); old packages require their matching original release and policy. The earlier [desktop-kit stock restart](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-clean-restart-20261127/REVIEW.md) keeps its once-only unsigned local-chain proof; host/signer recovery and live adoption remain open.
 
 Use the [full-day audit](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-day-audit-20261126/REVIEW.md) and

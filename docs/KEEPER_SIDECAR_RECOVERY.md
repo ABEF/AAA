@@ -5,6 +5,26 @@ for the [backup/observer scheduler](KEEPER_SCHEDULING.md). This is separate from
 the [keeper journal backup](KEEPER_BACKUP.md). It never signs, queries RPC,
 installs restored files, starts a service or changes a keeper journal.
 
+## V12 release checks
+
+Use the [V12 unsigned journal profile](KEEPER_BACKUP.md#v12-journal-identity)
+and its [reviewed scheduling policy](KEEPER_SCHEDULING.md#review-the-policy-before-first-use).
+The commands below use the original policy and configuration. Use the same
+tools on the inactive copy during restore. The tool verifies the following
+before accepting the package.
+
+- The V12 scheduling policy has `allow_dry_run: true` and all 38 source
+  hashes, including this tool and its command wrapper.
+- The selected record, selected journal, policy and current release agree.
+  The alert state's `v12_identity` agrees with the release identity as well.
+- A previously queued event keeps its event ID and a pending operation
+  keeps its first observation time. Restoring a package does not acknowledge
+  delivery, refresh a stale backup or authorize a new submission.
+
+On any mismatch, stop the affected recovery attempt and preserve all
+generations. Verify the independently retained originals. Never add a
+V12 identity to older data or reinitialize the queue to silence a refusal.
+
 ## What is preserved
 
 | Payload | Meaning |
@@ -91,10 +111,10 @@ budget before their final manifest/plan is committed; no byte repair is made.
 Cooperating scheduled jobs pause on their shared lock; this does not acquire the
 keeper's own lock or establish multi-host fencing.
 
-The original policy binds configuration and nineteen source files. Producer
-provenance separately identifies the recovery tool. Exact schemas, identities,
-source controls, selected manifest/journal hashes and alert-state rules remain
-enforced. No directory scan selects a newer backup.
+The historical policy binds configuration and nineteen source files. Its
+producer provenance separately identifies the recovery tool. V12 checks both
+producer hashes against its full source set. Both profiles enforce the selected
+manifest and journal hashes. No directory scan selects a newer backup.
 
 A stale selected generation may still be captured for recovery. Its integrity
 is checked **as of its original capture time**, with the exact original time

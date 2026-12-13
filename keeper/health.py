@@ -17,8 +17,12 @@ CONFIRMATION_RUNTIME_ROLES = ('access', 'strategy', 'vault', 'rebalance_confirma
 CONFIRMATION_SCOPE = 'latest_canonical_policy_only_not_continuous_evidence'
 
 
-def source_hashes():
+def source_hashes(config=None):
     """Local source-file identity only, not proof of loaded code or safe custody."""
+    if config is not None and 'keeper_release' in config:
+        from keeper import v12_profile
+        v12_profile.require_v12(config)
+        return v12_profile.source_hashes()
     root = Path(__file__).resolve().parent.parent
     return {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in SOURCE_FILES}
 
@@ -43,6 +47,13 @@ def _health_profile_valid(config):
     This local admission check does not construct a keeper, contact RPC or
     attest a service. Explicit historical configurations keep their old scope.
     """
+    if 'keeper_release' in config:
+        from keeper import v12_profile
+        try:
+            v12_profile.require_v12(config)
+        except (ValueError,TypeError,KeyError):
+            return False
+        return True
     if config.get('mint_artwork_profile') == 3 or config.get('canonical_schema') == 12:return False
     accounting=config.get('accounting_version',1)
     if type(accounting) is not int or accounting not in (1,2,3,4,5,6,7):return False
@@ -57,6 +68,20 @@ def _health_profile_valid(config):
     policy=config.get('protocol_policy_version',0)
     return (type(policy) is int and policy==(1 if accounting in (6,7) else 0) and
         all(type(config.get(key)) is int and config[key]==value for key,value in required.items()))
+
+
+def _release_matches(data, config):
+    """Include pending heartbeats even when recovery deliberately skipped RPC observations."""
+    if 'keeper_release' not in config:
+        return 'keeper_release' not in data and 'v12_identity' not in data
+    from keeper import v12_profile
+    if (data.get('live') is not False or type(data.get('chain_id')) is not int or
+            any(type(data.get(k)) is not int or data[k] != expected
+                for k, expected in v12_profile.REQUIRED.items())):
+        return False
+    sources = source_hashes(config)
+    return (data.get('source_files_sha256') == sources and
+            data.get('v12_identity') == v12_profile.keeper_identity(config, sources=sources))
 
 
 def _confirmation_bindings(config):
@@ -84,15 +109,17 @@ def _confirmation_capabilities(config):
         ('strategy','rebalance_confirmation','idle_compounding_budget')}
     if config.get('rebalance_confirmation_version')==3:
         result.update(portfolio_policy=2 if config.get('accounting_version') in (6,7) else 1,budget_compounding=4)
-    if config.get('accounting_version') in (6,7):result['protocol_policy']=1
+    if config.get('accounting_version') in (6,7):
+        result['protocol_policy'] = config['protocol_policy_version']
     return result
 
 
 def _maintenance_policy_valid(value, config):
-    """Validate the stored Policy1 evidence, not current chain state or authority."""
+    """Policy1 and Policy2 share the maintenance tuple but require their own version."""
     from zzz_ops.abi import address, keccak256
     if (not isinstance(value,dict) or set(value)!={'version','domain','policy','fingerprint','maximum_idle_bps','revision'} or
-            type(value.get('version')) is not int or value['version']!=1 or value.get('domain')!='maintenance' or
+            type(value.get('version')) is not int or value['version']!=config.get('protocol_policy_version') or
+            value.get('domain')!='maintenance' or
             not _uint(value.get('maximum_idle_bps'),4000) or
             not _uint(value.get('revision'),2**64-1) or value['revision']==0 or not _hash(value.get('fingerprint'))):
         return False
@@ -154,6 +181,8 @@ def confirmation_reasons(data, config, *, now, max_age):
     """Require fresh confirmation evidence independently of execution quality."""
     if not _health_profile_valid(config):
         return ['confirmation_health_profile_invalid']
+    if not _release_matches(data, config):
+        return ['keeper_release_mismatch']
     if config.get('rebalance_confirmation_version',0) not in (1,2,3):
         return []
     if not isinstance(config.get('contracts'),dict) or not isinstance(config.get('code_hashes'),dict):
@@ -161,7 +190,6 @@ def confirmation_reasons(data, config, *, now, max_age):
     interval = config.get('interval_seconds')
     fresh=config['rebalance_confirmation_version']==3
     if (type(config.get('accounting_version')) is not int or config['accounting_version'] not in ((5,6,7) if fresh else (4,)) or
-            config.get('accounting_version') in (6,7) and (type(config.get('protocol_policy_version')) is not int or config['protocol_policy_version']!=1) or
             type(config.get('maintenance_policy_version')) is not int or config['maintenance_policy_version'] != (3 if fresh else 2) or
             fresh and (type(config.get('portfolio_version')) is not int or config['portfolio_version']!=(2 if config.get('accounting_version') in (6,7) else 1) or
                 type(config.get('lp_routing_version')) is not int or config['lp_routing_version']!=(3 if config.get('execution_price_version')==1 else 2)) or
@@ -194,7 +222,7 @@ def confirmation_reasons(data, config, *, now, max_age):
         reasons.append('confirmation_observation_scope_unknown')
     if observation.get('configuration_sha256') != digest(config):
         reasons.append('confirmation_observation_configuration_mismatch')
-    if observation.get('source_files_sha256') != source_hashes():
+    if observation.get('source_files_sha256') != (data['source_files_sha256'] if 'keeper_release' in config else source_hashes()):
         reasons.append('confirmation_observation_source_mismatch')
     if observation.get('source_identity_scope') != 'local_files_at_keeper_start_not_runtime_attestation':
         reasons.append('confirmation_observation_source_scope_unknown')
@@ -268,6 +296,8 @@ def execution_reasons(data, config, *, now, max_age):
     if confirmation_version in (1,2,3) and version!=HEALTH_SCHEMA:
         return ['execution_health_schema_required']
     confirmation = confirmation_reasons(data,config,now=now,max_age=max_age)
+    if 'keeper_release_mismatch' in confirmation:
+        return confirmation
     if quality_version != 1:
         return confirmation
     if type(config.get('lp_routing_version')) is not int or config['lp_routing_version'] != (3 if config.get('execution_price_version')==1 else 2 if config.get('accounting_version') in (5,6,7) else 1):
@@ -297,7 +327,7 @@ def execution_reasons(data, config, *, now, max_age):
         reasons.append('execution_observation_read_stale_or_future')
     if observation.get('configuration_sha256') != digest(config):
         reasons.append('execution_observation_configuration_mismatch')
-    if observation.get('source_files_sha256') != source_hashes():
+    if observation.get('source_files_sha256') != (data['source_files_sha256'] if 'keeper_release' in config else source_hashes()):
         reasons.append('execution_observation_source_mismatch')
     if observation.get('source_identity_scope') != 'local_files_at_keeper_start_not_runtime_attestation':
         reasons.append('execution_observation_source_scope_unknown')

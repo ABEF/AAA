@@ -1,6 +1,11 @@
 # Unsigned keeper backup and alert scheduling
 
-The [current output/storage review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-efficiency-20261127/REVIEW.md) checks the exact pretty-encoded selection against64KiB before replacement, preserving the previous committed record on refusal. Source19 membership stays unchanged but updated source pins require a separately reviewed release/policy; no automatic rebind, service adoption or restart follows. The earlier [desktop-kit restart](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-clean-restart-20261127/REVIEW.md) and [sidecar reconstruction](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-reconstruction-20261127/REVIEW.md) retain their original scopes.
+For a new unsigned V12 rehearsal use the [38-file release](../keeper/v12_profile.py).
+The historical 19-file scheduler, [output review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-efficiency-20261127/REVIEW.md),
+[desktop-kit restart](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-clean-restart-20261127/REVIEW.md)
+and [sidecar reconstruction](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-reconstruction-20261127/REVIEW.md)
+retain their original release identities. All selections must still fit
+64 KiB in their final on-disk encoding.
 
 The scheduler coordinates the existing exact-journal backup and alert tools.
 It never starts the keeper, signs, calls RPC, restores a journal or grants live
@@ -23,21 +28,29 @@ The policy is a strict JSON object; all fields are required:
 | `scheduler_directory` | Fresh private directory for selection and persistent lock |
 | `backup_directory` | Fresh private directory for exclusive backup generations |
 | `alert_directory` | Fresh private directory for observer state/outbox |
-| `source_files_sha256` | Exact 19-file map: daemon13, observer/tool4, scheduler core/CLI2; see `keeper.scheduling.SOURCE_FILES` |
+| `source_files_sha256` | Exact 38-file map for V12 from `keeper.v12_profile.SOURCE_FILES`. Historical releases use their original 19-file `keeper.scheduling.SOURCE_FILES`. |
 | `max_backups` | Integer `1..1024`; partial generation attempts count |
 | `max_health_age_seconds` | Reviewed integer `1..31536000` seconds |
 | `max_backup_age_seconds` | Reviewed integer `1..31536000` seconds |
 | `pending_max_age_seconds` | Reviewed integer `1..31536000` seconds since first observation |
 | `receiver` | `null` or literal `http://127.0.0.1:PORT/alerts` |
-| `allow_dry_run` | Explicit boolean matching the reviewed health profile |
+| `allow_dry_run` | Boolean `true` for V12. Other releases require the reviewed health profile. |
 | `max_bytes` | Integer `1..67108864`; existing tool ceiling, normally `16777216` |
 | `max_seconds` | Total cooperative invocation budget, integer `1..120`; normally `60` |
 
 Start from the deliberately blocked [policy template](../config/keeper-scheduling.example.json).
 Its unknown ages, capacity, dry-run choice, configuration digest and source map
 must be reviewed and filled; it is not runnable production configuration.
-Take the 19 source hashes from the independently reviewed release artifacts,
-not from an unreviewed machine merely to make a refusal disappear.
+Take all file hashes from independently reviewed release artifacts. Do not
+recompute trusted values from the installation that failed a comparison.
+
+For V12 the original configuration selects `keeper_release: 12` and the
+[unsigned journal profile](KEEPER_BACKUP.md#v12-journal-identity).
+Keep the scheduling policy at schema 1. Its source map covers the same
+38 files as the journal. Keep the separately retained policy SHA-256 distinct
+from the raw configuration SHA-256 and the writer's `v12_identity`.
+Use an isolated working directory with no signer files and no existing
+service paths. Keep the receiver local to the rehearsal or set it to `null`.
 
 Production ages and schedules are deliberately not selected. Calculate them
 against the real keeper cadence, confirmations, expected outages and backup
@@ -90,6 +103,12 @@ own lock or delay its transaction recovery. Repeated contention is a failed
 sidecar operation to supervise, not a healthy observation.
 
 Capture or verification failure leaves the previous selection unchanged.
+Before publishing a selection, the scheduler compares the captured configuration,
+identity and source hashes directly with the reviewed policy. A temporary
+configuration swap can therefore cause refusal even if the original file
+has returned by the final check. Keep both captures and inspect the cause.
+A V12 observer also checks the configuration digest and release identity
+before using its previous alert queue or pending-age clock.
 A failure after atomic rename but before successful directory sync has an
 **uncertain old/new commit**: stop, preserve and inspect; never roll back blindly.
 Incomplete generation folders stay preserved and count against capacity.
@@ -108,7 +127,9 @@ python3 -B /opt/zzz-protocol/scripts/keeper-schedule.py rebind --policy /etc/zzz
 ```
 
 The old selection must match the exact previous policy. Configuration, working
-and output paths, deployment identity and all19 source hashes must stay equal.
+and output paths, deployment identity and every source hash must stay equal.
+V12 requires `allow_dry_run: true` in both policies. Never use `rebind` to
+adopt a different release, an earlier journal or a previous alert directory.
 Only the selection's policy digest changes; generation, original manifest pin,
 capture time and alert-state bytes stay intact. Refresh the service environment
 to the newly reviewed path/digest before resuming. Editing the old policy in

@@ -1,0 +1,40 @@
+{
+  "adopted": false,
+  "ambiguous_ack_recovered": true,
+  "booked_synthetic_cost_wei": 56291606,
+  "elapsed_seconds": 2.501,
+  "entrypoint_sha256": "11abafc9b6eff98b962ebca065dcd5f645314d4b0261a72ae8d2769896995490",
+  "harvest_coalesced": true,
+  "killed_at_receipt": false,
+  "next_nonce": 4,
+  "nonce_drift_refused": true,
+  "off_host_recovery": false,
+  "orphan_refused": true,
+  "pending_bytes_preserved": true,
+  "prior_schedule_invalidated": true,
+  "receipt_nonce": 3,
+  "returncode": 0,
+  "rpc": {
+    "eth_call": 277,
+    "eth_chainId": 417,
+    "eth_getBlockByNumber": 38,
+    "eth_getCode": 89,
+    "eth_getTransactionByHash": 3,
+    "eth_getTransactionCount": 3,
+    "eth_getTransactionReceipt": 3
+  },
+  "sender_invocations": 0,
+  "settled_once": true,
+  "sidecar_bytes_preserved": true,
+  "signer_present": false,
+  "simulations": [],
+  "statuses": [
+    "recovery_required",
+    "awaiting_receipt",
+    "degraded",
+    "dry_run_v2"
+  ],
+  "success": true,
+  "transferred_sha256": "a33754104369801496ba1caacd16c841f0c67ebddaedbaee8bfc8b73e997ebf9",
+  "verified_discovery": true
+}

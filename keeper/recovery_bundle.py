@@ -207,9 +207,14 @@ def _sources(names, budget):
     return {name: _sha(_read(ROOT / name, MAX_CONFIG_BYTES, budget)) for name in names}
 
 
-def source_hashes(budget=None):
-    """Existing thirteen-file local identity; not loaded-code attestation."""
-    return _sources(SOURCE_FILES, _Budget(60, DEFAULT_BYTES) if budget is None else budget)
+def source_hashes(budget=None, *, config=None):
+    """Keep the original thirteen-file identity separate from the V12 release."""
+    names = SOURCE_FILES
+    if config is not None and 'keeper_release' in config:
+        from keeper import v12_profile
+        _need(v12_profile.is_v12(config), 'config_identity')
+        names = v12_profile.SOURCE_FILES
+    return _sources(names, _Budget(60, DEFAULT_BYTES) if budget is None else budget)
 
 
 def _semantic(config):
@@ -217,9 +222,20 @@ def _semantic(config):
     return _sha(json.dumps(config, sort_keys=True, separators=(',', ':'), allow_nan=False).encode())
 
 
-def _configuration(path, budget):
+def _configuration(path, budget, *, with_sources=False):
     p = _path(path, kind='file'); raw = _read(p, MAX_CONFIG_BYTES, budget); config = _decode(raw)
-    # A review-only V12 plan must never admit a historical keeper journal.
+    # A Policy2 diagnostic alone never selects the writer or a journal.
+    if 'keeper_release' in config:
+        from keeper import v12_profile
+        try:
+            sources = source_hashes(budget, config=config)
+            identity = v12_profile.UnsignedRelease(config, sources).identity
+        except RecoveryRefusal:
+            raise
+        except (ValueError, KeyError, TypeError):
+            raise RecoveryRefusal('config_identity') from None
+        result = p, raw, config, identity
+        return (*result, sources) if with_sources else result
     _need(config.get('mint_artwork_profile') != 3 and config.get('canonical_schema') != 12, 'config_identity')
     required = {'accounting_version': 7, 'custody_version': 5, 'fee_intake_version': 1,
         'portfolio_version': 2, 'maintenance_policy_version': 3, 'rebalance_confirmation_version': 3,
@@ -244,7 +260,8 @@ def _configuration(path, budget):
         'accounting_model': 'shared-pools-v2', **required,
         'execution_price_version': execution, 'lp_routing_version': config['lp_routing_version'],
         'royalty_settlement_version': royalty}
-    return p, raw, config, identity
+    result = p, raw, config, identity
+    return (*result, source_hashes(budget)) if with_sources else result
 
 
 def _references(config, working, config_path, journal):
@@ -437,7 +454,14 @@ def _optional_state(value):
 
 
 def _state(raw, identity):
-    value = _decode(raw); _need(set(value) <= ROOT_FIELDS, 'journal_envelope')
+    value = _decode(raw)
+    v12 = 'keeper_release' in identity
+    if v12:
+        _need(type(identity['keeper_release']) is int and identity['keeper_release'] == 12 and
+              value.get('v12_identity') == _hash(identity.get('v12_identity')), 'journal_envelope')
+        _need(not {'principal_distribution_first', 'principal_distribution_cursor',
+                   'royalty_conversion'}.intersection(value), 'journal_envelope')
+    _need(set(value) <= (ROOT_FIELDS | {'v12_identity'} if v12 else ROOT_FIELDS), 'journal_envelope')
     _need({'chain_id', 'sender', 'contracts', 'accounting_model', 'accounting_version',
         'fee_intake_version', 'bucket_cursor', 'last', 'spent', 'pending', 'next_nonce', 'receipt_anchor'} <= set(value), 'journal_envelope')
     _no_sensitive_fields(value)
@@ -462,6 +486,8 @@ def _state(raw, identity):
     if nonce is not None:
         _uint(nonce)
     anchor = value.get('receipt_anchor')
+    if v12:
+        _need(type(nonce) is int and (nonce == 0 or anchor is not None), 'journal_envelope')
     if anchor is not None:
         _need(type(anchor) is dict and set(anchor) == {'number', 'hash', 'timestamp', 'nonce'})
         for key in ('number', 'timestamp', 'nonce'):
@@ -478,6 +504,8 @@ def _state(raw, identity):
         _need(dt.date.fromisoformat(pending['day']).isoformat() == pending['day'])
         if pending['hash'] is not None:
             _hash(pending['hash'], prefixed=True)
+        if v12:
+            _need('fee_review' in pending, 'journal_envelope')
         _fee(pending)
         if 'metadata_observation' in pending:
             _metadata_payload(pending['metadata_observation'], value)
@@ -556,18 +584,19 @@ def _overlap(output, inputs):
 
 def _capture(config_path, working_directory, budget):
     working = _path(working_directory, kind='dir')
-    config_path, config_raw, config, identity = _configuration(config_path, budget)
+    config_path, config_raw, config, identity, sources = _configuration(config_path, budget, with_sources=True)
     journal = _path(config.get('state_path', 'var/keeper.json'), base=working, kind='file')
     refs = _references(config, working, config_path, journal)
     raw = _read(journal, budget.maximum, budget); state = _state(raw, identity)
-    sources = source_hashes(budget)
     return config_path, config_raw, config, identity, journal, refs, raw, state, sources
 
 
 def _check_capture(capture, budget, producer):
     config_path, config_raw, config, identity, journal, refs, raw, state, sources = capture
+    if 'keeper_release' in identity:
+        _need(all(producer[name] == sources[name] for name in PRODUCER_FILES), 'source_snapshot_changed')
     _need(_read(config_path, MAX_CONFIG_BYTES, budget) == config_raw and
-          _read(journal, budget.maximum, budget) == raw and source_hashes(budget) == sources and
+          _read(journal, budget.maximum, budget) == raw and source_hashes(budget, config=config) == sources and
           _sources(PRODUCER_FILES, budget) == producer, 'source_snapshot_changed')
 
 
@@ -615,7 +644,7 @@ def _verified(bundle, manifest_sha256, config_path, *, max_age_seconds, minimum_
         and int(manifest_sha256, 16) != 0, 'trusted_pin')
     folder = _path(bundle, kind='dir')
     _inventory(folder, budget)
-    cfg_path, cfg_raw, config, identity = _configuration(config_path, budget)
+    cfg_path, cfg_raw, config, identity, sources = _configuration(config_path, budget, with_sources=True)
     raw = _read(folder / 'manifest.json', MAX_MANIFEST_BYTES, budget)
     _need(_sha(raw) == manifest_sha256, 'trusted_pin')
     manifest = _decode(raw)
@@ -624,11 +653,13 @@ def _verified(bundle, manifest_sha256, config_path, *, max_age_seconds, minimum_
         and manifest['scope'] == 'stable_point_in_time_bytes_not_latest_chain_state_or_runtime_attestation')
     _need(manifest['configuration_raw_sha256'] == _sha(cfg_raw) and
           manifest['configuration_sha256'] == _semantic(config) and _json(manifest['identity']) == _json(identity), 'config_identity')
-    _need(manifest['source_files_sha256'] == source_hashes(budget), 'release_identity')
+    _need(manifest['source_files_sha256'] == sources, 'release_identity')
     producer = manifest['producer_files_sha256']
     _need(type(producer) is dict and set(producer) == set(PRODUCER_FILES))
     for digest in producer.values():
         _hash(digest)
+    if 'keeper_release' in identity:
+        _need(all(producer[name] == sources[name] for name in PRODUCER_FILES), 'release_identity')
     created = _uint(manifest['created_at'], (1 << 63) - 1); current = _time(now)
     _uint(max_age_seconds, (1 << 63) - 1); _need(max_age_seconds > 0)
     _uint(minimum_created_at, (1 << 63) - 1)
@@ -646,7 +677,7 @@ def _verified(bundle, manifest_sha256, config_path, *, max_age_seconds, minimum_
     _need(_read(cfg_path, MAX_CONFIG_BYTES, budget) == cfg_raw and
         _read(folder / 'manifest.json', MAX_MANIFEST_BYTES, budget) == raw and
         _read(folder / 'journal.json', max_bytes, budget) == journal_raw and
-        manifest['source_files_sha256'] == source_hashes(budget), 'source_snapshot_changed')
+        manifest['source_files_sha256'] == source_hashes(budget, config=config), 'source_snapshot_changed')
     _inventory(folder, budget)
     return manifest, journal_raw, cfg_path
 

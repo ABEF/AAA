@@ -1,10 +1,10 @@
 # Keeper, indexer and service operations
 
-For fixed-artwork V12, use [read-only keeper diagnostics](OPERATOR_MANUAL.md#inspect-v12-keeper-decisions).
-No V12 daemon, heartbeat, signer or journal is admitted. Changed source hashes
-require new reviewed release and recovery materials. Use the original release
-for existing journals. Preserve pending intents, locks and the paused desktop
-monitor.
+For fixed-artwork V12, choose either [read-only diagnostics](OPERATOR_MANUAL.md#inspect-v12-keeper-decisions)
+or the [isolated unsigned journal writer](OPERATOR_MANUAL.md#run-the-unsigned-v12-keeper).
+Live operation remains blocked. Never mix their configuration files, change
+an old journal or use an earlier approval for new source bytes. Keep existing
+services and the paused desktop monitor unchanged.
 
 The [26 November keeper audit](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-full-audit-20261126/REVIEW.md) records current late cost-anchor checks,
 bounded utility capture and isolated operating verification. Historical failures,

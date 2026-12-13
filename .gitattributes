@@ -624,3 +624,7 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /evidence/v12-sale-content-*/** text eol=lf
 /rehearsal/v12-lifecycle/** text eol=lf
 /evidence/v12-lifecycle-*/** text eol=lf
+/keeper/v12_profile.py text eol=lf
+/tests_python/test_keeper_v12_*.py text eol=lf
+/rehearsal/v12-keeper/** text eol=lf
+/evidence/v12-keeper-20261213/** text eol=lf

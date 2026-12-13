@@ -57,12 +57,19 @@ def health_check(config, *, max_age=1800, allow_dry_run=False, now=None,
                  snapshot=_HEALTH_SNAPSHOT_UNSET):
     """Keep readiness unchanged; optionally assess a caller's bounded snapshot.
 
-    Omission retains the original file reader. Supplying a snapshot neither
-    rewrites configuration paths/digests nor performs another health-file read.
+    Legacy profiles retain their original file reader. The V12 file path
+    uses the same bounded JSON shape as the observer. Supplying a snapshot
+    neither rewrites configuration digests nor rereads a health file.
     """
     positive(max_age,'max_age')
     path = Path(config.get('health_path',str(Path(config.get('state_path','var/keeper.json')).with_suffix('.health.json'))))
-    if snapshot is _HEALTH_SNAPSHOT_UNSET:
+    if snapshot is _HEALTH_SNAPSHOT_UNSET and 'keeper_release' in config:
+        from keeper import alerts, recovery_bundle, v12_profile
+        v12_profile.require_v12(config)
+        raw = recovery_bundle._read(path, alerts.MAX_HEALTH_BYTES,
+                                    recovery_bundle._Budget(60, alerts.MAX_HEALTH_BYTES))
+        data = alerts._decode(raw, allow_floats=True)
+    elif snapshot is _HEALTH_SNAPSHOT_UNSET:
         data = _read_required_json(path)
     else:
         if type(snapshot) is not dict: raise ValueError('Keeper health snapshot must be an object')
@@ -70,6 +77,8 @@ def health_check(config, *, max_age=1800, allow_dry_run=False, now=None,
     now = time.time() if now is None else now
     age = now-timestamp(data.get('time'))
     reasons = []
+    if 'keeper_release' in config and allow_dry_run is not True:
+        reasons.append('unsigned_keeper_only')
     if age < -30 or age > max_age: reasons.append('heartbeat_stale_or_future')
     if data.get('chain_id') != config['chain_id'] or data.get('sender') != config['sender'].lower():
         reasons.append('deployment_identity_mismatch')
@@ -103,9 +112,10 @@ def health_check(config, *, max_age=1800, allow_dry_run=False, now=None,
         success_age = now-timestamp(data['last_success_at'])
         if success_age < -30 or success_age > max_age: reasons.append('last_success_stale_or_future')
     return {'ok':not reasons,'reasons':reasons,'heartbeat_age_seconds':round(age,3),
-            'preparation_active':data.get('preparation_active'),
-            'canonical_state':lifecycle,
-            'active_revert_cooldowns':cooldowns,'next_revert_retry_after':retry_after,
+            'preparation_active':data.get('preparation_active') if type(data.get('preparation_active')) is bool else None,
+            'canonical_state':lifecycle if type(lifecycle) is int else None,
+            'active_revert_cooldowns':cooldowns if type(cooldowns) is int else None,
+            'next_revert_retry_after':retry_after if type(retry_after) is int else None,
             'health_schema':data.get('health_schema') if type(data.get('health_schema')) is int else None,
             **health_summary(data),
             'scope':'health_file_only; use an off-host scheduler and alert receiver'}

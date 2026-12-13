@@ -147,22 +147,33 @@ def signer_environment(rpc_url: str | None = None) -> dict[str,str]:
     return environment
 
 class Keeper:
-    # Only the read-only diagnostics subclass implements a V12 profile.
-    # Daemon operation and journal adoption require separate qualification.
+    # Fixed-artwork diagnostics stay separate from the unsigned V12 journal writer.
+    _v12 = None
     def _fixed_artwork_review(self):
         return False
 
     def _load_state(self,default):
+        if self._v12:
+            return self._v12.load(self,default,self._initialize_v12)
         return read_json(self.path, default)
 
-    def __init__(self, config: dict[str,Any], *, live: bool = False, rpc: Rpc | None = None):
+    def __init__(self, config: dict[str,Any], *, live: bool = False, rpc: Rpc | None = None,
+                 initialize_v12: bool = False):
         self.config, self.live = config, live
         # A heartbeat must identify the actual loaded configuration, not just a
         # signer/chain which may be reused across deployments or policy reviews.
         # Export only the digest: endpoint and signer-file secrets stay private.
         self.configuration_sha256 = hashlib.sha256(json.dumps(
             config,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-        self.source_files_sha256 = source_hashes()
+        if 'keeper_release' in config:
+            from keeper.v12_profile import UnsignedRelease
+            if type(self) is not Keeper or live or type(initialize_v12) is not bool:
+                raise ValueError('V12 writer is unsigned and separate from diagnostics')
+            self.source_files_sha256 = source_hashes(config)
+            self._v12 = UnsignedRelease(config,self.source_files_sha256)
+            self._initialize_v12 = initialize_v12
+        else:
+            self.source_files_sha256 = source_hashes()
         self._lp_metadata_cache = None
         self._lp_validation_failed = False
         self.lp_execution_health = {'schema':OBSERVATION_SCHEMA,'state':'not_observed',
@@ -188,7 +199,7 @@ class Keeper:
         if type(self.custody_version) is not int or self.custody_version not in allowed_custody:
             raise ValueError('Unsupported explicit custody authorization profile')
         self.protocol_policy_version=config.get('protocol_policy_version',0)
-        fixed_review = self._fixed_artwork_review()
+        fixed_review = bool(self._v12) or self._fixed_artwork_review()
         if not fixed_review and (config.get('mint_artwork_profile') == 3 or config.get('canonical_schema') == 12):
             raise ValueError('V12 requires separate read-only review')
         expected = 2 if fixed_review else 1 if self.accounting_version in (6,7) else 0
@@ -288,12 +299,16 @@ class Keeper:
         paths = [self.path.resolve(),self.health_path.resolve(),Path(config.get('lock_path','var/keeper.lock')).resolve()]
         paths.extend(Path(config[name]).resolve() for name in ('keystore','password_file') if config.get(name))
         if len(set(paths)) != len(paths): raise ValueError('State, health and lock paths must be distinct')
+        if self._v12 and os.name == 'posix':
+            self._validate_runtime_files()
         if live and not self.path.is_file():
             raise ValueError('Live state is missing; restore a verified backup or initialize an unused keeper')
         self.state = self._load_state({'chain_id':self.chain,'sender':self.sender,'contracts':self.contracts,'accounting_model':ACCOUNTING_MODEL,'accounting_version':self.accounting_version,'fee_intake_version':self.fee_intake_version,
             'bucket_cursor':0,'last':{},'spent':{},'pending':None,'next_nonce':None,'receipt_anchor':None,
             **({'execution_price_version':1} if self.execution_price_version else {})})
         if not isinstance(self.state,dict): raise ValueError('Malformed persistent state')
+        if not self._v12 and 'v12_identity' in self.state:
+            raise ValueError('A V12 journal requires its exact keeper release')
         if self.state['chain_id'] != self.chain or self.state['sender'] != self.sender:
             raise ValueError('Persistent state belongs to another chain or sender')
         if self.state.get('accounting_model') != ACCOUNTING_MODEL:
@@ -520,7 +535,13 @@ class Keeper:
     def initialize_state(self) -> None:
         """Explicit bootstrap only. Used signers require restoration, never reset."""
         if self.live or self.path.exists(): raise ValueError('Initialization requires missing state in dry-run mode')
-        if self.config.get('reviewed_for_live_use') is not True: raise ValueError('Review configuration before initialization')
+        if self._v12:
+            if not self._initialize_v12:
+                raise ValueError('V12 requires explicit initialization')
+            self._v12.check_release(self)
+            self._verify_v12()
+        elif self.config.get('reviewed_for_live_use') is not True:
+            raise ValueError('Review configuration before initialization')
         self._validate_code_hashes()
         self._validate_accounting_version()
         self._validate_lp_routing()
@@ -532,8 +553,18 @@ class Keeper:
         self.save()
         log('state_initialized',sender=self.sender,chain_id=self.chain)
 
+    def _verify_v12(self):
+        from keeper.v12_profile import verify_bindings
+        stamp = verify_bindings(self)
+        if not -30 <= time.time()-stamp <= 600:
+            raise RpcError('V12 binding snapshot is stale or future')
+
     def run_cycle(self) -> bool:
         """Write a heartbeat separately from durable transaction recovery state."""
+        if self._v12:
+            if self.state.get('next_nonce') is None:
+                raise ValueError('V12 requires an initialized journal')
+            self._v12.check_release(self)
         start = time.monotonic()
         previous_success, previous_failures = self.last_success_at, self.cycle_failures
         self.skipped_buckets = 0
@@ -557,6 +588,7 @@ class Keeper:
                 self.state.get(CONFIRMATION_CLEARS,{}).items() if record['awaiting_healthy_read'])
             atomic_json(self.health_path,{'time':dt.datetime.now(dt.timezone.utc).isoformat(),
                 'health_schema':HEALTH_SCHEMA,
+                **(self._v12.heartbeat if self._v12 else {}),
                 'status':status,'live':self.live,'chain_id':self.chain,'sender':self.sender,
                 'configuration_sha256':self.configuration_sha256,
                 'lp_execution_health':self.lp_execution_health,
@@ -683,7 +715,11 @@ class Keeper:
             return interval
         return min(interval * 2**min(self.cycle_failures,3),max(interval,3600))
 
-    def save(self) -> None: atomic_json(self.path,self.state)
+    def save(self) -> None:
+        if self._v12:
+            self._v12.save(self)
+        else:
+            atomic_json(self.path,self.state)
 
     def _observe_revert_cooldowns(self) -> None:
         """Summarize existing paid-revert restrictions without changing the journal."""
@@ -1738,6 +1774,8 @@ class Keeper:
         if not re.fullmatch(r'0x[0-9a-fA-F]{64}',tx_hash): raise ValueError('Invalid transaction hash')
         if not self.state.get('pending'): raise ValueError('No ambiguous submission exists')
         pending = self.state['pending']
+        if self._v12 and pending.get('hash') is not None:
+            raise ValueError('V12 recovery cannot replace a known transaction hash')
         # Verify the human-supplied candidate BEFORE changing durable recovery state.
         transaction = self.rpc.call('eth_getTransactionByHash',[tx_hash])
         self._validate_pending_transaction(transaction,pending,tx_hash)
@@ -1844,6 +1882,8 @@ class Keeper:
                     name != 'rewards' or signature != ROYALTY_BATCH or value != 0:
                 raise ValueError('Capacity review requires an accounting7 LP conversion')
             capacity_review.clear()
+        if self._v12 and self.live:
+            raise ValueError('V12 writer cannot submit live transactions')
         if self.state.get('pending'): return False
         submission_fee_profile=self._submission_fee_profile()
         if getattr(self,'royalty_settlement_version',0) in (2,3,4) and name == 'royalties' and signature == ROYALTY_BATCH:
@@ -2660,6 +2700,16 @@ class Keeper:
         pending=self.state.get('pending')
         try:
             if self.poll_pending(): return
+            if self._v12:
+                # A settled receipt ends this cycle. A stale dependency must not
+                # undo receipt accounting or start another action on this nonce.
+                if pending is not None:
+                    return
+                self._verify_v12()
+                for tag in ('latest','pending'):
+                    nonce = rpc_quantity(self.rpc.call('eth_getTransactionCount',[self.sender,tag]),'V12 sender nonce')
+                    if nonce != self.state['next_nonce']:
+                        raise RpcError('Sender nonce differs from the V12 journal')
         except (ValueError,RpcError):
             # poll_pending also validates a used signer's receipt checkpoint
             # when no intent exists. A failed canonical head/anchor read is a
@@ -2840,6 +2890,15 @@ def main() -> None:
     config = read_json(args.config)
     if not isinstance(config,dict):
         raise ValueError('Keeper configuration must be a JSON object')
+    options = {}
+    if 'keeper_release' in config:
+        from keeper import recovery_bundle, v12_profile
+        v12_profile.require_v12(config)
+        if args.live:
+            parser.error('V12 only supports unsigned operation')
+        journal = recovery_bundle._path(config['state_path'])
+        recovery_bundle._references(config, Path.cwd(), recovery_bundle._path(args.config,kind='file'), journal)
+        options['initialize_v12'] = args.initialize_state
     interval = positive(config.get('interval_seconds',600),'interval_seconds')
     if interval < 60: raise ValueError('Polling interval must be at least 60 seconds')
     stop = False
@@ -2852,9 +2911,9 @@ def main() -> None:
         if watchdog.enabled:
             rpc = ProgressRPC(Rpc(config['rpc_urls'],positive(config['chain_id'],'chain_id'),
                 transport_attempt_complete=watchdog.pulse),watchdog)
-            keeper = Keeper(config,live=args.live,rpc=rpc)
+            keeper = Keeper(config,live=args.live,rpc=rpc,**options)
         else:
-            keeper = Keeper(config,live=args.live)
+            keeper = Keeper(config,live=args.live,**options)
         watchdog.pulse(force=True)
         keeper.stop_requested = lambda: stop
         if args.initialize_state:

@@ -19,7 +19,9 @@ Public sale review alone cannot qualify the two presales.
 
 For V12 use the [complete call sheet](docs/V12_CALLS.md), [operator procedures](docs/OPERATOR_MANUAL.md#choose-the-v12-operation)
 and [current qualification results](TODO.md#evidence-by-release).
-The new management records and keeper diagnostics cannot sign transactions.
+The [V12 keeper](docs/OPERATOR_MANUAL.md#run-the-unsigned-v12-keeper) can
+simulate maintenance and recover a pending journal in isolation. It cannot sign
+or send transactions. Management records and diagnostics remain unsigned.
 
 The [V12 backend](TODO.md#evidence-by-release) now
 checks fixed artwork and original NFT identity across portfolio reads,
