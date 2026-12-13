@@ -607,3 +607,8 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /scripts/check-fixed-artwork-workload.py -text
 /scripts/observe-fixed-artwork-mint.py -text
 /scripts/review-opensea-checkout.py -text
+/profiles/v12-principal-debt/** text eol=lf
+/rehearsal/v12-fee-accounting/** text eol=lf
+# Keep the exact trailing newline of the hash-pinned historical fixture.
+/rehearsal/v12-fee-accounting/FeeSettlementBoundary.t.sol whitespace=-blank-at-eof
+/evidence/v12-preseal-20261213/** text eol=lf

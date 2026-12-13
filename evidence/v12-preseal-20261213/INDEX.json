@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-13",
+  "baseline_revision": "79f2160136aba2f1eb27e1265c6a5e64e3a51238",
+  "frozen_build": "fixed-artwork-20261212",
+  "source_sha256": {
+    "zzz_ops/v12_authority.py": "9b71b8056031d08ed3d1dffeeaf6c5fbe46c716af239cbd227d0ea60205263a1",
+    "zzz_ops/v12_policy_history.py": "55a21db492bd7319adedc2b84570f44b9f8fcb7291e79bf8a96cc2e691e7c823",
+    "zzz_ops/v12_preseal.py": "bae6ca619164b91f20fb2d0a7672405b3d6abab1fccac2bf3c45bf7d32ddf939",
+    "scripts/observe-fixed-artwork-mint.py": "928e39838b3064d327779b9bf005af6b7a8256fccdbb79e09bf4f127dcbd0c09",
+    "scripts/generate-v12-calls.py": "9d0a72f4bf1299fbb00ba81cdbd81b8781b38a1c12b51f2b8f9e8a00ec5cebe1",
+    "tests_python/test_v12_authority.py": "bd51dfd65c08f701fae79d01a8186277cf1b7fa7ff3d52b80a8b6cfaecde5752",
+    "tests_python/test_v12_policy_history.py": "10e9a3bd2ebe22fa8df5a346246f00327409a49c07d447b89f8da2b0692e3688",
+    "tests_python/test_v12_preseal.py": "65807327fe43955ad3942d2de1cace4e6aaf33423942bf416296ce18572fe352",
+    "profiles/v12-principal-debt/src/ZZZLPPositionExecutor.sol": "f9e6340ec21d6ac6bcd928aec57d7349d6b029c37b29e2761ed94a53d34b8d98",
+    "rehearsal/v12-fee-accounting/FeeDebtBoundary.t.sol": "67bf9eed6d8d3f8d0587d2b4eedce9b10239b19d031ea7f8e310d818750ff99e",
+    "rehearsal/v12-fee-accounting/FeeSettlementBoundary.t.sol": "bf49656ed247469b601c91d73a39c03ef2a1735b59810bec4b4dff49753b6840",
+    "rehearsal/v12-fee-accounting/GuardedFeeSettlementBoundary.t.sol": "03c521652c1d6fde61d96e0efe9d4808c78dd73ab2d427b8d1be98ab75f00f2c",
+    "rehearsal/v12-fee-accounting/check_candidate.py": "d5561bd8e994e61a1af329131416a56a5dc2583d8ab4471214ef4af16898c782",
+    "rehearsal/v12-fee-accounting/inputs.json": "22a580952603e9c00b433312b6fa7420a18a7ef3157f2c24b976b0a752970b3d",
+    "rehearsal/v12-fee-accounting/prepare.py": "cad1f95cdaea74f18cdb367551127d6e2feb665fe8e38cff879eb2f97dfe2fb7",
+    "evidence/v12-preseal-20261213/INVENTORY.json": "288b875fc5a915e9656993f9ccfbebc285b3fbf96c8a8f898e46a0d1dfa32436"
+  },
+  "preseal": {
+    "schema": 4,
+    "scope": "Pinned capsule and injected RPC. No deployed permission history was available.",
+    "focused_methods_passed": 25,
+    "methods": {
+      "tests_python/test_v12_authority.py": [
+        "test_graph_queries_share_one_receipt_with_interleaved_topics",
+        "test_creation_through_anchor_includes_empty_tail_and_last_block",
+        "test_temporary_grants_and_cancelled_and_accepted_governance",
+        "test_unexpected_and_unreviewed_grants_even_when_revoked",
+        "test_pending_nominee_invalid_previous_and_unproposed_acceptance",
+        "test_missing_constructor_duplicate_binding_invalid_boolean_or_sealed",
+        "test_bad_creation_sender_nonce_initcode_or_receipt_refused",
+        "test_range_omissions_and_bad_receipt_or_canonical_locator",
+        "test_empty_oversize_or_nonmonotonic_evidence_and_budget_fail_closed"
+      ],
+      "tests_python/test_v12_policy_history.py": [
+        "test_constructor_and_all_event_types",
+        "test_initial_state_has_no_synthetic_setter",
+        "test_missing_duplicate_reordered_and_altered_events",
+        "test_reject_invalid_intermediate_settings_and_recipient_transitions",
+        "test_reject_pending_recipient_despite_matching_history_and_sale_price",
+        "test_reject_bad_origin_topics_width_padding_and_review",
+        "test_final_state_includes_every_policy_domain_and_manifest"
+      ],
+      "tests_python/test_v12_preseal.py": [
+        "test_graph_policy_and_both_creation_histories_compose",
+        "test_cli_template_exclusive_no_rpc_or_overwrite",
+        "test_offline_filters_derive_coverage_and_never_ask_the_review_provider",
+        "test_closure_and_deadline_required_without_rpc",
+        "test_extra_receipt_rejected_even_with_unchanged_final_grants",
+        "test_matching_logs_cannot_substitute_another_payer_or_recipient",
+        "test_control_history_refuses_wrong_debt_asset_limits_and_control_revisions",
+        "test_final_pass_ends_before_team_and_cannot_regress",
+        "test_mismatch_refuses_at_control_and_at_last_deployed_child"
+      ]
+    },
+    "instances": 39,
+    "bootstrap_modules": 16,
+    "fixture_runtime_count": 46,
+    "injected_access_logs": 20,
+    "injected_module_and_upstream_logs": 27,
+    "upstream_changes": 6,
+    "passes": [
+      "sale and controls",
+      "binding graph",
+      "Access from creation",
+      "other modules and NFT-keyed SeaDrop"
+    ],
+    "budgets_per_pass": {
+      "seconds": 60,
+      "calls": 256,
+      "posts": 512
+    },
+    "private_review": {
+      "max_plan_bytes": 524288,
+      "events_per_list": 256,
+      "receipt_logs": 1024,
+      "log_bytes": 8192,
+      "blocks_per_page": 2000
+    },
+    "controls": [
+      "Direct creation, changed authority, temporary grants, unexpected revoke, receipt coverage and canonical identity",
+      "Policy2 genesis and revisions, recipient changes, fixed ZZZ, buyback, sampling invalidation and restoration",
+      "Paused original only, helper and NFT-keyed permissions, missing events, payer drift, reorg and exclusive output"
+    ],
+    "fixture_corrections": [
+      "Corrected a policy negative case to exercise the intended check.",
+      "Removed a stale synthetic header at block 10 from the sale-only fixture. The original collision blocked three combined checks.",
+      "Selected the correct SeaDrop log instead of the helper log in the same transaction when faulting the payer."
+    ],
+    "unproved": [
+      "External signers, upstream ownership and proxy administration",
+      "Provider trust, receipt trie, non-emitting operations",
+      "Full market and route policy, external checkout, actual construction and configuration, and live authority"
+    ],
+    "call_sheet_sha256": "738c1139c8d3c62dd1f0aa8362e6092b8ffea57b1972040646c3ff83c0147cf8"
+  },
+  "cf_dep_01": {
+    "scope": "Isolated LP harness with synthetic callback-capable token, fixture mint/admission and Permit2. No inference of actual ZZZ reachability.",
+    "pin_manifest": "rehearsal/v12-fee-accounting/inputs.json",
+    "forge_sha256": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "historical": {
+      "compiled_solidity_files": 204,
+      "methods_passed": 3,
+      "preexisting_fees": "80/10/5/5 plus dust to incumbent",
+      "late_native": "rollback",
+      "late_zzz": "equal liquidity, extra idle and shares, no later recovery by harvest",
+      "late_zzz_raw": "20194645391400572",
+      "excess_shares_raw": "20194645391400572"
+    },
+    "math": {
+      "compiled_solidity_files": 38,
+      "methods_passed": 1,
+      "marks": 9,
+      "positive_liquidity_sizes": 4,
+      "pair_comparisons": 36
+    },
+    "guarded": {
+      "compiled_solidity_files": 205,
+      "methods_passed": 4,
+      "preexisting_fees": "preserved",
+      "late_native": "rollback",
+      "late_zzz": [
+        "ETH growth refused, prior state preserved, fresh retry without callback succeeded",
+        "Second-owner ZZZ activation refused, prior state preserved, fresh retry without callback succeeded"
+      ]
+    },
+    "compiler": {
+      "abi_and_storage_comparisons": 235,
+      "base": "fixed-artwork-20261212",
+      "changed": {
+        "ZZZLPPositionExecutor": {
+          "creation": 21658,
+          "creation_margin": 27302,
+          "minimum_args": 192,
+          "runtime": 20598,
+          "runtime_changed": true,
+          "runtime_margin": 3978
+        },
+        "ZZZLiquidityManager": {
+          "creation": 48414,
+          "creation_margin": 546,
+          "minimum_args": 192,
+          "runtime": 24459,
+          "runtime_changed": true,
+          "runtime_margin": 117
+        }
+      },
+      "delta_sha256": "f9e6340ec21d6ac6bcd928aec57d7349d6b029c37b29e2761ed94a53d34b8d98",
+      "deployment_profile_admitted": false,
+      "input_sha256": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+      "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "production_approved": false,
+      "runtime_and_minimum_creation_gates": 49,
+      "solc_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+      "source": "src/ZZZLPPositionExecutor.sol"
+    },
+    "build_scope": "One executor delta on authenticated V12 input. Storage comparison normalizes only generated AST ids. Minimum argument gates do not qualify dynamic inputs. The changed manager runtime length is unchanged, its bytes differ.",
+    "outstanding": [
+      "Actual fixed ZZZ, Permit2, approvals and periphery review",
+      "Residual, consolidation, compounding, post-modification and close behavior",
+      "New release identity, constructor and runtime admission, exact gas/fees and independent review"
+    ]
+  },
+  "inventory_scope": "Frozen Solidity capsule and tracked Python sources. The separate guarded compiler delta is excluded from production admission.",
+  "production_approved": false,
+  "sealing_authorized": false,
+  "deployments": 0,
+  "public_transactions": 0
+}

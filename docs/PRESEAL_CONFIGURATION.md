@@ -6,6 +6,12 @@ Assemble [the exact V12 source capsule](DEPLOYMENT_PREPARATION.md#fixed-artwork-
 Use both `--build-profile` and `--source-capsule` for V12. The planner
 default and `randomness` family belong to mint2.
 
+After any separately approved construction, compare the original deployment
+and configuration records with the [V12 pre-seal checks](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions).
+Preserve the complete permission history starting at Access creation. The
+planner cannot observe a chain or admit the separate [LP fee correction](ECONOMICS.md#fees-during-an-lp-increase)
+under the frozen V12 identity.
+
 ```text
 python scripts/prepare-preseal.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-preseal.json --output /review/NEW-fixed-artwork-review.json
 ```

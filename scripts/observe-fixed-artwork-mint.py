@@ -449,6 +449,7 @@ def anchored_read(plan, manifest, rpc, records, addresses, calls):
     start = int(manifest['mint_config']['teamStart'])
     with request_scope(Budget(seconds=60, calls=256, posts=512)):
         reader.anchor()
+        reader.initial_head = reader.head
         require(reader.start['timestamp'] <= reader.head['timestamp'] < start, 'pre-sale chronology')
         for role, target in addresses.items():
             pin = D.SEADROP_HASH if role == 'seadrop' else records[role]['runtime_keccak256']
@@ -466,6 +467,60 @@ def anchored_read(plan, manifest, rpc, records, addresses, calls):
         reader.finish()
         require(reader.head['timestamp'] < start, 'sale started during read')
     return reader
+
+
+def preseal_template():
+    from zzz_ops import v12_preseal
+    return v12_preseal.template(bindings_template())
+
+
+def history_filters(graph, manifest, capsule):
+    """Derive the witness selection offline. The observer never accepts supplied filters."""
+    from zzz_ops import v12_preseal, v12_authority
+    a, _, _ = graph_inputs(graph, manifest, capsule)
+    build = D.Artifacts(build_profile=D.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=capsule)
+    return dict(scope='filter_templates_only', bindings_plan_sha256=D.sha(drop.canonical(graph)),
+                anchor=graph['policy_plan']['observed_block'], page_blocks=v12_authority.PAGE_BLOCKS,
+                authority_history=[dict(address=a['access'])],
+                module_history=v12_preseal.module_queries(build, a, INSTANCES),
+                history_verified=False, production_approved=False, sealing_authorized=False)
+
+
+def observe_preseal(plan, manifest, capsule, rpc):
+    """Re-observe the whole review. No operator-provided success flags or cached passes."""
+    from zzz_ops import v12_preseal
+    drop._keys(plan, preseal_template())
+    require(type(plan['schema']) is int and plan['schema'] == 4, 'pre-seal schema')
+    graph = plan['bindings_plan']
+    addresses, records, code = graph_inputs(graph, manifest, capsule)
+    base = graph['policy_plan']
+    checks = v12_preseal.control_reads(plan)
+    sale = expected(base, manifest, addresses)
+    sale.extend((role, sig, calldata(sig), '0x'+chain._word(value)) for role, sig, value in checks)
+    links = binding_calls(graph, addresses, code)
+    require(len(set(INSTANCES)) == 39 and all(r in addresses for r in INSTANCES), 'incomplete graph')
+    require(max(len(sale), len(links)) + len(addresses) + 8 <= 256, 'pre-seal pass budget')
+    # Each pass uses the original bounded reader. Both verify all live code
+    # pins and the same confirmed block before the two independent log scans.
+    readers = []
+    for calls in (sale, links):
+        current = anchored_read(base, manifest, rpc, records, addresses, calls)
+        readers.append(current)
+    build = D.Artifacts(build_profile=D.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=capsule)
+    history = v12_preseal.observe(plan, manifest, rpc, build, INSTANCES, addresses, readers)
+    return dict(schema=4, scope='unsealed_v12_original_closed_graph_and_permission_history',
+                build=base['build'], anchor=readers[0].start, **history,
+                manifest_review_hash=manifest['review_hash'], plan_sha256=D.sha(drop.canonical(plan)),
+                bindings_plan_sha256=D.sha(drop.canonical(graph)), policy_plan_sha256=D.sha(drop.canonical(base)),
+                expectation_sha256=D.sha(drop.canonical([sale, links])),
+                runtime_count=len(addresses), instance_count=len(INSTANCES), module_count=len(D.MODULES),
+                sale_and_control_getters=len(sale), binding_getters=len(links), passes=4,
+                prelaunch_snapshot_matched=True, binding_graph_matched=True,
+                access_permission_history_matched=True, protocol_policy_history_matched=True,
+                module_event_history_matched=True, seadrop_permission_history_matched=True,
+                full_inventory_verified=False, external_dependency_powers_verified=False,
+                market_configuration_verified=False, opensea_accepted=False, production_approved=False,
+                ready_for_submission=False, sealing_authorized=False)
 
 
 def observe(plan, manifest, capsule, rpc, *, with_policy=False):
@@ -501,6 +556,10 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--template', action='store_true')
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--history-filters', action='store_true',
+                      help='Offline schema 3 log filters for independent schema 4 review. No RPC.')
+    mode.add_argument('--preseal', action='store_true',
+                      help='Require schema 4 for closed V12 graph, policy and permission history.')
     mode.add_argument('--bindings-only', action='store_true', help='Require schema 3 for a separate, unsigned binding graph review.')
     mode.add_argument('--with-policy', action='store_true',
                         help='Require schema 2 with reviewed policy and LP reward bindings.')
@@ -510,9 +569,17 @@ def main(argv=None):
     try:
         args = parser.parse_args(argv)
         inputs = (args.input, args.manifest, args.source_capsule, args.rpc_env)
-        if args.template:
+        if args.history_filters:
+            require(not args.template and all(inputs[:3]) and args.rpc_env is None, 'offline filters only')
+            with args.input.open('rb') as f:
+                graph = drop.decode(f.read(drop.MAX_INPUT+1))
+            with args.manifest.open('rb') as f:
+                manifest = drop.decode(f.read(drop.MAX_OUTPUT+1), drop.MAX_OUTPUT)
+            output = history_filters(graph, manifest, args.source_capsule)
+        elif args.template:
             require(not any(inputs), 'unexpected template options')
-            output = bindings_template() if args.bindings_only else template(with_policy=args.with_policy)
+            output = (preseal_template() if args.preseal else
+                      bindings_template() if args.bindings_only else template(with_policy=args.with_policy))
         else:
             require(all(inputs) and re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}', args.rpc_env)
                     and not re.search(r'PRIVATE|SECRET|PASSWORD|MNEMONIC|SIGNER|KEY', args.rpc_env), 'missing inputs')
@@ -521,7 +588,9 @@ def main(argv=None):
             with args.manifest.open('rb') as f:
                 manifest = drop.decode(f.read(drop.MAX_OUTPUT+1), drop.MAX_OUTPUT)
             rpc = Rpc([os.environ[args.rpc_env]], 4663, retries=2)
-            if args.bindings_only:
+            if args.preseal:
+                output = observe_preseal(plan, manifest, args.source_capsule, rpc)
+            elif args.bindings_only:
                 output = observe_bindings(plan, manifest, args.source_capsule, rpc)
             else:
                 output = observe(plan, manifest, args.source_capsule, rpc, with_policy=args.with_policy)

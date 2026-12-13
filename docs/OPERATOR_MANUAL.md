@@ -448,7 +448,96 @@ the schema 2 `plan_sha256`. Require `binding_graph_matched:true`. Schema 3
 deliberately leaves `prelaunch_snapshot_matched:false`. It checks dependencies,
 payloads, grants and links separately from sale state. If either pass fails,
 stop and review the mismatch. On drift repeat both with a new common anchor.
-A match cannot authorize sealing. Reconstruct grant history separately.
+A match cannot authorize sealing. Complete the [history review](#verify-v12-pre-seal-permissions).
+
+### Verify V12 pre-seal permissions
+
+Use this **unsigned** procedure for the original unsealed V12 collection.
+Anyone with approved read access can run it. No operator key, gas or service
+restart is needed. It checks the pinned fixed-artwork build. The separate
+[fee correction](ECONOMICS.md#fees-during-an-lp-increase) has different build
+identities. Keep deployment and sealing blocked pending its review.
+
+1. Prepare the [schema 3 input](#check-v12-contract-links) and reviewed
+   manifest. Use actual independently verified runtime pins, including the
+   25 direct creations, 12 child contracts and two royalty code parts.
+   Require both pauses, no minted NFTs, a configured final sale end, no
+   reserved buckets or residual and a confirmed anchor before TEAM.
+   This procedure does not cover an existing reservation, a successor
+   collection or an earlier mint profile. Never erase state to make it fit.
+2. Generate fresh templates offline. The filter command takes the **input**
+   for schema 3. A receipt, output report or success flag cannot replace it.
+
+~~~sh
+python scripts/observe-fixed-artwork-mint.py --template --preseal --output /review/NEW-preseal-template.json
+python scripts/observe-fixed-artwork-mint.py --history-filters --input /review/reviewed-bindings.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-fixed-artwork-source --output /review/NEW-filters.json
+~~~
+
+3. Use a separate reviewed archive and the deployment receipts. Start at
+   the successful direct Access creation block. For each filter add inclusive
+   `fromBlock` and `toBlock` in RPC hex, in consecutive pages of at most
+   2,000 blocks through the exact anchor. Inspect **every** matching event,
+   including grants later revoked, proposals cancelled and settings restored.
+   Compare each change with its approved purpose and signer. Never copy a
+   suspect observer's answer into the witness to force agreement.
+
+| Schema 4 input | Obtain and check |
+| --- | --- |
+| `bindings_plan` | Exact schema 3 input with its nested schema 2 plan. Match the filter file's anchor and input digest. |
+| `authority_history.events` | All Access events. Start with both constructor grants. Verify bootstrap, governance, guardian and keeper against the actual deployment and review all transfers of control. |
+| `module_history.events` | Merge both module filters. They select ABI event topics at the remaining 38 addresses and SeaDrop events indexed by this NFT. Personal `ApprovalForAll` and unsolicited `RoyaltiesReceived` are outside the protocol permission scan. |
+| `module_history.initial_mint_recipient` | Original Policy2 constructor recipient from verified creation arguments, even if replaced. |
+| `buyback.initial_maximum_usd_18` | Original Buyback constructor ceiling. Use a decimal string, e.g. `"50000000000000000000"` for $50. |
+| `buyback.maximum_usd_18`, `buyback.operating_usd_18` | Reviewed current maximum and operating limit in the same units. Zero operating size stops buybacks. The maximum must be positive. |
+
+For each list use ascending numeric block, transaction and log order.
+Each row has exactly `address`, `blockNumber`, `blockHash`, `transactionHash`,
+`transactionIndex`, `logIndex`, `topics` and `data` as RPC values. Use 0x-prefixed
+hex quantities and 32-byte hashes/topics. Optional `removed` must be false.
+Reject gaps, duplicate indices and unknown changes. Each list must contain
+1–256 events. Each log can have up to 8,192 data bytes. A receipt can contain
+up to 1,024 logs. The plan stays within 512 KiB. Keep private records off Git.
+
+4. Only after separately authorized construction, use the independent
+   witness and reviewed read-only RPC. Keep the actual endpoint private.
+
+~~~sh
+python scripts/observe-fixed-artwork-mint.py --preseal --input /review/reviewed-preseal.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_READ_RPC --output /review/NEW-preseal.json
+~~~
+
+5. Require all four passes to finish before TEAM at one confirmed anchor.
+   Each retains 60 seconds, 256 calls and 512 HTTP attempts. Check 39
+   instances, 16 modules, 45 runtimes (46 with sequencer), both state matches,
+   both history digests, counts and all four history matches. Verify the
+   Policy2 revision chain, sole final keeper and guardian, no pending
+   governance, fixed ZZZ, fee recipient and payers. Confirm 600 seconds
+   with a 300-second maximum gap, independent corroboration on and
+   adaptive keeper range selection off. Reconcile all other events manually
+   against the approved configuration, including routes, pool and price inputs.
+
+**Stop on any refusal, drift or unreviewed change.** Keep both pauses.
+Check the independently retained chain records, provider limits and original
+inputs. Rebuild the entire review at one fresh anchor after remediation.
+Never shorten history, split a pass into independent approvals, substitute
+latest or fall back to schema 3 for missing proof. A successful result still
+leaves full inventory, external control, market, OpenSea, production, signing
+and sealing flags false. Review wallet signers, proxy powers and dependency
+changes separately. Repeat after any intervening action before a seal decision.
+
+### Handle a rejected LP increase
+
+If principal spent differs from the gross ETH or ZZZ owed, the
+[separate guarded candidate](ECONOMICS.md#fees-during-an-lp-increase)
+reverts the increase. An `InvalidState` error alone does not identify the cause.
+Verify the receipt, both position balances, shares, allowances, fee and idle
+books at a confirmed block. A reverted transaction can consume gas. An earlier
+approval can still exist. Do not retry automatically, sweep idle, weaken
+floors or credit the current owner from a guessed amount. Stop contributions
+and affected maintenance if the mismatch repeats. Preserve evidence and
+review the token, approval path, pool and settlement dependencies. Resume
+only after a clean independent simulation and fresh review. For a historical
+successful mismatch, reconcile the original weights and receipts before any
+separately reviewed remedy. Ordinary harvesting cannot undo misclassification.
 
 ### Inspect V12 keeper decisions
 

@@ -69,6 +69,30 @@ reviewing any seal proposal. Neither report proves the absence of additional
 grants. Reconcile authoritative events from construction through the anchor,
 pending changes, sale evidence, market settings and every role independently.
 
+### V12 permission history
+
+Use [schema 4](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions) for a
+joint review of the unsealed, paused original with a configured end before
+TEAM. It repeats sale and binding reads, compares separate Access and module
+witnesses to paged scans, and ties every selected log to a successful receipt
+and a transaction slot in the corresponding canonical block. It verifies
+the Access creation code, sender, nonce, constructor arguments and initial
+grants. Every touched keeper and guardian is checked again, even after
+revocation. The original mint recipient and original buyback ceiling come
+from independently verified constructor records.
+
+The module witness covers selected ABI events across the other 38 instances
+and the NFT's SeaDrop events. Semantic checks include Policy2, mint configuration,
+SeaDrop payers and fee recipient, royalty opening, LP asset and converter bindings,
+ZZZ identity, sampling policy and buyback limits. For other configuration events,
+the checker matches the complete reviewed list without assessing the economics.
+The witness cannot establish that two sources are independent or replace
+verification of each runtime and constructor, approval records, wallet
+signers, external contracts, pricing, routes or platform acceptance.
+The old schema17 validator still cannot approve V12. Reject reliance on
+the [separate fee correction](ECONOMICS.md#fees-during-an-lp-increase)
+under the frozen release identity.
+
 ## Earlier mint2 inventory and tool scope
 
 The [20November market capture](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/market-route-qualification-20261120/REVIEW.md) is diagnostic,

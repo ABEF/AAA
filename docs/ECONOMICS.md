@@ -80,6 +80,54 @@ is scoped contract execution, not a profit forecast or live-service rehearsal.
 | Permanent compounding | 5% | Isolated attributed reinvestment reserve |
 | ZZZ buyback/burn | 5% | Isolated approved execution reserve |
 
+### Fees during an LP increase
+
+An external trade can change the price before a transaction. It cannot run
+between two instructions of that same transaction. The separate CF-DEP-01
+case concerns a dependency calling back **inside** the transaction after the
+last fee collection. During an increase, v4 can offset principal owed by fees
+earned since that collection. Counting a net discount as unused principal
+misclassifies earned fees and can increase the entrant's shares.
+
+An isolated callback-capable token reproduced this with the frozen LP code.
+The same liquidity was added, but 20,194,645,391,400,572 raw ZZZ units became
+idle. The next harvest did not restore the missing credit. This establishes
+a conditional accounting defect. Reachability with the actual ZZZ, Permit2,
+pool and periphery remains unqualified.
+
+The [separate executor candidate](../profiles/v12-principal-debt/src/ZZZLPPositionExecutor.sol)
+requires measured spending in **both** assets to equal each rounded-up
+principal debt at the pre-pull price and existing ticks for an increase.
+A mismatch reverts the entire operation before returning leftovers to the
+Vault. Legitimate earlier fees still follow the old weights, split and dust
+rules. The check neither mints compensating shares nor distributes an inferred
+fee. It does not change initial minting, residual creation, allocation rules
+or permissions.
+
+Keep the frozen release blocked for deployment. Validate actual external
+implementations, proxy controls, balance behavior, residual and close paths,
+and callbacks after position modification. Qualify activation, growth,
+compounding and consolidation gas and exact settlement on the new graph.
+Both executor and manager artifacts need new pins and independent admission.
+Follow [operator recovery](OPERATOR_MANUAL.md#handle-a-rejected-lp-increase).
+
+For a changed source, use the [pinned checks](../evidence/v12-preseal-20261213/INDEX.json)
+in fresh scratch directories. The comparison uses a matching Windows solc
+0.8.26 and the authenticated capsule. It writes compiler streams and a size,
+ABI and storage comparison. It cannot admit a deployment.
+
+~~~sh
+python -B rehearsal/v12-fee-accounting/check_candidate.py --source-capsule /review/NEW-fixed-artwork-source --solc /tools/solc.exe --output /scratch/NEW-comparison
+python -I -B rehearsal/v12-fee-accounting/prepare.py guarded --output /scratch/NEW-guarded
+~~~
+
+`prepare.py` stages the isolated fixture only. In that new directory use
+the printed environment and Forge arguments with the pinned compiler,
+offline and without keys. Use `historical` for the original characterization
+or `math` for the independent rounding comparisons, each in its own directory.
+The harness uses an earlier mint and substituted dependencies. Test method
+gas includes fixture setup and cannot price an activation.
+
 ### Allocation, reinvestment and claim timing
 
 Pool swaps earn fees while the LP is eligible/in range; they do not run a PoPL

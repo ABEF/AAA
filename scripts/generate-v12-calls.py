@@ -108,6 +108,10 @@ def build(capsule):
             if (kind, sig) in before:
                 template = examples['rows'][ident]
                 access = prior[ident]['access']
+                # The selector survived V10, but the V12 controller requires Policy2.
+                if ident == 'ZZZAccessController.bindProtocolPolicy(address)':
+                    access = ('Bootstrap only, once before sealing. The implementation must have code, '
+                              'access() equal to this controller and PROTOCOL_POLICY_VERSION() equal to 2.')
             else:
                 require(name == 'ZZZNFT' and sig in NEW, 'Unreviewed V12 example')
                 role, short, args = NEW[sig]
