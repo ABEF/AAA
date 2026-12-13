@@ -600,6 +600,53 @@ state root and timestamp. Discard a partial capture from consideration even if
 its account counts look close. Keep failed attempts private and never import a
 synthetic snapshot into a live node, indexer or keeper.
 
+### Review the V12 checks before choosing a market
+
+Use the [branch index](../evidence/v12-lifecycle-20261213/INDEX.json)
+to identify the inputs behind each result. The guarded executor and its
+parent manager form a **separate review candidate**. Stop on any mismatch
+in source, constructor input, immutable value or dependency. Nothing in
+these checks enables a writer or requires a service restart.
+
+| Decision | Check and action |
+| --- | --- |
+| Who controls this installation? | Compare the [build](DEPLOYMENT_PREPARATION.md#review-the-guarded-v12-build-offline), creation sender, Access constructor governance argument, bootstrap reads and complete role history independently. Changing governance alone produced identical runtime hashes at all 39 addresses. Verify revoked addresses lose power. Keep the signer separate from governance. |
+| Can this sale open? | Check the [1,000 assignments](ARTWORK_PUBLICATION.md#verify-the-v12-assignment-and-content), final immutable CID, every served file and the actual [three checkout stages](OPENSEA_MINT.md#rehearse-guarded-v12-sale-accounting). Use the actual fee recipient and price. Local payment arithmetic cannot establish publication rights or platform support. |
+| Can the pool change? | Read the four historical bucket slots, current pool, active aliases, both position IDs, deposit flags and custody at one confirmed anchor. The [full-slot example](../evidence/v12-lifecycle-20261213/MARKETS.json) reused the existing bucket for a same-pair move. Reject a fifth reservation, a second contribution pool or a move to a new token. Verify new routes, independent prices, live depth and actual Entry before opening deposits. |
+| Can the keeper adjust? | Check both sides of the 85% threshold against the independent reference, even while the main earns fees. Reset observations on disagreement or a gap over 300 seconds. Confirm the whole 600-second window, the actual cooldown, current configuration and fresh quote. The [rise](../evidence/v12-lifecycle-20261213/RISE.json) and [fall](../evidence/v12-lifecycle-20261213/FALL.json) branches tested a 300-second wait. The service must still persist its own 60–300 second draw. A deliberate range or mode change has its own eligibility checks. |
+| Can ZZZ earnings become ETH? | Compare known fees and impact with the independent quote and every output floor. In the [conversion example](../evidence/v12-lifecycle-20261213/CONVERSION.json) a 1.002% fee exhausted the 1% allowance at equal prices. Leave credits backed in ZZZ and qualify a cheaper route. Requote before a later attempt. Never move a price to force execution. Royalties stay in their original currencies. |
+| Should the operator stop LP permanently? | Review [current-owner distribution](HOLDER_COLLECTIVE_EXIT.md#guarded-v12-holder-rehearsal) separately from a reversible pool change. Before any terminal decision, review the [replacement planner](CANONICAL_HANDOFF.md#plan-direct-v12-calls-and-interruptions) for both commit and funded abort. Starting collective exit rules out canonical replacement. |
+| Can a service go live? | Match the [read-only portfolio](FRONTEND_API.md#isolated-v12-wallet-consumer) to its own release. Recheck the guarded graph's [105 bindings](../evidence/v12-lifecycle-20261213/WALLET.json) separately. Follow the [inactive keeper procedure](KEEPER_REHEARSALS.md#v12-offline-keeper-checks). Missing journal evidence blocks action. Preserve original pending bytes and reconcile before any new work. |
+
+#### Reproduce only an affected branch
+
+Use Python 3.11+ and the pinned Anvil executable in a private disposable
+working copy. The harness owns its loopback child. Do not supply an RPC URL,
+a live state directory or a signer. The reviewed private inputs must already
+exist. Public summaries cannot reconstruct balances. Stop if a predecessor
+hash differs or its output directory exists. Keep failures for diagnosis.
+
+~~~powershell
+# Set $anvil to the reviewed local executable path.
+$inputs = @('--anvil',$anvil,'--population','cache-guard-graph-population-004',
+            '--cache','cache-q03-fullgraph-20261203')
+python -I -B rehearsal/v12-lifecycle/terminal.py @inputs --output cache-lifecycle-terminal-1
+if ($LASTEXITCODE -ne 0) { throw 'Terminal review refused' }
+~~~
+
+Choose the appropriate script and fresh output in place of the example.
+
+| Scripts in `rehearsal/v12-lifecycle/` | Required state or output |
+| --- | --- |
+| `terminal.py`, `closing_fees.py`, `wallet.py`, `authority.py`, `markets.py`, `conversion.py` | Independent branches from the same populated fixture. |
+| `timing.py` then `swing.py` | Use `cache-lifecycle-timing-1` for the merged projection. Run the rising or `--falling` branch in its own output directory. |
+| `fanout.py` then `maximum.py` | Supply the exact private opening and growth captures in `cache-guard-graph-measured-003`. Keep the outputs in `cache-lifecycle-fanout-1` and `cache-lifecycle-maximum-1` respectively. |
+| `payouts.py`, `revenue.py`, `reserve.py` | Separate continuations of that same unpaid Ready projection. Never apply one branch's result to another branch. |
+
+Compare the new `result.json` with its corresponding evidence and investigate
+any change. Keep private projections out of Git. Reloading a projected state
+for a bounded simulation does not establish historical chain recovery.
+
 ### Inspect V12 keeper decisions
 
 After an authorized setup, use a separate read-only configuration. Keep all

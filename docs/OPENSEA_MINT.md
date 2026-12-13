@@ -88,6 +88,44 @@ For a single normalized public or Merkle intent, use the [offline
 It cannot replace the original three-stage captures, authenticate a builder
 or authorize signing.
 
+## Rehearse guarded V12 sale accounting
+
+The [local simulations](../evidence/v12-sale-content-20261213/SALE.json)
+exercise actual SeaDrop bytecode and the guarded V12 pre-mint fixture.
+Eight positive branches include the first and last second of each sale,
+delegated payment and cumulative public mints. The **synthetic** 250 bp fee
+leaves 0.04875 ETH from a 0.05 ETH paid mint and sends 0.00125 ETH to the
+fee recipient. TEAM pays zero. Confirm the real fee and recipient separately.
+Twenty negative controls check rollback on invalid proof, wrong stage, wrong
+price, wallet limits, invalid payer, wrong fee recipient, NFT rejection and
+rejected ETH payments. The normal plan is 20/500/480. A separate 998/2/0
+stress plan leaves one unsold ALLOWLIST slot for PUBLIC and rejects a second
+sale into TEAM reserves. Royalty opening is false at end + 3,599 seconds
+and true at +3,600 and +3,601, with supply still unsold.
+
+Use the Windows [guarded graph inputs](ROBINHOOD_GAS.md#reproduce-the-populated-graph)
+and a fresh private directory. Supply the original populated fixture, Q03
+cache, pinned Anvil, matching fixed-artwork source capsule and the
+[verified bundle parent](ARTWORK_PUBLICATION.md#verify-the-v12-assignment-and-content).
+These tools use owned loopback processes, temporary call overlays and empty
+blocks only. Do not pass an endpoint, operator key or live state.
+
+~~~powershell
+$tools = "rehearsal/v12-sale-content"
+$common = @("--cache",$q03,"--population",$pop,"--anvil",$anvil)
+python -I -B "$tools/render.py" @common --output "$scratch/render"
+if ($LASTEXITCODE -ne 0) { throw "Renderer refused" }
+python -I -B "$tools/checkout.py" @common --source-capsule $capsule --output "$scratch/sale"
+if ($LASTEXITCODE -ne 0) { throw "Settlement refused" }
+python -I -B "$tools/review.py" --bundle $bundle --render "$scratch/render" --sale "$scratch/sale" --output "$scratch/review"
+if ($LASTEXITCODE -ne 0) { throw "Cross-check refused" }
+~~~
+
+Compare all [recorded digests](../evidence/v12-sale-content-20261213/INDEX.json).
+Keep refusals for review. Retain the platform, external wallet and delivery
+gates. These simulations neither authenticate an OpenSea response nor exercise
+its publication workflow.
+
 ## Sale rules
 
 | Phase | Initial allocation | Buyer payment | Unused supply |

@@ -109,6 +109,41 @@ requires a new review. Every prepared artifact remains not approved/not ready;
 your actual wallet must revalidate before signing. A rejected or unavailable
 review changes nothing. [Source verification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/operator-management-20261109/REVIEW.md).
 
+## Guarded V12 holder rehearsal
+
+In the [1,000-owner check](../evidence/v12-lifecycle-20261213/MAXIMUM.json)
+both positions closed and governance allocated every raw ETH and ZZZ unit
+in 32 batches. The [reverse-order payouts](../evidence/v12-lifecycle-20261213/PAYOUTS.json)
+matched each of 1,000 distinct owners and both remaining totals reached zero.
+The [mixed-owner check](../evidence/v12-lifecycle-20261213/TERMINAL.json)
+also covered a dormant NFT, a transfer after allocation, rejection by a
+receiver, owner fallback and a batch that stopped without an event.
+
+**A successful estimate can cover zero payouts.** Estimates ranged from
+63,178 to 75,466 gas. The largest completed payout trace used 3,609,243.
+The simulation used the reviewed 24M ceiling for each distribution and
+kept the block and fee checks separate. Use the actual bounded governance
+wallet simulation before approval. Do not substitute a trace for the fee
+estimate or lower the budget to the first successful estimate. If the
+configured budget is insufficient, reduce the batch and review again.
+After interruption check pending hashes, confirmed receipts, current owners,
+each unpaid ID and both remaining totals before preparing any retry.
+
+The [claim branch](../evidence/v12-lifecycle-20261213/REVENUE.json) verified
+32 mixed entries, repeat protection and 1,501 new wei across 1,500 royalty
+tickets. The [reserve branch](../evidence/v12-lifecycle-20261213/RESERVE.json)
+burned ZZZ directly and through an ETH purchase while preserving unpaid
+principal and LP reward backing. Both branches start before any direct payout.
+Those closes had zero final fees. A [separate market branch](../evidence/v12-lifecycle-20261213/CLOSING_FEES.json)
+traded into the residual and back to the original spot. Both assets had
+new fees even at that same price. Reconcile each receipt plus prior dust
+in groups of 20 raw units. Allocate 16 to individual rewards, two to
+collective rewards, one to returned compound principal and one to buyback.
+At the final barrier, the last 9 wei and 17 raw ZZZ units went to incumbent
+individual rewards. After principal settlement the new owner of a transferred
+NFT claimed both LP currencies. Check actual operator overhead and fees
+separately.
+
 ## Operator procedure
 
 1. Verify accounting7/custody5/portfolio2 runtime pins, fixed ZZZ, chain, governance and

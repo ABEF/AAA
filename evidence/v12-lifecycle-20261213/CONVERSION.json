@@ -1,0 +1,87 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "conversion": {
+      "changing_spot": true,
+      "credit_sha256": "32ac5bf7610205e2b08c97436f114c6a1b3ed3508d5ba38fe5d70af3c165bb72",
+      "fixture_fee_millionths": 10020,
+      "ids": 4,
+      "loss_bps": 100,
+      "minimum_wei": 11345040306,
+      "oracle_wei": 11459636672,
+      "output_wei": 11345632444,
+      "paid_wei": 210848184269021,
+      "production_route": false,
+      "total_input_raw": "15776020286583"
+    }
+  },
+  "costs": [
+    {
+      "action": "add route",
+      "call_gas": 454752,
+      "cap": 24000000,
+      "estimate": 363801,
+      "padded": 454752,
+      "trace_gas": 358201
+    },
+    {
+      "action": "enable converter",
+      "call_gas": 89159,
+      "cap": 24000000,
+      "estimate": 71327,
+      "padded": 89159,
+      "trace_gas": 68527
+    },
+    {
+      "action": "independent test swap",
+      "call_gas": 319140,
+      "cap": 24000000,
+      "estimate": 255312,
+      "padded": 319140,
+      "trace_gas": 202858
+    },
+    {
+      "action": "convert",
+      "call_gas": 2428884,
+      "cap": 24000000,
+      "estimate": 1943107,
+      "padded": 2428884,
+      "trace_gas": 1673907
+    },
+    {
+      "action": "converted ETH claim",
+      "call_gas": 705832,
+      "cap": 12000000,
+      "estimate": 588193,
+      "padded": 705832,
+      "trace_gas": 564086
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "invalid review",
+      "InvalidConfiguration"
+    ],
+    [
+      "disabled converter",
+      "Unauthorized"
+    ],
+    [
+      "duplicate ID",
+      "InvalidConfiguration"
+    ],
+    [
+      "no headroom at aligned spot",
+      "Slippage"
+    ],
+    [
+      "stronger caller floor",
+      "Slippage"
+    ]
+  ],
+  "sealing": false
+}

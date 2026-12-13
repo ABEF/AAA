@@ -1,0 +1,37 @@
+{
+  "baseline": "5e0d6a7172dae493bc46fa588dc9e07b9349595f",
+  "coverage": [
+    "CONTENT checks Git-bound asset bytes and a private archive. ORDER.csv is 1-based.",
+    "RENDER has 1000 actual synthetic-state tokenURI reads plus 6000 stateless previews. Network count excludes owned loopback.",
+    "SALE has eight positive branches and twenty rollbacks via direct simulations. Fee and payer are synthetic.",
+    "Twenty team reservations, five hundred allowlist entries. The separate 998/2/0 stress leaves exactly one public rollover slot."
+  ],
+  "deployment": false,
+  "files_sha256": {
+    "CONTENT.json": "0a4be55207ba462477e789198f2199a271bd2f6c2ba8d271dc0f2263b8d8e171",
+    "ORDER.csv": "39db3d009bcd627c96871194dccf3ccf817cc15987f207add1ddf4d7ab1560cd",
+    "RENDER.json": "4387497abd862e2f4cf37ab4673b73647b7b0b032504b80c14fd2d68d0ed11db",
+    "SALE.json": "b88f48aedc920f27c992abcb37e343adeff5569384b8b07aa8640191f2d247d8"
+  },
+  "missing": [
+    "OpenSea publication and authenticated checkout",
+    "Actual fees, addresses, wallets, delivery, CID and external rendering"
+  ],
+  "production_approved": false,
+  "profile": "fixed-artwork-20261212 plus guarded LP pair",
+  "public_transactions": 0,
+  "sealing": false,
+  "source_sha256": {
+    "evidence/v12-guard-graph-20261213/INDEX.json": "b367a306cf2dd011fe874212772ab60040baaeb69c9c6b03eb6a216c4c6ce456",
+    "profiles/fixed-artwork/src/libraries/ZZZFixedArtwork.sol": "ed069ee864701930b2f90aaaf7044258ab51db439f03a3b5594eb857607760d8",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-sale-content/checkout.py": "d0c6ff2cd81f5bbabaf2e053595cc7df72b26d48684d4a5a44c880ec16efcc9d",
+    "rehearsal/v12-sale-content/content.py": "d02cf6fc6f6d6675282db138a09bc30c32b7542636d7c2e288cf32301fd2bf22",
+    "rehearsal/v12-sale-content/render.py": "2ee294147bdaa8f3ec82c19bcf7dc5e3c477de7c8fe78559746bc4ae78c23c98",
+    "rehearsal/v12-sale-content/review.py": "ed3ddc011b0690805f94058ac5f47670dc413650d14ec6facaa70a86486cd5d8",
+    "scripts/prepare_ipfs_bundle.py": "e22e0ab885bdd50c9e915858eef68f6e4dd14c5d9e693a663c0f4eb908bab1a9",
+    "zzz_ops/opensea_drop.py": "dcca44c8f0c19daa8b021b36f9f3b583c5609f0d01478a033845cce38ec759e0",
+    "zzz_ops/preseal_plan.py": "738f8014fc91afd42921aad83663ab90c578ccfc786d7a489011baa59ab1d5e7"
+  }
+}

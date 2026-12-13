@@ -54,6 +54,67 @@ artwork order and content review alongside the sale terms before configuration.
 See the [operator checks](OPERATOR_MANUAL.md#fixed-artwork-at-mint) and
 [qualification scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#fixed-artwork-at-mint-candidate).
 
+### Review the guarded V12 build offline
+
+Use `guarded-fixed-artwork-review-20261213` for the
+[separate gross-debt guard](ECONOMICS.md#fees-during-an-lp-increase).
+This is a **review-only identity**. The production planner still accepts its
+original sources. Do not copy the guard into an old capsule or transfer the
+frozen deployment, history or static-analysis approval to the new code.
+
+The [reproduction](../evidence/v12-guard-release-20261213/INDEX.json)
+starts from pinned Git blobs, installed dependency bytes and the fixed-artwork
+overlay. It verifies the original compiler input, replaces only the LP executor
+source and checks both guarded compiler streams byte for byte. The manager
+also changes because it embeds executor creation code. The projected manager
+leaves 546 bytes of initcode and 117 bytes of runtime headroom. The first
+inert royalty data carrier returns exactly 24,576 bytes including its three-byte
+prefix. Check actual returned data, not the carrier compiler template.
+
+Use the reviewed Windows solc 0.8.26 executable, installed dependencies and a
+new private output directory. The optional second command requires the
+original isolated V12 attempt and adjacent independent reconciliation.
+
+~~~powershell
+$g = "rehearsal/v12-guard-release"
+python -I -B "$g/rebuild.py" --solc $solc --output $newBuild
+if ($LASTEXITCODE -ne 0) { throw "Guarded build refused" }
+python -I -B "$g/controls.py" --build $newBuild --attempt $attempt --output $newControls
+if ($LASTEXITCODE -ne 0) { throw "Structural checks refused" }
+~~~
+
+For a separate private review, give `review.py` exactly these five JSON fields.
+Use a trusted SHA-256 of the entire reviewed JSON file, 64 hex digits without
+a prefix. The 64 KiB input bound and the V12 constructor units below apply.
+
+| Field | Required input |
+| --- | --- |
+| `review_profile` | `guarded-fixed-artwork-review-20261213` |
+| `bootstrap` | Actual intended direct EOA sender, independently of governance |
+| `starting_nonce` | Canonical decimal string for the reviewed first nonce |
+| `constructor_input` | Complete [V12 input](#inputs-and-outputs) with all 25 top-level addresses matching the direct sequence, including the 19 intervening bindings |
+| `children` | Exact role-to-address map for the 12 internal helpers and two carriers in the constructor inventory, from a separately checked rehearsal or independent getter observations |
+
+~~~powershell
+python -I -B "$g/review.py" --build $newBuild --input $review --input-sha256 $reviewedSha --output $newResult
+if ($LASTEXITCODE -ne 0) { throw "Guarded review refused" }
+~~~
+
+Require 39 exact constructor lengths, 1,166 immutable offsets, 124 expected
+reads, the expected graph digest and the correct sender. Changing only
+governance in the isolated control changed the Access constructor and expected
+read digest while **every projected runtime hash stayed identical**. Verify
+`bootstrap()` against the CREATE sender and `governance()` against the chosen
+wallet. Verify keeper separation and all grants and revocations separately.
+
+Missing children block the full projection. Never predict a factory nonce
+or reuse lab addresses for launch. Even a complete offline review cannot
+verify the supplied discoveries, constructor execution, grants, contract
+control or fees. On drift stop, keep the original files and start a fresh review
+with independently reconciled inputs. No service restart is required. Keep
+the [actual pre-seal checks](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions),
+independent code review and separate release approval mandatory.
+
 ### Frozen mint2 preparation profiles
 
 Use **`activation-bitmap-20261202`** with

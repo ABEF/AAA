@@ -1,0 +1,173 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "move": {
+      "active": 999,
+      "actual_market": false,
+      "current_legs": 1,
+      "from_fee": 10020,
+      "ordinal_checks": 1000,
+      "prior_legs": 2,
+      "remaining_slots": 0,
+      "same_bucket": true,
+      "to_fee": 3000
+    }
+  },
+  "costs": [
+    {
+      "action": "synthetic market",
+      "call_gas": 64645,
+      "cap": 24000000,
+      "estimate": 51716,
+      "padded": 64645,
+      "trace_gas": 51716
+    },
+    {
+      "action": "admit operations only",
+      "call_gas": 573740,
+      "cap": 24000000,
+      "estimate": 458992,
+      "padded": 573740,
+      "trace_gas": 458992
+    },
+    {
+      "action": "new bucket",
+      "call_gas": 303547,
+      "cap": 24000000,
+      "estimate": 242837,
+      "padded": 303547,
+      "trace_gas": 242837
+    },
+    {
+      "action": "synthetic market",
+      "call_gas": 64645,
+      "cap": 24000000,
+      "estimate": 51716,
+      "padded": 64645,
+      "trace_gas": 51716
+    },
+    {
+      "action": "admit operations only",
+      "call_gas": 573740,
+      "cap": 24000000,
+      "estimate": 458992,
+      "padded": 573740,
+      "trace_gas": 458992
+    },
+    {
+      "action": "new bucket",
+      "call_gas": 303547,
+      "cap": 24000000,
+      "estimate": 242837,
+      "padded": 303547,
+      "trace_gas": 242837
+    },
+    {
+      "action": "synthetic market",
+      "call_gas": 64645,
+      "cap": 24000000,
+      "estimate": 51716,
+      "padded": 64645,
+      "trace_gas": 51716
+    },
+    {
+      "action": "admit operations only",
+      "call_gas": 573740,
+      "cap": 24000000,
+      "estimate": 458992,
+      "padded": 573740,
+      "trace_gas": 458992
+    },
+    {
+      "action": "new bucket",
+      "call_gas": 303547,
+      "cap": 24000000,
+      "estimate": 242837,
+      "padded": 303547,
+      "trace_gas": 242837
+    },
+    {
+      "action": "synthetic market",
+      "call_gas": 64645,
+      "cap": 24000000,
+      "estimate": 51716,
+      "padded": 64645,
+      "trace_gas": 51716
+    },
+    {
+      "action": "admit operations only",
+      "call_gas": 573740,
+      "cap": 24000000,
+      "estimate": 458992,
+      "padded": 573740,
+      "trace_gas": 458992
+    },
+    {
+      "action": "existing alias at capacity",
+      "call_gas": 256608,
+      "cap": 24000000,
+      "estimate": 205286,
+      "padded": 256608,
+      "trace_gas": 205286
+    },
+    {
+      "action": "freeze new funds",
+      "call_gas": 74699,
+      "cap": 24000000,
+      "estimate": 59759,
+      "padded": 74699,
+      "trace_gas": 54959
+    },
+    {
+      "action": "new orientation",
+      "call_gas": 514984,
+      "cap": 24000000,
+      "estimate": 411987,
+      "padded": 514984,
+      "trace_gas": 411987
+    },
+    {
+      "action": "move both into new main",
+      "call_gas": 12035635,
+      "cap": 24000000,
+      "estimate": 9628508,
+      "padded": 12035635,
+      "trace_gas": 8786387
+    },
+    {
+      "action": "admit single destination",
+      "call_gas": 480579,
+      "cap": 24000000,
+      "estimate": 384463,
+      "padded": 480579,
+      "trace_gas": 384463
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "typo",
+      "InvalidConfiguration"
+    ],
+    [
+      "fifth bucket",
+      "InvalidState"
+    ],
+    [
+      "overlapping deposits",
+      "InvalidConfiguration"
+    ],
+    [
+      "redirect reserved alias",
+      "InvalidState"
+    ],
+    [
+      "holder move",
+      "Unauthorized"
+    ]
+  ],
+  "sealing": false
+}

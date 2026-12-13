@@ -1,0 +1,48 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "identity": {
+      "calls": 8,
+      "digest": "a5784b3288731cc702b3bd33f78f346890f2420fd22b56304217cd3a8effa094",
+      "posts": 2,
+      "raw_checks": 8
+    },
+    "legs": {
+      "calls": 0,
+      "digest": "b1ea89e4f0f39b6a57d327041701b2e3f59a69460e29936853b762806de13e1e",
+      "posts": 0,
+      "raw_checks": 12
+    },
+    "physical": {
+      "calls": 27,
+      "digest": "34a5ee4f2a0ae846986957fb2f1e62f72f62de5c1e36c904907eca123917a19d",
+      "posts": 4,
+      "raw_checks": 15
+    },
+    "protocol": {
+      "calls": 5,
+      "digest": "cf64dc18e2fabf44c75480ea9349f5eb568f43180e81014e94c58fb703ac0de9",
+      "posts": 2,
+      "raw_checks": 5
+    },
+    "sealed": {
+      "calls": 105,
+      "digest": "a31c9285b31b7b070f2e10129e194065c003127166703b62b6e5a5ca7d0f1434",
+      "posts": 2,
+      "raw_checks": 105
+    },
+    "summary_admission": {
+      "calls": 7,
+      "digest": "90ff128a3a88f0f6eb294fbe94e06b1dcc9b1e655dbb8207d5627d4878d78dc6",
+      "posts": 2,
+      "raw_checks": 9
+    }
+  },
+  "costs": [],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [],
+  "sealing": false
+}

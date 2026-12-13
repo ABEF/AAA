@@ -1,0 +1,740 @@
+{
+  "archived_binding_value_matches": 124,
+  "control_projection": {
+    "bindings": 19,
+    "bootstrap_equals_governance": true,
+    "build": {
+      "abi_layout_comparisons": 235,
+      "base": "fixed-artwork-20261212",
+      "compiler_input_sha256": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+      "compiler_output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+      "controls_sha256": {
+        "foundry.toml": "1e1c1372260eff6f48d73f914c755a2ecb3feea6e7167769d25d407b43e01f72",
+        "package-lock.json": "4f88f4ce04a06f93158e3def09b94414f2093745964e1996f207b180e8cc7a11",
+        "package.json": "932d4b2f7dd67c119223d3b7aaa667f3e7676320398c2aac0a1b56173973d083",
+        "scripts/install-deps.sh": "e011138120640a9a93de13751282fbbf630055e51b1bbc583d76da281a38d0b7"
+      },
+      "immutable_map_sha256": "0b88797cfbee0bf255f3172a24696235ddeac97f205456e44685f164f060fafd",
+      "profile": "guarded-fixed-artwork-review-20261213",
+      "size_gates": 49,
+      "source_count": 101,
+      "source_pins_sha256": "28f72dda851be3e81bb9f05668d0642a84db97cea060caa8e3f6fb08b71a34a9"
+    },
+    "children_verified": false,
+    "configuration_families": 12,
+    "construction_order_sha256": "bd2fedc402bbc7ce02707da9110c3f86b50f8b9dee58c2b5e1bcfaee9615fd1a",
+    "constructor_execution": false,
+    "creates": 25,
+    "deployment_profile_admitted": false,
+    "expected_read_sha256": "e5fa3e07dc6da497034058574e08141a84065be4cf1f5f6e1a41ce8ec4f45dbd",
+    "expected_reads": 124,
+    "init_limit": 49152,
+    "instances": {
+      "access": {
+        "full_init_bytes": 48562,
+        "full_init_sha256": "c14a304d52e529dfa9f6aec5dd5bab84ab9e964d0aea6066f296726703d6da21",
+        "immutable_offsets": 2,
+        "parent": null,
+        "projected_runtime_sha256": "24b2f57bbe61eee6b78b23dd9fa04a16bf721cde0bd8e4103d1191368745da6d",
+        "runtime_bytes": 10916
+      },
+      "activation_assets": {
+        "full_init_bytes": 6916,
+        "full_init_sha256": "e5c5d37af515dc8ca3aca93d797fa5e52aea583fc4129194a2760ee8b252af10",
+        "immutable_offsets": 9,
+        "parent": "activation_assets_factory",
+        "projected_runtime_sha256": "0321f086e1af8986b3907bfb814fc102eb967abbfca4db2f50b9302c65c19588",
+        "runtime_bytes": 6034
+      },
+      "activation_assets_factory": {
+        "full_init_bytes": 7726,
+        "full_init_sha256": "40c1ed62ddb260240bf766a5ffec0f1a00a9dc5a51d1b948306421a9384d838a",
+        "immutable_offsets": 2,
+        "parent": "access",
+        "projected_runtime_sha256": "e1d86976f660012e3dc60cbb9dd6ffea137e2aee8251270a2fb6fb8d86e5accc",
+        "runtime_bytes": 7672
+      },
+      "activation_entry": {
+        "full_init_bytes": 10971,
+        "full_init_sha256": "bf22c9eff1706a95f406d987c7669a01a279754e55b01b40ce8073f6b6d614eb",
+        "immutable_offsets": 19,
+        "parent": "pools",
+        "projected_runtime_sha256": "0057f8e2af91d0fa32199a9631288741b27d3ec709c63b96cf29e2afd9c83d69",
+        "runtime_bytes": 9809
+      },
+      "balancing_router": {
+        "full_init_bytes": 45421,
+        "full_init_sha256": "e82b119eed0cf6bb79bfc051ca33f65c8b3a5997bb09266a2bd77a14d888c7b4",
+        "immutable_offsets": 32,
+        "parent": null,
+        "projected_runtime_sha256": "3424e52f68181f88e7cd1476c30018976c736971855a82aac6b75f36cd6155f1",
+        "runtime_bytes": 22479
+      },
+      "buyback": {
+        "full_init_bytes": 8722,
+        "full_init_sha256": "f78a0a3b093c2931e071998157af333de5a3160faaa36b8d2f9dbc5e7afc0f10",
+        "immutable_offsets": 25,
+        "parent": null,
+        "projected_runtime_sha256": "a2cd55afe8971e7c897411142c1166e1f2025cdbee94e7cb4faa2309b7921fa3",
+        "runtime_bytes": 7877
+      },
+      "canonical": {
+        "full_init_bytes": 25090,
+        "full_init_sha256": "67435d6a619670c7cd8cfc04394abfd328486b837b80ddf8f1092be8981dc246",
+        "immutable_offsets": 45,
+        "parent": null,
+        "projected_runtime_sha256": "b9743d8d9521e5d63b171f2f2270aa7a4feece9258d15478856f673128812e72",
+        "runtime_bytes": 24400
+      },
+      "claim_router": {
+        "full_init_bytes": 3539,
+        "full_init_sha256": "aa20457f54f94b49acb5130d5982929440b2e62ff861b56fd20a3013ef3e4310",
+        "immutable_offsets": 10,
+        "parent": "nft",
+        "projected_runtime_sha256": "cf10561cba9cc83999bfbfb5371e4c2f849804b902bf274cfcc93167fa307202",
+        "runtime_bytes": 2885
+      },
+      "compounder": {
+        "full_init_bytes": 2637,
+        "full_init_sha256": "a46d879e6aeecd915cebe69479fedced619272fcb05844a654affb84e7f6ab3d",
+        "immutable_offsets": 9,
+        "parent": null,
+        "projected_runtime_sha256": "a8a3cb35deefba8d4137ebd06016be723e4238a6062cc5d6c2f6e323629a0a8a",
+        "runtime_bytes": 2206
+      },
+      "contribution_pricing": {
+        "full_init_bytes": 21290,
+        "full_init_sha256": "15e9bc493ff665142966f72e5111e5ee49ec3d46f875ad6582f174c52794e2d0",
+        "immutable_offsets": 57,
+        "parent": "oracle",
+        "projected_runtime_sha256": "36e8b2e24826ae8aff5e4392ed6a270a67cfe61cc4cb89c6e71b9c6e04787b48",
+        "runtime_bytes": 20432
+      },
+      "custody_validation": {
+        "full_init_bytes": 19615,
+        "full_init_sha256": "62a84882f90360bc6d88bbfea427c1a54a712369f78decc1fe7b88cb9c8507b3",
+        "immutable_offsets": 62,
+        "parent": "migration",
+        "projected_runtime_sha256": "63871ced52e3b9830db2b343370595114399671a78c1d5249eabbdd9c28f47a1",
+        "runtime_bytes": 18868
+      },
+      "fees": {
+        "full_init_bytes": 10211,
+        "full_init_sha256": "546ef73be72081f95a163342acb95a4ffc572392a435f941ba023e9ddc50480a",
+        "immutable_offsets": 12,
+        "parent": null,
+        "projected_runtime_sha256": "f76dd1e932328c43fc49dae5ee952801f5160657fffb23cd8bd7864f2b7daa9a",
+        "runtime_bytes": 9702
+      },
+      "fees_canonical": {
+        "full_init_bytes": 11295,
+        "full_init_sha256": "a6a632f1316fa4122c41307c1080b0a360b735468a7d122a533f8a45106e2894",
+        "immutable_offsets": 29,
+        "parent": null,
+        "projected_runtime_sha256": "efef0d1a7ca5a382b5959b02a42a1f70767e0dd9365a133512bb3dc207568f8f",
+        "runtime_bytes": 10223
+      },
+      "liquidity": {
+        "full_init_bytes": 48606,
+        "full_init_sha256": "52228aa22957be8c99909ab7de5ededfa3d6b6bad864304f0757b85bbe684f9e",
+        "immutable_offsets": 74,
+        "parent": null,
+        "projected_runtime_sha256": "b2a87b4cf35f81f1dc6ec979b3db27dd003517537bfae9cf628fafa7101d397a",
+        "runtime_bytes": 24459
+      },
+      "lp_balance_math": {
+        "full_init_bytes": 21977,
+        "full_init_sha256": "03f17a7c35b23a3a085cc0eeb09567a2a8cca4f3baf06c44c382abe437547e72",
+        "immutable_offsets": 2,
+        "parent": "balancing_router",
+        "projected_runtime_sha256": "0733c3019b8c3aab23e36249562c4c9eb79feb470da936ca1ae5fa1712cd6831",
+        "runtime_bytes": 21923
+      },
+      "lp_converter": {
+        "full_init_bytes": 29620,
+        "full_init_sha256": "d0b60c2b2e4f1d895ad55587a4c53ca095e49d728fe438872ae49491ca8074dc",
+        "immutable_offsets": 44,
+        "parent": null,
+        "projected_runtime_sha256": "e792f6e683901b00192f163b27c69944c259c4cea4d009f28560e57277c23a2e",
+        "runtime_bytes": 17178
+      },
+      "lp_position_executor": {
+        "full_init_bytes": 21850,
+        "full_init_sha256": "c71f2b4693311784a7095ca8f3e8dd2d5137d7087d6f9fc4f29c6ca5d5a9251c",
+        "immutable_offsets": 71,
+        "parent": "liquidity",
+        "projected_runtime_sha256": "8018769339478cc9c505bdcf84fd2aa459d77612ef91b0e1dc949b4f06db3c8b",
+        "runtime_bytes": 20598
+      },
+      "lp_v4_executor": {
+        "full_init_bytes": 11322,
+        "full_init_sha256": "d040494b6d8d711289262836a98cd2025f239c1d49a9d23790ce475c2e49f3b1",
+        "immutable_offsets": 8,
+        "parent": "lp_converter",
+        "projected_runtime_sha256": "123f18b974607f3df8bdb6d3b0a4bb74a429a795c236e44fc450077e5cb2e64f",
+        "runtime_bytes": 11164
+      },
+      "membership": {
+        "full_init_bytes": 7039,
+        "full_init_sha256": "2619635cbcb17a8a4cc7586401a2925aa71ba051c2cac16bb5bc81f06559b115",
+        "immutable_offsets": 15,
+        "parent": null,
+        "projected_runtime_sha256": "0aa19c3235501bb69e4cb159de0e2f3a156d4eddb2f05b3f165439da63995582",
+        "runtime_bytes": 6565
+      },
+      "metadata_renderer": {
+        "full_init_bytes": 24510,
+        "full_init_sha256": "4477c912034da36330916672236f13f1da7165366fc7ca2c677dbb155fe39f0b",
+        "immutable_offsets": 12,
+        "parent": null,
+        "projected_runtime_sha256": "83bb22745987af8e4692081f3ef0652a94cb259f9619e6f17c0ed25c69d7ee6a",
+        "runtime_bytes": 24119
+      },
+      "migration": {
+        "full_init_bytes": 44366,
+        "full_init_sha256": "05431b067ae24cb4c1ccee35f43f837a798a2d9b2c18402409cf057a758b29bd",
+        "immutable_offsets": 35,
+        "parent": null,
+        "projected_runtime_sha256": "1374a2fae55942a408016d00509291d34557453b94dd695c7dafdfbbc086681f",
+        "runtime_bytes": 24005
+      },
+      "migration_budget": {
+        "full_init_bytes": 25343,
+        "full_init_sha256": "e8a57de51d75fef0f457a6660e7396fecdc36d1d3d362830babdebb1fd3c0aa6",
+        "immutable_offsets": 46,
+        "parent": null,
+        "projected_runtime_sha256": "4d9b4d01f6859c650f8d2d7f5d9942db01166aa59756364378a3650429974971",
+        "runtime_bytes": 24507
+      },
+      "nft": {
+        "full_init_bytes": 27733,
+        "full_init_sha256": "df482741f5101c482878ec324ab6d16b280d68c887f19bc8a20b7a01a5fadbb6",
+        "immutable_offsets": 42,
+        "parent": null,
+        "projected_runtime_sha256": "e8ab9b06bf0fa514635821fd0188bc46d78cac0ec284a8f3a0d656c67781eb97",
+        "runtime_bytes": 21463
+      },
+      "nft_canonical": {
+        "full_init_bytes": 20089,
+        "full_init_sha256": "ce76ce42af457cb0006153d6a97aa9254623068f39daae34ee578ede4153e748",
+        "immutable_offsets": 55,
+        "parent": null,
+        "projected_runtime_sha256": "3043010755d3fd48067b7677bac0b3abed6b299656fadc352ab1987b67deb451",
+        "runtime_bytes": 19049
+      },
+      "oracle": {
+        "full_init_bytes": 47710,
+        "full_init_sha256": "4a3048df3c814e6171ca7af9cf67a829f6d036ab0718c02fc0f6de35d1f0537a",
+        "immutable_offsets": 16,
+        "parent": null,
+        "projected_runtime_sha256": "4d71c351105957fc3315aac9afc7835f44a22e8175b3995de8789aaffc76deaa",
+        "runtime_bytes": 23406
+      },
+      "pools": {
+        "full_init_bytes": 22504,
+        "full_init_sha256": "2508b2067227fcbf3afc1bdcf2e39bf4ac3a6742aaf20209c8bda9c514fa1494",
+        "immutable_offsets": 20,
+        "parent": null,
+        "projected_runtime_sha256": "77b8a131dce77c74bff12044808f418c9208bc64d6aa1091d0504b9b33a2a6a7",
+        "runtime_bytes": 10719
+      },
+      "portfolio_policy": {
+        "full_init_bytes": 19880,
+        "full_init_sha256": "0b8835523c0add792490ddbbef895c31addf991f9d545b325dfafb8550ac94fb",
+        "immutable_offsets": 18,
+        "parent": null,
+        "projected_runtime_sha256": "74c495bd8f68b1465a243b16f7d6367710359162ac718ceb84d785d6bc57b0f2",
+        "runtime_bytes": 19315
+      },
+      "protocol_policy": {
+        "full_init_bytes": 14249,
+        "full_init_sha256": "54dd046b08c537f627c529c71fc74437b5ed3e07c124fda581153dfd6877160a",
+        "immutable_offsets": 14,
+        "parent": null,
+        "projected_runtime_sha256": "cdc8db53a5e51be27e2ec7c281ed8e27a8260ae24024befc5750e7ff9618c6eb",
+        "runtime_bytes": 11133
+      },
+      "rebalance_confirmation": {
+        "full_init_bytes": 15267,
+        "full_init_sha256": "efdfdd76000104386c8a827161ad5d0ccbbc8dd48102303c9b64fd4c5f27ebed",
+        "immutable_offsets": 27,
+        "parent": null,
+        "projected_runtime_sha256": "2782af0dbfc6bd065339c91bbf2b81b84cdae57d618094fd280d2a0941a617eb",
+        "runtime_bytes": 14517
+      },
+      "rewards": {
+        "full_init_bytes": 44500,
+        "full_init_sha256": "f46e2daaba40bcfa8c671df82d7e07145ac9022a89d2c9185f0944f6fed59840",
+        "immutable_offsets": 34,
+        "parent": null,
+        "projected_runtime_sha256": "37534e6a342e1574c5b5dcbc16ecced5e10d25543354d313f8daa201f31e392f",
+        "runtime_bytes": 23983
+      },
+      "rewards_canonical": {
+        "full_init_bytes": 19393,
+        "full_init_sha256": "c38e703aded5570ca9596eb425a3bae71b6bab8ce835adf778ec1cb3eecb5631",
+        "immutable_offsets": 49,
+        "parent": "rewards",
+        "projected_runtime_sha256": "3d8b00a8e31c5cdd11143a9c10705bb86b1a7a0c23e11923a8b7fbff6e680d1d",
+        "runtime_bytes": 18609
+      },
+      "royalty_data_part0": {
+        "full_init_bytes": 25095,
+        "full_init_sha256": "54747bfbaf52bbd16b3b96bcd23f81c1ee0143fd8dc70b48e424cffc95bba272",
+        "immutable_offsets": 0,
+        "parent": "royalty_factory",
+        "projected_runtime_sha256": "4c62657ec04c34a20dfb74bb9140b6ee1492d9aa9268a104f177d740c6ff80e4",
+        "runtime_bytes": 24576
+      },
+      "royalty_data_part1": {
+        "full_init_bytes": 1415,
+        "full_init_sha256": "ec372be165a290ec0d72f6fd217b45e17de51cd53cceed5b05cca1abdf69faf6",
+        "immutable_offsets": 0,
+        "parent": "royalty_factory",
+        "projected_runtime_sha256": "c94eb6ccffe0ccc003f0693964eb4f2eaf0bfdf2ac7aa2cad579e5621be5d7bb",
+        "runtime_bytes": 883
+      },
+      "royalty_factory": {
+        "full_init_bytes": 28914,
+        "full_init_sha256": "83a54f72ee8b12e811ab31ce11ae948c3ff578e766b8707e208ab7545541b551",
+        "immutable_offsets": 14,
+        "parent": "access",
+        "projected_runtime_sha256": "aabe7b78706e57dc1614807ed09965e6c93247a393b9387ad1fd1181163ec0ab",
+        "runtime_bytes": 1893
+      },
+      "royalty_rewards": {
+        "full_init_bytes": 25485,
+        "full_init_sha256": "687cdace509a568ed849f1e5e56486ccae4356fec66f4358d7d05826b9b7fb5a",
+        "immutable_offsets": 14,
+        "parent": "royalty_factory",
+        "projected_runtime_sha256": "82a6d7700910cd9d0d6a9c4537eae2d5522f2c1b41817d5ccefba967a36b0e7f",
+        "runtime_bytes": 24482
+      },
+      "seadrop_mint": {
+        "full_init_bytes": 22364,
+        "full_init_sha256": "7943595e02fcfe15d1220e4522d98a9d68b33485896f73251e330acd1152a1b8",
+        "immutable_offsets": 56,
+        "parent": null,
+        "projected_runtime_sha256": "255529e980789f5647cd9371299b3d741933865d43d66d57d804cf79a58587fc",
+        "runtime_bytes": 20835
+      },
+      "strategy": {
+        "full_init_bytes": 25496,
+        "full_init_sha256": "7f7052a95153999b325a6544c6c4784e6ab174048c124f61d5ea76d9675f8835",
+        "immutable_offsets": 53,
+        "parent": null,
+        "projected_runtime_sha256": "19a753b50fb37503efaf5639bb376c9bd35906fc3cfc5b356f7d382d846a9265",
+        "runtime_bytes": 23923
+      },
+      "vault": {
+        "full_init_bytes": 26083,
+        "full_init_sha256": "3c6d226028990850c02b36766fc8e91077504b888717c50b4d424f68c38c829b",
+        "immutable_offsets": 53,
+        "parent": null,
+        "projected_runtime_sha256": "684612f7e8102704fd3f55978acd439bc848e8481ffd0db18ca562b7ea97e701",
+        "runtime_bytes": 24544
+      },
+      "vault_canonical": {
+        "full_init_bytes": 25995,
+        "full_init_sha256": "5aba51d46241bb3e6a6a62196749632e76ea70beb5554ee7b9a3953cac21df16",
+        "immutable_offsets": 81,
+        "parent": null,
+        "projected_runtime_sha256": "3c286d60c6a08ec0d9a7c8d32a2ce0efcdc281373dd96efaffccefaea46ac675",
+        "runtime_bytes": 24312
+      }
+    },
+    "outcome": "offline_structural_checks_passed_only",
+    "permission_history_verified": false,
+    "production_approved": false,
+    "provisional_graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+    "review_sha256": "59a0607a8f1c81d4a46de068285eac1a42daa164cc263ce7dd5525e7f8a55b51",
+    "runtime_limit": 24576,
+    "schema": 1,
+    "sealing": false,
+    "sequence_sha256": "ac8c6284b3ac34763fe00629aef769c1285d6ff908e8f448081407489b3a83db",
+    "signing": false,
+    "transaction_submitted": false
+  },
+  "deployment_profile_admitted": false,
+  "frozen_output_reusable": false,
+  "guarded_constructors_rerun": false,
+  "historical_constructor_deltas": [
+    "liquidity",
+    "lp_position_executor"
+  ],
+  "production_approved": false,
+  "refusals": {
+    "URI too long": "invalid_uri",
+    "child aliases Permit2": "Duplicate or conflicting child, authority or dependency address",
+    "child aliases issuer": "Duplicate or conflicting child, authority or dependency address",
+    "child aliases keeper": "Duplicate or conflicting child, authority or dependency address",
+    "child aliases top": "Duplicate or conflicting child, authority or dependency address",
+    "duplicate child": "Duplicate or conflicting child, authority or dependency address",
+    "extra field": "input_shape",
+    "frozen profile": "Separate guarded profile required",
+    "keeper aliases governance": "Keeper separation required for this review",
+    "nonce drift": "Top-level addresses must match reviewed direct EOA order",
+    "one byte runtime drift": "Guarded runtime template",
+    "oversize child constructor": "Exact constructor or runtime size refused",
+    "unresolved child": "invalid_address",
+    "unresolved governance": "Missing constructor input",
+    "wrong chain": "wrong_chain_profile"
+  },
+  "synthetic_distinct_bootstrap": {
+    "bindings": 19,
+    "bootstrap_equals_governance": false,
+    "build": {
+      "abi_layout_comparisons": 235,
+      "base": "fixed-artwork-20261212",
+      "compiler_input_sha256": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+      "compiler_output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+      "controls_sha256": {
+        "foundry.toml": "1e1c1372260eff6f48d73f914c755a2ecb3feea6e7167769d25d407b43e01f72",
+        "package-lock.json": "4f88f4ce04a06f93158e3def09b94414f2093745964e1996f207b180e8cc7a11",
+        "package.json": "932d4b2f7dd67c119223d3b7aaa667f3e7676320398c2aac0a1b56173973d083",
+        "scripts/install-deps.sh": "e011138120640a9a93de13751282fbbf630055e51b1bbc583d76da281a38d0b7"
+      },
+      "immutable_map_sha256": "0b88797cfbee0bf255f3172a24696235ddeac97f205456e44685f164f060fafd",
+      "profile": "guarded-fixed-artwork-review-20261213",
+      "size_gates": 49,
+      "source_count": 101,
+      "source_pins_sha256": "28f72dda851be3e81bb9f05668d0642a84db97cea060caa8e3f6fb08b71a34a9"
+    },
+    "children_verified": false,
+    "configuration_families": 12,
+    "construction_order_sha256": "bd2fedc402bbc7ce02707da9110c3f86b50f8b9dee58c2b5e1bcfaee9615fd1a",
+    "constructor_execution": false,
+    "creates": 25,
+    "deployment_profile_admitted": false,
+    "expected_read_sha256": "8676b05dacbd91ee58d639c464cd26501fc3f1f8ad826f60bfd06d39007fa1fa",
+    "expected_reads": 124,
+    "init_limit": 49152,
+    "instances": {
+      "access": {
+        "full_init_bytes": 48562,
+        "full_init_sha256": "c14a304d52e529dfa9f6aec5dd5bab84ab9e964d0aea6066f296726703d6da21",
+        "immutable_offsets": 2,
+        "parent": null,
+        "projected_runtime_sha256": "d410f5364cf1cd7652d18877841b0a0423f2f40927de5d007cefddedc41c9f8b",
+        "runtime_bytes": 10916
+      },
+      "activation_assets": {
+        "full_init_bytes": 6916,
+        "full_init_sha256": "c94201b32528288359599f740d82190669a55f1792da6fb464ec95fa7643f967",
+        "immutable_offsets": 9,
+        "parent": "activation_assets_factory",
+        "projected_runtime_sha256": "5e398941d8ac7725819d84a9d67f078adfa992861cce84557d393b6b296c15e1",
+        "runtime_bytes": 6034
+      },
+      "activation_assets_factory": {
+        "full_init_bytes": 7726,
+        "full_init_sha256": "40c1ed62ddb260240bf766a5ffec0f1a00a9dc5a51d1b948306421a9384d838a",
+        "immutable_offsets": 2,
+        "parent": "access",
+        "projected_runtime_sha256": "6fe34a3e541aad925ba93d5b87510e629cf38420fb4461e7dbfdad1f3e0408a9",
+        "runtime_bytes": 7672
+      },
+      "activation_entry": {
+        "full_init_bytes": 10971,
+        "full_init_sha256": "5fbfe516542140dd0fdb50e53a6ac8b253933dd906db006a874d309df59d140a",
+        "immutable_offsets": 19,
+        "parent": "pools",
+        "projected_runtime_sha256": "5ea65f45b3c952719d0c0c2a2bcc453ad32cc0a742b199ce6471b148e95e7890",
+        "runtime_bytes": 9809
+      },
+      "balancing_router": {
+        "full_init_bytes": 45421,
+        "full_init_sha256": "78decb04165c097a2a82e8b7140f0eb3c8604a740e182e126a15be872bf38bd1",
+        "immutable_offsets": 32,
+        "parent": null,
+        "projected_runtime_sha256": "99a1475bafb24e7ff733a3da9c72e2926f6553523d5d19436f41abd5ec1a6066",
+        "runtime_bytes": 22479
+      },
+      "buyback": {
+        "full_init_bytes": 8722,
+        "full_init_sha256": "d74fd5ce7ce25a5d9a01296337efd691bdb4ac730d93dd2209b7a919ee36d36b",
+        "immutable_offsets": 25,
+        "parent": null,
+        "projected_runtime_sha256": "154a5d401b09139fb9b3d431c26d1b2c9e10a7bbb22402b6a6e0b02e372b7b9d",
+        "runtime_bytes": 7877
+      },
+      "canonical": {
+        "full_init_bytes": 25090,
+        "full_init_sha256": "5fea23defe6effe5ec216b06d913651994c3c0638ace3a2da0e4561e81fc3c88",
+        "immutable_offsets": 45,
+        "parent": null,
+        "projected_runtime_sha256": "2b1728328c3295c5052bdeb1f7fed243f737c35e84e44fd8ab2db0f60d5f1fe9",
+        "runtime_bytes": 24400
+      },
+      "claim_router": {
+        "full_init_bytes": 3539,
+        "full_init_sha256": "c134c6c3332b39d61096cb3321cddbe5a8353be2263e11b2abea11c14b1172e4",
+        "immutable_offsets": 10,
+        "parent": "nft",
+        "projected_runtime_sha256": "e49b197e6f8930accb7fe5d7ff92935dff84acc224ed913bb031a2fd6a596e14",
+        "runtime_bytes": 2885
+      },
+      "compounder": {
+        "full_init_bytes": 2637,
+        "full_init_sha256": "f02fdf4294ed5e045378a8b4e0131b1debbc37ae776fe6163dd7e2d283a53fb1",
+        "immutable_offsets": 9,
+        "parent": null,
+        "projected_runtime_sha256": "7cb3fd7084db0896305897eb5699ede7a88c3dde70f4202835743721beed4b88",
+        "runtime_bytes": 2206
+      },
+      "contribution_pricing": {
+        "full_init_bytes": 21290,
+        "full_init_sha256": "3a3a46f552ef4c516c5ad346f6e4a000c1a30baa5ba242c6e2bbdcc7a2685480",
+        "immutable_offsets": 57,
+        "parent": "oracle",
+        "projected_runtime_sha256": "c198c84b4577df202b8aa49086d4dbd70499230fd8a98adafbec238b2b696a5c",
+        "runtime_bytes": 20432
+      },
+      "custody_validation": {
+        "full_init_bytes": 19615,
+        "full_init_sha256": "8a13632d154fa42a37a190787c2d7d1f8fcdaf885085ca439d050581e28e4ec6",
+        "immutable_offsets": 62,
+        "parent": "migration",
+        "projected_runtime_sha256": "f14e908d028b34db3517dcb69bc52d267bcb9942b2a99e87ec61e00ffb8fff1d",
+        "runtime_bytes": 18868
+      },
+      "fees": {
+        "full_init_bytes": 10211,
+        "full_init_sha256": "5da63fcb2afcaacc0183a15da709fdfe820b448817cc3e549e720e38b371cf3e",
+        "immutable_offsets": 12,
+        "parent": null,
+        "projected_runtime_sha256": "8c292ad9e7d79eac5032c874e26c4f5ea8410b2da21d32fde540c683713e146d",
+        "runtime_bytes": 9702
+      },
+      "fees_canonical": {
+        "full_init_bytes": 11295,
+        "full_init_sha256": "93f056e40e35836090970ae7cd04597aec13a5941a3a4ce5effc5233f18acf43",
+        "immutable_offsets": 29,
+        "parent": null,
+        "projected_runtime_sha256": "73387df5a0c4430879dec6a63506ad3077a44aaca1917c397a7b4d9d4e3aedfb",
+        "runtime_bytes": 10223
+      },
+      "liquidity": {
+        "full_init_bytes": 48606,
+        "full_init_sha256": "5473987a5565613fa0098905c601ccc2862a2b7168e54a3d8d82bd284a92150e",
+        "immutable_offsets": 74,
+        "parent": null,
+        "projected_runtime_sha256": "45b1b4ee14ace06be8983cc9a59a73598a88f7cd1c46b5b1656bec12b2c4b781",
+        "runtime_bytes": 24459
+      },
+      "lp_balance_math": {
+        "full_init_bytes": 21977,
+        "full_init_sha256": "03f17a7c35b23a3a085cc0eeb09567a2a8cca4f3baf06c44c382abe437547e72",
+        "immutable_offsets": 2,
+        "parent": "balancing_router",
+        "projected_runtime_sha256": "c716f68129f29983b14be61bada81cc22ffd6ad801bf70607eb024f3e951b933",
+        "runtime_bytes": 21923
+      },
+      "lp_converter": {
+        "full_init_bytes": 29620,
+        "full_init_sha256": "07302fc92f9b2ebb3fc96fb44e83c8acdc935587e9fcf24051de654021300286",
+        "immutable_offsets": 44,
+        "parent": null,
+        "projected_runtime_sha256": "8a30b837910d5a01ea76f60456a1cf9795a3b71556a3a24ee232884805690c68",
+        "runtime_bytes": 17178
+      },
+      "lp_position_executor": {
+        "full_init_bytes": 21850,
+        "full_init_sha256": "9fccaeae36990a3e673491e14ad292c37ebeb4b042dceb9ef45c9c15de83e478",
+        "immutable_offsets": 71,
+        "parent": "liquidity",
+        "projected_runtime_sha256": "80ae4f96288794b312027c73bc3b03cef9e0fcb53920e267304831ceb9bc0e17",
+        "runtime_bytes": 20598
+      },
+      "lp_v4_executor": {
+        "full_init_bytes": 11322,
+        "full_init_sha256": "d040494b6d8d711289262836a98cd2025f239c1d49a9d23790ce475c2e49f3b1",
+        "immutable_offsets": 8,
+        "parent": "lp_converter",
+        "projected_runtime_sha256": "59c0207adfadfe6375a901d5f3d6345f395f13730b13d019737a32788a2aa3b5",
+        "runtime_bytes": 11164
+      },
+      "membership": {
+        "full_init_bytes": 7039,
+        "full_init_sha256": "9a2c98cf238f49c582f519e9e312b81c1e6ecf085a6233f62ff93368820dadba",
+        "immutable_offsets": 15,
+        "parent": null,
+        "projected_runtime_sha256": "6b8de210f7977e94b93377f3a67defa172f1ca832ace6aee1ad422c4b835e8bd",
+        "runtime_bytes": 6565
+      },
+      "metadata_renderer": {
+        "full_init_bytes": 24510,
+        "full_init_sha256": "2b29aebb8cf7cf5afdd260babe0cf9a51f138b054b1a5a872657dba046b02661",
+        "immutable_offsets": 12,
+        "parent": null,
+        "projected_runtime_sha256": "686b033f72cba084be8eacea3b5a59dabaeca20629e6880145f54d93609f4df6",
+        "runtime_bytes": 24119
+      },
+      "migration": {
+        "full_init_bytes": 44366,
+        "full_init_sha256": "b2b8ab2c9b6ddd07732e1919310632eeeb40b172c115a2c2a6ea324bf20f54b2",
+        "immutable_offsets": 35,
+        "parent": null,
+        "projected_runtime_sha256": "f3a02db2442480dfe1e8d6ba92d1339536af1405b7bc257c3ecdf315150421a9",
+        "runtime_bytes": 24005
+      },
+      "migration_budget": {
+        "full_init_bytes": 25343,
+        "full_init_sha256": "dae875998d77bdb4ac1b092e32ffb3c14441e2148b798d84b542892547da4395",
+        "immutable_offsets": 46,
+        "parent": null,
+        "projected_runtime_sha256": "4e18034590c00c5310e457063988427f340de31addded39ce591b0bab433123f",
+        "runtime_bytes": 24507
+      },
+      "nft": {
+        "full_init_bytes": 31765,
+        "full_init_sha256": "3bbc70b894292fb41a88c02473c6937ecc776ebbbb6a95f7aadf5b397c017c2b",
+        "immutable_offsets": 42,
+        "parent": null,
+        "projected_runtime_sha256": "518f73c286568da3eace544808f9f53b8ca9154fab15e800886eeea30d510109",
+        "runtime_bytes": 21463
+      },
+      "nft_canonical": {
+        "full_init_bytes": 20089,
+        "full_init_sha256": "de33ffba157955b1b1e8e0c48e27aaae9e2bff18c661133c3901cc38fc263f16",
+        "immutable_offsets": 55,
+        "parent": null,
+        "projected_runtime_sha256": "63f34ba3e92b52ec4d842f9796f3dfc04e82fd9fb06d2515c45b37990367932f",
+        "runtime_bytes": 19049
+      },
+      "oracle": {
+        "full_init_bytes": 47710,
+        "full_init_sha256": "660f58ac5a61b568723ec1f40a1a44dbbfeebecb9f2443066c1795f1db176f00",
+        "immutable_offsets": 16,
+        "parent": null,
+        "projected_runtime_sha256": "d5fe6313844b8a5e837f90756bd818cef79d1cbf841435eacc93e46ee5585826",
+        "runtime_bytes": 23406
+      },
+      "pools": {
+        "full_init_bytes": 22504,
+        "full_init_sha256": "f20e55dbb00554d00e7121411affba6303a73b2eb579b3c4c87a3f999ac226a8",
+        "immutable_offsets": 20,
+        "parent": null,
+        "projected_runtime_sha256": "d48419a3ca23fd1ba7c6b09237439ce02548d93eec834170d553b62c4920c020",
+        "runtime_bytes": 10719
+      },
+      "portfolio_policy": {
+        "full_init_bytes": 19880,
+        "full_init_sha256": "84d9b23f1bc1ecab3fec2f90f0c1a98a8c7eb784d57468b27c83613bd27a8b83",
+        "immutable_offsets": 18,
+        "parent": null,
+        "projected_runtime_sha256": "1b3113ddd56e406458b8b7725b9085c903f4ec9e0e4616e2dfd0578925aad5ca",
+        "runtime_bytes": 19315
+      },
+      "protocol_policy": {
+        "full_init_bytes": 14249,
+        "full_init_sha256": "c4a898b5aca4b49d82126f2470a074af9ccc2612fc89f2d9b5d39922160cf9b0",
+        "immutable_offsets": 14,
+        "parent": null,
+        "projected_runtime_sha256": "94e0a4d5a8ac22b141a316492d6e641b67d85dfe93dd1b77a30cebbf25ad0cdd",
+        "runtime_bytes": 11133
+      },
+      "rebalance_confirmation": {
+        "full_init_bytes": 15267,
+        "full_init_sha256": "87aaac140fc19e5f88ef235d188860fa0155672bfe314ab724ee00291223b766",
+        "immutable_offsets": 27,
+        "parent": null,
+        "projected_runtime_sha256": "a657e86e09d06d0c8e1c889e9a08b9c9be69d3c0947cd22bb59ed7b14f2ce0e5",
+        "runtime_bytes": 14517
+      },
+      "rewards": {
+        "full_init_bytes": 44500,
+        "full_init_sha256": "9bd5ac9781333a9d75f3be35c5e01277d66be4dee773c071a9b44ea058f24e3f",
+        "immutable_offsets": 34,
+        "parent": null,
+        "projected_runtime_sha256": "59545e34c563304f5f72928b88cb45b6ce7183031e8f7f2a29ec3fc643687f2d",
+        "runtime_bytes": 23983
+      },
+      "rewards_canonical": {
+        "full_init_bytes": 19393,
+        "full_init_sha256": "eac3e82eda0b0c5a3becb79df4649a6182fe06e98d59efec75f7ed4424029cdf",
+        "immutable_offsets": 49,
+        "parent": "rewards",
+        "projected_runtime_sha256": "fba5aa860f16e39cb357cbe5601e97b25c4040e8578c89ee22a00edfcd4e781c",
+        "runtime_bytes": 18609
+      },
+      "royalty_data_part0": {
+        "full_init_bytes": 25095,
+        "full_init_sha256": "54747bfbaf52bbd16b3b96bcd23f81c1ee0143fd8dc70b48e424cffc95bba272",
+        "immutable_offsets": 0,
+        "parent": "royalty_factory",
+        "projected_runtime_sha256": "4c62657ec04c34a20dfb74bb9140b6ee1492d9aa9268a104f177d740c6ff80e4",
+        "runtime_bytes": 24576
+      },
+      "royalty_data_part1": {
+        "full_init_bytes": 1415,
+        "full_init_sha256": "ec372be165a290ec0d72f6fd217b45e17de51cd53cceed5b05cca1abdf69faf6",
+        "immutable_offsets": 0,
+        "parent": "royalty_factory",
+        "projected_runtime_sha256": "c94eb6ccffe0ccc003f0693964eb4f2eaf0bfdf2ac7aa2cad579e5621be5d7bb",
+        "runtime_bytes": 883
+      },
+      "royalty_factory": {
+        "full_init_bytes": 28914,
+        "full_init_sha256": "83a54f72ee8b12e811ab31ce11ae948c3ff578e766b8707e208ab7545541b551",
+        "immutable_offsets": 14,
+        "parent": "access",
+        "projected_runtime_sha256": "af8a287e9c5677e7a90a1d683b4d6837bdc998e49d3a556388170dec0049b3ef",
+        "runtime_bytes": 1893
+      },
+      "royalty_rewards": {
+        "full_init_bytes": 25485,
+        "full_init_sha256": "305bc541254c262e108215fa62cc34baac02ca6d52a4b0543a550d61718af2db",
+        "immutable_offsets": 14,
+        "parent": "royalty_factory",
+        "projected_runtime_sha256": "332dc071687c83ff45c091d5680df9fd6fc334f1e502bc266d0b01d87ce15058",
+        "runtime_bytes": 24482
+      },
+      "seadrop_mint": {
+        "full_init_bytes": 22364,
+        "full_init_sha256": "550613a69911a647b643986949c0fd9a27aaae0a4a9802840eab0c0ea0dcc958",
+        "immutable_offsets": 56,
+        "parent": null,
+        "projected_runtime_sha256": "e3e23a66971a50041b12bc861798cd85f23d041ca64b3fe19c570b717367b92d",
+        "runtime_bytes": 20835
+      },
+      "strategy": {
+        "full_init_bytes": 25496,
+        "full_init_sha256": "02757dc77e314c6204e556a1ffdb71133407e56f1dbcb29e951a89a0939c0080",
+        "immutable_offsets": 53,
+        "parent": null,
+        "projected_runtime_sha256": "245c3577ff4c91725ff2f6ce795435fc95d765b8f87454bbca51d99dc0da2bc3",
+        "runtime_bytes": 23923
+      },
+      "vault": {
+        "full_init_bytes": 26083,
+        "full_init_sha256": "ceccf1171590ce9159a2532eca4addd7805d2dc98c22912caf54344832760039",
+        "immutable_offsets": 53,
+        "parent": null,
+        "projected_runtime_sha256": "49908acd9272acf80af15d93aeb669f16a8dcbf34f8ef90019795b8e655d1fad",
+        "runtime_bytes": 24544
+      },
+      "vault_canonical": {
+        "full_init_bytes": 25995,
+        "full_init_sha256": "2443276a6066202797a0262dbb102ee9e2b46d412e06a18e93c946ba8d6641e2",
+        "immutable_offsets": 81,
+        "parent": null,
+        "projected_runtime_sha256": "3e9fd30c3066e453b69bdb4bbd375e4c36349ac64982898baff8b01148042ebb",
+        "runtime_bytes": 24312
+      }
+    },
+    "outcome": "offline_structural_checks_passed_only",
+    "permission_history_verified": false,
+    "production_approved": false,
+    "provisional_graph_sha256": "36d2d68c00c31ff4a4e6d6bdddce744be6748ec7fae4f809a574fc0c25fc15ed",
+    "review_sha256": "ced79bf5615b9cdae844c27f4e47b130a9cad27bd35afb0ccd4e5f5ec820e15b",
+    "runtime_limit": 24576,
+    "schema": 1,
+    "sealing": false,
+    "sequence_sha256": "b632874396aad3bd60cfe86146ca771b8f855ae395b72cf6b45ca0fb5b62058e",
+    "signing": false,
+    "transaction_submitted": false
+  }
+}

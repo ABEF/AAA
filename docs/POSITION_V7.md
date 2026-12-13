@@ -1,6 +1,6 @@
 # Accounting7: exact-unit LP rewards
 
-This is the fresh source candidate, not an upgrade of deployed accounting6.
+The selected fixed-artwork V12 candidate retains accounting7.
 Production **NOT APPROVED**. Preserve old runtimes, wallets, journals and
 [profile6](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/docs/POSITION_V6.md) readers under their original identities.
 
@@ -10,10 +10,10 @@ Production **NOT APPROVED**. Preserve old runtimes, wallets, journals and
 | --- | --- |
 | Vault share/accounting behavior | `ACCOUNTING_VERSION() = 7` |
 | Rewards whole-unit allocation | `LP_ALLOCATION_VERSION() = 1` |
-| Canonical peers | `ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10` |
-| Production inventory / read consumer | schema17/mint2; explicit backend flag2 adds V10 read/claims, default1 retains V9 |
+| Canonical peers | `ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_FIXED_ART_V12` |
+| Production inventory / read consumer | schema17/mint3, [explicit V12 reader](FRONTEND_API.md#fixed-artwork-v12) |
 | LP geometry, custody and maintenance | portfolio2, custody5, maintenance3, confirmation3, compound4 |
-| Entry and pricing | direct Entry3, reviewedEntry2, pricing2, ProtocolPolicy1 |
+| Entry and pricing | direct Entry3, reviewedEntry2, pricing2, ProtocolPolicy2 |
 | Royalties | settlement4/reporting5; allocation2/payload7 bitmap cohorts, original currencies and one-hour opening; frozen payload6 array books and payload5 keep separate pins |
 
 Position remains the native eight-word principal record. Its equal shape is not
@@ -27,12 +27,43 @@ The 5% compound and 5% buyback reserves stay outside Rewards. Rarity affects
 only separate royalties. Engine rounding phase is not money or a reserved
 fractional claim. See [exact allocation](EXACT_LP_ALLOCATION.md).
 
-See [OpenSea mint2](OPENSEA_MINT.md) for the V10 original-recipient/phase extension,
-20th callable helper and predeployed metadata renderer. LP/royalty economics and
-flattened accounting-domain formats are unchanged; royalty private books require fresh allocation2/runtime pins and must not load historical tree storage. Original V9 evidence retains its
-source scope. Explicit mint2 backend reads/claims and per-peer lineage pins are
-implemented; source9 website and installed consumers are not upgraded. Actual
-V10 consumer/operating qualification remains open.
+The [fixed-artwork release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+assigns artwork at mint. Eligibility still begins with activation. The V10
+mint2 baseline, V11 compact candidate and V12 release require their own
+canonical peers. Match runtime and source pins even where ABI and storage
+layouts agree. Keep the separately reviewed guarded LP build distinct.
+
+## Frozen source comment corrections
+
+These are the applicable readings of the [archived Q08, E21 and WPA comments](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/docs/AUDIT_FINDINGS.md#L215)
+for the fixed-artwork release and the candidate with the gross-debt guard.
+
+* **Contribution assets.** Disregard the WETH example in
+  [ActivationAssets](https://github.com/ABEF/AAA/blob/7b55c8900f657e29416c887f8223673b128081e9/src/ZZZActivationAssets.sol#L84-L96).
+  [Registry.configureNative](https://github.com/ABEF/AAA/blob/7b55c8900f657e29416c887f8223673b128081e9/src/ZZZPoolRegistry.sol#L58-L78)
+  admits native ETH at address zero and the fixed ZZZ in that order.
+  Registry-only initial admission preserves an existing policy, including
+  a disabled one. Recheck the enabled contribution policy for the selected
+  asset. A separate earned-fee conversion route or royalty currency never
+  enables a third principal asset.
+* **Portfolio version.** The [fixed interface](../profiles/fixed-artwork/src/interfaces/IZZZ.sol#L105-L106)
+  still labels the aggregate portfolio1. Read `Manager.PORTFOLIO_VERSION()`
+  and require **2**. With an open main ID, [portfolioAmounts(mainId)](../profiles/v12-principal-debt/src/ZZZLPPositionExecutor.sol#L110-L121)
+  sums the principal token amounts of that main and its linked same-pool
+  residual, after Vault ownership and linkage checks. For a single physical
+  position use `amounts(actualId)`. Never add the residual twice, sum raw
+  liquidity or treat attributed idle and fee reserves as physical principal.
+* **Royalty status.** Use the [16-bit fields and bit 48](EXACT_ROYALTY_ALLOCATION.md#royalty-status-word-correction).
+  The old width sketch cannot decode an asset's state.
+
+For the next justified source revision correct all three comments in the
+new source family. Recheck source identity, ABI, layout, exact creation
+arguments, child returns, patched runtimes and consumer pins before admission.
+The [guarded build review](DEPLOYMENT_PREPARATION.md#review-the-guarded-v12-build-offline)
+measured only 32 bytes of Vault runtime headroom and 546 bytes of manager
+initcode headroom. The first royalty data carrier already fills 24,576 bytes.
+Keep the existing size gates and optimizer. A passing build cannot guarantee
+room for the next change.
 
 ## Atomic weight and claim flow
 
@@ -107,9 +138,17 @@ verification and remaining limits. Source publication does not deploy, seal,
 restart a service, change a website or authorize public signing.
 
 
-The fresh `activation-final-six-20261118` / payload6 build preserves public accounting7/LP-allocation1/schema17/canonicalV10 logical records. LP phase uses a MAX128 sentinel/full-width spill; Royalty status and Book coefficients use new private encodings without narrowing money or lifetime coefficients. Pricing basis/marks/list are transaction-scoped and explicitly cleared after each atomic operation. Public selectors/types/rights remain; three getter address-input names become `asset`. Use fresh exact source/runtime/data pins and logical canonical import, never old raw slots or relabelled snapshots/journals. The [current verification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) qualifies all13 controlled cold cases within20M/full20%; real markets/providers/fees and wider workloads remain separate.
-
 ## Historical profile boundaries
+
+The earlier `activation-final-six-20261118` / payload6 build preserved
+accounting7/LP-allocation1/schema17/mint2/canonicalV10 with Policy1. Its
+[13 controlled cold cases](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md)
+fit that fixture's 20M budget with 20% padding. Keep these results separate
+from the [guarded V12 estimates](ROBINHOOD_GAS.md#populated-guarded-v12-graph).
+LP phase uses a MAX128 sentinel and full-width spill. Pricing basis, marks
+and list are transaction-scoped and cleared after each atomic operation.
+Three getter address-input names became `asset`. Use logical canonical import
+and preserve private layouts and historical journals under their own pins.
 
 These rows preserve inspection compatibility, not operating instructions for the
 fresh release. The explicit declared profile, exact code/configuration/dependency

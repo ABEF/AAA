@@ -1,0 +1,115 @@
+{
+  "authenticated_checkout": false,
+  "deployment": false,
+  "fee_bps": 250,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "opening_checked_offsets_s": [
+    3599,
+    3600,
+    3601
+  ],
+  "plan_sha256": "f0cafdfa8a489a8e2709d4d987cd32295ba5329e75b28692ad6304c9c8dee431",
+  "platform_quote": false,
+  "positive_branches": [
+    {
+      "creator_wei": "0",
+      "delegated": false,
+      "fee_wei": "0",
+      "first": 1,
+      "gross_wei": "0",
+      "quantity": 2,
+      "stage": 1
+    },
+    {
+      "creator_wei": "0",
+      "delegated": false,
+      "fee_wei": "0",
+      "first": 1,
+      "gross_wei": "0",
+      "quantity": 1,
+      "stage": 1
+    },
+    {
+      "creator_wei": "48750000000000000",
+      "delegated": true,
+      "fee_wei": "1250000000000000",
+      "first": 3,
+      "gross_wei": "50000000000000000",
+      "quantity": 1,
+      "stage": 2
+    },
+    {
+      "creator_wei": "48750000000000000",
+      "delegated": false,
+      "fee_wei": "1250000000000000",
+      "first": 3,
+      "gross_wei": "50000000000000000",
+      "quantity": 1,
+      "stage": 2
+    },
+    {
+      "creator_wei": "48750000000000000",
+      "delegated": false,
+      "fee_wei": "1250000000000000",
+      "first": 1,
+      "gross_wei": "50000000000000000",
+      "quantity": 1,
+      "stage": 2
+    },
+    {
+      "creator_wei": "97500000000000000",
+      "delegated": false,
+      "fee_wei": "2500000000000000",
+      "first": 4,
+      "gross_wei": "100000000000000000",
+      "quantity": 2,
+      "stage": 3
+    },
+    {
+      "creator_wei": "48750000000000000",
+      "delegated": false,
+      "fee_wei": "1250000000000000",
+      "first": 2,
+      "gross_wei": "50000000000000000",
+      "quantity": 1,
+      "stage": 3
+    },
+    {
+      "creator_wei": "195000000000000000",
+      "delegated": false,
+      "fee_wei": "5000000000000000",
+      "first": 4,
+      "gross_wei": "200000000000000000",
+      "quantity": 4,
+      "stage": 3
+    }
+  ],
+  "production_approved": false,
+  "reduced_capacity_plan_sha256": "48d50c60df99f42a8325cf0a4ac82fbb19aa3878d659473ac2946da056cd6c6c",
+  "rollback_checks": {
+    "allow-price-1": "0x0d35e921",
+    "allow-price1": "0x0d35e921",
+    "creator-rejects": "0x08c379a0",
+    "cumulative-limit": "0xedc01273",
+    "early-allow": "0x13da22f2",
+    "early-public": "0x13da22f2",
+    "early-team": "0x13da22f2",
+    "expired-allow": "0x13da22f2",
+    "expired-public": "0x13da22f2",
+    "expired-team": "0x13da22f2",
+    "fee-rejects": "0x08c379a0",
+    "invalid-proof": "0x09bde339",
+    "nonreceiver": "0x64a0ae92",
+    "paid-team": "0x0d35e921",
+    "public-price-1": "0x0d35e921",
+    "public-price1": "0x0d35e921",
+    "reserved-team": "0xbaf3f0f7",
+    "second-allow": "0xedc01273",
+    "unapproved-payer": "0x1fe7da08",
+    "wrong-recipient": "0xf477d26f"
+  },
+  "scope": "Synthetic preconfigured genesis. Independent call branches, never sum ordinal or payment counts.",
+  "seadrop_runtime": "0x53e4b9339cf624803c9a7d0195576cca5b917920813508d86b3eb93dcbabeb5c",
+  "sealing": false,
+  "submitted_calls": 0
+}

@@ -1,0 +1,28 @@
+{
+  "baseline": "5e0d6a7172dae493bc46fa588dc9e07b9349595f",
+  "checkpoint_bytes": 15459801,
+  "checkpoint_sha256": "fbf278bab918c5149382c709696a2fd7075210cc9bfd5f11573c89aa7270d246",
+  "excluded": [
+    "Public transaction, signer, deployment or service adoption",
+    "Browser transport, real providers and latency",
+    "Mixed ownership, other lifecycles and predecessor history"
+  ],
+  "pins": "Synthetic expectations for the fixture only. Reader integration requires authenticated pins.",
+  "private_capture_sha256": "c4c849fd9bb77d0e69c97c994cef3051a7b139ed710117a09f9a08b69dc4f68f",
+  "private_response_bytes": 3897364,
+  "profile": "fixed-artwork-20261212 V12 original-deployment wallet consumer",
+  "scope": "Synthetic backend, actual in-process Projection responses after checkpoint construction. Clock-controlled isolated Node v24.13.1 replay. No production acceptance.",
+  "source_sha256": {
+    "evidence/v12-consumer-20261213/READS.json": "a5edb1c5e4c07deb04787a935c635c009e9145807968138308cb55fbd26a01b1",
+    "frontend_api/service.py": "db04f953e8f8f44c458f5b34dbec493d2a834d135b66935cb0cd158be806efb9",
+    "frontend_api/wallet_aggregate.py": "6a88e573802d5544bbf22dbb0539c89fac79329dc96b6c168aa570faea3b49ab",
+    "rehearsal/v12-backend/history.py": "96007f71e6a8e00e59607247c68ad1619bfedb598cf6207a7bf649f0a5bd3c9c",
+    "rehearsal/v12-backend/rpc.py": "94b05f5ad27f11dd3f3068451f764c1de109c53f28cbc4b224a8cb13ce090b13",
+    "rehearsal/v12-backend/run.py": "b4294015b5e8ec2a5e32497f603f91321d5fb72847e10a070747a653ded01e19",
+    "rehearsal/v12-consumer/capture.py": "48e6d6a6b2863f619923fa742991c6b27d969cd8d2206a7c3e413a1cb0ee7f25",
+    "rehearsal/v12-consumer/check.mjs": "1d34d6b2f7dfe8d90502158fcd3cc8d2c263522c879ee62db18f61bc9b62439f",
+    "rehearsal/v12-consumer/pins.py": "ad10f23fae3da9ee640228d0fbb73f46da1cfdca8b410a3e0ab46560a87c88d0",
+    "rehearsal/v12-consumer/reader.mjs": "e3386edd0c8837a02b3a7ba2d721fadf26e9d9c8e15296ffacd05df3695053cb",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1"
+  }
+}

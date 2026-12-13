@@ -1,0 +1,31 @@
+{
+  "compound_capture_sha256": "654cac9aa76c74a823c86cbdaebe3f0184cf1071e03e0f44e392bc38ddf3485c",
+  "identity": "fixed-artwork V12 guarded lab, calldata and logs only",
+  "operating_journal_used": false,
+  "outcomes": {
+    "calldata": "exact pending bytes retained",
+    "chain": "exact pending bytes retained",
+    "confirmed": "once, harvest coalesced",
+    "disk_full": "exact pending bytes retained",
+    "duplicate_index": "once, compound only",
+    "hashless": "exact pending bytes retained",
+    "late_reorg": "exact pending bytes retained",
+    "missing": "exact pending bytes retained",
+    "offline": "exact pending bytes retained",
+    "paid_revert": "once, cooldown only",
+    "prior_reorg": "exact pending bytes retained",
+    "removed_log": "once, compound only",
+    "separate_fee": "exact pending bytes retained",
+    "shallow": "exact pending bytes retained",
+    "wrong_price": "exact pending bytes retained"
+  },
+  "pending_age_preserved_seconds": 240,
+  "production_approved": false,
+  "public_transactions": 0,
+  "receipt_model": "synthetic headers, hash, 12 confirmations, type 2 zero tip, 7 wei base, trace gas quantity",
+  "refused_state_corruptions": 5,
+  "signer_material": false,
+  "source_profile_accepted": false,
+  "vault_fee_logs": 2,
+  "writer_enabled": false
+}

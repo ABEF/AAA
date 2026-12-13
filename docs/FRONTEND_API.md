@@ -269,6 +269,38 @@ loss is possible. It is not an automatic keeper fallback or API signing feature.
 Live independent sources/routes remain unqualified. [Execution policy](LP_EXECUTION_POLICY.md),
 [optional portfolio](OPERATOR_MANUAL.md#portfolio-management-controls), [emergency procedure](EMERGENCY_REBALANCE.md).
 
+### Isolated V12 wallet consumer
+
+The [read-only JS module](../rehearsal/v12-consumer/reader.mjs) validates the
+original fixed-artwork V12 deployment profile with a single confirmed block hash,
+exact integer balances and a full 86,400-second earnings window. Missing earnings
+stay unavailable. A failed or expired read must never fall back to another block.
+Clear the reader immediately on account change, network change or disconnect.
+Use only the current result. The host must authenticate deployment, artwork,
+asset and owner pins independently, enforce strict no-store JSON GETs with
+duplicate-key rejection and a 1 MiB response limit, and recheck canonical state.
+
+Use a new private scratch directory as `$scratch` and fresh output names.
+Keep all raw captures and generated pins private. The pins here are synthetic.
+Run from the repository root with Python 3.11+ and Node 24.
+
+```powershell
+python -I -B rehearsal/v12-consumer/capture.py --output "$scratch/client"
+if ($LASTEXITCODE -ne 0) { throw "Response capture refused" }
+python -I -B rehearsal/v12-consumer/pins.py "$scratch/client"
+if ($LASTEXITCODE -ne 0) { throw "Fixture pins refused" }
+node rehearsal/v12-consumer/check.mjs "$scratch/client" "$scratch/NEW-reads.json"
+if ($LASTEXITCODE -ne 0) { throw "Consumer refused" }
+```
+
+[Control results](../evidence/v12-consumer-20261213/READS.json) cover a fresh
+in-process Projection capture under 120 seconds after fixture construction.
+The replay uses a controlled clock, 1,000 activated NFTs for one owner,
+66 descriptors, 17 earnings pages and eight NFT and earnings pairs. It includes
+32 rejection cases, unavailable data and cancellation. Browser integration,
+deployed providers, HTTP latency, lineage and other lifecycles require separate
+evidence. The public website and Anvil-only signer remain unchanged.
+
 ## Current deployment profile
 
 Shared contract-read shortcuts now use the same request call/expiry budget as

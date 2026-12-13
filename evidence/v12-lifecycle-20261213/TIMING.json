@@ -1,0 +1,56 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "merged_sha256": "abe507eb1bb0a9fa3499533070411462591ab434235d59fa7d862b040140f492",
+    "new_width_bps": 2500
+  },
+  "costs": [
+    {
+      "action": "disable residual",
+      "call_gas": 97844,
+      "cap": 24000000,
+      "estimate": 78275,
+      "padded": 97844,
+      "trace_gas": 73475
+    },
+    {
+      "action": "narrow width",
+      "call_gas": 453583,
+      "cap": 24000000,
+      "estimate": 362866,
+      "padded": 453583,
+      "trace_gas": 362866
+    },
+    {
+      "action": "two to one",
+      "call_gas": 12746293,
+      "cap": 24000000,
+      "estimate": 10197034,
+      "padded": 12746293,
+      "trace_gas": 9465734
+    },
+    {
+      "action": "enable during cooldown",
+      "call_gas": 194403,
+      "cap": 24000000,
+      "estimate": 155522,
+      "padded": 194403,
+      "trace_gas": 155522
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "in range without pending change",
+      "InvalidState"
+    ],
+    [
+      "early pending replacement",
+      "InvalidState"
+    ]
+  ],
+  "sealing": false
+}

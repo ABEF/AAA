@@ -1,0 +1,338 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "allocation": {
+      "batches": 32,
+      "distinct_shares": 1000,
+      "dormant": 0,
+      "funded": 1000,
+      "ordered_units_sha256": "cd3f5c184f21cc2304263b3b61be575d80f5b4246acb93e8c27eec60724f7eb4"
+    },
+    "close": {
+      "final_fees": [
+        "0",
+        "0"
+      ],
+      "physical_positions_closed": 2,
+      "principal_wei_raw": [
+        "45964564896375629688",
+        "18836524538781348735953"
+      ],
+      "shares": "109563422215160839406215"
+    },
+    "ready_sha256": "0976642286ce972f6286168ddee86575131e2f90b59eb3e26edc34f9c9a4807b"
+  },
+  "costs": [
+    {
+      "action": "pause",
+      "call_gas": 37652,
+      "cap": 24000000,
+      "estimate": 30121,
+      "padded": 37652,
+      "trace_gas": 30121
+    },
+    {
+      "action": "begin",
+      "call_gas": 447967,
+      "cap": 24000000,
+      "estimate": 358373,
+      "padded": 447967,
+      "trace_gas": 352773
+    },
+    {
+      "action": "close",
+      "call_gas": 2216119,
+      "cap": 24000000,
+      "estimate": 1772895,
+      "padded": 2216119,
+      "trace_gas": 1480795
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3904190,
+      "cap": 24000000,
+      "estimate": 3123352,
+      "padded": 3904190,
+      "trace_gas": 3120552
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 3840065,
+      "cap": 24000000,
+      "estimate": 3072052,
+      "padded": 3840065,
+      "trace_gas": 3069252
+    },
+    {
+      "action": "allocate",
+      "call_gas": 1097770,
+      "cap": 24000000,
+      "estimate": 878216,
+      "padded": 1097770,
+      "trace_gas": 875416
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "live start",
+      "InvalidState"
+    ],
+    [
+      "unauthorized start",
+      "Unauthorized"
+    ],
+    [
+      "repeat start",
+      "InvalidState"
+    ],
+    [
+      "insufficient return",
+      "Slippage"
+    ],
+    [
+      "unauthorized allocation",
+      "Unauthorized"
+    ],
+    [
+      "oversized allocation",
+      "InvalidState"
+    ]
+  ],
+  "sealing": false
+}

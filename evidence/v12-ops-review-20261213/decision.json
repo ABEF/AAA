@@ -1,0 +1,36 @@
+{
+  "clock": "injected synthetic block time",
+  "decision_reads": 267,
+  "idle_cap_bps": 500,
+  "journal_available": false,
+  "keeper_authorized_in_fixture": true,
+  "keeper_service_approved": false,
+  "legacy_health_refused": true,
+  "legacy_writer_refused": true,
+  "lp_legs": 2,
+  "maintenance_loss_bps": 300,
+  "population_sha256": "ab5422c59d33e98b8296a0885a6b040220f84e20cbfa6e2c1da9762cc1fa4033",
+  "production_approved": false,
+  "public_harvest": true,
+  "reasons": {
+    "compound": [
+      "journal_unavailable"
+    ],
+    "harvest": [
+      "journal_unavailable"
+    ],
+    "rebalance": [
+      "inside_adjustment_threshold_and_no_configuration_change"
+    ]
+  },
+  "reviewed_for_live_use_refused": true,
+  "role_count": 39,
+  "simulation_refused": true,
+  "source_anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "state_root": "0x5fea2f4463823f9c1a68ff3c77ed31c9540fbd5b4db2a0356420a34e70c353d7",
+  "work_budget": {
+    "posts": 1024,
+    "rpc_calls": 512,
+    "seconds": 25
+  }
+}

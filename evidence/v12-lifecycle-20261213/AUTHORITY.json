@@ -1,0 +1,220 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "distinct_replacement_keys": 3,
+    "pool_settings_sha256": "0b42de00017029faab8722addccac1e3cd54911a5d143579f788102c089abdf3",
+    "post_seal_simulation": true,
+    "production_history": false,
+    "real_signatures": false,
+    "unchanged_physical_ids": true
+  },
+  "costs": [
+    {
+      "action": "guardian grant",
+      "call_gas": 66989,
+      "cap": 24000000,
+      "estimate": 53591,
+      "padded": 66989,
+      "trace_gas": 53591
+    },
+    {
+      "action": "guardian pause",
+      "call_gas": 41118,
+      "cap": 24000000,
+      "estimate": 32894,
+      "padded": 41118,
+      "trace_gas": 32894
+    },
+    {
+      "action": "keeper revocation",
+      "call_gas": 46189,
+      "cap": 24000000,
+      "estimate": 36951,
+      "padded": 46189,
+      "trace_gas": 32151
+    },
+    {
+      "action": "new keeper",
+      "call_gas": 67579,
+      "cap": 24000000,
+      "estimate": 54063,
+      "padded": 67579,
+      "trace_gas": 54063
+    },
+    {
+      "action": "unpause",
+      "call_gas": 37637,
+      "cap": 24000000,
+      "estimate": 30109,
+      "padded": 37637,
+      "trace_gas": 30109
+    },
+    {
+      "action": "mint-only stop",
+      "call_gas": 75873,
+      "cap": 24000000,
+      "estimate": 60698,
+      "padded": 75873,
+      "trace_gas": 60698
+    },
+    {
+      "action": "replacement keeper compound",
+      "call_gas": 10958102,
+      "cap": 24000000,
+      "estimate": 8766481,
+      "padded": 10958102,
+      "trace_gas": 8041658
+    },
+    {
+      "action": "mint flag off",
+      "call_gas": 54483,
+      "cap": 24000000,
+      "estimate": 43586,
+      "padded": 54483,
+      "trace_gas": 38786
+    },
+    {
+      "action": "deposits only stop",
+      "call_gas": 74699,
+      "cap": 24000000,
+      "estimate": 59759,
+      "padded": 74699,
+      "trace_gas": 54959
+    },
+    {
+      "action": "independent harvest",
+      "call_gas": 528137,
+      "cap": 24000000,
+      "estimate": 422509,
+      "padded": 528137,
+      "trace_gas": 372159
+    },
+    {
+      "action": "operations stop",
+      "call_gas": 65695,
+      "cap": 24000000,
+      "estimate": 52556,
+      "padded": 65695,
+      "trace_gas": 52556
+    },
+    {
+      "action": "revalidate venue",
+      "call_gas": 480579,
+      "cap": 24000000,
+      "estimate": 384463,
+      "padded": 480579,
+      "trace_gas": 384463
+    },
+    {
+      "action": "revoke guardian",
+      "call_gas": 45599,
+      "cap": 24000000,
+      "estimate": 36479,
+      "padded": 45599,
+      "trace_gas": 31679
+    },
+    {
+      "action": "propose",
+      "call_gas": 67723,
+      "cap": 24000000,
+      "estimate": 54178,
+      "padded": 67723,
+      "trace_gas": 54178
+    },
+    {
+      "action": "cancel",
+      "call_gas": 46303,
+      "cap": 24000000,
+      "estimate": 37042,
+      "padded": 46303,
+      "trace_gas": 32242
+    },
+    {
+      "action": "fresh proposal",
+      "call_gas": 67723,
+      "cap": 24000000,
+      "estimate": 54178,
+      "padded": 67723,
+      "trace_gas": 54178
+    },
+    {
+      "action": "accept",
+      "call_gas": 49190,
+      "cap": 24000000,
+      "estimate": 39352,
+      "padded": 49190,
+      "trace_gas": 34552
+    },
+    {
+      "action": "next governance pause",
+      "call_gas": 37652,
+      "cap": 24000000,
+      "estimate": 30121,
+      "padded": 37652,
+      "trace_gas": 30121
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "unapproved keeper",
+      "Unauthorized"
+    ],
+    [
+      "outsider pause",
+      "Unauthorized"
+    ],
+    [
+      "guardian resume",
+      "Unauthorized"
+    ],
+    [
+      "guardian key grant",
+      "Unauthorized"
+    ],
+    [
+      "guardian mint pause",
+      "Unauthorized"
+    ],
+    [
+      "paused compound",
+      "Paused"
+    ],
+    [
+      "revoked keeper live",
+      "Unauthorized"
+    ],
+    [
+      "keeper governance",
+      "Unauthorized"
+    ],
+    [
+      "keeper pool stop",
+      "Unauthorized"
+    ],
+    [
+      "invalid settings",
+      "InvalidConfiguration"
+    ],
+    [
+      "revoked guardian pause",
+      "Unauthorized"
+    ],
+    [
+      "proposal cannot configure",
+      "Unauthorized"
+    ],
+    [
+      "cancelled acceptance",
+      "Unauthorized"
+    ],
+    [
+      "old governance",
+      "Unauthorized"
+    ]
+  ],
+  "sealing": false
+}

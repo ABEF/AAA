@@ -1,0 +1,25 @@
+{
+  "archive": "popl-artwork-ipfs.tar.gz",
+  "archive_files_verified": 5571,
+  "archive_sha256": "2e0eaa6b333b938042d82645c73f1a26abb041e34c6c74d804f15486238cd708",
+  "artwork_order_hash": "0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646",
+  "artwork_states": 2784,
+  "catalog_sha256": "5985aebceb67d2cc8866119701599778ce4713f7e4ce92f30d51c4cce425fef1",
+  "git_blobs": 5569,
+  "next": "Choose a pinning provider, import the content directory with explicit UnixFS settings, verify its CID and every renderer image path before configuring the immutable NFT base URI.",
+  "ordinal_count": 1000,
+  "pinned": false,
+  "release_approved": false,
+  "root_cid": null,
+  "schema": 1,
+  "source_catalog_sha256": "101611eecf8a36d8140b5e7276d1b957114ce11d578a5bbc2bc0c37ddda423fb",
+  "source_manifest_sha256": "fcd95d4d87f7d18eb6d548b9b19432056f982e6e66f3def9dd0ead076af692de",
+  "uploaded": false,
+  "website_revision": "b3c01e2f68be546c64f10be6915f3d13ea77859c",
+  "website_tree": "846e2de2b843acc353da1c12e0ebdfb72fe14a15",
+  "weight_counts": [
+    600,
+    300,
+    100
+  ]
+}

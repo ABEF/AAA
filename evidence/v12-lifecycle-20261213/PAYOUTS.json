@@ -1,0 +1,280 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "distribution": {
+      "batches": 32,
+      "confirmed_by_trace_and_balance_sha256": "b3ec89332d7746163cd4b0ee346ab692b2aa42c61dea6e88d1ad74746371964d",
+      "receivers": 1000,
+      "remaining": [
+        0,
+        0
+      ],
+      "reverse_ordinal": true,
+      "source_sha256": "0976642286ce972f6286168ddee86575131e2f90b59eb3e26edc34f9c9a4807b"
+    }
+  },
+  "costs": [
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75442,
+      "padded": 94303,
+      "trace_gas": 3609219
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75454,
+      "padded": 94318,
+      "trace_gas": 3609231
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75442,
+      "padded": 94303,
+      "trace_gas": 3609219
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75454,
+      "padded": 94318,
+      "trace_gas": 3609231
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75394,
+      "padded": 94243,
+      "trace_gas": 3609171
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75430,
+      "padded": 94288,
+      "trace_gas": 3609207
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75418,
+      "padded": 94273,
+      "trace_gas": 3609195
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75466,
+      "padded": 94333,
+      "trace_gas": 3609243
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75454,
+      "padded": 94318,
+      "trace_gas": 3609231
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75466,
+      "padded": 94333,
+      "trace_gas": 3609243
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75442,
+      "padded": 94303,
+      "trace_gas": 3609219
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75430,
+      "padded": 94288,
+      "trace_gas": 3609207
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75454,
+      "padded": 94318,
+      "trace_gas": 3609231
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75442,
+      "padded": 94303,
+      "trace_gas": 3609219
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75430,
+      "padded": 94288,
+      "trace_gas": 3609207
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75442,
+      "padded": 94303,
+      "trace_gas": 3609219
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75418,
+      "padded": 94273,
+      "trace_gas": 3609195
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75466,
+      "padded": 94333,
+      "trace_gas": 3609243
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75442,
+      "padded": 94303,
+      "trace_gas": 3609219
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75442,
+      "padded": 94303,
+      "trace_gas": 3609219
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75418,
+      "padded": 94273,
+      "trace_gas": 3609195
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75430,
+      "padded": 94288,
+      "trace_gas": 3609207
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75418,
+      "padded": 94273,
+      "trace_gas": 3609195
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75430,
+      "padded": 94288,
+      "trace_gas": 3609207
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75454,
+      "padded": 94318,
+      "trace_gas": 3609231
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75418,
+      "padded": 94273,
+      "trace_gas": 3609195
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75406,
+      "padded": 94258,
+      "trace_gas": 3609183
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75454,
+      "padded": 94318,
+      "trace_gas": 3609231
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75406,
+      "padded": 94258,
+      "trace_gas": 3609183
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75442,
+      "padded": 94303,
+      "trace_gas": 3609219
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75454,
+      "padded": 94318,
+      "trace_gas": 3609231
+    },
+    {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 63178,
+      "padded": 78973,
+      "trace_gas": 947512
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [],
+  "sealing": false
+}

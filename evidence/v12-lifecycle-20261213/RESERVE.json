@@ -1,0 +1,81 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "reserve": {
+      "acquired_zzz_raw": "15958460442961935993",
+      "direct_zzz_raw": "32923956152446545",
+      "input_wei_raw": [
+        "11709483426561037",
+        "32923956152446545"
+      ],
+      "principal_restored": false,
+      "supply_reduction": "15991384399114382538",
+      "unchanged_pending_owner_count": 1000
+    }
+  },
+  "costs": [
+    {
+      "action": "stop both",
+      "call_gas": 75177,
+      "cap": 24000000,
+      "estimate": 60141,
+      "padded": 75177,
+      "trace_gas": 55341
+    },
+    {
+      "action": "unpause",
+      "call_gas": 37637,
+      "cap": 24000000,
+      "estimate": 30109,
+      "padded": 37637,
+      "trace_gas": 30109
+    },
+    {
+      "action": "only restore operations",
+      "call_gas": 472859,
+      "cap": 24000000,
+      "estimate": 378287,
+      "padded": 472859,
+      "trace_gas": 378287
+    },
+    {
+      "action": "burn ZZZ",
+      "call_gas": 346528,
+      "cap": 24000000,
+      "estimate": 277222,
+      "padded": 346528,
+      "trace_gas": 237322
+    },
+    {
+      "action": "buy and burn",
+      "call_gas": 2602205,
+      "cap": 24000000,
+      "estimate": 2081764,
+      "padded": 2602205,
+      "trace_gas": 2001235
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "restore deposits after exit",
+      "LPExitLocked"
+    ],
+    [
+      "paused burn",
+      "Paused"
+    ],
+    [
+      "disabled swap",
+      "InvalidState"
+    ],
+    [
+      "restore principal after burns",
+      "LPExitLocked"
+    ]
+  ],
+  "sealing": false
+}

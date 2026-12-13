@@ -1,0 +1,69 @@
+{
+  "baseline": "5e0d6a7172dae493bc46fa588dc9e07b9349595f",
+  "controls": [
+    "Archived V12 inputs and conditional address map. All 124 calculated binding values match historical observations. Exactly two guarded constructor hashes changed.",
+    "Distinct bootstrap and governance, synthetic children, nonce 127 crossing the RLP boundary and 4096-byte artwork URI. NFT full initcode 31765 bytes. Fifteen drift refusals, including one-byte runtime change and oversized child initcode.",
+    "The CLI separately refused an incorrect file SHA before checking the governance-only variant and producing a fresh result."
+  ],
+  "date": "2026-12-13",
+  "deployment": false,
+  "governance_only": {
+    "access_constructor_sha256": "cb35f120fb2d5841fd7db3360e9871305f887421eac786468325db9a5ab29b97",
+    "bootstrap_equals_governance": false,
+    "changed_constructor_roles": [
+      "access"
+    ],
+    "expected_read_sha256": "5eba27895dcdd50570e9c00e10bc704db4778ebbf4a0a1d4d79658a2b90a50bc",
+    "file_sha256": "92aef23f09dffeb4bffb55e250dcbe1c48209453038dbe8a87605b15b029f476",
+    "method": "Use the archived controls request, replacing only constructor_input.inputs.governance with 0x plus the last 40 lowercase hex digits of SHA256 of ASCII isolated-only governance wallet. Encode with deployment_plan.canonical, no newline.",
+    "projected_graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+    "unchanged_runtime_projections": 39
+  },
+  "local_build": {
+    "abi_layout_comparisons": 235,
+    "base": "fixed-artwork-20261212",
+    "compiler_input_sha256": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+    "compiler_output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+    "controls_sha256": {
+      "foundry.toml": "1e1c1372260eff6f48d73f914c755a2ecb3feea6e7167769d25d407b43e01f72",
+      "package-lock.json": "4f88f4ce04a06f93158e3def09b94414f2093745964e1996f207b180e8cc7a11",
+      "package.json": "932d4b2f7dd67c119223d3b7aaa667f3e7676320398c2aac0a1b56173973d083",
+      "scripts/install-deps.sh": "e011138120640a9a93de13751282fbbf630055e51b1bbc583d76da281a38d0b7"
+    },
+    "immutable_map_sha256": "0b88797cfbee0bf255f3172a24696235ddeac97f205456e44685f164f060fafd",
+    "profile": "guarded-fixed-artwork-review-20261213",
+    "size_gates": 49,
+    "source_count": 101,
+    "source_pins_sha256": "28f72dda851be3e81bb9f05668d0642a84db97cea060caa8e3f6fb08b71a34a9"
+  },
+  "outstanding": [
+    "Independent static and release review, guarded profile selection and planner integration.",
+    "Actual guarded constructor execution, discoveries, permission history, dependency controls, source and deployed runtime checks.",
+    "Real transaction pricing, authority and operating approvals, separate deployment and sealing decisions."
+  ],
+  "production_approved": false,
+  "profile_scope": "CF-DEP-01 offline structural review only. No planner, deployment, authority, public operation or profile adoption.",
+  "public_transactions": 0,
+  "reproduction": "New independent Windows solc 0.8.26 run from pinned Git, dependency and overlay files. Matched original V12 input before one source replacement. Exact guarded standard JSON streams match the comparison. Checked inputs before and after compilation.",
+  "schema": 1,
+  "sealing": false,
+  "source_and_receipt_sha256": {
+    "evidence/fixed-artwork-launch-20261212/INDEX.json": "ecbbad8db8ea0e5cf0e18271e2e5b491038111821b947399785bae5c87de52b0",
+    "evidence/v12-guard-graph-20261213/ARCHIVE.json": "b362e6be78438ce36009da1f1d16624d61690d5f59b80a8a48459c1b552501e7",
+    "evidence/v12-guard-release-20261213/CONTROLS.json": "f3b7e6bab78d8d2a2e17f796eaaaeb1c51d828e20563f2c4e7426e1460d668b5",
+    "profiles/fixed-artwork/manifest.json": "ab1bcdcf3bb1b1effb1967e6d3e53a2bf4271f70d8b76b25d99951ffda91b5d0",
+    "profiles/v12-principal-debt/src/ZZZLPPositionExecutor.sol": "f9e6340ec21d6ac6bcd928aec57d7349d6b029c37b29e2761ed94a53d34b8d98",
+    "rehearsal/v12-fee-accounting/check_candidate.py": "d5561bd8e994e61a1af329131416a56a5dc2583d8ab4471214ef4af16898c782",
+    "rehearsal/v12-guard-graph/archive.py": "4e6147f815a4e3dcfeee01778b84a4a2d168271eb3f57e68cf002a878704d59d",
+    "rehearsal/v12-guard-graph/graph.json": "0b88797cfbee0bf255f3172a24696235ddeac97f205456e44685f164f060fafd",
+    "rehearsal/v12-guard-release/controls.py": "1e06203c4d85d38ea7c04169cfc7d84a6c10e0712177168ec92ac74deed00f9c",
+    "rehearsal/v12-guard-release/rebuild.py": "df04e33a362781cafcadbc188245b1d76316959222389053df5859ef8d6c94e4",
+    "rehearsal/v12-guard-release/review.py": "8e768a0309dc10c9654fa84bc7c5914c855ab6f4dd6c41e0ce523ba30517476e",
+    "scripts/build-fixed-artwork.py": "19d7f0a81f80264bfb5325c5e1a110ceba7ebce1f4b8786058d8d7329990dc84",
+    "scripts/check-local-deployment-evidence.py": "7427de68093ba771d46070e7139a4cc7fc86f4d05997ee066e4cf44676870836",
+    "scripts/prepare-fixed-artwork-source.py": "8cb1c0ea610d5910a032a69d4600785fc472254adc3368cb8e7c4c6c7f0c29fd",
+    "zzz_ops/deployment_plan.py": "362d5c470b0575c199a4a20799727e64b03c2aca641b26c83ec64930b8345f5d",
+    "zzz_ops/deployment_sequence.py": "4eb43145f22b9fe4513e289425fd2f1949e4eea3241e90647a7e32e4edc305a7"
+  }
+}

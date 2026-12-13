@@ -1,7 +1,9 @@
 # Exact-unit royalty allocation
 
-Royalty4/recovery2/reporting5 was introduced in inventory13/canonicalV8 and is
-retained inside current inventory17/mint2/canonicalV10. See the [current profile](POSITION_V7.md).
+The selected [fixed-artwork V12 profile](POSITION_V7.md#identity-and-unchanged-economics)
+uses schema17/mint3, royalty settlement4, recovery2, reporting5 and allocation2
+with factory payload7. The earlier inventory13/V8 and inventory17/mint2/V10
+records retain their own identities.
 This is an undeployed source candidate; production is **NOT APPROVED**. Historical
 deployments/readers, checkpoints and journals are not upgraded or relabeled.
 
@@ -77,6 +79,39 @@ After every eligible owner claims, an otherwise empty allocated pool has zero
 liability and zero allocated raw-unit remainder. Pending, initial-held and
 explicitly unallocated money are different categories and must not be swept.
 
+## Royalty status word correction
+
+The [E21 finding](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/seven-report-consolidation-20261119/INDEX.md#L276-L284)
+concerns a stale comment in the [pinned source](https://github.com/ABEF/AAA/blob/7b55c8900f657e29416c887f8223673b128081e9/src/ZZZRoyaltyRewards.sol#L51-L73).
+The 10/12/12 sketch describes neither the masks nor the offsets.
+Use these public getters with the original currency address, including
+`address(0)` for native ETH. Bits are numbered from zero at the low end
+of each private `assetStatus[asset]` word.
+
+| Bits | Read | Meaning |
+| --- | --- | --- |
+| 0–15 | `eligibleCount(asset)` | Number of activated NFTs enrolled for this currency |
+| 16–31 | `eligibleWeight(asset)` | Sum of their original rarity weights |
+| 32–47 | `allocationCursor(asset)` | Remainder cursor in original ticket units |
+| 48 | Private `_initialAllocated(asset)` | Initial processing marked complete for this currency |
+| 49–255 | Unused here | No financial interpretation |
+
+Each numeric getter masks 16 bits. Enrollment writes the low 32 bits.
+Distribution divides the original cursor and weight by the cohort's
+normalization unit and multiplies the next cursor back before writing it.
+For example, one unit distributed among three Legendary NFTs advances
+the stored cursor from 0 to 3. The general ledger bounds are 1,000 NFTs and
+3,000 tickets. The selected order of 600 Commun, 300 Rare and 100 Legendary
+gives 1,500 tickets if all activate.
+
+Bit 48 can be set on late admission or canonical import as well as opening
+settlement. It proves neither a payment nor a positive entitlement. During
+currency recovery check `eligibleFor(id,asset)` and `effectiveEligibleCount(asset)`.
+The protected cutoff cohort can exceed the stored prefix until synchronization.
+Query `claimable(id,asset)` for the raw-unit preview. A failed read is
+unavailable. Never reconstruct claims from this word or copy it between releases. See the
+[source update conditions](POSITION_V7.md#frozen-source-comment-corrections).
+
 ## Minting, the one-hour window and outages
 
 The [launch window](ROYALTY_LAUNCH_WINDOW.md) is unchanged: final mint end plus
@@ -151,9 +186,12 @@ API/history workloads require qualification before expanding capacity.
 
 ## Canonical replacement and history
 
-V8 retains the five-word header, but royalty asset rows carry the allocation
-cursor. NFT weight rows carry the exact activation ordinal and ticket start;
-NFT/currency rows carry accrued whole units. V7 peers are rejected.
+V12 requires matching V12 peers. Its royalty domain header carries currency
+count, minted count, total weight, mint end and ERC-20 capacity. Each currency
+row carries the original-unit cursor alongside the accounting and backing.
+NFT weight rows carry the activation ordinal and ticket start. NFT/currency
+rows carry accrued whole units. The earlier V8 wire history confers no
+cross-version compatibility.
 
 Frozen export flattens the source's accrued plus ticket rights through bounded
 view rows. It does not require one transaction checkpointing all NFTs/currencies.

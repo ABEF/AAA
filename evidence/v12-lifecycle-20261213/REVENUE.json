@@ -1,0 +1,85 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "future_royalties": {
+      "cycle": 1500,
+      "holder_checks": 1000,
+      "paid_winning_ticket": true,
+      "rotating_wei": 1,
+      "stage": 4,
+      "weights": [
+        1,
+        2,
+        3
+      ]
+    },
+    "withdrawals": {
+      "count": 32,
+      "exact_ordered_units_sha256": "8822916f287da67e0546ecef02b523a8b2309a7a01d71ecd2112961db567ab1e",
+      "lp_assets": 2,
+      "native_and_token_credits": true,
+      "royalty_assets": 30
+    }
+  },
+  "costs": [
+    {
+      "action": "32 claims",
+      "call_gas": 7161849,
+      "cap": 12000000,
+      "estimate": 5968207,
+      "padded": 7161849,
+      "trace_gas": 5801811
+    },
+    {
+      "action": "repeat paid entries",
+      "call_gas": 529845,
+      "cap": 12000000,
+      "estimate": 441537,
+      "padded": 529845,
+      "trace_gas": 428743
+    },
+    {
+      "action": "royalty receipt",
+      "call_gas": 26328,
+      "cap": 24000000,
+      "estimate": 21062,
+      "padded": 26328,
+      "trace_gas": 21062
+    },
+    {
+      "action": "sync ETH",
+      "call_gas": 109993,
+      "cap": 24000000,
+      "estimate": 87994,
+      "padded": 109993,
+      "trace_gas": 83084
+    },
+    {
+      "action": "post-exit royalty claim",
+      "call_gas": 145617,
+      "cap": 12000000,
+      "estimate": 121347,
+      "padded": 145617,
+      "trace_gas": 116440
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "former owner",
+      "Unauthorized"
+    ],
+    [
+      "duplicate claim",
+      "DuplicateClaim"
+    ],
+    [
+      "oversized claim",
+      "InvalidBatch"
+    ]
+  ],
+  "sealing": false
+}

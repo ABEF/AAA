@@ -1,0 +1,23 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "artwork_order_hash": "0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646",
+  "distinct_images": 2168,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "network_calls": 0,
+  "ordinal_getters": 1000,
+  "preview_evolutions": 4000,
+  "preview_exited": 1000,
+  "preview_outputs_sha256": "5e3a152707927cf3374f680b8bf9ce468d1db0bba6f05ea2bc83963fb7f30e55",
+  "preview_unavailable": 1000,
+  "production_approved": false,
+  "public_transactions": 0,
+  "real_checkout": false,
+  "root": "0x5fea2f4463823f9c1a68ff3c77ed31c9540fbd5b4db2a0356420a34e70c353d7",
+  "synthetic_base_uri": true,
+  "token_uri_count": 1000,
+  "token_uri_outputs_sha256": "50a8f303750c9d9b8f85ce3974ce11d5a882b7a815af794bdc32ea2bb4852da0",
+  "token_uri_stages": {
+    "activated": 999,
+    "dormant": 1
+  }
+}

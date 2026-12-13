@@ -215,6 +215,81 @@ transaction fees or completion time.
 | 1,000 | 17 | 24,056 | 3,011 | 3,011 | 6,054 | 6,078 |
 | 1,000 | 65 | 72,104 | 9,017 | 9,017 | 18,114 | 18,186 |
 
+### Plan direct V12 calls and interruptions
+
+The [offline planner](../rehearsal/v12-replacement/plan.py) checks the pinned
+V12 compiler input and ABI. It estimates no fees and makes no RPC calls.
+Provide all five counts as unsigned decimal integers. This release requires
+two LP currencies, native ETH and fixed ZZZ.
+
+| Input | Read from the same confirmed state |
+| --- | --- |
+| `--minted` | `NFT.mintedCount()`, also equal to `Vault.sequence()`. Include dormant NFTs. |
+| `--buckets` | `Vault.bucketCount()`, including empty reservations. The main and its secondary share a logical bucket. |
+| `--aliases` | Count distinct lifetime pool IDs in the complete reservation history, including any inherited aliases on a successor. Cross-check ordered `VaultCanonical.aliases(i)` and `aliasBucket(pool)` against the authenticated inventory. A failed RPC does not prove the end of the list. |
+| `--royalty-currencies` | `RoyaltyRewards.assetCount()` including ETH, all admitted tokens and zero balances. Unused capacity adds no rows. Separately verify `Rewards.assetCount()==2` and both LP identities. |
+| `--base-bytes` | Exact payload byte length of `NFT.artworkBaseURI()` in UTF-8 before ABI padding. Keep the trailing slash. |
+
+The guarded account trie gives this planning example. Neither parking nor a
+freeze was performed to obtain these counts.
+
+~~~sh
+python3 -I -B rehearsal/v12-replacement/plan.py --minted 1000 --buckets 1 --aliases 1 --royalty-currencies 65 --base-bytes 40
+~~~
+
+There are 66,066 royalty rows out of 72,104 and 71 separate funding legs.
+Even empty records and zero-value legs require their own acknowledgments.
+At the same dimensions, increasing density changes storage writes and the
+number of nonzero calldata bytes. V12 keeps the same uncompressed record
+lengths. No LP node bitmap from compact V11 applies.
+
+| Export / import page sizes | Direct commit calls | Commit calldata bytes | Fully funded abort calls | Abort calldata bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 8 / 8 in each domain | 18,114 | 15,100,680 | 18,186 | 15,105,512 |
+| 8 / smaller LP and royalty imports | 29,019 | 16,191,180 | 29,091 | 16,196,012 |
+| 1 / 1 in each domain | 144,288 | 25,699,296 | 144,360 | 25,704,128 |
+
+Use `--import-page 8,8,8,1,4,8` for the middle row. Both this and
+`--export-page` accept six independent limits in NFT, Vault, membership,
+LP rewards, royalties and fee-reserve order. Count the tail in each domain
+separately. A page of eight 992-byte LP nodes carries 8,548 calldata bytes.
+If even a single row exceeds a real limit, or freeze, a settlement slot,
+funding, return or final validation fails, shrinking pages cannot repair that
+operation. Prove the full path and recovery **before freeze**, including
+every asset's ability to transfer in both directions. Reserve time and
+funds for the entire abort. Do not select a capacity from direct-call counts.
+
+When resuming, verify the peer identities, phase, handoff ID, roots, all six
+`recordCount` and `assetCount` values and each cursor at one canonical block.
+Use the planner's counts only for a matching snapshot. A source may be in
+phase 1 before all rows have been exported. The importer must have completed
+and be in phase 2 before funding. Use exact identities, never a count as a
+list of instructions.
+
+* After complete import and before abort, add `--after-import-funded 10`
+  only if ten distinct legs have matched `funded` and `incomingFunded`
+  flags, backing and receipts. This example leaves 62 calls to commit or
+  12 calls to abort with those ten returns.
+* After a confirmed abort, also use `--abort-returned 4` if four of those
+  legs have confirmed `returned` and restored balances. The example then
+  needs six returns and `finishAbort()`. Use zero if none have returned.
+  Never count a leg twice or expect the original incoming flag to remain
+  set on a returned leg. Commit is no longer available.
+* A pre-funding abort in source phase 8 or 1 needs `abort()` and
+  `finishAbort()`, subject to destination cancellation and backing checks.
+  Do not assume the remaining export or import work must complete first.
+
+The [arithmetic checks](../evidence/v12-replacement-20261213/INDEX.json)
+cover 2,700 progress combinations for 71 legs, 64 uniform page-size pairs,
+15 invalid inputs, several alias counts, partial sales and independently
+encoded ABI samples. Reproduce with the [verifier](../rehearsal/v12-replacement/verify.py)
+using the private pinned `--accounts` populated account projection,
+`--context` Q03 address directory JSON, reviewed `--cast` binary for local ABI
+encoding and a new `--output` file. No signing or transactions are involved.
+The historical 2,801,123 internal gas peak covers selected steps on three
+NFTs. Do not multiply it by these counts. Measure the exact cold envelopes,
+wallet overhead, compressed posting fees, retries and finality separately.
+
 ### Historical mint2 budgets
 
 For `N=1000, B=1, L=1, A=2, R=1`, V11 has 6,302 rows. Using up to eight rows

@@ -1,0 +1,18 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "transfers": {
+      "count": 1000,
+      "distinct": 1000,
+      "post": "0ca07686142eae7efc912f7ac6450b32d829634e7766f70f3515d20985c839e5",
+      "prior": "29433acdf802993492091e74f5e911c0dc55b62f4956e44202cb8b4e34995ca5"
+    }
+  },
+  "costs": [],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [],
+  "sealing": false
+}

@@ -15,18 +15,45 @@ archive back and verifies every member. This validates the approved static forma
 it is not a general-purpose browser sanitizer. [Audit evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/whole-project-execution-20261029/REVIEW.md). Existing output directories
 are never overwritten.
 
-From the contract repository root, supply the actual website artwork directory
-and a new output directory:
+## Verify the V12 assignment and content
+
+Use the [V12 wrapper](../rehearsal/v12-sale-content/content.py) for the fresh
+candidate. The original catalogue describes VRF. Its historical bytes remain
+unchanged. The wrapper keeps the palettes, patterns, packed codes and images,
+replaces the obsolete description in the private bundle and embeds the public
+one-based order in `ordinalBaseNames`. Check the
+[assignment table](../evidence/v12-sale-content-20261213/ORDER.csv) and
+`artworkOrderHash()` before publishing. The next ordinal is predictable across
+all stages. Repeated looks are intentional. The displayed weight is intrinsic,
+while entitlement requires activation.
+
+From the contract repository root with Python 3.11+, supply the reviewed
+website Git checkout and an unused private directory outside the site.
 
 ```sh
-python scripts/prepare_ipfs_bundle.py --source path/to/aaa-website/assets/nfts --output path/to/new-ipfs-bundle
+python -I -B rehearsal/v12-sale-content/content.py --website ../../aaa-website --output path/to/new-private-bundle
 ```
 
-The output contains `popl-artwork-ipfs.tar.gz`, `SHA256-manifest.json` and
+The [source and archive receipt](../evidence/v12-sale-content-20261213/CONTENT.json)
+pins the website revision and artwork tree. Compare the 5,569 individual Git
+blobs, traits, image hashes, mapping and the resulting catalogue digest.
+On any mismatch stop and investigate the source change. Do not repin an edited
+manifest or reuse failed output. This procedure grants no publication authority.
+
+The output's `content-bundle/` contains `popl-artwork-ipfs.tar.gz`, `SHA256-manifest.json` and
 `bundle.json`. The archive's `content/` directory contains 2,784 SVGs, 2,784
 reference metadata JSONs, the source manifest, packed contract catalogue and
 checksum manifest: **5,571 files**. The contract generates live token metadata
 on chain; these reference JSONs are not fixed per-token balances or fee history.
+
+The [renderer check](../evidence/v12-sale-content-20261213/RENDER.json) read
+all 1,000 ordinal getters and 1,000 actual tokenURIs on the synthetic guarded
+graph at one block. There were 999 Activated and one Dormant. Separate pure
+renderer previews checked the four evolutions for every ordinal, plus 1,000
+unavailable valuations and 1,000 LP exits. Both latter previews reuse Activated
+art with distinct labels. The 4,000 scheduled lookups use 2,168 distinct
+files. These checks cover path and metadata agreement. They do not measure
+served bytes or marketplace rendering. See the [rehearsal inputs](OPENSEA_MINT.md#rehearse-guarded-v12-sale-accounting).
 
 <a id="remaining-publication-steps"></a>
 
