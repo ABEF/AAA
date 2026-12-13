@@ -1,13 +1,13 @@
 # Qualify RPC capabilities before deploying PoPL
 
 For wallet reads use the separate [V12 provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
-Use `--proofs` to exercise grouped summary and earnings helpers. Private
-mode includes old contract code and decimals with the same canonical hash.
-Review the [new method and POST counts](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
-before a complete trial. The screen does not exercise `wallet_royalty_batch`.
-Test that program separately on a reviewed historical ledger. Record compute
-billing as well as requests. These controls cannot establish preparation
-tracing, live fees or keeper readiness.
+Use `--wallet` for all three V12 helper programs, historical token state,
+code and a log. The older `--proofs` covers only summary and earnings.
+Header and connection samples cannot qualify a provider. Check the
+[Ubuntu results and request budgets](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+before an authorized complete trial. Compare to actual reviewed ledger
+state and include compute billing. Tracing, live fees and keeper readiness
+require their own checks.
 
 The existing `keeper.probe` has two explicit read-only profiles. Neither approves
 a provider, deployment, signer or release. It can run before PoPL contracts exist.

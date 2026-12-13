@@ -1,0 +1,215 @@
+{
+  "baseline": "2ddb40c69316f9efa2437074a49d59803e50ada9",
+  "chain": 4663,
+  "controls": {
+    "rd1-blockmachine": {
+      "attempted_posts": 2,
+      "attempted_rpc_rows": 2,
+      "completed_steps": 1,
+      "controls_passed": false,
+      "failure": "RpcError",
+      "mean_single_chain_id_ms": 98.484,
+      "median_attempt_ms": 83.401,
+      "profile": "headers_only",
+      "provider": "blockmachine",
+      "sample_passed": false,
+      "single_chain_id_samples": 1,
+      "stopped_at": "genesis"
+    },
+    "rd1-blockreq": {
+      "attempted_posts": 2,
+      "attempted_rpc_rows": 2,
+      "completed_steps": 1,
+      "controls_passed": false,
+      "failure": "RpcError",
+      "mean_single_chain_id_ms": 161.677,
+      "median_attempt_ms": 164.392,
+      "profile": "headers_only",
+      "provider": "blockreq",
+      "sample_passed": false,
+      "single_chain_id_samples": 1,
+      "stopped_at": "genesis"
+    },
+    "rd1-drpc": {
+      "attempted_posts": 8,
+      "attempted_rpc_rows": 8,
+      "completed_steps": 4,
+      "controls_passed": false,
+      "mean_single_chain_id_ms": 74.769,
+      "median_attempt_ms": 81.532,
+      "profile": "headers_only",
+      "provider": "drpc",
+      "sample_passed": true,
+      "single_chain_id_samples": 4
+    },
+    "rd1-nodeflare": {
+      "attempted_posts": 8,
+      "attempted_rpc_rows": 8,
+      "completed_steps": 4,
+      "controls_passed": false,
+      "mean_single_chain_id_ms": 74.329,
+      "median_attempt_ms": 73.701,
+      "profile": "headers_only",
+      "provider": "nodeflare",
+      "sample_passed": true,
+      "single_chain_id_samples": 4
+    },
+    "rd1-pinax": {
+      "attempted_posts": 32,
+      "attempted_rpc_rows": 122,
+      "completed_steps": 16,
+      "controls_passed": true,
+      "mean_single_chain_id_ms": 310.4919,
+      "median_attempt_ms": 312.763,
+      "profile": "wallet_ledger",
+      "provider": "pinax",
+      "single_chain_id_samples": 9
+    },
+    "rd1-publicnode": {
+      "attempted_posts": 8,
+      "attempted_rpc_rows": 8,
+      "completed_steps": 4,
+      "controls_passed": false,
+      "mean_single_chain_id_ms": 70.03,
+      "median_attempt_ms": 70.983,
+      "profile": "headers_only",
+      "provider": "publicnode",
+      "sample_passed": true,
+      "single_chain_id_samples": 4
+    },
+    "rd1-robinhood": {
+      "attempted_posts": 22,
+      "attempted_rpc_rows": 72,
+      "completed_steps": 10,
+      "controls_passed": false,
+      "failure": "group_refusal",
+      "mean_single_chain_id_ms": 154.6865,
+      "median_attempt_ms": 155.03,
+      "profile": "wallet_ledger",
+      "provider": "robinhood",
+      "single_chain_id_samples": 6,
+      "stopped_at": "old_height_decimals"
+    },
+    "rd1-swiftnodes": {
+      "attempted_posts": 8,
+      "attempted_rpc_rows": 8,
+      "completed_steps": 4,
+      "controls_passed": false,
+      "mean_single_chain_id_ms": 165.353,
+      "median_attempt_ms": 195.89,
+      "profile": "headers_only",
+      "provider": "swiftnodes",
+      "sample_passed": true,
+      "single_chain_id_samples": 4
+    },
+    "rd1-tatum": {
+      "attempted_posts": 6,
+      "attempted_rpc_rows": 6,
+      "completed_steps": 2,
+      "controls_passed": false,
+      "failure": "http_refusal",
+      "mean_single_chain_id_ms": 53.5243,
+      "median_attempt_ms": 51.748,
+      "profile": "headers_only",
+      "provider": "tatum",
+      "sample_passed": false,
+      "single_chain_id_samples": 3,
+      "stopped_at": "anchor"
+    },
+    "rd2-nodeflare": {
+      "attempted_posts": 8,
+      "attempted_rpc_rows": 8,
+      "completed_steps": 0,
+      "controls_passed": false,
+      "handshake_ms": 36.532,
+      "mean_single_chain_id_ms": 34.2567,
+      "median_attempt_ms": 34.306,
+      "profile": "single_tls_headers",
+      "provider": "nodeflare",
+      "sample_passed": true,
+      "single_chain_id_samples": 4
+    },
+    "rd2-pinax": {
+      "attempted_posts": 8,
+      "attempted_rpc_rows": 8,
+      "completed_steps": 0,
+      "controls_passed": false,
+      "handshake_ms": 223.401,
+      "mean_single_chain_id_ms": 108.653,
+      "median_attempt_ms": 112.513,
+      "profile": "single_tls_headers",
+      "provider": "pinax",
+      "sample_passed": true,
+      "single_chain_id_samples": 4
+    },
+    "rd2-publicnode": {
+      "attempted_posts": 8,
+      "attempted_rpc_rows": 8,
+      "completed_steps": 0,
+      "controls_passed": false,
+      "handshake_ms": 34.384,
+      "mean_single_chain_id_ms": 34.4105,
+      "median_attempt_ms": 36.367,
+      "profile": "single_tls_headers",
+      "provider": "publicnode",
+      "sample_passed": true,
+      "single_chain_id_samples": 4
+    }
+  },
+  "date": "2026-12-13",
+  "full_wallet_qualified": false,
+  "interpretation": [
+    "Medians include all attempted HTTP calls in each sample including refusals. Excludes deliberate spacing. TLS handshake measured separately in rd2. Compare only like workloads.",
+    "One serial stream per active client for the sensitivity model. Ideal rates divide actual prior counts by 120 seconds. Extra per-POST time holds local end age fixed. Neither is a measured service rate.",
+    "Balanced chain probe groups pair each data group. Single chain POSTs per client = (unbatched POSTs + 2 * chain ID methods - all methods) / (2 * clients). Scalar Pinax projection uses four header-session probes, excludes grouped reads and all other costs, and assumes unchanged latency.",
+    "Four independent IPs in h1. Shared downstream admission remains separate. Reader and service behavior unchanged."
+  ],
+  "offline_sources": {
+    "rehearsal/v12-provider/test_screen.py": "6cbf2101980dc01a144552fa6bdae4403d22d3347e029dc895d0c760c93886ca",
+    "rehearsal/v12-provider/test_wallet_screen.py": "7f99cd60f7fe99088fe6b1da256d55c5a8141eedf5dffdcde1db9a87aab2a755"
+  },
+  "production_approved": false,
+  "scope": "Read-only finite wire and TLS samples. Summary, earnings and royalty programs used precompiles and expected refusals. No deployed V12 ledger, private endpoint, load, sustained quota, finality, fee, consumer or production acceptance.",
+  "sensitivity": {
+    "h1": {
+      "chain_id_methods": 60020,
+      "clients": 4,
+      "extra_ms_per_post_holding_lab_cost_fixed": 3.4952,
+      "grouped_posts": 9376,
+      "ideal_methods_per_s": 998.0,
+      "ideal_ms_per_post_per_stream": 17.9856,
+      "ideal_posts_per_s": 222.4,
+      "nfts_each": 250,
+      "posts": 26688,
+      "previous_lab_age_s": 96.68,
+      "projected_pinax_single_chain_posts_only_s_per_stream": 238.9279,
+      "rpc_methods": 119760,
+      "single_chain_posts_each": 2199,
+      "source_observation_index": 4
+    },
+    "h2": {
+      "chain_id_methods": 19505,
+      "clients": 1,
+      "extra_ms_per_post_holding_lab_cost_fixed": 6.6848,
+      "grouped_posts": 4144,
+      "ideal_methods_per_s": 324.5,
+      "ideal_ms_per_post_per_stream": 14.1643,
+      "ideal_posts_per_s": 70.6,
+      "nfts_each": 1000,
+      "posts": 8472,
+      "previous_lab_age_s": 63.366,
+      "projected_pinax_single_chain_posts_only_s_per_stream": 238.9279,
+      "rpc_methods": 38940,
+      "single_chain_posts_each": 2199,
+      "source_observation_index": 4
+    }
+  },
+  "sha256": {
+    "MANIFEST.json": "df9ca94b3ede162344dda050d12a544c95232365a62dddfffdbb8c606557c6a8",
+    "RUNS.json": "74af2084e4939f2671a71204c3b2e2376405eed661249f318b78b3a749a685be"
+  },
+  "source": "Ubuntu, Python 3.12.3, 12 isolated transient units, each removed",
+  "workload_reuse_sha256": {
+    "evidence/v12-royalty-reads-20261213/RUNS.json": "e8834b57f7cf50af0cc417a3d11bd3c3544e4e56d87e50c0e2db5bfa5df9ce2d"
+  }
+}

@@ -26,10 +26,12 @@ also covers 1,000 IDs, 66 currencies and eight cards per client in a controlled
 single-owner case and four concurrent 250-ID views. The
 [royalty ledger reader](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
 reduces the earlier grouped workload to 38,940 and 119,760 RPC methods
-respectively (8,472 and 26,688 upstream POSTs). The earlier Pinax
-screen covered the summary and earnings helpers. Its latency still
-blocks adoption. Next, measure all three helpers on a provisioned archive
-endpoint near Ubuntu. A shared service may qualify. Verify plan quotas
+respectively (8,472 and 26,688 upstream POSTs). In the
+[Ubuntu provider comparison](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+Pinax passed all three helper controls. Reusing the connection still
+projects over 120 seconds for individual chain checks alone. Reduce
+serial round trips without losing proofs and compare regional archive
+plans against the recorded workload. Verify quotas
 per method, aged confirmed blocks, distinct and shared client IPs, rolling
 history, lineage, the matching consumer and sustained load for P05 and P17–19.
 Require full 24-hour accounting within 120 seconds. Use new matching pins

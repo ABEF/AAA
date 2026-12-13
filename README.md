@@ -31,7 +31,7 @@ The public site and signing restrictions are unchanged.
 The [V12 royalty reader](reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
 reduced RPC method counts by 30.6% for one 1,000-NFT wallet and 36.4%
 for four concurrent 250-NFT wallets. Both isolated Ubuntu runs stayed
-within 120 seconds. Real provider and browser qualification remain open.
+within 120 seconds. The [Ubuntu RPC benchmark](reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark) verified all three helper programs on Pinax. Full wallet timing on a real provider and browser qualification remain open.
 
 ## Architecture
 

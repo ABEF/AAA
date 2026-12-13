@@ -1,5 +1,92 @@
 # Current project review
 
+## V12 Ubuntu RPC benchmark
+
+**13 December 2026 · P05 and P17–19 remain open.** Of nine public
+Robinhood endpoints sampled from Ubuntu, Pinax passed the complete RPC
+compatibility check. No endpoint qualified for a complete wallet within
+120 seconds. No private service was provisioned or measured.
+[Measurements and model](../evidence/v12-rpc-benchmark-20261213/INDEX.json) ·
+[12 receipts](../evidence/v12-rpc-benchmark-20261213/RUNS.json) ·
+[exact sources and isolation](../evidence/v12-rpc-benchmark-20261213/MANIFEST.json) ·
+[operator procedure](../docs/OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
+
+| Public service | Scope | Attempted POSTs | Result |
+| --- | --- | ---: | --- |
+| Pinax | Wallet compatibility | 32 | All 16 checks passed, 122 RPC methods, median 312.8 ms per POST |
+| Robinhood | Wallet compatibility | 22 | Passed 10 checks, historical height and token group refused |
+| PublicNode | Headers only | 8 | Passed, median 71.0 ms |
+| NodeFlare | Headers only | 8 | Passed, median 73.7 ms |
+| dRPC | Headers only | 8 | Passed, median 81.5 ms |
+| SwiftNodes | Headers only | 8 | Passed, median 195.9 ms |
+| BlockMachine | Headers only | 2 | RPC error reading genesis |
+| BlockReq | Headers only | 2 | RPC error reading genesis |
+| Tatum | Headers only | 6 | HTTP 429 at anchor, stopped |
+
+**What passed.** Pinax checked chain 4663, genesis, current and archived
+state including pinned code, two missing-hash refusals, one historical
+pool event, the original anchor at 136,774,219 and the advancing head.
+The three read programs ran against precompiles with independently checked
+outputs and expected refusals. The new royalty group checked 455 words
+in three modes for 65 registry entries. The largest sampled helper group
+was six earnings calls, 49,913 request and 47,857 response bytes. Pinax
+finished in 46.824 s including deliberate pacing, at anchor age 43.686 s.
+That measures the compatibility check only. The first two groups on
+Robinhood matched Pinax byte for byte on the checked outputs. The old
+header succeeded but the state group at 135,824,072 failed. Individual
+member and cause are unknown. Retain the [earlier refusal](#v12-robinhood-wallet-rpc)
+as a separate observation.
+
+**Why stop at headers elsewhere?** Public plans have different
+restrictions on [historical access](https://robinhood.publicnode.com/),
+[batch size](https://drpc.org/docs/howitworks/ratelimiting),
+[method quotas](https://nodeflare.app/docs/rate-limits) and
+[request rate](https://swiftnodes.io/public-rpc/robinhood-chain).
+These small samples establish neither deep history nor sustained capacity.
+All calls were paced at least 1.5 s apart. No quota rotation, fallback,
+live wallet load or paid service was used.
+
+**Connection cost.** Three further eight-POST samples kept a single
+verified TLS connection open. For individual chain ID checks the mean
+times in ms, excluding deliberate pacing, were as follows. Connection
+setup is included in the ordinary client and recorded separately in
+the persistent experiment. Different runs may reach different backends.
+
+| Provider | Ordinary client | Same connection, four checks | Initial connection |
+| --- | ---: | ---: | ---: |
+| Pinax | 310.49 (9) | 108.65 | 223.40 |
+| PublicNode | 70.03 (4) | 34.41 | 34.38 |
+| NodeFlare | 74.33 (4) | 34.26 | 36.53 |
+
+**Capacity estimate.** Reuse the [full Ubuntu traffic counts](#v12-royalty-ledger-reads).
+At one serial stream per active client, even a zero-age start with no
+other work gives the following budgets. The last column instead holds
+the earlier lab costs and initial age fixed and spreads the remaining
+time across every POST. These are planning estimates, not measured quotas.
+
+| Workload | HTTP POSTs/s | RPC methods/s | Ideal mean per POST | Extra time per POST over lab |
+| --- | ---: | ---: | ---: | ---: |
+| One owner, 1,000 NFTs | 70.6 | 324.5 | 14.16 ms | 6.68 ms |
+| Four distinct clients, 250 NFTs each | 222.4 | 998 | 17.99 ms | 3.50 ms |
+
+Each grouped read has a matching chain check of equal size. Subtract
+the non-chain method count from the chain method count to get standalone
+checks. Add that difference to unbatched POSTs and halve to get individual
+chain POSTs. Both fixtures yield 2,199 per wallet. At the observed Pinax
+persistent mean those requests alone would take **238.93 s** per serial
+stream. This extrapolates four measurements. No full public journey ran.
+A provider must also absorb bursts, compute billing, confirmations and
+real contract execution. Four views on the same downstream IP have a
+[separate admission constraint](../docs/AUDIT_FINDINGS.md#v12-wallet-provider-capacity).
+
+**Next decision.** Reduce serial round trips in the isolated reader and
+check a regional archive trial against the full traffic envelope before
+selecting a plan. Reconcile all raw values, chain checks, history and
+final proofs. Keep the 120 s deadline. A faster header alone cannot
+qualify a wallet. Eight new offline methods and two affected compatibility
+paths passed. All 12 transient units were removed. The production client,
+wallet, contracts, services and limits are unchanged.
+
 ## V12 royalty ledger reads
 
 **13 December 2026 · P05, P17–19 · isolated pass, provider open.**

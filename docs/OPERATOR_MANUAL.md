@@ -80,60 +80,82 @@ public three-item batch cap](https://drpc.org/docs/howitworks/ratelimiting)
 is smaller than the required 16-item capability. Do not probe a service
 beyond its published or agreed limits.
 
-1. On a clean Ubuntu process use Python 3.11+ with RIPEMD-160, reviewed
-   [original provider screen files](../evidence/v12-proof-groups-20261213/INDEX.json)
-   and both pinned helper artifacts. No fixture ZIP, wallet data or
-   production database. Use **one** of the commands below from the
-   repository root. Write to a new file each time. For a provisioned
-   service the operator supplies a separate regular file owned by the
-   process user, mode 0600 or 0400. Use a single private HTTPS URL on
-   port 443, at most 4,096 bytes, no symlink, hard link, HTTP userinfo
-   or fragment. Keep this file outside Git and backups of test results.
-   Pass only the path. Review the host independently. The private check
-   disables environment proxies. It does not configure or adopt the service.
+1. Use a fresh isolated Ubuntu process, Python 3.11+ with RIPEMD-160
+   and the [reviewed source manifest](../evidence/v12-rpc-benchmark-20261213/MANIFEST.json).
+   Verify each SHA-256, including all three helper artifacts. The stock
+   screen uses 18 files, the connection experiment 19. No fixture, signer,
+   production data or wallet details are needed. From the repository root
+   choose **one** compatible endpoint. Use new output files for every run.
+
+   For a provisioned archive service, put its verified URL in a separate
+   process-owned regular file, mode 0600 or 0400. Use one HTTPS URL on
+   port 443, at most 4,096 bytes, no symlink, hard link, HTTP userinfo or
+   fragment. Keep it outside Git, logs and evidence. Pass only its path.
+   Private mode disables environment proxies. It makes no service changes.
 
    ~~~bash
    umask 077
    set -C
-   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py private --endpoint-file /private/robinhood.rpc > NEW-private.json
+   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py private --endpoint-file /private/robinhood.rpc --wallet > NEW-private.json
    ~~~
 
-   For a limited public check use `pinax` or `robinhood` with `--proofs`
-   and no credential file. Omit `--proofs` only for the earlier ungrouped
-   helper screen. No paid plan or account is created.
+   For a permitted limited public check use `pinax` or `robinhood`
+   with `--wallet` and no credential file. The older `--proofs` covers
+   only two helper types. Never combine these flags.
 
    ~~~bash
    umask 077
    set -C
-   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py pinax --proofs > NEW-pinax.json
+   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py pinax --wallet > NEW-pinax.json
    ~~~
 
-2. Require exit 0 and `controls_passed`. Both `full_wallet_qualified`
-   and `production_approved` must remain false. Inspect chain and genesis,
-   selected and final header, historical height, unknown-hash refusals,
-   16 code rows, grouped decimals and exact bytes from five summary and
-   six earnings helpers. Private mode also requires archived code and
-   decimals at the old pin. The probe allows at most 32 paced POSTs,
-   5 s transport attempts without retries, 25 s per stage and 120 s total
-   including anchor age. The 135 s process timeout is a final cleanup bound.
-   The 12-block control depth is separate from production finality policy.
-   A precompile response alone cannot establish historical contract state.
+2. For `wallet_ledger` require exit 0, `controls_passed` true and
+   all 16 checks passing. Both `full_wallet_qualified` and
+   `production_approved` must remain false. Inspect chain 4663, genesis,
+   tip, confirmed anchor, two unknown-hash refusals, current and archived
+   16-address code groups, block heights and token decimals, and the
+   historical pool event at block 65,181,311. Require all three royalty
+   modes, five summary and six earnings calls, unchanged anchor and
+   non-regressing final head. The sampled historical state at 135,824,072
+   and the single log cannot establish complete archive coverage.
+
+   The ceiling is 32 POSTs spaced at least 1.5 s apart, 5 s transport
+   attempts without retries, 25 s per stage, 120 s total and 120 s maximum
+   anchor age. The 135 s process timeout bounds cleanup. The 12-block
+   control depth does not establish production finality.
+
+   **Optional latency comparison only.** For `publicnode`, `nodeflare`,
+   `drpc`, `swiftnodes`, `blockmachine`, `blockreq` or `tatum` the
+   screen allows only eight chain ID and header requests. Omit both flags.
+   The separate single-connection sample accepts only `pinax`,
+   `publicnode` or `nodeflare`. It stops on connection loss. Run only a
+   permitted comparison and keep its receipt separate.
+
+   ~~~bash
+   umask 077
+   set -C
+   timeout 135s python3 -I -B rehearsal/v12-provider/screen.py publicnode > NEW-headers.json
+   timeout 135s python3 -I -B rehearsal/v12-provider/connection_sample.py publicnode > NEW-session.json
+   ~~~
+
+   These two modes can set only `sample_passed`. Compare individual
+   chain ID times with the separate handshake. Neither mode approves
+   archive reads or changes the application transport.
 3. On timeout, missing output, HTTP refusal, unsupported group, wrong
    response or stale block, stop and retain the evidence. Resolve access,
    provider capability or clock drift before a new run with a fresh file.
    Do not rotate around a quota, retry at latest or treat a failed read as zero.
    Stop only the temporary process. No service restart or rollback is needed.
-4. Before a complete workload, check [the measured request budgets](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads).
-   The screen covers summary and earnings only. When `wallet_royalty_batch`
-   is enabled, separately qualify the pinned royalty helper against the
-   actual reviewed ledger at a retained canonical block. Compare all
-   modes with direct getters. Confirm the provider accepts the 24M gas
-   field, up to 4,088 bytes of initcode and 6,368 bytes of returned data.
-   Subtract initial confirmed age and local processing from 120 seconds.
-   Include batch pricing, 24M per helper, maximum group size, archive
-   logs, burst and response caps, reorgs and actual failover. A provider
-   charging per method still sees every chain check. Stop if the pairing
-   cannot fit. Never run the full workload on a public endpoint.
+4. Check [the measured traffic and projections](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+   before a full run. The current reader needs at least 324.5 methods/s
+   for one maximum wallet or 998 methods/s across four 250-NFT wallets,
+   even at zero initial age. Include bursts, compute billing, aggregate
+   batch limits, archive logs, 24M per helper, royalty initcode up to
+   4,088 bytes and 6,368-byte results. Subtract initial confirmed age and
+   processing from 120 s. Check the per-request deadline too. Require
+   actual historical V12 contract execution and compare all royalty modes
+   to the direct getters. Stop if the service cannot fit the workload.
+   Never send full wallet traffic to a public endpoint.
 5. On a separately authorized matching V12 deployment, follow steps 3–5
    of the [Ubuntu procedure](#qualify-v12-wallet-reads-on-ubuntu) with
    the real reader and fresh pins. Require the exact 86,400-second history,

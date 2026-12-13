@@ -1,0 +1,1552 @@
+{
+  "rd1-blockmachine": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "chain_expected": 4663,
+      "checks": {
+        "genesis": "unclassified"
+      },
+      "controls_passed": false,
+      "elapsed_s": 1.575438,
+      "failure": "RpcError",
+      "full_wallet_qualified": false,
+      "posts": [
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 98.484,
+          "offset_ms": 6.691,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 187,
+          "method": "eth_getBlockByNumber",
+          "ms": 68.318,
+          "offset_ms": 1506.907,
+          "rows": 1,
+          "sent_bytes": 87,
+          "stage": "genesis"
+        }
+      ],
+      "production_approved": false,
+      "profile": "headers_only",
+      "provider": "blockmachine",
+      "sample_passed": false,
+      "started_unix": 1797129625,
+      "stopped_at": "genesis"
+    },
+    "removed": true,
+    "sha256": "81f7768ae663692f749d39481bbdc36aae88a29167164deb01f6f227a809b82c",
+    "unit": "poplread-816830d7c6"
+  },
+  "rd1-blockreq": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "chain_expected": 4663,
+      "checks": {
+        "genesis": "unclassified"
+      },
+      "controls_passed": false,
+      "elapsed_s": 1.674225,
+      "failure": "RpcError",
+      "full_wallet_qualified": false,
+      "posts": [
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 161.677,
+          "offset_ms": 6.878,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 173,
+          "method": "eth_getBlockByNumber",
+          "ms": 167.106,
+          "offset_ms": 1507.004,
+          "rows": 1,
+          "sent_bytes": 87,
+          "stage": "genesis"
+        }
+      ],
+      "production_approved": false,
+      "profile": "headers_only",
+      "provider": "blockreq",
+      "sample_passed": false,
+      "started_unix": 1797129640,
+      "stopped_at": "genesis"
+    },
+    "removed": true,
+    "sha256": "81f7768ae663692f749d39481bbdc36aae88a29167164deb01f6f227a809b82c",
+    "unit": "poplread-b06705de86"
+  },
+  "rd1-drpc": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "anchor": [
+        136774723,
+        "0x2072fee3451c33274f8d76508b211be5c27af2520ca518652c85f8c4f72667d4",
+        1797129645
+      ],
+      "chain_expected": 4663,
+      "checks": {
+        "anchor": "pass",
+        "final_tip": "pass",
+        "genesis": "pass",
+        "latest": "pass"
+      },
+      "controls_passed": false,
+      "elapsed_s": 10.598638,
+      "final_age_s": 8.302248,
+      "final_tip": [
+        136774785,
+        "0x05f316942260572b8a93fe35653fb8cb53218e086d012731b19153b4edfa8720",
+        1797129653
+      ],
+      "full_wallet_qualified": false,
+      "initial_tip": [
+        136774734,
+        "0x0cb7a96a1d12db9d87cd6e58404808ce72e6485cf7c68fbf3442de0f2db84870",
+        1797129647
+      ],
+      "posts": [
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 74.609,
+          "offset_ms": 6.786,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 1589,
+          "method": "eth_getBlockByNumber",
+          "ms": 90.315,
+          "offset_ms": 1507.001,
+          "rows": 1,
+          "sent_bytes": 87,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 76.789,
+          "offset_ms": 3007.223,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 1821,
+          "method": "eth_getBlockByNumber",
+          "ms": 89.947,
+          "offset_ms": 4507.453,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 74.532,
+          "offset_ms": 6007.676,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 1821,
+          "method": "eth_getBlockByNumber",
+          "ms": 86.275,
+          "offset_ms": 7507.898,
+          "rows": 1,
+          "sent_bytes": 93,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 73.146,
+          "offset_ms": 9008.104,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "final_tip"
+        },
+        {
+          "batch": false,
+          "bytes": 1959,
+          "method": "eth_getBlockByNumber",
+          "ms": 90.075,
+          "offset_ms": 10508.324,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "final_tip"
+        }
+      ],
+      "production_approved": false,
+      "profile": "headers_only",
+      "provider": "drpc",
+      "sample_passed": true,
+      "started_unix": 1797129642
+    },
+    "removed": true,
+    "sha256": "81f7768ae663692f749d39481bbdc36aae88a29167164deb01f6f227a809b82c",
+    "unit": "poplread-43f35201d6"
+  },
+  "rd1-nodeflare": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "anchor": [
+        136774485,
+        "0x13b4858171f4a2456939c77dc2e04be19b7fa9b31e200d33bdee95562e9abe40",
+        1797129617
+      ],
+      "chain_expected": 4663,
+      "checks": {
+        "anchor": "pass",
+        "final_tip": "pass",
+        "genesis": "pass",
+        "latest": "pass"
+      },
+      "controls_passed": false,
+      "elapsed_s": 10.583907,
+      "final_age_s": 8.18205,
+      "final_tip": [
+        136774546,
+        "0xe286179e487dc94dbb724033ac655cbf236228f9edfaa1d1e6b4762b0a4d687a",
+        1797129624
+      ],
+      "full_wallet_qualified": false,
+      "initial_tip": [
+        136774496,
+        "0xef27c82d597247a45f5650d8ebccfbce7a7657996ea8957ea8997bb0a2be86c3",
+        1797129618
+      ],
+      "posts": [
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 75.231,
+          "offset_ms": 6.707,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 1589,
+          "method": "eth_getBlockByNumber",
+          "ms": 71.941,
+          "offset_ms": 1506.911,
+          "rows": 1,
+          "sent_bytes": 87,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 73.59,
+          "offset_ms": 3007.117,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 1821,
+          "method": "eth_getBlockByNumber",
+          "ms": 70.211,
+          "offset_ms": 4507.318,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 74.683,
+          "offset_ms": 6007.426,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 1890,
+          "method": "eth_getBlockByNumber",
+          "ms": 71.759,
+          "offset_ms": 7507.674,
+          "rows": 1,
+          "sent_bytes": 93,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 73.812,
+          "offset_ms": 9007.881,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "final_tip"
+        },
+        {
+          "batch": false,
+          "bytes": 1752,
+          "method": "eth_getBlockByNumber",
+          "ms": 75.709,
+          "offset_ms": 10508.056,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "final_tip"
+        }
+      ],
+      "production_approved": false,
+      "profile": "headers_only",
+      "provider": "nodeflare",
+      "sample_passed": true,
+      "started_unix": 1797129614
+    },
+    "removed": true,
+    "sha256": "81f7768ae663692f749d39481bbdc36aae88a29167164deb01f6f227a809b82c",
+    "unit": "poplread-7e95247ee9"
+  },
+  "rd1-pinax": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "anchor": [
+        136774219,
+        "0x3af74191889fbe93ef581982b7d6b300c72937a4629a9ea7446225b3b258692d",
+        1797129588
+      ],
+      "chain_expected": 4663,
+      "checks": {
+        "anchor": "pass",
+        "archived_event": "pass",
+        "earnings_group": "pass",
+        "final_tip": "pass",
+        "genesis": "pass",
+        "group16": "pass",
+        "height_decimals": "pass",
+        "latest": "pass",
+        "missing_call": "pass",
+        "missing_code": "pass",
+        "old_group16": "pass",
+        "old_header": "pass",
+        "old_height_decimals": "pass",
+        "recheck": "pass",
+        "royalty_group": "pass",
+        "summary_group": "pass"
+      },
+      "controls_passed": true,
+      "earnings_group_sha256": "8d96aa8df9424914eb42c5531d3e48d6dcfd77f4c34bd5e5959964c47bf64c1d",
+      "elapsed_s": 46.824471,
+      "event_block_hash": "0x42725bcf4698622bfc8ea065c2dd68a47ae112469b1946c12912ec670c6252a7",
+      "final_age_s": 43.686451,
+      "final_tip": [
+        136774604,
+        "0x478bcd7b8ca2e9f0f87249ef169be8e1a8edf95867e726195157e5907ebf7c8b",
+        1797129631
+      ],
+      "full_wallet_qualified": false,
+      "initial_tip": [
+        136774230,
+        "0xce9c4bad7d72a988c1042ad7543e4def68d14962096d7238853b650d5db33627",
+        1797129589
+      ],
+      "posts": [
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 328.632,
+          "offset_ms": 6.748,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 1589,
+          "method": "eth_getBlockByNumber",
+          "ms": 297.938,
+          "offset_ms": 1506.968,
+          "rows": 1,
+          "sent_bytes": 87,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 296.873,
+          "offset_ms": 3007.263,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 1890,
+          "method": "eth_getBlockByNumber",
+          "ms": 322.238,
+          "offset_ms": 4507.461,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 293.914,
+          "offset_ms": 6007.63,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 1960,
+          "method": "eth_getBlockByNumber",
+          "ms": 631.051,
+          "offset_ms": 7507.877,
+          "rows": 1,
+          "sent_bytes": 93,
+          "stage": "anchor"
+        },
+        {
+          "batch": true,
+          "bytes": 130,
+          "method": "eth_chainId",
+          "ms": 313.994,
+          "offset_ms": 9008.097,
+          "rows": 3,
+          "sent_bytes": 181,
+          "stage": "height_decimals"
+        },
+        {
+          "batch": true,
+          "bytes": 313,
+          "method": "eth_call",
+          "ms": 338.535,
+          "offset_ms": 10508.291,
+          "rows": 3,
+          "sent_bytes": 709,
+          "stage": "height_decimals"
+        },
+        {
+          "batch": true,
+          "bytes": 133,
+          "method": "eth_chainId",
+          "ms": 297.064,
+          "offset_ms": 12008.52,
+          "rows": 3,
+          "sent_bytes": 184,
+          "stage": "royalty_group"
+        },
+        {
+          "batch": true,
+          "bytes": 30009,
+          "method": "eth_call",
+          "ms": 558.818,
+          "offset_ms": 13508.774,
+          "rows": 3,
+          "sent_bytes": 21155,
+          "stage": "royalty_group"
+        },
+        {
+          "batch": true,
+          "bytes": 221,
+          "method": "eth_chainId",
+          "ms": 296.518,
+          "offset_ms": 15008.999,
+          "rows": 5,
+          "sent_bytes": 306,
+          "stage": "summary_group"
+        },
+        {
+          "batch": true,
+          "bytes": 30281,
+          "method": "eth_call",
+          "ms": 511.51,
+          "offset_ms": 16509.204,
+          "rows": 5,
+          "sent_bytes": 31011,
+          "stage": "summary_group"
+        },
+        {
+          "batch": true,
+          "bytes": 705,
+          "method": "eth_chainId",
+          "ms": 337.786,
+          "offset_ms": 18009.403,
+          "rows": 16,
+          "sent_bytes": 977,
+          "stage": "group16"
+        },
+        {
+          "batch": true,
+          "bytes": 174841,
+          "method": "eth_getCode",
+          "ms": 705.969,
+          "offset_ms": 19509.587,
+          "rows": 16,
+          "sent_bytes": 3393,
+          "stage": "group16"
+        },
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 295.668,
+          "offset_ms": 21009.867,
+          "rows": 1,
+          "sent_bytes": 67,
+          "stage": "missing_call"
+        },
+        {
+          "batch": false,
+          "bytes": 78,
+          "method": "eth_call",
+          "ms": 297.853,
+          "offset_ms": 22510.086,
+          "rows": 1,
+          "sent_bytes": 249,
+          "stage": "missing_call"
+        },
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 332.204,
+          "offset_ms": 24010.302,
+          "rows": 1,
+          "sent_bytes": 67,
+          "stage": "missing_code"
+        },
+        {
+          "batch": false,
+          "bytes": 78,
+          "method": "eth_getCode",
+          "ms": 296.745,
+          "offset_ms": 25510.512,
+          "rows": 1,
+          "sent_bytes": 222,
+          "stage": "missing_code"
+        },
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 318.734,
+          "offset_ms": 27010.726,
+          "rows": 1,
+          "sent_bytes": 67,
+          "stage": "old_header"
+        },
+        {
+          "batch": false,
+          "bytes": 1891,
+          "method": "eth_getBlockByNumber",
+          "ms": 295.355,
+          "offset_ms": 28510.866,
+          "rows": 1,
+          "sent_bytes": 94,
+          "stage": "old_header"
+        },
+        {
+          "batch": true,
+          "bytes": 133,
+          "method": "eth_chainId",
+          "ms": 300.297,
+          "offset_ms": 30011.083,
+          "rows": 3,
+          "sent_bytes": 184,
+          "stage": "old_height_decimals"
+        },
+        {
+          "batch": true,
+          "bytes": 313,
+          "method": "eth_call",
+          "ms": 338.507,
+          "offset_ms": 31511.297,
+          "rows": 3,
+          "sent_bytes": 709,
+          "stage": "old_height_decimals"
+        },
+        {
+          "batch": true,
+          "bytes": 265,
+          "method": "eth_chainId",
+          "ms": 295.989,
+          "offset_ms": 33011.481,
+          "rows": 6,
+          "sent_bytes": 367,
+          "stage": "earnings_group"
+        },
+        {
+          "batch": true,
+          "bytes": 47857,
+          "method": "eth_call",
+          "ms": 691.893,
+          "offset_ms": 34511.694,
+          "rows": 6,
+          "sent_bytes": 49913,
+          "stage": "earnings_group"
+        },
+        {
+          "batch": true,
+          "bytes": 706,
+          "method": "eth_chainId",
+          "ms": 297.105,
+          "offset_ms": 36011.905,
+          "rows": 16,
+          "sent_bytes": 978,
+          "stage": "old_group16"
+        },
+        {
+          "batch": true,
+          "bytes": 174857,
+          "method": "eth_getCode",
+          "ms": 642.362,
+          "offset_ms": 37512.106,
+          "rows": 16,
+          "sent_bytes": 3409,
+          "stage": "old_group16"
+        },
+        {
+          "batch": false,
+          "bytes": 44,
+          "method": "eth_chainId",
+          "ms": 311.531,
+          "offset_ms": 39012.263,
+          "rows": 1,
+          "sent_bytes": 68,
+          "stage": "archived_event"
+        },
+        {
+          "batch": false,
+          "bytes": 996,
+          "method": "eth_getLogs",
+          "ms": 337.358,
+          "offset_ms": 40512.429,
+          "rows": 1,
+          "sent_bytes": 327,
+          "stage": "archived_event"
+        },
+        {
+          "batch": false,
+          "bytes": 44,
+          "method": "eth_chainId",
+          "ms": 321.844,
+          "offset_ms": 42012.645,
+          "rows": 1,
+          "sent_bytes": 68,
+          "stage": "recheck"
+        },
+        {
+          "batch": false,
+          "bytes": 1962,
+          "method": "eth_getBlockByNumber",
+          "ms": 297.758,
+          "offset_ms": 43512.774,
+          "rows": 1,
+          "sent_bytes": 95,
+          "stage": "recheck"
+        },
+        {
+          "batch": false,
+          "bytes": 44,
+          "method": "eth_chainId",
+          "ms": 295.027,
+          "offset_ms": 45012.917,
+          "rows": 1,
+          "sent_bytes": 68,
+          "stage": "final_tip"
+        },
+        {
+          "batch": false,
+          "bytes": 2170,
+          "method": "eth_getBlockByNumber",
+          "ms": 311.223,
+          "offset_ms": 46513.053,
+          "rows": 1,
+          "sent_bytes": 92,
+          "stage": "final_tip"
+        }
+      ],
+      "production_approved": false,
+      "profile": "wallet_ledger",
+      "provider": "pinax",
+      "royalty_group_sha256": "19afd55f8bb6845f0f5f69d77e5ab61244207ed278cfff1891ed67e0e72ec84f",
+      "started_unix": 1797129584,
+      "summary_group_sha256": "e17ce25090b534418da92874ece5896064a7691b6e51a440c1a6106f6a5ffff3"
+    },
+    "removed": true,
+    "sha256": "81f7768ae663692f749d39481bbdc36aae88a29167164deb01f6f227a809b82c",
+    "unit": "poplread-2b7071bd0b"
+  },
+  "rd1-publicnode": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "anchor": [
+        136774390,
+        "0x57e972222c0ecef33712c783250749bb2a9ff1cbb3a5b882b51a1ab5e972724f",
+        1797129606
+      ],
+      "chain_expected": 4663,
+      "checks": {
+        "anchor": "pass",
+        "final_tip": "pass",
+        "genesis": "pass",
+        "latest": "pass"
+      },
+      "controls_passed": false,
+      "elapsed_s": 10.583914,
+      "final_age_s": 7.800572,
+      "final_tip": [
+        136774455,
+        "0xad72560260987dbe01429abfc39b69e357fd21e24f3649739bc390be61f746b0",
+        1797129613
+      ],
+      "full_wallet_qualified": false,
+      "initial_tip": [
+        136774401,
+        "0xced468ce8a7b9d71765c9b558eac6e977507df77f2c42d29a903e386d24dbc4b",
+        1797129607
+      ],
+      "posts": [
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 71.598,
+          "offset_ms": 7.226,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 1590,
+          "method": "eth_getBlockByNumber",
+          "ms": 74.545,
+          "offset_ms": 1507.375,
+          "rows": 1,
+          "sent_bytes": 87,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 70.284,
+          "offset_ms": 3007.509,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 1891,
+          "method": "eth_getBlockByNumber",
+          "ms": 70.368,
+          "offset_ms": 4507.732,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 69.407,
+          "offset_ms": 6007.869,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 1752,
+          "method": "eth_getBlockByNumber",
+          "ms": 73.77,
+          "offset_ms": 7508.1,
+          "rows": 1,
+          "sent_bytes": 93,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 68.831,
+          "offset_ms": 9008.299,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "final_tip"
+        },
+        {
+          "batch": false,
+          "bytes": 1752,
+          "method": "eth_getBlockByNumber",
+          "ms": 75.204,
+          "offset_ms": 10508.563,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "final_tip"
+        }
+      ],
+      "production_approved": false,
+      "profile": "headers_only",
+      "provider": "publicnode",
+      "sample_passed": true,
+      "started_unix": 1797129603
+    },
+    "removed": true,
+    "sha256": "81f7768ae663692f749d39481bbdc36aae88a29167164deb01f6f227a809b82c",
+    "unit": "poplread-5ac019b3c7"
+  },
+  "rd1-robinhood": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "anchor": [
+        136774639,
+        "0x820be8f0cbc4d36ca7c15c3b3779c8fe4c9389235fdbd32f5b6d67793619e2eb",
+        1797129635
+      ],
+      "chain_expected": 4663,
+      "checks": {
+        "anchor": "pass",
+        "genesis": "pass",
+        "group16": "pass",
+        "height_decimals": "pass",
+        "latest": "pass",
+        "missing_call": "pass",
+        "missing_code": "pass",
+        "old_header": "pass",
+        "royalty_group": "pass",
+        "summary_group": "pass"
+      },
+      "controls_passed": false,
+      "elapsed_s": 31.669421,
+      "failure": "group_refusal",
+      "final_age_s": 29.138807,
+      "full_wallet_qualified": false,
+      "initial_tip": [
+        136774650,
+        "0x034c12b9f28d8f1220ac94c8e71e29777afa73daa7129b12a4117dafca4c1cbe",
+        1797129636
+      ],
+      "posts": [
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 156.389,
+          "offset_ms": 6.819,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 1590,
+          "method": "eth_getBlockByNumber",
+          "ms": 145.107,
+          "offset_ms": 1506.987,
+          "rows": 1,
+          "sent_bytes": 87,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 149.631,
+          "offset_ms": 3007.181,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 1891,
+          "method": "eth_getBlockByNumber",
+          "ms": 158.223,
+          "offset_ms": 4507.349,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 159.159,
+          "offset_ms": 6007.496,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 1960,
+          "method": "eth_getBlockByNumber",
+          "ms": 155.533,
+          "offset_ms": 7507.642,
+          "rows": 1,
+          "sent_bytes": 93,
+          "stage": "anchor"
+        },
+        {
+          "batch": true,
+          "bytes": 131,
+          "method": "eth_chainId",
+          "ms": 151.802,
+          "offset_ms": 9007.859,
+          "rows": 3,
+          "sent_bytes": 181,
+          "stage": "height_decimals"
+        },
+        {
+          "batch": true,
+          "bytes": 314,
+          "method": "eth_call",
+          "ms": 153.404,
+          "offset_ms": 10508.083,
+          "rows": 3,
+          "sent_bytes": 709,
+          "stage": "height_decimals"
+        },
+        {
+          "batch": true,
+          "bytes": 134,
+          "method": "eth_chainId",
+          "ms": 148.203,
+          "offset_ms": 12008.291,
+          "rows": 3,
+          "sent_bytes": 184,
+          "stage": "royalty_group"
+        },
+        {
+          "batch": true,
+          "bytes": 30010,
+          "method": "eth_call",
+          "ms": 167.863,
+          "offset_ms": 13508.495,
+          "rows": 3,
+          "sent_bytes": 21155,
+          "stage": "royalty_group"
+        },
+        {
+          "batch": true,
+          "bytes": 222,
+          "method": "eth_chainId",
+          "ms": 156.676,
+          "offset_ms": 15008.715,
+          "rows": 5,
+          "sent_bytes": 306,
+          "stage": "summary_group"
+        },
+        {
+          "batch": true,
+          "bytes": 30282,
+          "method": "eth_call",
+          "ms": 171.93,
+          "offset_ms": 16508.911,
+          "rows": 5,
+          "sent_bytes": 31011,
+          "stage": "summary_group"
+        },
+        {
+          "batch": true,
+          "bytes": 706,
+          "method": "eth_chainId",
+          "ms": 161.228,
+          "offset_ms": 18009.062,
+          "rows": 16,
+          "sent_bytes": 977,
+          "stage": "group16"
+        },
+        {
+          "batch": true,
+          "bytes": 174842,
+          "method": "eth_getCode",
+          "ms": 300.122,
+          "offset_ms": 19509.278,
+          "rows": 16,
+          "sent_bytes": 3393,
+          "stage": "group16"
+        },
+        {
+          "batch": false,
+          "bytes": 44,
+          "method": "eth_chainId",
+          "ms": 153.164,
+          "offset_ms": 21009.431,
+          "rows": 1,
+          "sent_bytes": 67,
+          "stage": "missing_call"
+        },
+        {
+          "batch": false,
+          "bytes": 79,
+          "method": "eth_call",
+          "ms": 154.04,
+          "offset_ms": 22509.645,
+          "rows": 1,
+          "sent_bytes": 249,
+          "stage": "missing_call"
+        },
+        {
+          "batch": false,
+          "bytes": 44,
+          "method": "eth_chainId",
+          "ms": 158.441,
+          "offset_ms": 24009.861,
+          "rows": 1,
+          "sent_bytes": 67,
+          "stage": "missing_code"
+        },
+        {
+          "batch": false,
+          "bytes": 79,
+          "method": "eth_getCode",
+          "ms": 154.528,
+          "offset_ms": 25510.066,
+          "rows": 1,
+          "sent_bytes": 222,
+          "stage": "missing_code"
+        },
+        {
+          "batch": false,
+          "bytes": 44,
+          "method": "eth_chainId",
+          "ms": 151.335,
+          "offset_ms": 27010.274,
+          "rows": 1,
+          "sent_bytes": 67,
+          "stage": "old_header"
+        },
+        {
+          "batch": false,
+          "bytes": 1892,
+          "method": "eth_getBlockByNumber",
+          "ms": 152.816,
+          "offset_ms": 28510.465,
+          "rows": 1,
+          "sent_bytes": 94,
+          "stage": "old_header"
+        },
+        {
+          "batch": true,
+          "bytes": 134,
+          "method": "eth_chainId",
+          "ms": 149.484,
+          "offset_ms": 30010.662,
+          "rows": 3,
+          "sent_bytes": 184,
+          "stage": "old_height_decimals"
+        },
+        {
+          "batch": true,
+          "bytes": 485,
+          "method": "eth_call",
+          "ms": 158.382,
+          "offset_ms": 31510.882,
+          "rows": 3,
+          "sent_bytes": 709,
+          "stage": "old_height_decimals"
+        }
+      ],
+      "production_approved": false,
+      "profile": "wallet_ledger",
+      "provider": "robinhood",
+      "royalty_group_sha256": "19afd55f8bb6845f0f5f69d77e5ab61244207ed278cfff1891ed67e0e72ec84f",
+      "started_unix": 1797129632,
+      "stopped_at": "old_height_decimals",
+      "summary_group_sha256": "e17ce25090b534418da92874ece5896064a7691b6e51a440c1a6106f6a5ffff3"
+    },
+    "removed": true,
+    "sha256": "81f7768ae663692f749d39481bbdc36aae88a29167164deb01f6f227a809b82c",
+    "unit": "poplread-d9107cede5"
+  },
+  "rd1-swiftnodes": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "anchor": [
+        136774612,
+        "0x11c4b805dfbab5daaa0a26cd499ed92a84ce95e988f386b33e8dbe261608a624",
+        1797129632
+      ],
+      "chain_expected": 4663,
+      "checks": {
+        "anchor": "pass",
+        "final_tip": "pass",
+        "genesis": "pass",
+        "latest": "pass"
+      },
+      "controls_passed": false,
+      "elapsed_s": 11.105343,
+      "final_age_s": 7.452089,
+      "final_tip": [
+        136774675,
+        "0xe7a35aefc11dc41742ca06ec943d7abedce83a5111615c8a8728acf9de38affc",
+        1797129639
+      ],
+      "full_wallet_qualified": false,
+      "initial_tip": [
+        136774623,
+        "0xb51dffa1d4f9785ae9f43a39d0b1c1286580d79b026a8504176eea75d904d9c6",
+        1797129633
+      ],
+      "posts": [
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 321.599,
+          "offset_ms": 6.715,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 1589,
+          "method": "eth_getBlockByNumber",
+          "ms": 164.887,
+          "offset_ms": 1506.912,
+          "rows": 1,
+          "sent_bytes": 87,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 51.808,
+          "offset_ms": 3007.112,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 1959,
+          "method": "eth_getBlockByNumber",
+          "ms": 1027.807,
+          "offset_ms": 4507.328,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 192.465,
+          "offset_ms": 6007.533,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 1890,
+          "method": "eth_getBlockByNumber",
+          "ms": 199.315,
+          "offset_ms": 7507.75,
+          "rows": 1,
+          "sent_bytes": 93,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 95.54,
+          "offset_ms": 9007.941,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "final_tip"
+        },
+        {
+          "batch": false,
+          "bytes": 1752,
+          "method": "eth_getBlockByNumber",
+          "ms": 597.074,
+          "offset_ms": 10508.095,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "final_tip"
+        }
+      ],
+      "production_approved": false,
+      "profile": "headers_only",
+      "provider": "swiftnodes",
+      "sample_passed": true,
+      "started_unix": 1797129628
+    },
+    "removed": true,
+    "sha256": "81f7768ae663692f749d39481bbdc36aae88a29167164deb01f6f227a809b82c",
+    "unit": "poplread-836a15e409"
+  },
+  "rd1-tatum": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "chain_expected": 4663,
+      "checks": {
+        "genesis": "pass",
+        "latest": "pass"
+      },
+      "controls_passed": false,
+      "elapsed_s": 7.54881,
+      "failure": "http_refusal",
+      "full_wallet_qualified": false,
+      "posts": [
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 63.347,
+          "offset_ms": 6.671,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 1589,
+          "method": "eth_getBlockByNumber",
+          "ms": 60.284,
+          "offset_ms": 1506.876,
+          "rows": 1,
+          "sent_bytes": 87,
+          "stage": "genesis"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 51.062,
+          "offset_ms": 3007.077,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 1821,
+          "method": "eth_getBlockByNumber",
+          "ms": 52.433,
+          "offset_ms": 4507.274,
+          "rows": 1,
+          "sent_bytes": 90,
+          "stage": "latest"
+        },
+        {
+          "batch": false,
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 46.164,
+          "offset_ms": 6007.486,
+          "rows": 1,
+          "sent_bytes": 66,
+          "stage": "anchor"
+        },
+        {
+          "batch": false,
+          "http_error": 429,
+          "method": "eth_getBlockByNumber",
+          "ms": 41.013,
+          "offset_ms": 7507.698,
+          "rows": 1,
+          "sent_bytes": 93,
+          "stage": "anchor"
+        }
+      ],
+      "production_approved": false,
+      "profile": "headers_only",
+      "provider": "tatum",
+      "sample_passed": false,
+      "started_unix": 1797129654,
+      "stopped_at": "anchor"
+    },
+    "removed": true,
+    "sha256": "81f7768ae663692f749d39481bbdc36aae88a29167164deb01f6f227a809b82c",
+    "unit": "poplread-ef031be7c0"
+  },
+  "rd2-nodeflare": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "anchor": [
+        136775798,
+        "0xa7c2d6dcb57763687b5a29a22cc08ef184caca021364a30a2dcef75c5ddf6e9d",
+        1797129767
+      ],
+      "controls_passed": false,
+      "elapsed_s": 10.579421,
+      "full_wallet_qualified": false,
+      "handshake_ms": 36.532,
+      "posts": [
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 35.838,
+          "offset_ms": 36.634,
+          "stage": "genesis"
+        },
+        {
+          "bytes": 1589,
+          "method": "eth_getBlockByNumber",
+          "ms": 50.473,
+          "offset_ms": 1537.851,
+          "stage": "genesis"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 34.718,
+          "offset_ms": 3039.058,
+          "stage": "latest"
+        },
+        {
+          "bytes": 1752,
+          "method": "eth_getBlockByNumber",
+          "ms": 36.632,
+          "offset_ms": 4540.226,
+          "stage": "latest"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 33.348,
+          "offset_ms": 6041.388,
+          "stage": "anchor"
+        },
+        {
+          "bytes": 1932,
+          "method": "eth_getBlockByNumber",
+          "ms": 32.784,
+          "offset_ms": 7542.551,
+          "stage": "anchor"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 33.123,
+          "offset_ms": 9043.943,
+          "stage": "recheck"
+        },
+        {
+          "bytes": 1751,
+          "method": "eth_getBlockByNumber",
+          "ms": 33.895,
+          "offset_ms": 10545.169,
+          "stage": "recheck"
+        }
+      ],
+      "production_approved": false,
+      "profile": "single_tls_headers",
+      "provider": "nodeflare",
+      "sample_passed": true,
+      "started_unix": 1797129764
+    },
+    "removed": true,
+    "sha256": "8d926a7e57ceb22f792216ee50d69349dd6bbf9e4d7a14f815cf3fd83e44eca9",
+    "unit": "poplread-be327fafc3"
+  },
+  "rd2-pinax": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "anchor": [
+        136775610,
+        "0xac37773ea43afe6e3cf0b3d126cf1d413b72519e66d8c555ebc9ce82e55b99c2",
+        1797129744
+      ],
+      "controls_passed": false,
+      "elapsed_s": 10.837398,
+      "full_wallet_qualified": false,
+      "handshake_ms": 223.401,
+      "posts": [
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 109.619,
+          "offset_ms": 223.588,
+          "stage": "genesis"
+        },
+        {
+          "bytes": 1589,
+          "method": "eth_getBlockByNumber",
+          "ms": 118.907,
+          "offset_ms": 1724.855,
+          "stage": "genesis"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 103.896,
+          "offset_ms": 3226.058,
+          "stage": "latest"
+        },
+        {
+          "bytes": 1821,
+          "method": "eth_getBlockByNumber",
+          "ms": 116.001,
+          "offset_ms": 4727.268,
+          "stage": "latest"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 105.689,
+          "offset_ms": 6228.531,
+          "stage": "anchor"
+        },
+        {
+          "bytes": 1751,
+          "method": "eth_getBlockByNumber",
+          "ms": 116.022,
+          "offset_ms": 7729.735,
+          "stage": "anchor"
+        },
+        {
+          "bytes": 42,
+          "method": "eth_chainId",
+          "ms": 115.408,
+          "offset_ms": 9230.963,
+          "stage": "recheck"
+        },
+        {
+          "bytes": 1751,
+          "method": "eth_getBlockByNumber",
+          "ms": 104.92,
+          "offset_ms": 10732.17,
+          "stage": "recheck"
+        }
+      ],
+      "production_approved": false,
+      "profile": "single_tls_headers",
+      "provider": "pinax",
+      "sample_passed": true,
+      "started_unix": 1797129741
+    },
+    "removed": true,
+    "sha256": "8d926a7e57ceb22f792216ee50d69349dd6bbf9e4d7a14f815cf3fd83e44eca9",
+    "unit": "poplread-82a5f6fbf0"
+  },
+  "rd2-publicnode": {
+    "host": "Ubuntu",
+    "python": "3.12.3",
+    "receipt": {
+      "anchor": [
+        136775707,
+        "0xf5a44bc3759ebb14538170cd0258e29c69f785702e35bd01a4e9ea0e2d608a4f",
+        1797129756
+      ],
+      "controls_passed": false,
+      "elapsed_s": 10.580398,
+      "full_wallet_qualified": false,
+      "handshake_ms": 34.384,
+      "posts": [
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 35.105,
+          "offset_ms": 34.504,
+          "stage": "genesis"
+        },
+        {
+          "bytes": 1590,
+          "method": "eth_getBlockByNumber",
+          "ms": 36.146,
+          "offset_ms": 1535.736,
+          "stage": "genesis"
+        },
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 36.588,
+          "offset_ms": 3036.948,
+          "stage": "latest"
+        },
+        {
+          "bytes": 1823,
+          "method": "eth_getBlockByNumber",
+          "ms": 43.643,
+          "offset_ms": 4538.188,
+          "stage": "latest"
+        },
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 33.265,
+          "offset_ms": 6039.464,
+          "stage": "anchor"
+        },
+        {
+          "bytes": 1960,
+          "method": "eth_getBlockByNumber",
+          "ms": 48.231,
+          "offset_ms": 7540.678,
+          "stage": "anchor"
+        },
+        {
+          "bytes": 43,
+          "method": "eth_chainId",
+          "ms": 32.684,
+          "offset_ms": 9041.904,
+          "stage": "recheck"
+        },
+        {
+          "bytes": 1960,
+          "method": "eth_getBlockByNumber",
+          "ms": 36.942,
+          "offset_ms": 10543.128,
+          "stage": "recheck"
+        }
+      ],
+      "production_approved": false,
+      "profile": "single_tls_headers",
+      "provider": "publicnode",
+      "sample_passed": true,
+      "started_unix": 1797129752
+    },
+    "removed": true,
+    "sha256": "8d926a7e57ceb22f792216ee50d69349dd6bbf9e4d7a14f815cf3fd83e44eca9",
+    "unit": "poplread-55a0b57a72"
+  }
+}

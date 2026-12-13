@@ -48,28 +48,24 @@ changes the following scopes without closing their external dependencies.
 ## V12 wallet provider capacity
 
 **CWR07, Q02, Q06–07 · P05, P17–19 · open.** The
-[public RPC checks](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc)
-confirm bounded grouped reads and selected canonical history on Pinax.
-The measured round trips rule out adopting that pairing on this evidence.
-Robinhood's primary endpoint refused both clients. Neither observation
-proves a production archive, tracing, full-wallet latency or usable failover.
+[Ubuntu benchmark](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+confirms all three helper programs, historical contract samples and a
+selected event on Pinax. Robinhood passed the current groups but refused
+the archived state group. Seven other public endpoints had header checks
+only. No fallback or production service has qualified. Preserve the
+[earlier provider failures](../reports/CURRENT_REVIEW.md#v12-robinhood-wallet-rpc),
+[grouping results](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
+and [ledger savings](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads).
 
-**Follow-up.** [V12 proof grouping](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
-cuts HTTP POSTs by 65.8% for one maximum wallet and 59.1% for four
-wallets. Logical method counts remain unchanged. The shared public
-Pinax screen passed both new helper groups but its median 300 ms still
-exceeds the ideal 12.584/15.512 ms transport budgets. No regional private
-endpoint has been measured. Check actual provider accounting, response
-sizes, 24M per-call execution, aggregate batch limits, historical contract
-state and log continuity. A shared archive plan is acceptable if qualified.
-
-**Current evidence.** The [royalty reader](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
-cuts actual RPC methods by 30.6% and 36.4% from those grouped runs. All
-ledger getters remain mandatory. A provider may bill by computation
-or reserve the full gas field for each call. Check the new 4,088-byte
-maximum initcode, 6,368-byte result and 24M field with actual historical
-state. The earlier Pinax test did not exercise this helper. The 120 s
-target still needs a measured provider and consumer.
+**Remaining exposure.** Reusing one TLS connection reduced sampled
+latency. At Pinax's observed mean, individual chain checks alone project
+to 239 s per wallet. The 120 s budget includes the anchor's starting age.
+Review serial dependencies before purchasing capacity. Preserve every
+chain, ownership and canonical proof. Verify a nearby archive plan's
+billing per method or compute unit, 16-row groups, 24M per helper,
+4,088-byte royalty initcode, 6,368-byte result, historical state and log
+continuity. Prove actual workload, sustained capacity, provider failure
+and browser behavior separately.
 
 **Two independent constraints.** Upstream, reject any plan based only on
 GETs or batch count. Include every method, chain probe, byte limit, burst

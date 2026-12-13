@@ -19,6 +19,17 @@ from zzz_ops.work_budget import BudgetedRPC, checkpoint, expire_at, request_scop
 
 PROVIDERS = {'pinax': 'https://robinhood.rpc.pinax.network',
              'robinhood': 'https://rpc.mainnet.chain.robinhood.com'}
+# Public plans with insufficient rates, batching or archive access. Only
+# sample four headers, never send a costly helper, log or historical state read.
+HEADER_ONLY = {
+    'publicnode': 'https://robinhood-rpc.publicnode.com',
+    'blockmachine': 'https://rpc-robinhood.blockmachine.io',
+    'nodeflare': 'https://rpc.nodeflare.app/robinhood/public',
+    'drpc': 'https://robinhood.drpc.org',
+    'blockreq': 'https://robinhood-mainnet-rpc.blockreq.com/v1/rpc/public',
+    'swiftnodes': 'https://rpc.swiftnodes.io/rpc/robinhood',
+    'tatum': 'https://robinhood-mainnet.gateway.tatum.io',
+}
 CHAIN = 4663
 GENESIS = '0xaad15f3d702aaea00caf3e9bb56395efe9127bc3b31b24921abf1eee3409305c'
 # Preserved v12-operations-20261213/DEPENDENCIES.json. One deep-state control only.
@@ -58,7 +69,8 @@ def header(value):
         require(type(raw) is str and re.fullmatch('0x(?:0|[1-9a-f][0-9a-f]{0,15})', raw), 'quantity')
         return int(raw, 16)
 
-    require(type(value) is dict and re.fullmatch('0x[0-9a-f]{64}', value['hash']), 'header')
+    require(type(value) is dict and re.fullmatch('0x[0-9a-f]{64}', value['hash'])
+            and int(value['hash'], 16) != 0, 'header')
     return quantity('number'), value['hash'], quantity('timestamp')
 
 
@@ -188,18 +200,78 @@ def grouped_control(client, block, kind):
     return digest.hexdigest()
 
 
-def screen(name, *, endpoint_file=None, proofs=False):
+def check_height_decimals(client, block):
+    """Keep live/old data distinct, corroborate each height within that same group."""
+    at = selector(block)
+    rows = [('eth_call', [{'to': target, 'data': calldata(sig)}, at]) for target, sig in
+            ((MODULES[0], 'arbBlockNumber()'), (ZZZ, 'decimals()'), (WRAPPED, 'decimals()'))]
+    require(wallet_rpc_batch._send(client, rows) ==
+            tuple(f'0x{x:064x}' for x in (block[0], 18, 18)), 'height_or_decimals')
+
+
+def check_royalties(client, block):
+    """Three fixed initcodes over SHA-256. No account data or state overrides."""
+    from frontend_api import royalty_batch as reader
+    target = MODULES[2]
+    assets = (reader.ZERO, *(f'0x{i:040x}' for i in range(64, 0, -1)))
+    args = [reader._arguments(target, mode, 65, assets if mode else ()) for mode in range(3)]
+    calls = [('eth_call', [dict(value='0x0', gas=hex(24_000_000),
+                                 data='0x'+(reader._creation()+a).hex(), **{'from': reader.ZERO}),
+                            selector(block)]) for a in args]
+    rows = wallet_rpc_batch._send(client, calls, lengths=(2208, 6368, 6368))
+    digest = hashlib.sha256()
+    for mode, raw in enumerate(rows):
+        signatures = (('assets(uint256)',) if mode == 0 else
+                      ('allocationCursor(address)', 'eligibleCount(address)' if mode == 1
+                       else 'effectiveEligibleCount(address)', 'eligibleWeight(address)'))
+        selectors = tuple(keccak256(sig.encode())[:4] for sig in signatures)
+        expected = tuple('0x'+hashlib.sha256(prefix+v.to_bytes(32, 'big')).hexdigest()
+                         for v in (range(65) if not mode else (int(a,16) for a in assets))
+                         for prefix in selectors)
+        require(reader._parse(raw, args[mode], CHAIN, len(expected)) == expected, 'royalty_precompile')
+        digest.update(bytes.fromhex(raw[2:]))
+    return digest.hexdigest()
+
+
+def check_log(rpc):
+    """One indexed historic event from the existing reviewed pool control."""
+    core = '0x8366a39cc670b4001a1121b8f6a443a643e40951'
+    pool = '0x501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b'
+    tx = '0x0752dc07e3eb6007b548ec58acdc273bdd6670762ce8f2789a40e64d1c46cd04'
+    height = hex(65181311)
+    topic = '0x'+keccak256(b'Initialize(bytes32,address,address,uint24,int24,address,uint160,int24)').hex()
+    rows = rpc.call('eth_getLogs', [dict(address=core, fromBlock=height, toBlock=height, topics=[topic, pool])])
+    require(type(rows) is list and len(rows) == 1 and type(rows[0]) is dict, 'log_count')
+    row = rows[0]
+    require(row.get('blockNumber') == height and row.get('transactionHash') == tx and
+            row.get('address') == core and row.get('removed') is False and
+            row.get('topics') == [topic, pool, '0x'+'0'*64, '0x'+'0'*24+ZZZ[2:]] and
+            re.fullmatch('0x[0-9a-f]{320}', row.get('data', '')) and
+            row['data'][2:194] == ''.join(f'{v:064x}' for v in (10020,200,0)) and
+            re.fullmatch('0x[0-9a-f]{64}', row.get('blockHash', '')) and
+            int(row['blockHash'], 16) != 0, 'log_identity')
+    return row['blockHash']
+
+
+def screen(name, *, endpoint_file=None, proofs=False, wallet=False):
     private = name == 'private'
+    sample = name in HEADER_ONLY
+    require(not (wallet and proofs or sample and (wallet or proofs)), 'invalid_profile')
     require(private == (endpoint_file is not None), 'private_endpoint_required')
-    endpoint = private_endpoint(endpoint_file) if private else PROVIDERS[name]
+    endpoint = private_endpoint(endpoint_file) if private else (HEADER_ONLY if sample else PROVIDERS)[name]
     client = Rpc([endpoint], CHAIN, timeout=5, retries=1)
-    if private:
+    if private or sample or wallet:
         from zzz_ops.rpc import _RejectRedirects
         client._opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _RejectRedirects())
+        client._opener.addheaders = [('User-Agent', 'PoPL-Wallet-Reviewer/1.0')]
     rpc = BudgetedRPC(client)
     posts, checks = [], {}
     result = dict(provider=name, chain_expected=CHAIN, started_unix=int(time.time()), posts=posts,
                   checks=checks, controls_passed=False, full_wallet_qualified=False, production_approved=False)
+    if sample:
+        result.update(profile='headers_only', sample_passed=False)
+    elif wallet:
+        result['profile'] = 'wallet_ledger'
     start = time.monotonic()
     read_http = client._read_http
     last = None
@@ -209,11 +281,16 @@ def screen(name, *, endpoint_file=None, proofs=False):
 
     def observed(url, body):
         nonlocal last
-        require(url == endpoint and len(posts) < 32, 'post_limit')
+        require(url == endpoint and len(posts) < (8 if sample else 32), 'post_limit')
         decoded = json.loads(body)
         rows = decoded if isinstance(decoded, list) else [decoded]
         method = rows[0]['method']
-        require(method in ('eth_chainId', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode')
+        allowed = ('eth_chainId', 'eth_getBlockByNumber')
+        if not sample:
+            allowed += ('eth_call', 'eth_getCode')
+        if wallet and stage == 'archived_event':
+            allowed += ('eth_getLogs',)
+        require(method in allowed and (not sample or type(decoded) is dict)
                 and 1 <= len(rows) <= 16 and all(r['method'] == method for r in rows), 'method')
         if last is not None:
             wait = last + MIN_INTERVAL - time.monotonic()
@@ -222,6 +299,8 @@ def screen(name, *, endpoint_file=None, proofs=False):
         checkpoint()
         last = time.monotonic()
         post = dict(stage=stage, method=method, rows=len(rows), offset_ms=round((last-start)*1000, 3))
+        if wallet or sample:
+            post.update(sent_bytes=len(body), batch=isinstance(decoded,list))
         posts.append(post)
         try:
             raw = read_http(url, body)
@@ -279,31 +358,42 @@ def screen(name, *, endpoint_file=None, proofs=False):
         anchor = step('anchor', lambda: numbered(hex(tip[0] - 11)))
         require(0 <= time.time()-tip[2] and anchor[2] <= tip[2], 'clock')
         result.update(anchor=anchor, initial_tip=tip)
-        step('height', lambda: check_height(rpc, anchor))
-        if proofs or private:
-            result['summary_group_sha256'] = step('summary_group', lambda: grouped_control(client, anchor, 'summary'))
-        else:
-            step('summary', lambda: check_summary(rpc, anchor))
-        step('group16', lambda: check_group(client, anchor))
-        step('decimals', lambda: check_decimals(client, anchor))
-        step('missing_call', lambda: check_missing(rpc, 'eth_call'), diagnostic=True)
-        step('missing_code', lambda: check_missing(rpc, 'eth_getCode'), diagnostic=True)
-        require(anchor[2]-PAST[2] >= 86400, 'history_depth')
-        step('old_header', lambda: numbered(hex(PAST[0]), PAST))
-        step('old_height', lambda: check_height(rpc, PAST), diagnostic=True)
-        if proofs or private:
-            result['earnings_group_sha256'] = step('earnings_group', lambda: grouped_control(client, PAST, 'earnings'))
-        if private:
-            # Precompiles establish the requested execution context, not retained state.
-            step('old_group16', lambda: check_group(client, PAST))
-        if private or not proofs:
-            step('old_decimals', lambda: check_decimals(client, PAST))
-        step('recheck', lambda: numbered(hex(anchor[0]), anchor))
+        if not sample:
+            if wallet:
+                step('height_decimals', lambda: check_height_decimals(client, anchor))
+                result['royalty_group_sha256'] = step('royalty_group', lambda: check_royalties(client, anchor))
+            else:
+                step('height', lambda: check_height(rpc, anchor))
+            if proofs or private or wallet:
+                result['summary_group_sha256'] = step('summary_group', lambda: grouped_control(client, anchor, 'summary'))
+            else:
+                step('summary', lambda: check_summary(rpc, anchor))
+            step('group16', lambda: check_group(client, anchor))
+            if not wallet:
+                step('decimals', lambda: check_decimals(client, anchor))
+            step('missing_call', lambda: check_missing(rpc, 'eth_call'), diagnostic=not wallet)
+            step('missing_code', lambda: check_missing(rpc, 'eth_getCode'), diagnostic=not wallet)
+            require(anchor[2]-PAST[2] >= 86400, 'history_depth')
+            step('old_header', lambda: numbered(hex(PAST[0]), PAST))
+            if wallet:
+                step('old_height_decimals', lambda: check_height_decimals(client, PAST))
+            else:
+                step('old_height', lambda: check_height(rpc, PAST), diagnostic=True)
+            if proofs or private or wallet:
+                result['earnings_group_sha256'] = step('earnings_group', lambda: grouped_control(client, PAST, 'earnings'))
+            if private or wallet:
+                step('old_group16', lambda: check_group(client, PAST))
+            if wallet:
+                result['event_block_hash'] = step('archived_event', lambda: check_log(rpc))
+            elif private or not proofs:
+                step('old_decimals', lambda: check_decimals(client, PAST))
+            step('recheck', lambda: numbered(hex(anchor[0]), anchor))
         final = step('final_tip', lambda: numbered('latest'))
         result['final_tip'] = final
-        require(final[0] >= tip[0] and tip[2] <= final[2] <= time.time(), 'tip_regression')
+        require(final[0] >= tip[0] and tip[2] <= final[2] <= time.time() and
+                (final[0] != tip[0] or final == tip), 'tip_regression')
         require(all(v == 'pass' for v in checks.values()), 'partial_controls')
-        result['controls_passed'] = True
+        result['sample_passed' if sample else 'controls_passed'] = True
     except Exception as exc:
         result['stopped_at'] = stage
         result['failure'] = str(exc) if isinstance(exc, Refused) else type(exc).__name__
@@ -312,18 +402,21 @@ def screen(name, *, endpoint_file=None, proofs=False):
         result['final_age_s'] = round(time.time()-anchor[2], 6)
         if not (0 <= result['final_age_s'] < MAX_SECONDS and result['elapsed_s'] < MAX_SECONDS):
             result.update(controls_passed=False, failure='expired')
+            if sample:
+                result['sample_passed'] = False
     return result
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('provider', choices=(*PROVIDERS, 'private'))
+    parser.add_argument('provider', choices=(*PROVIDERS, *HEADER_ONLY, 'private'))
     parser.add_argument('--endpoint-file', type=Path, help='Private Linux HTTPS endpoint file, no URL on command line')
     parser.add_argument('--proofs', action='store_true', help='Exercise the new grouped helpers')
+    parser.add_argument('--wallet', action='store_true', help='V12 ledger, summary, earnings and archive controls')
     args = parser.parse_args()
     try:
-        receipt = screen(args.provider, endpoint_file=args.endpoint_file, proofs=args.proofs)
+        receipt = screen(args.provider, endpoint_file=args.endpoint_file, proofs=args.proofs, wallet=args.wallet)
     except Exception:
         raise SystemExit('Provider setup refused. Check endpoint file permissions and format.') from None
     print(json.dumps(receipt, sort_keys=True))
-    raise SystemExit(0 if receipt['controls_passed'] else 1)
+    raise SystemExit(0 if receipt['controls_passed'] or receipt.get('sample_passed') else 1)

@@ -84,6 +84,12 @@ EVM checks cover the full synthetic registry and the compiled V12
 royalty getters with simulated opening states. Provider capacity, live V12,
 browser adoption and sustained load remain open.
 
+The [read-only provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
+checks all three helper programs, archived code, height, decimals and an
+event. Header and connection diagnostics remain separate. The
+[Ubuntu measurements](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+leave the 120-second full wallet unqualified on real providers.
+
 ## V12 operating tools
 
 The [call sheet](V12_CALLS.md) covers 1,001 ABI entries. The offline review
