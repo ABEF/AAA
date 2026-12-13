@@ -1,8 +1,8 @@
 # AAA / ZZZ PoPL project instructions
 
-Read [README](README.md), the [current review](reports/CURRENT_REVIEW.md),
-[findings](docs/AUDIT_FINDINGS.md), [sole Todo](TODO.md), [roadmap](docs/ROADMAP.md)
-and the relevant [operator procedure](docs/OPERATOR_MANUAL.md) before changing behavior.
+Read [README](README.md), the [single project Todo](TODO.md) including
+its findings, package requirements and evidence, and the relevant
+[operator procedure](docs/OPERATOR_MANUAL.md) before changing behavior.
 This is an undeployed production candidate; production is **NOT APPROVED**.
 
 ## Workspace, authorization and preservation
@@ -38,7 +38,7 @@ This is an undeployed production candidate; production is **NOT APPROVED**.
 
 Actual normal F6 review found a legitimate304131-gas LP component above the old250k helper allowance. The user explicitly approved500k LP reads and three NFTs/helper, retaining24M total,50k plain/1M royalty and all API/financial/transaction limits. Adopt matching Python/Solidity/artifact and a NEW reviewed source-bound checkpoint; never relabel the old artifact. Frozen protocol F6 sources stay unchanged. The current R11 reader source inventory is198Python/2241definitions/283lambdas,61/39/4 and1021ABI rows. Plan counts are207 top-level classes/105 subfamily partitions, obligations rather than executed tests.
 
-Use [the current qualification](reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through) and [machine evidence](evidence/wallet-f6-20261127/INDEX.json). The affected1000-NFT/66-descriptor model fits individual requests, but17pages take121.438s without physicalHTTP; this does not qualify120s complete-wallet/provider performance. The old1000-NFT substitute-access fixture lacks genuine normal history. Raw states/DB/configuration/runtime binaries remain outside Git. Keep all original failures, source-specific scopes and current readiness limits. No existing site, service, Anvil8902, journal, signer or paused heartbeat adoption.
+Use [the current qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through) and [machine evidence](evidence/wallet-f6-20261127/INDEX.json). The affected1000-NFT/66-descriptor model fits individual requests, but17pages take121.438s without physicalHTTP; this does not qualify120s complete-wallet/provider performance. The old1000-NFT substitute-access fixture lacks genuine normal history. Raw states/DB/configuration/runtime binaries remain outside Git. Keep all original failures, source-specific scopes and current readiness limits. No existing site, service, Anvil8902, journal, signer or paused heartbeat adoption.
 
 Previous-source checkpoint construction passes3098logical/6194POST/
 5.400401s; independent32NFT/65currency/reserve-unit review passes. Runtime
@@ -109,7 +109,7 @@ quarantines the slot before reuse. Preserve original Windows fixture failures,
 early-cancellation uncertainty and exact focused receipt scopes. Single-request
 proof does not qualify four concurrent worst-case requests or sustained memory.
 Actual maximum Ubuntu IPC/RSS, full120s/provider/lineage/adoption acceptance lives
-in the [current review](reports/CURRENT_REVIEW.md). Existing services/sites,
+in the [project Todo](TODO.md#verification-and-history). Existing services/sites,
 Anvil8902, journals, public-null/Anvil-only signing and paused heartbeat stay.
 
 ## 2 December complete-wallet summary candidate
@@ -148,7 +148,7 @@ wrapper/unit exits0; charged peaks captured through descendant cleanup; owned
 node/groups stopped. All86400/history,120s,25s/30s,request/cache/gas/queue limits
 remain. C861 pre-node marker refusal and C862 comparator/final-memory NONPASS
 are preserved. This is not four complete35GET wallet journeys, distinct-owner/
-residual/lineage/provider/TLS/sustained acceptance or rollout. See current review
+residual/lineage/provider/TLS/sustained acceptance or rollout. See the archive
 and evidence/wallet-concurrency-20261202/INDEX.json. Keep R10 published6c06cdb
 and its original full-view proof intact; existing environments/journals/signers
 and the paused heartbeat stay unchanged.
@@ -164,7 +164,7 @@ now selects `evidence/bitmap-static-20261203/static-review.json`; only its path
 changes, never matcher policy. Three NEW default/CLI and two affected current-
 default methods pass. Old F6 review,
 normal/gas evidence and all source/environment/journal pins stay historical.
-No Solidity/ABI/entitlement/safeguard/gas change or live adoption. Current review
+No Solidity/ABI/entitlement/safeguard/gas change or live adoption. The project Todo
 records compiler delta and scope limits; this is not independent audit or full CI.
 
 ## Current implementation and required rights
@@ -179,7 +179,7 @@ records compiler delta and scope limits; this is not independent audit or full C
   original meanings. Never relabel an old proof, deployment or history.
   Custom OpenSea checkout, live observers and operating acceptance remain
   separate. [Operator procedure](docs/OPERATOR_MANUAL.md#fixed-artwork-at-mint).
-  [Current V12 evidence](reports/CURRENT_REVIEW.md#v12-launch-and-recovery)
+  [Current V12 evidence](TODO.md#evidence-by-release)
   covers isolated construction, workload inventory, scoped unsigned sale
   checks and three-NFT commit/abort. Both paths keep the sale closed after
   the final sale end plus one hour and synchronization of the royalty opening.
@@ -196,7 +196,7 @@ records compiler delta and scope limits; this is not independent audit or full C
   pass. Use the explicit unsigned V11 constructor profile for the new build.
   Frozen V10 sources, profiles, checkpoints and evidence retain their identities.
   Project-wide workload/static admission and production operating profiles need
-  separate qualification. [Candidate scope](reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+  separate qualification. [Candidate scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
   Keep the V10 baseline. The public Robinhood V11 follow-through prices only
   posting for 49 distinct captured three-NFT inputs at one anchor. Four of
   those inputs have a positive historical posting control. Complete gas, fees
@@ -215,7 +215,7 @@ records compiler delta and scope limits; this is not independent audit or full C
   dependencies and artifacts. A sealed V10 source requires matching V10 peers.
   The recovered 1,000-NFT V11 calldata proves an offline planning screen only.
   Keep independent launch gates moving and revisit full V11 work on a concrete
-  release-selection or operating requirement. [Baseline and provider scope](reports/CURRENT_REVIEW.md#v10-launch-baseline-and-v11-maximum-screen).
+  release-selection or operating requirement. [Baseline and provider scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v10-launch-baseline-and-v11-maximum-screen).
 
 - E18 `canonical-e18-20261212` covers both bitmap/payload7 V10 peers with
   three NFTs, 3,062 rows, both actual physical positions parked, eight funded
@@ -234,7 +234,7 @@ records compiler delta and scope limits; this is not independent audit or full C
   served environments retain their original bytes. Use NEW matching source,
   runtime/catalogue/checkpoint/configuration review for any later adoption.
   No raw array-to-bitmap storage reinterpretation is allowed. Current actual
-  gas/qualification scope lives in the sole review, not the build-size pass.
+  gas/qualification scope lives in the consolidated Todo, not the build-size pass.
   The current inventory is
   `evidence/bitmap-static-20261203/FUNCTION_INVENTORY_STATIC.json`:
   199 production Python / 2251 named definitions / 284 lambdas; 61/39/4 and
@@ -243,13 +243,13 @@ records compiler delta and scope limits; this is not independent audit or full C
   The separate real-control Q03 composition uses genuine normal Access/Registry
   and their actual children, not the former permission/registry fixtures. Its
   source-exact39-CREATE proof, four cold profiles and full-population rights
-  scopes belong to [the current review](reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through)
+  scopes belong to [the archived review](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through)
   and `evidence/q03-fullgraph-20261203`. Fixture-only constructor read/hash probes
   are not keeper/API changes or adoption. Keep original refusals, raw private
   captures and source snapshots; never call a partial prefix a maximum gas pass.
 
   Five additional real39 Q03 fault/aged profiles pass unchanged32M/full20%; see
-  [current scope](reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting)
+  [current scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting)
   and `evidence/q03-faults-20261211/INDEX.json`. Keep the older healthy27,622,400
   worst above the new26,850,183 subset. Three recovered1000-NFT proofs,15 selected
   royalty payouts/two transfers and64 natural223-bit spills are finite evidence,
@@ -262,7 +262,7 @@ records compiler delta and scope limits; this is not independent audit or full C
   NFTs. Keep the 6,494,308 padded gas scope tied to that selection and the 12M
   ceiling with full 20% padding. Separate fault and transfer controls paid only
   the reviewed healthy and current-owner claims. Provider fees, heavier
-  selections and operating adoption remain separate. [Review](reports/CURRENT_REVIEW.md#q03-mixed-claim-planning-and-settlement).
+  selections and operating adoption remain separate. [Review](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-mixed-claim-planning-and-settlement).
 
 - The frozen normal-F6 Solidity baseline is `activation-final-six-20261118`:
   factory payload6/allocation2, accounting7/LP-allocation1, custody5, portfolio2,
@@ -345,16 +345,17 @@ records compiler delta and scope limits; this is not independent audit or full C
   with their original release. Source migration is not ordinary policy `rebind`.
 - Same-host recovery against a retained chain is not physical host/OS/chain recovery,
   cross-host signer fencing, durability, provider/channel or sustained-operation proof.
-  Remaining limits and accepted trust live in [findings](docs/AUDIT_FINDINGS.md).
+  Remaining limits and accepted trust live in [findings](TODO.md#open-findings).
 - Before Python publication check exact staged blobs with
   `python scripts/check-python-publication.py --index`, then the committed revision.
   Untracked imports cannot establish published closure.
 
 ## Documentation and findings maintenance
 
-- Keep **one current human-readable report**, `reports/CURRENT_REVIEW.md`, and
-  **one current findings register**, `docs/AUDIT_FINDINGS.md`. Do not add parallel
-  dated review/findings documents or copy report timelines into every guide.
+- Keep **one active project record**, [TODO.md](TODO.md). Edit its tasks,
+  acceptance packages, evidence and finding dispositions in place.
+  The former separate ledger and status documents are archived at
+  `ed636580b72875d9f69d8d3cf1ec5d71b553fc2e`. Do not recreate them.
 - Historical narratives retired by this consolidation are recoverable at
   `fdd599c7698d0e1c0709a4a8b50130e5557ba508`. Use exact Git links and preserve source
   scope. Retain indispensable machine evidence/pins unchanged; historical directory
@@ -362,9 +363,10 @@ records compiler delta and scope limits; this is not independent audit or full C
 - Old findings are assessed against current code: keep stable IDs, unresolved
   subclaims, accepted policies and verification gaps. Reconciliation is not closure.
   Do not resurrect retired architecture or silently redesign economic rights.
-- `docs/project-todo.json` generates the sole Todo. Keep IDs/statuses and acceptance
-  requirements; update the ledger, generate, then `--check`. Follow
-  [Todo maintenance](docs/TODO_WORKFLOW.md). Source publication and rollout differ.
+- Keep stable IDs, statuses and acceptance requirements. Run
+  `python scripts/sync-project-todo.py` to refresh counts and repeat with
+  `--check`. Follow [Todo maintenance](docs/TODO_WORKFLOW.md).
+  Preserve the distinct approval record and technical operating procedures.
 - Keep the single [operator manual](docs/OPERATOR_MANUAL.md) complete: calls, caller,
   inputs/units/examples, fresh snapshot/hash acquisition, moving-market validity,
   stop/restart, failures, reverse steps and irreversible/bypass boundaries.

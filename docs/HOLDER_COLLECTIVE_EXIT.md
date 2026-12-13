@@ -220,7 +220,7 @@ rather than erase liabilities. There is no automatic resend, swap fallback,
 operator custody address, recovery-to-pool ingress or bridge.
 
 Use [accounting7](POSITION_V7.md), [function reference](CONTRACT_FUNCTIONS.md),
-[feature evidence](IMPLEMENTATION_STATUS.md) and [sole Todo](../TODO.md).
+[project Todo](../TODO.md#tasks-by-area).
 Existing Anvil/NFTs/LP/journals, popldemo and the accounting3 poplint artifact stay
 unchanged. Website payout controls, actual inventory/service acceptance,
 target-chain rehearsals and independent review remain release tasks. No public

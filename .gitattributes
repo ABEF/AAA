@@ -230,23 +230,19 @@ PROJECT_CONTEXT.md -text whitespace=cr-at-eol
 README.md -text whitespace=cr-at-eol
 TODO.md -text whitespace=cr-at-eol
 config/production.example.json -text whitespace=cr-at-eol
-docs/AUDIT_FINDINGS.md -text whitespace=cr-at-eol
 docs/DEPLOYMENT_ADDRESSES.md -text whitespace=cr-at-eol
 docs/DEPLOYMENT_PREPARATION.md -text whitespace=cr-at-eol
 docs/DEPLOYMENT_SEQUENCE.md -text whitespace=cr-at-eol
 docs/EXACT_ROYALTY_ALLOCATION.md -text whitespace=cr-at-eol
 docs/FACTORY_CODE_STORAGE.md -text whitespace=cr-at-eol
-docs/IMPLEMENTATION_STATUS.md -text whitespace=cr-at-eol
 docs/OPERATOR_MANUAL.md -text whitespace=cr-at-eol
 docs/PRESEAL_CONFIGURATION.md -text whitespace=cr-at-eol
 docs/PRODUCTION_PREFLIGHT.md -text whitespace=cr-at-eol
 docs/RELEASE_CHECKLIST.md -text whitespace=cr-at-eol
 docs/SOURCE10_WEBSITE_PROFILE.md -text whitespace=cr-at-eol
 docs/WORK_HANDOFF.md -text whitespace=cr-at-eol
-docs/ROADMAP.md -text whitespace=cr-at-eol
 docs/function-reference.json -text whitespace=cr-at-eol
 docs/operator-call-examples.json -text whitespace=cr-at-eol
-docs/project-todo.json -text whitespace=cr-at-eol
 reports/README.md -text whitespace=cr-at-eol
 .gitattributes -text whitespace=cr-at-eol
 
@@ -507,7 +503,6 @@ docs/WORKLOAD_PLAN.json -text whitespace=cr-at-eol
 
 # Preserve consolidated documentation and source-bound verification bytes.
 docs/*.md -text whitespace=cr-at-eol
-reports/CURRENT_REVIEW.md -text whitespace=cr-at-eol
 evidence/documentation-consolidation-20261127/** -text whitespace=cr-at-eol
 zzz_ops/review_bundle.py -text whitespace=cr-at-eol
 tests_python/test_review_bundle_current_report.py -text whitespace=cr-at-eol

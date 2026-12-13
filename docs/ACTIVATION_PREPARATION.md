@@ -455,8 +455,8 @@ Geth documents the [built-in call tracer and logs](https://geth.ethereum.org/doc
 and [hash-selected debug calls](https://geth.ethereum.org/docs/interacting-with-geth/rpc/ns-debug).
 Local compatibility evidence is in the [scoped verification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-preparation/VERIFICATION.md);
 it does not qualify a hosted production RPC or an actual ETH/ZZZ route. Current
-feature evidence and remaining gates are maintained in the [feature reference](IMPLEMENTATION_STATUS.md)
-and [sole Todo](../TODO.md). The older confirmation/schema6 additions have
+evidence and remaining gates are maintained in the [entry task](../TODO.md#task-activation-quotes).
+The older confirmation/schema6 additions have
 [historical scoped verification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/practical-improvements-20261028/VERIFICATION.md).
 Use [Entry3 evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/direct-entry-v3-20261103/VERIFICATION.md) for the
 direct-Entry behavior; that record predates the current accounting7 integration.

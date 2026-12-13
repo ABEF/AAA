@@ -1,8 +1,9 @@
 # PoPL operator manual
 
-Current cross-project status, source-scoped evidence and open qualification are in
-[CURRENT_REVIEW](../reports/CURRENT_REVIEW.md). This manual owns exact inputs,
-procedures, guards and recovery; its examples authorize no live action.
+Use the [project Todo](../TODO.md) for open findings, evidence and priorities.
+Start with the [release order](../TODO.md#release-order) before irreversible
+work. This manual covers exact inputs, guards and recovery. No example
+authorizes a live action.
 
 **Selected fresh release: fixed-artwork V12.** Use the [mint3 procedure](#fixed-artwork-at-mint)
 and [V12 function changes](../profiles/fixed-artwork/FUNCTIONS.md) with the
@@ -66,7 +67,7 @@ a separate directory, recheck all matching sources and configuration digests,
 and repeat the raw comparisons before separately approving service adoption.
 Never reinterpret an old checkpoint, use latest as a substitute, resend a
 pending action or restart a signer to repair an API failure. Existing environments
-and the desktop heartbeat stay unchanged. [Evidence and remaining limits](../reports/CURRENT_REVIEW.md#v12-backend-integration).
+and the desktop heartbeat stay unchanged. [Evidence and remaining limits](../TODO.md#evidence-by-release).
 
 ## Screen a Robinhood wallet provider
 
@@ -108,8 +109,8 @@ Each row sizes one run. Both on the same day need at least 122,301
 attempted methods including the recorded interruption. Check rolling
 limits, spikes, billing units, startup, retries and all other traffic
 separately. `equal_post_budget_us` assumes all requests take equal time and
-all eligible pairs overlap perfectly. The [grouped wallet trials](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
-use smaller HTTP request counts than the [prior regional model](../reports/CURRENT_REVIEW.md#v12-regional-archive-checks).
+all eligible pairs overlap perfectly. The [grouped wallet trials](../TODO.md#wallet-qualification)
+use smaller HTTP request counts than the [prior regional model](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v12-regional-archive-checks).
 Leave margin below 120 s. Real network and processing times vary by method.
 
 1. Use a fresh isolated Ubuntu process, Python 3.11+ with RIPEMD-160
@@ -198,7 +199,7 @@ Leave margin below 120 s. Real network and processing times vary by method.
    provider capability or clock drift before a new run with a fresh file.
    Do not rotate around a quota, retry at latest or treat a failed read as zero.
    Stop only the temporary process. No service restart or rollback is needed.
-4. Compare the [current workload](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
+4. Compare the [current workload](../TODO.md#wallet-qualification)
    with the offline results. Budget at least 264 methods/s and 43 POSTs/s for
    one maximum wallet, or 756 methods/s and 119 POSTs/s for four distinct
    250-NFT wallets, rounded up from a zero-age start. Allow for bursts,
@@ -928,13 +929,13 @@ A saved Anvil snapshot needs genuine creation-before/at state,
 not merely old headers; do not invent historical replies, edit its old capture
 clock or relabel a latest-only dump as archive-capable. The isolated reconstruction
 is verification evidence, not a general production snapshot-repair procedure.
-See the [current qualification and limits](../reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through).
+See the [current qualification and limits](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through).
 
 The earlier33-request/117.628-second timeout retains its failed source scope.
 The subsequent32-NFT/66-descriptor wallet plus eight-card case completed83.708s
 with final checks. These finite local results do not qualify actual maximum
 wallets/lineage, providers or service adoption. Keep the120-second limit; current
-moving-head results and remaining scope belong to the single current review.
+moving-head results and remaining scope belong to the archived qualification evidence.
 
 The same explicit `wallet_read_batch:1` now also scopes NFT-detail and earnings
 reads to the existing request-local canonical cache. This removes repeated raw
@@ -959,7 +960,7 @@ The affected32-NFT/66-descriptor Ubuntu wallet plus eight cards completes in
 pass is not full1000-NFT/lineage/provider/moving-chain acceptance. Separate latest
 NFT/earnings reads are the historical CWR09 gap; the new advertised fixed-block
 capability below binds both to the same captured anchor without loosening checks.
-All failed capture/source stages remain in the current review.
+The [archive](../TODO.md#historical-sources) preserves the failed capture stages.
 
 ### Optional reviewed exact-runtime catalogue
 
@@ -1099,7 +1100,7 @@ Default, legacy, lineage and unseeded summary paths retain their raw history.
 Before adoption, build and independently review NEW source-matched runtime and
 checkpoint artifacts. Do not edit an old checkpoint's source pins, raise the8MiB
 cache/25s request/120s complete-view limits, or use a failed partial probe as a
-complete wallet result. Follow the [current qualification](../reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07)
+complete wallet result. Follow the [current qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07)
 for the actual scope and remaining provider/operating work. This source candidate
 does not restart services, alter existing journals, enable public signing or
 replace a live site.
@@ -1108,7 +1109,7 @@ replace a live site.
 
 R9 names a new **reader source generation**, not the old website Source9 or
 canonicalV9. It leaves the frozen F6 contracts and Source10 consumer unchanged.
-The candidate is default-off and remains under qualification; the current review
+The candidate is default-off. The archive
 owns its actual performance and operating acceptance.
 
 | Operator step | Inputs or example | Boundary |
@@ -1159,7 +1160,7 @@ match; this does not make the old semantic checkpoint compatible.
 | Measure concurrency | Measure parent plus all children in the service's actual memory control group, retaining configured resource limits. Summed or occasional process RSS is a different observation; it is not proof of the group peak |
 
 The finite R11 Ubuntu mixed four-worker and HTTP/disconnect/stock-timeout
-rehearsals now pass under the existing limits. Use the [current review](../reports/CURRENT_REVIEW.md#four-worker-wallet-isolation-and-cleanup-r11) for exact workloads, charged group peaks and remaining scopes; this is not four complete wallet journeys or adoption approval.
+rehearsals now pass under the existing limits. Use the [archived review](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#four-worker-wallet-isolation-and-cleanup-r11) for exact workloads, charged group peaks and remaining scopes; this is not four complete wallet journeys or adoption approval.
 
 These are read-service procedures, separate from keeper transaction-journal
 recovery. There is no signing, transaction resend, journal repair or new authority.
@@ -1168,12 +1169,12 @@ recovery. There is no signing, transaction resend, journal repair or new authori
 
 This separate read-only candidate reduces repeated ownership requests; it does
 not alter NFT rights, financial books, signing or the120-second view lifetime.
-Use the [current review](../reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07)
+Use the [archived review](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07)
 for the exact measured scope and remaining qualification. Do not select it in an
 existing release/configuration without a NEW reviewed checkpoint.
 
 The isolated normal-F6 maximum journey now passes; its exact measurements and
-fixture limits live in the current review. Before any separately authorised
+fixture limits live in the archived review. Before any separately authorised
 adoption, pin the matching129-file R10 source, compiled helper, reviewed runtime
 catalogue and NEW checkpoint together with the Source10 consumer and selected
 ingress. Old source9/source10/canonical versions and old checkpoints are not
@@ -1269,7 +1270,7 @@ publication. Saved code proofs alone do not replace a required archive RPC.
 
 Existing sites, services, Anvil8902, signer/null public configurations,
 journals and the user-paused heartbeat are preserved. There is no public
-transaction, new sealing or installed-service rollout. See the current report's
+transaction, new sealing or installed-service rollout. See the archived review's
 owned-lab cleanup and host-preservation evidence.
 
 The bounded selector cache changes only CPU work: calldata arguments and live
@@ -1488,10 +1489,10 @@ Actual markets and custom OpenSea configuration remain unqualified. Original-req
 VRF applies only to mint2. Do not relax guards, admit a candidate or seal based
 only on a deployment listing or forward quote. All existing call/role procedures remain.
 
-For launch preparation, follow the [ordered qualification plan](ROADMAP.md).
-It separates predeployment work, actual unsealed readback, sealing and public
-opening; each still needs its own evidence/authorization. Current call procedures
-and the single human operator/governance model remain unchanged.
+For launch preparation, use the [acceptance packages](../TODO.md#acceptance-packages).
+Record progress in the same Todo and exact approvals in the
+[release record](RELEASE_CHECKLIST.md). Each deployment, seal and public
+opening requires a separate decision.
 
 **If startup encounters an unreadable, malformed or dangling state/configuration
 file:** stop and inspect the original file, permissions and reviewed backups.
@@ -1619,11 +1620,11 @@ historical. NEW bitmap/payload7 fixes that exact cold case:25,588,224 estimate,
 30,705,869 full20% padded, margin1,294,131. Both paddedcall and financialtrace
 pass. This is one controlled source-specific case, not every currency/order or
 provider approval. Use NEW matching pins; do not skip currencies, adopt old
-packages or discard headroom. [Current Q03 scope](../reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
+packages or discard headroom. [Current Q03 scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-activation-bitmap-follow-through).
 
 The separate real-Access/Registry four-case extension reaches worst27,622,400
 fully padded/32M; it does not replace those original fixture results or qualify
-every currency/order/failure combination. [Exact scope](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
+every currency/order/failure combination. [Exact scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 Worst tested padded executable maintenance is18,911,824; three deliberate
 rejections are protection checks, not executable gas passes.
 
@@ -1702,7 +1703,7 @@ not authorize public transactions, deployment, sealing or a service restart.
 **Keep this manual current.** Changes to operator-facing functions, permissions,
 defaults, parameters, lifecycles, services or failures must update the affected
 procedure in the same change, or explain why there is no operator impact. Keep
-[features/evidence](IMPLEMENTATION_STATUS.md) and the [task ledger](TODO_WORKFLOW.md)
+[features/evidence](../TODO.md#tasks-by-area) and the [Todo procedure](TODO_WORKFLOW.md)
 aligned. This is a review obligation, not automatic synchronization.
 
 ## One operator and governance wallet
@@ -1792,13 +1793,13 @@ Fresh7 LP rewards use separate whole-unit individual and collective books. Every
 
 ## Find the right procedure
 
-Use [current profile identities](POSITION_V7.md) and [consolidated findings](AUDIT_FINDINGS.md)
+Use [current profile identities](POSITION_V7.md) and [consolidated findings](../TODO.md#open-findings)
 when an older report conflicts with a procedure. Source publication does not
 upgrade old services/sites or make an offline reviewHash a simulated transaction.
 
 Production minting is intended for OpenSea; the website Mint page is a demo.
 Qualify the exact mint product, chain, contract integration and collection URL
-before sealing, following [mint integration qualification](MINT_INTEGRATION_QUALIFICATION.md).
+before sealing, following [mint integration qualification](OPENSEA_MINT.md#v12-checkout-decision).
 The [V12 mint pause](#fixed-artwork-at-mint) applies to external mint callers.
 Only historical mint2 has a separate reveal process.
 
@@ -2034,13 +2035,13 @@ and separate service adoption, never reuse of an old R11 package.
 
 Keep each fresh estimate, full20% padding, successful padded simulation and fee
 review. This optimisation is not universal gas qualification; sparse outage
-cohorts can cross bitmap-word boundaries differently. The single current review
-records actual measured cases and remaining workload/provider gates.
+cohorts can cross bitmap-word boundaries differently. Check the
+[gas evidence](../TODO.md#evidence-by-release) and [pending workloads](../TODO.md#p06).
 
 #### Real Access/Registry contribution admission
 
 Keep the simplified-control gas fixture separate from the
-[real-contract composition](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
+[real-contract composition](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 
 Four cold ETH/ZZZ activation/growth cases now pass on the real39-instance graph,
 with1,000 minted NFTs,64 slow ERC20 royalty currencies plus ETH and two LP legs.
@@ -2074,7 +2075,7 @@ operator call, permission, default, signing capability or restart changes here.
 
 #### Royalty-currency outage and recovery
 
-The [source-specific fault and aged-state qualification](../reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting)
+The [source-specific fault and aged-state qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting)
 records actual recovery, selected payouts and the limits of that evidence.
 
 A deferred royalty currency is separate from the ETH/fixed-ZZZ principal pair.
@@ -2272,7 +2273,7 @@ a new review before preparation; it does not extend an existing review.
 
 ### Review a Robinhood tracing RPC and complete fees
 
-For V10, start with the [launch qualification](../reports/CURRENT_REVIEW.md#v10-launch-dependency-qualification).
+For V10, start with the [launch qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v10-launch-dependency-qualification).
 Review a dedicated QuickNode archive endpoint as a primary candidate and a
 separately provisioned Chainstack Global archive endpoint as a fallback candidate.
 Obtain each plan's documented call/estimate/trace gas, archive/proof horizon,
@@ -2311,7 +2312,7 @@ PoPL target fees remain unqualified; nothing is adopted or restarted.
 
 For a future private endpoint, keep its full URL/credentials in a local JSON
 file outside Git. The existing read-only probe expects `chain_id:4663` and
-`rpc_urls:[REVIEWED_URL]`. The [reviewed public identity pins](RPC_PREPARATION_QUALIFICATION.md#observed-tracing-candidate-and-scope)
+`rpc_urls:[REVIEWED_URL]`. The [reviewed public identity pins](ROBINHOOD_GAS.md#observed-tracing-candidate-and-scope)
 include independently derived genesis and the exact WETH probe runtime. Read
 their derivation/limitations and recheck the intended network/runtime. The CLI
 below shows argument shape only. The earlier passing network profile used an
@@ -2708,9 +2709,9 @@ exit does not gain a conversion/buyback dependency.
 | OpenSea primary mint and artwork | [V12 checkout](#resume-unsigned-opensea-checkout-qualification). Default paid gross is 0.05 ETH per NFT with the platform fee deducted and gas separate. Preserve free TEAM, paid ALLOWLIST and PUBLIC. Confirm custom publication, actual checkout, fee and content delivery. VRF applies only to mint2. |
 | USD providers, proxy controls and update services | [Price security](PRICE_SECURITY.md), [service decisions](PRODUCTION_SERVICES.md) and optional [Pyth reader](PYTH_PRICE_SOURCE.md). Review upstream independence, update costs, funding and recovery; a matching ABI is not provider qualification. |
 | Website read/unsigned review | [Served current3/fresh Entry3/accounting7 boundary](CURRENT_WEBSITE_PROFILE.md). Fresh profile7 readers are separate from the served accounting3 browser reader; source support is not a rollout. Neither accepts a historical accounting2 reader by relabeling. The [local source9/schema4 consumer](SOURCE9_WEBSITE_PROFILE.md) supports fresh reads/unsigned reviews; local actual Entry3 activation/growth evidence uses explicitly seeded depth; real market/provider/service/site acceptance remains open; public DEPLOYMENT is null and signing Anvil-only. |
-| RPC and exact frozen audit inputs | [Bounded RPC qualification](RPC_PREPARATION_QUALIFICATION.md) and [frozen review bundle](FROZEN_REVIEW_BUNDLE.md). A timeout is not proof of rejecting missing blocks; package export is not audit approval. |
+| RPC and exact frozen audit inputs | [Bounded RPC qualification](ROBINHOOD_GAS.md#rpc-qualification-procedure) and [frozen review bundle](FROZEN_REVIEW_BUNDLE.md). A timeout is not proof of rejecting missing blocks; package export is not audit approval. |
 
-Source-scoped audit results belong to [reports](../reports/CURRENT_REVIEW.md#evidence-and-history), not to a
+Source-scoped audit results belong to [reports](../TODO.md#historical-sources), not to a
 second release history in this manual. The historical [October31 analysis](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/day-audit-20261031/VERIFICATION.md)
 has463 contextually dispositioned findings at the unchanged final source closure;
 its source scope does not verify later window/capacity code. Current source evidence is the [same-main consolidation review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/residual-main-consolidation-20261106/VERIFICATION.md); earlier royalty records retain their exact source scope. Older analyzer
@@ -5342,7 +5343,7 @@ stages. Follow the fee, payer and expiry checks in the sale procedure below.
 #### Check whether standard Studio fits
 
 First evaluate signed TEAM and ALLOWLIST followed by public FCFS. Use the
-[compatibility checks](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review).
+[compatibility checks](OPENSEA_MINT.md#standard-studio-compatibility-review).
 Record the chain, drop, build, stage type, UTC seconds, payer, minter,
 quantity, gross wei, fee basis points and recipient. Identify who enforces
 each term. Check each transition at the exact second and one second before
@@ -5358,7 +5359,7 @@ no transaction, restart or rollback.
 
 #### Review PUBLIC separately while presale support is pending
 
-First compare [standard Studio publication and checkout](MINT_INTEGRATION_QUALIFICATION.md#v12-checkout-decision).
+First compare [standard Studio publication and checkout](OPENSEA_MINT.md#v12-checkout-decision).
 Preserve the V12 proof manifest and both reserved stages. Never enable a signer or
 change contract ownership to obtain an example. An authenticated PUBLIC example
 can be reviewed independently of TEAM and ALLOWLIST.
@@ -5752,7 +5753,7 @@ and re-estimate from the matching predecessor state before approving that
 operation. [Maximum-fixture screen](ROBINHOOD_GAS.md#recovered-1000-nft-v11-calldata-and-fee-screen).
 Choose the live row count from fresh estimates and the reviewed gas envelope
 for the exact source and receiver. Aggregate cost and timeout planning remain
-necessary even when a single page fits. [V11 gas and proof scope](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+necessary even when a single page fits. [V11 gas and proof scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
 
 Before starting preparation for an actual V11 handoff, qualify the exact
 provider, complete fees and worst-call gas for both paths. Include preparation,
@@ -5764,7 +5765,7 @@ The historical V10 rehearsal used 778 shared coordinator transactions
 from freeze through completed import, plus nine for funding and commit or six
 for the tested two-leg funded abort. Before starting a live handoff, measure the
 exact row and backing counts against the target provider and budget for both the
-largest call and the whole sequence. [Measured rehearsal and limits](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+largest call and the whole sequence. [Measured rehearsal and limits](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
 
 For offline V11 constructor review, select the explicit build
 `canonical-compact-20261212` and use input profile `schema17/mint2/V11/execution1/LP3`.
@@ -6155,7 +6156,7 @@ For contract reverts, decode using the exact release ABI. `Unauthorized` means i
 
 ### Restart checklist for an actual incident
 
-Record the cause, affected block/time/object, containment and exact state; verify recovered authority and dependencies; reconcile every in-flight transaction and classified balance; resimulate fresh intended work; restore the narrowest controls in order; execute a monitored bounded operation; verify finalized receipts, user claims and off-host health. Only then reopen normal UI/keeper work. Do not treat a green process status as economic/accounting recovery. Update the incident evidence, task ledger and this procedure if the incident revealed a missing case.
+Record the cause, affected block/time/object, containment and exact state; verify recovered authority and dependencies; reconcile every in-flight transaction and classified balance; resimulate fresh intended work; restore the narrowest controls in order; execute a monitored bounded operation; verify finalized receipts, user claims and off-host health. Only then reopen normal UI/keeper work. Do not treat a green process status as economic/accounting recovery. Update the incident evidence, [Todo](../TODO.md) and this procedure if the incident revealed a missing case.
 
 ### Inspect current physical portfolio data
 
@@ -6217,7 +6218,7 @@ Compare the refreshed results with the receipt. If all selected claims paid, a
 fresh review of those entries should show zero unless new receipts accrued. If
 an NFT transferred, resolve its current owner and use that wallet for a fresh
 review of attached unpaid rights. When a currency recovers, review its original
-raw amount again before trying the claim. [Isolated qualification](../reports/CURRENT_REVIEW.md#q03-mixed-claim-planning-and-settlement).
+raw amount again before trying the claim. [Isolated qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-mixed-claim-planning-and-settlement).
 Every zero, blocked or unavailable entry stays explicit; opaque refusal does
 not prove a bad currency. No batch queue, autoresend or limit increase occurs.
 No service restart/config change is authorized by this source update.
@@ -6416,7 +6417,7 @@ creator inbox, bridge or custody recipient describes that old revision. It does
 not authorize a current call or restore a removed feature. A past local incident
 permission does not authorize another pending-record reset.
 
-Read-only commands from the repository root verify the generated task ledger
+Read-only commands from the repository root verify the single Todo and its summary counts
 and the selected static-review gate:
 
 ```bash
@@ -6460,7 +6461,7 @@ value and network gas are separate. ABI visibility never grants operator authori
 
 ## Inspect consolidated findings and historical evidence
 
-Use [current findings](AUDIT_FINDINGS.md) to distinguish code corrections,
+Use [current findings](../TODO.md#open-findings) to distinguish code corrections,
 retained policy and actual release qualification. `python scripts/check-focused-evidence.py`
 only checks its pinned historical records and exact method identities. A weaker
 claim-only evidence tier stays weaker. It runs no test, RPC, compiler or wallet

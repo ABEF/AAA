@@ -29,17 +29,17 @@ or restoration codec for SeaDrop phase quotas and original-mint recipient books.
 
 ## V12 checkpoint and restore
 
-The [V12 transport reader](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
+The [V12 transport reader](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v12-transport-qualification)
 binds 41 semantic files for checkpoint2, adding `wallet_http.py` and
-`wallet_transport.py` to the [binding reader's](../reports/CURRENT_REVIEW.md#v12-binding-reads)
+`wallet_transport.py` to the [binding reader's](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v12-binding-reads)
 39. Enabled `wallet_rpc_batch`, `wallet_proof_batch`, `wallet_royalty_batch`,
 `wallet_binding_batch` and `wallet_transport_batch` options change the
 parsed identity. Choose all seven [wallet flags](FRONTEND_API.md#grouped-v12-wallet-reads) before creating
 the catalogue and checkpoint. The new reader requires fresh review even
 if the option stays off. Verify earlier files with their original releases.
 Do not copy or relabel old checkpoints.
-The [wallet integrity changes](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
-change 11 of those 41 sources from the [grouped reader](../reports/CURRENT_REVIEW.md#v12-wallet-request-reduction).
+The [wallet integrity changes](../TODO.md#wallet-qualification)
+change 11 of those 41 sources from the [grouped reader](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v12-wallet-request-reduction).
 Verify the complete runtime separately, including collection and custody.
 Rebuild and review both the catalogue and checkpoint2. Preserve the prior
 reader and matching files for rollback. Matching balances or schema alone
@@ -100,7 +100,7 @@ bytes; full1000-NFT/lineage/provider/rollout qualification remains separate.
 The builder is a semantic source: its change requires a NEW reviewed artifact
 and explicit new configuration pin. Preserve old artifacts/configuration and
 their matching release; do not edit the source map in an old checkpoint.
-[Current evidence and remaining qualification](../reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through).
+[Current evidence and remaining qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through).
 
 ## Maximum-wallet source follow-through
 
@@ -121,7 +121,7 @@ or mismatched data is an error, never a fallback to an unverified total.
 
 These source changes require NEW reviewed matching runtime/checkpoint artifacts.
 The complete86400-second earnings suffix and all API/cache/helper limits remain.
-See the [current qualification](../reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07);
+See the [current qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07);
 an offline checkpoint pass is separate from the complete120s consumer result.
 
 ## Card-reader source follow-through

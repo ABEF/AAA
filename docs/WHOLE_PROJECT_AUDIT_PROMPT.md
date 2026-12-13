@@ -54,9 +54,9 @@ private lists out of Git and logs.
   changes, platform publication, external messages, service adoption, account
   changes or remote uploads under this brief. Leave public DEPLOYMENT null and
   browser signing Anvil-only. Distinguish source publication from rollout.
-- Read both READMEs, [architecture](ARCHITECTURE.md), [current review](../reports/CURRENT_REVIEW.md),
-  [findings](AUDIT_FINDINGS.md), [Todo](../TODO.md), [roadmap](ROADMAP.md),
-  [operator manual](OPERATOR_MANUAL.md), [capabilities](IMPLEMENTATION_STATUS.md),
+- Read both READMEs, [architecture](ARCHITECTURE.md), the [complete Todo](../TODO.md)
+  including findings, acceptance packages, evidence and decisions,
+  the [operator manual](OPERATOR_MANUAL.md),
   [workloads](WORKLOAD_COVERAGE.md#fixed-artwork-v12), [security plan](SECURITY_AUDIT_PLAN.md),
   [environment map](SITE_ENVIRONMENTS.md) and [release gates](RELEASE_CHECKLIST.md).
   Read specialist procedures, machine evidence, failures and relevant original
@@ -90,11 +90,11 @@ and remaining finding subclaims with current source. Trace aliases to one owning
 item. Preserve rejected features, user decisions, superseded designs, accepted
 risks and historical failures. Reopen a closed item only on current evidence.
 
-Check the [V12 inventory](../evidence/v12-integrity-20261213/INVENTORY.json)
+Check the [V12 inventory](../evidence/v12-todo-20261213/INVENTORY.json)
 against the capsule. Its starting scope is 62 project sources, 49 concrete
 objects, 40 callable contracts, 948 functions, 40 constructors, 13 receive
 hooks, 1,047 implemented Solidity definitions, 29 modifiers and 211 Python files
-with 2,403 named definitions. These counts overlap. Add internal helpers,
+with 2,405 named definitions. These counts overlap. Add internal helpers,
 inherited paths, fallbacks, external dependencies, scripts, workers, database
 migrations, manifests, web modules, configuration and operator procedures.
 Regenerate a separate source-bound inventory if inputs changed. Explain deltas.
@@ -153,7 +153,7 @@ controls as well as missing ones. Distinguish a justified refusal from a deadloc
 
 ### OpenSea, mint and content · P14–P16
 
-1. Check [standard Studio compatibility](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review)
+1. Check [standard Studio compatibility](OPENSEA_MINT.md#standard-studio-compatibility-review)
    first. Prefer supported existing components with equivalent guarantees.
    Distinguish the SeaDrop singleton, Studio publishing, buyer checkout and
    actual settlement. Revalidate the chain, bytecode, owner and Access model,
@@ -466,12 +466,12 @@ controls as well as missing ones. Distinguish a justified refusal from a deadloc
    absence and operating cost. State which failure can be resolved by
    configuration, waiting, operator action, replacement or no supported path.
    Give actionable alerts and runbook steps for material failures.
-6. **Keep one source of truth.** Update [the ledger](project-todo.json),
-   regenerate TODO.md with `python scripts/sync-project-todo.py` and verify
-   with `--check`. Keep IDs stable. Update the roadmap, sole current review,
-   sole findings register, operator manual, capability and relevant specialist
-   guides. Synchronize function notes, inputs, examples and generated tables
-   for ABI changes. Link evidence to exact revisions, never private files.
+6. **Keep one source of truth.** Update [TODO.md](../TODO.md) directly,
+   including existing IDs, findings, task checks, package dependencies
+   and verified results. Refresh counts with `python scripts/sync-project-todo.py`
+   and verify with `--check`. Update affected procedures and generated
+   function references for ABI changes. Link evidence to exact revisions.
+   Never include private data.
    Follow [publication checks](TODO_WORKFLOW.md) within current authority.
    Verify exact staged files, committed and remote heads before claiming publication.
 7. **Finish with a decision.** Report material fixes first. For each give

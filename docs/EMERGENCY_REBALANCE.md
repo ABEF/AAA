@@ -124,7 +124,7 @@ independent eligibility/confirmation dependencies.
 
 The [earlier rehearsal](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/manual-recovery-rehearsal-20261115/REVIEW.md)
 at `da24f65` proves the former atomic self-reference rejection and separate-venue
-gas baseline; those bytes/results remain historical. Use the current report for
+gas baseline; those bytes/results remain historical. Use the archived review for
 changed-source gas and `scripts/rehearse-manual-reference.py` with its matching
 `test/ManualReferenceSwapQualification.t.sol` exports for the guarded14
 `active-c14`, `active-d14` or `parked-d14` local cases. No real provider, target

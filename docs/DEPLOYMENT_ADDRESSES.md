@@ -1,6 +1,6 @@
 # Deployment address inventory
 
-Fresh undeployed source: [accounting7 / exact LP1 / custody5 / portfolio2 / canonicalV10](POSITION_V7.md).
+Use the [fixed-artwork V12 deployment package](../TODO.md#p22). The [accounting7 / exact LP1 / custody5 / portfolio2 / canonicalV10 baseline](POSITION_V7.md) retains its own bindings.
 Governance can permanently close LP and return actual ETH+ZZZ to NFT holders;
 there is no external principal/royalty custody recipient. Production is **NOT APPROVED**.
 
@@ -13,7 +13,7 @@ and network gas is separate. The compatible source is implemented, while actual
 custom-drop onboarding, fee recipient/rate, payers and operation remain
 unqualified. NFT/Vault callbacks receive0ETH; their event value is not buyer
 revenue. Historical unbound direct mint pays its reviewed full price and is not
-the fresh primary-sale path. [Qualification](MINT_INTEGRATION_QUALIFICATION.md).
+the fresh primary-sale path. [Qualification](OPENSEA_MINT.md#v12-checkout-decision).
 
 ## Governance and principal recipients
 

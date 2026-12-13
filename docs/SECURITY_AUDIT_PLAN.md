@@ -1,6 +1,6 @@
 # Security audit plan
 
-Use [current findings](AUDIT_FINDINGS.md) and the [workload map](WORKLOAD_COVERAGE.md)
+Use [current findings](../TODO.md#open-findings) and the [workload map](WORKLOAD_COVERAGE.md)
 for present scope. The [11 November project review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/whole-project-review-20261111/REVIEW.md)
 retains its source/ABI/storage/static findings; the [26 November keeper audit](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/keeper-full-audit-20261126/REVIEW.md)
 adds separately scoped source and operating evidence. None is independent production approval.
@@ -265,7 +265,7 @@ contracts; historical readers/evidence do not re-enable them.
   integration does not remove those dependency risks.
 - Verify ordinal order, partial-sale rarity mix, receiver callbacks, predictable
   next slots, batch rollback and original-recipient limits after transfer.
-  Compare [standard Studio](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review)
+  Compare [standard Studio](OPENSEA_MINT.md#standard-studio-compatibility-review)
   with the authorized Merkle flow. Verify exact gross prices and reserved slots.
 - An admitted broken
   optional royalty asset defers only new eligibility for that currency; verify old-cohort receipts, successful activation and recovery. Exact unreadable backing can still block canonical handoff.

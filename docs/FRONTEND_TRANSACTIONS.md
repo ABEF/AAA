@@ -120,7 +120,7 @@ fees/payers, VRF and operating acceptance remain unqualified; source support is
 not production approval. The website Mint page remains demonstrative.
 Mint integration2 is independent of transaction gas policy1/2 and response
 schema1/2: opting into V10 does not raise any gas/work budget, enable signing or
-change an existing browser consumer. See [qualification](MINT_INTEGRATION_QUALIFICATION.md).
+change an existing browser consumer. See [qualification](OPENSEA_MINT.md#v12-checkout-decision).
 
 The service accepts only the connected wallet's public address and the typed
 selection. Callers cannot provide RPC URLs, chain IDs, destinations, recipients,

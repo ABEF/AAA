@@ -181,7 +181,7 @@ build. Actual Slither reuses its accepted100-source normal compiler AST through
 records are preserved:40 current individual reviews plus564 unique exact
 description/referenced-source reuses. This is review coverage, not604 bugs/fixes
 or independent audit. The old F6 review and actual scan keep their original pins.
-See the [current static scope](../reports/CURRENT_REVIEW.md#refreshed-bitmap-static-analysis).
+See the [current static scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#refreshed-bitmap-static-analysis).
 
 Only the selected default path changes in the checker. Source drift, missing/new
 records, classifications, duplicates and narrow per-entry write-bundle comparison
@@ -348,7 +348,7 @@ with zero merely to keep a test green. The [current audit](https://github.com/AB
 separates these maintenance corrections from production source verification.
 
 Use [operations](OPERATIONS.md), [operator manual](OPERATOR_MANUAL.md),
-[current context](../reports/CURRENT_REVIEW.md) and [feature evidence](IMPLEMENTATION_STATUS.md).
+[current context](../TODO.md#verification-and-history) and [feature evidence](../TODO.md#tasks-by-area).
 Keep keys outside Git. No command here authorizes public deployment or transactions.
 No integrated bridge/creator-inbox services are required for this release.
 

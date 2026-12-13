@@ -8,33 +8,31 @@ activity and return the actual ETH+ZZZ to NFT owners.
 
 **Undeployed production candidate. Production is NOT APPROVED.**
 
-Start with the [current review](reports/CURRENT_REVIEW.md),
-[consolidated findings](docs/AUDIT_FINDINGS.md), [sole Todo](TODO.md) and
-[qualification roadmap](docs/ROADMAP.md). They distinguish implementation,
-source-scoped verification, operating adoption and launch approval.
+Start with the **[project Todo](TODO.md)**. It combines the current findings,
+release order, qualification results and acceptance checks for all 83 tasks.
 
-The [V12 package review](reports/CURRENT_REVIEW.md#v12-package-review)
+The [V12 package review](TODO.md#acceptance-packages)
 covers all 23 launch packages and their remaining evidence. Start with the
-[OpenSea decision](docs/MINT_INTEGRATION_QUALIFICATION.md#v12-checkout-decision)
+[OpenSea decision](docs/OPENSEA_MINT.md#v12-checkout-decision)
 and the [operator checks](docs/OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings).
 Public sale review alone cannot qualify the two presales.
 
 For V12 use the [complete call sheet](docs/V12_CALLS.md), [operator procedures](docs/OPERATOR_MANUAL.md#choose-the-v12-operation)
-and [current qualification results](reports/CURRENT_REVIEW.md#v12-operator-and-keeper-review).
+and [current qualification results](TODO.md#evidence-by-release).
 The new management records and keeper diagnostics cannot sign transactions.
 
-The [V12 backend](reports/CURRENT_REVIEW.md#v12-backend-integration) now
+The [V12 backend](TODO.md#evidence-by-release) now
 checks fixed artwork and original NFT identity across portfolio reads,
 earnings and unsigned reviews. See the [operator setup](docs/OPERATOR_MANUAL.md#prepare-a-v12-backend).
 The public site and signing restrictions are unchanged.
 
-The [V12 wallet reader](reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
+The [V12 wallet reader](TODO.md#wallet-qualification)
 groups NFT, LP and header checks. With added delay on isolated Ubuntu,
 the 1,000-NFT view used 5,076 HTTP POSTs. Four simultaneous 250-NFT
 wallets used 14,257 including a retry. Both finished within 120 seconds.
 The reader checks royalty availability, activation history and snapshot
 freshness through the end of each request.
-[Real RPC and browser qualification](docs/AUDIT_FINDINGS.md#v12-wallet-provider-capacity)
+[Real RPC and browser qualification](TODO.md#wallet-qualification)
 remain open.
 
 ## Architecture
@@ -50,8 +48,8 @@ remain open.
 | Website consumer | Present confirmed holdings, value, rewards and unsigned reviews. Demo and versioned integration environments remain separate; public signing is disabled. | [Website repository](https://github.com/ABEF/AAA-website), [environment map](docs/SITE_ENVIRONMENTS.md), [source10 consumer](docs/SOURCE10_WEBSITE_PROFILE.md) |
 
 The [architecture guide](docs/ARCHITECTURE.md) explains module boundaries and data
-flows. The [capability catalog](docs/IMPLEMENTATION_STATUS.md) records implemented
-behavior. The [function reference](docs/CONTRACT_FUNCTIONS.md) and
+flows. The [task register](TODO.md#tasks-by-area) distinguishes what works locally
+from what still needs proof. The [function reference](docs/CONTRACT_FUNCTIONS.md) and
 [operator manual](docs/OPERATOR_MANUAL.md#operator-call-tables) cover callable
 inputs, outputs, permissions and management procedures.
 
@@ -103,13 +101,13 @@ The selected [fixed-artwork V12 build](docs/DEPLOYMENT_PREPARATION.md#fixed-artw
 uses a pinned V10 base and an explicit overlay. Minting assigns the next
 public artwork immediately, with no VRF. Buyers can see upcoming rarities.
 The same Merkle eligibility, exact payments and activation-based royalty
-weights apply. [Local construction and recovery](reports/CURRENT_REVIEW.md#v12-launch-and-recovery)
+weights apply. [Local construction and recovery](TODO.md#evidence-by-release)
 are separate from [OpenSea checkout qualification](docs/OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
 V10, compact V11 and existing operating profiles keep their original identities.
 
 Use the [V12 audit and improvement prompt](docs/WHOLE_PROJECT_AUDIT_PROMPT.md)
 with the [changed V12 functions](profiles/fixed-artwork/FUNCTIONS.md).
-The [standard Studio review](docs/MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review)
+The [standard Studio review](docs/OPENSEA_MINT.md#standard-studio-compatibility-review)
 explains where existing OpenSea components can be reused and what still requires confirmation.
 
 Final production-pool selection is deferred. The supplied native ETH/ZZZ pool
@@ -126,7 +124,7 @@ The selected non-live contribution profile is32M gas/full20% padding;
 maintenance is24M/full25%, and claims12M/full20%. Qualification is workload-specific.
 Real prices/routes, complete provider fees/capacity, maximum states, authorities,
 custom OpenSea checkout and content delivery, current consumers, operating recovery and independent
-audit/remediation remain open. See [current findings](docs/AUDIT_FINDINGS.md) and
+audit/remediation remain open. See [current findings](TODO.md#open-findings) and
 the [release checklist](docs/RELEASE_CHECKLIST.md).
 
 Source publication does not deploy, seal, update services/sites or reset chains.
@@ -148,9 +146,4 @@ Run meaningful affected checks; do not relax size, gas, resource or financial
 guards to obtain a pass. Historical test counts do not qualify later source.
 
 [Documentation map](docs/README.md) · [Todo maintenance](docs/TODO_WORKFLOW.md) ·
-[current report](reports/CURRENT_REVIEW.md) · [findings](docs/AUDIT_FINDINGS.md)
-
-Retired narratives are preserved at the
-[pre-consolidation revision](https://github.com/ABEF/AAA/tree/fdd599c7698d0e1c0709a4a8b50130e5557ba508).
-Required structured evidence remains source-bound; the current report explains
-how to retrieve complete historical packages without treating them as current guidance.
+[Current evidence](TODO.md#verification-and-history) · [Historical sources](TODO.md#historical-sources)

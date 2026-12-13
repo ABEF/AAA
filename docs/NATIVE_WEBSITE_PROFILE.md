@@ -33,7 +33,7 @@ they do not define the current contribution-asset or holder-exit policy.
 Read [scope and verification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/native-readiness-20261025/VERIFICATION.md),
 [existing hosting/session procedure](DEPLOYMENT_WEBSITE.md),
 [Entry review policy](EXECUTION_LOSS_POLICY.md#review-time-policy-binding) and
-[RPC qualification](RPC_PREPARATION_QUALIFICATION.md).
+[RPC qualification](ROBINHOOD_GAS.md#rpc-qualification-procedure).
 
 ## Select the matching deployment profile
 

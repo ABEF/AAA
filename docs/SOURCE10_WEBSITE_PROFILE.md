@@ -96,19 +96,19 @@ nullable independent raw totals, full86400s and final120s/canonical/identity che
 remain. The three changed modules are read-only; signer, preparation, UI and
 public-null configurations stay. Reader generation R10 does not rename canonical
 V10. [Wire and budget details](FRONTEND_API.md#optional-complete-inventory-and-scalar-summary)
-and [current qualification](../reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07)
+and [current qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#maximum-wallet-follow-through-cwr07)
 own the acceptance scope; source publication adopts no live site or service.
 
 The27November follow-through uses a genuine32-activated-NFT/65-royalty-currency
 normal F6 fixture, rather than promoting the old controlled1000-NFT fixture.
 The approved read helper now groups at most three NFTs with500k LP-view allowance
 inside the same24M total; page size16 and the HTTP wire remain unchanged. Current
-source/artifact/checkpoint pins must match. The [current report](../reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through)
+source/artifact/checkpoint pins must match. The [archived review](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#actual-f6-and-provider-follow-through)
 separates actual F6/HTTP evidence from the still-open1000-NFT, lineage, provider,
 full-journey freshness and deployed adoption requirements.
 
 The original missing-helper refusal and33-GET/117.628-second timeout retain
-their failed source scopes in the current review. They are not relabelled by the
+their failed source scopes in the archived review. They are not relabelled by the
 following affected-source pass. All freshness/work limits remain unchanged.
 
 Card-history follow-through also adds existing same-request raw reuse on the
@@ -118,7 +118,7 @@ final wallet freshness verification. The current32-NFT/66-descriptor Ubuntu
 wallet plus eight-card case completes in83.708s/36GETs; this does not qualify
 1000-NFT/lineage/provider/moving-chain behavior. The subsequent CWR09
 fixed-block capability addresses the separate latest-card/history race; source
-and actual qualification retain their distinct scopes in the current review. No source10 signing, request pacing,
+and actual qualification retain their distinct scopes in the archived review. No source10 signing, request pacing,
 concurrency, card count, snapshot age or partial-result policy changes.
 
 ## Wallet financial snapshot guards

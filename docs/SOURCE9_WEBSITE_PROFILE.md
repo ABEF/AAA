@@ -88,7 +88,7 @@ identity and freshness checks must pass, including the check after independently
 confirmed card reads. Cancellation or supersession rejects the result. Cards are
 not claimed to share the fixed financial block. Signing and public configurations
 remain unchanged. See the [backend wire](FRONTEND_API.md),
-[operator manual](OPERATOR_MANUAL.md) and [current review](../reports/CURRENT_REVIEW.md).
+[operator manual](OPERATOR_MANUAL.md) and [project Todo](../TODO.md#verification-and-history).
 
 ## Reads and user reviews
 

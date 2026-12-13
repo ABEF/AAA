@@ -4,7 +4,7 @@
 ETH accounting7 / LP-allocation1, direct governance V2 and [fixed-artwork V12](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
 with mint3 and ProtocolPolicy2. Its V10 base plus overlay leaves existing Anvil
 contracts and historical profiles unchanged. See [profile boundaries](POSITION_V7.md)
-and [current feature/evidence boundaries](IMPLEMENTATION_STATUS.md). Earlier
+and [current feature/evidence boundaries](../TODO.md#tasks-by-area). Earlier
 [pruning review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/architecture-pruning-20261025/REVIEW.md) remains historical.
 
 Governance may configure contribution, conversion and maintenance loss limits
@@ -20,7 +20,7 @@ Aliases and returns reuse their slot; reserved None-state entries have no
 principal or shares and are skipped by maintenance. Admission does not qualify market depth, conversion routes or service operation. See [evolution and trust boundaries](ARCHITECTURE_EVOLUTION.md)
 and its [source-scoped evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/architecture-evolution/VERIFICATION.md). Current selected-pool changes have separate [verification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/hookless-pool/VERIFICATION.md).
 
-The 1,000 fixed slots include 600 Commun, 300 Rare and 100 Legendary. TEAM mints free. ALLOWLIST and PUBLIC use the governed gross price, initially 0.05 ETH plus separate gas. NFTs start dormant. Activation starts at $100 gross with a 97% deployed floor at the default 3% limit. Actual LP fees use 80/10/5/5, including equal activated collective membership. ERC-2981 requests 5% separately. See the [feature and evidence reference](IMPLEMENTATION_STATUS.md).
+The 1,000 fixed slots include 600 Commun, 300 Rare and 100 Legendary. TEAM mints free. ALLOWLIST and PUBLIC use the governed gross price, initially 0.05 ETH plus separate gas. NFTs start dormant. Activation starts at $100 gross with a 97% deployed floor at the default 3% limit. Actual LP fees use 80/10/5/5, including equal activated collective membership. ERC-2981 requests 5% separately. See the [feature and evidence reference](../TODO.md#tasks-by-area).
 
 Paused governance [same-main consolidation](OPERATOR_MANUAL.md#same-main-residual-consolidation)
 closes only the residual, reinvests attributed idle and applies modeOFF without
@@ -85,7 +85,7 @@ explicit; wire phase values and financial ordering are unchanged. See the
 
 ## Identity and custody
 
-Only the canonical chain issues NFTs. Pinned SeaDrop validates TEAM, ALLOWLIST or PUBLIC terms and calls the NFT with zero ETH. The NFT records the hashed ID, ordinal and original recipient. After the receiver callback it rechecks the mint pause and sale end, fixes the slot's traits and emits metadata updates. The NFT starts dormant. SeaDrop settles platform fees and creator proceeds. A failed mint or payment rolls back the transaction. [OpenSea onboarding and checkout](MINT_INTEGRATION_QUALIFICATION.md#v12-custom-checkout-evidence-to-request) remain open.
+Only the canonical chain issues NFTs. Pinned SeaDrop validates TEAM, ALLOWLIST or PUBLIC terms and calls the NFT with zero ETH. The NFT records the hashed ID, ordinal and original recipient. After the receiver callback it rechecks the mint pause and sale end, fixes the slot's traits and emits metadata updates. The NFT starts dormant. SeaDrop settles platform fees and creator proceeds. A failed mint or payment rolls back the transaction. [OpenSea onboarding and checkout](OPENSEA_MINT.md#v12-custom-checkout-evidence-to-request) remain open.
 
 Each approved pool has one bucket, one physical main LP NFT and at most one
 associated residual in the same pool. Many collection NFTs share this bounded
@@ -225,7 +225,7 @@ permanently blocked after collective LP exit begins. No integrated future-chain 
 
 Production LP admission supports initialized static hookless native ETH/fixedZZZ fee tiers on pinned Robinhood dependencies. Generic ERC20-only LP admission is removed; separate conversion venues retain their own explicit checks. The existing integration target has a static 1.002% LP fee and a dated approximately 1.101% combined swap fee; final production-pool selection is deferred; only actual earned LP fees are PoPL revenue. Actual ETH identity is preserved. Other native pairs, dynamic native fees, hooks and pairs without fixed ZZZ are rejected.
 
-Use the [feature/evidence reference](IMPLEMENTATION_STATUS.md) for completed checks
+Use the [task and evidence register](../TODO.md#tasks-by-area) for completed checks
 and their exact source scopes, and the [callable reference](CONTRACT_FUNCTIONS.md)
 with [V12 changes](../profiles/fixed-artwork/FUNCTIONS.md) for the public surface. Historical test counts, bytecode sizes and old
 profiles are evidence for their recorded revision, not release approval.
@@ -254,7 +254,7 @@ constructor gas; exact target deployment still requires qualification.
 ## Component responsibilities
 
 This source responsibility map consolidates the former component-status page.
-Current assessment is in [CURRENT_REVIEW](../reports/CURRENT_REVIEW.md);
+Current assessment is in [project Todo](../TODO.md#verification-and-history);
 the callable and operator references retain exact inputs, outputs and permissions.
 
 ### Ownership, entry and custody
@@ -345,5 +345,5 @@ null, browser signing Anvil-only, popldemo unchanged.
 
 Actual feeds/routes/authorities, OpenSea, artwork hosting, V12 wallet/
 service acceptance, target gas/strategy/operations and independent audit remain
-open. Earlier [reports](../reports/CURRENT_REVIEW.md#evidence-and-history) do not verify later source changes.
+open. Earlier [reports](../TODO.md#historical-sources) do not verify later source changes.
 Read the [V12 function changes](../profiles/fixed-artwork/FUNCTIONS.md) alongside the [base callable reference](CONTRACT_FUNCTIONS.md).

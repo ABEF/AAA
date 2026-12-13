@@ -7,7 +7,7 @@ books compact223 coefficient bits with a full256-bit spill;16-bit count/weight/
 cursor fields remain bounded by1,000 NFTs/3,000 tickets. Checked monetary
 liabilities, one-hour opening and faulty-currency cohorts are unchanged. Use NEW
 matching source/runtime/read-policy pins; version numbers alone do not identify
-private storage. [Current source and real-control scope](../reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
+private storage. [Current source and real-control scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-real-contract-composition-follow-through).
 
 Frozen [Factory6/payload6](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md)
 uses its original enrollment array. Never reinterpret its raw slots as bitmap
@@ -83,7 +83,7 @@ time during an outage. Review `eligibleFor`, `eligibleCount`, pending/accounted
 balances and the deferred/recovered events. Anyone may call healthy `sync`;
 operators can do so after a currency recovers. No conversion worker is required.
 
-The [real-control fault and aged-state qualification](../reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting)
+The [real-control fault and aged-state qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-faulty-currency-recovery-and-aged-accounting)
 checks old-cohort-first recovery, all64 optional-currency faults, growth without
 reenrollment, actual selected claims/transfers and full-width arithmetic. Its
 finite source/fixture/capture limits do not establish universal-token support.

@@ -291,7 +291,7 @@ cannot replace the starting USD loss/output/idle vector. Public Oracle reads
 remain live. See the [current source/verification record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/manual-reference-swap-fix-20261115/REVIEW.md).
 
 The following gas table belongs exclusively to the earlier `da24f65` source.
-Use the current report for new-source gas; do not reuse this table to approve a
+Use the archived review for new-source gas; do not reuse this table to approve a
 new runtime, budget or route.
 
 The [15 November record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/manual-recovery-rehearsal-20261115/REVIEW.md)
@@ -379,7 +379,7 @@ For the current source, use fresh authenticated exports and the matching
 `test/ManualReferenceSwapQualification.t.sol` artifact with
 `scripts/rehearse-manual-reference.py`. It admits only explicit checks14 C/D/
 Parked D reference-swap cases, preserves exact selected inputs and uses the
-pinned strictly owned-node launcher. The current report records the exact
+pinned strictly owned-node launcher. The archived review records the exact
 methods/build/evidence; the wrapper accepts no RPC URL, key or existing-node target:
 
 ```text

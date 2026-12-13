@@ -1,9 +1,9 @@
 # Whole-project workload coverage
 
 The [workload plan](WORKLOAD_PLAN.json) and source-bound inventories define
-operations, functions, states and adverse cases that need evidence. The
-[current review](../reports/CURRENT_REVIEW.md) owns results and limitations;
-[findings](AUDIT_FINDINGS.md) owns remaining gaps; the [Todo](../TODO.md) owns work.
+the checks. Use the [project Todo](../TODO.md) for all results, gaps and
+acceptance decisions. Historical WG01–WG04 references in the pinned plan
+resolve at the [prior revision](../TODO.md#historical-sources).
 
 A finite campaign cannot prove every numeric state or malicious contract.
 Presence, source identity and scenario counts establish scope, not dynamic
@@ -14,7 +14,7 @@ The shared workload admission remains pinned to the reviewed bitmap V10
 baseline. Compact V11 has its own compiler, canonical and constructor evidence.
 Use the matching archived sources for the original workload inventory and its
 checker. The V11 candidate requires a separate project-wide source admission.
-[Compact V11 scope](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+[Compact V11 scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
 
 ## Fixed artwork V12
 
@@ -22,10 +22,10 @@ Use the [V12 capsule](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
 the Git checkout with its reviewed ancestor available. Run from the repository root.
 
 ~~~bash
-python scripts/check-fixed-artwork-workload.py --source-capsule /review/NEW-fixed-artwork-source --check evidence/v12-integrity-20261213/INVENTORY.json
+python scripts/check-fixed-artwork-workload.py --source-capsule /review/NEW-fixed-artwork-source --check evidence/v12-todo-20261213/INVENTORY.json
 ~~~
 
-The [V12 inventory](../evidence/v12-integrity-20261213/INVENTORY.json)
+The [V12 inventory](../evidence/v12-todo-20261213/INVENTORY.json)
 uses the pinned family map and original V10 catalogue from its exact Git parent.
 The fixed order library belongs to the mint family. Its new obligations include
 order and root verification, receiver rollback, confirmed assignment, proof and
@@ -39,17 +39,17 @@ A matching inventory gives no runtime, static-analysis or deployment approval.
 The V12 baseline covers 62 project sources, 49 concrete objects and 40 callable
 contracts with 948 functions, 40 constructors and 13 receive hooks. It records
 1,047 implemented Solidity definitions, 29 modifiers and 211 Python files
-with 2,403 named definitions. These counts overlap. Use them to reconcile
+with 2,405 named definitions. These counts overlap. Use them to reconcile
 the [audit scope](WHOLE_PROJECT_AUDIT_PROMPT.md).
 
 Check the [call sheet](V12_CALLS.md) with
 `python scripts/generate-v12-calls.py --source-capsule /review/NEW-fixed-artwork-source --check docs/V12_CALLS.md`.
-The [V12 royalty reader](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
+The [V12 royalty reader](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
 adds one production Python file and five named definitions to the
 [grouped inventory](../evidence/v12-proof-groups-20261213/INVENTORY.json).
 Its separate constructor is a read tool outside the launch graph. Verify
 its two compiler outputs and [local EVM checks](OPERATOR_MANUAL.md#qualify-v12-wallet-reads-on-ubuntu).
-[Proof grouping](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
+[Proof grouping](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
 changed only the Python digest and definition count from the
 [earlier Ubuntu inventory](../evidence/v12-ubuntu-20261213/INVENTORY.json)
 (2,348 to 2,353). The previous scopes retain their original files.
@@ -157,8 +157,8 @@ is inferred or executed by the inventory.
 
 ## Controlled maximum-state results
 
-Use the [current assessment](../reports/CURRENT_REVIEW.md#limits-build-and-workload-qualification)
-and [open findings](AUDIT_FINDINGS.md) for results and unqualified rectangles.
+Use the [current assessment](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#limits-build-and-workload-qualification)
+and [open findings](../TODO.md#open-findings) for results and unqualified rectangles.
 The source-scoped structured scenario and measurement records retain their
 original proofs. The following inventory and obligations are not test passes.
 

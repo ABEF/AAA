@@ -3,10 +3,9 @@
 | Question | Authoritative document |
 | --- | --- |
 | What is the project and its stack? | [README](../README.md), [architecture](ARCHITECTURE.md) |
-| What is currently verified or still unqualified? | [One current review](../reports/CURRENT_REVIEW.md) |
-| Which findings and accepted limits remain? | [One findings register](AUDIT_FINDINGS.md) |
-| What should we work on next? | [Sole Todo](../TODO.md), [qualification roadmap](ROADMAP.md) |
-| What is implemented? | [Capability catalog](IMPLEMENTATION_STATUS.md) |
+| What is the next priority? | [Project Todo](../TODO.md#what-to-do-next) |
+| What is blocked or verified? | [Findings](../TODO.md#open-findings), [packages](../TODO.md#acceptance-packages), [verification](../TODO.md#verification-and-history) |
+| What is implemented? | [Tasks by area](../TODO.md#tasks-by-area) |
 | How do I operate, pause, force, recover or change settings? | [Operator manual](OPERATOR_MANUAL.md) |
 | Which functions can be called, with which inputs and outputs? | [V12 overrides](../profiles/fixed-artwork/FUNCTIONS.md), [base reference](CONTRACT_FUNCTIONS.md), [short call tables](OPERATOR_MANUAL.md#operator-call-tables) |
 | Is a release approved? | [Release decision record](RELEASE_CHECKLIST.md) |
@@ -29,7 +28,7 @@ for procedures rather than copying instructions out of an old report.
 | Pool, ranges and retained idle | [Selected pool/admission/settlement](POOL_SELECTION.md), [range policy](RANGE_POLICY_UPDATES.md), [idle ownership](IDLE_AND_DUST.md), [execution limits](EXECUTION_LOSS_POLICY.md), [additional loss after known fees](EXECUTION_QUALITY.md) |
 | Caller permissions | [Authority map](ACCESS_PERMISSIONS.md), [source-bound review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/authority-audit-20261103/REVIEW.md) |
 | Governance and change limits | [Direct governance](GOVERNANCE.md), [post-seal settings](POST_SEAL_POLICY.md), [change/recovery matrix](CHANGE_AND_RECOVERY.md), [trust boundaries](ARCHITECTURE_EVOLUTION.md), [offline deployment sequence](DEPLOYMENT_SEQUENCE.md) |
-| Movement and recovery | [Same-pair movement](GOVERNED_CUSTODY_HANDOFF.md), [parking](CUSTODY_PARKING.md), [collective holder return](HOLDER_COLLECTIVE_EXIT.md), [maintenance/preparation safety](MIGRATION_SAFETY.md), [pre-exit same-chain V10 handoff](CANONICAL_HANDOFF.md), [holder preflight](HOLDER_PREFLIGHT.md) |
+| Movement and recovery | [Same-pair movement](GOVERNED_CUSTODY_HANDOFF.md), [parking](CUSTODY_PARKING.md), [collective holder return](HOLDER_COLLECTIVE_EXIT.md), [maintenance/preparation safety](MIGRATION_SAFETY.md), [pre-exit same-chain handoff](CANONICAL_HANDOFF.md), [holder preflight](HOLDER_PREFLIGHT.md) |
 | Callable inputs/outputs/permissions | [Short operator tables](OPERATOR_MANUAL.md#operator-call-tables), [full source-bound function reference](CONTRACT_FUNCTIONS.md) |
 
 Manual paused LP recovery: [emergency procedure](EMERGENCY_REBALANCE.md),
@@ -56,7 +55,7 @@ authority risk and does not grant a keeper fallback or deployment approval.
 | Demo versus integration release targets | [Environment map](SITE_ENVIRONMENTS.md): popldemo remains the existing simulation; served poplint has its own unconfigured current3 build/root and no demo fallback. |
 | Website read/review compatibility | [Served current3 and fresh contract gap](CURRENT_WEBSITE_PROFILE.md), [historical native2](NATIVE_WEBSITE_PROFILE.md), [website/API configuration](DEPLOYMENT_WEBSITE.md). The local [source9/V9 consumer](SOURCE9_WEBSITE_PROFILE.md) implements accounting7/custody5 reads and unsigned Entry3 reviews. The separate [source10/schema5/mint2/V10 consumer](SOURCE10_WEBSITE_PROFILE.md) is implemented locally; actual service/site qualification and rollout remain open; public signing remains disabled. |
 | Disposable local rehearsals | [Test stack](LOCAL_TEST_STACK.md), [local website](LOCAL_WEBSITE.md), [local API rehearsal](LOCAL_API_REHEARSAL.md), [browser wallets](BROWSER_WALLET.md). Commands are explicitly historical/versioned; no claim that a saved port/session is running now. |
-| Small-value/integration research | [$1 governed rehearsal](ONE_DOLLAR_REHEARSAL.md), [integration campaign boundaries](INTEGRATION_CAMPAIGN.md). Test substitutes never relax production minima or qualify real services. |
+| Small-value/integration research | [$1 governed rehearsal](ONE_DOLLAR_REHEARSAL.md), [integration campaign boundaries](../TODO.md#task-mainnet-fork). Test substitutes never relax production minima or qualify real services. |
 
 The [fixed-artwork V12 audit and improvement prompt](WHOLE_PROJECT_AUDIT_PROMPT.md) is the maintained
 starting point for an audit. Earlier third-pass and passive-inventory/implementation
@@ -67,27 +66,20 @@ operator procedures or the sole Todo.
 
 | Topic | Guide |
 | --- | --- |
-| Exact-release decision and sequence | [Approval record](RELEASE_CHECKLIST.md), [roadmap](ROADMAP.md), [sole Todo maintenance](TODO_WORKFLOW.md) |
-| Actual service/deployment qualification | [Service decisions](PRODUCTION_SERVICES.md), [address inventory](DEPLOYMENT_ADDRESSES.md), [versioned preflight](PRODUCTION_PREFLIGHT.md), [RPC probes](RPC_PREPARATION_QUALIFICATION.md) |
-| Minting and content hosting | [V12 OpenSea checkout and historical mint2 randomness](MINT_INTEGRATION_QUALIFICATION.md), [artwork bundle/publication](ARTWORK_PUBLICATION.md) |
+| Exact-release decision and sequence | [Approval record](RELEASE_CHECKLIST.md), [roadmap](../TODO.md#acceptance-packages), [sole Todo maintenance](TODO_WORKFLOW.md) |
+| Actual service/deployment qualification | [Service decisions](PRODUCTION_SERVICES.md), [address inventory](DEPLOYMENT_ADDRESSES.md), [versioned preflight](PRODUCTION_PREFLIGHT.md), [RPC probes](ROBINHOOD_GAS.md#rpc-qualification-procedure) |
+| Minting and content hosting | [V12 OpenSea checkout and historical mint2 randomness](OPENSEA_MINT.md#v12-checkout-decision), [artwork bundle/publication](ARTWORK_PUBLICATION.md) |
 | Audit and development | [Security model](SECURITY.md), [seven audit workstreams](SECURITY_AUDIT_PLAN.md), [schema4 frozen review export, with original1/2/3 verification](FROZEN_REVIEW_BUNDLE.md), [development](DEVELOPMENT.md) |
-| Current consolidated findings | [Mechanisms, historical corrections and remaining limits](AUDIT_FINDINGS.md); task status stays in the sole Todo. |
-| Current state and evidence | [Consolidated review](../reports/CURRENT_REVIEW.md), [findings](AUDIT_FINDINGS.md) and [historical retrieval manifest](../evidence/documentation-consolidation-20261127/RETIRED_DOCUMENTS.json) |
+| Prior evidence | [Historical sources and original finding IDs](../TODO.md#historical-sources) |
 
 ## Evidence and documentation maintenance
 
-The sole [current report](../reports/CURRENT_REVIEW.md#evidence-and-history)
-explains evidence reuse and historical retrieval. Retired narratives and
-superseded guides remain accessible at the
-[pre-consolidation Git revision](https://github.com/ABEF/AAA/tree/fdd599c7698d0e1c0709a4a8b50130e5557ba508).
-Required machine evidence remains source-bound; complete historical package
-verification uses its original Git tree, not the reduced current checkout.
-
-Follow [Todo and documentation maintenance](TODO_WORKFLOW.md). Update the owning
-guide, current review and findings when behavior or verification changes; keep
-one report and one findings register. Do not add another dated status preamble
-to every guide. Keep the operator's inputs, units, failure/reverse steps and
-generated callable references complete.
+Edit [TODO.md](../TODO.md) directly for task status, decisions, qualification
+evidence and remaining work. Follow the [update procedure](TODO_WORKFLOW.md).
+Put operating steps in the [manual](OPERATOR_MANUAL.md), exact approval
+decisions in the [release record](RELEASE_CHECKLIST.md) and source-specific
+artifacts in their reviewed evidence paths. Never replace an old proof with a
+new release label.
 
 Additional focused procedures: [adaptable policy](ADAPTABLE_POLICY.md),
 [royalty opening and capacity](ROYALTY_LAUNCH_WINDOW.md),

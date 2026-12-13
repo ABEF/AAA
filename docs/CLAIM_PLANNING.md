@@ -7,7 +7,7 @@ all 32 entries read zero. Separate controls verified that a healthy claim paid
 during a currency fault, the fault stayed visible, and the new owner received the
 transferred NFT's attached LP rewards. The recovered currency's exact remaining
 amount was verified in a fresh draft. Qualify actual provider capacity and fees
-separately. [Current workload and limits](../reports/CURRENT_REVIEW.md#q03-mixed-claim-planning-and-settlement).
+separately. [Current workload and limits](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#q03-mixed-claim-planning-and-settlement).
 
 [Current full-normal evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/full-claim-admission-20261120/REVIEW.md)
 uses the normal Projection with real F6 Access/Registry and all26 API pins.

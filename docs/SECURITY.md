@@ -11,7 +11,7 @@ after exit starts. Historical deployments keep their original rules.
 current native-ETH, fixed-ZZZ, local-LP design. Source-scoped internal evidence
 verifies particular revisions and scenarios; it does not establish a fresh full
 regression, qualified live services or an independent audit. Use the
-[feature/evidence reference](IMPLEMENTATION_STATUS.md), [audit plan](SECURITY_AUDIT_PLAN.md)
+[task and evidence register](../TODO.md#tasks-by-area), [audit plan](SECURITY_AUDIT_PLAN.md)
 and [release approval record](RELEASE_CHECKLIST.md) for their exact boundaries.
 
 ## Custody and authority

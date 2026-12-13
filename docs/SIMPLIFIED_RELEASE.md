@@ -68,6 +68,6 @@ LP exit because that importer does not carry terminal principal liabilities.
 No automatic historical profile migration exists. Old Anvil deployments,
 nonces/journals, published website artifacts and historical verification keep
 their original identities. Read the [function reference](CONTRACT_FUNCTIONS.md),
-[feature evidence](IMPLEMENTATION_STATUS.md) and [sole Todo](../TODO.md) for actual
+[project Todo](../TODO.md#tasks-by-area) for actual
 implementation/verification and remaining release work. No public deployment,
 transaction, signing extension or service rollout is authorized by this document.

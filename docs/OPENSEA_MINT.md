@@ -7,7 +7,7 @@ apply. The manifest and transaction review must use the matching fresh
 sources. The VRF procedures and mint2 compatibility requirements below
 apply to the frozen earlier source profiles.
 
-The [checkout qualification](../reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification)
+The [checkout qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification)
 confirms that the documented Studio publishing path is incompatible with the
 selected sale. SeaDrop V1 accepts Merkle mints, while Studio's editor refuses
 Merkle stages and its standard publish workflow assumes `multiConfigure`
@@ -17,7 +17,7 @@ pool selection is independent. [Operator procedure](OPERATOR_MANUAL.md#resume-un
 
 **First evaluate standard OpenSea Studio** with two signed presales and public
 FCFS. Compare its maintenance and operational costs with custom eligibility
-and verify [every sale rule](MINT_INTEGRATION_QUALIFICATION.md#standard-studio-compatibility-review).
+and verify [every sale rule](#standard-studio-compatibility-review).
 Until a replacement is approved, keep the Merkle configuration below.
 
 For the fixed-artwork capsule, use these unsigned proof commands from the
@@ -47,7 +47,7 @@ Retain this exact manifest and source capsule for two distinct reviews.
 Neither review proves OpenSea supports the drop, that a checkout settled or
 that a seal can proceed. Preserve failures and use fresh output names.
 
-See the [current checkout decision](MINT_INTEGRATION_QUALIFICATION.md#v12-checkout-decision).
+See the [current checkout decision](#v12-checkout-decision).
 A [public-only capture](OPERATOR_MANUAL.md#review-public-separately-while-presale-support-is-pending)
 now has its own schema, digest and explicit missing phases. Reserve all unused
 TEAM slots. The V12 pre-seal planner refuses release-to-public even when a
@@ -125,7 +125,7 @@ still follows the separate contribution policy.
 
 ## Actual platform boundary
 
-See the [12 December V10 qualification](MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
+See the [12 December V10 qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/docs/MINT_INTEGRATION_QUALIFICATION.md#v10-qualification-12-december-2026).
 The rechecked Robinhood runtime passes. Confirm the custom onboarding path with
 OpenSea before binding the fixed helper. Request the actual authority proof,
 proof delivery, stage-boundary interpretation, fee and payer rules, and saved
@@ -311,7 +311,7 @@ Policy price does not update an existing proof root. A completed transaction mus
 never be resent because a later read failed.
 
 New settings cannot reset minted counts. For historical mint2 provider outages,
-follow [original-result recovery](MINT_INTEGRATION_QUALIFICATION.md).
+follow [original-result recovery](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/docs/MINT_INTEGRATION_QUALIFICATION.md#qualify-the-original-randomness-request).
 LP claims, royalties, transfers and independent maintenance keep their
 own existing guards. No public deployment, signing or service change is
 authorized by this procedure.
@@ -320,3 +320,75 @@ The [unsigned pre-seal configuration planner](PRESEAL_CONFIGURATION.md)
 requires the explicit fixed-artwork build and capsule. It orders reviewed
 settings, including the NFT-forwarded SeaDrop calls, and blocks unknown
 inputs. Its outputs do not install configuration or authorize sealing.
+
+## Standard Studio compatibility review
+
+**12 December 2026. Pursue the standard integration first.** Qualify Creator
+Studio signed presales for free TEAM and paid ALLOWLIST followed by public
+FCFS. Reuse could simplify development and long-term operation considerably.
+Compare the custom code, verification work, signer dependencies, on-call
+responsibilities, availability and recovery procedures for both options.
+Keep V12's Merkle implementation pending verification and an explicit
+replacement decision. No new signer or ownership change has been approved.
+
+| Question | Evidence and decision |
+| --- | --- |
+| Can the standard editor publish our proofs? | [Studio stage rules](https://docs.opensea.io/reference/save_drop_edits) reject `merkle_presale`. SeaDrop itself accepts Merkle mints. Check any newly documented support against the real Robinhood drop. |
+| Can Studio publish through the current permissions? | Compare [publish calldata](https://docs.opensea.io/reference/build_drop_publish_transaction) and [custom contract requirements](https://docs.opensea.io/docs/customize-a-seadrop-contract) with [typed token configuration](../src/base/ZZZSeaDropToken.sol) and [the helper](../src/ZZZSeaDropMint.sol). Studio expects owner-based `multiConfigure`. V12 keeps Access control and excludes signed stages. |
+| Would a signed list preserve prices? | [SeaDrop V1](../reports/opensea-integration-20261109/official-seadrop/verified-sources/src/SeaDrop.sol) checks the exact payment for the signed ticket. Signer validation sets a minimum mint price. A free minimum permits a positive price and a paid minimum permits a higher price. The NFT callback receives only minter and quantity. A [buyer's request ceiling](https://docs.opensea.io/reference/build_drop_mint_transaction) alone cannot enforce the sale-wide rule. |
+| Can the supply and timing rules be represented? | Check cumulative caps, lifetime counts after transfer, inclusive on-chain endpoints and Studio's contiguous stages. At each transition check the second before, at and after it. With 13 TEAM and 400 ALLOWLIST mints, 7 team slots remain reserved and 580 paid public slots are available. A total supply cap alone cannot express this. |
+
+For a simpler alternative require documented support, authenticated unsigned
+publication and checkout examples, exact stage/price enforcement and a review
+of any new signing, censorship, revocation and outage risks. If a guarantee
+would change, document the smallest necessary change and obtain a decision
+before switching. Keep the three original V12 captures and their reviewer
+separate. Never transform signed calldata into Merkle evidence.
+
+## V12 checkout decision
+
+**13 December 2026. Reuse PUBLIC where proven. Keep the existing Merkle
+presales until equivalent support is demonstrated.** The simplest next
+step is a read-only comparison with OpenSea's actual Robinhood publication
+proposal and an original unsigned public checkout. Neither is in hand.
+
+| Gate | Finding and smallest discriminating check |
+| --- | --- |
+| Eligibility | [Studio](https://docs.opensea.io/reference/save_drop_edits) documents signed presales and public sale, lists public first and runs it last. V12 disables signing and uses two Merkle stages with one root. Require actual support for this NFT, stage encoding, price and recipient proof. A successful public mint cannot certify either list. |
+| Authority | [Publication](https://docs.opensea.io/reference/build_drop_publish_transaction) expects an owner and `multiConfigure`. Decode the actual unsigned target, caller, fee recipients, signers, payers and every update against typed Access and the helper. Reject unsupported calls. No compatibility shim, key or change of custody is approved. |
+| Price and availability | [SeaDrop V1](../reports/opensea-integration-20261109/official-seadrop/verified-sources/src/SeaDrop.sol) can enforce the ticket amount while the signer's floor still allows 1 wei for TEAM or 50,000,000,000,000,001 wei for a 0.05 ETH paid mint. A buyer [checkout ceiling](https://docs.opensea.io/reference/build_drop_mint_transaction) protects that request only. Require exact on-chain free and paid terms even with other callers, inclusive fees and separate gas. Signed service availability, refusal, replay and revocation also need review. |
+| Supply | The [offline enumeration](../evidence/v12-audit-20261213/CHECKS.json) covers all 10,521 pairs of TEAM and ALLOWLIST fill counts at defaults. A bare overall cap exposes team reserves in 10,020. After 13 TEAM and 400 ALLOWLIST, public must stop at 580 even with 7 unminted. Check actual stage caps, lifetime counts after transfer, payer vs recipient and public rollover independently. This is a counterexample to a cap-only design, not an observed platform sale. |
+| Timing | Copying a common boundary second into two inclusive windows activates both. Verify the actual publication encoding at −1, 0, +1 seconds, final end and the one-hour royalty opening. Neither a visible countdown nor a remaining-mints response proves on-chain eligibility. |
+| Operations | [Review PUBLIC alone](OPERATOR_MANUAL.md#review-public-separately-while-presale-support-is-pending) using a distinct unsigned artifact. Require separate TEAM and ALLOWLIST captures for the full check, original provenance, wallet sender and funded settlement proof. Refuse silent changes to signing, roots, royalties or current-owner rights. |
+
+Stop before a binding change. If the standard route demonstrably preserves every
+term, present a reviewed simplification and migration cost for approval. Otherwise
+obtain a supported custom route, or keep minting blocked if neither works.
+No drop editing, authentication, signer enrollment or publishing is part of this review.
+
+## V12 custom checkout evidence to request
+
+Ask OpenSea whether its Robinhood team can onboard an ERC-721 using the
+SeaDrop V1 singleton, Access-controlled typed setters and no owner-based
+multiConfigure. Request the supported verification process, an approved
+test or staging drop, and whether a deployment address is required first.
+
+Confirm that a single Merkle root can issue free team and paid allowlist
+proofs with separate inclusive windows. Public FCFS should release unused
+allowlist slots and preserve unused team slots. Confirm exact gross native
+price, fee basis points, authorized fee recipient, payer and proof delivery.
+Obtain one original unsigned request/response pair for each stage with
+independently reviewed IDs, windows and caller intent. Keep credentials,
+private lists and raw checkout bodies out of the repository.
+
+Use the [capture procedure](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
+If the route uses another payload schema, preserve the original response for
+review before changing any check. The [local rehearsal](../evidence/fixed-artwork-launch-20261212/SALE.json)
+demonstrates on-chain settings only. This request has not been sent.
+
+## Historical mint2 operations
+
+Keep the [mint2 inventory and original randomness recovery](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/docs/MINT_INTEGRATION_QUALIFICATION.md#versioned-production-inventory)
+with the exact earlier build. V12 assigns artwork directly at mint.
+Track the [current sale checks](../TODO.md#p14) and [delivery checks](../TODO.md#p16)
+in the project Todo.

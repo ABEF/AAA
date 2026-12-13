@@ -46,7 +46,7 @@ It cannot configure a deployment by itself.
 
 The [RPC screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
 checks selected wire behavior before a full trial. The [measured V12
-requests](../reports/CURRENT_REVIEW.md#v12-wallet-integrity-and-recovery)
+requests](../TODO.md#wallet-qualification)
 use six static helpers per full POST and two private lanes. Verify provider
 support for the paired headers and simultaneous helper groups plus the
 actual getter costs. Include confirmed block age, client admission, CPU,
@@ -241,7 +241,7 @@ at ingestion and replay. Valid filtered-log gaps and optional historical indices
 remain supported; consistency does not prove provider/database completeness.
 Observation also rechecks final confirmation depth and signed legacy gas-price
 agreement. Contradictory evidence is an error/unavailable amount, never guessed 0.
-See [current review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/whole-project-execution-20261029/BACKEND.md).
+See [archived review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/whole-project-execution-20261029/BACKEND.md).
 
 The `frontend_api` Python service reads confirmed contract state and optional
 complete indexed history. It has no private keys, signer, broadcast method or
@@ -1015,7 +1015,7 @@ Adopt matching API/server/worker/proxy and website source, then independently
 rebuild/review/re-pin a NEW matching checkpoint. Preserve old releases, config,
 checkpoint/review/DB bytes and journals. Publication changes no running service,
 site, signer or chain. See the [operator procedure](OPERATOR_MANUAL.md#fixed-block-card-history)
-and [current review](../reports/CURRENT_REVIEW.md).
+and [project Todo](../TODO.md#verification-and-history).
 
 ## Accounting7 policy and exact LP observation
 

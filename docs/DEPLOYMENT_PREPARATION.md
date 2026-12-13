@@ -52,7 +52,7 @@ and dependency closure and normal bytecode limits. A build does not verify
 actual deployment arguments or provide authority to act. Verify the matching
 artwork order and content review alongside the sale terms before configuration.
 See the [operator checks](OPERATOR_MANUAL.md#fixed-artwork-at-mint) and
-[qualification scope](../reports/CURRENT_REVIEW.md#fixed-artwork-at-mint-candidate).
+[qualification scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#fixed-artwork-at-mint-candidate).
 
 ### Frozen mint2 preparation profiles
 
@@ -255,7 +255,7 @@ synthetic Merkle sale and compares the observer at two confirmed anchors.
 Review `SALE.json` and `node/cleanup.json`. Keep the underlying capture private.
 A mismatched input digest, pending receipt, simulation or getter refusal
 invalidates that run. Preserve it and inspect the cause. Never resume against
-another node. [Recorded scope](../reports/CURRENT_REVIEW.md#v12-launch-and-recovery).
+another node. [Recorded scope](../TODO.md#evidence-by-release).
 
 ## Isolated local construction rehearsal
 

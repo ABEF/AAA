@@ -1,9 +1,9 @@
 name: Project Todo consistency
 on:
   push:
-    paths: ['TODO.md', 'docs/project-todo.json', 'scripts/sync-project-todo.py', '.github/workflows/project-todo.yml']
+    paths: ['TODO.md', 'docs/**', 'evidence/v12-audit-20261213/CHECKS.json', 'scripts/sync-project-todo.py', '.github/workflows/project-todo.yml']
   pull_request:
-    paths: ['TODO.md', 'docs/project-todo.json', 'scripts/sync-project-todo.py', '.github/workflows/project-todo.yml']
+    paths: ['TODO.md', 'docs/**', 'evidence/v12-audit-20261213/CHECKS.json', 'scripts/sync-project-todo.py', '.github/workflows/project-todo.yml']
   workflow_dispatch:
 permissions:
   contents: read

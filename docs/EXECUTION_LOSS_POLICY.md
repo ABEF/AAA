@@ -121,7 +121,7 @@ reporting schemas retain their own historical converter semantics.
 No already-deployed immutable contract acquires these controls from a config edit.
 Existing Anvil state, saved reviews and public simulation are unchanged. See
 [typed routes](TYPED_V4_ROUTES.md), the [operator manual](OPERATOR_MANUAL.md),
-[feature evidence](IMPLEMENTATION_STATUS.md) and [central Todo](../TODO.md).
+[project Todo](../TODO.md#tasks-by-area).
 
 The public website remains simulated. Historical native2 source/read profiles
 do not match current accounting7 merely through a configuration edit. Current

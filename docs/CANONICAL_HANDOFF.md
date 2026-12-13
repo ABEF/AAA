@@ -252,12 +252,12 @@ prefunds and classified backing still reconcile separately. [Exact layout](POSIT
 The 1,000-NFT V11 fixtures each carried 7,303 rows. The sparse run used up to
 eight wire rows per relay call. The dense run used two LP rows per call. Both
 measured a 4,411,307 gas peak inside their EVM call frames. Budget live work
-from fresh direct estimates and complete fees. [V11 measurements](../reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
+from fresh direct estimates and complete fees. [V11 measurements](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#e18-compact-v11-handoff).
 
 The historical V10 three-NFT rehearsal measured 385 export and 385 import calls
 through included receipts. Peak padded gas was 993,032 for export and 3,868,910
 for import. Measure the largest call and the complete sequence for the exact
-selected population, currency set, aliases and provider before freezing. [V10 evidence](../reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
+selected population, currency set, aliases and provider before freezing. [V10 evidence](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#e18-same-chain-cutover-and-funded-abort).
 
 ## Backing, cutoffs and late receipts
 

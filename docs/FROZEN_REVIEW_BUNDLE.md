@@ -43,9 +43,11 @@ it includes no excluded file contents. Untracked paths are not inventoried.
 The exact artwork catalogue/generator inputs, static analyzer configuration and
 fixed Keccak test vectors are included. The fixed vector JSON under `reports/`
 is a required test fixture, not a copied historical qualification report.
-Schema4 also admits exactly `reports/CURRENT_REVIEW.md`, so the single public
-assessment accompanies its reviewed source. Other report narratives remain
-excluded; schema1–3 keep their original admission and archive semantics.
+Use the root [Todo](../TODO.md) for the current review and decisions.
+Schema4 still admits the historical `reports/CURRENT_REVIEW.md` where it
+exists. The historical JSON ledger name remains allowed for earlier bundles.
+Never add either file to a new release to recreate an old manifest. Keep
+the original schema1–3 admission and archive semantics.
 
 The two exact callable-reference JSON inputs and generated Markdown are also
 included. If their generator is present, omitting any of those frozen inputs

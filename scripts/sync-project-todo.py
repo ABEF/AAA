@@ -1,58 +1,110 @@
-"""Generate or verify the contract repository's TODO.md; no publication side effects."""
+"""Validate the single project Todo. Only the progress summary is generated."""
 import argparse
+import collections
 import datetime
-import hashlib
 import json
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-STATUSES={'done':'Implemented','progress':'In progress','todo':'To do','excluded':'Not planned'}
+import re
+from urllib.parse import unquote
 
-def render():
-    data=json.loads((ROOT/'docs/project-todo.json').read_text(encoding='utf-8-sig'))
-    if data.get('schema')!=1:raise ValueError('Unsupported Todo schema')
-    datetime.date.fromisoformat(data['reviewed'])
-    ids=set();tasks=[]
-    for area in data['areas']:
-        if area['id'] in ids:raise ValueError('Duplicate area')
-        ids.add(area['id'])
-        for task in area['tasks']:
-            if task['id'] in ids or task['status'] not in STATUSES or not task['title'] or not task['text']:raise ValueError('Invalid task')
-            href=task.get('href')
-            if not isinstance(href,str) or not href or any(c in href for c in '\n\r()<>'):raise ValueError('Task requires a related-file link')
-            target=(ROOT/href.split('#',1)[0]).resolve()
-            if not target.is_relative_to(ROOT) or not target.is_file():raise ValueError('Task link must resolve to a repository file')
-            criteria=task.get('acceptance',[])
-            if not isinstance(criteria,list) or any(not isinstance(item,str) or not item.strip() or '\n' in item or '\r' in item for item in criteria):raise ValueError('Acceptance criteria must be nonempty single-line strings')
-            ids.add(task['id']);tasks.append(task)
-    digest=hashlib.sha256(json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
-    counts={key:sum(t['status']==key for t in tasks) for key in STATUSES}
-    md=f"# Project Todo\n\n**Reviewed {data['reviewed']} | Contracts undeployed | Not approved for production**\n\n"
-    md+='The single task list for the whole PoPL project. Open a task\'s acceptance criteria for the detailed release requirements. There is no Todo page on the public website.\n\n'
-    excluded=f" | {counts['excluded']} Not planned" if counts['excluded'] else ''
-    md+=f"**{counts['todo']} To do | {counts['progress']} In progress | {counts['done']} Implemented locally{excluded}**\n\n"
-    md+='Implemented means built and locally checked, not deployed or independently audited. Source publication, installed-service adoption and production qualification are separate milestones; this checklist does not approve deployment or rollout.\n\n'
-    md+='[Feature and evidence reference](docs/IMPLEMENTATION_STATUS.md) | [Release approval record](docs/RELEASE_CHECKLIST.md) | [Update procedure](docs/TODO_WORKFLOW.md)\n\n'
-    md+='[Smart contracts](#smart-contracts) | [Backend](#backend) | [Frontend](#frontend) | [Creator tasks](#creator-tasks--zzz-team) | [Testing](#testing--qualification) | [Security](#security--audit) | [Operations](#launch--operations) | [Future migration](#future-migration)\n\n'
-    for area in data['areas']:
-        md+=f"## {area['title']}\n\n{area['caption']}\n\n"
-        for task in sorted(area['tasks'],key=lambda t:('todo','progress','done','excluded').index(t['status'])):
-            md+=f"<a id=\"task-{task['id']}\"></a>\n\n"
-            marker='' if task['status']=='excluded' else f"[{'x' if task['status']=='done' else ' '}] "
-            md+=f"- {marker}**[{task['title']}]({task['href']})** - {STATUSES[task['status']]}. {task['text']}\n\n"
-            if task.get('acceptance'):
-                md+='  <details>\n  <summary>Acceptance criteria</summary>\n\n'
-                for item in task['acceptance']:md+=f'  - {item}\n'
-                md+='\n  </details>\n\n'
-        md+='\n'
-    md+='---\n\nGenerated from [the task ledger](docs/project-todo.json). Update that ledger, then run `python scripts/sync-project-todo.py`; use `--check` to detect stale generated content.\n\n'
-    md+=f'Snapshot SHA-256: `{digest}`.\n'
-    return md
+ROOT = Path(__file__).resolve().parents[1]
+STATUSES = ('To do', 'In progress', 'Implemented', 'Excluded')
+SUMMARY = re.compile(r'^<!-- progress -->\n(?:\*\*[0-9]+ tasks\*\* · [^\n]*\n)?<!-- /progress -->$', re.M | re.S)
+TASK = re.compile(r'\| <a id="task-([a-z0-9-]+)"></a>\[([^]|]+)\]\(([^)]+)\) '
+                  r'\| ([^|]+) \| ([^|]+) \| ([^|]+) \|')
+PACKAGE = re.compile(r'\| <a id="(p\d\d)"></a>\*\*(P\d\d)\*\* \[[^]|]+\]\([^)]+\) \| [^|]+ \|')
+PACKAGES = {f'P{i:02}' for i in range(1, 24)}
+
+
+def anchors(text):
+    """IDs used by the task list and simple GitHub heading fragments."""
+    result = set(re.findall(r'<a (?:id|name)="([^"]+)"', text))
+    for title in re.findall(r'^#{1,6}\s+(.+)$', text, re.M):
+        result.add(re.sub(r'[^\w -]', '', title.strip().lower()).replace(' ', '-'))
+    return result
+
+
+def verify_links(text, root):
+    ids = {root / 'TODO.md': anchors(text)}
+    for dest in re.findall(r'\]\(([^)\n]*)\)', text):
+        if dest.startswith('https://'):
+            continue
+        path, _, fragment = dest.partition('#')
+        target = (root / unquote(path or 'TODO.md')).resolve()
+        if (not dest or not target.is_relative_to(root) or not target.is_file()
+                or any(c in dest for c in '\r\n<> ')):
+            raise ValueError(f'Invalid local link {dest!r}')
+        if fragment:
+            if target not in ids:
+                ids[target] = anchors(target.read_text(encoding='utf-8-sig'))
+            if unquote(fragment) not in ids[target]:
+                raise ValueError(f'Missing section {dest}')
+
+
+def render(text, root=ROOT):
+    date = re.findall(r'\bReviewed (\d{4}-\d{2}-\d{2})\b', text)
+    if len(date) != 1:
+        raise ValueError('Expected a single project review date')
+    datetime.date.fromisoformat(date[0])
+    if (text.count('<!-- progress -->') != 1 or text.count('<!-- /progress -->') != 1
+            or not SUMMARY.search(text)):
+        raise ValueError('Expected a single bounded progress summary')
+    counts = collections.Counter()
+    ids, packages, used = set(), set(), set()
+    for number, line in enumerate(text.splitlines(), 1):
+        if '<a id="' not in line:
+            continue
+        package = PACKAGE.fullmatch(line)
+        if package:
+            slug, name = package.groups()
+            if slug != name.lower() or name in packages:
+                raise ValueError(f'Invalid or repeated package on line {number}')
+            packages.add(name)
+            continue
+        task = TASK.fullmatch(line)
+        if not task:
+            raise ValueError(f'Malformed row on line {number}')
+        key, title, href, status, refs, acceptance = task.groups()
+        if (key in ids or status not in STATUSES or not title.strip() or not acceptance.strip()
+                or href.startswith('https://')):
+            raise ValueError(f'Invalid or repeated task {key}')
+        tokens = refs.split()
+        group = {ref for ref in PACKAGES if f'[{ref}](#{ref.lower()})' in tokens}
+        if not group or len(group) != len(tokens):
+            raise ValueError(f'Invalid package references for {key}')
+        ids.add(key)
+        used.update(group)
+        counts[status] += 1
+    if packages != PACKAGES or used != packages:
+        raise ValueError('All 23 packages need definitions and task coverage')
+    # The historical coverage proof only protects published anchors.
+    # Current text, state and package assignments live solely in TODO.md.
+    baseline = root / 'evidence/v12-audit-20261213/CHECKS.json'
+    original = json.loads(baseline.read_text(encoding='utf-8'))['package_tasks']
+    missing = set().union(*original.values()) - ids
+    if missing:
+        raise ValueError(f'Missing original task IDs {sorted(missing)}')
+    verify_links(text, root)
+    summary = ' · '.join(f'{counts[key]} {key.lower()}' for key in STATUSES)
+    return SUMMARY.sub(f'<!-- progress -->\n**{len(ids)} tasks** · {summary}\n<!-- /progress -->', text)
+
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check',action='store_true');args=parser.parse_args()
-    path=ROOT/'TODO.md';content=render()
-    if args.check:
-        if not path.is_file() or path.read_text(encoding='utf-8')!=content:raise SystemExit('TODO.md is stale; regenerate before publishing')
-    else:path.write_text(content,encoding='utf-8',newline='\n')
-    print('Project Todo '+('verified.' if args.check else 'generated.'))
-if __name__=='__main__':main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='Validate without editing')
+    args = parser.parse_args()
+    path = ROOT / 'TODO.md'
+    text = path.read_text(encoding='utf-8')
+    try:
+        checked = render(text)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if checked != text:
+        if args.check:
+            raise SystemExit('Todo summary is stale. Run python scripts/sync-project-todo.py')
+        path.write_text(checked, encoding='utf-8', newline='\n')
+    print('Project Todo verified.')
+
+
+if __name__ == '__main__':
+    main()
