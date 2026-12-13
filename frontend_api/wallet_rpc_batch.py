@@ -85,7 +85,7 @@ def _exchange(rpc, url, rows, *, token_health=False, lengths=None):
                        for i, (method, params) in pending.items()], separators=(',', ':')).encode()
     if lengths is not None and len(body) > 65536:
         raise RpcError('Wallet helper request exceeds bounds')
-    consume('posts')
+    _charge(rpc, 'posts')
     try:
         raw = rpc._read_http(url, body)
     finally:
@@ -146,7 +146,16 @@ def _exchange(rpc, url, rows, *, token_health=False, lengths=None):
     return tuple(values[i] for i in pending)
 
 
-def read(rpc, requests, *, token_health=False):
+def _charge(rpc, kind):
+    session = getattr(rpc, '_wallet_session', None)
+    if session is None:
+        consume(kind)
+    else:
+        with session.budget_lock:
+            consume(kind)
+
+
+def read(rpc, requests, *, token_health=False, gate=None):
     if (type(rpc) is not Rpc or type(token_health) is not bool or
             type(requests) is not list or not 1 <= len(requests) <= MAX_ROWS or
             checkpoint() is None):
@@ -160,19 +169,30 @@ def read(rpc, requests, *, token_health=False):
         if rows and captured[1] != rows[0][1][1]:
             raise ValueError('Mixed wallet RPC blocks')
         rows.append((method, captured))
-    return _send(rpc, rows, token_health=token_health)
+    return _send(rpc, rows, token_health=token_health, gate=gate)
 
 
-def _send(rpc, rows, *, token_health=False, lengths=None):
+def _send(rpc, rows, *, token_health=False, lengths=None, gate=None):
     if type(rpc) is not Rpc or checkpoint() is None or not 1 <= len(rows) <= MAX_ROWS:
         raise ValueError('Expected bounded wallet RPC transport')
     for _ in rows:
-        consume('calls')
+        _charge(rpc, 'calls')
     attempts = max(rpc.retries, len(rpc.urls))
+    paired = False
     for attempt in range(attempts):
+        if gate is not None and gate.broken:
+            raise RpcError('Sibling wallet group refused')
         url = rpc.active_url
         try:
             _exchange(rpc, url, [('eth_chainId', [])] * len(rows))
+            # A retry checks the chain again. It never waits for a successful
+            # sibling to repeat its work or spends a second request budget.
+            if gate is not None:
+                if not paired:
+                    gate.wait(timeout=timeout(25))
+                    paired = True
+                if gate.broken:
+                    raise RpcError('Sibling wallet group refused')
             return _exchange(rpc, url, rows, token_health=token_health, lengths=lengths)
         except WorkLimit:
             raise

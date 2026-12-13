@@ -12,6 +12,13 @@ before an authorized complete trial. Compare to actual reviewed ledger
 state and include compute billing. Tracing, live fees and keeper readiness
 require their own checks.
 
+For [request-scoped connections](FRONTEND_API.md#connection-reuse-and-paired-v12-reads),
+confirm direct verified TLS, HTTP/1.1 persistence, supported framing,
+two simultaneous groups per worker and peak bursts across workers.
+Allow for retries and connection churn across requests. A quota refusal
+stops the view. Do not retry around it. Artificial delay on loopback
+does not measure remote compute cost, TLS setup time or provider queues.
+
 The existing `keeper.probe` has two explicit read-only profiles. Neither approves
 a provider, deployment, signer or release. It can run before PoPL contracts exist.
 The [production observer](PRODUCTION_PREFLIGHT.md) remains the separate check for

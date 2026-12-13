@@ -1,5 +1,75 @@
 # Current project review
 
+## V12 transport qualification
+
+**13 December 2026 · P05 and P17–19 remain open.** Request-local
+HTTP/1.1 connections and paired reads passed two isolated Ubuntu
+workloads with added delay. Production provider performance remains
+unverified. [Checks and hashes](../evidence/v12-transport-20261213/INDEX.json) ·
+[receipts](../evidence/v12-transport-20261213/RUNS.json) ·
+[manifest](../evidence/v12-transport-20261213/MANIFEST.json) ·
+[operator procedure](../docs/OPERATOR_MANUAL.md#qualify-v12-wallet-reads-on-ubuntu).
+
+| Synthetic Ubuntu workload | Delay per POST | Connections / POSTs | Elapsed | Final snapshot age | Time left |
+| --- | --- | ---: | ---: | ---: | ---: |
+| K2 · one owner of 1,000 NFTs | 5 ms | 70 / 6,042 | 97.458 s | 97.489 s | 22.511 s |
+| K1 · four owners of 250 NFTs each | 2 ms, 265 spikes at 12 ms and one disconnect | 281 / 16,969 | 94.662 s | 95.549 s | 24.451 s |
+
+**Safeguards.** The new `wallet_transport_batch` option is off by
+default. One endpoint allows two simultaneous independent groups of
+up to 16 reads at a single confirmed hash. Multi-endpoint reads retain
+serial failover. Each row keeps its chain verification. Both groups must
+pass preflight before data. Separate sockets and request ID sequences
+prevent responses from being interchanged. The caller validates and
+publishes the whole stage in order. The shared budget still allows
+1,024 calls, 2,048 POSTs, 25 seconds per request, 30 seconds in the
+supervisor and 120 seconds of snapshot age. The process closes both
+connections before returning its result. No cross-request caching.
+
+**What matched.** Compared with [J2/J1](#v12-binding-reads), all
+accepted method counts, wallet inventory digests, LP and claimable ETH
+totals and block proofs matched. All 175 GETs passed. Each client
+checked 66 currencies, 17 earnings pages, both LP legs, 86,400 seconds
+of history, eight cards and 602 independent raw getters. Both runs
+used fresh checkpoints at height 21 with 93 runtime pins, a confirmed
+snapshot at 99 and a final head of 110. Each scenario totals 2,500,000
+synthetic USD of LP and 96,000 wei claimable.
+
+All 2,986 and 8,344 data POSTs respectively followed matching
+same-socket chain checks in the lab. Peak concurrent POSTs were two
+and seven. K1 lost one one-row chain check before processing. The retry
+cost one additional POST, with 90,617 attempted and 90,616 accepted
+methods. No data row was skipped or repeated. K2 accepted 31,654
+methods. Slowest requests took 4.419 and 4.060 seconds. API memory
+peaked at 138,625,024 and 375,533,568 bytes under the shared 512 MiB
+limit. Memory event counters stayed zero. Both private units were removed.
+
+**Targeted controls.** Six HTTP and seven orchestration tests passed.
+An initial test exposed a race that could mask a terminal HTTP refusal
+behind a sibling cancellation. The corrected path preserves terminal
+errors and budget exhaustion. Only the two affected refusal and limit
+checks were repeated. A disposable local TLS check rejected an untrusted
+issuer and wrong hostname before sending HTTP and then reused one trusted
+connection for four POSTs.
+
+A separate [Windows loopback comparison](../rehearsal/v12-backend/verify_transport.py)
+held the input constant at 64 direct getter words, four groups and eight
+POSTs. At 34 ms artificial delay the stage took 343 ms serial and 156 ms
+paired. At 109 ms it took 953 ms and 484 ms. Each pair of measurements
+is a single sample. The Ubuntu runs used different delays from J2/J1.
+They establish correctness under those delays, without measuring a
+whole-wallet speedup or a live provider's latency.
+
+**Remaining qualification.** Real TLS setup and regional provider
+queues, historical state, compute charges, quota refusals, actual
+contract gas and all four helper programs still require measurement.
+Each wallet still sends 1,024 individual chain POSTs, and only independent
+groups overlap. The [earlier Pinax extrapolation](#v12-binding-reads)
+therefore remains a warning. Distinct client IPs do not cover the
+[shared-IP limit](../docs/AUDIT_FINDINGS.md#v12-wallet-provider-capacity).
+Browser, reorg, lineage and sustained-load checks remain open. No public
+transactions, deployment, sealing, signer or service adoption.
+
 ## V12 binding reads
 
 **13 December 2026 · P05 and P17–19 remain open.** The opt-in reader

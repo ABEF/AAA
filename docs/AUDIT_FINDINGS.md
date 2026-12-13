@@ -57,6 +57,14 @@ only. No fallback or production service has qualified. Preserve the
 [grouping results](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
 and [ledger savings](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads).
 
+**Connection reuse tested in isolation.** [K2 and K1](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
+passed with simulated delays, including K1 congestion and one lost
+preflight. Paired stages overlap independent reads. The total successful
+method demand remains unchanged. Confirm direct HTTPS compatibility,
+request-level TLS cost, two sockets per worker and quota headroom before
+adoption. Multi-endpoint failover remains serial. The single-stage
+34/109 ms comparisons cannot establish full wallet performance.
+
 **Remaining exposure.** [V12 binding reads](../reports/CURRENT_REVIEW.md#v12-binding-reads)
 cut individual chain checks from 2,199 to 1,024 per wallet. At the previous
 Pinax sample mean that changes the estimate for these checks alone from

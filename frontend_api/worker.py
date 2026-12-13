@@ -53,7 +53,8 @@ def _run(output, config, activation_config, action, payload, transaction_config=
         from frontend_api.activation import ActivationTransactions, ActivationInputError
         p = (Projection(config) if checkpoint_admission is None else
              Projection(config, _checkpoint_admission=checkpoint_admission))
-        with request_scope():
+        from frontend_api.wallet_transport import transport
+        with request_scope(), transport(p):
             if action == 'protocol':
                 result = p.protocol()
             elif action == 'mint_readiness':

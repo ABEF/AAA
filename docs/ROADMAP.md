@@ -28,7 +28,10 @@ single-owner case and four concurrent 250-ID views. The
 [binding](../reports/CURRENT_REVIEW.md#v12-binding-reads) improvements
 bring those workloads to 31,654 and 90,616 RPC methods respectively
 (6,042 and 16,968 POSTs). Individual chain requests fell to 1,024 per
-wallet. The [Ubuntu provider comparison](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+wallet. [Paired V12 reads](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
+passed isolated latency and interruption checks under 120 seconds.
+Measure the remaining sequential work, connection startup and burst rates
+in a regional archive trial. The [Ubuntu provider comparison](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
 covered three programs on Pinax. Verify the fourth against 105 direct
 getters on the actual reviewed graph and compare regional archive
 plans against the recorded workload. Verify quotas

@@ -139,6 +139,31 @@ earnings still require every relevant proof. Transport interruptions can
 retry the entire group within existing attempt and request limits. No
 fallback to scalar reads, a newer block or zero amounts after group failure.
 
+#### Connection reuse and paired V12 reads
+
+The optional integer `wallet_transport_batch: 1` requires all six
+preceding flags. Only the private read worker for original V12 uses it.
+Each request owns a [direct HTTP/1.1 session](../frontend_api/wallet_http.py).
+HTTPS verifies certificates and hostnames. HTTP is for loopback only.
+No proxy inheritance, user information in URLs, redirects or compression.
+The reader accepts a single bounded Content-Length or plain chunked framing
+without extensions or trailers. Treat incompatible framing as a refusal.
+The 8 MiB outer, 1 MiB group and 64 KiB helper bounds remain.
+
+For a single endpoint, [the worker](../frontend_api/wallet_transport.py)
+overlaps two independent groups of up to 16 reads within one verification
+stage at the same block hash. A group never skips its chain checks. Both
+preflights must pass before either data POST. The sibling has a separate
+socket and request IDs. Both share the original budget and expiry clocks.
+Only the caller can publish results, in order, after all groups validate.
+A retry repeats the failed group's chain checks. A failed stage cannot
+publish partial data. Fixed helper calls, header, lifecycle and final
+checks keep their existing order. Multiple URLs retain serial failover.
+
+The child joins its worker and closes its connections at request end.
+There is no cross-request socket or result reuse. This option changes
+neither website routes nor responses. [Setup and recovery](OPERATOR_MANUAL.md#qualify-v12-wallet-reads-on-ubuntu).
+
 ### V12 deployment identity
 
 Use all 26 distinct reviewed roles including `seadrop` and `seadrop_mint`.

@@ -5,7 +5,7 @@ deployment, chain provider, key, signer or runtime acceptance is implied.
 """
 from collections import Counter, deque
 from contextlib import contextmanager
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import threading
@@ -34,7 +34,8 @@ def _population(base, distinct):
 
     bind_v12(base.config, c, put, inner.codes)
     base.config.update(wallet_read_batch=1, wallet_summary_batch=1, wallet_rpc_batch=1,
-                       wallet_proof_batch=1, wallet_royalty_batch=1, wallet_binding_batch=1)
+                       wallet_proof_batch=1, wallet_royalty_batch=1, wallet_binding_batch=1,
+                       wallet_transport_batch=1)
     # Freeze both physical legs before the financial-history fixture layers
     # its currency/claim replies on the same plain getter dictionary.
     q.secondary, q.secondary_count, q.summed = 124, 1, (130, 240)
@@ -162,7 +163,6 @@ class _Pinned:
     def __init__(self, history, inner, c):
         self.history, self.codes, self.nft = history, inner.codes, c['nft']
         self.hash = history.hash
-        self.calls = Counter()
         self.safe = 98
         self.states = {self.hash(21): _Batches(inner.responses.copy(), c)}
 
@@ -175,7 +175,6 @@ class _Pinned:
     def call(self, method, params=None):
         if method not in ('eth_chainId', 'eth_blockNumber', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode'):
             raise ValueError('Unsupported fixture RPC method')
-        self.calls[method] += 1
         if method == 'eth_chainId' and not params:
             return 31337
         if method == 'eth_blockNumber' and not params:
@@ -203,8 +202,36 @@ class _Pinned:
         return batch.scalar(req['to'], req['data'])
 
 
-class _Server(HTTPServer):
+class _Server(ThreadingHTTPServer):
+    # A persistent idle socket must not stall the other workers. Allow
+    # bounded teardown overlap, then join all handlers on server_close.
+    daemon_threads = False
+    block_on_close = True
     request_queue_size = 16
+
+    def __init__(self, *args):
+        self.slots = threading.BoundedSemaphore(16)
+        super().__init__(*args)
+
+    def process_request(self, request, client_address):
+        if not self.slots.acquire(blocking=False):
+            self.lab.error('HandlerLimit')
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.slots.release()
+
+    def handle_error(self, request, client_address):
+        self.lab.error('UnexpectedSocketFailure')
 
     def get_request(self):
         sock, client = super().get_request()
@@ -260,12 +287,22 @@ def _requests(payload):
 
 
 class _ReadOnly(BaseHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+    disable_nagle_algorithm = True
+
+    def setup(self):
+        super().setup()
+        self.preflight = None
+        lab = self.server.lab
+        with lab.lock:
+            lab.connections += 1
+            self.sequence = lab.connections
+
     def log_message(self, *args):
         pass
 
     def do_POST(self):
         lab = self.server.lab
-        lab.posts += 1
         try:
             size = int(self.headers.get('Content-Length', '0'))
             if (self.path != '/' or not 1 <= size <= MAX_REQUEST or self.headers.get('Transfer-Encoding')
@@ -273,31 +310,44 @@ class _ReadOnly(BaseHTTPRequestHandler):
                 raise ValueError('Invalid fixture RPC transport')
             payload = json.loads(self.rfile.read(size), object_pairs_hook=_unique)
             batch = type(payload) is list
-            lab.batches += int(batch)
             requests = _requests(payload)
-            if not batch and requests[0]['method'] == 'eth_chainId':
-                lab.single_chain += 1
-            if batch and requests[0]['method'] == 'eth_call' and 'to' not in requests[0]['params'][0]:
-                for row in requests:
-                    program = row['params'][0]['data']
-                    binding = lab.rpc.states[lab.rpc.hash(99)].binding_code
-                    if program.startswith(binding) != (len(requests) == 1):
-                        raise ValueError('Wrong binding group')
-                lab.helper_groups[len(requests)] += 1
-            answers = []
-            # Deliberately reverse replies. The client must join by RPC ID.
-            for request in reversed(requests):
-                method = request['method']
-                result = lab.rpc.call(method, request['params'])
-                answers.append(dict(jsonrpc='2.0', id=request['id'],
-                                    result=hex(result) if method == 'eth_chainId' else result))
-            data = json.dumps(answers if batch else answers[0]).encode()
-            if len(data) > MAX_REQUEST:
-                raise ValueError('Unexpected fixture RPC response size')
-            lab.calls.update(row['method'] for row in requests)
+            chain = requests[0]['method'] == 'eth_chainId'
+            shape = (batch, len(requests))
+            if not chain and self.preflight != shape:
+                raise ValueError('Missing same-socket chain check')
+            self.preflight = None
+            # Delay outside the ledger lock so independent sockets can
+            # overlap. The interrupted POST counts on the wire but does not
+            # reach the ledger. Its replacement needs a new chain check.
+            with lab.lock:
+                lab.posts += 1
+                lab.batches += int(batch)
+                lab.single_chain += int(chain and not batch)
+                spike = lab.distinct and lab.posts % 64 == 0
+                delay_ms = 12 if spike else lab.base_ms
+                lab.spikes += int(spike)
+                lab.planned_ms += delay_ms
+                lab.inflight += 1
+                lab.peak = max(lab.peak, lab.inflight)
+                interrupt = lab.distinct and not lab.dropped and chain and shape == (True, 1)
+                if interrupt:
+                    lab.dropped = self.sequence
+            try:
+                time.sleep(delay_ms / 1000)
+                if interrupt:
+                    self.close_connection = True
+                    return
+                with lab.lock:
+                    data = self.answer(lab, requests, batch)
+                    if chain:
+                        self.preflight = shape
+                    else:
+                        lab.guarded += 1
+            finally:
+                with lab.lock:
+                    lab.inflight -= 1
         except Exception as exc:
-            if len(lab.errors) < 8:
-                lab.errors.append(type(exc).__name__)
+            lab.error(type(exc).__name__)
             self.send_error(400, 'Unsupported fixture request')
             return
         self.send_response(200)
@@ -305,6 +355,28 @@ class _ReadOnly(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+    @staticmethod
+    def answer(lab, requests, batch):
+        if batch and requests[0]['method'] == 'eth_call' and 'to' not in requests[0]['params'][0]:
+            for row in requests:
+                program = row['params'][0]['data']
+                binding = lab.rpc.states[lab.rpc.hash(99)].binding_code
+                if program.startswith(binding) != (len(requests) == 1):
+                    raise ValueError('Wrong binding group')
+            lab.helper_groups[len(requests)] += 1
+        answers = []
+        # Deliberately reverse replies. The client must join by RPC ID.
+        for request in reversed(requests):
+            method = request['method']
+            result = lab.rpc.call(method, request['params'])
+            answers.append(dict(jsonrpc='2.0', id=request['id'],
+                                result=hex(result) if method == 'eth_chainId' else result))
+        data = json.dumps(answers if batch else answers[0]).encode()
+        if len(data) > MAX_REQUEST:
+            raise ValueError('Unexpected fixture RPC response size')
+        lab.calls.update(row['method'] for row in requests)
+        return data
 
 
 class _Lab:
@@ -322,7 +394,17 @@ class _Lab:
         self.calls = Counter()
         self.helper_groups = Counter()
         self.posts = self.batches = self.single_chain = 0
+        self.lock = threading.Lock()
+        self.distinct = distinct
+        self.base_ms = 2 if distinct else 5
+        self.connections = self.peak = self.inflight = self.guarded = 0
+        self.dropped = self.planned_ms = self.spikes = 0
         self.errors = []
+
+    def error(self, label):
+        with self.lock:
+            if len(self.errors) < 8:
+                self.errors.append(label)
 
     def finalize(self):
         """Append a fresh 99 after offline construction at 21. Never retime an existing block."""

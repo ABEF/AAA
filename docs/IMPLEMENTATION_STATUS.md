@@ -91,6 +91,12 @@ passed across two isolated Ubuntu runs with fresh checkpoints. The fourth
 program passed synthetic EVM checks and still requires direct comparisons
 on actual V12 contracts.
 
+[V12 connection reuse](../reports/CURRENT_REVIEW.md#v12-transport-qualification)
+is opt-in on the private read worker. K2 and K1 passed with artificial
+delay, including a K1 interruption and 265 congestion spikes. All 175
+requests completed and accepted method counts matched J2/J1. No service
+or wallet changes have been adopted.
+
 The [read-only provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
 checks the first three helper programs, archived code, height, decimals and an
 event. Header and connection diagnostics remain separate. The

@@ -175,6 +175,8 @@ class Projection:
             expected.add('wallet_summary_batch')
         if isinstance(config, dict) and 'wallet_rpc_batch' in config:
             expected.add('wallet_rpc_batch')
+        if isinstance(config, dict) and 'wallet_transport_batch' in config:
+            expected.add('wallet_transport_batch')
         if isinstance(config, dict) and 'wallet_binding_batch' in config:
             expected.add('wallet_binding_batch')
         if isinstance(config, dict) and 'wallet_royalty_batch' in config:
@@ -232,6 +234,10 @@ class Projection:
         if (type(self.wallet_binding_batch) is not int or self.wallet_binding_batch not in (0, 1)
                 or self.wallet_binding_batch and not self.wallet_royalty_batch):
             raise ValueError('Binding reader requires the complete V12 wallet profile')
+        self.wallet_transport_batch = config.get('wallet_transport_batch', 0)
+        if (type(self.wallet_transport_batch) is not int or self.wallet_transport_batch not in (0, 1)
+                or self.wallet_transport_batch and not self.wallet_binding_batch):
+            raise ValueError('Wallet transport requires the complete V12 binding profile')
         # Builders, unsigned preparation, injected transports and unprepared
         # projections keep their ordinary scalar transport. Only the private
         # read worker has a fully checked admission and its own real client.

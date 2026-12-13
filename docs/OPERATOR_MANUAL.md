@@ -179,8 +179,23 @@ beyond its published or agreed limits.
 
 **Read-only operator.** Use an isolated Ubuntu host or temporary unit with
 a private loopback network. No signer, RPC credentials or existing database
-are needed for the synthetic check. See the [package and measurements](../evidence/v12-binding-reads-20261213/INDEX.json)
+are needed for the synthetic check. See the [package and measurements](../evidence/v12-transport-20261213/INDEX.json)
 and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
+
+**Before enabling connection reuse**, qualify direct TLS access. Use
+a reviewed HTTPS URL, a trusted issuer and a matching certificate name.
+A proxy-only route, URL user information, redirects, compressed responses,
+chunk extensions or trailers are incompatible. Keep private paths and
+query parameters out of logs. Check HTTP/1.1 persistence, quota and burst
+billing. One URL allows two simultaneous upstream groups per active
+worker. Multiple URLs keep serial failover. No socket spans API requests.
+
+For an isolated comparison of four independent 16-row groups, run
+`python -I -B rehearsal/v12-backend/verify_transport.py`. This starts
+only a loopback listener. At both 34 and 109 ms per POST expect the same
+64 exact words and eight POSTs, with eight serial connections in the
+control and two concurrent connections in the new mode. Timings depend on
+the host. This procedure does not qualify TLS or the complete wallet.
 
 **Before enabling the new binding reader**, check the pinned program
 in a clean checkout with reviewed Windows solc 0.8.26 and Anvil binaries.
@@ -262,13 +277,17 @@ a fifth activation. Never use these overrides against a live provider.
    For this exact fixture each wallet must show 34 inventory calls,
    25 raw cohort calls, eight effective cohort calls and 35 binding
    calls. Expect 1,024 individual chain POSTs per wallet plus grouped
-   checks. J2 uses 31,654 methods in 6,042 POSTs. J1 uses 90,616 methods
-   in 16,968 POSTs across four distinct client IPs. Compare the
-   [receipts](../evidence/v12-binding-reads-20261213/RUNS.json). A single
-   shared client key requires separate admission review.
+   checks. In `single` inject 5 ms on all 6,042 POSTs, with 31,654
+   methods. In `distinct` inject 2 ms normally, 12 ms on every 64th
+   attempt and drop one initial one-row chain preflight. Require exactly
+   16,969 attempted POSTs, 90,616 accepted methods and one additional
+   interrupted chain check. Compare [receipts](../evidence/v12-transport-20261213/RUNS.json).
+   Verify each data POST follows a matching chain check on the same
+   socket in this lab. A shared client key requires separate admission review.
 4. For a separately approved provider trial use the real read configuration,
    **never the lab archive**. Set integer `wallet_read_batch`, `wallet_summary_batch`,
-   `wallet_rpc_batch`, `wallet_proof_batch`, `wallet_royalty_batch` and `wallet_binding_batch` to `1`
+   `wallet_rpc_batch`, `wallet_proof_batch`, `wallet_royalty_batch`,
+   `wallet_binding_batch` and `wallet_transport_batch` to `1`
    before building a new reviewed catalogue and checkpoint2. Start a fresh
    read-only listener with `--reuse-checkpoint-admission`. Verify batch
    IDs, provider size and rate limits, full raw amounts, historical logs,
@@ -281,11 +300,19 @@ a fifth activation. Never use these overrides against a live provider.
    reader with its own matching configuration, catalogue and checkpoint.
    Never edit an old pin or restart the keeper to resolve a read error.
 
-**Switching modes.** All flags are integers 0 or 1. The binding
-option defaults off and requires the other five. Omit `wallet_binding_batch`
-to use the prior royalty groups. Also omit `wallet_royalty_batch` to
-return to grouped deployment proofs. Omit all three of those last flags
-(including `wallet_proof_batch`) for earlier RPC grouping. The binding
+**Interruption or refusal.** On a lost connection, the bounded retry
+rechecks the failed group. Never replay a view by hand against a different
+head. A certificate failure, HTTP 429 or invalid framing stops the request.
+Check endpoint health, TLS, supported response framing and quotas. Wait
+for capacity before starting a fresh view. Never raise deadlines or
+rotate around a refusal. Both threads share the original work budget.
+
+**Switching modes.** All seven flags are integers 0 or 1. Connection
+reuse defaults off and requires the other six. First omit
+`wallet_transport_batch` to return to serial binding reads. Also omit
+`wallet_binding_batch` to return to royalty groups. Then omit
+`wallet_royalty_batch` for grouped deployment proofs. Omit
+`wallet_proof_batch` too for the original RPC groups. The transport, binding
 and royalty options require original V12 mint3 and
 private reviewed checkpoint admission. A missing currency result, wrong
 chain, conflicting reply or expired anchor stops the view. Never fill

@@ -1,0 +1,192 @@
+{
+  "checks": {
+    "controlled_windows_http": [
+      {
+        "connections": 8,
+        "delay_ms": 34,
+        "direct_words": 64,
+        "peak": 1,
+        "posts": 8,
+        "seconds": 0.343,
+        "transport": 0
+      },
+      {
+        "connections": 2,
+        "delay_ms": 34,
+        "direct_words": 64,
+        "peak": 2,
+        "posts": 8,
+        "seconds": 0.156,
+        "transport": 1
+      },
+      {
+        "connections": 8,
+        "delay_ms": 109,
+        "direct_words": 64,
+        "peak": 1,
+        "posts": 8,
+        "seconds": 0.953,
+        "transport": 0
+      },
+      {
+        "connections": 2,
+        "delay_ms": 109,
+        "direct_words": 64,
+        "peak": 2,
+        "posts": 8,
+        "seconds": 0.484,
+        "transport": 1
+      }
+    ],
+    "correction": "Initial paired preflight test reported a generic sibling cancellation for an HTTP refusal. Preserved terminal refusal priority. Rechecked affected preflight cancellation and shared limit cases only.",
+    "focused_new_methods_passed": {
+      "tests_python/test_v12_transport.py": [
+        "test_flag_identity_injected_transport_and_nested_refusal",
+        "test_reversed_parallel_groups_barrier_then_sequential_tail",
+        "test_foreign_chain_or_http_refusal_stops_both_data_groups",
+        "test_late_cross_lane_id_publishes_no_partial_response",
+        "test_retry_repeats_chain_only_for_disconnected_group",
+        "test_shared_budget_exhaustion_and_wall_expiry",
+        "test_multihost_keeps_serial_cursor"
+      ],
+      "tests_python/test_wallet_http.py": [
+        "test_exact_url_lifetime_reuse_and_clean_server_close",
+        "test_two_threads_use_separate_persistent_connections",
+        "test_interrupted_or_short_reply_never_replayed_by_transport",
+        "test_refusals_do_not_follow_redirects_or_reuse_damaged_connections",
+        "test_deadlines_cover_the_whole_exchange",
+        "test_invalid_targets_tls_identity_and_required_scope"
+      ]
+    },
+    "manual_tls": "Disposable loopback certificate. Untrusted CA and wrong hostname refused before HTTP. Four successful trusted POSTs on one connection. No real TLS provider claim."
+  },
+  "cleanup": {
+    "active_state": "inactive",
+    "load_state": "not-found",
+    "main_pid": 0,
+    "temporary_units_collected": true
+  },
+  "comparisons": {
+    "k1": {
+      "accepted_methods": 90616,
+      "age_s": 95.549,
+      "attempted_methods": 90617,
+      "baseline": "j1",
+      "connections": 281,
+      "duration_seconds": 94.66152,
+      "guarded_data_posts": 8344,
+      "margin_s": 24.451,
+      "peak_inflight": 7,
+      "wire_posts": 16969
+    },
+    "k2": {
+      "accepted_methods": 31654,
+      "age_s": 97.489,
+      "attempted_methods": 31654,
+      "baseline": "j2",
+      "connections": 70,
+      "duration_seconds": 97.458051,
+      "guarded_data_posts": 2986,
+      "margin_s": 22.511,
+      "peak_inflight": 2,
+      "wire_posts": 6042
+    }
+  },
+  "date": "2026-12-13",
+  "full_provider_qualified": false,
+  "notes": [
+    "Synthetic HTTP over private Ubuntu loopback with per-POST delays. Four distinct IPs in the concurrent mode. Historical balances and protocol values from a synthetic ledger. Snapshot age includes starting age. Direct checks are outside the wire counters.",
+    "K2 adds 5 ms to every POST. K1 adds 2 ms except 12 ms every 64th attempt and disconnects before processing one chain-ID batch. Counts in calls include accepted methods only. Wire posts include the dropped attempt.",
+    "Compare with J2/J1 for inventory and identical accepted method counts only. Wall time has different test conditions. The isolated Windows serial and paired comparison is one 64-row stage.",
+    "No real provider, production graph, shared key, lineage, site, sustained capacity or service adoption. No public transactions, deployment or signing."
+  ],
+  "previous_wallet_fields_compared": [
+    "client",
+    "count",
+    "inventory_sha256",
+    "summary",
+    "descriptors",
+    "pages",
+    "history_seconds",
+    "block_number",
+    "block_hash",
+    "final_head",
+    "cards",
+    "raw_getters",
+    "successes",
+    "ok",
+    "stage"
+  ],
+  "production_approved": false,
+  "profile": "V12 wallet_transport_batch 1",
+  "release": {
+    "base": "df4cf797a6c7efe7dad9786e759f8f356332c8af",
+    "final_archive": "e2c475f194495c50cb669b0e964cb068257140bd918a174b2198983dcfd90281",
+    "fixture_files": 90,
+    "normalized_sources_sha256": "8bede678370b9f64371d84cc286ef38504ec98049908c67c82e212792bd474d8",
+    "runtime_files": 83
+  },
+  "restrictions": {
+    "api_memory_bytes": 536870912,
+    "group_max": 16,
+    "history_s": 86400,
+    "logical_calls": 1024,
+    "read_workers": 4,
+    "request_deadline_s": 25,
+    "request_posts": 2048,
+    "snapshot_s": 120,
+    "sockets_per_request": 2,
+    "unit_properties": [
+      "DynamicUser=yes",
+      "PrivateNetwork=yes",
+      "PrivateTmp=yes",
+      "ProtectSystem=strict",
+      "ProtectHome=yes",
+      "NoNewPrivileges=yes",
+      "RestrictSUIDSGID=yes",
+      "PrivateDevices=yes",
+      "CapabilityBoundingSet=",
+      "MemoryMax=1024M",
+      "MemorySwapMax=0",
+      "TasksMax=64",
+      "Nice=5",
+      "Delegate=memory",
+      "RuntimeMaxSec=540",
+      "TimeoutStopSec=10",
+      "RestrictAddressFamilies=AF_UNIX AF_INET",
+      "ProtectKernelModules=yes",
+      "ProtectKernelTunables=yes",
+      "ProtectKernelLogs=yes",
+      "ProtectClock=yes",
+      "LockPersonality=yes",
+      "LimitCORE=0",
+      "UMask=0077",
+      "CPUQuota=180%"
+    ],
+    "worker_envelope_s": 30
+  },
+  "schema": 1,
+  "sha256": {
+    "evidence/v12-binding-reads-20261213/INVENTORY.json": "3c7538650dff15d443186349ed6f6ace9b444a62819f46514bbe046b676c5abc",
+    "evidence/v12-binding-reads-20261213/RUNS.json": "f126e2de761bf140b0b8b0bbd7e9f69bb475c720b0f1e0ac13f05e40bca0487d",
+    "evidence/v12-rpc-benchmark-20261213/INDEX.json": "c484971b3790fcff78ea4699a66a0d1d4fa8fb424912b2cac48e8885eed87117",
+    "evidence/v12-transport-20261213/INVENTORY.json": "7ce4362526ae7dafce363aa2f84f108cb2dccc1e47c0920001a80a8452112a2b",
+    "evidence/v12-transport-20261213/MANIFEST.json": "8482351154390f3df9188307b6eedfaf94ec0905dfa3917684a64455b28dcad4",
+    "evidence/v12-transport-20261213/RUNS.json": "08fa5ff7a30f3d0291435070e654624889e0ced504e176c70197bf7e4ec97d8a",
+    "frontend_api/canonical_cache.py": "9cf9e9dccf6fff57b712fe2d6daa878404c720c35087b86b735965d626dbd612",
+    "frontend_api/earnings_checkpoint.py": "cce2ab36ca520bca809be8db0c74aedf4a720003a65dd8ae0a3c1df25d668444",
+    "frontend_api/service.py": "f350b61a7db40f8d2032cb72928b94d6d475c40f74a9c137a24b1fd97ad57241",
+    "frontend_api/wallet_http.py": "ff64f44d39f73808ba127836e5c93cada820398765dd8ae179c24a9e5c40c885",
+    "frontend_api/wallet_rpc_batch.py": "ea5d60a89aa70b22c28a09941bd178a04087eeba5dc66eeed9e6f2f5ee63578e",
+    "frontend_api/wallet_transport.py": "e30a42a2ac628d5d36302e2be0d096e1edbaff9873aa37830b619463733ecb46",
+    "frontend_api/worker.py": "11e4ffe76714d748cdea7172f2794e4dce9ef5b9a341873fa6d9f75f8e7c2244",
+    "rehearsal/v12-backend/bootstrap.py": "6ef3f6fcdef21e914593371979378d80f83e28058057fcadb0764c7072e50112",
+    "rehearsal/v12-backend/pack.py": "2311efdb949459c67ebea1a566014403bd0fc77040d64ee77d3bee513da12334",
+    "rehearsal/v12-backend/rpc.py": "f5df904c4f9ee561b7940dadbfd16a45c60dc71043df447344d487eb78977e14",
+    "rehearsal/v12-backend/run.py": "00bf677d9de05cec9a5bc9fa4ec696e75bd43a47849233a4bca81adaff40409b",
+    "rehearsal/v12-backend/verify_transport.py": "63d468c141b2577b8b435f443546178c69305fae3eb9ead0e480ab24fabe9abf",
+    "scripts/check-fixed-artwork-workload.py": "1f33d1ce403582b22328c9dd1a37e71a45064306f0ae391605c7da67ce2e72c8",
+    "tests_python/test_v12_transport.py": "c7bf8a5a3ce5184a3db99a96ffd4777b35efb74ca65300c7a7c86e1f3777f318",
+    "tests_python/test_wallet_http.py": "4fad1af3c200520e8619818e1f61b25ac3c2a452fe4b2cb83b2992d5375c65c6"
+  }
+}

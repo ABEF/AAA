@@ -88,7 +88,8 @@ def build_prefix(lab, root):
     require(config['max_block_age_seconds'] == 120 and config['confirmations'] == 12 and
             (config['mint_integration_version'], config['protocol_policy_version'], config['canonical_schema'],
              config['wallet_read_batch'], config['wallet_summary_batch'], config['wallet_rpc_batch'],
-             config['wallet_proof_batch'], config['wallet_royalty_batch'], config['wallet_binding_batch']) == (3, 2, 12, 1, 1, 1, 1, 1, 1), 'profile')
+             config['wallet_proof_batch'], config['wallet_royalty_batch'], config['wallet_binding_batch'],
+             config['wallet_transport_batch']) == (3, 2, 12, 1, 1, 1, 1, 1, 1, 1), 'profile')
     require(len(lab.owners) == 1000 and len(config['assets']) == 66 and config['rpc_urls'] == [lab.url],
             'expected maximum fixture')
     catalogue = root/'catalogue.json'
@@ -113,14 +114,15 @@ def build_prefix(lab, root):
 
 
 def check_transport(lab, clients, ledger):
-    # G2/G1 at a5952c52, evidence/v12-proof-groups-20261213/RUNS.json.
-    # These are observed wire methods, including per-row chain checks. The
-    # client's independent in-process scalar comparisons remain separate.
-    posts, methods = {
-        1: (9536, dict(eth_blockNumber=70, eth_call=24311, eth_chainId=28083,
-                       eth_getBlockByNumber=394, eth_getCode=3238)),
-        4: (30944, dict(eth_blockNumber=280, eth_call=79244, eth_chainId=94332,
-                        eth_getBlockByNumber=1576, eth_getCode=12952)),
+    # Exact J2/J1 counts at df4cf797, evidence/v12-binding-reads-20261213/RUNS.json.
+    # The independent client proof calls stay outside the transport counters.
+    posts, batches, groups, methods = {
+        1: (6042, 4064, {1:35, 4:18, 5:1188},
+            dict(eth_blockNumber=70, eth_call=12090, eth_chainId=15862,
+                 eth_getBlockByNumber=394, eth_getCode=3238)),
+        4: (16968, 9056, {1:140, 4:72, 5:1152},
+            dict(eth_blockNumber=280, eth_call=30360, eth_chainId=45448,
+                 eth_getBlockByNumber=1576, eth_getCode=12952)),
     }[clients]
     # Inventory on summary, 17 pages, eight NFT views and eight earnings
     # views. Only the eight NFT views use effective instead of raw counts.
@@ -128,20 +130,21 @@ def check_transport(lab, clients, ledger):
     rows = {m: n*(65 if m == 0 else 195) for m, n in modes.items()}
     require(dict(ledger.royalty_modes) == modes and dict(ledger.royalty_rows) == rows,
             'royalty helper coverage differs')
-    saved = sum(rows.values()) - sum(modes.values())
-    methods['eth_call'] -= saved
-    methods['eth_chainId'] -= saved
-    # H2/H1 at 2ddb40c6. Each of the 35 views still proves every binding.
-    # The protocol view now has a canonical cache, saving three duplicates.
-    posts = {1:8472, 4:26688}[clients]
-    require(ledger.binding_calls == lab.helper_groups[1] == 35*clients, 'binding coverage differs')
-    for method in ('eth_call', 'eth_chainId'):
-        methods[method] -= (35*(105-1) + 3)*clients
+    require(ledger.binding_calls == 35*clients and dict(lab.helper_groups) == groups, 'helper coverage differs')
     require(dict(lab.calls) == methods, 'unexpected logical reads or chain checks')
-    require(lab.helper_groups[5] > 0 and 0 < lab.batches < lab.posts < posts
-            and 0 < lab.single_chain < 2199*clients, 'insufficient reduction in upstream requests')
-    require(2*lab.single_chain == lab.posts-lab.batches+70*clients,
-            'individual preflights and independent chain guards differ')
+    # The one distinct-mode disconnection costs one additional wire POST
+    # and one chain-ID row. No data row is dropped, retried or skipped.
+    dropped = int(clients == 4)
+    require(bool(lab.dropped) == bool(dropped) and lab.posts == posts + dropped
+            and lab.batches == batches + dropped and lab.single_chain == 1024*clients,
+            'unexpected transport or retry counts')
+    require(2*lab.guarded == posts-70*clients and lab.inflight == 0,
+            'missing same-socket chain check')
+    require(1 < lab.peak <= 2*clients and lab.peak <= lab.connections <= 2*35*clients+dropped,
+            'unexpected connection reuse or concurrency')
+    spikes = lab.posts // 64 if clients == 4 else 0
+    require(lab.spikes == spikes and lab.planned_ms == 12*spikes + (lab.posts-spikes)*(2 if clients == 4 else 5),
+            'fixture delay profile differs')
 
 
 def journey(lab, root, group, clients):
@@ -183,6 +186,9 @@ def journey(lab, root, group, clients):
         emit('journeys', result=result, calls=dict(lab.calls), transport_errors=list(lab.errors),
              posts=lab.posts, batch_posts=lab.batches, helper_groups=dict(lab.helper_groups),
              binding_calls=ledger.binding_calls, single_chain_posts=lab.single_chain,
+             network=dict(connections=lab.connections, peak_inflight=lab.peak, guarded_data_posts=lab.guarded,
+                          base_delay_ms=lab.base_ms, spikes_12ms=lab.spikes, planned_delay_ms=lab.planned_ms,
+                          interrupted_chain_posts=int(bool(lab.dropped)), dropped_connection=lab.dropped),
              royalty_modes=dict(ledger.royalty_modes), royalty_rows=dict(ledger.royalty_rows),
              api_cpu_us=cpu(group)-start[0], fixture_cpu_us=cpu(group.parent/'driver')-start[1],
              tip_age_start_s=round(t-lab.history.timestamp(99),3),

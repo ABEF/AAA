@@ -237,7 +237,14 @@ def prime(projection, block, method, items, *, token_health=False, proof_stage=N
             from frontend_api.binding_batch import read as bindings
             values = bindings(projection, block, rows, rpc.inner)
         else:
-            for offset in range(0, len(rows), MAX_ROWS):
+            session = getattr(rpc.inner, '_wallet_session', None)
+            width = 2*MAX_ROWS if session is not None and session.parallel else MAX_ROWS
+            for offset in range(0, len(rows), width):
+                if width > MAX_ROWS and offset + MAX_ROWS < len(rows):
+                    values.extend(session.pair(rows[offset:offset+MAX_ROWS],
+                                               rows[offset+MAX_ROWS:offset+width],
+                                               proof_stage is not None, token_health))
+                    continue
                 subset = rows[offset:offset+MAX_ROWS]
                 if proof_stage is not None:
                     values.extend(_send(rpc.inner, subset))
