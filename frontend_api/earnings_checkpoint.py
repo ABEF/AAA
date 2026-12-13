@@ -40,7 +40,8 @@ DEFAULT_MAPS = ('supply', 'owner_index', 'collective_index', 'royalty_index', 'f
 
 
 EXACT_SOURCE_FILES = ('frontend_api/earnings_checkpoint_v2.py',
-    'frontend_api/earnings_exact_lp.py', 'zzz_ops/exact_lp.py', 'frontend_api/fixed_artwork.py')
+    'frontend_api/earnings_exact_lp.py', 'zzz_ops/exact_lp.py', 'frontend_api/fixed_artwork.py',
+    'frontend_api/royalty_reporting.py', 'frontend_api/wallet_rpc_batch.py', 'zzz_ops/rpc.py')
 
 
 def schema(engine):
@@ -75,6 +76,7 @@ def identity(engine):
         **({'lp_allocation':1} if version==2 else {}),
         **({'runtime_catalogue':p.runtime_catalogue.identity()} if getattr(p,'runtime_catalogue',None) is not None else {}),
         **({'wallet_summary_batch':1} if getattr(p,'wallet_summary_batch',0)==1 else {}),
+        **({'wallet_rpc_batch':1} if getattr(p,'wallet_rpc_batch',0)==1 else {}),
         contracts={role:dict(address=c.address, code_hash=c.code_hash) for role,c in p.contracts.items()},
         extra={role:dict(address=c.address,code_hash=c.code_hash)
                for role,c in engine.profiles[p.contracts['access'].address].items()},

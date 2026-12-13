@@ -1,0 +1,252 @@
+"""Loopback, read-only synthetic V12 transport for the isolated wallet rehearsal.
+
+The ABI replies and constructor emulation are controlled fixtures. No EVM,
+deployment, chain provider, key, signer or runtime acceptance is implied.
+"""
+from collections import Counter, deque
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import json
+from pathlib import Path
+import threading
+import time
+import unittest
+
+from tests_python.test_earnings import native_put
+from tests_python.test_exact_lp_profile7 import Fresh7API
+from tests_python.test_frontend_api import addr, words
+from tests_python.test_wallet_summary_all import WrappedSummaryRPC
+from tests_python.v12_wallet_fixture import bind_v12, put_artwork
+from zzz_ops.abi import keccak256
+
+
+LP_USD_18 = 2_500 * 10**18
+MAX_REQUEST = 64 * 1024
+
+
+def _population(base, distinct):
+    inner, c, q = base.rpc, base.c, base.q
+    c.update(fees=addr(40), membership=addr(41))
+
+    def put(target, signature, args, values):
+        native_put(inner, target, signature, args, values)
+
+    bind_v12(base.config, c, put, inner.codes)
+    base.config.update(wallet_read_batch=1, wallet_summary_batch=1, wallet_rpc_batch=1)
+    # Freeze both physical legs before the financial-history fixture layers
+    # its currency/claim replies on the same plain getter dictionary.
+    q.secondary, q.secondary_count, q.summed = 124, 1, (130, 240)
+    physical = inner.responses
+    inner.responses = dict(physical)
+    for key in physical.selected:
+        inner.responses[key] = physical[key]
+    put(c['royalties'], 'mintEndRevision()', (), (1,))
+    owners = {}
+    for ordinal in range(1, 1001):
+        payload = bytes.fromhex(words(31337, c['vault'], ordinal)[2:])
+        identifier = int.from_bytes(keccak256(payload), 'big')
+        owner = addr(30 + ((ordinal - 1) % 4 if distinct else 0))
+        owners[identifier] = owner
+        put_artwork(c, put, ordinal, identifier)
+        for role, name, values in (
+                ('nft', 'ownerOf', (owner,)), ('nft', 'currentLPValue', (1, LP_USD_18)),
+                ('vault', 'nftStatus', (1,)), ('vault', 'contributionUSD', (100 * 10**18,)),
+                ('principal_exit', 'principalOf', (0, 0, 0, 0))):
+            put(c[role], name + '(uint256)', (identifier,), values)
+    if len(owners) != 1000:
+        raise ValueError('Synthetic mint population is not unique')
+    for owner, count in Counter(owners.values()).items():
+        put(c['nft'], 'balanceOf(address)', (owner,), (count,))
+    return owners
+
+
+class _Batches(WrappedSummaryRPC):
+    """Reuse the independent record encoder, without retaining raw call logs."""
+    def __init__(self, values, roles):
+        super().__init__(None, roles)
+        self.values = values
+        self.creation_summary = super().summary_creation()
+        self.batch_sizes = deque(maxlen=1)
+        self.summary_sizes = deque(maxlen=1)
+
+    def summary_creation(self):
+        return self.creation_summary
+
+    def scalar(self, target, data):
+        return self.values[target, data]
+
+
+class _Pinned:
+    def __init__(self, history, inner, c):
+        self.history, self.codes, self.nft = history, inner.codes, c['nft']
+        self.hash = history.hash
+        self.calls = Counter()
+        self.safe = 98
+        self.states = {self.hash(21): _Batches(inner.responses.copy(), c)}
+
+    def header(self, number):
+        if not 9 <= number <= self.safe:
+            raise ValueError('Unserved fixture header')
+        return dict(number=hex(number), hash=self.hash(number), parentHash=self.hash(number-1),
+                    timestamp=hex(self.history.timestamp(number)))
+
+    def call(self, method, params=None):
+        if method not in ('eth_chainId', 'eth_blockNumber', 'eth_getBlockByNumber', 'eth_call', 'eth_getCode'):
+            raise ValueError('Unsupported fixture RPC method')
+        self.calls[method] += 1
+        if method == 'eth_chainId' and not params:
+            return 31337
+        if method == 'eth_blockNumber' and not params:
+            return hex(self.safe + 11)
+        if method == 'eth_getBlockByNumber' and len(params) == 2 and params[1] is False:
+            return self.header(int(params[0], 16))
+        if method not in ('eth_call', 'eth_getCode') or len(params) != 2:
+            raise ValueError('Unexpected fixture parameters')
+        req, block = params
+        if (type(block) is not dict or set(block) != {'blockHash', 'requireCanonical'}
+                or block['requireCanonical'] is not True):
+            raise ValueError('Expected a pinned canonical block')
+        digest = block['blockHash']
+        if method == 'eth_getCode':
+            if req == self.nft and digest in (self.hash(9), self.hash(10)):
+                return '0x' if digest == self.hash(9) else self.codes[req]
+            if digest not in self.states:
+                raise ValueError('Unexpected runtime block')
+            return self.codes[req]
+        batch = self.states[digest]
+        if 'to' not in req:
+            return batch.constructor(req)
+        if set(req) != {'to', 'data'}:
+            raise ValueError('Unexpected read envelope')
+        return batch.scalar(req['to'], req['data'])
+
+
+class _Server(HTTPServer):
+    request_queue_size = 16
+
+    def get_request(self):
+        sock, client = super().get_request()
+        sock.settimeout(3)
+        return sock, client
+
+
+def _unique(rows):
+    result = dict(rows)
+    if len(result) != len(rows):
+        raise ValueError('Duplicate fixture RPC field')
+    return result
+
+
+def _requests(payload):
+    batch = type(payload) is list
+    requests = payload if batch else [payload]
+    if not 1 <= len(requests) <= 16:
+        raise ValueError('Unexpected fixture batch size')
+    seen = set()
+    for row in requests:
+        if (type(row) is not dict or set(row) != {'jsonrpc', 'id', 'method', 'params'}
+                or row['jsonrpc'] != '2.0' or type(row['method']) is not str
+                or type(row['params']) is not list or type(row['id']) is not int
+                or row['id'] <= 0 or row['id'] in seen):
+            raise ValueError('Invalid fixture RPC request')
+        seen.add(row['id'])
+    if batch:
+        if requests[0]['method'] == 'eth_chainId':
+            if any(row['method'] != 'eth_chainId' or row['params'] for row in requests):
+                raise ValueError('Invalid fixture chain checks')
+        else:
+            for row in requests:
+                method, params = row['method'], row['params']
+                if (method not in ('eth_call', 'eth_getCode') or len(params) != 2
+                        or params[1] != requests[0]['params'][1]
+                        or (method == 'eth_call' and
+                            (type(params[0]) is not dict or set(params[0]) != {'to', 'data'}))
+                        or (method == 'eth_getCode' and type(params[0]) is not str)):
+                    raise ValueError('Expected only same-block static reads')
+    return requests
+
+
+class _ReadOnly(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_POST(self):
+        lab = self.server.lab
+        lab.posts += 1
+        try:
+            size = int(self.headers.get('Content-Length', '0'))
+            if (self.path != '/' or not 1 <= size <= MAX_REQUEST or self.headers.get('Transfer-Encoding')
+                    or self.headers.get_all('Content-Length') != [str(size)]):
+                raise ValueError('Invalid fixture RPC transport')
+            payload = json.loads(self.rfile.read(size), object_pairs_hook=_unique)
+            batch = type(payload) is list
+            lab.batches += int(batch)
+            requests = _requests(payload)
+            answers = []
+            # Deliberately reverse replies. The client must join by RPC ID.
+            for request in reversed(requests):
+                method = request['method']
+                result = lab.rpc.call(method, request['params'])
+                answers.append(dict(jsonrpc='2.0', id=request['id'],
+                                    result=hex(result) if method == 'eth_chainId' else result))
+            data = json.dumps(answers if batch else answers[0]).encode()
+            if len(data) > MAX_REQUEST:
+                raise ValueError('Unexpected fixture RPC response size')
+            lab.calls.update(row['method'] for row in requests)
+        except Exception as exc:
+            if len(lab.errors) < 8:
+                lab.errors.append(type(exc).__name__)
+            self.send_error(400, 'Unsupported fixture request')
+            return
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+class _Lab:
+    clock = staticmethod(time.time)
+
+    def __init__(self, root, distinct, base, url):
+        from history import build
+        self.config, self.c, self.inner = base.config, base.c, base.rpc
+        self.url = url
+        self.config['rpc_urls'] = [url]
+        self.owners = _population(base, distinct)
+        self.epoch = self.inner.epoch = int(time.time()) - 98 * 1200 - 2
+        self.history = build(root, self.inner, self.config, self.c, self.owners)
+        self.rpc = _Pinned(self.history, self.inner, self.c)
+        self.calls = Counter()
+        self.posts = self.batches = 0
+        self.errors = []
+
+    def finalize(self):
+        """Append a fresh 99 after offline construction at 21. Never retime an existing block."""
+        if self.rpc.safe != 98:
+            raise ValueError('Fixture is already finalized')
+        self.history.install(99)
+        self.history.finalize(int(time.time()))
+        self.rpc.states[self.rpc.hash(99)] = _Batches(self.inner.responses, self.c)
+        self.rpc.safe = 99
+
+
+@contextmanager
+def serve(root: Path, distinct=False):
+    """Run one private HTTP listener and clean only its own fixture resources."""
+    case = unittest.TestCase()
+    try:
+        with _Server(('127.0.0.1', 0), _ReadOnly) as server:
+            lab = server.lab = _Lab(root, distinct, Fresh7API(case),
+                                    f'http://127.0.0.1:{server.server_port}')
+            thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': .05}, daemon=True)
+            thread.start()
+            try:
+                yield lab
+            finally:
+                server.shutdown()
+                thread.join(5)
+                if thread.is_alive():
+                    raise RuntimeError('Synthetic RPC listener did not stop')
+    finally:
+        case.doCleanups()

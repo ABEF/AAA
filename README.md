@@ -28,6 +28,11 @@ checks fixed artwork and original NFT identity across portfolio reads,
 earnings and unsigned reviews. See the [operator setup](docs/OPERATOR_MANUAL.md#prepare-a-v12-backend).
 The public site and signing restrictions are unchanged.
 
+[V12 Ubuntu reads](reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
+passed both 1,000 NFTs in one wallet and four concurrent 250-NFT wallets
+with 66 currencies on a synthetic provider. Live provider and consumer
+qualification remain open.
+
 ## Architecture
 
 | Layer | Responsibility | Main components |

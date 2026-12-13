@@ -173,6 +173,8 @@ class Projection:
             expected.add('wallet_read_batch')
         if isinstance(config, dict) and 'wallet_summary_batch' in config:
             expected.add('wallet_summary_batch')
+        if isinstance(config, dict) and 'wallet_rpc_batch' in config:
+            expected.add('wallet_rpc_batch')
         if isinstance(config, dict) and 'runtime_catalogue' in config:
             expected.add('runtime_catalogue')
         _keys(config, expected, 'configuration')
@@ -208,6 +210,14 @@ class Projection:
                     type(self.canonical_schema) is not int or self.canonical_schema != 12 or
                     self.execution_price_version != 1):
                 raise ValueError('Fixed artwork mint integration requires explicit mint3, canonical V12 and execution-price1')
+        self.wallet_rpc_batch = config.get('wallet_rpc_batch', 0)
+        if (type(self.wallet_rpc_batch) is not int or self.wallet_rpc_batch not in (0, 1) or
+                self.wallet_rpc_batch and (self.wallet_summary_batch != 1 or self.mint_integration_version != 3)):
+            raise ValueError('Grouped RPC requires original V12 complete wallet reads')
+        # Builders, unsigned preparation, injected transports and unprepared
+        # projections keep their ordinary scalar transport. Only the private
+        # read worker has a fully checked admission and its own real client.
+        self._rpc_groups = bool(self.wallet_rpc_batch and _checkpoint_admission is not None and rpc is None)
         historical_custody = 4 if self.accounting_version in (5,6,7) else 3 if self.accounting_version==4 else 0
         self.custody_version = config.get('custody_version',historical_custody)
         allowed_custody = (5,) if self.accounting_version==7 else (4,5) if self.accounting_version==6 else (historical_custody,)
@@ -528,11 +538,17 @@ class Projection:
                   historical_descriptors=False) -> tuple[list[str], list[str]]:
         if type(historical_descriptors) is not bool:
             raise ProjectionError('Invalid historical descriptor selection')
+        from frontend_api.canonical_cache import grouped, prime
+        group = grouped(self)
         admitted = []
         for role, maximum in (('rewards', 2 if self.accounting_version==7 else 33), ('royalties', 65 if self.royalty_reporting is not None and self.royalty_reporting.schema >= 4 else 17)):
             count = self._uint(role, 'assetCount()', block=block)
             if count > maximum:
                 raise ProjectionError('Contract asset count exceeds reviewed bound')
+            if group:
+                prime(self, block, 'eth_call', [
+                    {'to': self.contracts[role].address, 'data': calldata('assets(uint256)', n)}
+                    for n in range(count)])
             addresses = [self._addr(role, 'assets(uint256)', n, block=block, native=True)
                          for n in range(count)]
             if len(set(addresses)) != count or role == 'royalties' and (not addresses or addresses[0] != ZERO):
@@ -548,6 +564,25 @@ class Projection:
         observed = set().union(*map(set, admitted))
         if not (observed <= set(self.assets) if historical_descriptors else observed == set(self.assets)):
             raise ProjectionError('Admitted assets differ from the reviewed descriptor allowlist')
+        if group:
+            live = [a for a in self.assets if a in observed and a != ZERO]
+            prime(self, block, 'eth_getCode', live, token_health=True)
+            # Never invoke decimals() on a token whose own code was not
+            # verified first. Remember failed code only for this invocation.
+            approved = []
+            unavailable = set()
+            for target in live:
+                try:
+                    self._code(target, self.assets[target].code_hash, block)
+                except WorkLimit:
+                    raise
+                except RpcError:
+                    if asset_health is None:
+                        raise
+                    unavailable.add(target)
+                else:
+                    approved.append({'to': target, 'data': calldata('decimals()')})
+            prime(self, block, 'eth_call', approved, token_health=True)
         for item in self.assets.values():
             # Offline historical checkpoint cursors can precede later royalty
             # admission. Only already admitted tokens have historical metadata;
@@ -558,8 +593,12 @@ class Projection:
                 if asset_health is not None:
                     asset_health[item.address] = True
                 continue
+            if group and item.address in unavailable:
+                asset_health[item.address] = False
+                continue
             try:
-                self._code(item.address, item.code_hash, block)
+                if not group:
+                    self._code(item.address, item.code_hash, block)
                 decimals = int(self._call(item.address, 'decimals()', block=block)[0], 16)
                 if decimals != item.decimals:
                     raise ProjectionError('Asset decimals differ from the reviewed descriptor')

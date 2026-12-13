@@ -62,6 +62,13 @@ def freeze(value):
     retained. This is a representation operation, never semantic admission.
     """
     walk = _Walk()
+    # Each account repeats the same (metric, currency) keys. Share only exact
+    # immutable keys within this one validated graph, so a private spawn
+    # transfer can send references. Never intern arbitrary strings globally.
+    metric_keys = {}
+    # Healthy currencies can have identical ordered cohorts. Reuse an exact
+    # sequence only after walking ALL of its members, not a hash or set match.
+    cohorts = {}
 
     def visit(item, depth=0):
         walk.visit(depth)
@@ -73,7 +80,15 @@ def freeze(value):
                                  for key, val in item.items()))
         if kind in (list, tuple, set):
             tag = {list: 'list', tuple: 'tuple', set: 'set'}[kind]
-            return (tag, tuple(visit(val, depth + 1) for val in item))
+            parts = tuple(visit(val, depth + 1) for val in item)
+            if (kind is tuple and len(parts) == 2 and type(parts[0]) is str and
+                    parts[0] in _METRICS and type(parts[1]) is str and _ADDRESS.fullmatch(parts[1])):
+                if len(metric_keys) < 3 * 66:
+                    return metric_keys.setdefault(parts, (tag, parts))
+            elif (kind is set and 16 <= len(parts) <= 1000 and len(cohorts) < 65 and
+                    all(type(i) is int and 0 < i < 1 << 256 for i in parts)):
+                return cohorts.setdefault(parts, (tag, parts))
+            return (tag, parts)
         raise HistoryError('Unsupported checkpoint admission value')
 
     result = visit(value)

@@ -62,6 +62,17 @@ def _json_size(value, maximum):
     """Screen retention before copying raw results; uncacheable is not failure."""
     if maximum < 0:
         return None
+    # Small scalar replies and exact wire keys dominate the account loops.
+    # Count the actual ASCII JSON, including escapes, delimiters and quotes.
+    # Keep streaming for large or unusual values, including all subclasses.
+    if type(value) is str and len(value) <= 1024:
+        size = len(json.dumps(value))
+        return size if size <= maximum else None
+    if (type(value) is tuple and len(value) == 3 and type(value[0]) is int and
+            0 <= value[0] < 1 << 64 and type(value[1]) is str and len(value[1]) <= 32 and
+            type(value[2]) is str and len(value[2]) <= 1024):
+        size = len(json.dumps(value, separators=(',', ':')))
+        return size if size <= maximum else None
     size = 0
     try:
         for chunk in json.JSONEncoder(sort_keys=True, separators=(',', ':'),
@@ -139,15 +150,19 @@ class _CanonicalRPC:
         # Both lookup and miss use this same captured input. The ordinary flat
         # case avoids serializing and measuring an uncaptured duplicate first.
         key = _key(self.inner, method, captured)
-        key_bytes = None if key is None else _json_size(key, MAX_ENTRY_BYTES)
-        if key_bytes is None:
+        if key is None:
             return self.inner.call(method, captured)
+        # A hit was charged against both bounds at insertion. Its complete
+        # canonical identity and the transport object are retained until release.
         if key in state.failures:
             raise RpcError('Read-only batch getter failed')
         if key in state.replies:
             result = deepcopy(state.replies[key])
             checkpoint()
             return result
+        key_bytes = _json_size(key, MAX_ENTRY_BYTES)
+        if key_bytes is None:
+            return self.inner.call(method, captured)
         # Both key and transport input describe the captured request, even if a
         # transport or caller later mutates its original parameter containers.
         result = self.inner.call(method, captured)
@@ -173,6 +188,63 @@ class _CanonicalRPC:
 
     def __getattr__(self, name):
         return getattr(self.inner, name)
+
+
+def grouped(projection):
+    """Only private, original V12 workers inside a canonical read operation."""
+    state = _current.get()
+    return (getattr(projection, '_rpc_groups', False) and state is not None and
+            state.active and isinstance(projection.rpc, _CanonicalRPC))
+
+
+def prime(projection, block, method, items, *, token_health=False):
+    """Add exact same-block replies in bounded groups, before normal decoding."""
+    if not grouped(projection) or type(items) is not list or len(items) > 195:
+        raise ValueError('Wallet RPC groups require private admission')
+    from frontend_api.wallet_rpc_batch import MAX_ROWS, read
+    rpc = batch_rpc(projection)
+    state = _current.get()
+    pending = {}
+    for item in items:
+        checkpoint()
+        params = _flat_capture(method, [item, block])
+        key = _key(rpc, method, params)
+        if key is None:
+            raise ValueError('Invalid wallet RPC identity')
+        if key not in state.replies and key not in state.failures:
+            pending[key] = (method, params)
+    if not pending:
+        return
+    rows = list(pending.values())
+    values = []
+    try:
+        for offset in range(0, len(rows), MAX_ROWS):
+            values.extend(read(rpc.inner, rows[offset:offset+MAX_ROWS], token_health=token_health))
+    except WorkLimit:
+        raise
+    except RpcError:
+        # A bad envelope or wrong chain can never be treated as an isolated
+        # unavailable asset, even in ownership-only partial-result paths.
+        from frontend_api.service import ProjectionError
+        raise ProjectionError('Cannot authenticate grouped wallet reads') from None
+    size = 0
+    for key, result in zip(pending, values, strict=True):
+        checkpoint()
+        k = _json_size(key, MAX_ENTRY_BYTES)
+        v = _json_size(result, MAX_ENTRY_BYTES)
+        if k is None or v is None or k+v > MAX_ENTRY_BYTES:
+            raise WorkLimit('rpc_budget')
+        size += k+v
+        if state.retained_bytes+size > MAX_RETAINED_BYTES:
+            raise WorkLimit('rpc_budget')
+    # No partial group, zero substitution, or scalar retry of a failed row.
+    state.transports[id(rpc)] = rpc
+    for key, result in zip(pending, values, strict=True):
+        if result is None:
+            state.failures.add(key)
+        else:
+            state.replies[key] = result
+    state.retained_bytes += size
 
 
 def runtime_digest(projection, block, target, raw):

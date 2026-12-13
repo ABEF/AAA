@@ -127,6 +127,10 @@ class Reporting:
                     (weight == 0 and ticket_start != 0) or
                     (weight != 0 and (not ordinal <= ticket_start <= 3*(ordinal-1)+1 or ticket_start+weight-1 > total_weight))):
                 raise ProjectionError('Exact royalty ticket identity mismatch')
+        from frontend_api.canonical_cache import grouped
+        if grouped(p):
+            from frontend_api.wallet_rpc_batch import prime_royalties
+            prime_royalties(p, block, assets, card=token_id, health=health)
         balances = []
         for asset in assets:
             count = p._uint('royalties', ('effectiveEligibleCount(address)' if self.schema >= 4 else 'eligibleCount(address)'), asset, block=block)

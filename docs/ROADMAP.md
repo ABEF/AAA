@@ -21,11 +21,13 @@ None of these partial checks advances the release to sealing.
 advances P04–05, P11–12, P17 and P20–22. Keep P14 and final market selection open.
 [V12 backend source and local checks](../reports/CURRENT_REVIEW.md#v12-backend-integration)
 now cover P11–12 and P17–19 with a fresh three-NFT history, original-currency
-claims and unsigned preparations. Next, assemble a minimal V12 reader package
-from these exact sources, verify a new catalogue and checkpoint, then prove
-raw parity through a fixed-block HTTP wallet journey before maximum load and
-provider qualification. Retain the 120-second limit and full 24-hour history.
-Do not reuse R11 package pins or infer website adoption. P20–21 still need
+claims and unsigned preparations. The [V12 Ubuntu run](../reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
+also covers 1,000 IDs, 66 currencies and eight cards per client in a controlled
+single-owner case and four concurrent 250-ID views. Next, measure the target
+provider's exact grouped reads against an already-aged confirmed block, then
+verify the matching consumer, rolling history, lineage and sustained load.
+Require full 24-hour accounting within 120 seconds. Use new matching pins
+and keep earlier sources and sites separate. P20–21 still need
 explicit writer, recovery and health admission. P22 needs complete grant
 history and live matching inventory before sealing.
 

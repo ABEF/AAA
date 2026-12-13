@@ -68,6 +68,71 @@ Never reinterpret an old checkpoint, use latest as a substitute, resend a
 pending action or restart a signer to repair an API failure. Existing environments
 and the desktop heartbeat stay unchanged. [Evidence and remaining limits](../reports/CURRENT_REVIEW.md#v12-backend-integration).
 
+## Qualify V12 wallet reads on Ubuntu
+
+**Read-only operator.** Use an isolated Ubuntu host or temporary unit with
+a private loopback network. No signer, RPC credentials or existing database
+are needed for the synthetic check. See the [package and measurements](../evidence/v12-ubuntu-20261213/INDEX.json)
+and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
+
+1. From the reviewed repository revision, run
+   `python3 -B rehearsal/v12-backend/pack.py /private/NEW-v12-rehearsal`.
+   Use an absent directory. Verify every runtime and fixture SHA-256 against
+   the reviewed manifest and verify the actual archive and loader before
+   transfer. Stop on any difference. Keep the fixture tree out of the API.
+2. On the isolated host run `single` and `distinct` separately with a new
+   `poplv12-` unit name plus ten random lowercase hex digits. Use the exact
+   transient runner properties in the evidence index. Pass the reviewed
+   `bootstrap.py` text to `/usr/bin/python3 -I -B -u -c` followed by the
+   archive SHA-256, mode and unit name. Supply only `reader.zip` on stdin.
+   Never attach a site, a real provider or a deployment to this lab. The
+   harness uses checked-hash Python bytecode built from the fresh private
+   reader tree. The API and all its children share 512 MiB within the
+   isolated 1 GiB fixture unit. Swap is disabled.
+   For an authorized rehearsal, the exact invocation from a private
+   Ubuntu working directory containing the reviewed archive, loader and
+   evidence index is shown below. Check `INDEX.json` against the trusted
+   repository revision first. Set `mode` to `distinct` for the separate
+   four-owner case.
+
+   ~~~bash
+   set -euo pipefail
+   mode=single
+   unit=poplv12-$(python3 -I -c 'import secrets; print(secrets.token_hex(5))')
+   pin=$(python3 -I -c 'import json; print(json.load(open("INDEX.json"))["release"]["final_archive"])')
+   loader=$(python3 -I -c 'import json; print(json.load(open("INDEX.json"))["sha256"]["rehearsal/v12-backend/bootstrap.py"])')
+   printf '%s  %s\n' "$pin" reader.zip "$loader" bootstrap.py | sha256sum --check -
+   settings=$(python3 -I -c 'import json; print(*json.load(open("INDEX.json"))["restrictions"]["unit_properties"],sep="\n")')
+   mapfile -t props <<< "$settings"
+   printf '%s\n' "$unit"
+   /usr/bin/systemd-run --service-type=exec --quiet --wait --collect --pipe \
+     --unit="$unit" "${props[@]/#/--property=}" /usr/bin/python3 -I -B -u -c \
+     "$(cat bootstrap.py)" "$pin" "$mode" "$unit" < reader.zip
+   ~~~
+
+3. Require a new catalogue, a new prefix checkpoint and a fresh suffix.
+   Verify the 1,000-NFT owner and four distinct 250-NFT owners separately.
+   Each wallet needs the protocol reply, complete summary, 17 earnings
+   pages covering 66 currencies, eight NFT and eight earnings reads, then
+   602 plain-getter comparisons at the original hash. Require all 35 HTTP
+   successes per wallet, exact amounts and ordering, 86,400 seconds of raw
+   history, final canonical depth and age under 120 seconds. Check actual
+   batch use, empty memory event counters, all four supervisors returned,
+   no surviving API process, successful unit exit and removal.
+4. For a separately approved provider trial use the real read configuration,
+   **never the lab archive**. Set the three integer wallet flags to `1`
+   before building a new reviewed catalogue and checkpoint2. Start a fresh
+   read-only listener with `--reuse-checkpoint-admission`. Verify batch
+   IDs, provider size and rate limits, full raw amounts, historical logs,
+   reorg handling, elapsed time, memory and ingress separately. Keep the
+   original 1,024 calls, 2,048 POSTs, 25/30-second worker limits and 120-second
+   snapshot limit. Test active, dormant, transferred and exited NFTs.
+5. On rejection or expiry discard the incomplete view and reconcile from a
+   fresh confirmed anchor. Preserve the refusal and the original evidence.
+   Stop only the named test unit. To roll back, use the previously reviewed
+   reader with its own matching configuration, catalogue and checkpoint.
+   Never edit an old pin or restart the keeper to resolve a read error.
+
 ## Choose the V12 operation
 
 Use the [V12 call sheet](V12_CALLS.md) for all 40 callable contracts. Find the

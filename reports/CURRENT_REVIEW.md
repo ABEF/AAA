@@ -1,5 +1,61 @@
 # Current project review
 
+## V12 Ubuntu wallet qualification
+
+**13 December 2026 · controlled read-only pass · production NOT APPROVED.**
+[Measurements](../evidence/v12-ubuntu-20261213/RUNS.json) ·
+[scope and hashes](../evidence/v12-ubuntu-20261213/INDEX.json) ·
+[reader manifest](../evidence/v12-ubuntu-20261213/MANIFEST.json) ·
+[procedure](../docs/OPERATOR_MANUAL.md#qualify-v12-wallet-reads-on-ubuntu).
+
+| Final reader on Ubuntu 24.04 | Successful GETs | Elapsed | Final snapshot age / 120 s | RPC POSTs | Peak API memory / 512 MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| U7, one wallet holding 1,000 NFTs | 35/35 | 71.447 s | 72.069 s | 27,920 | 137,076,736 B |
+| U6, four simultaneous wallets with 250 NFTs each | 140/140 | 110.499 s | 110.520 s | 75,680 | 370,778,112 B |
+
+One collection per case, 1,000 distinct V12 IDs, one main and one residual,
+equal shares, 600/300/100 activated NFTs by rarity. The real SQLite reader
+consumed a synthetic 6,400-event history, checkpoint at 21 and suffix through
+99. Each new checkpoint has 33 semantic pins. Each catalogue verified 93
+runtime targets. The isolated API ran the 75-file reader separately from
+90 fixture/support files, with four spawn workers, unchanged admission,
+25/30 s limits, 1,024 calls, 2,048 POSTs, bounded canonical cache and final
+depth checks. Longest U6 request 4.980 s. No memory events or surviving API
+processes. All seven transient labs were verified inactive and absent.
+
+Each owner verified a complete summary, 17 earnings pages and eight detail
+and earnings pairs. LP credits per NFT per LP asset were 64 individual
+plus 8 collective all time and 48 plus 6 for the last 86,400 seconds.
+Royalties per admitted currency were 16 and 9 respectively per rarity
+weight. The 66 descriptors cover ETH and ZZZ for LP, with ETH shared by
+both ledgers and 64 additional royalty tokens. Missing USD inputs remained
+unavailable. The four summaries sum to the same 96,000 claimable wei and
+2,500,000 USD of marked fixture LP as the single wallet. Each client also
+compared 602 plain getters against the same controlled transcript and
+rechecked the anchor. These prove the reader against the fixture, not the
+truth of an external provider.
+
+**Progression.** U1 lacked a dynamically imported test helper. The corrected
+scalar baseline U2 took 95.265 s for one owner. U3 and U4 expired at 76 and
+107 of 140 successful GETs. U4 compacted immutable checkpoint keys and equal
+cohort sets, avoided repeated JSON sizing and used private checked-hash
+bytecode. U5 grouped asset and cohort reads and completed in 118.859 s.
+U6 also grouped card getters and hardened malformed-group refusal. U5 and
+U6 executed the same 188,384 RPC method calls including chain checks. POSTs
+fell from 102,752 to 75,680. U2 and U7 both used 56,096 method calls.
+These are finite observations, not isolated causal estimates. No test
+overwrites an earlier refusal. Fifteen new focused Python methods passed
+across the changes. Two fixture setup errors preceded the corrected
+admission check. No unchanged suites ran. The refreshed [workload inventory](../evidence/v12-ubuntu-20261213/INVENTORY.json)
+differs only in Python digest and counts. No economic or contract change.
+
+**Limit.** RPC data and read constructors were simulated on loopback.
+The V12 package derives from [0651a0a2](https://github.com/ABEF/AAA/tree/0651a0a24ad19cd09bfd0a8bc5904b44d7af94ec)
+plus the pinned overlay. It cannot certify a live chain, public ingress,
+browser journey or sustained load. U6 had just 9.480 seconds left on a
+fresh block. [Outstanding provider and workload gates](../docs/AUDIT_FINDINGS.md#v12-ubuntu-wallet-reads)
+remain. No adoption, signing, public transactions, deployment or sealing.
+
 ## V12 backend integration
 
 **13 December 2026 · source candidate · production NOT APPROVED.** Based on
@@ -25,10 +81,10 @@ SQLite. The 1,000-row table check is not a 1,000-NFT service workload.
 No Solidity, economics, authorization, signer, deployment, sealing, service,
 existing journal or prior checkpoint changed. No unchanged suites ran.
 
-**Remaining.** Qualify a new V12 source package, reviewed runtime catalogue,
-history and actual provider against the existing budgets. Match raw event
-coverage, wallet summaries and eight cards under load, then verify the separate
-consumer. Require real traces, fees and operator wallet approval before use.
+**Follow-through.** [The private Ubuntu rehearsal](#v12-ubuntu-wallet-qualification)
+covers the maximum original snapshot with a synthetic provider. Match real
+runtime, provider, event coverage and separate consumer evidence before
+adoption. Require real traces, fees and operator wallet approval before use.
 The active keeper and recovery tools still need their own matching release.
 See [remaining findings](../docs/AUDIT_FINDINGS.md#v12-backend-follow-through).
 

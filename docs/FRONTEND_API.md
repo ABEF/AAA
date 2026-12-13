@@ -42,6 +42,37 @@ It cannot configure a deployment by itself.
 }
 ~~~
 
+### Grouped V12 wallet reads
+
+A new opt-in transport groups independent calls on the read-only listener.
+See the [qualification procedure](OPERATOR_MANUAL.md#qualify-v12-wallet-reads-on-ubuntu).
+There is no new HTTP route. Build the fresh original V12 configuration with
+integer `wallet_read_batch`, `wallet_summary_batch` and `wallet_rpc_batch`
+all set to `1`. Omission of the last flag preserves scalar transport. The
+grouped worker requires `--reuse-checkpoint-admission` and a new reviewed
+checkpoint2. Builders and injected fixtures stay scalar. Preparation belongs
+on a separate listener without this opt-in.
+
+Within one canonical request, groups of 1–16 static reads cover asset
+enumeration, code and verified decimals, royalty cohort counters, cursors,
+pending amounts, eligibility and NFT claims. The worker first requests one
+chain ID per row at the same endpoint. It sends the data group only after
+every chain response matches. Each row still consumes a call and each
+physical POST uses the shared budget. HTTP reads retain the 8 MiB transport
+bound. A group over 1 MiB fails before JSON parsing. The reader matches
+[JSON-RPC responses by ID](https://www.jsonrpc.org/specification#batch)
+and requires a single [canonical block hash](https://eips.ethereum.org/EIPS/eip-1898).
+Headers, head checks, final proofs and fixed constructor calls stay separate.
+
+Missing, duplicate, foreign or malformed reply envelopes and wrong chains
+fail the grouped read. A per-row error remains unavailable for that exact
+getter. A missing currency contract cannot trigger a decimals query. Strict
+earnings still require every relevant proof. Transport interruptions can
+retry the entire group within existing attempt and request limits. No
+fallback to scalar reads, a newer block or zero amounts after group failure.
+
+### V12 deployment identity
+
 Use all 26 distinct reviewed roles including `seadrop` and `seadrop_mint`.
 The API verifies helper1, LP routing3, the Policy2 controller,
 `MINT_ARTWORK_PROFILE() == 3` and the following two separate identities.

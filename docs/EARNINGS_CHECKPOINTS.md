@@ -29,6 +29,16 @@ or restoration codec for SeaDrop phase quotas and original-mint recipient books.
 
 ## V12 checkpoint and restore
 
+The [Ubuntu reader](../reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
+binds 33 semantic files for checkpoint2, including royalty reporting, the
+grouped wallet reader and its underlying RPC transport. The V12 grouped
+read flag also changes the parsed identity. Decide this **before** creating
+a catalogue and checkpoint. The changed source hashes require new review
+even when grouping is off. Keep earlier proofs with their original releases.
+Only private validated immutable keys and identical integer cohorts share
+storage during spawn. Each thaw produces independent accounts and sets.
+No live result survives a request.
+
 Use the [V12 fields](FRONTEND_API.md#fixed-artwork-v12) and a newly reviewed
 reader source set including `frontend_api/fixed_artwork.py`. Schema 2 applies
 to the original deployment, schema 3 to an [explicit V12 lineage](FRONTEND_LINEAGE.md#operator-configuration).

@@ -196,6 +196,10 @@ class Earnings:
         else:
             for asset in lp_assets:
                 require(p._uint('rewards','index(address)',asset,block=block) == model.collective_index[asset], 'Collective index history differs')
+        from frontend_api.canonical_cache import grouped
+        if grouped(p):
+            from frontend_api.wallet_rpc_batch import prime_royalties
+            prime_royalties(p, block, royalty_assets)
         for asset in royalty_assets:
             if royalty_profile(p) == 4:
                 require(p._uint('royalties','allocationCursor(address)',asset,block=block) == model.royalty_cursors[asset],
@@ -302,6 +306,11 @@ class Earnings:
     @staticmethod
     def check_paid(p,model,financial,block,lp,royalties, *, royalty_context=None):
         """Reconcile earned original currencies to current entitlement plus payouts."""
+        if royalty_context is None:
+            from frontend_api.canonical_cache import grouped
+            if grouped(p):
+                from frontend_api.wallet_rpc_batch import prime_royalties
+                prime_royalties(p, block, royalties, earnings=model.nft_id)
         claimed={a['asset']:a for a in financial['previously_claimed']['assets']}
         conversions={a['asset']:a for a in financial['royalty_conversions']['assets']}
         lp_conversion=financial['lp_conversions']

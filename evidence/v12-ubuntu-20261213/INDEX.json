@@ -1,0 +1,173 @@
+{
+  "accounting": "Retain per-item chain checks before data, canonical hash, code checks before decimals, per-NFT verification, cursor, eligibility, pending amounts, exact raw balances and freshness. Calls by method include chain checks. Physical POSTs are separately counted for grouped runs.",
+  "as_of": "2026-12-13",
+  "base": "0651a0a24ad19cd09bfd0a8bc5904b44d7af94ec",
+  "checks": {
+    "fixture": "Raw replay compared 65000 royalty and 2000 LP balances. Existing DB and double-finalization refusals. Loopback reversed batch fixture and separate status failures.",
+    "initial_test_setup": "A missing earnings fixture, then a mint2 input retaining V12 keys, failed before the intended branch. Only the corrected setup test was repeated. Four directly affected group tests cover the last revisions.",
+    "isolated_units": "All seven owned temporary units stopped and absent. No existing services changed.",
+    "passed_new_methods": [
+      "test_budget_and_transport_failures_never_continue",
+      "test_exact_card_getters_and_rejected_padding",
+      "test_exact_encoded_size_and_boundary_for_wire_keys_and_values",
+      "test_exact_frozen_types_cross_spawn_and_mutable_cohorts_stay_independent",
+      "test_hits_keep_exact_key_bound_and_pin_while_failures_stay_failures",
+      "test_late_group_error_and_retention_limits_publish_no_partial_replies",
+      "test_listener_requires_private_read_worker_and_original_v12",
+      "test_malformed_envelopes_never_admit_a_partial_batch",
+      "test_missing_currency_code_cannot_trigger_decimals_or_erase_other_currency",
+      "test_only_bounded_approved_calls_at_one_canonical_hash",
+      "test_out_of_order_exact_results_and_shared_budget",
+      "test_per_row_revert_is_unavailable_without_changing_other_results",
+      "test_same_block_duplicate_reads_do_not_reset_the_budget",
+      "test_shared_structure_still_charges_every_visit",
+      "test_wrong_chain_and_noncanonical_or_oversized_results"
+    ],
+    "prior_sources": "No historical checkpoint or runtime adoption. Earlier lab stages have their own digest and scope.",
+    "unchanged_suites_rerun": false
+  },
+  "open": [
+    "actual provider latency, fees, archive/log completeness and group support",
+    "real runtimes and provider gas caps",
+    "distinct clients behind shared ingress, uneven inventories, sustained load, lineage, transfers and outages at scale",
+    "separate website, operating and release approval"
+  ],
+  "production_approved": false,
+  "release": {
+    "checkpoint2_semantic_sources": 33,
+    "final_archive": "91068bb5447067c1047e8f0234d3da4df37d45869f5522ddac305208835c01ef",
+    "fixture_only_files": 90,
+    "passed": [
+      "u6",
+      "u7"
+    ],
+    "prior_passes": [
+      "u2",
+      "u5"
+    ],
+    "retained_refusals": [
+      "u1",
+      "u3",
+      "u4"
+    ],
+    "runtime_files": 75,
+    "runtime_targets": 93
+  },
+  "restrictions": {
+    "api_memory_bytes": 536870912,
+    "api_workers": 4,
+    "cache_bytes": 8388608,
+    "entry_bytes": 65536,
+    "http_posts": 2048,
+    "listener": "private loopback, 8 connections, default per-client admission; one request in flight per source",
+    "logical_calls": 1024,
+    "max_group": 16,
+    "request_seconds": 25,
+    "snapshot_seconds": 120,
+    "unit_options": [
+      "--service-type=exec",
+      "--quiet",
+      "--wait",
+      "--collect",
+      "--pipe"
+    ],
+    "unit_properties": [
+      "DynamicUser=yes",
+      "PrivateNetwork=yes",
+      "PrivateTmp=yes",
+      "ProtectSystem=strict",
+      "ProtectHome=yes",
+      "NoNewPrivileges=yes",
+      "RestrictSUIDSGID=yes",
+      "PrivateDevices=yes",
+      "CapabilityBoundingSet=",
+      "MemoryMax=1024M",
+      "MemorySwapMax=0",
+      "TasksMax=64",
+      "Nice=5",
+      "Delegate=memory",
+      "RuntimeMaxSec=540",
+      "TimeoutStopSec=10",
+      "RestrictAddressFamilies=AF_UNIX AF_INET",
+      "ProtectKernelModules=yes",
+      "ProtectKernelTunables=yes",
+      "ProtectKernelLogs=yes",
+      "ProtectClock=yes",
+      "LockPersonality=yes",
+      "LimitCORE=0",
+      "UMask=0077",
+      "CPUQuota=180%"
+    ],
+    "worker_seconds": 30
+  },
+  "schema": 1,
+  "scope": "Ubuntu 24.04 private loopback. Real V12 Python workers, Indexer SQLite and HTTP. Synthetic headers, events, bytecode, getter answers and read-constructor emulation. No EVM, provider, website or adoption.",
+  "sha256": {
+    "evidence/v12-ubuntu-20261213/INVENTORY.json": "c95c6b2de26b5e6f6035460b4327f97e42328be7619924af1fa2e7b8296279a4",
+    "evidence/v12-ubuntu-20261213/MANIFEST.json": "4e78a256f1bdd1a8472fa478597594b372de59049f2dd737f642b1fc00deb466",
+    "evidence/v12-ubuntu-20261213/RUNS.json": "64202ceca920cf8aef3e899d4d41914eec2f2187bde72cfe27cbcd1d00ceea1b",
+    "frontend_api/canonical_cache.py": "c028fd41d92c28a00b3c5aba775c3b080983310d4b80b5b9a467a73e158cd607",
+    "frontend_api/checkpoint_admission.py": "eadd83f542ad3bceebd7f6a633574b156333d998dba55c293f5dfe9aa27e3b9c",
+    "frontend_api/earnings.py": "7f11188dad445a515e02277fab04692274c771694732abae426ebabd3254a34d",
+    "frontend_api/earnings_checkpoint.py": "9c423e99af1157e193b129f34045c709b5790dba8ceadaebf4393ceb2eb12356",
+    "frontend_api/royalty_reporting.py": "57f3dae56383f7d217fc1dbb1cbdaf5c02766a523beaeb70b075a8eab15ca051",
+    "frontend_api/service.py": "04dc12460e7459f467f731b07536b6415dc510b70b95e396ce0a2172fc66a63b",
+    "frontend_api/wallet_rpc_batch.py": "e142c8b7cabefe8c5a5bdf98f4e1604cfb325b81810d38967a41a0cb60ea37d1",
+    "frontend_api/worker.py": "7be7acda11eaf427117331bb507cd7f70c1071d51b23a66e4fb613bd318aab5e",
+    "rehearsal/v12-backend/bootstrap.py": "6ef3f6fcdef21e914593371979378d80f83e28058057fcadb0764c7072e50112",
+    "rehearsal/v12-backend/client.py": "64258913e25f4037e5649436bc933b847e2e442fb6d916fad910cebe80fb6f61",
+    "rehearsal/v12-backend/history.py": "96007f71e6a8e00e59607247c68ad1619bfedb598cf6207a7bf649f0a5bd3c9c",
+    "rehearsal/v12-backend/pack.py": "fcf60fde0e6f83b22363dcd7fd8ca806562fd0a43b78f032b0632ff65a875662",
+    "rehearsal/v12-backend/rpc.py": "dc3befa4dd8ab0fd34dcfc01db7a6ea5f810088fd507b662325811e4f1541ea9",
+    "rehearsal/v12-backend/run.py": "23e62c0595d369eebda0f84138329a7b9a0209e6f97458a70fa1e75964fe4332",
+    "tests_python/test_v12_grouped_admission.py": "0d86cbca7303b6414c0ca1896bc49a0aa588d12a4c7524f1fd6863a5242b014e",
+    "tests_python/test_v12_read_compaction.py": "b7927e3873013302215874c4ab194829513a394c861ae817b97ad75534a9e8cf",
+    "tests_python/test_v12_wallet_rpc_batch.py": "96dcf882df827fd5156eea4c84daef420f6e26b423fdd5d5dbc2d2f610935735"
+  },
+  "workload": {
+    "activated": 1000,
+    "checkpoint_height": 21,
+    "currencies": 66,
+    "events": 6400,
+    "lp_asset_per_nft": {
+      "day": [
+        48,
+        6
+      ],
+      "lifetime": [
+        64,
+        8
+      ]
+    },
+    "lp_assets": [
+      "ETH",
+      "ZZZ"
+    ],
+    "missing_price": "unavailable",
+    "nfts": 1000,
+    "per_owner_cards": 8,
+    "per_owner_gets": 35,
+    "per_owner_plain_getters": 602,
+    "physical_lp_ids": [
+      123,
+      124
+    ],
+    "prefix_events": 6266,
+    "proof_scope": "Expected integer wallet and card totals plus independent plain getter comparisons from the same fixture. No claims, outage, transfers, moving head or predecessor at scale.",
+    "raw_window_seconds": 86400,
+    "royalty_asset_per_weight": {
+      "day": 9,
+      "lifetime": 16
+    },
+    "royalty_currencies": 65,
+    "suffix_events": 134,
+    "synthetic_head": 110,
+    "tip_height": 99,
+    "token_counts_by_weight": [
+      600,
+      300,
+      100
+    ],
+    "weight_sum": 1500
+  }
+}

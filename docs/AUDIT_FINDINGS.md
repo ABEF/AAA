@@ -45,6 +45,26 @@ changes the following scopes without closing their external dependencies.
   cutover. Neither path reopens minting. V12 uses full LP node records.
   Maximum gas, operational downtime and escrow compatibility remain unverified.
 
+## V12 Ubuntu wallet reads
+
+**CWR07, Q02, Q06–07 · P17–19.** The [controlled V12 check](../reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
+closes the synthetic maximum-owner and four distinct 250-ID owner cases
+for the exact tested reader. Prior F6/R11 evidence stays separate. The
+first scalar four-client run expired after 76 GETs. The final candidate
+kept all 140 results within the same deadline. Grouping is opt-in. A
+failed currency remains unavailable and a malformed envelope rejects the
+group. Activation, ownership, reward and signing policy are unchanged.
+
+**Still open.** U6 finished with 9.480 s of freshness left on a newly
+published synthetic block. An older confirmed tip, an incompatible provider
+or extra latency can still expire a whole view. Check total elapsed time
+including initial anchor age, actual method quotas as well as POSTs and
+the provider's batch, response size, gas and canonical-history support.
+Use a real matching consumer, unequal owner distributions, shared ingress,
+moving heads, reorgs, claims, transfers, outages and predecessor histories.
+Confirm recovery and sustained memory independently. No production service,
+site or keeper admission follows from this result.
+
 ## V12 backend follow-through
 
 [Read and preparation evidence](../reports/CURRENT_REVIEW.md#v12-backend-integration)

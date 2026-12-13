@@ -134,6 +134,8 @@ class WorkerClient:
                 _pool_admission is not None and not reuse_checkpoint_admission):
             raise ValueError('Checkpoint admission requires an explicit read-only listener')
         self._checkpoint_admission = None
+        if self.config.get('wallet_rpc_batch') and not reuse_checkpoint_admission:
+            raise ValueError('Wallet RPC grouping requires a read-only checkpoint listener')
         if reuse_checkpoint_admission:
             p = Projection(self.config, _checkpoint_admission=_pool_admission,
                            _prepare_checkpoint_admission=_pool_admission is None)

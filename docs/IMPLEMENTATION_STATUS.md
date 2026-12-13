@@ -75,6 +75,12 @@ current LP and funded rewards, holder returns, full-window earnings and
 growth, claims and typed governance operations. OpenSea remains the intended
 mint channel. Public signing and operating adoption remain disabled.
 
+[Isolated Ubuntu wallet reads](../reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
+passed the single 1,000-NFT case and four concurrent 250-NFT wallets with
+66 currencies, 17 earnings pages and eight cards each. The opt-in reader
+groups canonical RPC queries and shares immutable checkpoint structures.
+Real providers, browser adoption and sustained load still need verification.
+
 ## V12 operating tools
 
 The [call sheet](V12_CALLS.md) covers 1,001 ABI entries. The offline review
