@@ -81,7 +81,7 @@ is smaller than the required 16-item capability. Do not probe a service
 beyond its published or agreed limits.
 
 1. On a clean Ubuntu process use Python 3.11+ with RIPEMD-160, reviewed
-   [current files](../evidence/v12-proof-groups-20261213/INDEX.json)
+   [original provider screen files](../evidence/v12-proof-groups-20261213/INDEX.json)
    and both pinned helper artifacts. No fixture ZIP, wallet data or
    production database. Use **one** of the commands below from the
    repository root. Write to a new file each time. For a provisioned
@@ -123,7 +123,12 @@ beyond its published or agreed limits.
    provider capability or clock drift before a new run with a fresh file.
    Do not rotate around a quota, retry at latest or treat a failed read as zero.
    Stop only the temporary process. No service restart or rollback is needed.
-4. Before a complete workload, check [the measured request budgets](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads).
+4. Before a complete workload, check [the measured request budgets](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads).
+   The screen covers summary and earnings only. When `wallet_royalty_batch`
+   is enabled, separately qualify the pinned royalty helper against the
+   actual reviewed ledger at a retained canonical block. Compare all
+   modes with direct getters. Confirm the provider accepts the 24M gas
+   field, up to 4,088 bytes of initcode and 6,368 bytes of returned data.
    Subtract initial confirmed age and local processing from 120 seconds.
    Include batch pricing, 24M per helper, maximum group size, archive
    logs, burst and response caps, reorgs and actual failover. A provider
@@ -142,8 +147,28 @@ beyond its published or agreed limits.
 
 **Read-only operator.** Use an isolated Ubuntu host or temporary unit with
 a private loopback network. No signer, RPC credentials or existing database
-are needed for the synthetic check. See the [package and measurements](../evidence/v12-proof-groups-20261213/INDEX.json)
+are needed for the synthetic check. See the [package and measurements](../evidence/v12-royalty-reads-20261213/INDEX.json)
 and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
+
+**Before enabling royalty reads** verify the fixed program in a clean
+checkout. Use the reviewed Windows solc 0.8.26 and Anvil binaries. These
+commands check local artifacts and run a disposable loopback chain with
+a synthetic ledger. Neither command needs a wallet or an existing node.
+
+~~~powershell
+python -B scripts/build-wallet-summary-batch.py --royalty --solc C:\review\solc.exe --check frontend_api/read_batch/WalletRoyaltyBatch.json
+python -B rehearsal/v12-backend/verify_royalty_helper.py --solc C:\review\solc.exe --anvil C:\review\anvil.exe
+python -B rehearsal/v12-backend/verify_royalty_opening.py --anvil C:\review\anvil.exe
+~~~
+
+Require an exact artifact match, 455 direct getter comparisons, all
+fault refusals and a stopped child. The randomized local chain ID changes
+the result hashes. Compare the program hashes and assertions. Never send
+the constructor as a transaction. The second local check uses the V12
+compiler output, synthetic storage and a verified simulated clock. Require
+63 more matching words. For the lagging currency expect recorded/effective
+counts of 1/1 one second before opening, 1/4 at the cutoff and 1/4 after
+a fifth activation. Never use these overrides against a live provider.
 
 1. From the reviewed repository revision, run
    `python3 -B rehearsal/v12-backend/pack.py /private/NEW-v12-rehearsal`.
@@ -189,9 +214,13 @@ and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
    history, final canonical depth and age under 120 seconds. Check actual
    batch use, empty memory event counters, all four supervisors returned,
    no surviving API process, successful unit exit and removal.
+   For this exact fixture each wallet must show 34 inventory calls,
+   25 raw cohort calls and eight effective cohort calls. H2 expects
+   38,940 upstream methods and H1 expects 119,760 across four distinct
+   client IPs. Check the [run receipts](../evidence/v12-royalty-reads-20261213/RUNS.json).
 4. For a separately approved provider trial use the real read configuration,
    **never the lab archive**. Set integer `wallet_read_batch`, `wallet_summary_batch`,
-   `wallet_rpc_batch` and `wallet_proof_batch` to `1`
+   `wallet_rpc_batch`, `wallet_proof_batch` and `wallet_royalty_batch` to `1`
    before building a new reviewed catalogue and checkpoint2. Start a fresh
    read-only listener with `--reuse-checkpoint-admission`. Verify batch
    IDs, provider size and rate limits, full raw amounts, historical logs,
@@ -204,13 +233,17 @@ and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
    reader with its own matching configuration, catalogue and checkpoint.
    Never edit an old pin or restart the keeper to resolve a read error.
 
-**Switching modes.** Omit `wallet_proof_batch` to keep the older grouping
-behavior. Its explicit value must be integer 0 or 1. Enabling it requires
-all three earlier flags, mint3, original V12 and private read-only
-checkpoint admission. Change modes only through a separately reviewed
-reader and fresh matching catalogue and checkpoint, even if switching
-off. Recheck the new configuration digest. Preserve the old reader with
-its matching files for rollback. Neither mode changes signing or claims.
+**Switching modes.** All flags are integers 0 or 1. Omit
+`wallet_royalty_batch` for the previous proof groups. Omit it and
+`wallet_proof_batch` together for earlier RPC grouping. The royalty
+option requires the other four flags enabled, original V12 mint3 and
+private reviewed checkpoint admission. A missing currency result, wrong
+chain, conflicting reply or expired anchor stops the view. Never fill
+in a zero or retry it against latest. Inspect the provider and all fixed
+pins, then use a new confirmed view. Change modes only with a fresh
+matching catalogue, configuration digest, checkpoint and separately
+approved reader restart. Retain the old complete set for rollback.
+No keeper restart, holder payment or signing change is required.
 
 ## Choose the V12 operation
 

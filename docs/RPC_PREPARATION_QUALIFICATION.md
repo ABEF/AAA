@@ -3,9 +3,11 @@
 For wallet reads use the separate [V12 provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
 Use `--proofs` to exercise grouped summary and earnings helpers. Private
 mode includes old contract code and decimals with the same canonical hash.
-Review the [measured limits](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
-before a complete trial. The controls cannot satisfy preparation tracing,
-live fee or keeper requirements.
+Review the [new method and POST counts](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
+before a complete trial. The screen does not exercise `wallet_royalty_batch`.
+Test that program separately on a reviewed historical ledger. Record compute
+billing as well as requests. These controls cannot establish preparation
+tracing, live fees or keeper readiness.
 
 The existing `keeper.probe` has two explicit read-only profiles. Neither approves
 a provider, deployment, signer or release. It can run before PoPL contracts exist.

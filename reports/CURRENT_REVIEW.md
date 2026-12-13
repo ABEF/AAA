@@ -1,5 +1,66 @@
 # Current project review
 
+## V12 royalty ledger reads
+
+**13 December 2026 · P05, P17–19 · isolated pass, provider open.**
+[Checks and hashes](../evidence/v12-royalty-reads-20261213/INDEX.json) ·
+[Ubuntu receipts](../evidence/v12-royalty-reads-20261213/RUNS.json) ·
+[source manifest](../evidence/v12-royalty-reads-20261213/MANIFEST.json) ·
+[operator procedure](../docs/OPERATOR_MANUAL.md#qualify-v12-wallet-reads-on-ubuntu).
+
+The optional `wallet_royalty_batch` reader replaces repeated individual
+RPC methods for the registry and three cohort getters with fixed, read-only
+constructor calls. Each wallet still requires 8,645 ledger results. Each
+of the 67 calls has its own chain check and canonical hash. They replace
+8,578 `eth_call` requests and their chain probes per wallet. Untrusted token
+code, decimals, pending balances and per-NFT payouts remain on the existing
+paths. The raw eligible count reconciles replay. The effective count checks
+card eligibility at royalty opening. Neither can stand in for the other.
+
+| Ubuntu 24.04 case | RPC methods including chain checks | `eth_call` | Upstream POSTs | Elapsed | Final snapshot age | Peak API bytes |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| H2 · one owner of 1,000 NFTs | 56,096 → 38,940 (−30.6%) | 24,311 → 15,733 | 9,536 → 8,472 | 62.739 s | 63.366 s | 138,174,464 |
+| H1 · four owners of 250 NFTs each | 188,384 → 119,760 (−36.4%) | 79,244 → 44,932 | 30,944 → 26,688 | 96.081 s | 96.680 s | 370,954,240 |
+
+Compared with [G2 and G1](#v12-grouped-deployment-and-account-reads) at
+[the prior revision](https://github.com/ABEF/AAA/tree/a5952c52cd329d87537fd4442f1d0dd78a1af236),
+inventory hashes, summaries, final depth and coverage match. Both cases
+sum to 96,000 claimable wei and $2,500,000 of synthetic marked LP across
+two physical legs. Each wallet passed 35 requests, all 17 pages across
+66 descriptors, all 86,400 seconds, eight card pairs and 602 independent
+getter comparisons. Code reads, head and header counts matched exactly.
+The two fresh checkpoints bound 36 semantic files and 93 runtime targets.
+The capsule has 78 runtime and 90 fixture files. Both temporary units
+exited cleanly with zero memory events and were verified removed.
+
+**Evidence boundaries.** Ubuntu used synthetic ABI responses from an
+independent decoder. A separate disposable Anvil with a synthetic ledger
+override executed the actual compiled helper. All 455 words matched direct
+getters. Fifteen final-row faults and six invalid selections reverted.
+The backend also rejects duplicate currencies. Six new Python methods
+covered identity, wrong chain, malformed or conflicting data, replay and
+request bounds. Both outputs of the changed compiler tool reproduced
+exactly. No unchanged suites ran. No V12 protocol contract changed.
+
+**Opening boundary.** A separate Anvil check used the pinned 24,482-byte
+V12 royalty runtime template and its compiler storage layout. It exercised
+only getters independent of constructor immutables. With three synthetic
+currencies and an explicit time override, 63 direct reads matched nine
+helper calls. The lagging currency had recorded/effective counts 1/1 one
+second before opening, 1/4 exactly at opening and 1/4 after finalization
+with a fifth activation. The original header-based attempt failed. A
+diagnostic found genesis `eth_call` time 1, too early for a one-hour
+cutoff. The final harness verifies EVM time before comparing results.
+These are simulated states, without a mint, transfer or allocation write.
+
+This reduces provider requests. The underlying ledger getters still run,
+and the two elapsed times are close to G2/G1. At zero other cost, the
+average transport allowance would be 14.16 ms per POST for H2 and
+17.99 ms for four parallel clients in H1. Actual headroom is smaller.
+The earlier Pinax control covered different helpers. Real execution
+cost, supported request limits, retained historical state, shared-IP
+admission, sustained load, browser integration and rollout remain open.
+
 ## V12 grouped deployment and account reads
 
 **13 December 2026 · P05, P17–19 · isolated pass, provider open.**

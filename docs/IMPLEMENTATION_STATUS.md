@@ -75,12 +75,14 @@ current LP and funded rewards, holder returns, full-window earnings and
 growth, claims and typed governance operations. OpenSea remains the intended
 mint channel. Public signing and operating adoption remain disabled.
 
-[Grouped V12 proofs](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
-passed the isolated Ubuntu 1,000-NFT case and four concurrent 250-NFT wallets
-with 66 currencies, 17 earnings pages and eight cards each. Upstream POSTs
-fell 65.8% and 59.1% with all method counts preserved. Pinax accepted the
-new helper groups. Provider latency, live wallet acceptance, browser
-adoption and sustained load remain open.
+[V12 royalty reads](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
+passed the isolated Ubuntu 1,000-NFT and four concurrent 250-NFT cases
+with all 66 currencies, 17 earnings pages and eight cards per wallet.
+The opt-in helper eliminates 8,578 individual calls and their chain
+checks per wallet. It still executes every ledger getter. Separate local
+EVM checks cover the full synthetic registry and the compiled V12
+royalty getters with simulated opening states. Provider capacity, live V12,
+browser adoption and sustained load remain open.
 
 ## V12 operating tools
 

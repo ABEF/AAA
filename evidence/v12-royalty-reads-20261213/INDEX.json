@@ -1,0 +1,205 @@
+{
+  "archive_sha256": "72c02323d4039e9504f40d5c7bc64397340f3ca95391dc0af6871cd4615ba512",
+  "baseline": "a5952c52cd329d87537fd4442f1d0dd78a1af236",
+  "bytecode": {
+    "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "artifact_sha256": "55cb410517961f627424a988805333c99ed434176a8ecb52d47c287b666fb40d",
+    "backend_duplicate_rejected": true,
+    "child_stopped": true,
+    "complete": true,
+    "creation_sha256": "e9658cef9fc06a895c373b6569ac7c13bbcbd27a82eeb41a55587ee720257324",
+    "deployment": false,
+    "genesis_and_slots_unchanged": true,
+    "helper_call_gas_limit": 24000000,
+    "invalid_selections_rejected": 6,
+    "ledger_runtime_sha256": "fd90f209a1749382c959f47d87039978f422bc1fcfdeafdad4a7ba6a4274e479",
+    "modes": [
+      {
+        "direct_rows": 65,
+        "initcode_bytes": 2008,
+        "mode": 0,
+        "result_sha256": "b48e10a1b15212d7615927f5926c9ff8024d3c4fdcf94f5c183e9f782278c3df",
+        "returned_bytes": 2208,
+        "terminal_faults_rejected": 5
+      },
+      {
+        "direct_rows": 195,
+        "initcode_bytes": 4088,
+        "mode": 1,
+        "result_sha256": "d70d0f3a25924c2b861bd81912fa24c781d49e63cb3cee568d1015214b89077b",
+        "returned_bytes": 6368,
+        "terminal_faults_rejected": 5
+      },
+      {
+        "direct_rows": 195,
+        "initcode_bytes": 4088,
+        "mode": 2,
+        "result_sha256": "392160a137197cee990f2ed9bdb028f2a703e6149beadcc6c9ccebc468a5d950",
+        "returned_bytes": 6368,
+        "terminal_faults_rejected": 5
+      }
+    ],
+    "production_approved": false,
+    "scope": "synthetic_override_ledger_only",
+    "solc_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+    "transactions": 0
+  },
+  "checks": {
+    "artifact_reproduction": "build-wallet-summary-batch.py --check with --royalty and default, exact solc 0.8.26",
+    "new_unittest_methods": 6,
+    "source_coverage": {
+      "checkpoint2_files": 36,
+      "fixture_only_files": 90,
+      "runtime_files": 78,
+      "runtime_targets": 93
+    },
+    "test_module": "tests_python.test_v12_royalty_batch"
+  },
+  "cleanup": {
+    "poplv12-14a5f308bd": {
+      "ActiveState": "inactive",
+      "LoadState": "not-found",
+      "MainPID": 0
+    },
+    "poplv12-ebff4766c5": {
+      "ActiveState": "inactive",
+      "LoadState": "not-found",
+      "MainPID": 0
+    }
+  },
+  "comparisons": {
+    "h1": {
+      "baseline": "g1",
+      "eth_call_reduction_pct": 43.2992,
+      "eth_call_saved": 34312,
+      "exact_inventory_and_summary_match": true,
+      "extra_ms_per_post_other_times_fixed": 3.495204,
+      "ideal_mean_ms": 17.985612,
+      "method_reduction_pct": 36.4277,
+      "methods_saved": 68624,
+      "minimum_method_rows_s": 998.0,
+      "minimum_posts_s": 222.4,
+      "post_reduction_pct": 13.7539,
+      "request_change": -4256
+    },
+    "h2": {
+      "baseline": "g2",
+      "eth_call_reduction_pct": 35.2844,
+      "eth_call_saved": 8578,
+      "exact_inventory_and_summary_match": true,
+      "extra_ms_per_post_other_times_fixed": 6.684844,
+      "ideal_mean_ms": 14.164306,
+      "method_reduction_pct": 30.5833,
+      "methods_saved": 17156,
+      "minimum_method_rows_s": 324.5,
+      "minimum_posts_s": 70.6,
+      "post_reduction_pct": 11.1577,
+      "request_change": -1064
+    }
+  },
+  "date": "2026-12-13",
+  "limits": {
+    "api_memory_bytes": 536870912,
+    "currencies": 65,
+    "getter_gas": 50000,
+    "helper_gas": 24000000,
+    "history_seconds": 86400,
+    "request_calls": 1024,
+    "request_posts": 2048,
+    "request_seconds": 25,
+    "snapshot_seconds": 120,
+    "worker_seconds": 30
+  },
+  "notes": [
+    "Offline Windows Anvil used the compiled helper and synthetic ledger overrides. Result hashes include the random local chain ID.",
+    "Ubuntu used loopback synthetic scalar ABI and helper emulation. Per-client 602 independent getters are outside the upstream counts. No production RPC or end-user browser.",
+    "Ideal mean transport time assumes zero other costs. Extra time per POST holds measured CPU, concurrency and starting age fixed. Neither figure is a latency guarantee.",
+    "Full response hashes vary with configuration and capture time. Compare raw amounts, inventory, anchors, page sets and summaries. No assumption of identical whole HTTP responses.",
+    "This reduces upstream method count. The helper still executes every ledger getter. No live billing, deployment, provider acceptance or signing."
+  ],
+  "opening": {
+    "base_time": 1,
+    "calls_to_helper": 9,
+    "child_stopped": true,
+    "complete": true,
+    "direct_getters": 63,
+    "ledger_template_sha256": "2c9f66ff2d6280d9ff84a29e31b882b600ebb53c277d0cc458a6efa342b94f84",
+    "prior_refusals": [
+      "Header-derived cutoff failed the opening assertion at Anvil genesis.",
+      "Unmodified eth_call time 1 produced a negative synthetic sale end. Explicit block time override and in-EVM confirmation required."
+    ],
+    "profile": "fixed-artwork-20261212",
+    "raw_effective_pairs": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "scope": "Three synthetic currency states over pinned V12 runtime template, caller-independent getters only. No constructor, funds or state writes.",
+    "simulated_time": 2000000000,
+    "synthetic_storage": true,
+    "transactions": 0
+  },
+  "prior": "evidence/v12-proof-groups-20261213/RUNS.json",
+  "production_approved": false,
+  "profile": "V12/wallet_royalty_batch:1",
+  "restrictions": {
+    "unit_properties": [
+      "DynamicUser=yes",
+      "PrivateNetwork=yes",
+      "PrivateTmp=yes",
+      "ProtectSystem=strict",
+      "ProtectHome=yes",
+      "NoNewPrivileges=yes",
+      "RestrictSUIDSGID=yes",
+      "PrivateDevices=yes",
+      "CapabilityBoundingSet=",
+      "MemoryMax=1024M",
+      "MemorySwapMax=0",
+      "TasksMax=64",
+      "Nice=5",
+      "Delegate=memory",
+      "RuntimeMaxSec=540",
+      "TimeoutStopSec=10",
+      "RestrictAddressFamilies=AF_UNIX AF_INET",
+      "ProtectKernelModules=yes",
+      "ProtectKernelTunables=yes",
+      "ProtectKernelLogs=yes",
+      "ProtectClock=yes",
+      "LockPersonality=yes",
+      "LimitCORE=0",
+      "UMask=0077",
+      "CPUQuota=180%"
+    ]
+  },
+  "schema": 1,
+  "sha256": {
+    "evidence/v12-royalty-reads-20261213/INVENTORY.json": "db365bbdcdb1c4411324de7e61cea9596bcba1b9e8d8e79c0f52bbab46e4d473",
+    "evidence/v12-royalty-reads-20261213/MANIFEST.json": "7214d5237fc2c1c47461ebe8ca09766c292d5eea055aeadcc68c66736eaad2ec",
+    "evidence/v12-royalty-reads-20261213/RUNS.json": "e8834b57f7cf50af0cc417a3d11bd3c3544e4e56d87e50c0e2db5bfa5df9ce2d",
+    "frontend_api/earnings_checkpoint.py": "669aace7c8bce2943375f6c667725f2ea4285833c9fd230f9ffd09de9a26fbce",
+    "frontend_api/read_batch/WalletRoyaltyBatch.json": "55cb410517961f627424a988805333c99ed434176a8ecb52d47c287b666fb40d",
+    "frontend_api/read_batch/WalletRoyaltyBatch.sol": "74f592b9a7f78639c6697214fecc2f50d7fdb52f86721b822434ffd529322c38",
+    "frontend_api/royalty_batch.py": "cb28214715bedd04e1bb02966c0f3b207621272a282592a64d7b020a6bf6d884",
+    "frontend_api/service.py": "06a837559f0b70fdc98a52186fdb948f8d8a54496446015c2dc30763e0d97f7c",
+    "frontend_api/wallet_rpc_batch.py": "d21b00d427143dd7cfa3294df91626c14394ff50fb5b308fa3afd40fb6fe8d57",
+    "rehearsal/v12-backend/bootstrap.py": "6ef3f6fcdef21e914593371979378d80f83e28058057fcadb0764c7072e50112",
+    "rehearsal/v12-backend/client.py": "64258913e25f4037e5649436bc933b847e2e442fb6d916fad910cebe80fb6f61",
+    "rehearsal/v12-backend/history.py": "96007f71e6a8e00e59607247c68ad1619bfedb598cf6207a7bf649f0a5bd3c9c",
+    "rehearsal/v12-backend/pack.py": "0083904aa7e2932024dc85ab274a1efbb0cdc34429940afb04262d3e6c546adf",
+    "rehearsal/v12-backend/rpc.py": "d4cdc36976fff51eb42978ca693aff84564823025b696f091aae986c499f0e5b",
+    "rehearsal/v12-backend/run.py": "260d5cb8e16a1e89c45ced76f80b132561dbecc8fa6a031b1ea9394831e0527e",
+    "rehearsal/v12-backend/verify_royalty_helper.py": "2ffecc67892c3603565bdbdb144603a00ca81c6e706d04758df87ce102d0b0c1",
+    "rehearsal/v12-backend/verify_royalty_opening.py": "b3d6259cb17465b554d9e27b7bc504ec941c9cf71a34966b120cf01358c2aabe",
+    "scripts/build-wallet-summary-batch.py": "627cf758d818b3cd066f2ec272c014a8f42862023b63199ea0094d949cd14881",
+    "tests_python/test_v12_royalty_batch.py": "c2ec24d165f56a9a88b61210d6676f05dad758c63e029a6b8b1a23ac51e1874c"
+  }
+}

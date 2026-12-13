@@ -24,10 +24,11 @@ now cover P11–12 and P17–19 with a fresh three-NFT history, original-currenc
 claims and unsigned preparations. The [V12 Ubuntu run](../reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
 also covers 1,000 IDs, 66 currencies and eight cards per client in a controlled
 single-owner case and four concurrent 250-ID views. The
-[grouped proof reader](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
-reduces upstream HTTP requests to 9,536 and 30,944 respectively. The
-complete RPC method counts remain unchanged. The Pinax wire check passed,
-but latency still blocks adoption. Next, measure a provisioned archive
+[royalty ledger reader](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
+reduces the earlier grouped workload to 38,940 and 119,760 RPC methods
+respectively (8,472 and 26,688 upstream POSTs). The earlier Pinax
+screen covered the summary and earnings helpers. Its latency still
+blocks adoption. Next, measure all three helpers on a provisioned archive
 endpoint near Ubuntu. A shared service may qualify. Verify plan quotas
 per method, aged confirmed blocks, distinct and shared client IPs, rolling
 history, lineage, the matching consumer and sustained load for P05 and P17–19.

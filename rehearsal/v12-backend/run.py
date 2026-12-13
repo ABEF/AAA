@@ -87,7 +87,8 @@ def build_prefix(lab, root):
     config = lab.config
     require(config['max_block_age_seconds'] == 120 and config['confirmations'] == 12 and
             (config['mint_integration_version'], config['protocol_policy_version'], config['canonical_schema'],
-             config['wallet_read_batch'], config['wallet_summary_batch']) == (3, 2, 12, 1, 1), 'profile')
+             config['wallet_read_batch'], config['wallet_summary_batch'], config['wallet_rpc_batch'],
+             config['wallet_proof_batch'], config['wallet_royalty_batch']) == (3, 2, 12, 1, 1, 1, 1, 1), 'profile')
     require(len(lab.owners) == 1000 and len(config['assets']) == 66 and config['rpc_urls'] == [lab.url],
             'expected maximum fixture')
     catalogue = root/'catalogue.json'
@@ -109,6 +110,30 @@ def build_prefix(lab, root):
     emit('prefix', size=len(raw), sha256=pin, normalized_sources_sha256=hashlib.sha256(sources).hexdigest(),
          catalogue_sha256=digest, runtime_pins=check['runtime_count'], height=21,
          in_process_logical=32768-budget.calls, seconds=round(time.monotonic()-t, 3))
+
+
+def check_transport(lab, clients, ledger):
+    # G2/G1 at a5952c52, evidence/v12-proof-groups-20261213/RUNS.json.
+    # These are observed wire methods, including per-row chain checks. The
+    # client's independent in-process scalar comparisons remain separate.
+    posts, methods = {
+        1: (9536, dict(eth_blockNumber=70, eth_call=24311, eth_chainId=28083,
+                       eth_getBlockByNumber=394, eth_getCode=3238)),
+        4: (30944, dict(eth_blockNumber=280, eth_call=79244, eth_chainId=94332,
+                        eth_getBlockByNumber=1576, eth_getCode=12952)),
+    }[clients]
+    # Inventory on summary, 17 pages, eight NFT views and eight earnings
+    # views. Only the eight NFT views use effective instead of raw counts.
+    modes = {0: 34*clients, 1: 25*clients, 2: 8*clients}
+    rows = {m: n*(65 if m == 0 else 195) for m, n in modes.items()}
+    require(dict(ledger.royalty_modes) == modes and dict(ledger.royalty_rows) == rows,
+            'royalty helper coverage differs')
+    saved = sum(rows.values()) - sum(modes.values())
+    methods['eth_call'] -= saved
+    methods['eth_chainId'] -= saved
+    require(dict(lab.calls) == methods, 'unexpected logical reads or chain checks')
+    require(lab.helper_groups[5] > 0 and 0 < lab.batches < lab.posts < posts,
+            'expected existing account groups and fewer upstream requests')
 
 
 def journey(lab, root, group, clients):
@@ -146,8 +171,10 @@ def journey(lab, root, group, clients):
         start = [cpu(group), cpu(group.parent/'driver')]
         t = time.time()
         result = run(port, lab, clients=clients, seconds=120)
+        ledger = lab.rpc.states[lab.rpc.hash(99)]
         emit('journeys', result=result, calls=dict(lab.calls), transport_errors=list(lab.errors),
              posts=lab.posts, batch_posts=lab.batches, helper_groups=dict(lab.helper_groups),
+             royalty_modes=dict(ledger.royalty_modes), royalty_rows=dict(ledger.royalty_rows),
              api_cpu_us=cpu(group)-start[0], fixture_cpu_us=cpu(group.parent/'driver')-start[1],
              tip_age_start_s=round(t-lab.history.timestamp(99),3),
              tip_age_end_s=round(time.time()-lab.history.timestamp(99),3))
@@ -173,12 +200,9 @@ def journey(lab, root, group, clients):
              process_exit=proc.returncode, log_end=watcher is not None and not watcher.is_alive())
     require(proc.returncode == 0 and empty and not watcher.is_alive() and not any(mem['events'].values()),
             'API supervision or resource gate failed')
-    require(0 < lab.batches < lab.posts < sum(lab.calls.values()), 'grouped transport was not exercised')
-    expected = {1:(27920,56096),4:(75680,188384)}[clients]
-    require(lab.helper_groups[5] > 0 and lab.posts < expected[0] and sum(lab.calls.values()) == expected[1],
-            'expected fewer upstream requests with all prior logical checks')
     require(result['ok'] and not lab.errors and set(outcomes) == {'ok'} and
             len(latencies) == 35*clients, 'incomplete HTTP journey')
+    check_transport(lab, clients, ledger)
 
 
 def main():

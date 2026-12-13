@@ -63,6 +63,14 @@ endpoint has been measured. Check actual provider accounting, response
 sizes, 24M per-call execution, aggregate batch limits, historical contract
 state and log continuity. A shared archive plan is acceptable if qualified.
 
+**Current evidence.** The [royalty reader](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
+cuts actual RPC methods by 30.6% and 36.4% from those grouped runs. All
+ledger getters remain mandatory. A provider may bill by computation
+or reserve the full gas field for each call. Check the new 4,088-byte
+maximum initcode, 6,368-byte result and 24M field with actual historical
+state. The earlier Pinax test did not exercise this helper. The 120 s
+target still needs a measured provider and consumer.
+
 **Two independent constraints.** Upstream, reject any plan based only on
 GETs or batch count. Include every method, chain probe, byte limit, burst
 and actual response time. Downstream, U6 used four distinct client IPs.

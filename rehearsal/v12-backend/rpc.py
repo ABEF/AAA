@@ -15,6 +15,7 @@ import unittest
 from tests_python.test_earnings import native_put
 from tests_python.test_exact_lp_profile7 import Fresh7API
 from tests_python.test_frontend_api import addr, words
+from tests_python.test_wallet_aggregate_v2 import query
 from tests_python.test_wallet_summary_all import WrappedSummaryRPC
 from tests_python.v12_wallet_fixture import bind_v12, put_artwork
 from zzz_ops.abi import keccak256
@@ -32,7 +33,8 @@ def _population(base, distinct):
         native_put(inner, target, signature, args, values)
 
     bind_v12(base.config, c, put, inner.codes)
-    base.config.update(wallet_read_batch=1, wallet_summary_batch=1, wallet_rpc_batch=1, wallet_proof_batch=1)
+    base.config.update(wallet_read_batch=1, wallet_summary_batch=1, wallet_rpc_batch=1,
+                       wallet_proof_batch=1, wallet_royalty_batch=1)
     # Freeze both physical legs before the financial-history fixture layers
     # its currency/claim replies on the same plain getter dictionary.
     q.secondary, q.secondary_count, q.summed = 124, 1, (130, 240)
@@ -66,6 +68,12 @@ class _Batches(WrappedSummaryRPC):
         super().__init__(None, roles)
         self.values = values
         self.creation_summary = super().summary_creation()
+        path = Path(__file__).resolve().parents[2]/'frontend_api/read_batch/WalletRoyaltyBatch.json'
+        self.royalty_code = json.loads(path.read_bytes())['creation_bytecode']
+        if not self.royalty_code.startswith('0x') or not bytes.fromhex(self.royalty_code[2:]):
+            raise ValueError('Missing royalty constructor')
+        self.royalty_modes = Counter()
+        self.royalty_rows = Counter()
         self.batch_sizes = deque(maxlen=1)
         self.summary_sizes = deque(maxlen=1)
 
@@ -74,6 +82,48 @@ class _Batches(WrappedSummaryRPC):
 
     def scalar(self, target, data):
         return self.values[target, data]
+
+    def constructor(self, tx):
+        data = tx['data']
+        if not data.startswith(self.royalty_code):
+            return super().constructor(tx)
+        if (set(tx) != {'from', 'gas', 'value', 'data'} or tx['from'] != addr(0)
+                or tx['gas'] != hex(24_000_000) or tx['value'] != '0x0'):
+            raise ValueError('Changed royalty constructor envelope')
+        # Decode the exact ABI independently. The fixture has a fixed, full
+        # ledger and must not accept subsets, duplicate or reordered entries.
+        encoded = data[len(self.royalty_code):]
+        args = bytes.fromhex(encoded)
+        if not 160 <= len(args) <= 160+65*32 or len(args) % 32 or encoded != args.hex():
+            raise ValueError('Changed royalty constructor encoding')
+        ledger, mode, count, offset, length, *currencies = (
+            int.from_bytes(args[i:i+32], 'big') for i in range(0, len(args), 32))
+        target = self.roles['royalties']
+        if (ledger != int(target, 16) or mode not in (0, 1, 2) or offset != 128
+                or not 1 <= count <= 65 or length != (count if mode else 0) or len(currencies) != length
+                or self.scalar(target, query('assetCount()')) != words(count)):
+            raise ValueError('Changed royalty constructor selection')
+
+        def one(signature, arg):
+            raw = self.scalar(target, query(signature, arg))
+            value = int(raw, 16)
+            if len(raw) != 66 or raw != words(value):
+                raise ValueError('Malformed royalty fixture word')
+            return value
+
+        assets = [one('assets(uint256)', i) for i in range(count)]
+        if assets[0] or len(set(assets)) != count or max(assets) >= 1 << 160 or (mode and currencies != assets):
+            raise ValueError('Changed royalty ledger order')
+        if mode == 0:
+            rows = assets
+        else:
+            count_getter = 'eligibleCount(address)' if mode == 1 else 'effectiveEligibleCount(address)'
+            rows = [one(signature, asset) for asset in currencies
+                    for signature in ('allocationCursor(address)', count_getter, 'eligibleWeight(address)')]
+        self.royalty_modes[mode] += 1
+        self.royalty_rows[mode] += len(rows)
+        header = keccak256(b'PoPL.WalletRoyaltyBatch.v1') + self.chain.to_bytes(32, 'big') + keccak256(args)
+        return '0x' + header.hex() + words(len(rows), *rows)[2:]
 
 
 class _Pinned:

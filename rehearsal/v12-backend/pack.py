@@ -8,7 +8,7 @@ import subprocess
 import tarfile
 import zipfile
 
-BASE = 'c5e92b1527c47d4b59bbd7bfc8e508e389bbd82c'
+BASE = 'a5952c52cd329d87537fd4442f1d0dd78a1af236'
 HERE = Path(__file__).resolve().parent
 LAB = 'rehearsal/v12-backend/'
 LAB_FILES = ('run.py','rpc.py','history.py','client.py')
@@ -17,13 +17,16 @@ SPECIAL = ('indexer/__init__.py','indexer/event_schema.json', 'scripts/build-run
            'scripts/build-wallet-summary-batch.py')
 ORDER = 'profiles/fixed-artwork/src/libraries/ZZZFixedArtwork.sol'
 SUPPORT = ('scripts/observe-production-config.py','tests_python/residual_physical_fixture.py')
+NEW_READER = ('frontend_api/royalty_batch.py', 'frontend_api/read_batch/WalletRoyaltyBatch.sol',
+              'frontend_api/read_batch/WalletRoyaltyBatch.json')
 CANDIDATE = {
-    'frontend_api/canonical_cache.py':'c55f86eb0d36e94a114618aebee8d8cf5c5877634a4b7d722cd65aa6feec4ca1',
-    'frontend_api/earnings_checkpoint.py':'18e7ba0bb99ef208bc31dd4b82efe190695ad9fe340493a35473ecb969abdc4d',
-    'frontend_api/read_batch.py':'af0eba00672d14cfd32b96b6a0ac0d755e04048701f225272f9378f923a2cca0',
-    'frontend_api/summary_batch.py':'de8b23f6b00c64c886d106a8ebcf85e4dcd3bb4e8e71a2e51988e2f1c51680ed',
-    'frontend_api/service.py':'293d5fed82c9d40f1b04eb51f863fbe97df8a5f51b46b704bd795763e17c4ccc',
-    'frontend_api/wallet_rpc_batch.py':'b94d3138eee4339f34e002ae867f5b7fb4f38a1be96c666517b4d005cf141df3',
+    'frontend_api/earnings_checkpoint.py':'669aace7c8bce2943375f6c667725f2ea4285833c9fd230f9ffd09de9a26fbce',
+    'frontend_api/royalty_batch.py':'cb28214715bedd04e1bb02966c0f3b207621272a282592a64d7b020a6bf6d884',
+    'frontend_api/service.py':'06a837559f0b70fdc98a52186fdb948f8d8a54496446015c2dc30763e0d97f7c',
+    'frontend_api/wallet_rpc_batch.py':'d21b00d427143dd7cfa3294df91626c14394ff50fb5b308fa3afd40fb6fe8d57',
+    'scripts/build-wallet-summary-batch.py':'627cf758d818b3cd066f2ec272c014a8f42862023b63199ea0094d949cd14881',
+    'frontend_api/read_batch/WalletRoyaltyBatch.sol':'74f592b9a7f78639c6697214fecc2f50d7fdb52f86721b822434ffd529322c38',
+    'frontend_api/read_batch/WalletRoyaltyBatch.json':'55cb410517961f627424a988805333c99ed434176a8ecb52d47c287b666fb40d',
 }
 
 
@@ -43,7 +46,7 @@ def assemble():
                       or f.name.startswith('frontend_api/read_batch/'))}
     for name, digest in CANDIDATE.items():
         path=HERE.parents[1]/name
-        if (name not in files or
+        if ((name not in files and name not in NEW_READER) or
                 path.is_symlink() or path.stat().st_size>131072):
             raise ValueError('Unexpected reader overlay')
         data=path.read_bytes()

@@ -22,10 +22,10 @@ Use the [V12 capsule](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
 the Git checkout with its reviewed ancestor available. Run from the repository root.
 
 ~~~bash
-python scripts/check-fixed-artwork-workload.py --source-capsule /review/NEW-fixed-artwork-source --check evidence/v12-proof-groups-20261213/INVENTORY.json
+python scripts/check-fixed-artwork-workload.py --source-capsule /review/NEW-fixed-artwork-source --check evidence/v12-royalty-reads-20261213/INVENTORY.json
 ~~~
 
-The [V12 inventory](../evidence/v12-proof-groups-20261213/INVENTORY.json)
+The [V12 inventory](../evidence/v12-royalty-reads-20261213/INVENTORY.json)
 uses the pinned family map and original V10 catalogue from its exact Git parent.
 The fixed order library belongs to the mint family. Its new obligations include
 order and root verification, receiver rollback, confirmed assignment, proof and
@@ -38,12 +38,17 @@ A matching inventory gives no runtime, static-analysis or deployment approval.
 
 The V12 baseline covers 62 project sources, 49 concrete objects and 40 callable
 contracts with 948 functions, 40 constructors and 13 receive hooks. It records
-1,047 implemented Solidity definitions, 29 modifiers and 207 Python files
-with 2,353 named definitions. These counts overlap. Use them to reconcile
+1,047 implemented Solidity definitions, 29 modifiers and 208 Python files
+with 2,358 named definitions. These counts overlap. Use them to reconcile
 the [audit scope](WHOLE_PROJECT_AUDIT_PROMPT.md).
 
 Check the [call sheet](V12_CALLS.md) with
 `python scripts/generate-v12-calls.py --source-capsule /review/NEW-fixed-artwork-source --check docs/V12_CALLS.md`.
+The [V12 royalty reader](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
+adds one production Python file and five named definitions to the
+[grouped inventory](../evidence/v12-proof-groups-20261213/INVENTORY.json).
+Its separate constructor is a read tool outside the launch graph. Verify
+its two compiler outputs and [local EVM checks](OPERATOR_MANUAL.md#qualify-v12-wallet-reads-on-ubuntu).
 [Proof grouping](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
 changed only the Python digest and definition count from the
 [earlier Ubuntu inventory](../evidence/v12-ubuntu-20261213/INVENTORY.json)

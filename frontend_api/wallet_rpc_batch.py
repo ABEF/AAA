@@ -36,9 +36,13 @@ def prime_royalties(p, block, assets, *, card=None, health=None, earnings=None):
         single = (COHORT[0], EFFECTIVE, COHORT[2])
     else:
         single = (PENDING,) if earnings is not None else COHORT
-    prime(p, block, 'eth_call', [
-        {'to': target, 'data': selector + asset[2:].rjust(64, '0')}
-        for asset in assets for selector in single])
+    if getattr(p, 'wallet_royalty_batch', 0) and earnings is None and len(assets) > 1:
+        from frontend_api.royalty_batch import prime_ledger
+        prime_ledger(p, block, len(assets), assets=tuple(assets), effective=card is not None)
+    else:
+        prime(p, block, 'eth_call', [
+            {'to': target, 'data': selector + asset[2:].rjust(64, '0')}
+            for asset in assets for selector in single])
     if card is not None or earnings is not None:
         token = card if card is not None else earnings
         selected = []

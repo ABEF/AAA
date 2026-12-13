@@ -175,6 +175,8 @@ class Projection:
             expected.add('wallet_summary_batch')
         if isinstance(config, dict) and 'wallet_rpc_batch' in config:
             expected.add('wallet_rpc_batch')
+        if isinstance(config, dict) and 'wallet_royalty_batch' in config:
+            expected.add('wallet_royalty_batch')
         if isinstance(config, dict) and 'wallet_proof_batch' in config:
             expected.add('wallet_proof_batch')
         if isinstance(config, dict) and 'runtime_catalogue' in config:
@@ -220,6 +222,10 @@ class Projection:
         if (type(self.wallet_proof_batch) is not int or self.wallet_proof_batch not in (0, 1)
                 or self.wallet_proof_batch and not self.wallet_rpc_batch):
             raise ValueError('Proof grouping requires explicit grouped V12 RPC')
+        self.wallet_royalty_batch = config.get('wallet_royalty_batch', 0)
+        if (type(self.wallet_royalty_batch) is not int or self.wallet_royalty_batch not in (0, 1)
+                or self.wallet_royalty_batch and not self.wallet_proof_batch):
+            raise ValueError('Royalty reader requires grouped V12 proofs')
         # Builders, unsigned preparation, injected transports and unprepared
         # projections keep their ordinary scalar transport. Only the private
         # read worker has a fully checked admission and its own real client.
@@ -559,7 +565,10 @@ class Projection:
             count = self._uint(role, 'assetCount()', block=block)
             if count > maximum:
                 raise ProjectionError('Contract asset count exceeds reviewed bound')
-            if group:
+            if group and self.wallet_royalty_batch and role == 'royalties' and count > 1:
+                from frontend_api.royalty_batch import prime_ledger
+                prime_ledger(self, block, count)
+            elif group:
                 prime(self, block, 'eth_call', [
                     {'to': self.contracts[role].address, 'data': calldata('assets(uint256)', n)}
                     for n in range(count)])

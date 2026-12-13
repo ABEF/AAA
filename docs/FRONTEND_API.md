@@ -93,6 +93,25 @@ Changing sources or flags requires [new checkpoint admission](EARNINGS_CHECKPOIN
 No combined gas allowance or implicit permission for other programs
 is introduced.
 
+The optional integer `wallet_royalty_batch: 1` requires all four flags
+above. It uses [one pinned constructor](../frontend_api/read_batch/WalletRoyaltyBatch.sol)
+on private V12 workers for two or more royalty currencies. Mode 0 reads
+the list in contract order, including native ETH first. Mode 1 reads
+allocation cursor, recorded eligible count and weight. Mode 2 substitutes
+the opening-aware count for card eligibility. These are distinct cache
+keys. Both modes use the validated list. Only the ledger is called,
+with 50,000 gas per getter and 24M total. The maximum is 65 currencies,
+195 exact one-word rows, returned in 6,368 bytes including the header.
+
+The [reader](../frontend_api/royalty_batch.py) verifies the program,
+chain, argument digest and exact reply size and count. A revert, invalid
+width or conflict fails the selection before partial data can enter the
+cache. Ordinary readers still check the decoded inventory and reconcile
+each NFT. Currency code, decimals, pending amounts, eligibility and
+claimable queries keep their existing paths. A single currency uses
+the prior grouped transport. No alternate call is tried on failure.
+API responses and the website configuration are unchanged.
+
 Missing, duplicate, foreign or malformed reply envelopes and wrong chains
 fail the grouped read. A per-row error remains unavailable for that exact
 getter. A missing currency contract cannot trigger a decimals query. Strict
