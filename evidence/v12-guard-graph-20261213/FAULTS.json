@@ -1,0 +1,70 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "healthy_sha256": "476b43700ff3a543d7102adf3eb96902d1b2de7ed8a7fecfcc51867e6ee12cf9",
+  "production_approved": false,
+  "results": [
+    {
+      "entry": [
+        {
+          "cap": 32000000,
+          "deferred": 1,
+          "estimate": 22919844,
+          "margin": 4496187,
+          "name": "opening-ZZZ",
+          "padded": 27503813,
+          "padding_bps": 2000,
+          "trace_gas": 21473381
+        }
+      ],
+      "failed_assets": 1,
+      "opening_rights_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+      "rights_sha256": "160e4225d4f2386a718268ebcb097994147ddb1b6b45715bed8059802962161d",
+      "sync_all": {
+        "cap": 24000000,
+        "estimate": 1837440,
+        "margin": 21703200,
+        "padded": 2296800,
+        "padding_bps": 2500,
+        "trace_gas": 1827681
+      },
+      "unchanged_lp_settlement": true
+    },
+    {
+      "entry": [
+        {
+          "cap": 32000000,
+          "deferred": 64,
+          "estimate": 15551227,
+          "margin": 13338527,
+          "name": "opening-ETH",
+          "padded": 18661473,
+          "padding_bps": 2000,
+          "trace_gas": 14904468
+        },
+        {
+          "cap": 32000000,
+          "deferred": 0,
+          "estimate": 9676162,
+          "margin": 20388605,
+          "name": "growth-ETH",
+          "padded": 11611395,
+          "padding_bps": 2000,
+          "trace_gas": 9222462
+        }
+      ],
+      "failed_assets": 64,
+      "opening_rights_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+      "rights_sha256": "b1a2b8c874259411448a3c9a1e479f3fd6aac67828658a7eac8ea4d365eaf00d",
+      "sync_all": {
+        "cap": 24000000,
+        "estimate": 7905222,
+        "margin": 14118472,
+        "padded": 9881528,
+        "padding_bps": 2500,
+        "trace_gas": 7593063
+      },
+      "unchanged_lp_settlement": true
+    }
+  ],
+  "transactions_submitted": 0
+}

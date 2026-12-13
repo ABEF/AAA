@@ -113,9 +113,13 @@ both debts. Fees earned during balancing were collected separately before
 the increase. Under the existing split, newly credited compound amounts
 remain in reserve after the earlier compound withdrawal.
 
-Keep deployment blocked. Both executor and manager artifacts need new pins,
-independent admission and full-graph accounting and gas checks under the
-selected market, fee controller and actual authority wallet.
+The [populated guarded graph](ROBINHOOD_GAS.md#populated-guarded-v12-graph)
+reconciled both raw debts and each incumbent's rights on six direct calls.
+A liquidity minimum one raw unit above the actual increase reverted both
+activation and growth with either asset. The late entrant received no opening
+royalties, including after currency recovery. Keep deployment blocked pending
+independent admission of both runtime pins and checks with the selected
+market, fee controller and actual authority wallet.
 Follow [operator recovery](OPERATOR_MANUAL.md#handle-a-rejected-lp-increase).
 
 For a changed source, use the [pinned checks](../evidence/v12-preseal-20261213/INDEX.json)

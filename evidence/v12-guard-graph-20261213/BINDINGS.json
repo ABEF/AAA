@@ -1,0 +1,12 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "calls": 124,
+  "expected_lifecycle_changes": 13,
+  "full_authority_history": false,
+  "modules": 16,
+  "observed_sha256": "ba8470c2b308b4fa9bcd279d6553c775a81ad5536e2be8ba24d0fc17b3c60f17",
+  "release_approved": false,
+  "runtime_graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "seal_calls": 0,
+  "synthetic_metadata_uri": true
+}

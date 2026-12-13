@@ -544,8 +544,9 @@ separately reviewed remedy. Ordinary harvesting cannot undo misclassification.
 Use read-only calls before approving activation, growth, ordinary compounding
 or consolidation into the existing main. These checks cover the
 [separate candidate](ECONOMICS.md#fees-during-an-lp-increase).
-The [recorded estimates](ROBINHOOD_GAS.md#guarded-v12-increases) use historical
-state. They cannot authorize a transaction.
+The [first comparison](ROBINHOOD_GAS.md#guarded-v12-increases) uses historical
+state. The [full graph](ROBINHOOD_GAS.md#populated-guarded-v12-graph) uses a
+fresh synthetic population. Neither authorizes a transaction.
 
 1. Pin chain ID 4663 and one canonical block hash. Match each address **and**
    runtime against the [reviewed set](../evidence/v12-guard-dependencies-20261213/PINAX.json).
@@ -576,6 +577,28 @@ state. They cannot authorize a transaction.
    custody changed, capture fresh inputs and repeat the review. Stop on any
    discrepancy and follow [rejected increase recovery](#handle-a-rejected-lp-increase).
    No keeper restart or policy change is required for this offline check.
+
+#### Check the populated graph and respond to refusals
+
+The [39-instance rehearsal](ROBINHOOD_GAS.md#populated-guarded-v12-graph)
+checked 124 bindings against an initialized synthetic setup. Its 13 lifecycle
+differences include the prior operating seal bit, sale, population and second
+position. Never substitute that checklist for [pre-seal verification](#verify-v12-pre-seal-permissions).
+Check both guarded runtime pins and every immutable binding against your own
+admitted release. A matching address, ABI or total weight is insufficient.
+
+| Observation | Operator response |
+| --- | --- |
+| Entry review expired or beyond its time horizon | Read the latest confirmed block timestamp in seconds. Rebuild the entire review within 600 seconds of that clock, allowing time for inclusion. Refresh the owner, policy fingerprint, amounts, quote, allowance and liquidity floor. Check for any pending transaction before another review. |
+| Rebalance still in cooldown | Read `Vault.group(bucketId).lastRebalance` and the current pool's `minRebalanceInterval` in seconds. The first LP open starts this clock. A planned market step was 44 seconds early. Wait for on-chain eligibility and recheck all conditions. Never change the interval to replay the fixture. |
+| Late `Slippage()` or mismatched principal | Stop and reconcile both assets, caller allowance, shares and LP IDs against confirmed pre-state. A reverted increase leaves protocol state unchanged. A separate earlier approval can remain, and a mined failure can spend gas. Never lower the minimum to force a retry. |
+| `RoyaltyAssetDeferred(id,asset)` during activation | Verify active membership and the confirmed LP first. Do not activate twice. After the admitted currency reads correctly, anyone can simulate `RoyaltyRewards.sync(asset)` with its exact address. Use `syncAll()` only if all reads and the full estimate pass. After an authorized sync check the opening allocation, eligibility and claimable units. Never reassign the earlier cohort's rights. |
+| Consolidation refused | Check governance, pause, secondary ID, existing ticks, current custody hash and approved checks. Rebuild the request and its review after drift. A successful guarded consolidation leaves the protocol paused. Follow [same-main consolidation](#same-main-residual-consolidation) before resuming. |
+
+For lab recovery require the original final height, account digest, reloaded
+state root and timestamp. Discard a partial capture from consideration even if
+its account counts look close. Keep failed attempts private and never import a
+synthetic snapshot into a live node, indexer or keeper.
 
 ### Inspect V12 keeper decisions
 

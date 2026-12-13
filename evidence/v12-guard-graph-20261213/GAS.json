@@ -1,0 +1,86 @@
+{
+  "accounts_sha256": "54c191dc558962327ac8eedb418a4a948b822782ac4c4acfbbd0072f5ff827a8",
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "both_activation_captures_reused": true,
+  "cases": [
+    {
+      "cap": 32000000,
+      "capture_sha256": "25154c0d7b7d056e5dd73943784c7e6f2f90afc0457a6ad02fbb353ab0e1327a",
+      "estimate": 23028392,
+      "margin": 4365929,
+      "name": "opening-ZZZ",
+      "padded": 27634071,
+      "padding_bps": 2000,
+      "trace_gas": 21572120
+    },
+    {
+      "cap": 32000000,
+      "capture_sha256": "0a1bc0b24e1f04ab3bb96da9656280d07ea831ca756b1e323e03fdcd87ef80bb",
+      "estimate": 22493762,
+      "margin": 5007485,
+      "name": "opening-ETH",
+      "padded": 26992515,
+      "padding_bps": 2000,
+      "trace_gas": 21223764
+    },
+    {
+      "cap": 32000000,
+      "capture_sha256": "243e6d4bf4d50099ab6619c40351e561cb7405d77278b15efb46bcbf3b3da436",
+      "estimate": 9676162,
+      "margin": 20388605,
+      "name": "growth-ETH",
+      "padded": 11611395,
+      "padding_bps": 2000,
+      "trace_gas": 9222462
+    },
+    {
+      "cap": 32000000,
+      "capture_sha256": "ce2f006555c3019a092ee8fd380c32ac9e0bc074d8fa9dc8cd32b9bdb485f827",
+      "estimate": 10252246,
+      "margin": 19697304,
+      "name": "growth-ZZZ",
+      "padded": 12302696,
+      "padding_bps": 2000,
+      "trace_gas": 9614646
+    },
+    {
+      "cap": 24000000,
+      "capture_sha256": "654cac9aa76c74a823c86cbdaebe3f0184cf1071e03e0f44e392bc38ddf3485c",
+      "estimate": 8766481,
+      "margin": 13041898,
+      "name": "compound",
+      "padded": 10958102,
+      "padding_bps": 2500,
+      "trace_gas": 8041658
+    },
+    {
+      "cap": 24000000,
+      "capture_sha256": "500b63e82534f3551f4b206a6a88f1a7779d726457009629cf32628eab24077f",
+      "estimate": 8991421,
+      "margin": 12760723,
+      "name": "consolidation",
+      "padded": 11239277,
+      "padding_bps": 2500,
+      "trace_gas": 8190621
+    }
+  ],
+  "deployment": false,
+  "entry_lifetime_seconds": 600,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "measured_submissions": 0,
+  "pause_precondition": {
+    "cap": 24000000,
+    "capture_sha256": "4fb5666b869a4bd3762900b5624745e51582b5f5946f7b8577364f5213c047f1",
+    "estimate": 30121,
+    "margin": 23962348,
+    "name": "pause",
+    "padded": 37652,
+    "padding_bps": 2500,
+    "trace_gas": 30121
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "reloaded_root": "0x5fea2f4463823f9c1a68ff3c77ed31c9540fbd5b4db2a0356420a34e70c353d7",
+  "sealing": false,
+  "source_state_root": "0x5fea2f4463823f9c1a68ff3c77ed31c9540fbd5b4db2a0356420a34e70c353d7"
+}

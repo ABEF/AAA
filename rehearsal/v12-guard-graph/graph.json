@@ -1,0 +1,1625 @@
+{
+  "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+  "guarded_output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "instances": {
+    "access": {
+      "contract": "ZZZAccessController",
+      "offsets": {
+        "activationAssetsFactory": [
+          2080
+        ],
+        "royaltyFactory": [
+          1506
+        ]
+      },
+      "source": "src/ZZZAccessController.sol",
+      "template_sha256": "71b3d22b8040c1722e40fcd61803f2825ddedd87c9df0208dce6b4db1b802254"
+    },
+    "activation_assets": {
+      "contract": "ZZZActivationAssets",
+      "offsets": {
+        "access": [
+          776,
+          1895,
+          3215,
+          3657,
+          4455,
+          5869
+        ],
+        "registry": [
+          859,
+          2478,
+          2615
+        ]
+      },
+      "source": "src/ZZZActivationAssets.sol",
+      "template_sha256": "c912f052bfffd25272d64873b0d02a207f1a87bd403291140a102ceac83dc8ae"
+    },
+    "activation_assets_factory": {
+      "contract": "ZZZActivationAssetsFactory",
+      "offsets": {
+        "access": [
+          347,
+          614
+        ]
+      },
+      "source": "src/ZZZActivationAssetsFactory.sol",
+      "template_sha256": "aeb90f0c33194404449b336ad1ca632de583037645945316f9627ca678fbb874"
+    },
+    "activation_entry": {
+      "contract": "ZZZActivationEntry",
+      "offsets": {
+        "access": [
+          656,
+          3721,
+          6761,
+          6959,
+          7173,
+          7286,
+          7419,
+          7650,
+          7730,
+          7885,
+          8029,
+          9001
+        ],
+        "activationAssets": [
+          484,
+          4136,
+          4394
+        ],
+        "registry": [
+          742,
+          3961,
+          6511,
+          7529
+        ]
+      },
+      "source": "src/ZZZActivationEntry.sol",
+      "template_sha256": "17e963a4e1a014155101c4559b7678f4587310ffe737a17647813d4d5a0bcc47"
+    },
+    "balancing_router": {
+      "contract": "ZZZLPBalancer",
+      "offsets": {
+        "access": [
+          2454,
+          4707,
+          6993,
+          11267,
+          13886,
+          16673,
+          16755,
+          16869,
+          16977,
+          17121,
+          17678,
+          22033
+        ],
+        "balanceMath": [
+          1227,
+          3281,
+          10926,
+          13243,
+          15300,
+          19027,
+          19311,
+          19613,
+          21876
+        ],
+        "poolManager": [
+          3134,
+          5949,
+          12112,
+          12188
+        ],
+        "stateView": [
+          1989,
+          8122,
+          11052,
+          12553,
+          12680,
+          14007,
+          18240
+        ]
+      },
+      "source": "src/ZZZLPBalancer.sol",
+      "template_sha256": "a99b28c8cc0882d5761cbdf0f3ff8a7704ee019bd53d5df90b487764144aafee"
+    },
+    "buyback": {
+      "contract": "ZZZBuyback",
+      "offsets": {
+        "access": [
+          478,
+          2303,
+          2744,
+          3503,
+          3624,
+          4111,
+          4502,
+          5527,
+          5642,
+          5733,
+          5970,
+          6024,
+          6119,
+          6985
+        ],
+        "zzz": [
+          565,
+          2635,
+          2976,
+          3041,
+          3130,
+          3222,
+          3332,
+          3815,
+          4340,
+          4988,
+          5055
+        ]
+      },
+      "source": "src/ZZZBuyback.sol",
+      "template_sha256": "c4a7f110336a318131bf1377d01b515c526415e6204caf95f769feaeffd09594"
+    },
+    "canonical": {
+      "contract": "ZZZCanonicalHandoff",
+      "offsets": {
+        "access": [
+          1626,
+          3636,
+          4090,
+          4515,
+          4679,
+          5116,
+          5236,
+          5686,
+          5790,
+          6059,
+          6164,
+          9198,
+          9302,
+          9683,
+          9801,
+          10133,
+          10200,
+          10406,
+          11482,
+          11815,
+          11912,
+          12049,
+          14567,
+          14645,
+          14707,
+          14757,
+          15434,
+          15754,
+          16189,
+          16298,
+          16409,
+          16473,
+          16654,
+          19312,
+          19500,
+          19604,
+          19964,
+          20329,
+          20643,
+          20752,
+          20932,
+          20995,
+          21300,
+          21386,
+          22803
+        ]
+      },
+      "source": "src/ZZZCanonicalHandoff.sol",
+      "template_sha256": "482a34cb1480315079a44a29ed9629f2182f9b0139354b880be196075b4b205c"
+    },
+    "claim_router": {
+      "contract": "ZZZClaimRouter",
+      "offsets": {
+        "access": [
+          318,
+          1226,
+          2181,
+          2423
+        ],
+        "nft": [
+          182,
+          1365,
+          1814,
+          2533
+        ],
+        "royalties": [
+          681,
+          1923
+        ]
+      },
+      "source": "src/ZZZClaimRouter.sol",
+      "template_sha256": "a07c22c05e99c4a29ae5cee4428817913b67206f203efbaa854fa99281dcde47"
+    },
+    "compounder": {
+      "contract": "ZZZCompounder",
+      "offsets": {
+        "access": [
+          176,
+          688,
+          925,
+          1057,
+          1338,
+          1417,
+          1512,
+          1652,
+          1988
+        ]
+      },
+      "source": "src/ZZZCompounder.sol",
+      "template_sha256": "37d6d809c954456ccc3791ad794dcebe4aefc6c8340a7fb1b069578a1ebc126b"
+    },
+    "contribution_pricing": {
+      "contract": "ZZZContributionPricing",
+      "offsets": {
+        "access": [
+          1339,
+          2697,
+          3513,
+          3698,
+          4006,
+          4822,
+          6306,
+          7380,
+          7482,
+          8719,
+          8915,
+          9017,
+          9712,
+          9978,
+          10226,
+          10451,
+          10750,
+          10831,
+          11411,
+          11672,
+          12516,
+          12649,
+          12752,
+          12984,
+          13378,
+          13999,
+          14326,
+          16226,
+          17053,
+          17172,
+          17307,
+          17428,
+          17848,
+          18357,
+          18927
+        ],
+        "oracle": [
+          1404,
+          4309,
+          7721,
+          7835,
+          7934,
+          8041,
+          9176,
+          9312,
+          11030,
+          11130,
+          15003,
+          15201,
+          15442,
+          15953,
+          16372,
+          16611,
+          16699,
+          16904,
+          18085,
+          19143,
+          19285,
+          20060
+        ]
+      },
+      "source": "src/ZZZContributionPricing.sol",
+      "template_sha256": "b04ba3552ee827f274f00cb1f5fc124ace0c3c905675f2c9159ef28734e5c7f4"
+    },
+    "custody_validation": {
+      "contract": "ZZZCustodyValidation",
+      "offsets": {
+        "access": [
+          967,
+          3099,
+          3280,
+          4608,
+          4829,
+          5064,
+          5559,
+          5814,
+          5947,
+          6483,
+          6663,
+          7125,
+          7238,
+          7351,
+          7827,
+          9051,
+          9234,
+          9675,
+          10142,
+          10352,
+          11441,
+          11562,
+          11958,
+          12084,
+          12534,
+          12691,
+          13232,
+          13893,
+          14170,
+          14361,
+          15768,
+          15854,
+          16072,
+          16154,
+          16314,
+          16611,
+          17036,
+          17144,
+          17308,
+          17716,
+          18285,
+          18391,
+          18534,
+          18663
+        ],
+        "migration": [
+          493,
+          1706,
+          2087,
+          2146,
+          2266,
+          2974,
+          3943,
+          4002,
+          4543,
+          4782,
+          5741,
+          6190,
+          6344,
+          7074,
+          8078,
+          9972,
+          14661,
+          17262
+        ]
+      },
+      "source": "src/ZZZCustodyValidation.sol",
+      "template_sha256": "9ee2db65a781b11e9f1e2ba7662a10074e76422b7a7f6566d7b404b603e47145"
+    },
+    "fees": {
+      "contract": "ZZZFeeController",
+      "offsets": {
+        "access": [
+          1048,
+          1671,
+          2058,
+          3697,
+          5256,
+          5748,
+          6083,
+          6512,
+          6613,
+          6902,
+          7062,
+          7791
+        ]
+      },
+      "source": "src/ZZZFeeController.sol",
+      "template_sha256": "351d39aa9844ac669737f7828b39ed425cfffe050354f898af5a286944d5fe4f"
+    },
+    "fees_canonical": {
+      "contract": "ZZZFeesCanonical",
+      "offsets": {
+        "access": [
+          831,
+          1263,
+          2596,
+          3825,
+          3978,
+          4210,
+          5835,
+          5968,
+          6106,
+          6513,
+          6605,
+          6796,
+          7475,
+          7565,
+          8725
+        ],
+        "fees": [
+          916,
+          2323,
+          2948,
+          3031,
+          3639,
+          5033,
+          5510,
+          6236,
+          7031,
+          7267,
+          8053,
+          8345,
+          8431,
+          8991
+        ]
+      },
+      "source": "src/ZZZFeesCanonical.sol",
+      "template_sha256": "93e84404b0a0bb8d273e9d109cce7e9ae744e8c53a183b760f3fa9e2f1261023"
+    },
+    "liquidity": {
+      "contract": "ZZZLiquidityManager",
+      "offsets": {
+        "access": [
+          1982,
+          3951,
+          4760,
+          4888,
+          11141,
+          11331,
+          11450,
+          15223,
+          16454,
+          16658,
+          17064,
+          17625,
+          18729,
+          21226,
+          21905,
+          22306,
+          22932,
+          23305
+        ],
+        "balancingRouter": [
+          2135,
+          4256,
+          7811,
+          13809,
+          13997,
+          14913,
+          15463,
+          16061,
+          16256,
+          16872,
+          18459,
+          18990,
+          19033,
+          19124,
+          21021,
+          21416,
+          21707
+        ],
+        "permit2": [
+          784
+        ],
+        "poolManager": [
+          2922,
+          9095,
+          9205,
+          9592,
+          9714,
+          9875,
+          9942,
+          10130,
+          10304,
+          10354,
+          20429,
+          20820
+        ],
+        "positionExecutor": [
+          3245,
+          5154,
+          5365,
+          6101,
+          6431,
+          6738,
+          6876,
+          7062,
+          7148,
+          7686,
+          10840,
+          11223,
+          11569,
+          17364,
+          17542,
+          23044
+        ],
+        "posm": [
+          7364,
+          7506,
+          8257,
+          13341,
+          14418,
+          23220,
+          23388
+        ],
+        "stateView": [
+          1692,
+          6563,
+          20862
+        ]
+      },
+      "source": "src/ZZZLiquidityManager.sol",
+      "template_sha256": "20f6b8d618867ae1735f934e3d4120996782c087fe0ecdf7e98e4e24770f1d90"
+    },
+    "lp_balance_math": {
+      "contract": "ZZZLPBalanceMath",
+      "offsets": {
+        "balancer": [
+          3327,
+          15608
+        ]
+      },
+      "source": "src/ZZZLPBalanceMath.sol",
+      "template_sha256": "a14d93b80e268ed978fa877e511a87c0e5dc77b589cd92a09595a957e1c7ea70"
+    },
+    "lp_converter": {
+      "contract": "ZZZLPRewardConverter",
+      "offsets": {
+        "access": [
+          1476,
+          7576,
+          7823,
+          10851,
+          10966,
+          11680,
+          11775,
+          12181,
+          15073
+        ],
+        "ledger": [
+          1282,
+          5622,
+          6087,
+          6515,
+          12412,
+          12771
+        ],
+        "v4Executor": [
+          477,
+          2629,
+          2847,
+          8787,
+          9364,
+          10600,
+          12060,
+          12466,
+          12517,
+          12558,
+          12692
+        ],
+        "wrapper": [
+          2051,
+          5756,
+          5845,
+          6014,
+          6135,
+          6200,
+          6246,
+          6391,
+          6922,
+          7244,
+          7706,
+          11237,
+          11479,
+          11620,
+          13290,
+          13464,
+          13908,
+          14068
+        ]
+      },
+      "source": "src/ZZZLPRewardConverter.sol",
+      "template_sha256": "e4e498e5f79184b54789b675c3f0437b1d2c88deebd8c997f998e60c6335810d"
+    },
+    "lp_position_executor": {
+      "contract": "ZZZLPPositionExecutor",
+      "offsets": {
+        "access": [
+          1464,
+          2846,
+          2997,
+          3406,
+          3488,
+          4617,
+          5120,
+          5202,
+          5496,
+          5739,
+          5932,
+          6014,
+          6363,
+          6445,
+          7037,
+          9471,
+          10024,
+          10854,
+          10934,
+          19204,
+          19291,
+          19647
+        ],
+        "balancingRouter": [
+          1548,
+          3780,
+          9049,
+          12986,
+          16383,
+          16558
+        ],
+        "liquidityManager": [
+          772,
+          2744,
+          3113,
+          3325,
+          3551,
+          5044,
+          5265,
+          5856,
+          6077,
+          6287,
+          6508,
+          13325,
+          14258,
+          14954,
+          15116,
+          15252
+        ],
+        "permit2": [
+          484,
+          17622,
+          17670,
+          17928,
+          18100
+        ],
+        "poolManager": [
+          1735,
+          18823
+        ],
+        "posm": [
+          2280,
+          4020,
+          4184,
+          4400,
+          4573,
+          4816,
+          6952,
+          7138,
+          9661,
+          9818,
+          10434,
+          10613,
+          11595,
+          11815,
+          13524,
+          17724,
+          17976,
+          18999
+        ],
+        "stateView": [
+          1209,
+          15424
+        ]
+      },
+      "source": "src/ZZZLPPositionExecutor.sol",
+      "template_sha256": "f0fb590079eeb3455f1ad301c3356aafacd9e33d171ca7a23684c9da74680e49"
+    },
+    "lp_v4_executor": {
+      "contract": "ZZZV4RouteExecutor",
+      "offsets": {
+        "parent": [
+          898,
+          1716,
+          3174,
+          4289,
+          4344,
+          4926,
+          7555,
+          9293
+        ]
+      },
+      "source": "src/ZZZV4RouteExecutor.sol",
+      "template_sha256": "2a49427dbda44123f27f64a67bdad57dd1d9e0fd73edfe6ca13efd6ba8d331b1"
+    },
+    "membership": {
+      "contract": "ZZZMembership",
+      "offsets": {
+        "access": [
+          687,
+          1215,
+          1547,
+          2789,
+          2879,
+          2999,
+          4135,
+          4520,
+          5010,
+          5274,
+          5461,
+          5559,
+          5755,
+          6098,
+          6242
+        ]
+      },
+      "source": "src/ZZZMembership.sol",
+      "template_sha256": "d5213c5f330b1ce69a7eb8def7ed221d1300c022eb3969c02ad16428dbe12b0a"
+    },
+    "metadata_renderer": {
+      "contract": "ZZZNFTMetadata",
+      "offsets": {
+        "access": [
+          1064,
+          3695,
+          4132,
+          4299,
+          4482,
+          4653,
+          4986,
+          7199,
+          7869,
+          8005,
+          14437,
+          14611
+        ]
+      },
+      "source": "src/ZZZNFTMetadata.sol",
+      "template_sha256": "b2eaa840434e8d40beedbe148ead10d82a465759a7627ec689d7d0be2bb0903d"
+    },
+    "migration": {
+      "contract": "ZZZMigration",
+      "offsets": {
+        "access": [
+          2345,
+          4726,
+          8348,
+          8858,
+          9880,
+          10323,
+          10429,
+          11947,
+          16846,
+          18054,
+          18726,
+          18808,
+          19054,
+          19216,
+          19332,
+          19412,
+          19535,
+          19731,
+          19803,
+          21295,
+          21944,
+          22055,
+          22719
+        ],
+        "validation": [
+          3136,
+          6133,
+          6857,
+          10713,
+          10788,
+          11693,
+          11826,
+          13243,
+          13499,
+          15684,
+          15919,
+          16249
+        ]
+      },
+      "source": "src/ZZZMigration.sol",
+      "template_sha256": "26a942c0c017108edb0f388618816ed98a74341c9733597a1736931273e2f764"
+    },
+    "migration_budget": {
+      "contract": "ZZZMigrationBudget",
+      "offsets": {
+        "access": [
+          2415,
+          4805,
+          5037,
+          6048,
+          6723,
+          7714,
+          7820,
+          7909,
+          8764,
+          9144,
+          9290,
+          9377,
+          9829,
+          9950,
+          10070,
+          10176,
+          10273,
+          10370,
+          10632,
+          11499,
+          11574,
+          11648,
+          12531,
+          12710,
+          13389,
+          13800,
+          14367,
+          14564,
+          15035,
+          15512,
+          15772,
+          15871,
+          16086,
+          16571,
+          16861,
+          16986,
+          17464,
+          17851,
+          18662,
+          18781,
+          19043,
+          19206,
+          19299,
+          23110,
+          23457,
+          24233
+        ]
+      },
+      "source": "src/ZZZMigrationBudget.sol",
+      "template_sha256": "deee1533ce91ec2f2a89e7fcacb86b3feef32c1e31fe6c27282206e88629c905"
+    },
+    "nft": {
+      "contract": "ZZZNFT",
+      "offsets": {
+        "access": [
+          3275,
+          5435,
+          5750,
+          8315,
+          8776,
+          8919,
+          9407,
+          10800,
+          10896,
+          11029,
+          11190,
+          11311,
+          12525,
+          12646,
+          13436,
+          13524,
+          14322,
+          14569,
+          14615,
+          14920,
+          15001,
+          15145,
+          15624,
+          16400,
+          16480,
+          20170
+        ],
+        "claimRouter": [
+          4574
+        ],
+        "metadataRenderer": [
+          3191,
+          6958,
+          8422,
+          10151,
+          12823
+        ],
+        "royaltyRewards": [
+          2162,
+          6269,
+          6560,
+          7242,
+          7372,
+          12381,
+          13052,
+          15483,
+          15754,
+          15914
+        ]
+      },
+      "source": "src/ZZZNFT.sol",
+      "template_sha256": "0a225762eecb3ea481a5d85d933a4248270218e17d779c0d41b88bb349375e4c"
+    },
+    "nft_canonical": {
+      "contract": "ZZZNFTCanonical",
+      "offsets": {
+        "access": [
+          808,
+          1315,
+          1833,
+          2107,
+          2957,
+          4591,
+          5573,
+          5933,
+          6031,
+          6121,
+          6532,
+          8037,
+          8107,
+          8294,
+          9710,
+          9909,
+          9998,
+          10236,
+          10399,
+          10730,
+          16311
+        ],
+        "nft": [
+          448,
+          1574,
+          3159,
+          3302,
+          3597,
+          3744,
+          3978,
+          4124,
+          4325,
+          4840,
+          4939,
+          5711,
+          6655,
+          6754,
+          6863,
+          6949,
+          7047,
+          7308,
+          7509,
+          7577,
+          7620,
+          8658,
+          9074,
+          9776,
+          9827,
+          10520,
+          14064,
+          14158,
+          14307,
+          14452,
+          14599,
+          14842,
+          15192,
+          15388
+        ]
+      },
+      "source": "src/ZZZNFTCanonical.sol",
+      "template_sha256": "01451d9c9480519cfd07ed16a84dee5703e3d910728f8bfad6e54d80d33f82a7"
+    },
+    "oracle": {
+      "contract": "ZZZOracle",
+      "offsets": {
+        "access": [
+          2075,
+          11592,
+          11848,
+          14037,
+          14476,
+          14594,
+          14731,
+          14882,
+          15645,
+          18368,
+          19551,
+          20380
+        ],
+        "contributionPricing": [
+          1531,
+          8305,
+          8574,
+          11794
+        ]
+      },
+      "source": "src/ZZZOracle.sol",
+      "template_sha256": "1151d7d1d97d64daf12456a0c6ec7c757d8835bd7acce155362fb0659c48e42d"
+    },
+    "pools": {
+      "contract": "ZZZPoolRegistry",
+      "offsets": {
+        "access": [
+          889,
+          1866,
+          4505,
+          4594,
+          4683,
+          6062,
+          6386,
+          6486,
+          6891,
+          8891,
+          9111,
+          10581
+        ],
+        "activationAssets": [
+          767,
+          2043,
+          2167,
+          4046,
+          9303,
+          9399
+        ],
+        "activationEntry": [
+          832,
+          2359
+        ]
+      },
+      "source": "src/ZZZPoolRegistry.sol",
+      "template_sha256": "7694d3c54987a7ffcc5623b53f69410ba5b18bfcb079745a9fce0b739cb00817"
+    },
+    "portfolio_policy": {
+      "contract": "ZZZPortfolioPolicy",
+      "offsets": {
+        "access": [
+          1538,
+          4747,
+          6636,
+          7796,
+          8538,
+          9072,
+          9296,
+          9442,
+          10323,
+          10420,
+          11459,
+          11524,
+          13355,
+          13463,
+          13607,
+          13991,
+          18225,
+          18719
+        ]
+      },
+      "source": "src/ZZZPortfolioPolicy.sol",
+      "template_sha256": "4fb3e401d618f7e3521989236775c2bdadbfd8da198e398a21a5ef70d4739308"
+    },
+    "protocol_policy": {
+      "contract": "ZZZProtocolPolicy",
+      "offsets": {
+        "access": [
+          1587,
+          3794,
+          7401,
+          7493,
+          7697,
+          9454,
+          9590,
+          10018,
+          10299,
+          10431,
+          10563,
+          10715,
+          10848,
+          10953
+        ]
+      },
+      "source": "src/ZZZProtocolPolicy.sol",
+      "template_sha256": "43841f0cca1b04679effba462c3dc966325c1641e3061f37d544d7a5d2d46735"
+    },
+    "rebalance_confirmation": {
+      "contract": "ZZZRebalanceConfirmation",
+      "offsets": {
+        "access": [
+          1325,
+          4061,
+          4295,
+          4461,
+          5455,
+          5758,
+          6059,
+          8027,
+          8251,
+          8921,
+          9029,
+          9173,
+          9487,
+          10153,
+          10219,
+          11797,
+          11919,
+          12039,
+          12986,
+          13092,
+          13227,
+          13334,
+          13458,
+          13918,
+          13992,
+          14072,
+          14305
+        ]
+      },
+      "source": "src/ZZZRebalanceConfirmation.sol",
+      "template_sha256": "24e07a302ce0a93e3011b9c775b454529e13b6dcbf417f42d8003cbcc3796ef6"
+    },
+    "rewards": {
+      "contract": "ZZZRewards",
+      "offsets": {
+        "access": [
+          1977,
+          4009,
+          4297,
+          4912,
+          6501,
+          6876,
+          8104,
+          8226,
+          9344,
+          11879,
+          12051,
+          12154,
+          12648,
+          13020,
+          13223,
+          13418,
+          13751,
+          14422,
+          14561,
+          15282,
+          15336,
+          15416,
+          15556,
+          16822,
+          16944,
+          17196,
+          17504,
+          17817,
+          19039,
+          20034,
+          21921
+        ],
+        "canonicalModule": [
+          860,
+          12531,
+          14987
+        ]
+      },
+      "source": "src/ZZZRewards.sol",
+      "template_sha256": "0101a538d0f205e339b5ec6e734ec9a67f06fba79e17c2fde87dfc2625e0637e"
+    },
+    "rewards_canonical": {
+      "contract": "ZZZRewardsCanonical",
+      "offsets": {
+        "access": [
+          848,
+          1340,
+          2755,
+          2972,
+          4989,
+          5228,
+          7283,
+          8912,
+          9439,
+          9987,
+          10338,
+          10492,
+          12518,
+          12732,
+          13159,
+          14668,
+          14885,
+          14977,
+          16604,
+          16932
+        ],
+        "rewards": [
+          993,
+          2493,
+          3155,
+          3539,
+          3624,
+          3678,
+          3774,
+          4088,
+          4703,
+          7099,
+          7426,
+          7749,
+          7847,
+          8509,
+          8601,
+          9138,
+          9689,
+          12297,
+          12646,
+          13775,
+          13872,
+          13993,
+          15403,
+          15535,
+          15617,
+          15861,
+          16418,
+          16676,
+          17374
+        ]
+      },
+      "source": "src/ZZZRewardsCanonical.sol",
+      "template_sha256": "adee8d402e169a291efb74da61af2e2ac776e1f9bbf995b1f38aebe6dede40cf"
+    },
+    "royalty_data_part0": {
+      "contract": "ZZZRoyaltyCodeData",
+      "offsets": {},
+      "source": "src/ZZZRoyaltyCodeData.sol",
+      "template_sha256": "fb503762229f45550c19a8998af08db1ee19df71a0efe43bb59ef68aa94b21ea"
+    },
+    "royalty_data_part1": {
+      "contract": "ZZZRoyaltyCodeData",
+      "offsets": {},
+      "source": "src/ZZZRoyaltyCodeData.sol",
+      "template_sha256": "fb503762229f45550c19a8998af08db1ee19df71a0efe43bb59ef68aa94b21ea"
+    },
+    "royalty_factory": {
+      "contract": "ZZZRoyaltyFactory",
+      "offsets": {
+        "controller": [
+          715,
+          1609
+        ],
+        "creationCodeLength": [
+          206,
+          1131
+        ],
+        "part0": [
+          491,
+          1199
+        ],
+        "part0CodeHash": [
+          279,
+          1273
+        ],
+        "part1": [
+          556,
+          1234
+        ],
+        "part1CodeHash": [
+          397,
+          1326
+        ],
+        "royaltyCodeHash": [
+          772,
+          1412
+        ]
+      },
+      "source": "src/ZZZRoyaltyFactory.sol",
+      "template_sha256": "0737d7d1ee68f38806701440672ac1060d33647a09cdf6e6965066ec871e5580"
+    },
+    "royalty_rewards": {
+      "contract": "ZZZRoyaltyRewards",
+      "offsets": {
+        "creator": [
+          5849
+        ],
+        "nft": [
+          2100,
+          4815,
+          5180,
+          6466,
+          8151,
+          9176,
+          11206,
+          11759,
+          11969,
+          15003,
+          15850,
+          18928,
+          22366
+        ]
+      },
+      "source": "src/ZZZRoyaltyRewards.sol",
+      "template_sha256": "2c9f66ff2d6280d9ff84a29e31b882b600ebb53c277d0cc458a6efa342b94f84"
+    },
+    "seadrop_mint": {
+      "contract": "ZZZSeaDropMint",
+      "offsets": {
+        "access": [
+          1883,
+          6460,
+          7211,
+          8408,
+          8905,
+          9036,
+          9926,
+          12342,
+          13814,
+          15218,
+          16505,
+          16649,
+          16787,
+          17304,
+          17384,
+          18094,
+          20185
+        ],
+        "nft": [
+          1504,
+          4686,
+          8450,
+          8634,
+          8791,
+          9273,
+          9377,
+          9692,
+          10378,
+          14195,
+          15281,
+          15419,
+          15822,
+          16033,
+          16337,
+          18175,
+          18283,
+          18367,
+          19123,
+          19262,
+          19372,
+          19511,
+          19731,
+          19872
+        ],
+        "seaDrop": [
+          2256,
+          6780,
+          7788,
+          8483,
+          9190,
+          14402,
+          15622,
+          18038,
+          18463
+        ],
+        "seaDropCodeHash": [
+          1171,
+          7755,
+          8516,
+          9157,
+          15589,
+          18430
+        ]
+      },
+      "source": "src/ZZZSeaDropMint.sol",
+      "template_sha256": "f2569986c06dec5ce480895dc1e87fd313a7c8c72d265d99a35a2258f3570189"
+    },
+    "strategy": {
+      "contract": "ZZZStrategy",
+      "offsets": {
+        "access": [
+          1751,
+          3862,
+          4121,
+          4657,
+          5655,
+          5788,
+          5951,
+          6236,
+          6384,
+          7383,
+          7540,
+          7780,
+          8865,
+          9025,
+          9146,
+          9267,
+          10051,
+          10251,
+          11164,
+          11303,
+          11527,
+          11674,
+          12104,
+          12247,
+          12920,
+          13088,
+          13439,
+          13818,
+          13980,
+          14777,
+          16553,
+          16666,
+          16813,
+          17434,
+          17547,
+          17801,
+          17875,
+          17955,
+          18095,
+          18427,
+          19191,
+          19619,
+          22623
+        ],
+        "portfolioPolicy": [
+          2689,
+          6537,
+          14210,
+          14378,
+          15660
+        ],
+        "rebalanceConfirmation": [
+          2746,
+          4935,
+          6789,
+          9962,
+          12430
+        ]
+      },
+      "source": "src/ZZZStrategy.sol",
+      "template_sha256": "a5c93b8c4b9202c5bc9f1ce173ffade0e11a9df363ac2d3fdb3c5a696d84e03f"
+    },
+    "vault": {
+      "contract": "ZZZVault",
+      "offsets": {
+        "access": [
+          2615,
+          3447,
+          4441,
+          6952,
+          7075,
+          8721,
+          8842,
+          8989,
+          9809,
+          11898,
+          12010,
+          12118,
+          12262,
+          14022,
+          14117,
+          15954,
+          16578,
+          16956,
+          17418,
+          17511,
+          18306,
+          18385,
+          18704,
+          19164,
+          20251
+        ],
+        "canonicalChainId": [
+          1163
+        ],
+        "migrationBudget": [
+          2763,
+          4302,
+          4668,
+          5155,
+          5488,
+          6843,
+          7238,
+          10686,
+          11073,
+          11669,
+          13756,
+          14368,
+          14867,
+          15116,
+          15799,
+          16412,
+          17668,
+          18780,
+          19719,
+          19815,
+          20069,
+          20354,
+          20720,
+          21028,
+          21460,
+          21825,
+          23408
+        ]
+      },
+      "source": "src/ZZZVault.sol",
+      "template_sha256": "f10b1ec00ec740cea9e0c6e73446a61d5051de0917fef6b2b71fef852991d6a0"
+    },
+    "vault_canonical": {
+      "contract": "ZZZVaultCanonical",
+      "offsets": {
+        "access": [
+          1560,
+          2572,
+          3889,
+          4667,
+          5308,
+          6452,
+          7621,
+          7721,
+          8296,
+          8483,
+          8622,
+          10408,
+          12072,
+          13267,
+          13401,
+          13816,
+          14095,
+          14311,
+          14804,
+          14952,
+          15114,
+          15293,
+          15769,
+          15872,
+          16484,
+          16754,
+          16878,
+          16974,
+          17317,
+          17452,
+          17828,
+          18019,
+          18170,
+          19340,
+          20317,
+          21763,
+          22294
+        ],
+        "vault": [
+          2417,
+          3994,
+          4149,
+          4244,
+          4387,
+          4500,
+          4960,
+          5668,
+          5722,
+          6208,
+          6646,
+          6726,
+          6899,
+          7009,
+          7207,
+          7520,
+          10717,
+          11129,
+          11443,
+          11711,
+          11876,
+          12457,
+          12727,
+          13025,
+          13524,
+          13975,
+          14199,
+          14625,
+          15432,
+          15663,
+          16115,
+          17113,
+          17212,
+          17723,
+          20182,
+          20441,
+          20528,
+          20627,
+          20937,
+          21021,
+          21108,
+          21194,
+          21280,
+          22945
+        ]
+      },
+      "source": "src/ZZZVaultCanonical.sol",
+      "template_sha256": "ab8769aa5d0efaec14974a43acd95e4b1b3ef53b2b9253d0e27efff7c4a620cc"
+    }
+  },
+  "inventory_sha256": "0c89787c4b1b988394b71fbe0a7acaf8c5047f777d4fcae2c5d301d68164b8b1",
+  "query_sha256": "c25befccb7a3bc04c721da411f4ff11a4200cb433202f84d2383bcf81cc708d3"
+}

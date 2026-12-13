@@ -48,6 +48,14 @@ code on earlier bitmap state. Preserve these as a separate delta. They cannot
 qualify the complete fixed-artwork build, faulty-currency recovery or the
 eventual operator wallet.
 
+The [separate populated graph](ROBINHOOD_GAS.md#populated-guarded-v12-graph)
+covers all 39 V12 instances with the guarded pair, 999 to 1,000 active NFTs,
+two owners, both LP legs, 65 royalty currencies, six direct calls and recovery
+from one or 64 failed currency reads. The 65,000 NFT/currency comparisons
+per view check allocation arithmetic. Only ten claimable calls per view were
+sampled. Retain the release gates for actual wallets, aged state, other
+market and fault combinations, selected dependencies and full fees.
+
 The V12 baseline covers 62 project sources, 49 concrete objects and 40 callable
 contracts with 948 functions, 40 constructors and 13 receive hooks. It records
 1,047 implemented Solidity definitions, 29 modifiers and 214 Python files

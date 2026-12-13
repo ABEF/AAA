@@ -1,0 +1,29 @@
+{
+  "archive_index_sha256": "ecbbad8db8ea0e5cf0e18271e2e5b491038111821b947399785bae5c87de52b0",
+  "guarded_compiler_output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "guarded_constructors_executed": false,
+  "guarded_immutable_offsets": 1166,
+  "guarded_offsets_sha256": "0b88797cfbee0bf255f3172a24696235ddeac97f205456e44685f164f060fafd",
+  "historical_graph_sha256": "cdefc565851ea39f78ff12e9307aff53b5c761d9e082c861708851775210bc52",
+  "instances": 39,
+  "instances_sha256": "8e0b51b93027923b7796133734e3b981b133620f2c3e6b722b5c8ff4fe304985",
+  "populated_state_verified": false,
+  "production_approved": false,
+  "projected": {
+    "liquidity": {
+      "immutable_offsets": 74,
+      "init_bytes": 48606,
+      "runtime_bytes": 24459,
+      "runtime_sha256": "b2a87b4cf35f81f1dc6ec979b3db27dd003517537bfae9cf628fafa7101d397a"
+    },
+    "lp_position_executor": {
+      "immutable_offsets": 71,
+      "init_bytes": 21850,
+      "runtime_bytes": 20598,
+      "runtime_sha256": "8018769339478cc9c505bdcf84fd2aa459d77612ef91b0e1dc949b4f06db3c8b"
+    }
+  },
+  "projected_graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "reused_offline_review_sha256": "5e365e5227418ee2145fabdb9a7d2f345408f47ea470543951e0ff3c7106921d",
+  "unchanged": 37
+}

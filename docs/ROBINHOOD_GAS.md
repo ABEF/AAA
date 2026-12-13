@@ -1,5 +1,104 @@
 # Robinhood gas and RPC qualification
 
+## Populated guarded V12 graph
+
+[Local evidence](../evidence/v12-guard-graph-20261213/INDEX.json) for CF-DEP-01.
+The 39-instance graph includes both guarded LP runtimes and 37 unchanged
+fixed-artwork returns. [Archive verification](../evidence/v12-guard-graph-20261213/ARCHIVE.json)
+checks the projection alone. Separate [operating reads](../evidence/v12-guard-graph-20261213/BINDINGS.json)
+and [population](../evidence/v12-guard-graph-20261213/POPULATION.json) bind that
+projection to the simulated market. This uses a preconfigured private genesis
+with the prior operating seal bit. No constructor, deployment or seal ran.
+
+Each [cold estimate](../evidence/v12-guard-graph-20261213/GAS.json) was rounded
+up after padding, then checked by an exact padded call. Traces verify execution
+and state changes. They do not supply the estimate.
+
+| Direct call | Estimate | Padded gas | Space left |
+| --- | ---: | ---: | ---: |
+| Activate with ZZZ | 23,028,392 | 27,634,071 | 4,365,929 |
+| Activate with ETH | 22,493,762 | 26,992,515 | 5,007,485 |
+| Grow with ETH | 9,676,162 | 11,611,395 | 20,388,605 |
+| Grow with ZZZ | 10,252,246 | 12,302,696 | 19,697,304 |
+| Compound | 8,766,481 | 10,958,102 | 13,041,898 |
+| Consolidate residual into same main | 8,991,421 | 11,239,277 | 12,760,723 |
+
+Entry retains 32M with 20% padding. Maintenance retains 24M with 25%.
+Both activations and the two maintenance branches start with 999 active.
+Each growth follows the **same simulated ETH activation**, leaving the
+entrant's exact ZZZ allowance intact until a ZZZ spend. Consolidation follows
+a separate simulated pause (30,121 gas, padded 37,652). It uses checks 14,
+forced mode off and stays paused. Compound keeps both positions.
+
+[Accounting](../evidence/v12-guard-graph-20261213/ACCOUNTING.json) covers the
+existing main increase, both actual debts, second leg, net shares, fee books,
+4,094 LP allocation nodes and backing. Each view checks 1,000 NFTs against
+ETH and 64 royalty currencies by storage and ticket arithmetic, plus ten
+sampled EVM claimable reads. The earlier cohort has 1,499 weight units.
+All 2,996 opening units per currency remain assigned to those NFTs even
+though the final activation brings total weight to 1,500.
+[Fault cases](../evidence/v12-guard-graph-20261213/FAULTS.json) defer one
+currency on ZZZ activation or all 64 on ETH activation followed by ETH
+growth. Restoring reads and simulating `syncAll()` recovered identical
+allocations. The larger sync cost 9,881,528 padded gas under the lab's
+24M/25% screen. [Eleven refusals](../evidence/v12-guard-graph-20261213/REFUSALS.json)
+include four late minimum-liquidity failures with rollback.
+
+The private rehearsal used two owners, one fixture sender in both operator
+roles, a one-unit minimum for added liquidity, synthetic feeds, balances and
+depth, no protocol fee and five previously matched external runtime bodies.
+It does not establish support for arbitrary tokens, live checkout, production
+permissions, or the costs of actual signer wrappers and Robinhood posting.
+Re-estimate the exact outer call on the selected market with current fees,
+authority, subscribers, price paths and both position modes. Never use these
+fixtures as transaction templates.
+
+### Reproduce the populated graph
+
+Use Windows Python 3.11+, pinned Anvil 1.4.4 and solc 0.8.26, and a fresh
+private scratch directory. Supply the original V12 constructor archive
+(`$attempt`), its matching planner preview (`$plan`), the guarded compiler
+streams (`$comparison`), private Q03 reconstruction and intents (`$q03`),
+and the prior isolated [currency fixture](#reproduce-the-isolated-comparison)
+(`$state`). Reuse admitted inputs. The scripts reject mismatched sources.
+Never point them at a running service or a deployment.
+
+~~~powershell
+$g = "rehearsal/v12-guard-graph"
+$e = "evidence/v12-guard-graph-20261213"
+python -I -B "$g/compiler.py" --plan $plan --comparison $comparison --solc $solc --output "$scratch/graph.json"
+if ($LASTEXITCODE -ne 0 -or (Get-FileHash "$scratch/graph.json").Hash -ne (Get-FileHash "$g/graph.json").Hash) { throw "Compiler graph refused" }
+$archive = python -B "$g/archive.py" --attempt $attempt --comparison $comparison
+if ($LASTEXITCODE -ne 0 -or ($archive -join "`n") -cne (Get-Content -Raw "$e/ARCHIVE.json").TrimEnd()) { throw "Archive refused" }
+$pop = "$scratch/population"
+$cap = "$scratch/cold"
+$common = @("--anvil",$anvil,"--cache",$q03,"--population",$pop)
+python -I -B "$g/population.py" --anvil $anvil --attempt $attempt --comparison $comparison --cache $q03 --currency-source $state --output $pop
+if ($LASTEXITCODE -ne 0) { throw "Population refused" }
+python -I -B "$g/controls.py" @common --comparison $comparison --output "$scratch/bindings"
+if ($LASTEXITCODE -ne 0) { throw "Binding refused" }
+python -I -B "$g/screen.py" @common --output $cap
+if ($LASTEXITCODE -ne 0) { throw "Measurement refused" }
+$hash = (Get-FileHash "$cap/gas.json" -Algorithm SHA256).Hash.ToLowerInvariant()
+python -I -B "$g/audit.py" @common --capture $cap --sha256 $hash --output "$scratch/audit"
+if ($LASTEXITCODE -ne 0) { throw "Accounting refused" }
+$proof = "$scratch/audit/accounting.json"
+$hash = (Get-FileHash $proof -Algorithm SHA256).Hash.ToLowerInvariant()
+python -I -B "$g/refusals.py" @common --capture $cap --proof $proof --sha256 $hash --output "$scratch/refusals"
+if ($LASTEXITCODE -ne 0) { throw "Refusal checks failed" }
+python -I -B "$g/faults.py" @common --proof "$e/ACCOUNTING.json" --sha256 476b43700ff3a543d7102adf3eb96902d1b2de7ed8a7fecfcc51867e6ee12cf9 --output "$scratch/faults"
+if ($LASTEXITCODE -ne 0) { throw "Fault comparison refused" }
+~~~
+
+Only private fixture setup executes local inputs. A new measurement obtains
+both activations afresh. The recorded run reused two pinned captures from the
+same graph after correcting a numeric nonce comparison. Compare the new
+case results, state root, anchor and rights with the recorded values. The
+reuse flag changes the gas file digest and therefore downstream proof hashes.
+The fault comparator deliberately uses the original reviewed healthy proof.
+Retain failed attempts privately and start a fresh output directory. Never
+reuse a partial population or turn an account-only dump into a history backup.
+
 ## Guarded V12 increases
 
 [Recorded calls and limits](../evidence/v12-guard-gas-20261213/INDEX.json)
@@ -29,7 +128,8 @@ Entry compared exact archived inputs at 999 and 1,000 active NFTs, 64 ERC-20
 royalty currencies plus ETH, main and residual present. Growth uses the
 original ETH activation as its predecessor. Across four calls the comparison
 matched 443 ordered events and the selected dependency and ledger call results.
-This leaves per-NFT post-state equivalence on the full new graph open.
+See the [populated graph](#populated-guarded-v12-graph) for a separate
+per-NFT check with fresh V12 mints and the new allocation order.
 
 Maintenance branches independently from 999 active. Compound retains both
 positions. Consolidation follows a simulated governance pause and fresh custody

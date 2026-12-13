@@ -1,0 +1,447 @@
+{
+  "before": {
+    "evm_royalty_views": 10,
+    "holders": {
+      "active": 999,
+      "active_by_weight_1_2_3": [
+        599,
+        300,
+        100
+      ],
+      "allocation_nodes": 4094,
+      "deposit_usd": "109890000000000000000000",
+      "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+      "minted": 1000,
+      "owner_count": 2,
+      "rights_sha256": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+      "royalty_weight": 1499,
+      "shares": "109362385444902586035886"
+    },
+    "royalties": {
+      "active": 999,
+      "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+      "currencies": 65,
+      "cutoff": 1796866079,
+      "entrant_opening_units_each": 0,
+      "funded_units_each": 2996,
+      "liabilities_each": 0,
+      "opening_count": 999,
+      "opening_finalized": false,
+      "opening_pool_each": 2996,
+      "opening_weight": 1499,
+      "per_nft_currency_checks": 65000
+    }
+  },
+  "cases": {
+    "compound": {
+      "evm_royalty_views": 10,
+      "holders": {
+        "active": 999,
+        "active_by_weight_1_2_3": [
+          599,
+          300,
+          100
+        ],
+        "allocation_nodes": 4094,
+        "deposit_usd": "109890000000000000000000",
+        "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+        "minted": 1000,
+        "owner_count": 2,
+        "rights_sha256": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+        "royalty_weight": 1499,
+        "shares": "109362385444902586035886"
+      },
+      "royalties": {
+        "active": 999,
+        "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+        "currencies": 65,
+        "cutoff": 1796866079,
+        "entrant_opening_units_each": 0,
+        "funded_units_each": 2996,
+        "liabilities_each": 0,
+        "opening_count": 999,
+        "opening_finalized": false,
+        "opening_pool_each": 2996,
+        "opening_weight": 1499,
+        "per_nft_currency_checks": 65000
+      },
+      "settlement": {
+        "added_liquidity": "111047862602509",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "collective_delta": [
+          1241546,
+          0
+        ],
+        "compound_released": [
+          1354848553251,
+          135484855325108
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            12415470,
+            0
+          ]
+        ],
+        "gross_principal": [
+          "896661897224",
+          "759931685241321"
+        ],
+        "individual_delta": [
+          9932368,
+          0
+        ],
+        "paused": false,
+        "secondary_remaining": "7342984110329039851803"
+      }
+    },
+    "consolidation": {
+      "evm_royalty_views": 10,
+      "holders": {
+        "active": 999,
+        "active_by_weight_1_2_3": [
+          599,
+          300,
+          100
+        ],
+        "allocation_nodes": 4094,
+        "deposit_usd": "109890000000000000000000",
+        "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+        "minted": 1000,
+        "owner_count": 2,
+        "rights_sha256": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+        "royalty_weight": 1499,
+        "shares": "109362385444902586035886"
+      },
+      "royalties": {
+        "active": 999,
+        "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+        "currencies": 65,
+        "cutoff": 1796866079,
+        "entrant_opening_units_each": 0,
+        "funded_units_each": 2996,
+        "liabilities_each": 0,
+        "opening_count": 999,
+        "opening_finalized": false,
+        "opening_pool_each": 2996,
+        "opening_weight": 1499,
+        "per_nft_currency_checks": 65000
+      },
+      "settlement": {
+        "added_liquidity": "1810726224399759428202",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "collective_delta": [
+          24663926141656,
+          0
+        ],
+        "compound_released": [
+          0,
+          0
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            246639261416575,
+            0
+          ]
+        ],
+        "gross_principal": [
+          "14636884790111987053",
+          "12369179387752012472519"
+        ],
+        "individual_delta": [
+          197311409133248,
+          0
+        ],
+        "paused": true,
+        "secondary_remaining": "0"
+      }
+    },
+    "growth-ETH": {
+      "evm_royalty_views": 10,
+      "holders": {
+        "active": 1000,
+        "active_by_weight_1_2_3": [
+          600,
+          300,
+          100
+        ],
+        "allocation_nodes": 4094,
+        "deposit_usd": "110110000000000000000000",
+        "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+        "minted": 1000,
+        "owner_count": 2,
+        "rights_sha256": "b1a2b8c874259411448a3c9a1e479f3fd6aac67828658a7eac8ea4d365eaf00d",
+        "royalty_weight": 1500,
+        "shares": "109563662938461082193430"
+      },
+      "royalties": {
+        "active": 1000,
+        "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+        "currencies": 65,
+        "cutoff": 1796866079,
+        "entrant_opening_units_each": 0,
+        "funded_units_each": 2996,
+        "liabilities_each": 2996,
+        "opening_count": 999,
+        "opening_finalized": true,
+        "opening_pool_each": 0,
+        "opening_weight": 1499,
+        "per_nft_currency_checks": 65000
+      },
+      "settlement": {
+        "added_liquidity": "4199810007013658820",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            28614976091,
+            0
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            572299521822,
+            0
+          ]
+        ],
+        "gross_principal": [
+          "33911763005842126",
+          "28740240500353735528"
+        ],
+        "incumbent_nav": "119185363476747455051579",
+        "issued_shares": "100638718282401261340",
+        "marginal_lp_usd": "109577112535432421485",
+        "net_usd": "109577296112296323434",
+        "residual_liquidity": "7342984110329039851803",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      }
+    },
+    "growth-ZZZ": {
+      "evm_royalty_views": 10,
+      "holders": {
+        "active": 1000,
+        "active_by_weight_1_2_3": [
+          600,
+          300,
+          100
+        ],
+        "allocation_nodes": 4094,
+        "deposit_usd": "110110000000000000000000",
+        "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+        "minted": 1000,
+        "owner_count": 2,
+        "rights_sha256": "29433acdf802993492091e74f5e911c0dc55b62f4956e44202cb8b4e34995ca5",
+        "royalty_weight": 1500,
+        "shares": "109563422215160839406215"
+      },
+      "royalties": {
+        "active": 1000,
+        "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+        "currencies": 65,
+        "cutoff": 1796866079,
+        "entrant_opening_units_each": 0,
+        "funded_units_each": 2996,
+        "liabilities_each": 2996,
+        "opening_count": 999,
+        "opening_finalized": true,
+        "opening_pool_each": 0,
+        "opening_weight": 1499,
+        "per_nft_currency_checks": 65000
+      },
+      "settlement": {
+        "added_liquidity": "4189742419203013299",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            63835630879341
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1276712617586839
+          ]
+        ],
+        "gross_principal": [
+          "33830245436931145",
+          "28671656700639552161"
+        ],
+        "incumbent_nav": "119185363511945319166474",
+        "issued_shares": "100397994982158474125",
+        "marginal_lp_usd": "109314439413876176462",
+        "net_usd": "109315192167084156471",
+        "residual_liquidity": "7342984110329039851803",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      }
+    },
+    "opening-ETH": {
+      "evm_royalty_views": 10,
+      "holders": {
+        "active": 1000,
+        "active_by_weight_1_2_3": [
+          600,
+          300,
+          100
+        ],
+        "allocation_nodes": 4094,
+        "deposit_usd": "110000000000000000000000",
+        "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+        "minted": 1000,
+        "owner_count": 2,
+        "rights_sha256": "55f8131137732b9e058b79db66f4ec223b9c1303c467348070f2253e3fc98a9e",
+        "royalty_weight": 1500,
+        "shares": "109463024220178680932090"
+      },
+      "royalties": {
+        "active": 1000,
+        "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+        "currencies": 65,
+        "cutoff": 1796866079,
+        "entrant_opening_units_each": 0,
+        "funded_units_each": 2996,
+        "liabilities_each": 2996,
+        "opening_count": 999,
+        "opening_finalized": true,
+        "opening_pool_each": 0,
+        "opening_weight": 1499,
+        "per_nft_currency_checks": 65000
+      },
+      "settlement": {
+        "added_liquidity": "4199809940122380315",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            1354848553251,
+            135484855325108
+          ],
+          [
+            28571485179,
+            0
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            571429703587,
+            0
+          ]
+        ],
+        "gross_principal": [
+          "33911676060901501",
+          "28740358992366121322"
+        ],
+        "incumbent_nav": "119075786061143300024173",
+        "issued_shares": "100638775276094896204",
+        "marginal_lp_usd": "109577110789778407939",
+        "net_usd": "109577358115228591718",
+        "residual_liquidity": "7342984110329039851803",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      }
+    },
+    "opening-ZZZ": {
+      "evm_royalty_views": 10,
+      "holders": {
+        "active": 1000,
+        "active_by_weight_1_2_3": [
+          600,
+          300,
+          100
+        ],
+        "allocation_nodes": 4094,
+        "deposit_usd": "110000000000000000000000",
+        "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+        "minted": 1000,
+        "owner_count": 2,
+        "rights_sha256": "160e4225d4f2386a718268ebcb097994147ddb1b6b45715bed8059802962161d",
+        "royalty_weight": 1500,
+        "shares": "109462783346653280171675"
+      },
+      "royalties": {
+        "active": 1000,
+        "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+        "currencies": 65,
+        "cutoff": 1796866079,
+        "entrant_opening_units_each": 0,
+        "funded_units_each": 2996,
+        "liabilities_each": 2996,
+        "opening_count": 999,
+        "opening_finalized": true,
+        "opening_pool_each": 0,
+        "opening_weight": 1499,
+        "per_nft_currency_checks": 65000
+      },
+      "settlement": {
+        "added_liquidity": "4189742485740365795",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            1354848553251,
+            135484855325108
+          ],
+          [
+            0,
+            63738185134349
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1274763702686986
+          ]
+        ],
+        "gross_principal": [
+          "33830159775768565",
+          "28671775822072348671"
+        ],
+        "incumbent_nav": "119075786096738787880525",
+        "issued_shares": "100397901750694135789",
+        "marginal_lp_usd": "109314441150195081764",
+        "net_usd": "109315090602609709764",
+        "residual_liquidity": "7342984110329039851803",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      }
+    }
+  },
+  "gas_sha256": "f08a833c53bd536027940b44a51eb7c2636712887ac4c9051821d1e53a74b679",
+  "production_approved": false
+}

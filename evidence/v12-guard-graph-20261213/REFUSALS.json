@@ -1,0 +1,63 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "controls": [
+    {
+      "control": "stale-policy",
+      "late_executor_rollback_checked": false,
+      "reason": "InvalidState"
+    },
+    {
+      "control": "different-owner",
+      "late_executor_rollback_checked": false,
+      "reason": "Unauthorized"
+    },
+    {
+      "control": "opening-ZZZ-minimum-plus-one",
+      "late_executor_rollback_checked": true,
+      "reason": "Slippage"
+    },
+    {
+      "control": "opening-ETH-minimum-plus-one",
+      "late_executor_rollback_checked": true,
+      "reason": "Slippage"
+    },
+    {
+      "control": "growth-ETH-minimum-plus-one",
+      "late_executor_rollback_checked": true,
+      "reason": "Slippage"
+    },
+    {
+      "control": "growth-ZZZ-minimum-plus-one",
+      "late_executor_rollback_checked": true,
+      "reason": "Slippage"
+    },
+    {
+      "control": "non-keeper",
+      "late_executor_rollback_checked": false,
+      "reason": "Unauthorized"
+    },
+    {
+      "control": "unpaused",
+      "late_executor_rollback_checked": false,
+      "reason": "InvalidConfiguration"
+    },
+    {
+      "control": "non-governor",
+      "late_executor_rollback_checked": false,
+      "reason": "Unauthorized"
+    },
+    {
+      "control": "stale-custody",
+      "late_executor_rollback_checked": false,
+      "reason": "InvalidConfiguration"
+    },
+    {
+      "control": "wrong-checks",
+      "late_executor_rollback_checked": false,
+      "reason": "InvalidConfiguration"
+    }
+  ],
+  "production_approved": false,
+  "proof_sha256": "476b43700ff3a543d7102adf3eb96902d1b2de7ed8a7fecfcc51867e6ee12cf9",
+  "public_transactions": 0
+}
