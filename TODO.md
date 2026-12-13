@@ -6,18 +6,92 @@
 **83 tasks** · 7 to do · 40 in progress · 35 implemented · 1 excluded
 <!-- /progress -->
 
-[Start here](#what-to-do-next) · [Blockers](#open-findings) · [Release order](#release-order) · [23 packages](#acceptance-packages) · [Tasks](#tasks-by-area) · [Evidence](#verification-and-history)
+[Start here](#what-to-do-next) · [Plan](#completion-plan) · [Blockers](#open-findings) · [Release order](#release-order) · [23 packages](#acceptance-packages) · [Tasks](#tasks-by-area) · [Evidence](#verification-and-history)
 
 ## What to do next
 
-**Start with OpenSea and provider feasibility.** Both can advance while the operator selects the production pool. A new synthetic wallet benchmark alone cannot close either decision.
+**Start two engineering jobs now.** First, resolve the [CF-DEP-01 accounting question](#open-findings) by reconciling fees and principal between the last harvest and LP increase. In parallel, extend the [V12 pre-seal checks](docs/PRODUCTION_PREFLIGHT.md#v12-pre-sale-readback) from the selected contracts to all 39 instances and the full history of permissions. Both can advance while pool selection is pending.
 
-1. **Operator and OpenSea** — obtain a supported Robinhood publication path and original unsigned checkout data for all three stages. Verify standard support first. Keep the Merkle presales until an equivalent replacement is demonstrated and approved. [P14](#p14)
-2. **Infrastructure** — screen the regional archive plan against the [measured V12 workload](#wallet-qualification), request limits and fee model. Verify the fourth helper against 105 direct reads on a matching graph before accepting a complete live view. [P05](#p05) · [P17](#p17)
-3. **Operator and ZZZ team** — obtain market, token-control and independent price evidence. The operator still chooses the live pool. Keep the supplied pool for testing. [Creator questions](#creator-tasks--zzz-team) · [P03](#p03) · [P04](#p04)
-4. **Engineering, in parallel** — finish the full V12 pre-seal observer and matched keeper release, and choose a production wallet submission approach. Keep the current signer Anvil-only and the public configuration null. [P22](#p22) · [P20](#p20) · [P19](#p19)
+**Start four external decisions at the same time.**
 
-Use the [operator manual](docs/OPERATOR_MANUAL.md) for procedures, [call sheet](docs/V12_CALLS.md) for inputs and [approval record](docs/RELEASE_CHECKLIST.md) for signed decisions. A task or package never authorizes a transaction, deployment, sealing, service change or launch.
+| Who | Evidence or decision needed | If unavailable |
+| --- | --- | --- |
+| Operator and OpenSea | Confirm a supported Robinhood publication route and how to obtain genuine unsigned examples for all three stages. Evaluate standard Studio first against the exact V12 sale terms. | Keep the current Merkle design and pursue supported custom checkout. Keep mint closed if neither path qualifies. |
+| Operator and ZZZ team | The ZZZ team supplies [market and token details](#creator-tasks--zzz-team). Verify pricing independence. The operator selects the production pool and candidate routes. | Continue isolated work with the test pool. Keep actual pricing, depth and contribution approval open. |
+| Infrastructure | Compare regional archive plans against the [measured demand](#wallet-qualification), tracing, billing and failover needs. Verify permitted traffic before a full trial. | Reject plans below the required capacity. A shared service can qualify. Keep the 120-second limit. |
+| Operator | Identify actual governance, guardian, keeper, bootstrap and recipient roles, operating budget and responder. Choose a separately reviewed submission route for activation, growth and claims. | Continue unsigned preparation. Keep the public configuration null and the current browser signer Anvil-only. |
+
+Use the [operator manual](docs/OPERATOR_MANUAL.md) for procedures, [call sheet](docs/V12_CALLS.md) for inputs and [approval record](docs/RELEASE_CHECKLIST.md) for decisions. This plan grants no transaction, deployment, sealing, service or launch authority.
+
+## Completion plan
+
+Begin the first seven workstreams in parallel. Prepare the evidence for the eighth as each result arrives. **Start** identifies work that can proceed before external dependencies arrive. **Finish** identifies the result to prove, sometimes on a separately authorized deployment. Use the [release order](#release-order) for timing. Each task open on 13 December 2026 has one primary workstream. Its linked packages still apply across workstreams. Record progress once in the [task rows](#tasks-by-area). Update the linked findings, package requirements and evidence when they change.
+
+### 1. Release build and operator controls
+
+**Start — Engineering.** Pin the V12 sources, compiler and dependencies. Reproduce sizes and bindings, resolve the deferred source descriptions and list what becomes permanent at sealing. Build the unsigned observer on isolated state. Check that it refuses missing authority history, unexpected grants and mismatched dependencies.
+
+**Finish — Operator and engineering.** Rehearse key rotation, independent stops and emergency recovery. Match the intended wallet, all 25 creations, 19 bindings, 39 instances, 124 construction checks and 12 configuration families. Verify the irreversible settings before proposing a seal. Repeat the unsealed readback against the actual deployment before TEAM.
+
+[Dependencies](#task-security-dependencies) · [Editable settings](#task-post-seal-configuration) · [Authorities](#task-authorities-prices) · [Permissions](#task-security-governance) · [Construction](#task-deployment-initcode) · [Full observer](#task-native-production-preflight)
+
+### 2. OpenSea and artwork
+
+**Start — Sale integration.** Prepare the three stage reviews, verify all 1,000 assignments and 4,000 evolution lookups, and arrange access to an admitted drop. Verify that royalties open exactly one hour after the final sale end.
+
+**Finish — Operator and sale integration.** Check publishing authority and actual unsigned TEAM, ALLOWLIST and PUBLIC responses. Rehearse exact payments, fee settlement, partial sales and rollback. Prove unused TEAM slots stay reserved. Verify served artwork and marketplace refresh through activation, growth, parking and exit on a rehearsal collection.
+
+[Checkout](#task-opensea-mint) · [Order](#task-fair-draw) · [Delivery](#task-metadata-ops)
+
+### 3. Prices, pool and execution
+
+**Start — Market integration.** Review fixed ZZZ controls, upstream market overlap, token transfers and burns. Prepare the same comparison for each candidate pool.
+
+**Finish — Operator and market integration.** At pinned blocks, qualify two independent paths per priced asset. On a fork, compare both swap directions after removing both PoPL positions. Include shared reference venues, $100 activation, $5 growth, conversion and full replacement sizes. Reject insufficient depth or stale prices. Give the selected market inputs to workstreams 4, 5 and 8.
+
+[Token](#task-creator-market-controls) · [Price sources](#task-creator-zzz-price) · [Depth](#task-creator-input-liquidity) · [Pool](#task-pons-qualification) · [Independent pricing](#task-dual-price-qualification) · [Routes](#task-lp-execution-routing)
+
+### 4. Accounting, gas and strategy
+
+**Start — Protocol engineering.** Resolve CF-DEP-01 with a documented reachability analysis or a reproducing case, correction and independent balance comparison. Reconcile each NFT, both LP legs, attributed idle, claims and reserves through entry, growth, harvest, transfer, conversion, burn and royalty opening. Include failed currencies and the last indivisible unit.
+
+**Finish — Protocol engineering.** Use the selected assets, routes and exact outer wallet calls. Check the 80/10/5/5 split separately from original-currency royalties. Verify one → two → one transitions, reversals, delayed observations, repeated costs and failed transactions at supported scale. Retain the [gas limits and full padding](#evidence-by-release). Any unexplained difference in holder rights or backing blocks release.
+
+[Entry](#task-activation-assets) · [Owner limits](#task-reviewed-contribution-policy) · [Quotes](#task-activation-quotes) · [Shares](#task-security-share-accounting) · [LP settlement](#task-lp-eth-settlement) · [Royalties](#task-royalty-eth-settlement) · [Ownership](#task-security-ownership-rewards) · [Dust and faults](#task-asset-liveness-dust) · [Timing](#task-rebalance-confirmation-buffer) · [Strategy](#task-security-strategy) · [Keeper exposure](#task-security-keeper-manipulation) · [Market exposure](#task-security-external-manipulation)
+
+### 5. Principal recovery and replacement
+
+**Start — Protocol engineering.** Use separate disposable states for reversible pool moves, irreversible holder return and pre-exit V12 replacement. Price both replacement branches at planned currency capacity before committing to that capacity.
+
+**Finish — Operator and protocol engineering.** Reconcile each owner after interrupted batches, transfers and rejected payouts. Verify no reopening after exit. For replacement, prove escrow access, classified backing, the next payout and fully funded abort. Record actual gas, cost and recovery time for the supported scale.
+
+[Moves](#task-migration-framework) · [Slots](#task-destination-slots) · [Distribution](#task-custody-composition) · [Rejected payouts](#task-native-custody-recovery) · [Replacement](#task-security-chain-recovery)
+
+### 6. Wallet, history and website
+
+**Start — Backend and website engineering.** Build the unsigned V12 consumer independently of Source10. Compare raw replay with newly reviewed checkpoints and restored history. Check account changes, rejected approvals, receipts, pending recovery and stale views.
+
+**Finish — Backend and website engineering.** On a matching sealed rehearsal deployment, compare all 105 binding results from the fourth helper with direct reads at the same confirmed block. With an approved provider, verify the [complete wallet workloads](#wallet-qualification) in the browser, including all eight cards. Four simultaneous views on one client key need at least 128 seconds. Stagger shared-client starts and use a fresh snapshot for each admitted view. Measure queue time separately and retain the limits. Require the separately approved submission path and confirmed receipts for actions.
+
+[Wallet choice](#task-wallet) · [Portfolio](#task-portfolio) · [History](#task-financial-history) · [Display](#task-live-history-ui) · [Interrupted actions](#task-transaction-ui)
+
+### 7. Provider, keeper and Ubuntu recovery
+
+**Start — Operations engineering.** Screen provider quotas and costs before benchmarking. Prepare a matched V12 keeper writer, health checks and recovery tools in isolation. Agree alert thresholds, response owner and trial duration with the operator.
+
+**Finish — Operator and operations engineering.** Prove archive reads, real fees, failover, the normal scheduler and independent hourly harvest. Interrupt pending work in rehearsal, fence the prior signer and restore on a clean second host. Verify off-host alerts, exact journals, original receipts and no resend. Repeat end to end with the V12 consumer.
+
+[Provider and host](#task-host-services) · [Readiness](#task-operation-review) · [Keeper](#task-keeper-guardrails) · [Restore](#task-keeper-recovery) · [Integration](#task-security-integration)
+
+### 8. Integrated qualification and approval
+
+**Start — Release engineering.** Map the candidate to [all 23 packages](#acceptance-packages). For implemented rows reuse evidence only where release, dependencies, inputs and workload match. List the missing checks and arrange independent review. Carry forward each failure and its resolution.
+
+**Finish — Operator and independent reviewer.** Follow the gates below. Require traceable evidence for every applicable package and record outstanding decisions explicitly. A missing proof stays open. Repeat affected checks after any change.
+
+[Pinned fork](#task-mainnet-fork) · [Authorized testnet](#task-testnet-rehearsal) · [Audit and approval](#task-audit-release)
+
+**Separate decisions.** Keep the [larger load campaign](#task-capacity-campaign) deferred until requested or needed. A [funded mainnet rehearsal](#task-mainnet-rehearsal-retirement) requires separate approval, a separate collection and an explicit retirement plan. Preserve the [excluded disclosure](#task-purchase-rights). Neither optional exercise replaces required concurrency, fork or testnet checks.
 
 ## Open findings
 
@@ -39,14 +113,18 @@ Each finding maps to the work below. **Do not add these rows to the task count.*
 
 ## Release order
 
+For each gate record the evidence, remaining uncertainty and decision owner. A blocked item stops its dependent steps. Continue independent work.
+
 | Gate | Decision and evidence |
 | --- | --- |
-| A · Feasibility | Freeze intended features, workload envelope and assumptions. Resolve market, provider, sale, authority and user-submission choices. Unknowns block dependent work. |
-| B · Implementation | Close reachable defects and missing proofs. Rehearse locally, on a pinned Robinhood mainnet fork and on an authorized testnet. Label every substitute and reconcile before/after balances and failures. |
-| C · Independent review | Freeze build, configuration, source, authority and operating artifacts. Audit, remediate and repeat affected checks. Prepare an unsigned deployment package with named risks. |
-| D · Closed deployment | Requires separate authorization. Deploy closed and unsealed. Verify actual runtimes, children, roles, receipts, privileges and all bindings before requesting a seal decision. |
-| E · Sealing | Requires separate approval. Keep entry closed. Complete necessary deployed observations and authorized bounded integration checks. Never test terminal exit on launch principal. |
-| F · Public opening | Requires an explicit decision on the exact release, funded services, alerts, stop and recovery procedures. Open only qualified features. Record approvals and residual risk in the [decision record](docs/RELEASE_CHECKLIST.md). |
+| A · Feasibility | Agree on the V12 feature set, capacity, assumptions and unresolved dependencies. Confirm a viable sale path, markets, provider, authority model and wallet approach before finalizing their integrations. |
+| B · Implementation and rehearsal | Close defects and missing proofs locally. Exercise real markets on a pinned Robinhood mainnet fork. Obtain separate authorization for a testnet rehearsal covering construction, unsealed checks, sealing, wallets, operations and recovery. Identify all substitutes and reconcile receipts, changes in balances and failed actions. |
+| C · Independent review | Freeze source, build, dependencies, configuration, authority and operating artifacts. Combine matching regression evidence with new checks for gaps and changed paths. Obtain independent review, verify remediation and re-freeze. Prepare an unsigned deployment package with risks and a list of checks that require actual deployment. |
+| D · Closed deployment | Only with separate authorization, deploy closed and unsealed. Before TEAM, compare actual runtimes, children, receipts, privileges, grant history, sale timings and bindings with the reviewed plan. Resolve any discrepancy before seeking seal approval. |
+| E · Sealing | Requires a separate decision on the deployed evidence and irreversible settings. Keep mint and entry closed. Recheck sealed bindings, financial API, wallet, provider, keeper and marketplace integration within the approved scope. Never test terminal exit on launch principal. |
+| F · Public opening | Obtain a separate decision on the exact release, funded services, alerts, stop and recovery procedures. Open only qualified features. Record approvals and residual risk in the [decision record](docs/RELEASE_CHECKLIST.md). |
+
+After opening, monitor fees, balances, service health, backups and dependency changes. Reopen the affected checks whenever release inputs or operating conditions change. Review any future pool move, holder return or same-chain replacement against the state at that time.
 
 ## Acceptance packages
 
