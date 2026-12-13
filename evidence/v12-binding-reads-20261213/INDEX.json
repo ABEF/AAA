@@ -1,0 +1,242 @@
+{
+  "checks": {
+    "compiler_checks": {
+      "Binding": {
+        "artifact_bytes": 4642,
+        "artifact_sha256": "d3d23c0ddee746c73388402b00718fe895c3613dba853f6427789149a799c27b",
+        "checked": true,
+        "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+        "complete": true,
+        "creation_bytes": 1700,
+        "creation_sha256": "7f89fc361de8d59485fae77efbd7be06eb3b72121808b830994661941ce76be8",
+        "deployed_or_signed": false,
+        "normal_F6_graph_changed": false,
+        "source_sha256": "e7f1a96153dd261c5509e691020e18c2d5d3847814eed150034d37b382706aea"
+      },
+      "Royalty": {
+        "artifact_bytes": 5168,
+        "artifact_sha256": "55cb410517961f627424a988805333c99ed434176a8ecb52d47c287b666fb40d",
+        "checked": true,
+        "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+        "complete": true,
+        "creation_bytes": 1848,
+        "creation_sha256": "e9658cef9fc06a895c373b6569ac7c13bbcbd27a82eeb41a55587ee720257324",
+        "deployed_or_signed": false,
+        "normal_F6_graph_changed": false,
+        "source_sha256": "74f592b9a7f78639c6697214fecc2f50d7fdb52f86721b822434ffd529322c38"
+      },
+      "Summary": {
+        "artifact_bytes": 6608,
+        "artifact_sha256": "4caacd244d6318c680b261d1495df7cc8168c0a58ead80427f95712c21507007",
+        "checked": true,
+        "compiler_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+        "complete": true,
+        "creation_bytes": 2682,
+        "creation_sha256": "a04f8b360e0b903e5b337d5179d7cbd077f9a1f3d2c513dcef026b6fbd13cee3",
+        "deployed_or_signed": false,
+        "normal_F6_graph_changed": false,
+        "source_sha256": "95271a477c13f24c57b51bb219d4d00a11dabcf5fa5fc0c52d9a8d2882a7bb22"
+      }
+    },
+    "disposable_anvil": {
+      "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "artifact_sha256": "d3d23c0ddee746c73388402b00718fe895c3613dba853f6427789149a799c27b",
+      "child_stopped": true,
+      "complete": true,
+      "creation_sha256": "7f89fc361de8d59485fae77efbd7be06eb3b72121808b830994661941ce76be8",
+      "deployment": false,
+      "direct_matches": 105,
+      "final_faults_rejected": [
+        "revert",
+        "empty",
+        "short",
+        "long",
+        "write"
+      ],
+      "fixture_sha256": "7765e0ffc381ec73e617d174e36b520367538c10d870cf9d52d7e3ab7915dbcc",
+      "getter_transcript_sha256": "e87cf2b95626ef50b7dcea387cd3c3f58b1110754a97e2ab5d8e86dae8e7ed4a",
+      "helper_call_gas_limit": 24000000,
+      "initcode_bytes": 3364,
+      "production_approved": false,
+      "result_bytes": 3488,
+      "scope": "synthetic_binding_getters_only",
+      "tampered_plan_rejected": true,
+      "targets": 23,
+      "transactions": 0,
+      "wrong_chain_and_arguments_rejected": true
+    },
+    "focused_new_methods_passed": [
+      "test_explicit_profile_source_and_disabled_builders",
+      "test_binding_matches_exact_raw_multiset_without_relaxing_logical_budget",
+      "test_preflight_seal_header_and_last_link_fail_closed",
+      "test_logical_exhaustion_stops_before_constructor",
+      "test_emitter_pins_before_calls",
+      "test_only_required_opening_balances_and_no_empty_wallet_reads",
+      "test_financial_plan_rejects_unreviewed_inputs"
+    ]
+  },
+  "cleanup": {
+    "active_state": "inactive",
+    "load_state": "not-found",
+    "main_pid": 0,
+    "temporary_units_collected": true
+  },
+  "comparisons": {
+    "j1": {
+      "after": {
+        "batch_posts": 9056,
+        "chain_posts": 8624,
+        "chain_rows": 45448,
+        "eth_call": 30360,
+        "posts": 16968,
+        "rpc_rows": 90616,
+        "single_chain_posts": 4096
+      },
+      "before": {
+        "batch_posts": 9376,
+        "chain_posts": 13484,
+        "chain_rows": 60020,
+        "eth_call": 44932,
+        "posts": 26688,
+        "rpc_rows": 119760,
+        "single_chain_posts": 8796
+      },
+      "duration_s": 94.2119,
+      "end_age_s": 94.543,
+      "extra_ms_per_post_fixed_lab_cost": 6.001,
+      "ideal_serial_ms_per_post": 28.289,
+      "margin_s": 25.457,
+      "methods_saved_pct": 24.34,
+      "posts_saved_pct": 36.42,
+      "previous": "h1",
+      "zero_age_minimum_methods_per_s": 755.1333,
+      "zero_age_minimum_posts_per_s": 141.4
+    },
+    "j2": {
+      "after": {
+        "batch_posts": 4064,
+        "chain_posts": 3056,
+        "chain_rows": 15862,
+        "eth_call": 12090,
+        "posts": 6042,
+        "rpc_rows": 31654,
+        "single_chain_posts": 1024
+      },
+      "before": {
+        "batch_posts": 4144,
+        "chain_posts": 4271,
+        "chain_rows": 19505,
+        "eth_call": 15733,
+        "posts": 8472,
+        "rpc_rows": 38940,
+        "single_chain_posts": 2199
+      },
+      "duration_s": 61.767962,
+      "end_age_s": 62.163,
+      "extra_ms_per_post_fixed_lab_cost": 9.572,
+      "ideal_serial_ms_per_post": 19.861,
+      "margin_s": 57.837,
+      "methods_saved_pct": 18.71,
+      "posts_saved_pct": 28.68,
+      "previous": "h2",
+      "zero_age_minimum_methods_per_s": 263.7833,
+      "zero_age_minimum_posts_per_s": 50.35
+    }
+  },
+  "date": "2026-12-13",
+  "full_provider_qualified": false,
+  "notes": [
+    "Counts include individual and grouped preflights. Chain POSTs equal half the sum of all POSTs and standalone chain guards (70 per wallet). Single chain POSTs subtract half of batch POSTs from chain POSTs.",
+    "All 105 sealed links still checked per GET, saving 104 eth_call rows and their chain checks each time. Three duplicate reads per protocol request removed.",
+    "Ubuntu used synthetic loopback replies. Local EVM used synthetic getters. Direct client assertions are independent and outside the wire counters. Timings include client verification.",
+    "The model assumes one serial stream per active client and steady cost. No live provider, production graph, shared client key, lineage, browser or sustained measurements. No deployment, service adoption, signing or transactions."
+  ],
+  "previous_wallet_fields_compared": [
+    "client",
+    "count",
+    "inventory_sha256",
+    "summary",
+    "descriptors",
+    "pages",
+    "history_seconds",
+    "block_number",
+    "block_hash",
+    "final_head",
+    "cards",
+    "raw_getters",
+    "successes",
+    "ok",
+    "stage"
+  ],
+  "production_approved": false,
+  "profile": "V12 wallet_binding_batch 1",
+  "release": {
+    "base": "5bfa7878efe38cddb142da4db059dd3fd9eb0dbd",
+    "final_archive": "d5ed162df899c0e816aa466922bc4789fb88b141c9260e7eacd3e23eff3d2176",
+    "fixture_files": 90,
+    "normalized_sources_sha256": "c9554cdb4888dfba4a1778db843a56084a15d1c8041242a616922be1c420b991",
+    "runtime_files": 81
+  },
+  "restrictions": {
+    "api_memory_bytes": 536870912,
+    "history_s": 86400,
+    "logical_calls": 1024,
+    "request_posts": 2048,
+    "snapshot_s": 120,
+    "unit_properties": [
+      "DynamicUser=yes",
+      "PrivateNetwork=yes",
+      "PrivateTmp=yes",
+      "ProtectSystem=strict",
+      "ProtectHome=yes",
+      "NoNewPrivileges=yes",
+      "RestrictSUIDSGID=yes",
+      "PrivateDevices=yes",
+      "CapabilityBoundingSet=",
+      "MemoryMax=1024M",
+      "MemorySwapMax=0",
+      "TasksMax=64",
+      "Nice=5",
+      "Delegate=memory",
+      "RuntimeMaxSec=540",
+      "TimeoutStopSec=10",
+      "RestrictAddressFamilies=AF_UNIX AF_INET",
+      "ProtectKernelModules=yes",
+      "ProtectKernelTunables=yes",
+      "ProtectKernelLogs=yes",
+      "ProtectClock=yes",
+      "LockPersonality=yes",
+      "LimitCORE=0",
+      "UMask=0077",
+      "CPUQuota=180%"
+    ]
+  },
+  "schema": 1,
+  "sha256": {
+    "evidence/v12-binding-reads-20261213/INVENTORY.json": "3c7538650dff15d443186349ed6f6ace9b444a62819f46514bbe046b676c5abc",
+    "evidence/v12-binding-reads-20261213/MANIFEST.json": "ddeac1f09caecc4ed66783e86ca23703efaf24592f02b33efcc0f2c479730575",
+    "evidence/v12-binding-reads-20261213/RUNS.json": "f126e2de761bf140b0b8b0bbd7e9f69bb475c720b0f1e0ac13f05e40bca0487d",
+    "evidence/v12-royalty-reads-20261213/INVENTORY.json": "db365bbdcdb1c4411324de7e61cea9596bcba1b9e8d8e79c0f52bbab46e4d473",
+    "evidence/v12-royalty-reads-20261213/RUNS.json": "e8834b57f7cf50af0cc417a3d11bd3c3544e4e56d87e50c0e2db5bfa5df9ce2d",
+    "evidence/v12-rpc-benchmark-20261213/INDEX.json": "c484971b3790fcff78ea4699a66a0d1d4fa8fb424912b2cac48e8885eed87117",
+    "frontend_api/binding_batch.py": "e746bcb250823848ecf94c1f7aa768dcef8db6873e88fa02b7a4417368af1f4b",
+    "frontend_api/canonical_cache.py": "d5eba5f7f128301f89ee6d0a4a3ca8be14209713a2cb91af251a3734dfc581d3",
+    "frontend_api/earnings.py": "a92a2daa5bedba6b25de17c663dc39fdfe68558d728d99d346e39fb95f695caa",
+    "frontend_api/earnings_checkpoint.py": "d5dae37ffdadf317bdcd82aacf20e2137fecfac26c748796b6ca1167a8c87c5a",
+    "frontend_api/portfolio.py": "2bde8c9fc25ad4af206df6b0ec65e48d6b4d13272089ecaa6e47207bbca6403c",
+    "frontend_api/read_batch/WalletBindingBatch.json": "d3d23c0ddee746c73388402b00718fe895c3613dba853f6427789149a799c27b",
+    "frontend_api/read_batch/WalletBindingBatch.sol": "e7f1a96153dd261c5509e691020e18c2d5d3847814eed150034d37b382706aea",
+    "frontend_api/service.py": "93dc478d703dd7d2cea488a70ccf260ab149d8a8b98992cef3d9e0223fbc0186",
+    "frontend_api/wallet_aggregate.py": "39df377b0251bd78c49c26f90ac1a2e90d587ab0e1fffd6d9e60b7c3a0322c3c",
+    "frontend_api/wallet_rpc_batch.py": "f73890df6b8d7bc3e06f3b8bf647de05952f88fa4293924a6e83e7aacd3e498e",
+    "rehearsal/v12-backend/bootstrap.py": "6ef3f6fcdef21e914593371979378d80f83e28058057fcadb0764c7072e50112",
+    "rehearsal/v12-backend/pack.py": "ab4215d729e99857507e9e9a35cee6e87893f7137bdcb6cc73a20db138583285",
+    "rehearsal/v12-backend/rpc.py": "615cfc0300b11dbbb02960e00405169ffed4918bf8c9d1972290ed75de195cd6",
+    "rehearsal/v12-backend/run.py": "ce105ee7dbf8198340881a35b437011dd1ee5e16f074ed385dda77996b657770",
+    "rehearsal/v12-backend/verify_binding_helper.py": "d5ca70cb54f84a05f7e327ffc461a8bbd1e4e9deacbd78599679da49e89af204",
+    "rehearsal/v12-backend/verify_royalty_helper.py": "2ffecc67892c3603565bdbdb144603a00ca81c6e706d04758df87ce102d0b0c1",
+    "scripts/build-wallet-summary-batch.py": "9e32f1f4675ba2635478834c9cc77c264e87aa9c8b33d43aa5cee1c91e06675e",
+    "scripts/check-fixed-artwork-workload.py": "1f33d1ce403582b22328c9dd1a37e71a45064306f0ae391605c7da67ce2e72c8",
+    "tests_python/test_v12_binding_batch.py": "40de8eed90afcf2dbde2420a9bf8d7309a2276294f6ef22d613cf74525e218b8"
+  }
+}

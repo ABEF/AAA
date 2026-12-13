@@ -291,3 +291,120 @@ def deployment_calls(projection, phase):
         items.extend(request('access', data) for data in _MODULES)
         items.append(request('handoff', calldata('moduleAt(uint8)', 3)))
     return items
+
+
+def optimized(p):
+    from frontend_api.canonical_cache import grouped
+    return getattr(p, 'wallet_binding_batch', 0) == 1 and grouped(p)
+
+
+def prime_stage(p, block, stage, context=None):
+    if optimized(p):
+        from frontend_api.canonical_cache import prime
+        prime(p, block, 'eth_call', [], proof_stage=stage, proof_context=context)
+
+
+def financial_calls(p, stage, context):
+    """Fixed one-word reads only. Original consumers compare every value."""
+    if (not optimized(p) or p.canonical_schema != 12 or p.accounting_version != 7 or
+            p.mint_integration_version != 3 or p.royalty_reporting.schema != 5):
+        raise ValueError('Expected admitted exact V12 reads')
+    targets = p.contracts
+    if stage in ('emitters', 'replay'):
+        targets = {**targets, **p.earnings_history.profiles[targets['access'].address]}
+    items = []
+
+    def add(role, signature, *args):
+        # Native ETH is allowed only as the last, typed asset argument.
+        if args and args[-1] == '0x'+'0'*40 and signature.endswith('address)'):
+            data = calldata(signature, *args[:-1], '0x'+'1'*40)[:-64] + '0'*64
+        else:
+            data = calldata(signature, *args)
+        items.append({'to': address(targets[role].address), 'data': data})
+
+    def scalars(role, names):
+        for name in names.split():
+            add(role, name+'()')
+
+    if stage == 'protocol':
+        scalars('nft', 'mintPaused mintedCount')
+        scalars('royalties', 'ROYALTY_SETTLEMENT_VERSION mintEnd mintEndRevision')
+    elif stage == 'admission':
+        scalars('rewards', 'assetCount')
+        scalars('royalties', 'assetCount')
+        scalars('principal_exit', 'currentZZZ')
+        scalars('nft', 'mintedCount')
+    elif stage == 'physical':
+        # Called only for a verified active bucket. Query the pinned manager,
+        # never a returned address. Both leg identities, ticks, liquidity and
+        # aggregate amounts remain independently reconciled by observe().
+        bucket, custody = context
+        pool = custody['pool_id']
+        main = int(custody['lp_token_id'])
+        if not 0 < main < 2**256 or not 0 < bucket < 2**256 or not int(pool, 16):
+            raise ValueError('Missing active physical LP')
+        add('vault', 'poolBucket(bytes32)', pool)
+        add('position_manager', 'ownerOf(uint256)', main)
+        add('position_manager', 'getPositionLiquidity(uint256)', main)
+        add('liquidity', 'secondaryId(uint256)', main)
+        scalars('liquidity', 'activeSecondaryCount')
+        for field in ('enabled', 'geometryRevision', 'residualSideBps', 'minimumMainBps',
+                      'maximumResidualBps', 'residualGapSpacings'):
+            add('portfolio_policy', field+'(bytes32)', pool)
+        add('portfolio_policy', 'configurationPending(uint256)', bucket)
+        add('portfolio_policy', 'appliedRevision(uint256)', main)
+        add('liquidity', 'portfolioFingerprint(uint256)', main)
+        add('liquidity', 'executionPortfolioFingerprint(uint256)', main)
+    elif stage == 'emitters':
+        for role, name in (('fees', 'ZZZFeeController'), ('membership', 'ZZZMembership')):
+            scalars(role, 'access')
+            add('access', 'module(bytes32)', '0x'+keccak256(name.encode()).hex())
+        scalars('fees', 'FEE_INTAKE_VERSION')
+        scalars('royalties', 'ROYALTY_SETTLEMENT_VERSION')
+    elif stage == 'replay':
+        model, lp = context
+        if (len(lp) != 2 or lp[0] != '0x'+'0'*40 or any(a not in p.assets for a in lp)
+                or len(model.fee_keys) > 8 or len(model.supply) > 4):
+            raise ValueError('Unexpected LP replay profile')
+        scalars('membership', 'totalEligible')
+        scalars('royalties', 'totalWeight activationCount')
+        for bucket, asset in sorted(model.fee_keys):
+            if asset not in lp:
+                raise ValueError('Unrecognized replay currency')
+            add('fees', 'dust(uint256,address)', bucket, asset)
+        for bucket in model.supply:
+            add('vault', 'bucketTotalShares(uint256)', bucket)
+        for asset in lp:
+            for name in ('directLiabilities', 'liabilities', 'orphaned'):
+                add('rewards', name+'(address)', asset)
+        identifier = model.nft_id
+        if identifier is not None and identifier in model.minted:
+            add('vault', 'sharesOf(uint256)', identifier)
+            add('vault', 'nftBucket(uint256)', identifier)
+            add('royalties', 'weightOf(uint256)', identifier)
+            add('rewards', 'rewardBucket(uint256)', identifier)
+            add('royalties', 'ticketStart(uint256)', identifier)
+    elif stage in ('card', 'reporting'):
+        if type(context) is not int or not 0 < context < 2**256:
+            raise ValueError('Expected verified NFT identifier')
+        if stage == 'card':
+            for field in ('traitsReady', 'rarityOf', 'paletteOf', 'patternOf', 'colorOf'):
+                add('nft', field+'(uint256)', context)
+            for field in ('nftStatus', 'nftBucket', 'sharesOf', 'contributionUSD'):
+                add('vault', field+'(uint256)', context)
+            add('royalties', 'weightOf(uint256)', context)
+        else:
+            scalars('royalties', 'ROYALTY_SETTLEMENT_VERSION mintEnd royaltiesOpenAt royaltiesOpen '
+                    'canonicalController activationCount totalWeight')
+            add('royalties', 'activationOrdinal(uint256)', context)
+            add('royalties', 'ticketStart(uint256)', context)
+    elif stage in ('pending', 'opening'):
+        if type(context) is not tuple or not 1 <= len(context) <= 65:
+            raise ValueError('Expected bounded royalty assets')
+        for asset in context:
+            if asset not in p.assets:
+                raise ValueError('Unrecognized royalty currency')
+            add('royalties', 'openingPool(address)' if stage == 'opening' else 'pending(address)', asset)
+    else:
+        raise ValueError('Unknown V12 read stage')
+    return items

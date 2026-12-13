@@ -84,8 +84,15 @@ EVM checks cover the full synthetic registry and the compiled V12
 royalty getters with simulated opening states. Provider capacity, live V12,
 browser adoption and sustained load remain open.
 
+[V12 binding reads](../reports/CURRENT_REVIEW.md#v12-binding-reads)
+keep all 105 link checks in a single canonical call on opted-in workers.
+Individual chain POSTs fell from 2,199 to 1,024 per wallet. All 175 GETs
+passed across two isolated Ubuntu runs with fresh checkpoints. The fourth
+program passed synthetic EVM checks and still requires direct comparisons
+on actual V12 contracts.
+
 The [read-only provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
-checks all three helper programs, archived code, height, decimals and an
+checks the first three helper programs, archived code, height, decimals and an
 event. Header and connection diagnostics remain separate. The
 [Ubuntu measurements](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
 leave the 120-second full wallet unqualified on real providers.

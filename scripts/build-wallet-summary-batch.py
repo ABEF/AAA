@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce/check the separate fixed summary or royalty artifact; never deploy or sign.
+"""Reproduce a fixed read-only artifact without deploying or signing.
 
 Uses only the reviewed compiler executable and one fixed public source/settings.
 An output is exclusive; checking compares exact bytes without rewriting a file.
@@ -28,10 +28,11 @@ def need(condition, reason):
     if not condition:raise ValueError(reason)
 
 
-def build(compiler, *, royalty=False):
-    name = 'WalletRoyaltyBatch' if royalty else 'WalletSummaryBatch'
-    path = 'frontend_api/read_batch/WalletRoyaltyBatch.sol' if royalty else SOURCE
-    kind = 'royalty' if royalty else 'summary'
+def build(compiler, *, royalty=False, binding=False):
+    need(not (royalty and binding), 'Select only one reader')
+    kind = 'binding' if binding else 'royalty' if royalty else 'summary'
+    name = 'Wallet' + kind.title() + 'Batch'
+    path = f'frontend_api/read_batch/{name}.sol' if kind != 'summary' else SOURCE
     compiler = Path(compiler)
     binary = compiler.read_bytes();source = (ROOT/path).read_bytes()
     need(len(binary)<=32*1024*1024 and sha(binary)==COMPILER_SHA256,'Reviewed compiler binary differs')
@@ -62,12 +63,14 @@ def build(compiler, *, royalty=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--solc',required=True)
-    parser.add_argument('--royalty',action='store_true',help='Use the fixed V12 royalty ledger reader')
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument('--royalty',action='store_true',help='Use the fixed V12 royalty ledger reader')
+    profile.add_argument('--binding',action='store_true',help='Use the fixed V12 binding reader')
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument('--output');choice.add_argument('--check')
     args = parser.parse_args(argv)
     try:
-        raw,artifact,size = build(args.solc,royalty=args.royalty)
+        raw,artifact,size = build(args.solc,royalty=args.royalty,binding=args.binding)
         if args.check:
             need(Path(args.check).read_bytes()==raw,'Existing reader artifact differs from reproducible build')
         else:

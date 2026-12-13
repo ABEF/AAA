@@ -34,7 +34,7 @@ def _population(base, distinct):
 
     bind_v12(base.config, c, put, inner.codes)
     base.config.update(wallet_read_batch=1, wallet_summary_batch=1, wallet_rpc_batch=1,
-                       wallet_proof_batch=1, wallet_royalty_batch=1)
+                       wallet_proof_batch=1, wallet_royalty_batch=1, wallet_binding_batch=1)
     # Freeze both physical legs before the financial-history fixture layers
     # its currency/claim replies on the same plain getter dictionary.
     q.secondary, q.secondary_count, q.summed = 124, 1, (130, 240)
@@ -70,6 +70,8 @@ class _Batches(WrappedSummaryRPC):
         self.creation_summary = super().summary_creation()
         path = Path(__file__).resolve().parents[2]/'frontend_api/read_batch/WalletRoyaltyBatch.json'
         self.royalty_code = json.loads(path.read_bytes())['creation_bytecode']
+        self.binding_code = json.loads(path.with_name('WalletBindingBatch.json').read_bytes())['creation_bytecode']
+        self.binding_calls = 0
         if not self.royalty_code.startswith('0x') or not bytes.fromhex(self.royalty_code[2:]):
             raise ValueError('Missing royalty constructor')
         self.royalty_modes = Counter()
@@ -83,8 +85,38 @@ class _Batches(WrappedSummaryRPC):
     def scalar(self, target, data):
         return self.values[target, data]
 
+    def bindings(self, tx):
+        """Decode against the frozen selector map without importing the reader."""
+        roles = ('access nft vault rewards royalties claim_router rewards_canonical seadrop_mint '
+                 'principal_exit pools strategy liquidity budget portfolio_policy rebalance_confirmation '
+                 'balancing_router lp_balance_math lp_position_executor protocol_policy state_view '
+                 'position_manager vault_canonical handoff').split()
+        targets = [self.roles[role] for role in roles]
+        args = bytes.fromhex(tx['data'][len(self.binding_code):])
+        plan = args[800:1645]
+        if (len(args) != 1664 or args[1645:] != bytes(19) or
+                args[:800] != b''.join(int(a,16).to_bytes(32,'big') for a in targets) +
+                (768).to_bytes(32,'big') + (845).to_bytes(32,'big') or
+                keccak256(plan).hex() != '5ecacde904475a74690d167e0ce1d83237a89dd390922cb101bd8d2a7e0d107a'):
+            raise ValueError('Unexpected binding arguments')
+        cursor = 0
+        words_out = []
+        for i in range(105):
+            target = targets[plan[cursor]]
+            end = cursor + (5 if i < 95 else 37)
+            raw = self.scalar(target, '0x'+plan[cursor+1:end].hex())
+            if len(raw) != 66 or not raw.startswith('0x'):
+                raise ValueError('Unrecognized binding reply')
+            words_out.append(raw[2:])
+            cursor = end
+        self.binding_calls += 1
+        header = keccak256(b'PoPL.WalletBindingBatch.v1') + self.chain.to_bytes(32, 'big') + keccak256(args)
+        return '0x'+header.hex()+f'{105:064x}'+''.join(words_out)
+
     def constructor(self, tx):
         data = tx['data']
+        if data.startswith(self.binding_code):
+            return self.bindings(tx)
         if not data.startswith(self.royalty_code):
             return super().constructor(tx)
         if (set(tx) != {'from', 'gas', 'value', 'data'} or tx['from'] != addr(0)
@@ -207,7 +239,7 @@ def _requests(payload):
         elif (requests[0]['method'] == 'eth_call' and type(requests[0]['params'][0]) is dict
               and 'to' not in requests[0]['params'][0]):
             # _Batches.constructor independently decodes the reviewed creation and arguments.
-            if not 2 <= len(requests) <= 6:
+            if not 1 <= len(requests) <= 6:
                 raise ValueError('Unexpected helper count')
             for row in requests:
                 tx, at = row['params']
@@ -243,7 +275,14 @@ class _ReadOnly(BaseHTTPRequestHandler):
             batch = type(payload) is list
             lab.batches += int(batch)
             requests = _requests(payload)
+            if not batch and requests[0]['method'] == 'eth_chainId':
+                lab.single_chain += 1
             if batch and requests[0]['method'] == 'eth_call' and 'to' not in requests[0]['params'][0]:
+                for row in requests:
+                    program = row['params'][0]['data']
+                    binding = lab.rpc.states[lab.rpc.hash(99)].binding_code
+                    if program.startswith(binding) != (len(requests) == 1):
+                        raise ValueError('Wrong binding group')
                 lab.helper_groups[len(requests)] += 1
             answers = []
             # Deliberately reverse replies. The client must join by RPC ID.
@@ -282,7 +321,7 @@ class _Lab:
         self.rpc = _Pinned(self.history, self.inner, self.c)
         self.calls = Counter()
         self.helper_groups = Counter()
-        self.posts = self.batches = 0
+        self.posts = self.batches = self.single_chain = 0
         self.errors = []
 
     def finalize(self):

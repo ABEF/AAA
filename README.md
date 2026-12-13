@@ -28,10 +28,12 @@ checks fixed artwork and original NFT identity across portfolio reads,
 earnings and unsigned reviews. See the [operator setup](docs/OPERATOR_MANUAL.md#prepare-a-v12-backend).
 The public site and signing restrictions are unchanged.
 
-The [V12 royalty reader](reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
-reduced RPC method counts by 30.6% for one 1,000-NFT wallet and 36.4%
-for four concurrent 250-NFT wallets. Both isolated Ubuntu runs stayed
-within 120 seconds. The [Ubuntu RPC benchmark](reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark) verified all three helper programs on Pinax. Full wallet timing on a real provider and browser qualification remain open.
+The [V12 wallet reader](reports/CURRENT_REVIEW.md#v12-binding-reads)
+reduced individual chain checks by 53.4% per wallet. On isolated Ubuntu
+the 1,000-NFT view finished in 61.8 seconds and four concurrent 250-NFT
+views in 94.2 seconds. The [provider benchmark](reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+covers the first three read programs. The new fourth program, full wallet
+timing on a real provider and browser qualification remain open.
 
 ## Architecture
 

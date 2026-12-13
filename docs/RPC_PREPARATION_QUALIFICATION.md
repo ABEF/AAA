@@ -1,10 +1,13 @@
 # Qualify RPC capabilities before deploying PoPL
 
 For wallet reads use the separate [V12 provider screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider).
-Use `--wallet` for all three V12 helper programs, historical token state,
-code and a log. The older `--proofs` covers only summary and earnings.
-Header and connection samples cannot qualify a provider. Check the
-[Ubuntu results and request budgets](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+Use `--wallet` for the summary, earnings and royalty programs,
+historical token state, code and a log. The older `--proofs` covers only
+summary and earnings. The fourth helper requires separate validation
+against all 105 direct getters on the reviewed V12 contracts. Header and
+connection samples cannot qualify a provider. Check the
+[Ubuntu provider screen](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+and [current traffic](../reports/CURRENT_REVIEW.md#v12-binding-reads)
 before an authorized complete trial. Compare to actual reviewed ledger
 state and include compute billing. Tracing, live fees and keeper readiness
 require their own checks.

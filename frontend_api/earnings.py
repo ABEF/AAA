@@ -18,6 +18,22 @@ def check_artwork_weights(p, mints, weights):
                         'Royalty history differs from fixed mint rarity')
 
 
+def prime_paid(p, model, block, assets, *, pending):
+    """Fetch only balances the original payment checks will actually use."""
+    from frontend_api.wallet_rpc_batch import optimized, prime_stage
+    if not assets or not optimized(p):
+        return
+    if pending:
+        prime_stage(p, block, 'pending', tuple(assets))
+    # Never fetch the opening pool until the ordinary opening gate passes.
+    opened = p._uint('royalties', 'royaltiesOpen()', block=block)
+    require(opened in (0, 1), 'Invalid royalty opening state')
+    if opened:
+        unallocated = tuple(a for a in assets if a not in model.initial_royalty_allocations)
+        if unallocated:
+            prime_stage(p, block, 'opening', unallocated)
+
+
 def _royalty_paid_state(p, model, block, asset):
     """Currency-wide inputs; NFT-specific payouts are reconciled separately."""
     pending = p._uint('royalties', 'pending(address)', asset, block=block)
@@ -130,9 +146,18 @@ class Earnings:
 
     def check_profile(self, p, block):
         extra = self.profiles[p.contracts['access'].address]
+        from frontend_api.wallet_rpc_batch import optimized, prime_stage
+        grouped = optimized(p)
+        if grouped:
+            from frontend_api.canonical_cache import prime
+            prime(p, block, 'eth_getCode', [extra[r].address for r in ('fees', 'membership')])
+            for role in ('fees', 'membership'):
+                p._code(extra[role].address, extra[role].code_hash, block)
+            prime_stage(p, block, 'emitters')
         for role, label in (('fees', 'ZZZFeeController'), ('membership', 'ZZZMembership')):
             contract = extra[role]
-            p._code(contract.address, contract.code_hash, block)
+            if not grouped:
+                p._code(contract.address, contract.code_hash, block)
             from frontend_api.service import _address_word
             require(_address_word(p._call(contract.address, 'access()', block=block)[0]) == p.contracts['access'].address,
                     'Earnings module controller mismatch')
@@ -166,6 +191,8 @@ class Earnings:
                 if ordinal > reviewed or identifier in selected:
                     checkpoint()
                     verify_id(lifecycle, identifier, ordinal, count)
+        from frontend_api.wallet_rpc_batch import prime_stage
+        prime_stage(p, block, 'replay', (model, lp_assets))
         member = self.profiles[p.contracts['access'].address]['membership'].address
         require(int(p._call(member,'totalEligible()',block=block)[0],16) == len(model.members), 'Collective member history differs')
         require(p._uint('royalties','totalWeight()',block=block) == sum(model.weights.values()), 'Royalty weight history differs')
@@ -311,6 +338,7 @@ class Earnings:
             if grouped(p):
                 from frontend_api.wallet_rpc_batch import prime_royalties
                 prime_royalties(p, block, royalties, earnings=model.nft_id)
+                prime_paid(p, model, block, royalties, pending=False)
         claimed={a['asset']:a for a in financial['previously_claimed']['assets']}
         conversions={a['asset']:a for a in financial['royalty_conversions']['assets']}
         lp_conversion=financial['lp_conversions']

@@ -1,5 +1,68 @@
 # Current project review
 
+## V12 binding reads
+
+**13 December 2026 · P05 and P17–19 remain open.** The opt-in reader
+reduced individual chain-ID POSTs from **2,199 to 1,024 per wallet**
+(53.4%). Both isolated Ubuntu runs passed under 120 seconds. Most of the
+benefit here is fewer network round trips. The fixture used local sockets.
+[Checks and hashes](../evidence/v12-binding-reads-20261213/INDEX.json) ·
+[Ubuntu receipts](../evidence/v12-binding-reads-20261213/RUNS.json) ·
+[package](../evidence/v12-binding-reads-20261213/MANIFEST.json) ·
+[operator procedure](../docs/OPERATOR_MANUAL.md#qualify-v12-wallet-reads-on-ubuntu).
+
+| Compared with [H2 and H1](#v12-royalty-ledger-reads) | Upstream POSTs | RPC methods | Chain-ID POSTs including groups | Elapsed | Final age | Time left |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| J2 · one owner of 1,000 NFTs | 8,472 → 6,042 | 38,940 → 31,654 | 4,271 → 3,056 | 61.768 s | 62.163 s | 57.837 s |
+| J1 · four owners of 250 NFTs each | 26,688 → 16,968 | 119,760 → 90,616 | 13,484 → 8,624 | 94.212 s | 94.543 s | 25.457 s |
+
+**Where the savings come from.** Every upstream data row still gets
+a matching chain check before submission to the same endpoint. Independent
+chain guards remain. After runtime, identity and seal verification, a
+[pinned read program](../frontend_api/read_batch/WalletBindingBatch.sol)
+uses 105 bounded STATICCALLs on 23 reviewed roles in one canonical
+`eth_call`. The 105 logical charges and individual link comparisons remain.
+Across 35 requests this saves 3,640 calls per wallet. Sharing three
+identical reads inside the initial protocol request saves three more.
+Matching chain rows fall by the same 3,643. For J2 this means 15,862
+chain-ID methods, including grouped ones. For J1 the total is 45,448.
+Further grouping covers verified custody, geometry, card, currency and
+earnings reads. No chain ID or live balance carries over to another request.
+
+**What matched.** New source-bound checkpoints and 93 runtime pins per
+fixture. All five clients passed 35/35 GETs including 17 earnings pages,
+66 descriptors, 86,400 seconds, eight cards and final canonical checks.
+The harness separately verified 602 raw getters per client. Per-owner
+inventory digests, LP and claimable ETH totals, block 99 and final head
+110 match the prior receipts. Each scenario totals 2,500,000 synthetic
+USD in LP and 96,000 wei claimable. Both main and residual were present.
+Maximum API request times were 3.110 and 4.552 seconds for J2 and J1.
+API memory peaked at 137,494,528 and 370,089,984 bytes under 512 MiB.
+All memory event counters stayed zero. Both private units were removed.
+
+**Evidence boundary.** Seven new Python checks passed, covering
+admission, equivalent reads, ordering, preflight, budgets, code and seal
+failures, later link corruption and conditional financial inputs. The
+updated builder reproduced all three of its artifacts. Disposable Anvil
+matched 105 direct synthetic getters and rejected an altered plan,
+wrong chain or arguments and five final-row faults. The Ubuntu RPC
+fixture models the helper responses. Neither run establishes gas or
+sender independence for the actual deployed contracts. Earlier
+[provider screens](#v12-ubuntu-rpc-benchmark) cover the first three
+programs only. No public traffic, transactions, deployment or adoption.
+
+**Remaining capacity.** At zero initial age, J2 needs 50.35 POSTs and
+263.79 methods per second. J1 needs 141.4 POSTs and 755.14 methods per
+second across four distinct clients (rounded up). With lab work held
+fixed and one serial stream per client, only about 9.57 and 6.00 ms
+extra per POST remain. Extrapolating the previous four Pinax samples
+at 108.65 ms gives roughly **111 s for just the individual chain checks**
+per wallet. This is a sensitivity estimate. It excludes grouped checks,
+data, computation and initial age. Qualify all four programs against
+actual contracts and measure a nearby archive service under the full
+workload. Shared-IP admission, reorgs, lineage, sustained capacity and
+browser adoption remain separate. No downstream or financial limits changed.
+
 ## V12 Ubuntu RPC benchmark
 
 **13 December 2026 · P05 and P17–19 remain open.** Of nine public
@@ -58,7 +121,7 @@ the persistent experiment. Different runs may reach different backends.
 | PublicNode | 70.03 (4) | 34.41 | 34.38 |
 | NodeFlare | 74.33 (4) | 34.26 | 36.53 |
 
-**Capacity estimate.** Reuse the [full Ubuntu traffic counts](#v12-royalty-ledger-reads).
+**Earlier capacity estimate.** These [H2 and H1 counts](#v12-royalty-ledger-reads) predate [J2 and J1](#v12-binding-reads).
 At one serial stream per active client, even a zero-age start with no
 other work gives the following budgets. The last column instead holds
 the earlier lab costs and initial age fixed and spreads the remaining
@@ -79,7 +142,7 @@ A provider must also absorb bursts, compute billing, confirmations and
 real contract execution. Four views on the same downstream IP have a
 [separate admission constraint](../docs/AUDIT_FINDINGS.md#v12-wallet-provider-capacity).
 
-**Next decision.** Reduce serial round trips in the isolated reader and
+**Decision at this revision.** Reduce serial round trips in the isolated reader and
 check a regional archive trial against the full traffic envelope before
 selecting a plan. Reconcile all raw values, chain checks, history and
 final proofs. Keep the 120 s deadline. A faster header alone cannot

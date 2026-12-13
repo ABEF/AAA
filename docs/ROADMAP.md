@@ -24,13 +24,13 @@ now cover P11–12 and P17–19 with a fresh three-NFT history, original-currenc
 claims and unsigned preparations. The [V12 Ubuntu run](../reports/CURRENT_REVIEW.md#v12-ubuntu-wallet-qualification)
 also covers 1,000 IDs, 66 currencies and eight cards per client in a controlled
 single-owner case and four concurrent 250-ID views. The
-[royalty ledger reader](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads)
-reduces the earlier grouped workload to 38,940 and 119,760 RPC methods
-respectively (8,472 and 26,688 upstream POSTs). In the
-[Ubuntu provider comparison](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
-Pinax passed all three helper controls. Reusing the connection still
-projects over 120 seconds for individual chain checks alone. Reduce
-serial round trips without losing proofs and compare regional archive
+[ledger](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads) and
+[binding](../reports/CURRENT_REVIEW.md#v12-binding-reads) improvements
+bring those workloads to 31,654 and 90,616 RPC methods respectively
+(6,042 and 16,968 POSTs). Individual chain requests fell to 1,024 per
+wallet. The [Ubuntu provider comparison](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
+covered three programs on Pinax. Verify the fourth against 105 direct
+getters on the actual reviewed graph and compare regional archive
 plans against the recorded workload. Verify quotas
 per method, aged confirmed blocks, distinct and shared client IPs, rolling
 history, lineage, the matching consumer and sustained load for P05 and P17–19.

@@ -175,6 +175,8 @@ class Projection:
             expected.add('wallet_summary_batch')
         if isinstance(config, dict) and 'wallet_rpc_batch' in config:
             expected.add('wallet_rpc_batch')
+        if isinstance(config, dict) and 'wallet_binding_batch' in config:
+            expected.add('wallet_binding_batch')
         if isinstance(config, dict) and 'wallet_royalty_batch' in config:
             expected.add('wallet_royalty_batch')
         if isinstance(config, dict) and 'wallet_proof_batch' in config:
@@ -226,6 +228,10 @@ class Projection:
         if (type(self.wallet_royalty_batch) is not int or self.wallet_royalty_batch not in (0, 1)
                 or self.wallet_royalty_batch and not self.wallet_proof_batch):
             raise ValueError('Royalty reader requires grouped V12 proofs')
+        self.wallet_binding_batch = config.get('wallet_binding_batch', 0)
+        if (type(self.wallet_binding_batch) is not int or self.wallet_binding_batch not in (0, 1)
+                or self.wallet_binding_batch and not self.wallet_royalty_batch):
+            raise ValueError('Binding reader requires the complete V12 wallet profile')
         # Builders, unsigned preparation, injected transports and unprepared
         # projections keep their ordinary scalar transport. Only the private
         # read worker has a fully checked admission and its own real client.
@@ -515,9 +521,18 @@ class Projection:
 
     @bounded_request
     def protocol(self) -> dict[str, Any]:
+        if self._rpc_groups and self.wallet_binding_batch:
+            from frontend_api.canonical_cache import scope
+            with scope(self):
+                return self._protocol()
+        return self._protocol()
+
+    def _protocol(self):
         """Lifecycle remains readable without touching frozen reward ledgers."""
         header, head, block = self._snapshot()
         lifecycle = self._verify_deployment(block, allow_locked=True)
+        from frontend_api.wallet_rpc_batch import prime_stage
+        prime_stage(self, block, 'protocol')
         mint_paused = _bool(self._call(self.contracts['nft'].address, 'mintPaused()', block=block)[0])
         minting = {'paused':mint_paused,
                    'available_by_controls':not mint_paused and lifecycle['new_economic_work_available_by_lifecycle']}
@@ -560,6 +575,8 @@ class Projection:
             raise ProjectionError('Invalid historical descriptor selection')
         from frontend_api.canonical_cache import grouped, prime
         group = grouped(self)
+        if group and self.wallet_binding_batch:
+            prime(self, block, 'eth_call', [], proof_stage='admission')
         admitted = []
         for role, maximum in (('rewards', 2 if self.accounting_version==7 else 33), ('royalties', 65 if self.royalty_reporting is not None and self.royalty_reporting.schema >= 4 else 17)):
             count = self._uint(role, 'assetCount()', block=block)
@@ -774,6 +791,8 @@ class Projection:
         owner = self._addr('nft', 'ownerOf(uint256)', nft_id, block=block)
         if self.mint_integration_version == 3:
             verify_id(lifecycle, nft_id, ordinal, self._uint('nft', 'mintedCount()', block=block))
+        from frontend_api.wallet_rpc_batch import prime_stage
+        prime_stage(self, block, 'card', nft_id)
         ready, traits, rarity = _traits(self, nft_id, ordinal, block)
         status = self._uint('vault', 'nftStatus(uint256)', nft_id, block=block)
         status_limit = 6 if self.accounting_version in (4,5,6,7) else 5 if self.accounting_version == 3 else len(STATUS)
@@ -795,6 +814,7 @@ class Projection:
                 from frontend_api.portfolio_v6 import read_bucket as read_v6
                 from frontend_api.portfolio_v7 import read_bucket as read_v7
                 read_bucket = read_v7 if self.accounting_version==7 else read_v6 if self.accounting_version==6 else read_v5
+                prime_stage(self, block, 'physical', (bucket, custody))
                 custody['portfolio'] = read_bucket(self,bucket,block)
         contribution = self._uint('vault', 'contributionUSD(uint256)', nft_id, block=block)
         value = self._call(self.contracts['nft'].address, 'currentLPValue(uint256)', nft_id, block=block, words=2)
@@ -820,6 +840,7 @@ class Projection:
             stage=4 if exited else 0 if weight==0 else 3 if available and raw_usd>=metadata_policy['singularity_usd_18'] else 2 if available and raw_usd>=metadata_policy['enhanced_usd_18'] else 1
         settlement = None
         if self.royalty_reporting is not None:
+            prime_stage(self, block, 'reporting', nft_id)
             settlement = self.royalty_reporting.read(nft_id, weight, royalty_assets, health, block, timestamp=header['timestamp'])
             lp_balances = [self.royalty_reporting.balance('rewards', nft_id, a, health, block) for a in lp_assets]
             royalty_balances = settlement.pop('balances')

@@ -146,16 +146,17 @@ beyond its published or agreed limits.
    provider capability or clock drift before a new run with a fresh file.
    Do not rotate around a quota, retry at latest or treat a failed read as zero.
    Stop only the temporary process. No service restart or rollback is needed.
-4. Check [the measured traffic and projections](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
-   before a full run. The current reader needs at least 324.5 methods/s
-   for one maximum wallet or 998 methods/s across four 250-NFT wallets,
-   even at zero initial age. Include bursts, compute billing, aggregate
-   batch limits, archive logs, 24M per helper, royalty initcode up to
+4. Check [current measured traffic](../reports/CURRENT_REVIEW.md#v12-binding-reads)
+   before a full run. Budget at least 264 methods/s and 51 POSTs/s for
+   one maximum wallet, or 756 methods/s and 142 POSTs/s for four distinct
+   250-NFT wallets, rounded up from a zero-age start. Allow for bursts,
+   billing, batch limits, logs, 24M per helper, royalty initcode up to
    4,088 bytes and 6,368-byte results. Subtract initial confirmed age and
-   processing from 120 s. Check the per-request deadline too. Require
-   actual historical V12 contract execution and compare all royalty modes
-   to the direct getters. Stop if the service cannot fit the workload.
-   Never send full wallet traffic to a public endpoint.
+   processing from 120 s. Check each request deadline too. The 16 checks
+   above cover only summary, earnings and royalty programs. The fourth
+   binding program needs its own real contract comparison. Stop if the
+   plan cannot fit the workload. Never send full wallet traffic to a
+   public endpoint.
 5. On a separately authorized matching V12 deployment, follow steps 3–5
    of the [Ubuntu procedure](#qualify-v12-wallet-reads-on-ubuntu) with
    the real reader and fresh pins. Require the exact 86,400-second history,
@@ -165,17 +166,39 @@ beyond its published or agreed limits.
    If a snapshot expires, discard the whole incomplete view and begin again
    with a new confirmed anchor. Never extend the deadline or mix balances.
 
+   For the fourth program, use the reviewed sealed inventory. At one
+   confirmed canonical hash check all 26 runtime pins, identity and seal.
+   Compare all 105 binding words for the 23 targets to direct getters in
+   [plan order](../frontend_api/binding_batch.py). Require unchanged
+   answers under the constructor caller and success at 50,000 gas per
+   getter. Expect 3,364 input bytes and 3,488 result bytes. Reject any
+   discrepancy in chain, argument hash, length, order or decoded links.
+   A missing graph or unsupported historical call leaves this gate open.
+
 ## Qualify V12 wallet reads on Ubuntu
 
 **Read-only operator.** Use an isolated Ubuntu host or temporary unit with
 a private loopback network. No signer, RPC credentials or existing database
-are needed for the synthetic check. See the [package and measurements](../evidence/v12-royalty-reads-20261213/INDEX.json)
+are needed for the synthetic check. See the [package and measurements](../evidence/v12-binding-reads-20261213/INDEX.json)
 and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
 
-**Before enabling royalty reads** verify the fixed program in a clean
-checkout. Use the reviewed Windows solc 0.8.26 and Anvil binaries. These
-commands check local artifacts and run a disposable loopback chain with
-a synthetic ledger. Neither command needs a wallet or an existing node.
+**Before enabling the new binding reader**, check the pinned program
+in a clean checkout with reviewed Windows solc 0.8.26 and Anvil binaries.
+Use only a disposable local process for the synthetic getter comparison.
+
+~~~powershell
+python -B scripts/build-wallet-summary-batch.py --binding --solc C:\review\solc.exe --check frontend_api/read_batch/WalletBindingBatch.json
+python -I -B rehearsal/v12-backend/verify_binding_helper.py --anvil C:\review\anvil.exe
+~~~
+
+Require an exact artifact match, 105 direct matches, refusal of the
+altered plan, wrong chain, changed arguments and all five final-getter
+faults. Confirm the child stopped. This checks encoding and failure
+handling. Keep the provider comparison above as a separate gate.
+Never deploy a read helper or submit its creation code as a transaction.
+
+**Royalty prerequisite.** Reuse matching prior evidence for unchanged
+inputs. If a fresh royalty check is needed, use these isolated commands.
 
 ~~~powershell
 python -B scripts/build-wallet-summary-batch.py --royalty --solc C:\review\solc.exe --check frontend_api/read_batch/WalletRoyaltyBatch.json
@@ -237,12 +260,15 @@ a fifth activation. Never use these overrides against a live provider.
    batch use, empty memory event counters, all four supervisors returned,
    no surviving API process, successful unit exit and removal.
    For this exact fixture each wallet must show 34 inventory calls,
-   25 raw cohort calls and eight effective cohort calls. H2 expects
-   38,940 upstream methods and H1 expects 119,760 across four distinct
-   client IPs. Check the [run receipts](../evidence/v12-royalty-reads-20261213/RUNS.json).
+   25 raw cohort calls, eight effective cohort calls and 35 binding
+   calls. Expect 1,024 individual chain POSTs per wallet plus grouped
+   checks. J2 uses 31,654 methods in 6,042 POSTs. J1 uses 90,616 methods
+   in 16,968 POSTs across four distinct client IPs. Compare the
+   [receipts](../evidence/v12-binding-reads-20261213/RUNS.json). A single
+   shared client key requires separate admission review.
 4. For a separately approved provider trial use the real read configuration,
    **never the lab archive**. Set integer `wallet_read_batch`, `wallet_summary_batch`,
-   `wallet_rpc_batch`, `wallet_proof_batch` and `wallet_royalty_batch` to `1`
+   `wallet_rpc_batch`, `wallet_proof_batch`, `wallet_royalty_batch` and `wallet_binding_batch` to `1`
    before building a new reviewed catalogue and checkpoint2. Start a fresh
    read-only listener with `--reuse-checkpoint-admission`. Verify batch
    IDs, provider size and rate limits, full raw amounts, historical logs,
@@ -255,10 +281,12 @@ a fifth activation. Never use these overrides against a live provider.
    reader with its own matching configuration, catalogue and checkpoint.
    Never edit an old pin or restart the keeper to resolve a read error.
 
-**Switching modes.** All flags are integers 0 or 1. Omit
-`wallet_royalty_batch` for the previous proof groups. Omit it and
-`wallet_proof_batch` together for earlier RPC grouping. The royalty
-option requires the other four flags enabled, original V12 mint3 and
+**Switching modes.** All flags are integers 0 or 1. The binding
+option defaults off and requires the other five. Omit `wallet_binding_batch`
+to use the prior royalty groups. Also omit `wallet_royalty_batch` to
+return to grouped deployment proofs. Omit all three of those last flags
+(including `wallet_proof_batch`) for earlier RPC grouping. The binding
+and royalty options require original V12 mint3 and
 private reviewed checkpoint admission. A missing currency result, wrong
 chain, conflicting reply or expired anchor stops the view. Never fill
 in a zero or retry it against latest. Inspect the provider and all fixed

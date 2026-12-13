@@ -88,7 +88,7 @@ def build_prefix(lab, root):
     require(config['max_block_age_seconds'] == 120 and config['confirmations'] == 12 and
             (config['mint_integration_version'], config['protocol_policy_version'], config['canonical_schema'],
              config['wallet_read_batch'], config['wallet_summary_batch'], config['wallet_rpc_batch'],
-             config['wallet_proof_batch'], config['wallet_royalty_batch']) == (3, 2, 12, 1, 1, 1, 1, 1), 'profile')
+             config['wallet_proof_batch'], config['wallet_royalty_batch'], config['wallet_binding_batch']) == (3, 2, 12, 1, 1, 1, 1, 1, 1), 'profile')
     require(len(lab.owners) == 1000 and len(config['assets']) == 66 and config['rpc_urls'] == [lab.url],
             'expected maximum fixture')
     catalogue = root/'catalogue.json'
@@ -131,9 +131,17 @@ def check_transport(lab, clients, ledger):
     saved = sum(rows.values()) - sum(modes.values())
     methods['eth_call'] -= saved
     methods['eth_chainId'] -= saved
+    # H2/H1 at 2ddb40c6. Each of the 35 views still proves every binding.
+    # The protocol view now has a canonical cache, saving three duplicates.
+    posts = {1:8472, 4:26688}[clients]
+    require(ledger.binding_calls == lab.helper_groups[1] == 35*clients, 'binding coverage differs')
+    for method in ('eth_call', 'eth_chainId'):
+        methods[method] -= (35*(105-1) + 3)*clients
     require(dict(lab.calls) == methods, 'unexpected logical reads or chain checks')
-    require(lab.helper_groups[5] > 0 and 0 < lab.batches < lab.posts < posts,
-            'expected existing account groups and fewer upstream requests')
+    require(lab.helper_groups[5] > 0 and 0 < lab.batches < lab.posts < posts
+            and 0 < lab.single_chain < 2199*clients, 'insufficient reduction in upstream requests')
+    require(2*lab.single_chain == lab.posts-lab.batches+70*clients,
+            'individual preflights and independent chain guards differ')
 
 
 def journey(lab, root, group, clients):
@@ -174,6 +182,7 @@ def journey(lab, root, group, clients):
         ledger = lab.rpc.states[lab.rpc.hash(99)]
         emit('journeys', result=result, calls=dict(lab.calls), transport_errors=list(lab.errors),
              posts=lab.posts, batch_posts=lab.batches, helper_groups=dict(lab.helper_groups),
+             binding_calls=ledger.binding_calls, single_chain_posts=lab.single_chain,
              royalty_modes=dict(ledger.royalty_modes), royalty_rows=dict(ledger.royalty_rows),
              api_cpu_us=cpu(group)-start[0], fixture_cpu_us=cpu(group.parent/'driver')-start[1],
              tip_age_start_s=round(t-lab.history.timestamp(99),3),

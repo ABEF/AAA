@@ -112,6 +112,26 @@ claimable queries keep their existing paths. A single currency uses
 the prior grouped transport. No alternate call is tried on failure.
 API responses and the website configuration are unchanged.
 
+The optional integer `wallet_binding_batch: 1` requires all five flags
+above. On a private admitted V12 worker it first checks all 26 role code
+pins, deployment identity and seal. Then [the binding reader](../frontend_api/binding_batch.py)
+executes a fixed [constructor](../frontend_api/read_batch/WalletBindingBatch.sol)
+at the same canonical hash. It replaces 105 wire calls with one while
+charging 105 logical reads. All 23 targets, the packed plan of 95 getters,
+nine module lookups and one handoff lookup, and all 105 result words must
+match the ordinary verification path. It checks chain and arguments before
+caching any result. Each STATICCALL has 50,000 gas and must return exactly
+one word. Total call gas stays 24M. A partial plan, revert or bad result
+stops verification.
+
+This option also groups independent inputs to protocol controls, asset
+counts, active custody and portfolio checks, NFT cards, earnings replay,
+pending royalties and required opening balances. Runtime pins still
+precede emitter calls. Both physical LP positions and all raw liabilities
+retain their original comparisons. The protocol route can reuse identical
+reads within its own canonical request. There is no chain-ID reuse between
+groups or financial reuse between requests.
+
 Missing, duplicate, foreign or malformed reply envelopes and wrong chains
 fail the grouped read. A per-row error remains unavailable for that exact
 getter. A missing currency contract cannot trigger a decimals query. Strict

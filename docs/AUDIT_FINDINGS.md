@@ -49,7 +49,7 @@ changes the following scopes without closing their external dependencies.
 
 **CWR07, Q02, Q06–07 · P05, P17–19 · open.** The
 [Ubuntu benchmark](../reports/CURRENT_REVIEW.md#v12-ubuntu-rpc-benchmark)
-confirms all three helper programs, historical contract samples and a
+confirms the first three helper programs, historical contract samples and a
 selected event on Pinax. Robinhood passed the current groups but refused
 the archived state group. Seven other public endpoints had header checks
 only. No fallback or production service has qualified. Preserve the
@@ -57,15 +57,16 @@ only. No fallback or production service has qualified. Preserve the
 [grouping results](../reports/CURRENT_REVIEW.md#v12-grouped-deployment-and-account-reads)
 and [ledger savings](../reports/CURRENT_REVIEW.md#v12-royalty-ledger-reads).
 
-**Remaining exposure.** Reusing one TLS connection reduced sampled
-latency. At Pinax's observed mean, individual chain checks alone project
-to 239 s per wallet. The 120 s budget includes the anchor's starting age.
-Review serial dependencies before purchasing capacity. Preserve every
-chain, ownership and canonical proof. Verify a nearby archive plan's
-billing per method or compute unit, 16-row groups, 24M per helper,
-4,088-byte royalty initcode, 6,368-byte result, historical state and log
-continuity. Prove actual workload, sustained capacity, provider failure
-and browser behavior separately.
+**Remaining exposure.** [V12 binding reads](../reports/CURRENT_REVIEW.md#v12-binding-reads)
+cut individual chain checks from 2,199 to 1,024 per wallet. At the previous
+Pinax sample mean that changes the estimate for these checks alone from
+239 to 111 seconds. All grouped checks, data, processing and initial
+confirmed age must also fit 120 seconds. Validate the fourth program's
+105 words against direct reads on a real reviewed V12 graph, including
+per-getter gas and caller independence. Verify regional capacity, compute
+billing, 16-row groups, 24M per helper, maximum request and response sizes,
+historical state and logs. Require real wallet timing, failure handling,
+browser and sustained capacity evidence before approval.
 
 **Two independent constraints.** Upstream, reject any plan based only on
 GETs or batch count. Include every method, chain probe, byte limit, burst

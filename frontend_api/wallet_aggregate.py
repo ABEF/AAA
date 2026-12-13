@@ -10,7 +10,7 @@ from copy import deepcopy
 from types import SimpleNamespace
 
 from frontend_api.canonical_cache import completed_account_group, scope
-from frontend_api.earnings import _PaidRoyalties
+from frontend_api.earnings import _PaidRoyalties, prime_paid
 from frontend_api.earnings_exact_lp import ExactReplay
 from frontend_api.earnings_prices import value_report
 from frontend_api.earnings_replay import require, royalty_profile
@@ -161,6 +161,8 @@ def _earnings(engine, wallet, header, block, life, history, ids, assets, lp, roy
     if streaming:
         # Retain currency-wide captures outside the account groups. Parsed
         # summaries are still tied to this projection, RPC, block and model.
+        if ids:
+            prime_paid(p, model, block, current_royalties, pending=True)
         for asset in current_royalties if ids else ():
             royalty_context.get(p, model, block, asset)
         for offset in range(0, len(ids), PROOF_CHUNK_SIZE):

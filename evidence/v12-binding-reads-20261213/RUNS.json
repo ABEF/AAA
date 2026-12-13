@@ -1,0 +1,1451 @@
+{
+  "j1": {
+    "archive": "d5ed162df899c0e816aa466922bc4789fb88b141c9260e7eacd3e23eff3d2176",
+    "mode": "distinct",
+    "observations": [
+      {
+        "loopback_only": true,
+        "private": true,
+        "processors": 2,
+        "python": "3.12.3",
+        "stage": "host",
+        "ubuntu": "24.04"
+      },
+      {
+        "descriptors": 66,
+        "owner_counts": [
+          250,
+          250,
+          250,
+          250
+        ],
+        "stage": "fixture"
+      },
+      {
+        "catalogue_sha256": "9b18d8066e68629ab4eed7fc8fc7db2633d15238d05b4f346180eca949e64245",
+        "height": 21,
+        "in_process_logical": 17674,
+        "normalized_sources_sha256": "c9554cdb4888dfba4a1778db843a56084a15d1c8041242a616922be1c420b991",
+        "runtime_pins": 93,
+        "seconds": 36.033,
+        "sha256": "2b3c1c91743a5f0a5d9390548f9edd681b369294a895083637ebaf7d11ae6f0d",
+        "size": 15459563,
+        "stage": "prefix"
+      },
+      {
+        "clients": 4,
+        "max_connections": 8,
+        "memory": {
+          "events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "limit_bytes": 536870912,
+          "peak_bytes": 134455296
+        },
+        "stage": "ready",
+        "workers": 4
+      },
+      {
+        "api_cpu_us": 139317868,
+        "batch_posts": 9056,
+        "binding_calls": 140,
+        "calls": {
+          "eth_blockNumber": 280,
+          "eth_call": 30360,
+          "eth_chainId": 45448,
+          "eth_getBlockByNumber": 1576,
+          "eth_getCode": 12952
+        },
+        "fixture_cpu_us": 29813187,
+        "helper_groups": {
+          "1": 140,
+          "4": 72,
+          "5": 1152
+        },
+        "posts": 16968,
+        "result": {
+          "clients": [
+            {
+              "age_seconds": 94.541932,
+              "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "block_number": 99,
+              "cards": 8,
+              "client": 0,
+              "configuration_sha256": "2c0d0d38d268c715f31dc355a35db50380eb66ee0034dfe1f305593e432d7c23",
+              "count": 250,
+              "descriptors": 66,
+              "duration_seconds": 94.21137,
+              "final_head": 110,
+              "history_seconds": 86400,
+              "inventory_sha256": "abcafc3c889fe2da7f0051a88b1e575d7a1b84d6940c23624dbf49a409595ba8",
+              "ok": true,
+              "pages": 17,
+              "raw_getters": 602,
+              "requests": [
+                {
+                  "bytes": 3660,
+                  "seconds": 0.9624,
+                  "stage": "protocol",
+                  "status": 200
+                },
+                {
+                  "bytes": 22921,
+                  "seconds": 2.6131,
+                  "stage": "summary",
+                  "status": 200
+                },
+                {
+                  "bytes": 55816,
+                  "seconds": 3.7582,
+                  "stage": "aggregate_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 55772,
+                  "seconds": 4.2565,
+                  "stage": "aggregate_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 55774,
+                  "seconds": 3.7255,
+                  "stage": "aggregate_8",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 3.8681,
+                  "stage": "aggregate_12",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 3.2491,
+                  "stage": "aggregate_16",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 3.6202,
+                  "stage": "aggregate_20",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 4.037,
+                  "stage": "aggregate_24",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 3.8598,
+                  "stage": "aggregate_28",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 3.8139,
+                  "stage": "aggregate_32",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 3.9129,
+                  "stage": "aggregate_36",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 3.908,
+                  "stage": "aggregate_40",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 3.8967,
+                  "stage": "aggregate_44",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 4.3368,
+                  "stage": "aggregate_48",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 4.1401,
+                  "stage": "aggregate_52",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 4.4692,
+                  "stage": "aggregate_56",
+                  "status": 200
+                },
+                {
+                  "bytes": 55784,
+                  "seconds": 4.5551,
+                  "stage": "aggregate_60",
+                  "status": 200
+                },
+                {
+                  "bytes": 54284,
+                  "seconds": 3.245,
+                  "stage": "aggregate_64",
+                  "status": 200
+                },
+                {
+                  "bytes": 44364,
+                  "seconds": 1.3228,
+                  "stage": "card_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 46830,
+                  "seconds": 1.6625,
+                  "stage": "card_earnings_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 44368,
+                  "seconds": 1.7785,
+                  "stage": "card_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 46765,
+                  "seconds": 1.5899,
+                  "stage": "card_earnings_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 44371,
+                  "seconds": 1.544,
+                  "stage": "card_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 46830,
+                  "seconds": 1.9115,
+                  "stage": "card_earnings_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 44364,
+                  "seconds": 1.4339,
+                  "stage": "card_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.6467,
+                  "stage": "card_earnings_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 44366,
+                  "seconds": 1.7242,
+                  "stage": "card_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 46831,
+                  "seconds": 1.6629,
+                  "stage": "card_earnings_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 44368,
+                  "seconds": 1.6306,
+                  "stage": "card_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.728,
+                  "stage": "card_earnings_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 44369,
+                  "seconds": 1.5986,
+                  "stage": "card_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.4483,
+                  "stage": "card_earnings_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 44367,
+                  "seconds": 0.7832,
+                  "stage": "card_7",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 0.4721,
+                  "stage": "card_earnings_7",
+                  "status": 200
+                }
+              ],
+              "responses_sha256": "a76e1f3919dc7c284f118f607ce81a026995047b8de3df960dc44500999900cb",
+              "stage": "finished",
+              "successes": 35,
+              "summary": {
+                "claimable_eth_wei": "23920",
+                "lp_usd_18": "625000000000000000000000"
+              }
+            },
+            {
+              "age_seconds": 92.287277,
+              "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "block_number": 99,
+              "cards": 8,
+              "client": 1,
+              "configuration_sha256": "2c0d0d38d268c715f31dc355a35db50380eb66ee0034dfe1f305593e432d7c23",
+              "count": 250,
+              "descriptors": 66,
+              "duration_seconds": 91.956743,
+              "final_head": 110,
+              "history_seconds": 86400,
+              "inventory_sha256": "95197ace36825acbd38db80934c0ffc0eac2bfdc901c08cae022c0928da19adc",
+              "ok": true,
+              "pages": 17,
+              "raw_getters": 602,
+              "requests": [
+                {
+                  "bytes": 3660,
+                  "seconds": 1.0263,
+                  "stage": "protocol",
+                  "status": 200
+                },
+                {
+                  "bytes": 22900,
+                  "seconds": 2.6059,
+                  "stage": "summary",
+                  "status": 200
+                },
+                {
+                  "bytes": 55774,
+                  "seconds": 3.8694,
+                  "stage": "aggregate_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 55730,
+                  "seconds": 3.6914,
+                  "stage": "aggregate_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 55732,
+                  "seconds": 3.9754,
+                  "stage": "aggregate_8",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 3.9356,
+                  "stage": "aggregate_12",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 4.0462,
+                  "stage": "aggregate_16",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 3.7151,
+                  "stage": "aggregate_20",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 4.0999,
+                  "stage": "aggregate_24",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 3.7362,
+                  "stage": "aggregate_28",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 3.8316,
+                  "stage": "aggregate_32",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 3.8892,
+                  "stage": "aggregate_36",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 3.808,
+                  "stage": "aggregate_40",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 3.7417,
+                  "stage": "aggregate_44",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 3.1946,
+                  "stage": "aggregate_48",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 2.918,
+                  "stage": "aggregate_52",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 4.1176,
+                  "stage": "aggregate_56",
+                  "status": 200
+                },
+                {
+                  "bytes": 55742,
+                  "seconds": 3.8602,
+                  "stage": "aggregate_60",
+                  "status": 200
+                },
+                {
+                  "bytes": 54242,
+                  "seconds": 3.4234,
+                  "stage": "aggregate_64",
+                  "status": 200
+                },
+                {
+                  "bytes": 44366,
+                  "seconds": 1.5826,
+                  "stage": "card_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 46763,
+                  "seconds": 1.0428,
+                  "stage": "card_earnings_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 44365,
+                  "seconds": 1.6781,
+                  "stage": "card_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 46830,
+                  "seconds": 1.4592,
+                  "stage": "card_earnings_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 44367,
+                  "seconds": 1.5487,
+                  "stage": "card_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 46765,
+                  "seconds": 1.2086,
+                  "stage": "card_earnings_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 44368,
+                  "seconds": 1.4656,
+                  "stage": "card_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.461,
+                  "stage": "card_earnings_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 44369,
+                  "seconds": 1.7545,
+                  "stage": "card_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.4671,
+                  "stage": "card_earnings_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 44366,
+                  "seconds": 1.4963,
+                  "stage": "card_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.4076,
+                  "stage": "card_earnings_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 44367,
+                  "seconds": 1.7693,
+                  "stage": "card_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.7785,
+                  "stage": "card_earnings_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 44370,
+                  "seconds": 1.5969,
+                  "stage": "card_7",
+                  "status": 200
+                },
+                {
+                  "bytes": 46831,
+                  "seconds": 1.6993,
+                  "stage": "card_earnings_7",
+                  "status": 200
+                }
+              ],
+              "responses_sha256": "d2b67c52f0bd83943f8061200e75b9e9f81a70122fb4ae1cf432d00f9f585560",
+              "stage": "finished",
+              "successes": 35,
+              "summary": {
+                "claimable_eth_wei": "24176",
+                "lp_usd_18": "625000000000000000000000"
+              }
+            },
+            {
+              "age_seconds": 93.947139,
+              "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "block_number": 99,
+              "cards": 8,
+              "client": 2,
+              "configuration_sha256": "2c0d0d38d268c715f31dc355a35db50380eb66ee0034dfe1f305593e432d7c23",
+              "count": 250,
+              "descriptors": 66,
+              "duration_seconds": 93.616583,
+              "final_head": 110,
+              "history_seconds": 86400,
+              "inventory_sha256": "29afbab73a5fa75a68e742f125fa5fe3d43d61508592df7f871c413bc6a139ae",
+              "ok": true,
+              "pages": 17,
+              "raw_getters": 602,
+              "requests": [
+                {
+                  "bytes": 3660,
+                  "seconds": 0.866,
+                  "stage": "protocol",
+                  "status": 200
+                },
+                {
+                  "bytes": 22920,
+                  "seconds": 2.5815,
+                  "stage": "summary",
+                  "status": 200
+                },
+                {
+                  "bytes": 55814,
+                  "seconds": 3.61,
+                  "stage": "aggregate_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 55770,
+                  "seconds": 3.6412,
+                  "stage": "aggregate_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 55772,
+                  "seconds": 3.5253,
+                  "stage": "aggregate_8",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 3.9999,
+                  "stage": "aggregate_12",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 4.0897,
+                  "stage": "aggregate_16",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 3.7907,
+                  "stage": "aggregate_20",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 3.5854,
+                  "stage": "aggregate_24",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 4.09,
+                  "stage": "aggregate_28",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 4.0356,
+                  "stage": "aggregate_32",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 3.7787,
+                  "stage": "aggregate_36",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 3.7507,
+                  "stage": "aggregate_40",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 4.1301,
+                  "stage": "aggregate_44",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 4.0248,
+                  "stage": "aggregate_48",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 3.9904,
+                  "stage": "aggregate_52",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 3.5329,
+                  "stage": "aggregate_56",
+                  "status": 200
+                },
+                {
+                  "bytes": 55782,
+                  "seconds": 3.5605,
+                  "stage": "aggregate_60",
+                  "status": 200
+                },
+                {
+                  "bytes": 54282,
+                  "seconds": 3.4296,
+                  "stage": "aggregate_64",
+                  "status": 200
+                },
+                {
+                  "bytes": 44366,
+                  "seconds": 1.8089,
+                  "stage": "card_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 46765,
+                  "seconds": 1.7993,
+                  "stage": "card_earnings_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 44368,
+                  "seconds": 1.734,
+                  "stage": "card_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.3543,
+                  "stage": "card_earnings_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 44367,
+                  "seconds": 1.7864,
+                  "stage": "card_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.8369,
+                  "stage": "card_earnings_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 44362,
+                  "seconds": 1.8333,
+                  "stage": "card_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 46831,
+                  "seconds": 1.6421,
+                  "stage": "card_earnings_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 44368,
+                  "seconds": 1.7604,
+                  "stage": "card_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.7214,
+                  "stage": "card_earnings_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 44368,
+                  "seconds": 1.3469,
+                  "stage": "card_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.7118,
+                  "stage": "card_earnings_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 44369,
+                  "seconds": 1.3831,
+                  "stage": "card_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.5946,
+                  "stage": "card_earnings_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 44367,
+                  "seconds": 1.2568,
+                  "stage": "card_7",
+                  "status": 200
+                },
+                {
+                  "bytes": 46831,
+                  "seconds": 0.9954,
+                  "stage": "card_earnings_7",
+                  "status": 200
+                }
+              ],
+              "responses_sha256": "f0ef74fcfa1ca92ff88b23dcac480c9c1171cb66238b340882ebb633219bb3a6",
+              "stage": "finished",
+              "successes": 35,
+              "summary": {
+                "claimable_eth_wei": "24096",
+                "lp_usd_18": "625000000000000000000000"
+              }
+            },
+            {
+              "age_seconds": 93.736876,
+              "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "block_number": 99,
+              "cards": 8,
+              "client": 3,
+              "configuration_sha256": "2c0d0d38d268c715f31dc355a35db50380eb66ee0034dfe1f305593e432d7c23",
+              "count": 250,
+              "descriptors": 66,
+              "duration_seconds": 93.406331,
+              "final_head": 110,
+              "history_seconds": 86400,
+              "inventory_sha256": "4ea23f21c77b7e4c124082ec07d3d5cd0129bb4f97fc8b8301d7d42f73e50ed8",
+              "ok": true,
+              "pages": 17,
+              "raw_getters": 602,
+              "requests": [
+                {
+                  "bytes": 3660,
+                  "seconds": 0.7838,
+                  "stage": "protocol",
+                  "status": 200
+                },
+                {
+                  "bytes": 22919,
+                  "seconds": 2.4776,
+                  "stage": "summary",
+                  "status": 200
+                },
+                {
+                  "bytes": 55812,
+                  "seconds": 3.8605,
+                  "stage": "aggregate_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 55768,
+                  "seconds": 3.9348,
+                  "stage": "aggregate_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 55770,
+                  "seconds": 3.9833,
+                  "stage": "aggregate_8",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.662,
+                  "stage": "aggregate_12",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.9066,
+                  "stage": "aggregate_16",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.9664,
+                  "stage": "aggregate_20",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.8812,
+                  "stage": "aggregate_24",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.8598,
+                  "stage": "aggregate_28",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.3667,
+                  "stage": "aggregate_32",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.8483,
+                  "stage": "aggregate_36",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.9607,
+                  "stage": "aggregate_40",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.7881,
+                  "stage": "aggregate_44",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.8303,
+                  "stage": "aggregate_48",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.9737,
+                  "stage": "aggregate_52",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.7293,
+                  "stage": "aggregate_56",
+                  "status": 200
+                },
+                {
+                  "bytes": 55780,
+                  "seconds": 3.466,
+                  "stage": "aggregate_60",
+                  "status": 200
+                },
+                {
+                  "bytes": 54280,
+                  "seconds": 3.8099,
+                  "stage": "aggregate_64",
+                  "status": 200
+                },
+                {
+                  "bytes": 44368,
+                  "seconds": 1.8118,
+                  "stage": "card_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 46765,
+                  "seconds": 1.5785,
+                  "stage": "card_earnings_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 44364,
+                  "seconds": 1.6502,
+                  "stage": "card_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 46765,
+                  "seconds": 1.6656,
+                  "stage": "card_earnings_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 44371,
+                  "seconds": 1.7844,
+                  "stage": "card_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 46831,
+                  "seconds": 1.5277,
+                  "stage": "card_earnings_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 44366,
+                  "seconds": 1.273,
+                  "stage": "card_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 46831,
+                  "seconds": 1.4675,
+                  "stage": "card_earnings_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 44365,
+                  "seconds": 1.7423,
+                  "stage": "card_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 46831,
+                  "seconds": 1.6011,
+                  "stage": "card_earnings_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 44366,
+                  "seconds": 1.5821,
+                  "stage": "card_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 46766,
+                  "seconds": 1.6435,
+                  "stage": "card_earnings_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 44371,
+                  "seconds": 1.5674,
+                  "stage": "card_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 46831,
+                  "seconds": 1.5831,
+                  "stage": "card_earnings_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 44363,
+                  "seconds": 1.4478,
+                  "stage": "card_7",
+                  "status": 200
+                },
+                {
+                  "bytes": 46831,
+                  "seconds": 1.3436,
+                  "stage": "card_earnings_7",
+                  "status": 200
+                }
+              ],
+              "responses_sha256": "83aa476473f07f178879336d4e5c347dfb7f636ba5f3b70a847b3c3dddeb8636",
+              "stage": "finished",
+              "successes": 35,
+              "summary": {
+                "claimable_eth_wei": "23808",
+                "lp_usd_18": "625000000000000000000000"
+              }
+            }
+          ],
+          "duration_seconds": 94.2119,
+          "ok": true,
+          "owners": 4
+        },
+        "royalty_modes": {
+          "0": 136,
+          "1": 100,
+          "2": 32
+        },
+        "royalty_rows": {
+          "0": 8840,
+          "1": 19500,
+          "2": 6240
+        },
+        "single_chain_posts": 4096,
+        "stage": "journeys",
+        "tip_age_end_s": 94.543,
+        "tip_age_start_s": 0.331,
+        "transport_errors": []
+      },
+      {
+        "api_memory": {
+          "events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "limit_bytes": 536870912,
+          "peak_bytes": 370089984
+        },
+        "empty": true,
+        "log_end": true,
+        "max_request_ms": 4552,
+        "outcomes": {
+          "ok": 140
+        },
+        "process_exit": 0,
+        "requests": 140,
+        "stage": "supervision"
+      },
+      {
+        "fixture_removed": true,
+        "group": {
+          "events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "limit_bytes": 1073741824,
+          "peak_bytes": 461131776
+        },
+        "passed": true,
+        "stage": "complete"
+      }
+    ],
+    "removed": true,
+    "unit": "poplv12-1b3f6e8e95"
+  },
+  "j2": {
+    "archive": "d5ed162df899c0e816aa466922bc4789fb88b141c9260e7eacd3e23eff3d2176",
+    "mode": "single",
+    "observations": [
+      {
+        "loopback_only": true,
+        "private": true,
+        "processors": 2,
+        "python": "3.12.3",
+        "stage": "host",
+        "ubuntu": "24.04"
+      },
+      {
+        "descriptors": 66,
+        "owner_counts": [
+          1000
+        ],
+        "stage": "fixture"
+      },
+      {
+        "catalogue_sha256": "9b18d8066e68629ab4eed7fc8fc7db2633d15238d05b4f346180eca949e64245",
+        "height": 21,
+        "in_process_logical": 17674,
+        "normalized_sources_sha256": "c9554cdb4888dfba4a1778db843a56084a15d1c8041242a616922be1c420b991",
+        "runtime_pins": 93,
+        "seconds": 35.675,
+        "sha256": "306725a83735ffc09684ef00b7ea3fd197d96b1cfb26de68c95a8804471cf830",
+        "size": 15459563,
+        "stage": "prefix"
+      },
+      {
+        "clients": 1,
+        "max_connections": 8,
+        "memory": {
+          "events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "limit_bytes": 536870912,
+          "peak_bytes": 134459392
+        },
+        "stage": "ready",
+        "workers": 4
+      },
+      {
+        "api_cpu_us": 47461995,
+        "batch_posts": 4064,
+        "binding_calls": 35,
+        "calls": {
+          "eth_blockNumber": 70,
+          "eth_call": 12090,
+          "eth_chainId": 15862,
+          "eth_getBlockByNumber": 394,
+          "eth_getCode": 3238
+        },
+        "fixture_cpu_us": 15651703,
+        "helper_groups": {
+          "1": 35,
+          "4": 18,
+          "5": 1188
+        },
+        "posts": 6042,
+        "result": {
+          "clients": [
+            {
+              "age_seconds": 62.162487,
+              "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "block_number": 99,
+              "cards": 8,
+              "client": 0,
+              "configuration_sha256": "a4c75c5bf601081d34ea19744e94a70bd5d6ba6be9e3b0366d6e3e28aa5ba9f0",
+              "count": 1000,
+              "descriptors": 66,
+              "duration_seconds": 61.767785,
+              "final_head": 110,
+              "history_seconds": 86400,
+              "inventory_sha256": "f9b4488df53893fbab03ec8cdb2637a9f245214b0e70ca73104a2a6d1abb2734",
+              "ok": true,
+              "pages": 17,
+              "raw_getters": 602,
+              "requests": [
+                {
+                  "bytes": 3660,
+                  "seconds": 0.2717,
+                  "stage": "protocol",
+                  "status": 200
+                },
+                {
+                  "bytes": 82948,
+                  "seconds": 2.0593,
+                  "stage": "summary",
+                  "status": 200
+                },
+                {
+                  "bytes": 175873,
+                  "seconds": 2.9972,
+                  "stage": "aggregate_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 175831,
+                  "seconds": 3.0624,
+                  "stage": "aggregate_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 175833,
+                  "seconds": 3.0597,
+                  "stage": "aggregate_8",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0974,
+                  "stage": "aggregate_12",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0656,
+                  "stage": "aggregate_16",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.088,
+                  "stage": "aggregate_20",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0818,
+                  "stage": "aggregate_24",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0879,
+                  "stage": "aggregate_28",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0933,
+                  "stage": "aggregate_32",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0822,
+                  "stage": "aggregate_36",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.1087,
+                  "stage": "aggregate_40",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0824,
+                  "stage": "aggregate_44",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0782,
+                  "stage": "aggregate_48",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0966,
+                  "stage": "aggregate_52",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.1125,
+                  "stage": "aggregate_56",
+                  "status": 200
+                },
+                {
+                  "bytes": 175843,
+                  "seconds": 3.0864,
+                  "stage": "aggregate_60",
+                  "status": 200
+                },
+                {
+                  "bytes": 174339,
+                  "seconds": 2.7358,
+                  "stage": "aggregate_64",
+                  "status": 200
+                },
+                {
+                  "bytes": 44366,
+                  "seconds": 0.4552,
+                  "stage": "card_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 46763,
+                  "seconds": 0.4632,
+                  "stage": "card_earnings_0",
+                  "status": 200
+                },
+                {
+                  "bytes": 44364,
+                  "seconds": 0.4537,
+                  "stage": "card_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 46830,
+                  "seconds": 0.4681,
+                  "stage": "card_earnings_1",
+                  "status": 200
+                },
+                {
+                  "bytes": 44368,
+                  "seconds": 0.4629,
+                  "stage": "card_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 46765,
+                  "seconds": 0.4639,
+                  "stage": "card_earnings_2",
+                  "status": 200
+                },
+                {
+                  "bytes": 44365,
+                  "seconds": 0.4565,
+                  "stage": "card_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 46830,
+                  "seconds": 0.4652,
+                  "stage": "card_earnings_3",
+                  "status": 200
+                },
+                {
+                  "bytes": 44368,
+                  "seconds": 0.4531,
+                  "stage": "card_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 46765,
+                  "seconds": 0.4636,
+                  "stage": "card_earnings_4",
+                  "status": 200
+                },
+                {
+                  "bytes": 44371,
+                  "seconds": 0.4576,
+                  "stage": "card_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 46830,
+                  "seconds": 0.4736,
+                  "stage": "card_earnings_5",
+                  "status": 200
+                },
+                {
+                  "bytes": 44364,
+                  "seconds": 0.4599,
+                  "stage": "card_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 46765,
+                  "seconds": 0.474,
+                  "stage": "card_earnings_6",
+                  "status": 200
+                },
+                {
+                  "bytes": 44367,
+                  "seconds": 0.4631,
+                  "stage": "card_7",
+                  "status": 200
+                },
+                {
+                  "bytes": 46765,
+                  "seconds": 0.4696,
+                  "stage": "card_earnings_7",
+                  "status": 200
+                }
+              ],
+              "responses_sha256": "9c6781b54e406e3443c0fd69c6c18ce6c2eac787d520b2119ac6bf4f9e2820a0",
+              "stage": "finished",
+              "successes": 35,
+              "summary": {
+                "claimable_eth_wei": "96000",
+                "lp_usd_18": "2500000000000000000000000"
+              }
+            }
+          ],
+          "duration_seconds": 61.767962,
+          "ok": true,
+          "owners": 1
+        },
+        "royalty_modes": {
+          "0": 34,
+          "1": 25,
+          "2": 8
+        },
+        "royalty_rows": {
+          "0": 2210,
+          "1": 4875,
+          "2": 1560
+        },
+        "single_chain_posts": 1024,
+        "stage": "journeys",
+        "tip_age_end_s": 62.163,
+        "tip_age_start_s": 0.395,
+        "transport_errors": []
+      },
+      {
+        "api_memory": {
+          "events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "limit_bytes": 536870912,
+          "peak_bytes": 137494528
+        },
+        "empty": true,
+        "log_end": true,
+        "max_request_ms": 3110,
+        "outcomes": {
+          "ok": 35
+        },
+        "process_exit": 0,
+        "requests": 35,
+        "stage": "supervision"
+      },
+      {
+        "fixture_removed": true,
+        "group": {
+          "events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "limit_bytes": 1073741824,
+          "peak_bytes": 229232640
+        },
+        "passed": true,
+        "stage": "complete"
+      }
+    ],
+    "removed": true,
+    "unit": "poplv12-b60b8cabea"
+  }
+}

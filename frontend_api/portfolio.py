@@ -81,13 +81,15 @@ def _accumulate(p,wallet,selected,block,life,state,*,history=None,minted_count=N
             shares=p._uint('vault','sharesOf(uint256)',identifier,block=block)
             if (shares>0)!=(bucket>0) or inactive!=(shares==0):
                 raise ProjectionError('Wallet custody and shares disagree')
-            read_custody(p,status,bucket,shares,block,cache=custody_buckets,totals=custody_shares)
+            custody = read_custody(p,status,bucket,shares,block,cache=custody_buckets,totals=custody_shares)
         if p.accounting_version in (5,6,7) and status == 1:
             if bucket not in verified_buckets:
                 from frontend_api.portfolio_v5 import read_bucket as read_v5
                 from frontend_api.portfolio_v6 import read_bucket as read_v6
                 from frontend_api.portfolio_v7 import read_bucket as read_v7
                 read_bucket = read_v7 if p.accounting_version==7 else read_v6 if p.accounting_version==6 else read_v5
+                from frontend_api.wallet_rpc_batch import prime_stage
+                prime_stage(p, block, 'physical', (bucket, custody))
                 read_bucket(p,bucket,block);verified_buckets.add(bucket)
         # Keep each metric independent: unreadable LP never becomes a zero sum.
         try:
