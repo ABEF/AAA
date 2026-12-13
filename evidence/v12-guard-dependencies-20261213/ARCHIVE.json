@@ -1,0 +1,214 @@
+{
+  "anchor": {
+    "hash": "0x46b60e50e33db66d03f572021bd0acf1f95dc0670c82bf871fd9f12d873e8217",
+    "number": "0x81c6dcc",
+    "stateRoot": "0x52ccb964f94f8c7134c52e74b1ac9a3cb3eec0799a48cf2b76f16b43c470140e",
+    "timestamp": "0x6b1cd3a7"
+  },
+  "canonical_rechecked": true,
+  "capture_sha256": "71ebd11d9f5c6c98b5041a0280599338882af3ccf35df9a5e132180b6c833848",
+  "chain": 4663,
+  "reads": {
+    "core.owner": "0x2bad8182c09f50c8318d769245bea52c32be46cd",
+    "core.protocolFeeController": "0x6d0009504d129cf5002dba61d9ae8575aa79314c",
+    "positions.permit2": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "positions.poolManager": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "state.poolManager": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "zzz.decimals": "18",
+    "zzz.totalSupply": "840000000000000000000000000"
+  },
+  "release_approved": false,
+  "requests": 0,
+  "runtimes": {
+    "core": {
+      "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+      "length": 24009,
+      "opcode_offsets": {
+        "CALL": [
+          9035,
+          12834,
+          13121,
+          16183
+        ],
+        "SSTORE": [
+          572,
+          609,
+          774,
+          1177,
+          2041,
+          2253,
+          3306,
+          3927,
+          4456,
+          5987,
+          5988,
+          6564,
+          6671,
+          6677,
+          6679,
+          6715,
+          6721,
+          6723,
+          6858,
+          7045,
+          7233,
+          7645,
+          7657,
+          7697,
+          7709,
+          8473,
+          8732,
+          9536,
+          9942,
+          10496,
+          10518,
+          11190,
+          11227,
+          16696,
+          20059,
+          20070,
+          21644,
+          21715,
+          21808,
+          21876
+        ],
+        "STATICCALL": [
+          15081
+        ]
+      },
+      "runtime_keccak": "0xbd3881180b547f5fe817545743cfb4343e96b1bc6640dcd70c106b0066e95626",
+      "solc": "0.8.26"
+    },
+    "permit2": {
+      "address": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "length": 9152,
+      "opcode_offsets": {
+        "CALL": [
+          6392
+        ],
+        "SSTORE": [
+          1419,
+          1940,
+          2274,
+          2584,
+          6269,
+          6801,
+          7817
+        ],
+        "STATICCALL": [
+          8478,
+          8902
+        ]
+      },
+      "runtime_keccak": "0x5208783f52488f7d3493e5e38311ab707c1d75457fe472a19b0b4d57d66a7fca",
+      "solc": "0.8.17"
+    },
+    "positions": {
+      "address": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+      "length": 23877,
+      "opcode_offsets": {
+        "CALL": [
+          1231,
+          4924,
+          7804,
+          8634,
+          10618,
+          12906,
+          13153,
+          15394,
+          15522,
+          15802,
+          16209,
+          16473,
+          16550,
+          16651,
+          17213,
+          19796,
+          19885,
+          20381,
+          22417
+        ],
+        "DELEGATECALL": [
+          7137
+        ],
+        "SSTORE": [
+          3034,
+          3068,
+          3135,
+          3196,
+          3876,
+          4669,
+          4703,
+          7578,
+          7612,
+          10885,
+          11009,
+          12726,
+          14139,
+          16982,
+          18046,
+          18119,
+          18250,
+          18312,
+          18334,
+          18439,
+          18591,
+          20478,
+          20523,
+          20568,
+          20969
+        ],
+        "STATICCALL": [
+          8141,
+          11383,
+          11718,
+          12093,
+          12284,
+          19509,
+          19750,
+          20118,
+          21166
+        ]
+      },
+      "runtime_keccak": "0xc873e135dc9aaec88489cfbad146b4cb49d6a32e0d80326377784b7ba17670b2",
+      "solc": "0.8.26"
+    },
+    "state": {
+      "address": "0xf3334192d15450cdd385c8b70e03f9a6bd9e673b",
+      "length": 3531,
+      "opcode_offsets": {
+        "STATICCALL": [
+          333,
+          616,
+          1187,
+          1878,
+          2444,
+          2952,
+          3100,
+          3258
+        ]
+      },
+      "runtime_keccak": "0x7d9c591e0956fd89d98feb4ffcfe8bf1f7a62bd485edd979fa21d104b49878a6",
+      "solc": "0.8.26"
+    },
+    "zzz": {
+      "address": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "length": 3248,
+      "opcode_offsets": {
+        "SSTORE": [
+          1620,
+          2829,
+          2974,
+          2990,
+          3151,
+          3159
+        ]
+      },
+      "runtime_keccak": "0x3d5ba33c3a94f655c16348011ff2c72f6ce8085239454ce4a6c4bf284e84a597",
+      "solc": "0.8.35"
+    }
+  },
+  "scope": "archive",
+  "stage": "completed",
+  "tool_sha256": "03f6bf357851952e3f89444004ea52483cc074d3d7e4afdfd129af3d83601d35"
+}

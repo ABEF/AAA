@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "finding": "CF-DEP-01",
+  "base_revision": "67a6a074d48e5844ab56490d780ed2a9e0182f87",
+  "candidate": "fixed-artwork-20261212 with profiles/v12-principal-debt LP executor and resulting manager",
+  "source_and_receipt_sha256": {
+    "evidence/v12-guard-dependencies-20261213/ARCHIVE.json": "90d6fcdd25196090431f26a1101f8c325cff04ee48f2479d732328338c90e98d",
+    "evidence/v12-guard-dependencies-20261213/CONTROL_REVIEW.json": "3db13d12e3e9894b534b44139e2c019e411ef5f89f24415f929247fd99aa81dc",
+    "evidence/v12-guard-dependencies-20261213/LOCATIONS.json": "34dc11b70885828257d780e7d2d415f202e99b97cb4adec797998c3ed5e68cf8",
+    "evidence/v12-guard-dependencies-20261213/PINAX.json": "a246c760f8edea95081e8b59f743d1c414aefb27c974ff747fa5328f1eb57073",
+    "evidence/v12-guard-dependencies-20261213/SOURCIFY.json": "9837a2bc92e5c46c6df9a939d0274aab302d4c67665f9928d6c9c4be3340492a",
+    "evidence/v12-guard-gas-20261213/ENTRY.json": "7bc519938c0d9f434bb09ca1624f75aa82b0b2633f19f3f35183379f8ea64229",
+    "evidence/v12-guard-gas-20261213/MAINTENANCE.json": "5bfc5f9deabbf514620fbe6dd26b41aedbb7eb43790c734b99d15acfddf97a55",
+    "evidence/v12-guard-maintenance-20261213/INDEX.json": "b99dcd7882766f62a998b7b1974dfbb0dd383246b1c23a7b258b7a7e42eb49cd",
+    "rehearsal/v12-guard-dependencies/callbacks.py": "246ef3f57e182f74d34f4162bdf844c11fe2a4839b73dcbc9e99ddfe90eae29f",
+    "rehearsal/v12-guard-dependencies/review.py": "03f6bf357851952e3f89444004ea52483cc074d3d7e4afdfd129af3d83601d35",
+    "rehearsal/v12-guard-gas/bindings.json": "61ce9f17f5375609296d6a01d0e31712e7494fe49836b444d1ff16d6c094e2d1",
+    "rehearsal/v12-guard-gas/bindings.py": "95f2c75233a7b3074a237616c6f92951ac39a3d9bc20ef6c643e7ccba93ff4a8",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-gas/maintenance.py": "cb30cd4c29fb4392696e447ee4aa9779b4d08ccd9c22924b69d28069349c8caf",
+    "rehearsal/v12-guard-gas/measure.py": "a411d2d8cf7684dd735053c857f7c584193194e2f032c9ac8a75a5230ac4882e",
+    "rehearsal/v12-guard-maintenance/GuardedMaintenance.t.sol": "bf02d5f2d08ece231ce20c1f9346bd76df3af14b83c1d4906b4b1027c9225192",
+    "rehearsal/v12-guard-maintenance/prepare.py": "68ef9bf68ec5aab5cbd1804a3bf2e5cc4bf8d80dcc5ea3bdbfc84323c3569952",
+    "profiles/v12-principal-debt/src/ZZZLPPositionExecutor.sol": "f9e6340ec21d6ac6bcd928aec57d7349d6b029c37b29e2761ed94a53d34b8d98",
+    "rehearsal/v12-fee-accounting/check_candidate.py": "d5561bd8e994e61a1af329131416a56a5dc2583d8ab4471214ef4af16898c782",
+    "rehearsal/v12-fee-accounting/inputs.json": "22a580952603e9c00b433312b6fa7420a18a7ef3157f2c24b976b0a752970b3d",
+    "evidence/v12-preseal-20261213/INDEX.json": "7bb79bce377679b81d50e2ce81e4f381da3e6967547ca5e0d10b7a1dbbefe67e",
+    "evidence/v10-launch-20261212/MARKET_IDENTITY.json": "6220a1286749e5f4a811c47c883df1014f508119a66d9f77b67385b1850ea3e2",
+    "evidence/wallet-concurrency-20261202/verify/build_source10_maximum_manifest_r10.py": "1827fe49b5391d651535ebad69422e1f5c6802292430b53dc198b5220765a41d",
+    "scripts/verify-hookless-pool.py": "41812c87cb1bb7a9e1fba0bc281f83ef9aef4a0cb07fb9fc663510d5d219e326"
+  },
+  "adopted": false,
+  "production_approved": false,
+  "public_transactions": 0,
+  "deployment": false,
+  "sealing": false,
+  "prerequisites": {
+    "anvil_version": "1.4.4 Windows Cancun",
+    "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "historical_setup": "Owned isolated process. Earlier 166-active Q03 bitmap snapshot, 986 successful prerequisite receipts and two empty blocks to 999 active. Replayed only the archived ETH opening for the growth predecessor.",
+    "private_projection_sha256": "f442f92694dc5b4d2e01ca1a9014ea9f106e4baec2fe76244d1630777f2596e3",
+    "projection_accounts_and_blocks_canonical_sha256": "28aa7188b9c956215246e0a951582048ddb2ac8b02d854d23eb82779d3ad3a9c",
+    "execution_source_sha256": {
+      "measure": "b19d24d1c11bd93c45d0d0afb59f438630983839db0515c684979b90d033968d",
+      "maintenance": "95ccaccfeba5710a0ec38270f53569bbdafe643c286b3f5b690eb231cc9d6aaa"
+    },
+    "preflight_followup": "Before publication, added a canonical snapshot digest gate only. Original projection accepted. Balance change, effective genesis change and timestamp change each rejected. No calls remeasured."
+  },
+  "sources": {
+    "dependencies": "../v12-guard-dependencies-20261213/CONTROL_REVIEW.json",
+    "entries": "ENTRY.json",
+    "maintenance": "MAINTENANCE.json",
+    "supplemental": "../v12-guard-maintenance-20261213/INDEX.json"
+  },
+  "method": [
+    "Match fixed ZZZ, Permit2, PoolManager, PositionManager and StateView at their pinned addresses against the canonical read. The fixture uses their actual runtime code with synthetic storage.",
+    "Unchanged normal guarded compiler runtimes, immutable offsets from compiler output selection, seven address bindings each. Transient executor and manager code overrides. No deploy or change to installed state.",
+    "Six bounded eth_estimateGas results, rounded-up full padding, exact eth_call and debug_traceCall. Each single increase compared measured spend against both gross deployment debts.",
+    "Four archived Entry3 intents. All 443 receipt events match in order. Compare call type, caller, input, value, output and error for each of five dependencies and three accounting targets.",
+    "Independent maintenance branches from the same 999-active predecessor. Trace-derived pause for guarded consolidation. Both LP owners, zero subscribers, main increase, unchanged shares and geometry, residual linkage and liquidity, zero allowances and combined backing checked.",
+    "Both fee collections ordered around the swap. Compound takes the opening reserve plus its first collection share only. Later fees add holder liabilities, compound, buyback and dust. Consolidation takes no compound reserve."
+  ],
+  "failed_or_limited_controls": [
+    "Initial scratch snapshot probe refused an empty input. Separate disposable positive and rejecting override controls established support in the three measurement methods.",
+    "The first maintenance checker rejected unchanged code carried in prestate traces. Its initial expectation of zero new fees also missed fees earned during balancing. Authenticate pre-code, reject post-code changes and reconcile both collections with carried dust. Only the corrected checks count.",
+    "See dependency review for explorer refusal, source match and metadata limits. See supplemental test receipt for fixture differences and internal gas scope."
+  ],
+  "open": [
+    "Earlier Q03 admission, mint and accounting state, 64 ERC20 royalty currencies plus ETH, 1,000 minted. Healthy cold cases. No complete new release, individual post-claim proof or worst-case equivalence.",
+    "Single synthetic market, no protocol fee, test liquidity minima, direct senders with shared synthetic keeper and governance. No production wallet, launch-market, fault or provider/fee qualification.",
+    "Aggregate fees and custody, no independent proof of burn of a closed LP NFT. Review full release pins, complete permission history, live position subscribers and fee policy before adoption."
+  ]
+}

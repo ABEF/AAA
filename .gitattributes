@@ -612,3 +612,5 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 # Keep the exact trailing newline of the hash-pinned historical fixture.
 /rehearsal/v12-fee-accounting/FeeSettlementBoundary.t.sol whitespace=-blank-at-eof
 /evidence/v12-preseal-20261213/** text eol=lf
+/rehearsal/v12-guard-*/** text eol=lf
+/evidence/v12-guard-*/** text eol=lf

@@ -1,0 +1,61 @@
+{
+  "scope": "V12 principal-debt candidate, external dependency identities and static control review",
+  "release_approved": false,
+  "chain": 4663,
+  "canonical_block": 137304670,
+  "canonical_hash": "0xd89f763041848e0815ed82d68c65eee851f1c8a1b38e3f6c81d3ba6a5cd38269",
+  "sha256": {
+    "ARCHIVE.json": "90d6fcdd25196090431f26a1101f8c325cff04ee48f2479d732328338c90e98d",
+    "PINAX.json": "a246c760f8edea95081e8b59f743d1c414aefb27c974ff747fa5328f1eb57073",
+    "SOURCIFY.json": "9837a2bc92e5c46c6df9a939d0274aab302d4c67665f9928d6c9c4be3340492a",
+    "LOCATIONS.json": "34dc11b70885828257d780e7d2d415f202e99b97cb4adec797998c3ed5e68cf8",
+    "profiles/v12-principal-debt/src/ZZZLPPositionExecutor.sol": "f9e6340ec21d6ac6bcd928aec57d7349d6b029c37b29e2761ed94a53d34b8d98",
+    "src/ZZZBuyback.sol": "05b6b39d60d25e44e39f3a02bc2cc78949bfd461ba4dc0ae239c4d6826518742",
+    "src/ZZZVault.sol": "1d24910c1ed1d6e8267c51f654ca8c30b8ff6f8a1dbb50583a2da0f5567980a7",
+    "src/ZZZLiquidityManager.sol": "43aa1d36777f3ab0b9c13c0fde91f47ffca2f38ec94a19df980606c04c015330"
+  },
+  "method": {
+    "rpc": "31 read-only Pinax calls. Chain and genesis, one block hash with requireCanonical, five code bodies, seven getters, 15 EIP-1967 slots, final block hash and state root. Same runtime pins and getter values as the earlier archived capture.",
+    "archive": "ARCHIVE.json rechecks the private raw 12 December market identity capture against public pins. Its original scope excludes proxy slots. The --mode pinax path does not require the private capture.",
+    "addresses": "https://developers.uniswap.org/docs/protocols/v4/deployments",
+    "address_scope": "Robinhood 4663 lists all four Uniswap dependencies. ZZZ identity comes from the fixed project pin.",
+    "source": "https://sourcify.dev/server/v2/contract/4663/{address}",
+    "source_scope": "Sourcify on-chain bytes match all five observed runtime pins. Compared the supplied recompilation outputs after immutable fills. No independent solc build. Creation matches reported only for core and StateView.",
+    "refusals": [
+      "Sandbox denied direct explorer access. Public Blockscout ZZZ source request returned HTTP 403.",
+      "SOURCIFY.json preserves the Permit2 size refusal. LOCATIONS.json accounts for the exact 41-byte trailing metadata difference, two compiler-declared immutable words and all 9140 bytes through INVALID. ZZZ also differs in trailing metadata."
+    ],
+    "line_scope": "LOCATIONS.json groups filename hits across whole source trees, including vendored duplicates. Use the exact source units below for control review. Their position, core and state source-set digests were independently rechecked."
+  },
+  "controls": {
+    "zzz": {
+      "source": "contracts/src/v2/PonsV2LauncherToken.sol:32-34,70 and ERC20.sol:120,142-144,176,229,294 and ERC20Burnable.sol:20,35-36",
+      "immutable_getters_from_runtime": {
+        "deployer": "0x5f799f365fa8a2b60ac0429c48b153ca5a6f0cf8",
+        "launchFactory": "0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e",
+        "curve": "0xf4528a02e56f16e1ead2098858154ae9a9b00343"
+      },
+      "review": "The constructor mints to the curve. The three public metadata addresses confer no token management path in the reviewed body. No runtime external call, delegate, creation or self-destruction sites. The six write sites cover approve, finite allowance spending, two balance updates on transfer, and holder debit plus supply reduction on burn. burnFrom checks allowance. ZZZBuyback.sol:72-76 checks both balance and supply."
+    },
+    "core": {
+      "source": "lib/v4-core/src/PoolManager.sol:104-110,145-177 and lib/v4-core/src/ProtocolFees.sol:29-36,48",
+      "review": "The owner can change the protocol fee controller and the controller can alter protocol fees. Unlock calls the locker. Modify combines principal plus accrued fees. The zero-hook pool excludes pool-hook code, not periphery callbacks."
+    },
+    "positions": {
+      "source": "src/PositionManager.sol:289-302,444-448,493-522 and src/base/Notifier.sol:40-44,112-121 and src/base/Multicall_v4.sol:13",
+      "review": "Increase validates gross principal while settlePair pays net debt. Notification after modify requires a subscriber. Subscription requires approval. The reviewed fresh Vault approves the executor for each LP NFT and neither supplies subscription calls. Verify zero subscribers for each actual main and residual after creation. The sole delegate site is self multicall."
+    },
+    "permit2": {
+      "source": "AllowanceTransfer.sol:27,75,113-128 and Allowance.sol:42-45",
+      "review": "The allowance-transfer path checks expiry and amount, spends finite approval and calls the token. Setting expiration to zero uses the current timestamp. Check zero amount after reset. The executor bounds approval to uint128, revokes both allowances and checks gross spending on increase."
+    },
+    "state": {
+      "source": "src/lens/StateView.sol:169",
+      "review": "Pool manager getter matches the reviewed core. The runtime has only static external call sites."
+    }
+  },
+  "open": [
+    "No state-changing call or live fee-offset, transfer, approval, burn, launch-depth, gas-limit, subscriber or pool acceptance test in this scope.",
+    "Zero standard proxy slots and runtime checks do not freeze external controllers, network behavior or future code. Recheck exact deployment and authority history, fee policy, pool key, both LP records and balances on the selected launch configuration."
+  ]
+}

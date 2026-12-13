@@ -104,11 +104,18 @@ rules. The check neither mints compensating shares nor distributes an inferred
 fee. It does not change initial minting, residual creation, allocation rules
 or permissions.
 
-Keep the frozen release blocked for deployment. Validate actual external
-implementations, proxy controls, balance behavior, residual and close paths,
-and callbacks after position modification. Qualify activation, growth,
-compounding and consolidation gas and exact settlement on the new graph.
-Both executor and manager artifacts need new pins and independent admission.
+The [dependency review](../evidence/v12-guard-dependencies-20261213/CONTROL_REVIEW.json)
+found no external call in the pinned ZZZ transfer path. A PositionManager
+subscriber is a separate callback surface. Check both LP IDs. Core includes
+earned fees in the net settlement even when periphery checks gross principal.
+The [six local increases](ROBINHOOD_GAS.md#guarded-v12-increases) matched
+both debts. Fees earned during balancing were collected separately before
+the increase. Under the existing split, newly credited compound amounts
+remain in reserve after the earlier compound withdrawal.
+
+Keep deployment blocked. Both executor and manager artifacts need new pins,
+independent admission and full-graph accounting and gas checks under the
+selected market, fee controller and actual authority wallet.
 Follow [operator recovery](OPERATOR_MANUAL.md#handle-a-rejected-lp-increase).
 
 For a changed source, use the [pinned checks](../evidence/v12-preseal-20261213/INDEX.json)

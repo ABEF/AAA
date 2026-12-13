@@ -1,0 +1,166 @@
+{
+  "all_four_bounded": true,
+  "bound_runtime_keccak": {
+    "liquidity": "0x16ab2aa4d293c7261c99b8ac9fd5b9cae16941eba31ef7f3e3aaabda5a12632b",
+    "lp_position_executor": "0xb9da9eab7b75bde59040f367c71f6747252a0ed280a09b6a15070951a05a761b"
+  },
+  "cap": 32000000,
+  "cases": [
+    {
+      "delta": 21351,
+      "gas_estimate": 23040017,
+      "gross_equals_spent": [
+        "33830159775768565",
+        "28671775822072348671"
+      ],
+      "margin": 4351979,
+      "name": "opening-ZZZ",
+      "ordered_events": 190,
+      "padded": 27648021,
+      "predecessor": [
+        1511,
+        1796866085,
+        "0x76a358ee9b23dd9403eb29f983eb72475a3b29030e31d89f70a1063e3f9ca217"
+      ],
+      "previous_estimate": 23018666,
+      "trace_gas": 21584628,
+      "trace_sha256": "6fa2e27c833478408c997709325f43c1eddf1e8dc27684029e991f01be0aa74d",
+      "unchanged_calls": {
+        "fees": 13,
+        "permit2": 3,
+        "pool_manager": 88,
+        "position_manager": 68,
+        "rewards": 6,
+        "royalties": 66,
+        "state_view": 44,
+        "zzz": 140
+      }
+    },
+    {
+      "delta": 21351,
+      "gas_estimate": 22505052,
+      "gross_equals_spent": [
+        "33911676060901501",
+        "28740358992366121322"
+      ],
+      "margin": 4993937,
+      "name": "opening-ETH",
+      "ordered_events": 173,
+      "padded": 27006063,
+      "predecessor": [
+        1512,
+        1796866086,
+        "0x76a358ee9b23dd9403eb29f983eb72475a3b29030e31d89f70a1063e3f9ca217"
+      ],
+      "previous_estimate": 22483701,
+      "trace_gas": 21235942,
+      "trace_sha256": "902aab14b5b0359833f9fef939b4c42ab3847775f49ea389bf39a756f1f5ff2a",
+      "unchanged_calls": {
+        "fees": 13,
+        "permit2": 3,
+        "pool_manager": 88,
+        "position_manager": 68,
+        "rewards": 6,
+        "royalties": 66,
+        "state_view": 44,
+        "zzz": 80
+      }
+    },
+    {
+      "delta": 21017,
+      "gas_estimate": 9685178,
+      "gross_equals_spent": [
+        "33911763005842126",
+        "28740240500353735528"
+      ],
+      "margin": 20377786,
+      "name": "growth-ETH",
+      "ordered_events": 31,
+      "padded": 11622214,
+      "predecessor": [
+        1513,
+        1796866090,
+        "0x95d0ad3d7ff9df49809dfca453b1401003562d202817adfe381384f5127d8254"
+      ],
+      "previous_estimate": 9664161,
+      "trace_gas": 9231478,
+      "trace_sha256": "91c3b720798945a85c3e8f1fea6cc926a5ef66d8062f5d915cc9d0f1578585e6",
+      "unchanged_calls": {
+        "fees": 13,
+        "permit2": 3,
+        "pool_manager": 88,
+        "position_manager": 68,
+        "rewards": 3,
+        "royalties": 1,
+        "state_view": 44,
+        "zzz": 66
+      }
+    },
+    {
+      "delta": 21018,
+      "gas_estimate": 10261592,
+      "gross_equals_spent": [
+        "33830245436931145",
+        "28671656700639552161"
+      ],
+      "margin": 19686089,
+      "name": "growth-ZZZ",
+      "ordered_events": 49,
+      "padded": 12313911,
+      "predecessor": [
+        1514,
+        1796866090,
+        "0x95d0ad3d7ff9df49809dfca453b1401003562d202817adfe381384f5127d8254"
+      ],
+      "previous_estimate": 10240574,
+      "trace_gas": 9623992,
+      "trace_sha256": "b5132f9c9d6dda861b36a95ac7bee9f78155b75e6213b59748135baae3b32eb3",
+      "unchanged_calls": {
+        "fees": 13,
+        "permit2": 3,
+        "pool_manager": 88,
+        "position_manager": 68,
+        "rewards": 3,
+        "royalties": 1,
+        "state_view": 44,
+        "zzz": 131
+      }
+    }
+  ],
+  "deployment": false,
+  "fixture": {
+    "baseline": "activation-bitmap-20261202",
+    "checked_intermediate_roots": 851,
+    "dependencies": {
+      "permit2": "0x5208783f52488f7d3493e5e38311ab707c1d75457fe472a19b0b4d57d66a7fca",
+      "pool_manager": "0xbd3881180b547f5fe817545743cfb4343e96b1bc6640dcd70c106b0066e95626",
+      "position_manager": "0xc873e135dc9aaec88489cfbad146b4cb49d6a32e0d80326377784b7ba17670b2",
+      "state_view": "0x7d9c591e0956fd89d98feb4ffcfe8bf1f7a62bd485edd979fa21d104b49878a6",
+      "zzz": "0x3d5ba33c3a94f655c16348011ff2c72f6ce8085239454ce4a6c4bf284e84a597"
+    },
+    "deployment": false,
+    "height": 1511,
+    "original_snapshot_sha256": "0307d9b0693bb3429255696ad5827638db32139cfe0dfc3b9be81b9c9d294939",
+    "prerequisite_plan_sha256": "ab41ea5f6f9668d493f1071c24fe6fefcbbd75fd7838c2718b532fbeaf891972",
+    "public_transactions": 0,
+    "receipts": 986,
+    "sealing": false,
+    "snapshot_sha256": "c994e3f277449f624629a58a875612ba579c8b4908f6951e9f2e8887e17eb958",
+    "state_root": "0x76a358ee9b23dd9403eb29f983eb72475a3b29030e31d89f70a1063e3f9ca217",
+    "timestamp": 1796866085
+  },
+  "full_v12_graph": false,
+  "live_dependency_anchor": {
+    "hash": "0xd89f763041848e0815ed82d68c65eee851f1c8a1b38e3f6c81d3ba6a5cd38269",
+    "number": "0x82f1a5e",
+    "stateRoot": "0xf76014a88ec1b34821191dfff89cd877b67c0b116b1c594cdd7080514fa74627",
+    "timestamp": "0x6b1ef7f0"
+  },
+  "measured_transactions_submitted": 0,
+  "padding_bps": 2000,
+  "production_approved": false,
+  "public_transactions": 0,
+  "scope": "guarded V12 LP pair on prior Q03 activation-bitmap-20261202 state and caller",
+  "sealing": false,
+  "state_projection": "all accounts and blocks, canonical genesis last, no mined transaction lookup"
+}

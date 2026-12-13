@@ -1,5 +1,83 @@
 # Robinhood gas and RPC qualification
 
+## Guarded V12 increases
+
+[Recorded calls and limits](../evidence/v12-guard-gas-20261213/INDEX.json)
+cover CF-DEP-01. One fresh local estimate per call, rounded **up** after
+padding, was followed by an exact padded call and trace. Remaining gas is
+the cap less the padded estimate. The deltas compare only the four matching
+archived entry estimates. No limits changed.
+
+| Operation | Estimate | Increase | Padded gas | Remaining |
+| --- | ---: | ---: | ---: | ---: |
+| Activate, ZZZ | 23,040,017 | 21,351 | 27,648,021 | 4,351,979 |
+| Activate, ETH | 22,505,052 | 21,351 | 27,006,063 | 4,993,937 |
+| Grow, ETH | 9,685,178 | 21,017 | 11,622,214 | 20,377,786 |
+| Grow, ZZZ | 10,261,592 | 21,018 | 12,313,911 | 19,686,089 |
+| Compound | 8,772,359 | — | 10,965,449 | 13,034,551 |
+| Consolidate residual | 8,997,363 | — | 11,246,704 | 12,753,296 |
+
+The first four have 20% padding within 32M. Both maintenance calls have 25%
+within 24M. These are Anvil estimates using the five external runtime bodies
+matched at [Robinhood block 137304670](../evidence/v12-guard-dependencies-20261213/PINAX.json).
+Balances, prices, pool depth and zero protocol fee are fixture conditions.
+Only the executor and manager use the separately compiled guarded V12 code,
+bound through seven compiler-defined immutable addresses each for each call.
+The other contracts retain the earlier Q03 bitmap identities and mint logic.
+
+Entry compared exact archived inputs at 999 and 1,000 active NFTs, 64 ERC-20
+royalty currencies plus ETH, main and residual present. Growth uses the
+original ETH activation as its predecessor. Across four calls the comparison
+matched 443 ordered events and the selected dependency and ledger call results.
+This leaves per-NFT post-state equivalence on the full new graph open.
+
+Maintenance branches independently from 999 active. Compound retains both
+positions. Consolidation follows a simulated governance pause and fresh custody
+hash, closes and unlinks the residual and leaves the same main and pause.
+Both reconciled holder liabilities, reserves, dust, idle, approvals and total
+backing. The two roles share a fixture account. Minimum liquidity of one raw
+unit and consolidation checks 14 with forced mode off are fixture inputs only.
+[Two complementary tests](../evidence/v12-guard-maintenance-20261213/INDEX.json)
+measured internal calls with packaged Permit2 and a test token. Their 18,819,198
+padded hybrid opening excludes outer transaction overhead.
+
+### Reproduce the isolated comparison
+
+Use an isolated Windows workspace with Python 3.11+, pinned Anvil 1.4.4,
+solc 0.8.26, the [comparison build](../rehearsal/v12-fee-accounting/check_candidate.py)
+and the private original Q03 reconstruction, plan, intents, receipts and traces.
+Supply the paths below from that offline review. Use a fresh private scratch
+parent with several GB free. Never supply an existing node or operational state.
+On a mismatch stop and retain the evidence. Never repin a failed fixture.
+
+~~~powershell
+$tools = "rehearsal/v12-guard-gas"
+python -I -B "$tools/bindings.py" --comparison $comparison --solc $solc --output "$scratch/bindings.json"
+if ($LASTEXITCODE -ne 0 -or (Get-FileHash "$scratch/bindings.json").Hash -ne (Get-FileHash "$tools/bindings.json").Hash) { throw "Bindings refused" }
+python -I -B "$tools/fixture.py" --anvil $anvil --cache $q03 --scratch "$scratch/base"
+if ($LASTEXITCODE -ne 0) { throw "Reconstruction refused" }
+python -I -B "$tools/measure.py" --anvil $anvil --cache $q03 --comparison $comparison --reconstruction "$scratch/base" --output "$scratch/entry"
+if ($LASTEXITCODE -ne 0) { throw "Entry refused" }
+$state = "$scratch/entry/private-current.json"
+$hash = (Get-FileHash $state -Algorithm SHA256).Hash.ToLowerInvariant()
+python -I -B "$tools/maintenance.py" --anvil $anvil --cache $q03 --comparison $comparison --predecessor $state --sha256 $hash --output "$scratch/maintenance"
+if ($LASTEXITCODE -ne 0) { throw "Maintenance refused" }
+~~~
+
+The reconstruction uses 986 archived prerequisite receipts and two empty
+blocks on a disposable process. The projection omits the mined-transaction
+lookup. Both consumers independently require the reviewed account and block
+digest. Never use the projection for history, recovery or a live service.
+Only fixture setup submits local inputs. Measured calls use transient overrides.
+Keep raw files private and use new output directories after a failure.
+
+Recheck [dependency and position controls](OPERATOR_MANUAL.md#qualify-guarded-v12-lp-increases)
+on the exact intended graph. Obtain new cold estimates with the actual sender
+or wallet wrapper, custody, currencies, price paths and fees. Include faults,
+recovery, changed fee policy and both position modes. The operator still needs
+the target block and transaction limits, posting and execution costs and the
+separate funding ceiling before any release decision.
+
 ## V12 provider screen
 
 At block 136674072, the [network RPC](../evidence/v12-operations-20261213/RPC.json)

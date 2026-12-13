@@ -1,0 +1,125 @@
+{
+  "schema": "popl-offline-guarded-maintenance-1",
+  "date": "2026-12-13",
+  "finding": "CF-DEP-01",
+  "scope": "Guarded principal debt executor offline maintenance only. Real PoolManager, PositionManager, StateView, embedded Permit2 runtime and unchanged protocol LP sources.",
+  "approval": false,
+  "candidate_adopted": false,
+  "live_transactions": false,
+  "inputs": {
+    "prepare_sha256": "68ef9bf68ec5aab5cbd1804a3bf2e5cc4bf8d80dcc5ea3bdbfc84323c3569952",
+    "entry": "rehearsal/v12-guard-maintenance/GuardedMaintenance.t.sol",
+    "manifest": "rehearsal/v12-fee-accounting/inputs.json",
+    "selected_sources_sha256": {
+      "rehearsal/v12-guard-maintenance/GuardedMaintenance.t.sol": "bf02d5f2d08ece231ce20c1f9346bd76df3af14b83c1d4906b4b1027c9225192",
+      "src/ZZZLPPositionExecutor.sol": "f9e6340ec21d6ac6bcd928aec57d7349d6b029c37b29e2761ed94a53d34b8d98",
+      "test/ReferenceExecutionContext.t.sol": "ac0a9a91ae222196cefb3daceca79cb911b37d1db4bbba3b586486d6a83e5174",
+      "test/LiquidityFactualChecks.t.sol": "86bed7379088afb56c7c6e1f85df7c5c8e518bdf93591c99032b8b85abfbda2e",
+      "node_modules/@uniswap/v4-core/src/PoolManager.sol": "3b6ab111dadf613e3cfd617e4b1c6ab75b5445cd15cbe52d7c6207fc02449717",
+      "node_modules/@uniswap/v4-periphery/src/PositionManager.sol": "49214f7463f709c378e5bdd010697eea02c1cabb2339fbe09f2ee5395748c6e3",
+      "node_modules/@uniswap/v4-periphery/src/lens/StateView.sol": "cee9aff0c7d832d93a59f813c62613ac288a66898f49b9ad1de17e6007d7dab5"
+    },
+    "graph_sha256": "8f9ce8280578bc80c1de98d3a1e1fde928edf1fdd49b9e8caa82ed444fb6262c",
+    "digest_schema": "SHA256 of compact JSON with sorted relative path keys to SHA256 hex values of all prepared files including foundry.toml.",
+    "files": 205,
+    "permit2": {
+      "fixture": "node_modules/@uniswap/v4-periphery/lib/permit2/test/utils/DeployPermit2.sol",
+      "runtime_bytes": 9152,
+      "runtime_sha256": "60f506dfaba70e6353b90771b0d9e8f91ee6b1e3c4bd42a66e8085426ade2886",
+      "scope": "Packaged bytecode etched at the fixture allowance address before constructing PositionManager. approve and transferFrom exercised. No signature or live runtime equivalence claim."
+    }
+  },
+  "toolchain": {
+    "forge": "1.4.4",
+    "forge_win_sha256": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "0.8.26",
+    "solc_win_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+    "v4_core": "1.0.2",
+    "v4_periphery": "1.0.3",
+    "arguments": [
+      "test",
+      "--root",
+      ".",
+      "--offline",
+      "--use",
+      "<pinned-solc-0.8.26>",
+      "--match-contract",
+      "^GuardedMaintenanceTest$",
+      "--match-test",
+      "^testGuardedMaintenance",
+      "--cache-path",
+      "cache",
+      "--out",
+      "out",
+      "-vv"
+    ],
+    "environment": {
+      "FOUNDRY_TEST": "rehearsal/v12-guard-maintenance",
+      "FOUNDRY_FFI": "false",
+      "POPL_REFERENCE_EXPORT_PATH": "",
+      "FOUNDRY_OFFLINE": "true"
+    }
+  },
+  "assertions": [
+    "Core fee growth inside each leg against its last growth and actual liquidity. Both assets positive per leg after donation. Zero accrued units left immediately after harvest.",
+    "Whole-unit holder liabilities, compound, buyback and dust splits match the sum of independently floored receipts.",
+    "Core, Vault, Fees and Rewards balances conserved in each scoped call. Manager prefunds intact and executor ERC20 and Permit2 allowances cleared.",
+    "Compound adds main liquidity and retains earned holder liabilities and buyback. Governance consolidates residual into existing main without taking compound funds or changing holder shares.",
+    "Main identity, centre and last rebalance preserved on each increase. Residual closes, mode switches off and pause remains after checks=14 forced=false consolidation."
+  ],
+  "limits": [
+    "One synthetic owner, one open bucket, legacy mint and fixture admission, publisher, token and access seams. No full fixed-artwork lifecycle, live token, live market or production admission qualification.",
+    "Scoped gasleft deltas for internal calls after cooling selected contracts in the same Forge test. Excludes real transaction overhead, RPC estimates, posting and provider fees. No maximum workload or budget adoption.",
+    "Single deterministic market path and donation. Guarded consolidation uses minimumLiquidity=1 solely as a fixture input."
+  ],
+  "verification": {
+    "compiler_inputs": 204,
+    "compile_seconds": 259.76,
+    "compilation": "Success with warnings on existing sources",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "method_gas_including_setup_and_assertions": {
+      "testGuardedMaintenanceRealPermitCompound": 92331962,
+      "testGuardedMaintenanceRealPermitHybridConsolidation": 115525539
+    },
+    "scope": "Internal gasleft delta plus ceil(delta / 4) only. 24M maintenance cap, no increase.",
+    "internal_calls": [
+      {
+        "method": "testGuardedMaintenanceRealPermitCompound",
+        "label": "harvest one",
+        "gas_used": 1186072,
+        "padded_25_percent": 1482590,
+        "margin_24m": 22517410
+      },
+      {
+        "method": "testGuardedMaintenanceRealPermitCompound",
+        "label": "compound",
+        "gas_used": 9258009,
+        "padded_25_percent": 11572512,
+        "margin_24m": 12427488
+      },
+      {
+        "method": "testGuardedMaintenanceRealPermitHybridConsolidation",
+        "label": "open hybrid",
+        "gas_used": 15055358,
+        "padded_25_percent": 18819198,
+        "margin_24m": 5180802
+      },
+      {
+        "method": "testGuardedMaintenanceRealPermitHybridConsolidation",
+        "label": "harvest both",
+        "gas_used": 1289556,
+        "padded_25_percent": 1611945,
+        "margin_24m": 22388055
+      },
+      {
+        "method": "testGuardedMaintenanceRealPermitHybridConsolidation",
+        "label": "guarded consolidate",
+        "gas_used": 10508685,
+        "padded_25_percent": 13135857,
+        "margin_24m": 10864143
+      }
+    ]
+  }
+}

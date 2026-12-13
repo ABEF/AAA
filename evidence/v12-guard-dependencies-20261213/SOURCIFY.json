@@ -1,0 +1,74 @@
+{
+  "canonical_rechecked": false,
+  "chain": 4663,
+  "contracts": {
+    "core": {
+      "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+      "compiled_body_match_after_immutable_fill": true,
+      "compiler": "0.8.26+commit.8a97fa7a",
+      "creation_match": "match",
+      "immutable_operands": 1,
+      "independent_recompile": false,
+      "metadata_equal": true,
+      "runtime_keccak": "0xbd3881180b547f5fe817545743cfb4343e96b1bc6640dcd70c106b0066e95626",
+      "runtime_match": "match",
+      "source_count": 179,
+      "source_set_sha256": "0ede27e069ecfcb441fa2fab373fe6208a015f953c2a50c39e23055b46afd3b3",
+      "source_sha256": "aee34a095506dd312ea1fdff3e60f188c4e99906527f49d07d3bdd25ceb3377a",
+      "unit": "lib/v4-core/src/PoolManager.sol:PoolManager"
+    },
+    "permit2": {
+      "refused": "compiled_shape"
+    },
+    "positions": {
+      "address": "0x58daec3116aae6d93017baaea7749052e8a04fa7",
+      "compiled_body_match_after_immutable_fill": true,
+      "compiler": "0.8.26+commit.8a97fa7a",
+      "creation_match": null,
+      "immutable_operands": 40,
+      "independent_recompile": false,
+      "metadata_equal": true,
+      "runtime_keccak": "0xc873e135dc9aaec88489cfbad146b4cb49d6a32e0d80326377784b7ba17670b2",
+      "runtime_match": "match",
+      "source_count": 231,
+      "source_set_sha256": "2fa92b9684b40459e4b4889798f1bd7dae01c7a2be5cd1afe20e7867d74797df",
+      "source_sha256": "bcd743c15f6b04902c4b246f21a3686beea6986372dea8ad0717577689877f3c",
+      "unit": "src/PositionManager.sol:PositionManager"
+    },
+    "state": {
+      "address": "0xf3334192d15450cdd385c8b70e03f9a6bd9e673b",
+      "compiled_body_match_after_immutable_fill": true,
+      "compiler": "0.8.26+commit.8a97fa7a",
+      "creation_match": "match",
+      "immutable_operands": 12,
+      "independent_recompile": false,
+      "metadata_equal": true,
+      "runtime_keccak": "0x7d9c591e0956fd89d98feb4ffcfe8bf1f7a62bd485edd979fa21d104b49878a6",
+      "runtime_match": "match",
+      "source_count": 52,
+      "source_set_sha256": "2d5a2d94c6c282b96ed77f29b9e459dae57dafa3f39a377c1ea08af9f580d955",
+      "source_sha256": "39378d970b5803b8e2f27b0f38a2632b681d423521c1c4ad7a5d2a0a865d9d94",
+      "unit": "src/lens/StateView.sol:StateView"
+    },
+    "zzz": {
+      "address": "0x7dbf38976f6d3b9c529e7d9484a71898b409ee6a",
+      "compiled_body_match_after_immutable_fill": true,
+      "compiler": "0.8.35+commit.47b9dedd",
+      "creation_match": null,
+      "immutable_operands": 4,
+      "independent_recompile": false,
+      "metadata_equal": false,
+      "runtime_keccak": "0x3d5ba33c3a94f655c16348011ff2c72f6ce8085239454ce4a6c4bf284e84a597",
+      "runtime_match": "match",
+      "source_count": 7,
+      "source_set_sha256": "88cab31a4bdb405367f92e50cf116791da4cc00c6fe455c74ba61c260ec9cec2",
+      "source_sha256": "f3642bd24ecbcd902d7a09e9fa91100b0ac93723f0bfa41b66241c091b094c3e",
+      "unit": "contracts/src/v2/PonsV2LauncherToken.sol:PonsV2LauncherToken"
+    }
+  },
+  "release_approved": false,
+  "requests": 5,
+  "scope": "sourcify",
+  "stage": "incomplete",
+  "tool_sha256": "03f6bf357851952e3f89444004ea52483cc074d3d7e4afdfd129af3d83601d35"
+}

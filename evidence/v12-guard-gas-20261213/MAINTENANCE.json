@@ -1,0 +1,86 @@
+{
+  "annual_or_live_fees": false,
+  "basis": "Q03 local direct callers, shared synthetic keeper/governance. Trace-derived pause and poststates.",
+  "bound_runtime_keccak": {
+    "liquidity": "0x16ab2aa4d293c7261c99b8ac9fd5b9cae16941eba31ef7f3e3aaabda5a12632b",
+    "lp_position_executor": "0xb9da9eab7b75bde59040f367c71f6747252a0ed280a09b6a15070951a05a761b"
+  },
+  "cap": 24000000,
+  "cases": [
+    {
+      "added_liquidity": "111047862602509",
+      "backing_and_allowances_checked": true,
+      "collections_raw": [
+        [
+          0,
+          0
+        ],
+        [
+          12415470,
+          0
+        ]
+      ],
+      "estimate": 8772359,
+      "gross_equals_spent": [
+        "896661897224",
+        "759931685241321"
+      ],
+      "holder_liabilities_and_burn_reconciled": true,
+      "margin": 13034551,
+      "name": "compound",
+      "padded": 10965449,
+      "reserve_released_raw": [
+        1354848553251,
+        135484855325108
+      ],
+      "residual_after": 3,
+      "trace_gas": 8047444
+    },
+    {
+      "added_liquidity": "1810726224399759428202",
+      "backing_and_allowances_checked": true,
+      "collections_raw": [
+        [
+          0,
+          0
+        ],
+        [
+          246639261416575,
+          0
+        ]
+      ],
+      "estimate": 8997363,
+      "gross_equals_spent": [
+        "14636884790111987053",
+        "12369179387752012472519"
+      ],
+      "holder_liabilities_and_burn_reconciled": true,
+      "margin": 12753296,
+      "name": "consolidation",
+      "padded": 11246704,
+      "reserve_released_raw": [
+        0,
+        0
+      ],
+      "residual_after": 0,
+      "trace_gas": 8196563
+    }
+  ],
+  "checks": 14,
+  "dependencies": {
+    "permit2": "0x5208783f52488f7d3493e5e38311ab707c1d75457fe472a19b0b4d57d66a7fca",
+    "pool_manager": "0xbd3881180b547f5fe817545743cfb4343e96b1bc6640dcd70c106b0066e95626",
+    "position_manager": "0xc873e135dc9aaec88489cfbad146b4cb49d6a32e0d80326377784b7ba17670b2",
+    "state_view": "0x7d9c591e0956fd89d98feb4ffcfe8bf1f7a62bd485edd979fa21d104b49878a6",
+    "zzz": "0x3d5ba33c3a94f655c16348011ff2c72f6ce8085239454ce4a6c4bf284e84a597"
+  },
+  "deployment": false,
+  "forced": false,
+  "original_active": 999,
+  "padding_bps": 2500,
+  "predecessor_root": "0x76a358ee9b23dd9403eb29f983eb72475a3b29030e31d89f70a1063e3f9ca217",
+  "production_approved": false,
+  "public_transactions": 0,
+  "sealing": false,
+  "subscriber_free_positions": 2
+}

@@ -539,6 +539,44 @@ only after a clean independent simulation and fresh review. For a historical
 successful mismatch, reconcile the original weights and receipts before any
 separately reviewed remedy. Ordinary harvesting cannot undo misclassification.
 
+### Qualify guarded V12 LP increases
+
+Use read-only calls before approving activation, growth, ordinary compounding
+or consolidation into the existing main. These checks cover the
+[separate candidate](ECONOMICS.md#fees-during-an-lp-increase).
+The [recorded estimates](ROBINHOOD_GAS.md#guarded-v12-increases) use historical
+state. They cannot authorize a transaction.
+
+1. Pin chain ID 4663 and one canonical block hash. Match each address **and**
+   runtime against the [reviewed set](../evidence/v12-guard-dependencies-20261213/PINAX.json).
+   Check PositionManager's `poolManager()` and `permit2()`, StateView's
+   `poolManager()`, core `owner()` and `protocolFeeController()`, and ZZZ
+   `decimals()` and `totalSupply()`. Reconcile supply changes against burns.
+   Investigate any authority, code or proxy change. Empty standard slots alone
+   cannot establish immutability. Recheck the pool key, zero hook, fees, live
+   liquidity, reference prices and independently reviewed executor and manager pins.
+2. Read `Vault.group(bucketId)` and `Manager.secondaryId(mainId)`. For every
+   nonzero LP ID check `PositionManager.ownerOf(id)` equals Vault,
+   `subscriber(id)` equals the zero address and the actual pool, approvals,
+   ticks and liquidity match the records. These are LP position IDs, separate
+   from the holder's PoPL token ID. Check both legs before a close and the
+   surviving positions afterwards.
+3. Simulate the precise call from the authorized account, including any wallet
+   wrapper. Check both gross token debts against the executor's actual spend in
+   raw units. Reconcile both collections, liabilities, buyback, dust, compound
+   and idle balances. The balancing swap itself can earn new fees on the main.
+   A compound takes the earlier reserve. Later compound credits stay for a
+   future cycle. Consolidation leaves compound funds in the fee ledger.
+   Check `ZZZ.allowance(executor, Permit2)` and the **amount** from
+   `Permit2.allowance(executor, ZZZ, PositionManager)` are zero afterwards.
+   Permit2 expiry may equal the block timestamp. Verify holder approval separately.
+4. Require the exact padded estimate to fit 32M for entry (+20%) or 24M for
+   maintenance (+25%), plus the independent fee and funding checks. Recheck the
+   anchor before relying on the result. If the market, caller, fee policy or
+   custody changed, capture fresh inputs and repeat the review. Stop on any
+   discrepancy and follow [rejected increase recovery](#handle-a-rejected-lp-increase).
+   No keeper restart or policy change is required for this offline check.
+
 ### Inspect V12 keeper decisions
 
 After an authorized setup, use a separate read-only configuration. Keep all

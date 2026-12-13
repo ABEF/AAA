@@ -42,6 +42,11 @@ production modules and 44 definitions across modules and scripts. Its
 [fee correction](ECONOMICS.md#fees-during-an-lp-increase) has separate
 [compiler evidence](../evidence/v12-preseal-20261213/INDEX.json). This workload
 inventory still uses the frozen V12 Solidity sources.
+The [guarded LP comparison](ROBINHOOD_GAS.md#guarded-v12-increases) adds
+cold two-position entry and maintenance measurements against pinned external
+code on earlier bitmap state. Preserve these as a separate delta. They cannot
+qualify the complete fixed-artwork build, faulty-currency recovery or the
+eventual operator wallet.
 
 The V12 baseline covers 62 project sources, 49 concrete objects and 40 callable
 contracts with 948 functions, 40 constructors and 13 receive hooks. It records
