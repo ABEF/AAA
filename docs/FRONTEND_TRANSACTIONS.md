@@ -7,24 +7,29 @@ that exact next batch. Show remaining claims and require a new review after
 confirmation; there is no queued transaction or maximum-batch guarantee.
 Gas/work/fee safeguards, profiles, public signing and deployed sites are unchanged.
 
-**Mint-profile boundary:** the backend implements explicit opt-in
-`mint_integration_version:2` for accounting7/V10 reads and owned reward claims.
-On accounting7, omitted/default1 retains the historical direct-mint/V9 profile; source9 website
-configurations are unchanged. [SeaDrop mint2/schema17/V10](OPENSEA_MINT.md) still
-requires reviewed matching deployment/configuration and operating acceptance.
-No existing service, checkpoint, journal, served site or signer is upgraded or
-relabeled by these source changes.
-
+For the selected release use [V12 read settings](FRONTEND_API.md#fixed-artwork-v12)
+and a [new matching history](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore).
+Explicit mint3 requires Policy2 and canonical V12. Mint2 selects V10 and
+default1 retains V9 for accounting7. Keep deployment, consumer and history
+identities separate. No previous checkpoint, service or signing configuration
+is upgraded by these sources.
 
 `frontend_api.transactions` prepares owned reward claims using the
 deployment-pinned [read service](FRONTEND_API.md). Historical/default mint
-integration1 also supports direct mint drafts. Explicit mint integration2 reads
-V10 and prepares claims, but rejects a mint action with "Use OpenSea" before any
+integration1 also supports direct mint drafts. Explicit integrations 2 and 3 read
+V10 and V12 respectively. Each prepares claims and rejects a mint action with "Use OpenSea" before any
 RPC, simulation or direct-Vault draft. It has no key, signature, broadcast,
 allowance or asset movement.
 The public website remains a simulation. A separate local
 [browser-wallet profile](BROWSER_WALLET.md) implements signing and receipt recovery
 against disposable Anvil contracts. No production PoPL deployment is configured.
+
+For V12 pin `projection_sha256` from the exact reviewed read configuration.
+The planner and final draft verify the original ID, one-based ordinal, current
+owner and activation weight against the committed order. A successful draft
+covers only the simulated selection at that hash. Stop on any changed owner,
+asset, allowance, balance or profile. Confirm before replanning. See the
+[unsigned workflow](OPERATOR_MANUAL.md#prepare-a-v12-backend).
 
 ## Reviewed gas policy2 (operator configuration)
 

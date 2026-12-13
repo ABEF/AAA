@@ -1,4 +1,4 @@
-"""Explicit Policy1 and opt-in Policy2 maintenance reads at a caller-pinned block; no RPC, signing or defaults.
+"""Explicit Policy1 and opt-in Policy2 operating reads at a caller-pinned block; no RPC, signing or defaults.
 
 Each scoped fingerprint is independently recomputed. A cosmetic or mint revision
 does not invalidate an unrelated LP observation or contribution quote.
@@ -21,9 +21,10 @@ VRF_WIDTHS=(160,256,256,256,16,32,1,64,1,256)
 def observe(read, *, policy, access, domain, code=None, expected_code_hash=None, expected_version=1):
     """read(target, signature, *args, count=N) must pin one canonical snapshot."""
     target, controller = address(policy), address(access)
-    # The V12 maintenance tuple and scoped fingerprint are unchanged.
-    # Other domains, especially the retired VRF getters, have separate readers.
-    if type(expected_version) is not int or expected_version not in (1,2) or (expected_version==2 and domain!='maintenance'):
+    # Only these scoped tuples and commitments have explicit V12 consumers.
+    # No fallback to a VRF or legacy direct mint when Policy2 is selected.
+    if (type(expected_version) is not int or expected_version not in (1,2) or
+            expected_version==2 and domain not in ('entry','metadata','maintenance')):
         raise ValueError('Unsupported protocol-policy version or scope')
     if domain not in DOMAINS: raise ValueError('Unsupported protocol-policy domain')
     def words(method, count=1):

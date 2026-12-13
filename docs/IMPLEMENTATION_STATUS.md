@@ -65,6 +65,16 @@ The [artwork screen](../evidence/v12-audit-20261213/CHECKS.json) verifies
 file coverage only. OpenSea checkout, full live admission, service rollout
 and production approval remain outstanding.
 
+## V12 backend
+
+[Source and focused verification](../reports/CURRENT_REVIEW.md#v12-backend-integration)
+cover explicit mint3/Policy2/canonical12 reads, assigned artwork, ownership,
+current LP and funded rewards, holder returns, full-window earnings and
+[history restore](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore).
+[Unsigned reviews](OPERATOR_MANUAL.md#prepare-a-v12-backend) cover activation,
+growth, claims and typed governance operations. OpenSea remains the intended
+mint channel. Public signing and operating adoption remain disabled.
+
 ## V12 operating tools
 
 The [call sheet](V12_CALLS.md) covers 1,001 ABI entries. The offline review

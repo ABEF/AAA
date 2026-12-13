@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import re
 from typing import Any
 
+from frontend_api.fixed_artwork import provenance as artwork_provenance
 from frontend_api.history import HistoryError, merge_conversions, conversion_report
 from zzz_ops.abi import address, decode_words, keccak256
 
@@ -51,12 +52,26 @@ class Lineage:
                 fields.add('mint_integration_version')
             if isinstance(item, dict) and 'execution_price_version' in item:
                 fields.add('execution_price_version')
+            # A V12 peer must prove its own complete profile. The fixed-artwork
+            # handoff is never compatible with an earlier mint or compact peer.
+            fixed = current.mint_integration_version == 3
+            if fixed:
+                fields.update(('mint_integration_version', 'mint_artwork_profile', 'canonical_schema',
+                               'protocol_policy_version', 'execution_price_version'))
             if isinstance(item,dict) and 'royalty_reporting' in item or (current.royalty_reporting is not None and current.royalty_reporting.schema >= 4):
                 fields.add('royalty_reporting')
             _keys(item, fields, 'predecessor')
             # Do not inherit a successor's new ledger ABI/profile or converter
             # into an older deployment. Historical event replay needs no new getters.
-            previous_config = {k: v for k, v in config.items() if k not in ('predecessors', 'history', 'royalty_reporting', 'earnings_history', 'accounting_version','custody_version','mint_integration_version','execution_price_version','wallet_read_batch')}
+            local = {'predecessors', 'history', 'royalty_reporting', 'earnings_history',
+                     'accounting_version', 'custody_version', 'mint_integration_version',
+                     'mint_artwork_profile', 'canonical_schema', 'execution_price_version',
+                     'wallet_read_batch', 'wallet_summary_batch', 'runtime_catalogue'}
+            if fixed:
+                local.add('protocol_policy_version')
+            if (item.get('mint_integration_version') == 3) != fixed:
+                raise ValueError('Fixed-artwork handoff requires matching V12 peers')
+            previous_config = {k: v for k, v in config.items() if k not in local}
             previous_config['accounting_version'] = item.get('accounting_version', 1)
             previous_config['execution_price_version'] = item.get('execution_price_version', 0)
             if current.accounting_version in (3,4,5,6,7) and previous_config['accounting_version'] != current.accounting_version:
@@ -207,7 +222,7 @@ class Lineage:
             anchors.append((source.history.start, created))
             receipts.append({'controller': source.contracts['access'].address,
                              'successor_controller': destination.contracts['access'].address,
-                             **({'mint_integration_version': 2} if source.mint_integration_version == 2 else {}),
+                             **({'mint_integration_version': 2} if source.mint_integration_version == 2 else artwork_provenance(source)),
                              **({'execution_price_version': 1} if source.execution_price_version == 1 else {}),
                              'retirement_transaction_hash': entry.transaction,
                              'retirement_block': cutoff['number'], 'retirement_block_hash': cutoff['hash'],

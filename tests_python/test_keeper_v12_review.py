@@ -74,9 +74,9 @@ class FixedArtworkKeeperReview(unittest.TestCase):
         self.cfg['code_hashes']['canonical']='0x'+'99'*32
         with self.assertRaises(RpcError): self.inspect()
 
-    def test_policy2_is_explicit_and_maintenance_only(self):
+    def test_policy2_requires_explicit_supported_scope(self):
         inputs = dict(policy=self.rpc.contracts['protocol_policy'],access=self.rpc.contracts['access'])
-        for version,domain in [(1,'maintenance'),(True,'maintenance'),(2,'sale'),(2,'gas'),(2,'metadata')]:
+        for version,domain in [(1,'maintenance'),(True,'maintenance'),(2,'sale'),(2,'gas'),(2,'vrf')]:
             with self.subTest(version=version,domain=domain), self.assertRaises(ValueError):
                 observe(self.rpc.read,**inputs,expected_version=version,domain=domain)
         self.put('protocol_policy','maintenanceFingerprint()',1)

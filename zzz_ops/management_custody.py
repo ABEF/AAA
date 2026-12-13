@@ -136,7 +136,7 @@ def _resume(reader, selected, governance):
         if not 0 < int(row[0], 16) <= int(row[1], 16) or int(row[2], 16) == 0:
             raise RpcError('Resume independent price bounds are inconsistent')
     maintenance = policy_observation(reader.read, policy=reader.targets['protocol_policy'],
-        access=reader.targets['access'], domain='maintenance')
+        access=reader.targets['access'], domain='maintenance',expected_version=reader.p.protocol_policy_version)
     loss = reader.uint('budget', 'maintenanceLossBps()')
     additional = reader.uint('strategy', 'additionalLossBps()')
     if max(loss, additional) > 1000:

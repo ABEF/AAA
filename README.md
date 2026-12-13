@@ -23,6 +23,11 @@ For V12 use the [complete call sheet](docs/V12_CALLS.md), [operator procedures](
 and [current qualification results](reports/CURRENT_REVIEW.md#v12-operator-and-keeper-review).
 The new management records and keeper diagnostics cannot sign transactions.
 
+The [V12 backend](reports/CURRENT_REVIEW.md#v12-backend-integration) now
+checks fixed artwork and original NFT identity across portfolio reads,
+earnings and unsigned reviews. See the [operator setup](docs/OPERATOR_MANUAL.md#prepare-a-v12-backend).
+The public site and signing restrictions are unchanged.
+
 ## Architecture
 
 | Layer | Responsibility | Main components |

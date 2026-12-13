@@ -22,7 +22,7 @@ from zzz_ops.errors import RpcError, RemoteRPCError, WorkLimit
 from zzz_ops.management_base import ManagementBlocked, ManagementReader
 from zzz_ops.rpc import Rpc
 from zzz_ops.manual_lp_review import (UnsupportedGovernanceEnvelope, digest,
-    integer, validate_policy, write_exclusive)
+    integer, validate_catalog_projection, validate_policy, write_exclusive)
 from zzz_ops.work_budget import Budget, expire_at, request_scope
 
 MAX_CALLS=1536
@@ -145,6 +145,7 @@ def prepare(read_config,policy,request,*,rpc=None,clock=None,catalog=None):
         governance,fee=validate_policy(policy,catalog);source_pins=_source_pins()
         with request_scope(Budget(seconds=MAX_SECONDS,calls=MAX_CALLS,posts=3072)):
             p=Projection(config,rpc=rpc,clock=clock)
+            validate_catalog_projection(p,catalog)
             if (p.accounting_version,p.custody_version,p.fee_intake_version)!=(7,5,1):
                 raise ValueError('Only explicit accounting7/custody5 is supported')
             if p.identity!=policy['projection_sha256'] or p.max_age>120:
@@ -159,7 +160,7 @@ def prepare(read_config,policy,request,*,rpc=None,clock=None,catalog=None):
             commitment=digest({'snapshot':snapshot,'policy_sha256':digest(policy),'configuration_sha256':p.identity,
                 'selection_sha256':digest(request),'preparer_source_sha256':source_pins,'header':header})
             signature,args,_=adapter.call_spec(s,snapshot,'0x'+'1'*64)
-            manifest={'schema':1,'profile':offline.PROFILE,'reference_sha256':catalog.reference_sha256,
+            manifest={'schema':1,'profile':catalog.profile,'reference_sha256':catalog.reference_sha256,
                 'source_snapshot_sha256':catalog.source_snapshot_sha256,
                 'chain':{'id':str(p.chain),'controller':p.contracts['access'].address,'governance':governance,
                     'target':p.contracts['principal_exit'].address,'target_runtime_keccak256':p.contracts['principal_exit'].code_hash},
@@ -233,14 +234,16 @@ def prepare(read_config,policy,request,*,rpc=None,clock=None,catalog=None):
 def main(argv=None):
     class Parser(argparse.ArgumentParser):
         def error(self,message):raise ValueError('Invalid typed management arguments')
-    parser=Parser(description=__doc__)
+    parser=Parser(description=__doc__,allow_abbrev=False)
+    parser.add_argument('--fixed-artwork-source',type=Path,help='Required assembled source capsule for V12')
     for name in ('read-config','policy','selection','output'):parser.add_argument('--'+name,required=True,type=Path)
     publishing=False
     try:
         args=parser.parse_args(argv)
         if os.path.lexists(args.output):raise ManagementBlocked('existing_output_preserved','The output already exists; preserve and inspect it or select a new filename.')
         config=offline.load(args.read_config);policy=offline.load(args.policy);chosen=offline.load(args.selection)
-        result=prepare(config,policy,chosen);raw=offline.render(result);publishing=True
+        options={} if args.fixed_artwork_source is None else {'catalog':offline.FixedArtworkCatalog(args.fixed_artwork_source)}
+        result=prepare(config,policy,chosen,**options);raw=offline.render(result);publishing=True
         write_exclusive(args.output,raw)
         print(json.dumps({'created':True,'kind':'unsigned_operator_management_preparation','ready_for_submission':False,
             'transaction_submitted':False}))

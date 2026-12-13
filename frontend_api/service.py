@@ -12,6 +12,7 @@ import re
 import time
 from typing import Any, Callable
 
+from frontend_api.fixed_artwork import DOMAIN as FIXED_DOMAIN, provenance as artwork_provenance, verify_id, verify_identity
 from frontend_api.history import History, HistoryError
 from frontend_api.lifecycle import read_lifecycle
 from zzz_ops.abi import address, calldata, decode_words, keccak256
@@ -105,6 +106,32 @@ class Asset:
     code_hash: str | None
 
 
+def _traits(p, identifier, ordinal, block):
+    """One validated display and economic rarity for card and collection views."""
+    if getattr(p, 'mint_integration_version', 1) == 3:
+        from frontend_api.fixed_artwork import verify_traits
+        rarity, palette, pattern, _ = verify_traits(p, identifier, ordinal, block)
+    else:
+        ready = _bool(p._call(p.contracts['nft'].address, 'traitsReady(uint256)', identifier, block=block)[0])
+        if not ready:
+            return False, None, None
+        rarity, palette, pattern = (p._uint('nft', field + '(uint256)', identifier, block=block)
+                                    for field in ('rarityOf', 'paletteOf', 'patternOf'))
+        if rarity > 2 or palette > 57 or pattern > 3:
+            raise ProjectionError('Traits exceed the immutable artwork catalogue')
+    return True, dict(rarity=('Commun', 'Rare', 'Legendary')[rarity], palette=palette, pattern=pattern), rarity
+
+
+def _metadata_policy(p, block):
+    from zzz_ops.protocol_policy import observe
+    try:
+        return observe(lambda target, method, *args, count: p._call(target, method, *args, block=block, words=count),
+                       policy=p.contracts['protocol_policy'].address, access=p.contracts['access'].address,
+                       domain='metadata', expected_version=2 if getattr(p, 'mint_integration_version', 1) == 3 else 1)
+    except (ValueError, TypeError, KeyError) as exc:
+        raise ProjectionError('NFT evolution policy cannot be authenticated') from exc
+
+
 class Projection:
     """One canonical deployment, approved assets and immutable code identities.
 
@@ -124,6 +151,8 @@ class Projection:
             expected.add('accounting_version')
         if isinstance(config, dict) and 'mint_integration_version' in config:
             expected.add('mint_integration_version')
+        if isinstance(config, dict) and config.get('mint_integration_version') == 3:
+            expected.update(k for k in ('mint_artwork_profile', 'canonical_schema') if k in config)
         if isinstance(config, dict) and 'execution_price_version' in config:
             expected.add('execution_price_version')
         if isinstance(config, dict) and 'fee_intake_version' in config:
@@ -165,21 +194,29 @@ class Projection:
         self.execution_price_version = execution_price_version(config.get('execution_price_version', 0))
         if self.execution_price_version and self.accounting_version != 7:
             raise ValueError('Execution-price1 requires the explicit accounting7 read profile')
-        # V10 is a separately selected source profile, never inferred from a
-        # matching Position tuple or a successor's mint configuration.
+        # Identical Position tuples do not make mint, policy or canonical
+        # records interchangeable. Reject partial upgrades before any RPC.
         self.mint_integration_version = config.get('mint_integration_version', 1)
         if (type(self.mint_integration_version) is not int or
-                self.mint_integration_version not in (1, 2) or
-                self.mint_integration_version == 2 and self.accounting_version != 7):
+                self.mint_integration_version not in (1, 2, 3) or
+                self.mint_integration_version != 1 and self.accounting_version != 7):
             raise ValueError('Unsupported explicit mint integration profile')
+        self.mint_artwork_profile = config.get('mint_artwork_profile')
+        self.canonical_schema = config.get('canonical_schema')
+        if self.mint_integration_version == 3:
+            if (type(self.mint_artwork_profile) is not int or self.mint_artwork_profile != 3 or
+                    type(self.canonical_schema) is not int or self.canonical_schema != 12 or
+                    self.execution_price_version != 1):
+                raise ValueError('Fixed artwork mint integration requires explicit mint3, canonical V12 and execution-price1')
         historical_custody = 4 if self.accounting_version in (5,6,7) else 3 if self.accounting_version==4 else 0
         self.custody_version = config.get('custody_version',historical_custody)
         allowed_custody = (5,) if self.accounting_version==7 else (4,5) if self.accounting_version==6 else (historical_custody,)
         if type(self.custody_version) is not int or self.custody_version not in allowed_custody:
             raise ValueError('Unsupported explicit custody authorization profile')
         self.protocol_policy_version=config.get('protocol_policy_version',0)
-        if type(self.protocol_policy_version) is not int or self.protocol_policy_version!=(1 if self.accounting_version in (6,7) else 0):
-            raise ValueError('Accounting6 requires explicit protocol-policy1; historical profiles cannot adopt it')
+        policy_version = 2 if self.mint_integration_version == 3 else 1 if self.accounting_version in (6, 7) else 0
+        if type(self.protocol_policy_version) is not int or self.protocol_policy_version != policy_version:
+            raise ValueError('Protocol policy differs from the selected accounting and mint profiles')
         self.fee_intake_version = config.get('fee_intake_version', 0)
         if type(self.fee_intake_version) is not int or self.fee_intake_version not in (0, 1) or \
                 (self.fee_intake_version == 1 and self.accounting_version not in (2,3,4,5,6,7)):
@@ -204,7 +241,7 @@ class Projection:
         self.clock = clock
         self.roles = ROLES + (('principal_exit',) if self.accounting_version in (4,5,6,7) else ())
         if self.accounting_version==7:self.roles+=('rewards_canonical',)
-        if self.mint_integration_version == 2:
+        if self.mint_integration_version in (2, 3):
             self.roles += ('seadrop_mint', 'seadrop')
         if self.accounting_version in (5,6,7):
             from frontend_api.portfolio_v5 import ROLES as old_portfolio_roles
@@ -361,7 +398,10 @@ class Projection:
                 raise ProjectionError('Native accounting profile differs from the deployed Vault version')
             launch = self.royalty_reporting is not None and self.royalty_reporting.schema >= 4
             exact = self.royalty_reporting is not None and self.royalty_reporting.schema == 5
-            domain = (b'ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10' if self.mint_integration_version == 2 else
+            if self.mint_integration_version == 3:
+                verify_identity(self, block)
+            domain = (FIXED_DOMAIN if self.mint_integration_version == 3 else
+                      b'ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10' if self.mint_integration_version == 2 else
                       b'ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_V9' if self.accounting_version==7 else
                       b'ZZZ_CANONICAL_SAME_CHAIN_EXACT_ROYALTIES_V8' if self.accounting_version==6 and exact else
                       b'ZZZ_CANONICAL_SAME_CHAIN_ROYALTY_OPENING_V7' if self.accounting_version in (6,7) and launch else
@@ -406,7 +446,7 @@ class Projection:
                     raise ProjectionError('Accounting7 canonical child binding differs')
             if self._addr('handoff','moduleAt(uint8)',3,block=block)!=self.contracts['rewards_canonical'].address:
                 raise ProjectionError('Accounting7 handoff LP slot must use its fixed canonical child')
-        if self.mint_integration_version == 2:
+        if self.mint_integration_version in (2, 3):
             # Authenticate immutable mint identities only. Sale phases, prices,
             # fee recipients and mint availability cannot block existing LP or
             # original-currency claims after the sale has ended.
@@ -460,7 +500,7 @@ class Projection:
             minting.update(sale_window=window, available_by_sale_window=window['available'],
                            remaining_mint_supply=1000-minted, available_by_supply=minted < 1000,
                            available=minting['available_by_controls'] and window['available'] and minted < 1000)
-        if self.mint_integration_version == 2:
+        if self.mint_integration_version in (2, 3):
             minting.update(channel='opensea', direct_transaction_preparation_supported=False,
                 available=None, stage_eligibility='unverified',
                 scope='Controls, supply and the collection sale window are coarse observations only. '
@@ -474,7 +514,7 @@ class Projection:
                                'confirmations': self.confirmations, 'protocol_finalized': False,
                                'finality': 'confirmation_depth_only', 'eip1898_require_canonical': True,
                                'deployment_block': self.start, 'deployment_block_hash': self.start_hash,
-                               'configuration_sha256': self.identity, 'accounting_version': self.accounting_version}}
+                               'configuration_sha256': self.identity, 'accounting_version': self.accounting_version, **artwork_provenance(self)}}
         if self.accounting_version == 7 and self.earnings_history is not None:
             result['wallet_view_profile'] = 2 if self.wallet_read_batch == 1 else 1
             if self.history is not None:
@@ -670,15 +710,9 @@ class Projection:
         if ordinal > 1000 or self._uint('nft', 'tokenAtOrdinal(uint256)', ordinal, block=block) != nft_id:
             raise ProjectionError('Inconsistent canonical mint identity')
         owner = self._addr('nft', 'ownerOf(uint256)', nft_id, block=block)
-        ready = _bool(self._call(self.contracts['nft'].address, 'traitsReady(uint256)', nft_id, block=block)[0])
-        traits = None
-        if ready:
-            rarity = self._uint('nft', 'rarityOf(uint256)', nft_id, block=block)
-            palette = self._uint('nft', 'paletteOf(uint256)', nft_id, block=block)
-            pattern = self._uint('nft', 'patternOf(uint256)', nft_id, block=block)
-            if rarity > 2 or palette > 57 or pattern > 3:
-                raise ProjectionError('Traits exceed the immutable artwork catalogue')
-            traits = {'rarity': ('Commun', 'Rare', 'Legendary')[rarity], 'palette': palette, 'pattern': pattern}
+        if self.mint_integration_version == 3:
+            verify_id(lifecycle, nft_id, ordinal, self._uint('nft', 'mintedCount()', block=block))
+        ready, traits, rarity = _traits(self, nft_id, ordinal, block)
         status = self._uint('vault', 'nftStatus(uint256)', nft_id, block=block)
         status_limit = 6 if self.accounting_version in (4,5,6,7) else 5 if self.accounting_version == 3 else len(STATUS)
         if status == 0 or status >= status_limit:
@@ -720,12 +754,7 @@ class Projection:
         # value read. Activation eligibility persists independently of its mark.
         stage = 4 if exited else 0 if weight == 0 else 3 if available and raw_usd >= 10000 * 10**18 else 2 if available and raw_usd >= 1000 * 10**18 else 1
         if self.accounting_version in (6,7):
-            from zzz_ops.protocol_policy import observe as observe_policy
-            try:
-                metadata_policy=observe_policy(lambda target,method,*args,count:self._call(target,method,*args,block=block,words=count),
-                    policy=self.contracts['protocol_policy'].address,access=self.contracts['access'].address,domain='metadata')
-            except (ValueError,TypeError,KeyError) as exc:
-                raise ProjectionError('NFT evolution policy cannot be authenticated') from exc
+            metadata_policy = _metadata_policy(self, block)
             stage=4 if exited else 0 if weight==0 else 3 if available and raw_usd>=metadata_policy['singularity_usd_18'] else 2 if available and raw_usd>=metadata_policy['enhanced_usd_18'] else 1
         settlement = None
         if self.royalty_reporting is not None:
@@ -763,7 +792,7 @@ class Projection:
                            'observed_head': head, 'confirmations': self.confirmations,
                            'finality': 'confirmation_depth_only', 'protocol_finalized': False,
                            'eip1898_require_canonical': True, 'deployment_block': self.start,
-                           'deployment_block_hash': self.start_hash, 'configuration_sha256': self.identity, 'accounting_version': self.accounting_version},
+                           'deployment_block_hash': self.start_hash, 'configuration_sha256': self.identity, 'accounting_version': self.accounting_version, **artwork_provenance(self)},
         }
         if self.accounting_version in (4,5,6,7):
             from frontend_api.principal_return import read
@@ -879,7 +908,7 @@ class Projection:
                                'block_timestamp': header['timestamp'], 'observed_head': head,
                                'confirmations': self.confirmations, 'finality': 'confirmation_depth_only',
                                'protocol_finalized': False, 'eip1898_require_canonical': True,
-                               'configuration_sha256': self.identity, 'accounting_version': self.accounting_version},
+                               'configuration_sha256': self.identity, 'accounting_version': self.accounting_version, **artwork_provenance(self)},
                 'history': dict(history.provenance),
                 'scope': 'Only returned token IDs have canonical ownership verification in this page. '
                          'For a multi-page wallet, collect every contiguous page from offset zero using '
@@ -914,6 +943,6 @@ class Projection:
                                'block_timestamp': header['timestamp'], 'observed_head': head,
                                'confirmations': self.confirmations, 'finality': 'confirmation_depth_only',
                                'protocol_finalized': False, 'eip1898_require_canonical': True,
-                               'configuration_sha256': self.identity, 'accounting_version': self.accounting_version},
+                               'configuration_sha256': self.identity, 'accounting_version': self.accounting_version, **artwork_provenance(self)},
                 'history': dict(history.provenance),
                 'scope': 'Complete current wallet NFT inventory at this block; fetch each NFT endpoint for balances/history and compare snapshot provenance.'}

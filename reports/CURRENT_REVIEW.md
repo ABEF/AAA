@@ -1,5 +1,37 @@
 # Current project review
 
+## V12 backend integration
+
+**13 December 2026 · source candidate · production NOT APPROVED.** Based on
+[851dfd02](https://github.com/ABEF/AAA/tree/851dfd02733d534d4b85ae092fe069aeaf093475).
+[Focused evidence](../evidence/v12-backend-20261213/INDEX.json) ·
+[workload inventory](../evidence/v12-backend-20261213/INVENTORY.json) ·
+[operator procedure](../docs/OPERATOR_MANUAL.md#prepare-a-v12-backend).
+
+| Area | What changed and what was checked |
+| --- | --- |
+| P17 identity and portfolio | Require the explicit V12 profile, all pinned roles, canonical domain and fixed order. Verified the full 1,000-row Solidity table offline. Checked confirmed protocol and last-assignment reads without VRF. Independently deriving the original ID closes a gap where swapped IDs could agree with both mapping getters, owner and rarity. Reject ordinals above minted supply, a wrong activated weight, mixed profile pages and orphaned snapshots. |
+| P12 / P17 financial reads | Controlled contract replies and SQLite cover two LP legs, transfer, missing USD, an unreadable currency and partial principal return. A joined three-NFT scenario has 199 and 200 shares plus a dormant NFT. Principal of 19 wei and 201 raw ZZZ units resolves to (9,100) paid and (10,101) outstanding. Exited holders retain reward rights. Wallet and individual earnings agree without counting principal. |
+| P18 earnings and recovery | Built a fresh 20,632-byte checkpoint2 at block 21 and replayed the suffix through 99. Current-owner wallet, per-NFT and collection results reconcile with full SQLite replay. The 86,400-second window includes its upper bound only. A shorter history, changed block after parent admission and mismatched peer fail. Also checked restored history with an external catalogue and synthetic two-epoch checkpoint3 using substituted lifecycle/getter replies. |
+| P11 / P19 preparation | ETH activation, ZZZ growth and exact approval bind the private read digest. A quote inconsistent with actual settlement was previously accepted by trace review. V12 checks exact balances, range, route, signed deltas and plan stability. Owned LP and original-currency claims include direct and planned batches. Website mint drafts remain unavailable. Tested active B/C/D, park, residual close, resume and four collective return operations with the assembled source catalogue and synthetic chain 4663 replies. |
+
+**Verification scope.** 36 new methods and two directly affected profile
+checks passed. An impossible supply initially failed inside the fixture. The
+corrected test injects the malformed response into the reader. A preliminary
+inventory correctly detected drift after final trace edits. The refreshed
+inventory differs from the earlier operator inventory only in Python digest
+and counts. The fixtures use real backend code, synthetic RPC data and local
+SQLite. The 1,000-row table check is not a 1,000-NFT service workload.
+No Solidity, economics, authorization, signer, deployment, sealing, service,
+existing journal or prior checkpoint changed. No unchanged suites ran.
+
+**Remaining.** Qualify a new V12 source package, reviewed runtime catalogue,
+history and actual provider against the existing budgets. Match raw event
+coverage, wallet summaries and eight cards under load, then verify the separate
+consumer. Require real traces, fees and operator wallet approval before use.
+The active keeper and recovery tools still need their own matching release.
+See [remaining findings](../docs/AUDIT_FINDINGS.md#v12-backend-follow-through).
+
 ## V12 operator and keeper review
 
 **13 December 2026 · NOT APPROVED.** Follow-through from
@@ -46,10 +78,8 @@ checkout. Keep the existing TEAM and ALLOWLIST terms and PUBLIC rollover
 rules until [platform evidence](../docs/OPENSEA_MINT.md) resolves P14.
 No platform edit, sale or wallet operation was attempted.
 
-**Next independent work.** Prepare the matching V12 backend and management
-projection against a fresh source-bound fixture. Verify correct and rejected
-profiles, mixed heads, the terminal payout view, complete history and unsigned
-preparation. Keep public signing disabled. Then reconcile authority events
+**Follow-up.** The [V12 backend](#v12-backend-integration) now has targeted
+coverage of these projection and management cases. Reconcile authority events
 through the intended pre-seal anchor before relying on any positive role reads.
 
 ## V12 package review
@@ -68,6 +98,10 @@ depths. The [workload map](../docs/WORKLOAD_COVERAGE.md#fixed-artwork-v12),
 operation surfaces. An inventory entry is not an individual execution or
 line-by-line assurance. No Solidity, permissions, NFT entitlements, transaction
 limits, public signing or live environments changed.
+
+Read the matrix at its stated revision. Later [backend integration](#v12-backend-integration)
+and [operator checks](#v12-operator-and-keeper-review) supersede earlier
+missing-source observations. Original performance and deployment limits remain.
 
 ### Decisions and corrections
 

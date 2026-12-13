@@ -1,13 +1,11 @@
 # Indexer history and reorganization recovery
 
-**Mint-profile boundary:** backend source implements explicit opt-in
-`mint_integration_version:2` on accounting7 for V10 reads and owned reward claims.
-Omitted/default1 on accounting7 retains V9; source9/schema16 website configuration
-remains its exact prior profile. [SeaDrop mint2/schema17/V10](OPENSEA_MINT.md)
-requires separately reviewed deployment/configuration and operating acceptance.
-No service, checkpoint, journal, served site or signer is automatically adopted,
-upgraded or relabeled.
-
+For the selected release use [V12 read settings](FRONTEND_API.md#fixed-artwork-v12)
+and a [new matching history](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore).
+Explicit mint3 requires Policy2 and canonical V12. Mint2 selects V10 and
+default1 retains V9 for accounting7. Keep deployment, consumer and history
+identities separate. No previous checkpoint, service or signing configuration
+is upgraded by these sources.
 
 The SQLite indexer is an operator-maintained event cache, not custody or an
 independent proof of complete blockchain history. Current accounting7 can use the [offline history backup/restore tool](HISTORY_RECOVERY.md): retain all raw rows, include committed WAL data through SQLite snapshots and restore into new files without source schema setup or WAL checkpointing. Ordinary lock bookkeeping is allowed; no global snapshot/finality claim is made. Its cursor, exact deployment

@@ -23,6 +23,10 @@ def _same_page(ownership, earnings):
                 'confirmations', 'finality'):
         require(ownership['provenance'][key] == earnings['provenance'][key],
                 'Compact wallet section cutoff differs')
+    for key in ('mint_integration_version', 'mint_artwork_profile', 'protocol_policy_version',
+                'canonical_schema', 'artwork_order_hash'):
+        require(ownership['provenance'].get(key) == earnings['provenance'].get(key),
+                'Compact wallet section mint identity differs')
     history = ownership['history']
     current = earnings['provenance']['epochs'][-1]['history']
     for key in ('through_block', 'block_hash', 'minted_count', 'from_block',

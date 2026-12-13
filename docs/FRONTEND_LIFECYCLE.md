@@ -6,7 +6,7 @@ was updated. Remaining work belongs to the [read API task](../TODO.md#task-read-
 
 ## Configuration and response version
 
-Configuration and read responses use **schema 2**. The current release explicitly
+Configuration and read responses use **schema 2**. The [V12 profile](FRONTEND_API.md#fixed-artwork-v12) requires mint3, Policy2, execution-price1 and a fixed artwork commitment. The previous V9/V10 configuration explicitly
 selects `accounting_version:7`, explicit custody5/ProtocolPolicy1/fee-intake1,
 original-currency royalty reporting5 and LP-allocation1. On accounting7,
 omitted/default1 `mint_integration_version` retains
@@ -39,7 +39,7 @@ reward balances. Those can be unavailable after backing has moved. It still
 requires valid pinned deployment bindings, lifecycle getters and a fresh canonical
 snapshot. Missing/malformed/unknown values, inconsistent phase/state combinations,
 wrong origins or helper owners fail closed. No old-interface or `latest` fallback
-exists, and all HTTP error bodies remain sanitized. Under explicit mint2,
+exists, and all HTTP error bodies remain sanitized. Under explicit mint2 or mint3,
 `minting.channel` is OpenSea, direct transaction preparation is false and actual
 `available` is null with unverified stage eligibility. Collection sale/control
 observations cannot establish a wallet's SeaDrop phase/proof/payer allowance.

@@ -235,7 +235,11 @@ the expired end. No mint follows commit or funded abort, even if undersold.
 The following consumer instructions apply to historical mint2. The scoped
 V12 pre-sale observer is separate from API, lineage and service qualification.
 
-The read/claim API and lineage verifier support explicit
+The [V12 backend](FRONTEND_API.md#fixed-artwork-v12) verifies assignment at
+mint with no VRF and keeps direct mint preparation disabled. It cannot certify
+OpenSea eligibility or platform publication.
+
+For V10 the read/claim API and lineage verifier support explicit
 `mint_integration_version:2` on accounting7 with pinned `seadrop_mint` and
 `seadrop` roles. They authenticate the NFT/helper/controller/runtime at the same
 canonical block and select V10. Omission remains mint1/V9, including on each

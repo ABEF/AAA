@@ -34,6 +34,10 @@ class ActivationConfig:
     def __init__(self, config, projection):
         fields = {'schema', 'contracts', 'tokens', 'dependencies', 'sources', 'sequencer',
                   'call_pins', 'storage_pins', 'fee_policy'}
+        if getattr(projection, 'mint_integration_version', 1) == 3:
+            fields.add('projection_sha256')
+            if config.get('projection_sha256') != projection.identity:
+                raise ValueError('V12 activation requires the exact reviewed projection')
         self.pricing_version = config.get('pricing_version', 1)
         if type(self.pricing_version) is not int or self.pricing_version not in (1, 2):
             raise ValueError('Unsupported explicit activation pricing profile')
@@ -357,7 +361,8 @@ class ActivationConfig:
             from zzz_ops.protocol_policy import observe as observe_policy
             try:
                 observe_policy(lambda target,method,*args,count:p._call(target,method,*args,block=block,words=count),
-                    policy=pins['protocol_policy'],access=pins['access'],domain='entry')
+                    policy=pins['protocol_policy'],access=pins['access'],domain='entry',
+                    expected_version=getattr(p, 'protocol_policy_version', 1))
             except (ValueError,TypeError,KeyError) as exc:
                 raise ProjectionError('Reviewed contribution-policy binding differs') from exc
         prices = {}; bounds = {}

@@ -50,7 +50,7 @@ def verify_profile(p, block, *, accounting_version=6):
             ('strategy','REBALANCE_CONFIRMATION_VERSION()',3), ('rebalance_confirmation','REBALANCE_CONFIRMATION_VERSION()',3),
             ('budget','IDLE_COMPOUNDING_VERSION()',4), ('budget','REBALANCE_CONFIRMATION_VERSION()',3),
             ('budget','EMERGENCY_REBALANCE_VERSION()',2), ('principal_exit','EMERGENCY_REBALANCE_VERSION()',2),
-            ('liquidity','PORTFOLIO_VERSION()',2), ('strategy','PORTFOLIO_VERSION()',2), ('portfolio_policy','PORTFOLIO_VERSION()',2), ('protocol_policy','PROTOCOL_POLICY_VERSION()',1),
+            ('liquidity','PORTFOLIO_VERSION()',2), ('strategy','PORTFOLIO_VERSION()',2), ('portfolio_policy','PORTFOLIO_VERSION()',2), ('protocol_policy','PROTOCOL_POLICY_VERSION()',2 if getattr(p,'mint_integration_version',1)==3 else 1),
             ('liquidity','LP_ROUTING_VERSION()',routing), ('balancing_router','LP_ROUTING_VERSION()',routing),
             ('lp_balance_math','LP_BALANCE_MATH_VERSION()',1), ('lp_position_executor','LP_POSITION_EXECUTOR_VERSION()',1),
             ('liquidity','EMERGENCY_REBALANCE_VERSION()',2)):

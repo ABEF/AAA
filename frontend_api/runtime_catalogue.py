@@ -52,6 +52,24 @@ def configuration_identity(config):
     copied = {k: v for k, v in config.items() if k not in ('rpc_urls', 'runtime_catalogue')}
     if type(copied.get('earnings_history')) is dict:
         copied['earnings_history'] = {k: v for k, v in copied['earnings_history'].items() if k != 'checkpoint'}
+    if (copied.get('mint_integration_version') == 3 and copied.get('canonical_schema') == 12
+            and copied.get('mint_artwork_profile') == 3 and copied.get('protocol_policy_version') == 2):
+        # The catalogue attests runtime identities, not the physical location
+        # of SQLite. Keep each epoch's chain, contracts, start, parent, limits
+        # and order. The API configuration and recovery manifest separately
+        # bind actual paths and backed-up bytes, respectively.
+        def epoch(row, index):
+            if type(row) is not dict or type(row.get('history')) is not dict:
+                return row
+            history = row['history']
+            _require(type(history.get('database')) is str and history['database'],
+                     'Runtime catalogue requires an explicit history path')
+            return {**row, 'history': {**history, 'database': f'databases/{index:03d}.sqlite'}}
+        peers = copied.get('predecessors', [])
+        _require(type(peers) is list and len(peers) <= 8, 'Invalid runtime catalogue lineage')
+        if 'predecessors' in copied:
+            copied['predecessors'] = [epoch(row, index) for index, row in enumerate(peers)]
+        copied = epoch(copied, len(peers))
     return hashlib.sha256(json.dumps(copied, sort_keys=True, separators=(',', ':'),
                                     allow_nan=False).encode()).hexdigest()
 

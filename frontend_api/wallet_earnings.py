@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 from frontend_api.earnings_replay import Replay, require, royalty_profile
 from frontend_api.earnings_prices import value_report
+from frontend_api.fixed_artwork import provenance as artwork_provenance
 from frontend_api.history import HistoryError, conversion_report, merge_conversions
 from frontend_api.portfolio import CHUNK_SIZE
 from zzz_ops.abi import address
@@ -90,7 +91,7 @@ def read(engine, wallet_address, block_number, offset, *, asset_offset=None):
             model.begin(emitters, a, b, begin_lower, fee_intake_version=peer.fee_intake_version,royalty_settlement_version=royalty_profile(peer))
             replayed = engine.history_snapshot(peer, cutoff, at, a, b, consumer=model, extra_emitters=tuple(emitters.values()))
             model.finish()
-            engine.reconcile(peer, model, at, a, b, replayed.provenance['minted_count'])
+            engine.reconcile(peer, model, at, a, b, replayed.provenance['minted_count'], life)
         for i in selected:
             ordinal = peer._uint('nft', 'mintOrdinalOf(uint256)', i, block=at)
             if i in replayed.owners:
@@ -147,7 +148,7 @@ def read(engine, wallet_address, block_number, offset, *, asset_offset=None):
         ownership_scope='Lifetime earnings of NFTs owned at this snapshot, including earlier owners; not personal wallet income.',
         lifecycle=life, provenance=dict(block_number=header['number'], block_hash=header['hash'],
         block_timestamp=header['timestamp'], observed_head=head, confirmations=p.confirmations,
-        configuration_sha256=p.identity, epochs=provenance, finality='confirmation_depth_only',
+        configuration_sha256=p.identity, **artwork_provenance(p), epochs=provenance, finality='confirmation_depth_only',
         completeness='Complete configured indexed history and pinned RPC reconciliation; not a log-completeness proof.'))
     if asset_cursor is not None:
         result.update(asset_cursor)

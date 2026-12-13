@@ -6,6 +6,28 @@ reads or updates a keeper journal, chooses floors/routes, loads a signer,
 broadcasts, approves assets, extends an expiry, changes pause state, or changes a
 guarded request into a forced request.
 
+## Fixed artwork V12
+
+Use [the V12 backend](OPERATOR_MANUAL.md#prepare-a-v12-backend), chain 4663,
+a direct governance EOA and the exact assembled source capsule. The `profile`
+output supplies `reference_sha256` and `source_snapshot_sha256`. The private
+read configuration supplies `projection_sha256`. Independently verify all three.
+Use one of the last two commands per operation, with a different unused output.
+
+~~~bash
+python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-fixed-artwork-source profile --output NEW_PROFILE.json
+python scripts/prepare-manual-lp.py --fixed-artwork-source /review/NEW-fixed-artwork-source --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection MANUAL_SELECTION.json --output NEW_LP_REVIEW.json
+python scripts/prepare-operator-management.py --fixed-artwork-source /review/NEW-fixed-artwork-source --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTED_ACTION.json --output NEW_MANAGEMENT_REVIEW.json
+~~~
+
+Include `--fixed-artwork-source` on every V12 invocation even where older
+examples omit it. The legacy catalogue cannot review a V12 projection.
+Read the exact scope, verified floors, bypass choices and validity at both
+anchors. Stop and regenerate on mismatched identity or owner, stale expiry or
+failed simulation. Output stays unsigned and unapproved.
+
+## Review boundaries
+
 Both preparers now verify the **same exact transaction gas** at the initial
 confirmed snapshot and the later canonical tip. For manual B/C/D and Parked D,
 the initial full25%-padded estimate is frozen in `transaction.gas` and
@@ -399,7 +421,7 @@ by the existing operator-review decoder; ABI integer fields below are canonical
 decimal **strings**, never JSON floating-point numbers.
 
 The read configuration is the existing strict frontend `Projection` schema2
-configuration for accounting7/custody5, fee-intake1, protocol-policy1 and original
+configuration for accounting7/custody5, fee-intake1, protocol-policy2 for V12 (1 for older profiles) and original
 royalty reporting5. It supplies the actual deployment anchor, confirmation depth,
 module/runtime pins, assets and RPC endpoints. Accepted snapshot age must be at
 most120seconds. The tool does not fill missing integration data with demo data.

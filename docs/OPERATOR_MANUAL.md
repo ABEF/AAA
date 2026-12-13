@@ -10,6 +10,64 @@ assembled `fixed-artwork-20261212` sources. The older mint2/V10 and V11
 examples, VRF calls, proof records and generated ABI tables remain tied to
 their own builds. No V12 request, callback, reveal or randomness setup exists.
 
+## Prepare a V12 backend
+
+Use this procedure for the **fixed-artwork backend source**. No live V12 configuration
+is approved. The [unsealed observer](#observe-the-unsealed-v12-sale) is a separate
+check. The financial API requires authenticated sealed bindings. Never waive that
+requirement to preview an unsealed deployment.
+
+1. Work with a fresh private schema 2 read file and a new database directory.
+   Obtain the reviewed deployment block number and hash, chain ID, confirmation
+   depth, maximum age in seconds, all 26 contract addresses and runtime Keccak
+   hashes from an independent deployment inventory. Check the [full role list](FRONTEND_API.md#current-deployment-profile)
+   and asset addresses, code, decimals and symbols. Use the exact integer
+   [V12 fields](FRONTEND_API.md#fixed-artwork-v12) together. The SeaDrop helper
+   still returns version **1**. Mint integration **3** identifies our reader.
+2. Authenticate one confirmed canonical hash. Check Policy2, the original chain
+   and Vault namespace, V12 handoff schema, the order commitment, actual
+   owner and token ID ↔ mint ordinal. Compare artwork, activation weight and
+   both physical LPs on a known card. Check a dormant ID, a transferred ID and
+   an exited ID where available. Never infer weights from owner or LP size.
+   Mint readiness checks the last assignment and coarse stops only. No pending
+   draw, website mint or OpenSea eligibility can be inferred.
+3. For history, reconcile logs from deployment through the snapshot. Configure
+   each predecessor explicitly. Build and independently verify a **new**
+   [checkpoint](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore) and matching
+   catalogue if used. Compare raw replay, checkpoint, current owner, wallet and
+   individual cards for each currency over all time and the full 86,400 seconds.
+   Include rewards before transfer, claims, conversion, LP growth and principal
+   return. Paid principal and prior claims must never appear as new earnings.
+   Missing prices mean USD is unavailable. A failed currency cannot become zero.
+4. For unsigned reviews, obtain `projection_sha256` from `Projection.identity`
+   of this exact private read file. Independently compare the confirmed API
+   configuration digest. This is 64 lowercase hex characters without `0x`,
+   SHA-256 of compact key-sorted Python JSON excluding only top-level `rpc_urls`.
+   Check the provider separately. Pin this digest in activation, transaction
+   and manual policies. Keep token quantities in raw integer units, ETH in wei,
+   USD values in USD18, deadlines in Unix seconds and losses in basis points.
+   Rebuild the review after any identity or selection change.
+5. [ETH or fixed ZZZ](ACTIVATION_PREPARATION.md#v12-entry-review) must match
+   the entrant, selected action and exact policy. Approve only the required
+   ZZZ amount. Prepare again at confirmed allowance. Review new LP, idle,
+   net shares and gas separately. For [claims](FRONTEND_TRANSACTIONS.md) choose
+   owned IDs, ledger and currency. Check confirmed amounts and replan remaining
+   entries after each batch. Royalties stay in the original currencies.
+6. For [manual operations](MANUAL_LP_PREPARATION.md#fixed-artwork-v12), use
+   a separate direct governance address review, source capsule and new output
+   for every selection. Check both snapshots, authority, original expiration,
+   balances, payout cursor and current owners. A draft grants no authority.
+
+**Stop and restart.** Reject a wrong root, profile, grant, selected owner,
+asset, block, history gap or stale simulation. Isolate mismatched outputs.
+For reorgs reconcile the index to the canonical branch and obtain a fresh
+snapshot for all pages. Preserve old databases and pins. Restore only into
+a separate directory, recheck all matching sources and configuration digests,
+and repeat the raw comparisons before separately approving service adoption.
+Never reinterpret an old checkpoint, use latest as a substitute, resend a
+pending action or restart a signer to repair an API failure. Existing environments
+and the desktop heartbeat stay unchanged. [Evidence and remaining limits](../reports/CURRENT_REVIEW.md#v12-backend-integration).
+
 ## Choose the V12 operation
 
 Use the [V12 call sheet](V12_CALLS.md) for all 40 callable contracts. Find the
@@ -5781,9 +5839,10 @@ is unavailable/error, never zero or permission to bypass guards.
 
 ### Unsigned mint and claim service
 
-These settings describe the earlier ProtocolPolicy1 service. V12 requires
-separate ProtocolPolicy2 and fixed-artwork reader qualification. Use the
-[V12 sale observer](#observe-the-unsealed-v12-sale) only for its scoped reads.
+For V12 follow [the new backend procedure](#prepare-a-v12-backend).
+Use Policy2 with mint3. Direct mint preparation is disabled. The settings
+below describe the earlier ProtocolPolicy1 service. The [V12 sale observer](#observe-the-unsealed-v12-sale)
+covers only its scoped unsealed reads.
 
 **Authority:** the service operator enables an unhosted read-only adapter; no
 governance permission or private key is needed. Wallet signatures and contracts

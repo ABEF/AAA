@@ -6,8 +6,9 @@ totals are never advertised as a collection total. No historical fee inference.
 """
 import hashlib
 
+from frontend_api.fixed_artwork import provenance as artwork_provenance, verify_id
 from frontend_api.history import HistoryError
-from frontend_api.service import ProjectionError, STATUS, EVOLUTION, _bool
+from frontend_api.service import ProjectionError, STATUS, EVOLUTION, _bool, _metadata_policy, _traits
 from frontend_api.portfolio import CHUNK_SIZE
 from frontend_api.custody import read as read_custody
 from zzz_ops.errors import RpcError, WorkLimit
@@ -42,26 +43,16 @@ def read(p, block_number, offset):
     settlements={}
     metadata_policy=None
     if p.accounting_version in (6,7):
-        from zzz_ops.protocol_policy import observe as observe_policy
-        try:
-            metadata_policy=observe_policy(lambda target,method,*args,count:p._call(target,method,*args,block=block,words=count),
-                policy=p.contracts['protocol_policy'].address,access=p.contracts['access'].address,domain='metadata')
-        except (ValueError,TypeError,KeyError) as exc:
-            raise ProjectionError('NFT evolution policy cannot be authenticated') from exc
+        metadata_policy = _metadata_policy(p, block)
     for identifier in ids[offset:offset + CHUNK_SIZE]:
         checkpoint()
         ordinal = p._uint('nft', 'mintOrdinalOf(uint256)', identifier, block=block)
         owner = p._addr('nft', 'ownerOf(uint256)', identifier, block=block)
         if not 1 <= ordinal <= count or p._uint('nft', 'tokenAtOrdinal(uint256)', ordinal, block=block) != identifier or owner != history.owners[identifier]:
             raise HistoryError('Collection ownership or mint identity differs from chain')
-        ready = _bool(p._call(p.contracts['nft'].address, 'traitsReady(uint256)', identifier, block=block)[0])
-        traits = None
-        if ready:
-            rarity, palette, pattern = (p._uint('nft', name + '(uint256)', identifier, block=block)
-                                       for name in ('rarityOf', 'paletteOf', 'patternOf'))
-            if rarity > 2 or palette > 57 or pattern > 3:
-                raise ProjectionError('Unreviewed artwork traits')
-            traits = dict(rarity=('Commun', 'Rare', 'Legendary')[rarity], palette=palette, pattern=pattern)
+        if getattr(p, 'mint_integration_version', 1) == 3:
+            verify_id(life, identifier, ordinal, count)
+        ready, traits, rarity = _traits(p, identifier, ordinal, block)
         status = p._uint('vault', 'nftStatus(uint256)', identifier, block=block)
         bucket = p._uint('vault', 'nftBucket(uint256)', identifier, block=block)
         shares = p._uint('vault', 'sharesOf(uint256)', identifier, block=block)
@@ -117,6 +108,6 @@ def read(p, block_number, offset):
         chunk_lp_usd_18=str(total) if all_available else None, chunk_activated=active,
         lifecycle=life, provenance=dict(block_number=header['number'], block_hash=header['hash'],
             block_timestamp=header['timestamp'], observed_head=head, confirmations=p.confirmations,
-            configuration_sha256=p.identity, finality='confirmation_depth_only'),
+            configuration_sha256=p.identity, finality='confirmation_depth_only', **artwork_provenance(p)),
         scope='Chunk only. All inventory chunks at the same block are required for total attached LP. '
               'Activated counts eligibility, including parked/externally held NFTs. Missing valuation is not zero.')

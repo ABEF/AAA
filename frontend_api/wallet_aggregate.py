@@ -14,6 +14,7 @@ from frontend_api.earnings import _PaidRoyalties
 from frontend_api.earnings_exact_lp import ExactReplay
 from frontend_api.earnings_prices import value_report
 from frontend_api.earnings_replay import require, royalty_profile
+from frontend_api.fixed_artwork import provenance as artwork_provenance
 from frontend_api.history import HistoryError, conversion_report, merge_conversions
 from frontend_api.read_batch import ACCOUNTS_PER_BATCH, MAX_IDS, prefetch_accounts
 from frontend_api.service import ProjectionError
@@ -134,7 +135,7 @@ def _earnings(engine, wallet, header, block, life, history, ids, assets, lp, roy
             replayed = engine.history_snapshot(peer, cutoff, at, a, b, consumer=model,
                                               extra_emitters=tuple(emitters.values()))
             model.finish()
-            engine.reconcile(peer, model, at, a, b, replayed.provenance['minted_count'])
+            engine.reconcile(peer, model, at, a, b, replayed.provenance['minted_count'], life)
         peer_royalties = tuple(sorted(asset for asset in b if asset in descriptors))
         # The retained lineage path's first pass seeded each current getter;
         # those entries remain until scope exit. Rechecking completeness here
@@ -188,7 +189,7 @@ def _earnings(engine, wallet, header, block, life, history, ids, assets, lp, roy
         lifecycle=deepcopy(life), **assets,
         provenance=dict(block_number=header['number'], block_hash=header['hash'], block_timestamp=header['timestamp'],
                         observed_head=head, confirmations=p.confirmations, configuration_sha256=p.identity,
-                        epochs=provenance, finality='confirmation_depth_only', protocol_finalized=False,
+                        **artwork_provenance(p), epochs=provenance, finality='confirmation_depth_only', protocol_finalized=False,
                         eip1898_require_canonical=True, accounting_version=7,
                         completeness='Complete configured indexed history and pinned live NFT reconciliation; not a log-completeness proof.'))
     for peer, cutoff, _ in epochs:
@@ -242,5 +243,6 @@ def read(p, wallet_address, block_number, asset_offset=0):
             history=deepcopy(dict(history.provenance)), lifecycle=deepcopy(life),
             provenance=dict(block_number=header['number'], block_hash=header['hash'], block_timestamp=header['timestamp'],
                             observed_head=head, confirmations=p.confirmations, configuration_sha256=p.identity,
+                            **artwork_provenance(p),
                             finality='confirmation_depth_only', protocol_finalized=False,
                             eip1898_require_canonical=True, accounting_version=7))

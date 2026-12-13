@@ -1,12 +1,11 @@
 # Original-currency royalty balances and history
 
-**Mint-profile boundary:** accounting7 backend configuration explicitly selects
-`mint_integration_version:2` for [SeaDrop mint2/schema17/V10](OPENSEA_MINT.md);
-omitted/default1 retains direct-mint/V9. The local source9 website retains the
-schema16/V9 contract profile and does not implement that V10 consumer. Reviewed matching deployment,
-configuration and operating acceptance are still required. Existing services,
-checkpoints, journals, served sites and Anvil signing are not upgraded or relabeled.
-
+For the selected release use [V12 read settings](FRONTEND_API.md#fixed-artwork-v12)
+and a [new matching history](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore).
+Explicit mint3 requires Policy2 and canonical V12. Mint2 selects V10 and
+default1 retains V9 for accounting7. Keep deployment, consumer and history
+identities separate. No previous checkpoint, service or signing configuration
+is upgraded by these sources.
 
 Fresh accounting7 reporting5 authenticates ROYALTY_SETTLEMENT_VERSION4 and exact
 runtimes. Backend mint profile2 requires canonicalV10; omitted/default1 retains V9.

@@ -291,7 +291,7 @@ def build(engine, number):
                         fee_intake_version=1, royalty_settlement_version=4)
             history = engine.history_snapshot(q, cutoff, block, lp, royalties, consumer=model,
                                               extra_emitters=tuple(emitters.values()))
-            model.finish(); engine.reconcile(q, model, block, lp, royalties, history.provenance['minted_count'])
+            model.finish(); engine.reconcile(q, model, block, lp, royalties, history.provenance['minted_count'], life)
             histories.append(history)
             if n == index:
                 # Retired royalty books deliberately retain accounting after

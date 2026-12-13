@@ -7,6 +7,23 @@ all13 controlled cold cases at the earlier20M/full20% setting. Older launch16
 refusals keep their original source scope. Actual32M provider/execution/fee and
 expanded-workload acceptance remains open; no default or live setting changes.
 
+## V12 entry review
+
+Use the [mint3 read configuration](FRONTEND_API.md#fixed-artwork-v12) and include
+`projection_sha256` in the activation configuration as described in the
+[operator procedure](OPERATOR_MANUAL.md#prepare-a-v12-backend). Inherit
+ProtocolPolicy2 and require execution-price1 / LP-routing3. Check ID, original
+mint namespace, assigned traits and owner at the same block. Activation requires
+dormant status and zero enrolled weight. Growth requires active status and the
+assigned rarity weight. Both keep the current LP range.
+
+The typed contribution plan must bind pool, ticks, entrant amounts, execution
+revision, allowed route and exact settled balances. For swaps require a positive
+minimum, valid signed deltas and exact quoted output. A no-trade plan must have
+no swap payload. Both simulations must agree on the plan even after tightening
+the caller floor. On drift discard the review, refresh the anchor and recheck
+all limits. A confirmed allowance alone never changes LP or artwork.
+
 ## Optional execution-price1 / LP-routing3
 
 Explicit `execution_price_version:1` requires the matching LP3 runtime graph and
@@ -63,7 +80,7 @@ than being ignored. Verify `ENTRY_ROUTING_VERSION()==3`, `REVIEW_POLICY_VERSION(
 and Pricing `ENTRY_REVIEW_VERSION()==2` at the same pinned block. The unchanged
 read schema2/accounting7 and explicit activation policy1/2 carry this capability;
 the original source9 inventory is schema16 with19 callable helpers plus2 inert
-Factory data children. The current mint2 release inventory is schema17 with20
+Factory data children. The historical mint2 release inventory is schema17 with20
 callable helpers plus2 data children; its parent read configuration explicitly
 selects `mint_integration_version:2` and the required SeaDrop/helper pins. Historical routing2
 configs retain their exact routed ABI and cannot prepare against fresh Entry3.
@@ -448,7 +465,7 @@ for current LP hooks and consumers. Neither record qualifies actual providers or
 
 ## Accounting7 policy and exact-LP boundary
 
-Projection requires protocol_policy_version1 and its reviewed helper/runtime.
+Projection requires protocol_policy_version 2 for V12 (1 for V9/V10) and its reviewed helper/runtime.
 The activation subsection pins the same helper but does not accept a duplicate
 protocol_policy_version key. Direct Entry3/review-policy2 calldata includes the exact captured
 entryFingerprint after the maximum loss field; source minima and entrant idle cap

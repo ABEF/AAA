@@ -451,7 +451,8 @@ class Reader:
                 price_policy_ids=[self.hashed('oracle','activePolicy(address)',token) for token in (ZERO,asset)],
                 sequencer_policy='0x'+self.read('oracle','activeSequencerPolicy()')[0])
         if s['checks']&4:
-            maintenance=policy_observation(self.read,policy=c['protocol_policy'],access=c['access'],domain='maintenance')
+            maintenance=policy_observation(self.read,policy=c['protocol_policy'],access=c['access'],
+                domain='maintenance',expected_version=p.protocol_policy_version)
             loss=self.uint('budget','maintenanceLossBps()');additional=self.uint('strategy','additionalLossBps()')
             if max(loss,additional)>1000:raise ManualReadBlocked('financial_limits_invalid','Financial limits exceed fixed ceilings')
             financial.update(maintenance_policy=maintenance,maintenance_loss_bps=loss,additional_loss_bps=additional)
@@ -508,6 +509,13 @@ def validate_policy(policy,catalog):
     return governance,fee
 
 
+def validate_catalog_projection(p, catalog):
+    """Pair the reviewed source and read profile before any custody observation."""
+    fixed = isinstance(catalog, offline.FixedArtworkCatalog)
+    if fixed != (p.mint_integration_version == 3) or fixed and p.chain != 4663:
+        raise ManualInputBlocked('source_catalog_mismatch','Management catalogue and deployment profile differ')
+
+
 def prepare(read_config,policy,request,*,rpc=None,clock=None,catalog=None):
     """Prepare one explicitly selected call, or fail without a partial draft."""
     stage='input_validation'
@@ -521,6 +529,7 @@ def prepare(read_config,policy,request,*,rpc=None,clock=None,catalog=None):
         governance,fee=validate_policy(policy,catalog)
         with request_scope(Budget(seconds=MAX_SECONDS,calls=MAX_CALLS,posts=1536)):
             p=Projection(config,rpc=rpc,clock=clock)
+            validate_catalog_projection(p,catalog)
             if (p.accounting_version,p.custody_version,p.fee_intake_version)!=(7,5,1):raise ManualInputBlocked('unsupported_profile','Only explicit accounting7/custody5 is supported')
             if p.identity!=policy['projection_sha256'] or p.max_age>120:raise ManualInputBlocked('read_configuration_mismatch','Exact fresh reviewed read configuration required')
             all_targets=[item.address for item in p.contracts.values()]+[item['address'] for item in policy['extra_contracts'].values()]
@@ -535,7 +544,7 @@ def prepare(read_config,policy,request,*,rpc=None,clock=None,catalog=None):
             inputs={field:(s[field] if field=='zeroForOne' else str(s[field])) for field in FIELDS if field not in ('custodyHash','reviewHash')}
             inputs.update(swapPool=s['swapPool'],custodyHash=snapshot['custody_hash'],reviewHash=offline.MARKER)
             signature,_=encode({**inputs,'reviewHash':'0x'+'1'*64},s['action'])
-            manifest={'schema':1,'profile':offline.PROFILE,'reference_sha256':catalog.reference_sha256,
+            manifest={'schema':1,'profile':catalog.profile,'reference_sha256':catalog.reference_sha256,
                 'source_snapshot_sha256':catalog.source_snapshot_sha256,'chain':{'id':str(p.chain),
                     'controller':p.contracts['access'].address,'governance':governance,
                     'target':p.contracts['principal_exit'].address,'target_runtime_keccak256':p.contracts['principal_exit'].code_hash},
@@ -675,7 +684,8 @@ def diagnostic(exc,stage,*,publishing=False):
 def main(argv=None):
     class Parser(argparse.ArgumentParser):
         def error(self,message):raise ManualInputBlocked('invalid_cli_arguments','Invalid typed manual-preparation arguments')
-    parser=Parser(description=__doc__)
+    parser=Parser(description=__doc__,allow_abbrev=False)
+    parser.add_argument('--fixed-artwork-source',type=Path,help='Required assembled source capsule for V12')
     for name in ('read-config','policy','selection','output'):parser.add_argument('--'+name,required=True,type=Path)
     stage='input_validation';publishing=False
     try:
@@ -683,7 +693,8 @@ def main(argv=None):
         if os.path.lexists(args.output):raise ManualInputBlocked('existing_output_preserved','Output must be a new file')
         config=offline.load(args.read_config);policy=offline.load(args.policy);chosen=offline.load(args.selection)
         stage='preparation'
-        result=prepare(config,policy,chosen)
+        options={} if args.fixed_artwork_source is None else {'catalog':offline.FixedArtworkCatalog(args.fixed_artwork_source)}
+        result=prepare(config,policy,chosen,**options)
         stage='artifact_rendering';raw=offline.render(result)
         stage='artifact_publication';publishing=True
         write_exclusive(args.output,raw)

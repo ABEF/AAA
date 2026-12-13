@@ -69,7 +69,7 @@ Native ETH remains the actual zero currency through LP, fees, principal and
 payouts. Only explicit conversion routes may use WETH. Current services/inventory
 must select accounting7, custody5, portfolio2, maintenance3, confirmation3,
 compound4, LP routing2, fee1, governance2, pricing2, Entry routing3/review-policy2
-and the exact principal V6-format wire. Fresh runtime/parent pins are
+and the exact principal V6-format wire. [V12](FRONTEND_API.md#fixed-artwork-v12) requires explicit mint3 and ProtocolPolicy2. Earlier V10 runtime/parent pins are
 accounting7/LP1/mint2/canonicalV10; inventory17 includes20callable helpers plus2
 inert Factory children. The backend opts into these mint bindings with
 `mint_integration_version:2`; source9/default1 keeps its V9 identity. Position length alone

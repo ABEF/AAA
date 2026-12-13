@@ -150,6 +150,7 @@ class ActivationTransactions:
     def prepare(self, payload):
         req=parse(payload); p=self.p; cfg=self.config
         req['accounting_version'] = p.accounting_version
+        req['mint_integration_version'] = getattr(p, 'mint_integration_version', 1)
         req['routing_version'] = cfg.routing_version
         req['lp_routing_version'] = cfg.lp_routing_version
         req['portfolio_version'] = cfg.portfolio_version if p.accounting_version in (5,6,7) else 0
@@ -174,7 +175,14 @@ class ActivationTransactions:
             raise ProjectionError('NFT identity does not match its canonical ordinal')
         if p._addr('nft','ownerOf(uint256)',req['id'],block=block)!=req['owner']:
             raise ActivationInputError('Only the current NFT owner can contribute')
-        if not _bool(p._call(p.contracts['nft'].address,'traitsReady(uint256)',req['id'],block=block)[0]):
+        if req['mint_integration_version'] == 3:
+            from frontend_api.fixed_artwork import verify_id, verify_traits
+            verify_id(life, req['id'], ordinal, p._uint('nft', 'mintedCount()', block=block))
+            rarity, *_ = verify_traits(p, req['id'], ordinal, block)
+            weight = p._uint('royalties', 'weightOf(uint256)', req['id'], block=block)
+            if weight != (rarity + 1 if req['increase'] else 0):
+                raise ProjectionError('Activation weight differs from the fixed artwork and requested action')
+        elif not _bool(p._call(p.contracts['nft'].address,'traitsReady(uint256)',req['id'],block=block)[0]):
             raise ActivationInputError('NFT reveal must finish before activation')
         status=p._uint('vault','nftStatus(uint256)',req['id'],block=block)
         if status!=(1 if req['increase'] else p.dormant_status):
@@ -230,7 +238,8 @@ class ActivationTransactions:
             from zzz_ops.protocol_policy import observe as observe_policy
             try:
                 terms=observe_policy(lambda target,method,*args,count:p._call(target,method,*args,block=block,words=count),
-                    policy=pins['protocol_policy'],access=pins['access'],domain='entry')
+                    policy=pins['protocol_policy'],access=pins['access'],domain='entry',
+                    expected_version=getattr(p, 'protocol_policy_version', 1))
             except (ValueError,TypeError,KeyError) as exc:
                 raise ProjectionError('Contribution-policy terms are unavailable or inconsistent') from exc
             req['expected_contribution_policy']=terms['fingerprint'];req['entry_policy']=terms
@@ -258,6 +267,8 @@ class ActivationTransactions:
             range_policy=cfg.range_policies.get(req['pool']),
             maintenance_policy_version=cfg.maintenance_policy_version,
             rebalance_confirmation_version=cfg.rebalance_confirmation_version)
+        if req['mint_integration_version'] == 3:
+            req['_ticks'] = (liquidity_context['lower_tick'], liquidity_context['upper_tick'])
         current=p._call(pins['nft'],'currentLPValue(uint256)',req['id'],block=block,words=2)
         available=_bool(current[0]);current_value=int(current[1],16)
         if not available and current_value: raise ProjectionError('Unavailable current NFT valuation contains a value')
@@ -307,6 +318,7 @@ class ActivationTransactions:
         gas=self._gas(transaction,block,gas_review)
         p._finish(header);prepared=self._fresh(header)
         if prepared>=req['deadline']: raise ProjectionError('Activation draft expired during preparation')
+        from frontend_api.fixed_artwork import provenance
         return {'schema':cfg.schema,'kind':kind,'activation_ready':kind=='activation_transaction',
                 'action':payload['action'],'token_id':str(req['id']),'pool_id':req['pool'],
                 'transaction':{**transaction,'chainId':hex(p.chain)},'approval_steps':approvals,
@@ -324,7 +336,7 @@ class ActivationTransactions:
                 'provenance':{'block_number':header['number'],'block_hash':header['hash'],
                               'block_timestamp':header['timestamp'],'observed_head':head,'confirmations':p.confirmations,
                               'eip1898_require_canonical':True,'protocol_finalized':False,
-                              'deployment_configuration_sha256':p.identity,'activation_configuration_sha256':cfg.identity,
+                              **provenance(p),'deployment_configuration_sha256':p.identity,'activation_configuration_sha256':cfg.identity,
                               'accounting_version':p.accounting_version,'routing_version':cfg.routing_version,
                               'pricing_version':cfg.pricing_version,
                               **({'execution_price_version':cfg.execution_price_version} if cfg.execution_price_version else {}),

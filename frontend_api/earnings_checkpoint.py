@@ -40,7 +40,7 @@ DEFAULT_MAPS = ('supply', 'owner_index', 'collective_index', 'royalty_index', 'f
 
 
 EXACT_SOURCE_FILES = ('frontend_api/earnings_checkpoint_v2.py',
-    'frontend_api/earnings_exact_lp.py', 'zzz_ops/exact_lp.py')
+    'frontend_api/earnings_exact_lp.py', 'zzz_ops/exact_lp.py', 'frontend_api/fixed_artwork.py')
 
 
 def schema(engine):
@@ -63,7 +63,14 @@ def source_identity(version=1):
 def identity(engine):
     p, h = engine.p, engine.p.history
     version=schema(engine)
-    return dict(chain=p.chain, deployment_block=p.start, deployment_hash=p.start_hash,
+    fixed = {}
+    if getattr(p, 'mint_integration_version', 1) == 3:
+        from frontend_api.fixed_artwork import ORDER_HASH
+        fixed = dict(mint_integration_version=p.mint_integration_version,
+                     mint_artwork_profile=p.mint_artwork_profile, canonical_schema=p.canonical_schema,
+                     protocol_policy_version=p.protocol_policy_version,
+                     execution_price_version=p.execution_price_version, artwork_order_hash=ORDER_HASH)
+    return dict(**fixed, chain=p.chain, deployment_block=p.start, deployment_hash=p.start_hash,
         accounting=p.accounting_version, custody=5, fee_intake=1, royalty_settlement=royalty_profile(p),
         **({'lp_allocation':1} if version==2 else {}),
         **({'runtime_catalogue':p.runtime_catalogue.identity()} if getattr(p,'runtime_catalogue',None) is not None else {}),
@@ -242,6 +249,8 @@ class Seed:
             value=shared[name]
             setattr(model,name,defaultdict(int,value) if name in DEFAULT_MAPS else value)
         model.minted=set(model.mints)
+        # Derived from the validated state, never read as an external count.
+        model.checkpoint_mint_count=len(model.mints)
         selected=tuple(model.mints) if model.track_all else model.selected
         model.selected=selected
         all_accounts=self.payload['accounts']
@@ -414,6 +423,8 @@ class Checkpoint:
                 s['members']==set(s['weights'])==set(s['shares']) and
                 all(type(i) is int for i in s['members']) and all(type(i) is int for i in s['weights']) and
                 all(type(w) is int and 1<=w<=3 for w in s['weights'].values()), 'Invalid checkpoint active weights')
+        from frontend_api.earnings import check_artwork_weights
+        check_artwork_weights(engine.p, mints, s['weights'])
         order=s['activation_order']
         require(isinstance(order,list) and len(set(order))==len(order) and set(order)==s['members'] and all(type(i) is int for i in order),
                 'Invalid checkpoint activation order')

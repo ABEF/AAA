@@ -141,6 +141,12 @@ def _portable(config, count):
     require(count == len(value.get('predecessors', []))+1, 'Portable profile graph differs')
     cp = value['earnings_history'].get('checkpoint')
     if cp is not None: cp['path'] = 'checkpoint.json'
+    if 'runtime_catalogue' in value:
+        require(value.get('mint_integration_version') == 3,
+                'Earlier runtime catalogues bind the original database path')
+        # Never disclose a machine-specific path or copy executable release
+        # artifacts into a history backup. Verify their retained pins separately.
+        value['runtime_catalogue']['path'] = 'external-runtime-catalogue.json'
     return value
 
 
@@ -154,6 +160,11 @@ def _materialize(profile, folder):
     if cp is not None:
         require(cp['path'] == 'checkpoint.json', 'Recovery checkpoint path differs')
         cp['path'] = str(folder/'checkpoint.json')
+    if 'runtime_catalogue' in value:
+        require(value.get('mint_integration_version') == 3 and type(value['runtime_catalogue']) is dict and
+                value['runtime_catalogue'].get('path') == 'external-runtime-catalogue.json',
+                'Recovery needs a portable V12 runtime catalogue reference')
+        value['runtime_catalogue']['path'] = str(folder/'external-runtime-catalogue.json')
     return value
 
 

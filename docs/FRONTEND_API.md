@@ -21,14 +21,52 @@ are unchanged. [Verification](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0
 not actual market/provider/VRF/OpenSea/wallet/hosting or independent acceptance.
 
 
-**Mint-profile boundary:** the backend implements explicit opt-in
-`mint_integration_version:2` for accounting7/V10 reads and owned reward claims.
-On accounting7, omitted/default1 retains the historical direct-mint/V9 profile; source9 website
-configurations are unchanged. [SeaDrop mint2/schema17/V10](OPENSEA_MINT.md) still
-requires reviewed matching deployment/configuration and operating acceptance.
-No existing service, checkpoint, journal, served site or signer is upgraded or
-relabeled by these source changes.
+## Fixed artwork V12
 
+Use [the operator procedure](OPERATOR_MANUAL.md#prepare-a-v12-backend).
+The following fragment supplements a complete private read configuration.
+It cannot configure a deployment by itself.
+
+~~~json
+{
+  "schema": 2,
+  "accounting_version": 7,
+  "custody_version": 5,
+  "fee_intake_version": 1,
+  "execution_price_version": 1,
+  "mint_integration_version": 3,
+  "mint_artwork_profile": 3,
+  "protocol_policy_version": 2,
+  "canonical_schema": 12,
+  "royalty_reporting": {"schema": 5, "converter": null}
+}
+~~~
+
+Use all 26 distinct reviewed roles including `seadrop` and `seadrop_mint`.
+The API verifies helper1, LP routing3, the Policy2 controller,
+`MINT_ARTWORK_PROFILE() == 3` and the following two separate identities.
+
+| Confirmed getter | Expected bytes32 |
+| --- | --- |
+| Handoff `SCHEMA()` | `0x61728f911777740a684212aa54db48e62f571653c44f7dd18cdf5b550d780e81` |
+| NFT `artworkOrderHash()` | `0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646` |
+
+Use the same block, configuration and profile across pages. V12 provenance
+identifies mint integration, artwork profile, policy, canonical schema and
+artwork order. Ownership pages establish inventory. A card also checks the
+one-based ordinal, minted supply and original ID derived from Ethereum Keccak
+of ABI-encoded origin chain, origin Vault and ordinal. All four stored traits
+must agree with the committed row. The three-field display format is retained.
+Compact financial summaries check the ID and expected activation weight
+without fetching four display getters for every NFT.
+
+`/v1/mint-readiness` reports `assignment: fixed_at_mint` and
+`last_verified_ordinal` (null before the first mint). It checks the last
+assignment, supply and sale controls. It cannot certify every assignment or
+a wallet's access to OpenSea. Stage eligibility stays unverified and
+`available` stays null. No VRF calls or direct mint drafts exist on this path.
+V9/default1 and V10/explicit2 keep their own profiles. Older website and
+service evidence does not establish a V12 consumer or operating release.
 
 Confirmed financial history rejects contradictory transaction-index/hash grouping
 at ingestion and replay. Valid filtered-log gaps and optional historical indices
@@ -79,7 +117,7 @@ action is not evidence that the transaction failed; recover the same hash rather
 than prepare a duplicate. [Action output boundaries](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/action-resilience-audit-20261102/ACTION_MATRIX.md).
 Source publication does not update the currently served older integration site.
 
-Fresh configuration uses explicit `accounting_version:7`, `custody_version:5`,
+Earlier V9/V10 configuration uses explicit `accounting_version:7`, `custody_version:5`,
 `protocol_policy_version:1`, `fee_intake_version:1` and royalty_reporting schema5
 with read schema2. It verifies Vault7, Rewards LP-allocation1, direct governance2,
 custody5 and the explicitly selected mint/canonical profile. Omitted or integer1
@@ -100,23 +138,23 @@ base contracts and `principal_exit`:
 | Protocol and strategy policy | `protocol_policy`, `portfolio_policy`, `rebalance_confirmation` |
 | Typed LP execution | `balancing_router`, `lp_balance_math`, `lp_position_executor` |
 | Reviewed v4 dependencies | `pool_manager`, `state_view`, `position_manager`, `permit2` |
-| Opt-in mint integration2 only | `seadrop_mint`, `seadrop`; both require distinct `{address,code_hash}` pins |
+| Mint integration 2 or 3 | `seadrop_mint`, `seadrop`; both require distinct `{address,code_hash}` pins |
 
-For opt-in2, the SAME confirmed canonical block must authenticate
+For opt-in 2 or 3, the SAME confirmed canonical block must authenticate
 `NFT.seaDropMint()`, the helper's `access()`, `nft()`,
 `MINT_INTEGRATION_VERSION()==1`, `seaDrop()` and `seaDropCodeHash()` against
-those independent pins. Helper capability1 and API mint integration2 are
+those independent pins. Helper capability1 and API mint integration 2 or 3 are
 different version boundaries. Mutable sale phases, price, proof/payer settings
 and mint availability do not gate existing LP reads or reward claims.
 `protocol.minting` labels OpenSea as the channel, disables direct transaction
 preparation, and returns `available:null` with unverified stage eligibility.
 An open collection sale window is only a coarse observation, not a proof that a
-wallet may mint. The reveal-oriented mint-readiness endpoint likewise does not
+wallet may mint. Neither fixed nor legacy mint-readiness responses
 qualify SeaDrop eligibility. Actual sale review remains the marketplace's path.
 
 The service verifies runtime, sealed module, parent/child and dependency bindings.
 Capabilities are accounting7/LP-allocation1/maintenance3/confirmation3/compound4/custody5,
-LP routing2/portfolio2/execution quality1 and emergency2. Math is noncustodial;
+LP routing3 for execution-price1 (otherwise routing2), portfolio2, execution quality1 and emergency2. Math is noncustodial;
 the fixed PositionExecutor accepts only Manager's typed LP operations. No new
 wallet, signing authority, generic executor or custody recipient is introduced.
 
@@ -155,9 +193,9 @@ those percentages or make a residual mixed; the API must not call all capital
 active or continuously 60% active.
 
 The optional schema1 activation configuration explicitly declares range1,
-maintenance3, LP routing2, execution quality1, confirmation3, direct Entry-routing3/review2 and `portfolio_version:2`.
-It pins ProtocolPolicy1/PortfolioPolicy2/Confirmation/BalanceMath/PositionExecutor
-as well as existing helpers. ProtocolPolicy version1 is explicit on the read
+maintenance3, LP routing3 for V12, execution quality1, confirmation3, direct Entry-routing3/review2 and `portfolio_version:2`.
+It pins ProtocolPolicy2 for V12 (1 for V9/V10), PortfolioPolicy2/Confirmation/BalanceMath/PositionExecutor
+as well as existing helpers. ProtocolPolicy version is explicit on the read
 configuration; the activation subsection inherits it rather than accepting a duplicate key. Shared read/preparation pins and venue dependency hashes must match.
 The unsigned context distinguishes physical threshold, independent agreement,
 cooldown, sampled maturity and actual readiness; it reports no promised keeper
@@ -184,7 +222,7 @@ The schema2 envelope and direct Entry3 tuple remain; accounting7 explicitly
 changes LP allocation/getter semantics. Old index getters are not queried on7.
 Historical routing2 retains its exact old ABI; a runtime/profile mismatch fails.
 
-Current production inventory schema17/mint2/exact LP1/reinvest1 is separate from
+Historical production inventory schema17/mint2/exact LP1/reinvest1 is separate from
 read schema2, mint integration1/2, and activation policy1/2. It authenticates
 17modules/20callable helpers plus2inert Factory data children. Historical
 schema16/V9/source9 retains its19-helper graph and actual configuration.
@@ -242,7 +280,7 @@ The separate [offline history recovery tool](HISTORY_RECOVERY.md) snapshots/vali
 | GET path | Purpose / optional configuration |
 | --- | --- |
 | `/v1/protocol` | Verified lifecycle, controls and source-committed successor information |
-| `/v1/mint-readiness` | Confirmed reveal inventory; not randomness-provider or mint-execution approval |
+| `/v1/mint-readiness` | V12 last fixed assignment and coarse controls, or legacy reveal inventory. No mint approval. |
 | `/v1/nfts/{token-id}` | Canonical owner, traits, LP value, current claimable balances and available history |
 | `/v1/wallets/{address}/nfts` | Legacy complete-or-failed confirmed inventory; large wallets can exceed the read budget |
 | `/v1/wallets/{address}/nfts/{block}/{offset}` | At most16 canonically verified ownership IDs; assemble every same-block page before calling a large inventory complete |
@@ -331,7 +369,7 @@ The configuration is an operator-reviewed JSON file, outside the public web
 document root. No PoPL addresses have been chosen/deployed by this implementation.
 The following block is the explicit historical accounting4 base shape only;
 accounting7 additionally needs the complete role graph above, explicit custody5,
-ProtocolPolicy1 and original-currency royalty schema5. Fresh V10 also requires
+the matching ProtocolPolicy and original-currency royalty schema5. V10 also requires
 `mint_integration_version:2` and the two extra mint contract pins; omission
 continues to select historical V9 and cannot adopt a V10 deployment. Bracketed values are
 **unusable placeholders**, not an approved deployment configuration. The optional strict `history` object is
@@ -493,6 +531,8 @@ transaction. Logs contain only sanitized outcome/elapsed fields. Public ingress,
 queue/rate/connection limits and actual Linux/RPC operating qualification remain
 required; these local controls are not hosted-service approval.
 
+For V12 see [fixed assignment](#fixed-artwork-v12). No draw request or
+finalization state is expected. On the earlier randomness profiles only,
 `GET /v1/mint-readiness` returns a confirmed consistent mint/reveal inventory and
 oldest unfinished request/epoch (awaiting randomness or ordered finalization).
 The reveal condition alone does not approve handoff. Provider funding/liveness,
@@ -507,7 +547,7 @@ The confirmed `/v1/protocol` response includes `minting.paused` and
 `new_minting_stopped`, which combines exhausted 1,000-NFT supply, mint-only pause
 and the existing global/canonical/preparation lifecycle restriction. Derived
 `remaining_mint_supply` and `new_minting_stopped_by_supply` identify the cap
-separately, with no extra RPC. Pending randomness/finalization stays observable
+separately. V12 also stops at a closed or unconfigured sale window. On older profiles pending randomness stays observable
 after sellout; sold out is not a VRF outage. Schema 2 and historical/current
 profile identities remain unchanged. `new_minting_stopped_by_lifecycle`
 keeps its original narrower meaning. These fields do not prove provider funding,
@@ -811,13 +851,13 @@ and [current review](../reports/CURRENT_REVIEW.md).
 
 ## Accounting7 policy and exact LP observation
 
-Fresh reads explicitly require protocol_policy_version1 and the reviewed bound
+V12 reads explicitly require protocol_policy_version 2 (V9/V10 use 1) and the reviewed bound
 helper/runtime. Historical direct-mint1 sale/VRF provenance is `mint_policy`,
-separate from `claim_operations` (empty for mint). Opt-in mint2 prepares only
+separate from `claim_operations` (empty for mint). Mint2 and mint3 prepare only
 claims here; a mint action rejects with "Use OpenSea" before RPC/simulation. Entry minima/idle and cosmetic tier thresholds
 are read at the same confirmed block; missing policy never becomes guessed
 defaults. Stage1 means actual activation, not a persistent100USD value floor.
-The current release inventory is schema17/mint2/LP-allocation1/reinvest1;
+The older V10 release inventory is schema17/mint2/LP-allocation1/reinvest1;
 source9/schema16/V9 remains its separate historical consumer profile. Public
 signing remains disabled.
 [Exact profile](POSITION_V7.md). Earned LP uses actual weight-sync/fee events and

@@ -19,12 +19,15 @@ None of these partial checks advances the release to sealing.
 
 [Operator follow-through](../reports/CURRENT_REVIEW.md#v12-operator-and-keeper-review)
 advances P04–05, P11–12, P17 and P20–22. Keep P14 and final market selection open.
-The next independent engineering step is a matching V12 backend projection
-and unsigned management reader. Verify mint3, Policy2, canonical V12 and
-fixed assignment at one hash, then build a fresh P18 checkpoint from reviewed
-sources. Require rejection of older profiles, mixed anchors and changed
-payout rows. P20–21 still need explicit writer, recovery and health admission.
-P22 needs a complete grant history and live matching inventory before sealing.
+[V12 backend source and local checks](../reports/CURRENT_REVIEW.md#v12-backend-integration)
+now cover P11–12 and P17–19 with a fresh three-NFT history, original-currency
+claims and unsigned preparations. Next, assemble a minimal V12 reader package
+from these exact sources, verify a new catalogue and checkpoint, then prove
+raw parity through a fixed-block HTTP wallet journey before maximum load and
+provider qualification. Retain the 120-second limit and full 24-hour history.
+Do not reuse R11 package pins or infer website adoption. P20–21 still need
+explicit writer, recovery and health admission. P22 needs complete grant
+history and live matching inventory before sealing.
 
 ## Requirements that this plan preserves
 

@@ -34,6 +34,9 @@ def inspect(projection):
         raise ProjectionError('Importing/cancelled NFT inventory is not canonical readiness')
     nft = p.contracts['nft'].address
     minted = p._uint('nft', 'mintedCount()', block=block)
+    if getattr(p, 'mint_integration_version', 1) == 3:
+        from frontend_api.fixed_artwork import readiness
+        return readiness(p, header, head, block, lifecycle, minted)
     next_ordinal = p._uint('nft', 'nextToFinalize()', block=block)
     remaining = p._uint('nft', 'remainingToReveal()', block=block)
     if not 0 <= minted <= 1000 or not 1 <= next_ordinal <= minted+1 or remaining != 1001-next_ordinal:

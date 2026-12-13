@@ -45,6 +45,28 @@ changes the following scopes without closing their external dependencies.
   cutover. Neither path reopens minting. V12 uses full LP node records.
   Maximum gas, operational downtime and escrow compatibility remain unverified.
 
+## V12 backend follow-through
+
+[Read and preparation evidence](../reports/CURRENT_REVIEW.md#v12-backend-integration)
+supersedes the previous missing-source subclaim. Launch gates stay open.
+
+- **P11–12, P17.** Fixed acceptance of internally consistent but wrong original
+  mint identities, ordinals past supply and contradictory activation weights.
+  Both logical shares and physical LP evidence remain necessary. Isolated
+  principal rows still cannot prove the whole settlement prefix.
+- **P18 / E18.** Fresh V12 checkpoint and history restore checked with three
+  synthetic IDs. Mixed peers and stale source identities fail. Keep the
+  catalogue separate. Real archive coverage, maximum chain history, independent
+  recovery and complete successor evidence are still required.
+- **P19.** V12 preparation now rejects inconsistent swap settlement, wrong
+  policy, changed plans and mismatched custody catalogues. Unsigned simulation
+  is separate from transaction inclusion, platform acceptance and submission.
+- **Q06 / Q07 and CWR07.** No V12 package adoption. Earlier F6/R11 maximum
+  and Ubuntu results retain their original scope. Require new matching
+  source pins, fresh checkpoint and actual client, load, fee and provider
+  evidence. The active keeper, journal, health and restore releases stay
+  separate. Do not select V12 by changing an old version label.
+
 ## Operator and keeper follow-through
 
 [Evidence and limits](../reports/CURRENT_REVIEW.md#v12-operator-and-keeper-review)

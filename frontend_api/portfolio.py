@@ -5,6 +5,7 @@ total. No rolling latest-state sum, balance cache, signing or partial total.
 """
 import hashlib
 from frontend_api.service import ProjectionError, ZERO, _bool
+from frontend_api.fixed_artwork import expected, provenance as artwork_provenance, verify_id
 from frontend_api.history import HistoryError
 from frontend_api.custody import read as read_custody
 from zzz_ops.abi import address
@@ -37,7 +38,7 @@ def _new_totals(lp,royalties):
                 verified_buckets=set(),custody_buckets={},custody_shares={})
 
 
-def _accumulate(p,wallet,selected,block,life,state,*,history=None):
+def _accumulate(p,wallet,selected,block,life,state,*,history=None,minted_count=None):
     """Original per-NFT summary proofs; full summaries retain one global book."""
     total_lp=state['total_lp'];total_eth=state['total_eth']
     lp_ok=state['lp_ok'];eth_ok=state['eth_ok']
@@ -46,11 +47,15 @@ def _accumulate(p,wallet,selected,block,life,state,*,history=None):
     for identifier in selected:
         if p._addr('nft','ownerOf(uint256)',identifier,block=block)!=wallet:
             raise HistoryError('Wallet ownership differs from indexed snapshot')
-        if history is not None:
+        fixed = getattr(p, 'mint_integration_version', 1) == 3
+        if history is not None or fixed:
             ordinal=p._uint('nft','mintOrdinalOf(uint256)',identifier,block=block)
-            if (not 0<ordinal<=history.provenance['minted_count'] or
+            limit = history.provenance['minted_count'] if history is not None else minted_count
+            if (not 0 < ordinal <= limit <= 1000 or
                     p._uint('nft','tokenAtOrdinal(uint256)',ordinal,block=block)!=identifier):
-                raise HistoryError('Complete wallet NFT ordinal differs from indexed mint history')
+                raise HistoryError('Wallet NFT ordinal differs from canonical mint history')
+            if fixed:
+                verify_id(life, identifier, ordinal, limit)
         # In the fixed current ledger, weight zero means this NFT has never
         # activated; eligibility is permanent. Read actual views anyway so an
         # unavailable or contradictory response is never replaced with zero.
@@ -58,6 +63,9 @@ def _accumulate(p,wallet,selected,block,life,state,*,history=None):
         if p.accounting_version in (3,4,5,6,7):
             weight=p._uint('royalties','weightOf(uint256)',identifier,block=block)
             if weight>3:raise ProjectionError('Wallet NFT royalty weight exceeds the reviewed bound')
+            if fixed and weight:
+                if weight != expected(ordinal)[0] + 1:
+                    raise ProjectionError('Wallet royalty weight differs from fixed artwork')
             inactive=weight==0
         status=None
         if p.accounting_version in (3,4,5,6,7):
@@ -150,7 +158,7 @@ def _read(p, wallet_address, block_number, offset, *, include_history=False):
         from frontend_api.read_batch import prefetch_accounts
         prefetch_accounts(p,block,selected,lp,[ZERO] if ZERO in royalties else [])
     state=_new_totals(lp,royalties)
-    _accumulate(p,wallet,selected,block,life,state)
+    _accumulate(p,wallet,selected,block,life,state,minted_count=len(history.owners))
     total_lp=state['total_lp'];total_eth=state['total_eth']
     lp_ok=state['lp_ok'];eth_ok=state['eth_ok']
     if engine is not None:
@@ -163,7 +171,7 @@ def _read(p, wallet_address, block_number, offset, *, include_history=False):
         lp_usd_18=str(total_lp) if lp_ok else None,claimable_eth_wei=str(total_eth) if eth_ok else None,
         lifecycle=life,provenance=dict(block_number=header['number'],block_hash=header['hash'],
             block_timestamp=header['timestamp'],observed_head=head,confirmations=p.confirmations,
-            configuration_sha256=p.identity,finality='confirmation_depth_only'),
+            configuration_sha256=p.identity,finality='confirmation_depth_only',**artwork_provenance(p)),
         scope='Chunk only. Sum all chunks of the same inventory and block before displaying wallet totals. '
               'ETH is funded LP plus royalties; unconverted source currencies and historical earnings are excluded.')
     if include_history:
@@ -232,6 +240,6 @@ def read_all(p,wallet_address,block_number):
                 block_number=header['number'],block_hash=header['hash'],
                 block_timestamp=header['timestamp'],observed_head=head,confirmations=p.confirmations,
                 configuration_sha256=p.identity,finality='confirmation_depth_only',
-                accounting_version=7,protocol_finalized=False,eip1898_require_canonical=True),
+                accounting_version=7,protocol_finalized=False,eip1898_require_canonical=True,**artwork_provenance(p)),
             scope='Complete current-owner inventory and actual per-NFT LP/native claimable totals. '
                   'Unconverted source currencies and lifetime/24-hour earnings remain separate.')

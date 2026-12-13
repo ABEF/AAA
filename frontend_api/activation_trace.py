@@ -172,6 +172,35 @@ def execution_price_witness(root,begun,ended,pins,req):
         raise ProjectionError('Initial captured execution-price bounds are missing')
 
 
+def _verify_contribution_plan(frame, plan, balances, req):
+    """Match the V12 planner to this entrant, live range and observed settlement."""
+    a0, a1 = req['_contribution_amount0'], req['_contribution_amount1']
+    lo, hi = req['_ticks']
+    expected_input = static_data('plan(bytes32,int24,int24,uint256,uint256)', req['pool'],
+                                 lo % 2**256, hi % 2**256, a0, a1)
+    execution = req['lp_execution']
+    if frame['input'].lower() != expected_input or plan[7] != execution['execution_revision']:
+        raise ProjectionError('Contribution plan target, ticks, budget or revision differs')
+    venue, direction, amount, output, minimum, post, target = plan[:7]
+    if not 0 < target < 2**160:
+        raise ProjectionError('Invalid contribution plan destination price')
+    if amount:
+        if ('0x' + f'{venue:064x}' not in execution['execution_pools'] or
+                not 0 < minimum <= output < 2**127 or amount > 2**127 or
+                amount > (a0 if direction else a1) or
+                venue == int(req['pool'], 16) and target != post):
+            raise ProjectionError('Contribution swap is inconsistent with the reviewed route or budget')
+    elif any(plan[:6]):
+        raise ProjectionError('Unexpected trade fields in a no-swap contribution')
+    expected = [a0 - amount, a1 + output] if direction else [a0 + output, a1 - amount]
+    if balances != expected:
+        raise ProjectionError('Balanced assets differ from the exact entrant swap amounts')
+    # The second trace tightens the caller minimum only. Neither route nor
+    # quantity can drift between two simulations of this same pinned block.
+    if req.setdefault('_contribution_plan', tuple(plan)) != tuple(plan):
+        raise ProjectionError('Same-snapshot contribution plan changed')
+
+
 def pricing_witness(root,vault,check,pins,req,gross,economics,verify_historical):
     """Match the native dual-price phase machine; never reinterpret old traces."""
     helper=pins['contribution_pricing'];budget=pins['budget'];bucket=req['bucket']
@@ -271,6 +300,8 @@ def pricing_witness(root,vault,check,pins,req,gross,economics,verify_historical)
                 except ValueError as exc:raise ProjectionError('Routing3 plan has inconsistent physical market state') from exc
             elif any(plan[9:]):
                 raise ProjectionError('No-swap routing3 plan contains an unexpected market transition')
+            if req.get('mint_integration_version') == 3:
+                _verify_contribution_plan(plans[0], plan, balances, req)
         req['_lp_balanced']=balances
         contexts=[x for x in calls if x.get('from','').lower()==pins['vault'] and x.get('to','').lower()==budget and
             x.get('input','')[:10].lower()==selector('balanceContext(uint256)')]

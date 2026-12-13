@@ -66,7 +66,8 @@ class ManagementReader(Reader):
         p._code(asset,p.assets[asset].code_hash,self.block)
         # Raw closure/distribution never consult USD feeds, token decimals,
         # automatic swap catalogues or ordinary operations-enabled flags.
-        return {'governance':governance,'governance_code':code,'paused':observed_pause,
+        return {**({'origin': life['origin']} if p.mint_integration_version == 3 else {}),
+                'governance':governance,'governance_code':code,'paused':observed_pause,
             'canonical_state':0,'exit_phase':actual_phase,'preparation_active':preparation,
             'preparation_nonce':str(self.uint('access','preparationNonce()')),
             'preparation_hash':'0x'+self.read('access','preparationHash()')[0],

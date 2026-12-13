@@ -65,7 +65,7 @@ def _build(engine, number):
     model.finish()
     require(not model.frozen and not model.retired and not model.royalty_custody and not model.custody_ids,
             'Canonical or historical external-custody checkpoint is unsupported')
-    engine.reconcile(p,model,at,lp,royalties,history.provenance['minted_count'])
+    engine.reconcile(p,model,at,lp,royalties,history.provenance['minted_count'], life)
     reconcile_accounts(engine,p,model,at,lp,royalties,history)
     # Historical blocks need canonical/depth checks, not the live UI max-age rule.
     require(p._header(hex(number))==header,'Checkpoint anchor changed during construction')
@@ -132,6 +132,9 @@ def _reconcile_accounts(engine,p,model,at,lp,royalties,history,*,paid_history=No
                 p._uint('nft','mintOrdinalOf(uint256)',i,block=at)==ordinal and
                 p._uint('nft','tokenAtOrdinal(uint256)',ordinal,block=at)==i,
                 'Checkpoint NFT identity or ownership differs from chain')
+        if getattr(p, 'mint_integration_version', 1) == 3:
+            from frontend_api.fixed_artwork import verify_traits
+            verify_traits(p, i, ordinal, at)
         bucket,shares=model.shares.get(i,(0,0))
         require(p._uint('vault','sharesOf(uint256)',i,block=at)==shares and
                 p._uint('vault','nftBucket(uint256)',i,block=at)==bucket and

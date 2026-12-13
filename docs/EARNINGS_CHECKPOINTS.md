@@ -27,6 +27,27 @@ This is not V9-to-V10 artifact adoption: changed source, contract pins or deploy
 requires reviewed rebuild/re-pin. The checkpoint is an earnings seed, not a backup
 or restoration codec for SeaDrop phase quotas and original-mint recipient books.
 
+## V12 checkpoint and restore
+
+Use the [V12 fields](FRONTEND_API.md#fixed-artwork-v12) and a newly reviewed
+reader source set including `frontend_api/fixed_artwork.py`. Schema 2 applies
+to the original deployment, schema 3 to an [explicit V12 lineage](FRONTEND_LINEAGE.md#operator-configuration).
+The same schema number cannot authorize earlier source bytes. Set summary and
+catalogue options before building the checkpoint. Reconcile origin-derived IDs,
+ordinal order, every activated weight, both LP assets and each royalty currency.
+Include the complete open-left, closed-right 86,400-second window in raw replay.
+A prevalidated prefix still requires live canonical child and suffix checks.
+
+If using a runtime catalogue, keep its reviewed index and matching `.bodies`
+directory separately. The portable history manifest uses the placeholder
+`external-runtime-catalogue.json`. Restore to a new directory. In the new private
+read config supply the trusted external path and original digest. Reverify
+code bodies and catalogue before comparing restored earnings with full replay.
+Only V12 catalogue identity normalizes database paths in epoch order. The API
+configuration hash still changes after relocation. Rebind unsigned review inputs
+to the newly verified configuration. Missing catalogue, changed limits or
+unconfirmed anchor must stop admission. Never patch a manifest or old checkpoint.
+
 ## Opt-in bounded canonical reads during construction
 
 With explicit `wallet_read_batch:1` and accounting7, the offline builder verifies

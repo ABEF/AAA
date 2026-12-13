@@ -1,12 +1,11 @@
 # Verify earnings-history ingestion
 
-**Mint-profile boundary:** accounting7 backend configuration explicitly selects
-`mint_integration_version:2` for [SeaDrop mint2/schema17/V10](OPENSEA_MINT.md);
-omitted/default1 retains direct-mint/V9. The local source9 website retains the
-schema16/V9 contract profile and does not implement that V10 consumer. Reviewed matching deployment,
-configuration and operating acceptance are still required. Existing services,
-checkpoints, journals, served sites and Anvil signing are not upgraded or relabeled.
-
+For the selected release use [V12 read settings](FRONTEND_API.md#fixed-artwork-v12)
+and a [new matching history](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore).
+Explicit mint3 requires Policy2 and canonical V12. Mint2 selects V10 and
+default1 retains V9 for accounting7. Keep deployment, consumer and history
+identities separate. No previous checkpoint, service or signing configuration
+is upgraded by these sources.
 
 The read-only `frontend_api.history_audit` command compares a local index with a
 separately reviewed RPC provider. It checks all configured emitters, including

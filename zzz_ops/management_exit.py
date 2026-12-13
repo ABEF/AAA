@@ -15,6 +15,7 @@ from keeper.monitor import rpc_quantity
 from zzz_ops import operator_review as offline
 from zzz_ops.abi import calldata, keccak256
 from zzz_ops.manual_lp_review import integer
+from frontend_api.fixed_artwork import verify_id
 from zzz_ops.management_base import ManagementBlocked
 from zzz_ops.position import decode_position
 
@@ -285,6 +286,8 @@ def observe(reader, selected, governance):
                 identifier = reader.uint('nft', 'tokenAtOrdinal(uint256)', ordinal)
                 if not identifier or identifier in seen or reader.uint('nft', 'mintOrdinalOf(uint256)', identifier) != ordinal:
                     raise ManagementBlocked('allocation_ordinal_changed', 'Allocation ordinal identity is inconsistent')
+                if 'origin' in base:
+                    verify_id(base, identifier, ordinal, minted)
                 seen.add(identifier)
                 principal = _principal(reader, identifier)
                 if principal['allocated']:
@@ -316,6 +319,8 @@ def observe(reader, selected, governance):
                 if not 1 <= ordinal <= terminal['minted_count'] or reader.uint('nft', 'tokenAtOrdinal(uint256)', ordinal) != identifier:
                     raise ManagementBlocked('distribution_nft_unavailable', 'Distribution NFT is not in the captured mint inventory')
                 principal = _principal(reader, identifier)
+                if 'origin' in base:
+                    verify_id(base, identifier, ordinal, terminal['minted_count'])
                 if not principal['allocated']:
                     raise ManagementBlocked('selected_nft_unallocated', 'Ready exit contains an unallocated selected NFT')
                 current_owner = _owner(reader, identifier)

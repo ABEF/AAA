@@ -1,9 +1,21 @@
 """Bounded confirmed earnings endpoint with an explicit event-semantics profile."""
 from frontend_api.earnings_replay import Replay, SCALE, require, royalty_profile, ticket_amount, allocation_unit
 from frontend_api.earnings_prices import Prices, value_report
+from frontend_api.fixed_artwork import provenance as artwork_provenance
 from frontend_api.history import HistoryError, ZERO, conversion_report
 from zzz_ops.abi import address, keccak256
 from zzz_ops.work_budget import checkpoint
+
+
+def check_artwork_weights(p, mints, weights):
+    # A legitimate-looking sum can hide two switched royalty weights. Use
+    # every mint in the raw prefix plus suffix, including dormant ordinals.
+    if getattr(p, 'mint_integration_version', 1) == 3:
+        from frontend_api.fixed_artwork import expected
+        for ordinal, identifier in enumerate(mints, 1):
+            if identifier in weights:
+                require(weights[identifier] == expected(ordinal)[0] + 1,
+                        'Royalty history differs from fixed mint rarity')
 
 
 def _royalty_paid_state(p, model, block, asset):
@@ -139,9 +151,21 @@ class Earnings:
         return {**{r:p.contracts[r].address for r in ('nft','rewards','royalties','vault','handoff')},
                 **{r:c.address for r,c in extra.items()}}
 
-    def reconcile(self, p, model, block, lp_assets, royalty_assets, count):
+    def reconcile(self, p, model, block, lp_assets, royalty_assets, count, lifecycle=None):
         """On-chain denominators/indexes must match replay at every epoch cutoff."""
         require(len(model.minted) == count, 'Earnings mint count differs from chain')
+        check_artwork_weights(p, model.mints, model.weights)
+        if p.mint_integration_version == 3:
+            from frontend_api.fixed_artwork import verify_id
+            # Recheck the whole namespace on construction, including imported
+            # prefixes. A live read needs new mints plus every selected ID.
+            require(lifecycle is not None, 'V12 earnings require a verified origin')
+            reviewed = 0 if model.track_all else getattr(model, 'checkpoint_mint_count', 0)
+            selected = set(model.selected)
+            for ordinal, identifier in enumerate(model.mints, 1):
+                if ordinal > reviewed or identifier in selected:
+                    checkpoint()
+                    verify_id(lifecycle, identifier, ordinal, count)
         member = self.profiles[p.contracts['access'].address]['membership'].address
         require(int(p._call(member,'totalEligible()',block=block)[0],16) == len(model.members), 'Collective member history differs')
         require(p._uint('royalties','totalWeight()',block=block) == sum(model.weights.values()), 'Royalty weight history differs')
@@ -253,18 +277,21 @@ class Earnings:
                 model.begin(emitters,a,b,begin_lower,fee_intake_version=peer.fee_intake_version,royalty_settlement_version=royalty_profile(peer))
                 replayed=self.history_snapshot(peer,cutoff,at,a,b,consumer=model,extra_emitters=tuple(emitters.values()))
                 model.finish()
-                self.reconcile(peer,model,at,a,b,replayed.provenance['minted_count'])
+                self.reconcile(peer,model,at,a,b,replayed.provenance['minted_count'], life)
             provenance.append({'controller':peer.contracts['access'].address,'history':dict(replayed.provenance),
                                'activation_cutoff':None if lower is None else {'block':lower[0],'transaction':lower[1]}})
         result=model.report(self.descriptors)
         if identifier is not None:
+            if p.mint_integration_version == 3:
+                require(model.ordinals.get(identifier) == ordinal,
+                        'Earnings NFT ordinal differs from fixed mint history')
             self.check_paid(p,model,financial,block,lp,royalties)
         prices=(self.prices.read(block,timestamp=header['timestamp']) if self.prices else {a:{'available':False,'usd_per_token_18':None,'reason':'price_not_configured'} for a in self.descriptors})
         value_report(result,self.descriptors,prices)
         result.update(schema=1,chain_id=p.chain,token_id=None if identifier is None else str(identifier),owner=owner,
             lifecycle=life,provenance={'block_number':header['number'],'block_hash':header['hash'],
             'block_timestamp':header['timestamp'],'observed_head':head,'confirmations':p.confirmations,
-            'configuration_sha256':p.identity,'epochs':provenance,'finality':'confirmation_depth_only',
+            'configuration_sha256':p.identity,**artwork_provenance(p),'epochs':provenance,'finality':'confirmation_depth_only',
             'completeness':'Operator-maintained complete ingestion and pinned RPC; not a cryptographic log-completeness proof.'})
         for peer,cutoff,_ in epochs:
             require(p._header(hex(cutoff['number']))==cutoff,'Earnings epoch anchor changed during replay')

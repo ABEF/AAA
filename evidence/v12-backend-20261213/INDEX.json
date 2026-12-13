@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "baseline": "851dfd02733d534d4b85ae092fe069aeaf093475",
+  "build": "fixed-artwork-20261212",
+  "production_approved": false,
+  "scope": "Offline Python backend, real SQLite, synthetic contract replies and traces. Assembled V12 source catalogue for governance reviews. No chain execution, provider, service or website adoption.",
+  "markers": {
+    "mint_integration_version": 3,
+    "mint_artwork_profile": 3,
+    "canonical_schema": 12,
+    "protocol_policy_version": 2,
+    "execution_price_version": 1,
+    "artwork_order_hash": "0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646"
+  },
+  "inventory_deltas": [
+    "python_definitions",
+    "python_digest",
+    "python_files"
+  ],
+  "results": {
+    "new_methods_passed": 36,
+    "affected_existing_passed": 2,
+    "method_names": {
+      "fixed_read_admission": [
+        "tests_python.test_v12_read_admission.FixedReadTests.test_artwork_table_and_boundaries",
+        "tests_python.test_v12_read_admission.FixedReadTests.test_profile_requires_complete_explicit_markers_before_rpc",
+        "tests_python.test_v12_read_admission.FixedReadTests.test_pinned_mint_controls_no_draw_or_checkout_inference",
+        "tests_python.test_v12_read_admission.FixedReadTests.test_inconsistent_mutable_and_immutable_inputs_refused",
+        "tests_python.test_v12_read_admission.FixedReadTests.test_replacement_retains_origin_and_closed_sale_with_zero_local_revision",
+        "tests_python.test_v12_read_admission.FixedReadTests.test_partial_import_never_reports_mint_inventory",
+        "tests_python.test_v12_read_admission.FixedReadTests.test_changed_anchor_after_fixed_read_refuses_result",
+        "tests_python.test_v12_read_admission.FixedReadTests.test_page_composition_refuses_profile_mixing_at_identical_hash"
+      ],
+      "card_and_portfolio": [
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_owner_after_transfer_two_legs_and_original_currencies",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_principal_distribution_and_reward_rights_are_independent",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_mismatched_traits_even_when_ordinal_and_token_getters_agree",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_weight_mismatch_on_detail_collection_and_summary",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_assignment_beyond_minted_supply_cannot_survive_consistent_getters",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_swapped_identifiers_with_matching_weights_traits_and_owners",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_replacement_uses_original_vault_without_guessing_lifetime_claims",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_unavailable_price_and_one_unreadable_token_do_not_erase_funded_eth",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_broken_second_lp_ownership_invalidates_active_position",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_owner_disagreement_blocks_historical_and_current_reconciliation",
+        "tests_python.test_v12_backend_wallet.V12WalletTests.test_reorg_at_final_read_refuses_completed_rows"
+      ],
+      "complete_view": [
+        "tests_python.test_v12_wallet_journey.FixedWalletJourney.test_summary_cards_and_replay_keep_returned_principal_out_of_earnings"
+      ],
+      "replay_recovery": [
+        "tests_python.test_v12_earnings_history.V12CheckpointTests.test_exact_funded_prefix_and_day_with_transfer_growth_conversion_and_payment",
+        "tests_python.test_v12_earnings_history.V12CheckpointTests.test_wrong_ordinal_even_with_repeated_getters_and_wrong_rarity_are_refused",
+        "tests_python.test_v12_earnings_history.V12CheckpointTests.test_portable_history_recovery_retains_checked_catalogue_and_aggregate",
+        "tests_python.test_v12_earnings_history.V12CheckpointTests.test_prepared_parent_admission_keeps_live_child_checks_and_exact_earnings",
+        "tests_python.test_v12_earnings_history.V12CheckpointTests.test_explicit_matched_epochs_preserve_window_without_inheriting_wallet_or_catalogue",
+        "tests_python.test_v12_earnings_history.V12CheckpointTests.test_bad_namespace_even_for_dormant_mint_and_equal_weight_total_switch",
+        "tests_python.test_v12_earnings_history.V12CheckpointTests.test_window_rejects_one_block_short_but_accepts_exact_day_and_refuses_prior_sources"
+      ],
+      "unsigned_actions": [
+        "tests_python.test_v12_preparation.V12UnsignedPreparation.test_exact_native_activation_and_fixed_token_growth",
+        "tests_python.test_v12_preparation.V12UnsignedPreparation.test_exact_approval_and_projection_binding",
+        "tests_python.test_v12_preparation.V12UnsignedPreparation.test_entrant_quote_inconsistent_with_settlement_is_refused",
+        "tests_python.test_v12_preparation.V12UnsignedPreparation.test_mixed_claim_plan_and_direct_claim_without_mint",
+        "tests_python.test_v12_preparation.V12UnsignedPreparation.test_cross_paired_id_and_wrong_weight_stop_every_unsigned_path",
+        "tests_python.test_v12_preparation.V12UnsignedPreparation.test_exact_quote_minimum_signed_delta_and_repeated_trace"
+      ],
+      "management": [
+        "tests_python.test_v12_management.V12UnsignedManagement.test_fixed_source_offline_review_remains_unsigned",
+        "tests_python.test_v12_management.V12UnsignedManagement.test_mixed_catalogue_rejected_before_simulation",
+        "tests_python.test_v12_management.V12UnsignedManagement.test_wrong_origin_rejected_before_principal_return"
+      ],
+      "affected_existing": [
+        "tests_python.test_seadrop_consumer.SeaDropConsumerTests.test_profile_flag_rejects_booleans_unknown_values_and_non7",
+        "tests_python.test_keeper_v12_review.FixedArtworkKeeperReview.test_policy2_requires_explicit_supported_scope"
+      ]
+    },
+    "provenance": "Distinct focused methods across development waves, not a clean suite run. Final regression exercised the positive minimum and signed-delta checks. No aggregate timings or unchanged suites.",
+    "corrections": [
+      "Impossible supply initially failed in test setup. Injected the malformed response after valid fixture construction and checked actual refusal.",
+      "Early synthetic wallet stubs omitted policy and sale revision getters. Supplied the required replies without relaxing production checks.",
+      "Preliminary inventory rejected after final trace change. Refreshed using the same reviewed capsule."
+    ]
+  },
+  "checkpoint": {
+    "kind": "CP2 in a temporary directory, prevalidated parent and child in process",
+    "bytes": 20632,
+    "sha256": "5c8689a1c8f91faac67c69b6d1cde9f4ce934ab523a2673b12c6f7e5295c928e",
+    "semantic_sources": 30,
+    "normalized_sources_digest": "68582074b7dca475e14662ea4774889cafeac454bbd0f59153d161e469000bcd",
+    "catalogue": {
+      "bytes": 7231,
+      "sha256": "1dcc6910655884f1e94a164a816fac423953f571c646b094b376d243b517b334",
+      "synthetic_distinct_bodies": 30
+    },
+    "chain_id": 31337,
+    "first_block": 10,
+    "prefix_through": 21,
+    "tip": 99,
+    "prefix_logs": 22,
+    "suffix_logs": 21,
+    "raw_window": {
+      "after_exclusive": 1032400,
+      "through_inclusive": 1118800,
+      "seconds": 86400
+    },
+    "royalty_per_currency_in_mint_order": {
+      "lifetime": [
+        13,
+        3,
+        0
+      ],
+      "day": [
+        6,
+        3,
+        0
+      ]
+    },
+    "lp_per_asset_owner_collective": {
+      "lifetime": [
+        64,
+        8
+      ],
+      "day": [
+        48,
+        6
+      ]
+    },
+    "replay": "Collection, 3 IDs, transferee aggregate. Older profile, changed anchor and shortened window refused. Separate CP3 used a synthetic two-epoch peer with substituted identity/getter checks. Temporary artifacts not approved or retained for use."
+  },
+  "terminal_view": {
+    "shares": [
+      199,
+      200,
+      0
+    ],
+    "wei": [
+      9,
+      10,
+      0
+    ],
+    "raw_zzz": [
+      100,
+      101,
+      0
+    ],
+    "states": [
+      "paid",
+      "outstanding",
+      "dormant"
+    ]
+  },
+  "excluded": [
+    "Full V12 package, review and signer admission",
+    "HTTP maximum load and actual provider",
+    "Production deployments, complete fees and settlement",
+    "OpenSea checkout and website signoff",
+    "Operating keeper and independent audit"
+  ],
+  "sha256": {
+    "evidence/v12-backend-20261213/INVENTORY.json": "82894233e737a4c1506e3aabdd0a9cee3d6393e4fa79c79ead62740965b26d82",
+    "frontend_api/activation.py": "552cd57792c7cc1a109e81fbe4963848795265104a0c6a9dae77bd28fa3cf414",
+    "frontend_api/activation_config.py": "b8b01117a5d5dcdfd4670c4ae75fa86595c8ebf8fd681d00f10ba8d4d764ff99",
+    "frontend_api/activation_trace.py": "07445f7378ee5dc3e2c722bbd15d9ece68113a539a2a423bb8656f9c293546fc",
+    "frontend_api/claim_planner.py": "964a3bff0ea6132d0197162bd1902c5adaee84427821735234b0d3ace3dafb7d",
+    "frontend_api/collection.py": "c27673615e32ec90b0b37f616a2ab3987ad621e249ed8852b14f6bda2c863594",
+    "frontend_api/earnings.py": "16053678d5bfa4678eb6fb34388e1ecde900e06658c7b138160964ffda9adcdb",
+    "frontend_api/earnings_checkpoint.py": "0ef370e6af94c9004d4b1af5c9ed52a1953beb92013f75e6aa464e43b6d1e776",
+    "frontend_api/earnings_checkpoint_build.py": "16bf7bced475ecb811b6c620741c2fa167672c886e72f53cc7a2c116d49b23f3",
+    "frontend_api/earnings_checkpoint_v3.py": "cdf840a3a305356b242a4e2d8c151299fa2939a46f3014b183131dd26a10c545",
+    "frontend_api/fixed_artwork.py": "e07fd8be69d44a4221a0c23fb65f258a8c9c9cb3fd90e101affa5e1d72b7bf34",
+    "frontend_api/history_recovery.py": "807582a3b4e905bece8f296852fc5ac5b1771290dafef67e888b49dc3f20fd03",
+    "frontend_api/lineage.py": "dc0eb6f1bf89750a537046cb77b45a07c52fb6668decabdb26c83d7c7b9f97b5",
+    "frontend_api/mint_readiness.py": "f99ad1cb63a2892466ea8c49dccd1cbc9bb8ce689d7e047df915b6e4aa4d26c3",
+    "frontend_api/portfolio.py": "874d6283f4a94e9948079ab6f39e1030e0a3170804196d39c68f40fd3405905a",
+    "frontend_api/portfolio_v6.py": "2f99c98df36b2e6608dfdc63890745c615559a6a06aa59d7502806438f3e3ae1",
+    "frontend_api/runtime_catalogue.py": "17ef51f6c73fe4229c4ca7a003ead54b7cc33f92a9cb6db18e0286a3a4a01bcc",
+    "frontend_api/service.py": "ad9ed1ea9615a4dc6d515c09869815986ca6aba5b0f7e9f7424331dc76b7296a",
+    "frontend_api/transactions.py": "54d6dabb574b9d73f533ff25cb0e22908fe57392f568a5a01248259a56fe35d3",
+    "frontend_api/wallet_aggregate.py": "c3384ae063d3c501701be5e2578564a162cb5b4ff00869c02954dfb1987954e7",
+    "frontend_api/wallet_earnings.py": "725ec367a766d75b9cf86fa70de89dd23c64ae14395ab97c0d0a6b7430dbaa00",
+    "frontend_api/wallet_view.py": "5367b989c82eec55645631235aea6ee38b50ddbd7a95e94dcc55f6c4105d29d4",
+    "profiles/fixed-artwork/src/libraries/ZZZFixedArtwork.sol": "ed069ee864701930b2f90aaaf7044258ab51db439f03a3b5594eb857607760d8",
+    "tests_python/test_keeper_v12_review.py": "f8f152c19135670d054f1d698a14461675f9e265b2e953bdbd2e7b65b8436597",
+    "tests_python/test_seadrop_consumer.py": "f7cc8ca14112647ba64924dd96f0398463d53139adb881bb5aad79cf6e53eb02",
+    "tests_python/test_v12_backend_wallet.py": "363ad3e9dd7ef0a4404b4a4f1c9f085f4dc3c20d239df36e9302aca3bb683ad8",
+    "tests_python/test_v12_earnings_history.py": "8e6ebcc8189b285d4da90bf09ffd70c8005aafdfe69ce204a9d46341c7a68152",
+    "tests_python/test_v12_management.py": "39935393d5d3efbf5497cb3763324e2d610588a928c01340e9803099a8fb3831",
+    "tests_python/test_v12_preparation.py": "ce3fba7c4e62d7ecc15e4f1571de32db508b11b0036fba64fb6876e6e97cfb57",
+    "tests_python/test_v12_read_admission.py": "1187aa83cf074517c3f1a6f935a3343e7c5e030e0b4da71e156e821eb5a3bc01",
+    "tests_python/test_v12_wallet_journey.py": "946c2517df0eb38beb0a7f5aeb0201fae356b1571263fa48532fdb767239c679",
+    "tests_python/v12_wallet_fixture.py": "2849741abe8e27b537dacf13ca3c2ceec18675c0439b440d89f435cf92a05658",
+    "zzz_ops/management_base.py": "029c275f5ccebd3f542404816618daba8d24836df4dbce5678ef3ad1d1e04b9f",
+    "zzz_ops/management_custody.py": "7d39f8da134c1ed94b9ae50de7f3e8730506eab37af54fe367f9ac693ca05b1a",
+    "zzz_ops/management_exit.py": "12c7b4183eb274873c97ccec5a4ba977682f36180630db861baafcfcdaa95e17",
+    "zzz_ops/management_review.py": "230d267bdd7bcceb30a5dcff65ba8b47b487684cca273454e582e322ec214aff",
+    "zzz_ops/manual_lp_review.py": "10484a46cfd914631388b9b3c86120dcc6594156919efc259408c6ad836298ca",
+    "zzz_ops/protocol_policy.py": "54187394da12510a119985f1e868a35ea0fdf2d27019ee7f5ead2cb59c51f1a3"
+  }
+}

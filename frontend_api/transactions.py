@@ -14,6 +14,7 @@ import re
 from typing import Any
 
 from frontend_api.service import Projection, ProjectionError, UnknownNFT, ZERO, _bool, _hash, _keys, _quantity, token_id
+from frontend_api.fixed_artwork import expected, provenance, verify_id
 from zzz_ops.abi import address, calldata, decode_words, keccak256
 from zzz_ops.work_budget import bounded_request, expire_at
 from frontend_api.transaction_gas import (DEFAULT_GAS_LIMIT, GasReview,
@@ -128,6 +129,18 @@ def _claim_results(raw: Any, count: int) -> list[int]:
     return [int(word, 16) for word in words[2:]]
 
 
+def _activation_weight(p, identifier, ordinal, block):
+    """Caller verified both ordinal mappings and current ownership at this hash."""
+    weight = p._uint('royalties', 'weightOf(uint256)', identifier, block=block)
+    if weight > 3:
+        raise ProjectionError('NFT activation weight exceeds the reviewed bound')
+    # The deployment proof pins the complete order. Use it without adding
+    # another series of RPC calls per trial or trusting a displayed trait.
+    if p.mint_integration_version == 3 and weight and weight != expected(ordinal)[0] + 1:
+        raise ProjectionError('Activation weight differs from the fixed artwork ordinal')
+    return weight
+
+
 class Transactions:
     def __init__(self, projection: Projection, config):
         self.projection = projection
@@ -178,7 +191,7 @@ class Transactions:
     def prepare(self, payload: Any) -> dict[str, Any]:
         action, owner, claims = _parse(payload)
         p = self.projection
-        if action == 'mint' and p.mint_integration_version == 2:
+        if action == 'mint' and p.mint_integration_version != 1:
             raise TransactionInputError('Use OpenSea for this collection; direct mint transaction preparation is disabled')
         header, head, block = p._snapshot()
         self._fresh(header)
@@ -236,6 +249,7 @@ class Transactions:
         else:
             health = {}
             lp_assets, royalty_assets = p._admitted(block, asset_health=health)
+            minted = p._uint('nft', 'mintedCount()', block=block) if p.mint_integration_version == 3 else None
             checked = set()
             inactive = set()
             for entry in claims:
@@ -249,6 +263,8 @@ class Transactions:
                         raise UnknownNFT('NFT has no canonical mint ordinal')
                     if ordinal > 1000 or p._uint('nft', 'tokenAtOrdinal(uint256)', ordinal, block=block) != entry.token_id:
                         raise ProjectionError('Inconsistent NFT mint identity')
+                    if minted is not None:
+                        verify_id(lifecycle, entry.token_id, ordinal, minted)
                     if p._addr('nft', 'ownerOf(uint256)', entry.token_id, block=block) != owner:
                         raise TransactionInputError('Wallet does not own every selected NFT')
                     if p.accounting_version in (3,4,5,6,7):
@@ -257,9 +273,7 @@ class Transactions:
                         # Zero means never activated, not parked/outbound LP.
                         # Mirror the current read projection's integrity guard
                         # without querying optional currencies or historic codecs.
-                        weight = p._uint('royalties', 'weightOf(uint256)', entry.token_id, block=block)
-                        if weight > 3:
-                            raise ProjectionError('NFT activation weight exceeds the reviewed bound')
+                        weight = _activation_weight(p, entry.token_id, ordinal, block)
                         if weight == 0:
                             inactive.add(entry.token_id)
                     checked.add(entry.token_id)
@@ -311,7 +325,7 @@ class Transactions:
                            'confirmations': p.confirmations, 'protocol_finalized': False,
                            'eip1898_require_canonical': True, 'deployment_block': p.start,
                            'deployment_block_hash': p.start_hash, 'configuration_sha256': p.identity,
-                           'transaction_configuration_sha256': self.config.identity},
+                           'transaction_configuration_sha256': self.config.identity, **provenance(p)},
             'network_gas': gas,
             'simulation': {'succeeded': True, 'gas_cap': str(gas_review.effective),
                            'gas_estimate': gas['estimated_units'], 'balance_overrides': False},

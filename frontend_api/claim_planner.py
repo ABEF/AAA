@@ -12,8 +12,9 @@ import re
 from functools import partial
 
 from frontend_api.service import ProjectionError, _bool, _quantity
+from frontend_api.fixed_artwork import provenance, verify_id
 from frontend_api.transactions import (DRAFT_LIFETIME, MAX_CLAIMS,
-    MAX_SNAPSHOT_AGE, TransactionInputError, GasHeadroomError, _parse)
+    MAX_SNAPSHOT_AGE, TransactionInputError, GasHeadroomError, _activation_weight, _parse)
 from zzz_ops.abi import keccak256
 from zzz_ops.errors import RemoteRPCError, RpcError, WorkLimit
 from zzz_ops.work_budget import bounded_request, checkpoint, expire_at
@@ -29,6 +30,7 @@ _IDENTITY = (
     'access()', 'nft()', 'royalties()', 'royaltyRewards()', 'claimRouter()',
     'LP_ALLOCATION_VERSION()', 'canonicalModule()', 'rewards()', 'moduleAt(uint8)',
     'seaDropMint()', 'MINT_INTEGRATION_VERSION()', 'seaDrop()', 'seaDropCodeHash()',
+    'MINT_ARTWORK_PROFILE()', 'artworkOrderHash()',
     'canonicalChainId()', 'ACCOUNTING_VERSION()', 'GOVERNANCE_VERSION()',
     'CUSTODY_VERSION()', 'SCHEMA()', 'migrationBudget()', 'vault()',
     'portfolioPolicy()', 'strategy()', 'rebalanceConfirmation()',
@@ -228,6 +230,7 @@ class ClaimPlanner:
             opening = _bool(p._call(p.contracts['royalties'].address, 'royaltiesOpen()', block=block)[0])
 
         entries, ownership, eligible = [], {}, []
+        minted = p._uint('nft', 'mintedCount()', block=block) if p.mint_integration_version == 3 else None
         for index, claim in enumerate(claims):
             checkpoint()
             row = dict(selection_index=index, token_id=str(claim.token_id), asset=claim.asset,
@@ -246,12 +249,13 @@ class ClaimPlanner:
                 else:
                     if ordinal > 1000 or p._uint('nft', 'tokenAtOrdinal(uint256)', ordinal, block=block) != claim.token_id:
                         raise ProjectionError('Claim planning NFT identity is inconsistent')
+                    if minted is not None:
+                        verify_id(lifecycle, claim.token_id, ordinal, minted)
                     if p._addr('nft', 'ownerOf(uint256)', claim.token_id, block=block) != owner:
                         ownership[claim.token_id] = 'wallet_not_current_owner'
                     else:
-                        weight = p._uint('royalties', 'weightOf(uint256)', claim.token_id, block=block) if p.accounting_version in (3,4,5,6,7) else None
-                        if weight is not None and weight > 3:
-                            raise ProjectionError('Claim planning activation weight is inconsistent')
+                        weight = (_activation_weight(p, claim.token_id, ordinal, block)
+                                  if p.accounting_version in (3,4,5,6,7) else None)
                         ownership[claim.token_id] = weight
             state = ownership[claim.token_id]
             if isinstance(state, str):
@@ -339,7 +343,7 @@ class ClaimPlanner:
                 block_timestamp=header['timestamp'],observed_head=head,configuration_sha256=p.identity,
                 transaction_configuration_sha256=self.transactions.config.identity,
                 accounting_version=p.accounting_version,custody_version=p.custody_version,
-                **({'mint_integration_version': 2} if p.mint_integration_version == 2 else {}),
+                **({'mint_integration_version': 2} if p.mint_integration_version == 2 else provenance(p)),
                 royalty_reporting_schema=schema or None,
                 eip1898_require_canonical=True,protocol_finalized=False),
             replan_after_confirmation=True,automatic_submission=False,production_approved=False,

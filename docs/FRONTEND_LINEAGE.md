@@ -6,14 +6,12 @@ only reviewed financial prefixes are seeded. Ordinary NFT balances, ownership,
 claim-history and transaction preparation keep their existing raw-history paths.
 No contract, automatic graph adoption or running service changes.
 
-**Mint-profile boundary:** the backend implements explicit opt-in
-`mint_integration_version:2` for accounting7/V10 reads and owned reward claims.
-On accounting7, omitted/default1 retains the historical direct-mint/V9 profile; source9 website
-configurations are unchanged. [SeaDrop mint2/schema17/V10](OPENSEA_MINT.md) still
-requires reviewed matching deployment/configuration and operating acceptance.
-No existing service, checkpoint, journal, served site or signer is upgraded or
-relabeled by these source changes.
-
+For the selected release use [V12 read settings](FRONTEND_API.md#fixed-artwork-v12)
+and a [new matching history](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore).
+Explicit mint3 requires Policy2 and canonical V12. Mint2 selects V10 and
+default1 retains V9 for accounting7. Keep deployment, consumer and history
+identities separate. No previous checkpoint, service or signing configuration
+is upgraded by these sources.
 
 The confirmed NFT endpoint returns lifetime LP and royalty claim totals
 across the complete configured lineage of replacement deployments. These include
@@ -43,6 +41,15 @@ exit does not relocate NFT identities or reward ledgers, and permanently blocks
 canonical replacement. No operator-controlled custody exit remains. See
 [holder return](HOLDER_COLLECTIVE_EXIT.md).
 
+For V12 every predecessor must explicitly repeat `mint_integration_version:3`,
+`mint_artwork_profile:3`, `protocol_policy_version:2`, `canonical_schema:12`
+and `execution_price_version:1` alongside its own accounting7, custody5, reporting5,
+contract pins, assets, deployment, history and retirement transaction. Do not copy
+successor role addresses or inject its wallet batching settings. The original
+mint chain and Vault determine every token ID, even after replacement. Missing
+or mixed epochs cannot support lifetime claims. Check receipt pairs and replay
+the financial suffix before relying on [checkpoint3](EARNINGS_CHECKPOINTS.md).
+
 ## Operator configuration
 
 Schema 2 accepts an optional `predecessors` array. Omit it for the original
@@ -62,7 +69,7 @@ optional with their historical defaults noted below:
 | `execution_price_version` | Optional per peer: omit or integer0 for original LP2; integer1 only with accounting7 and the reviewed execution1/LP3 graph. Boolean, string and unknown values reject. It is never inherited from the successor. |
 | `royalty_reporting` | For current exact royalty readers, declare each peer's matching schema5 original-currency profile explicitly; it is not inherited. |
 | `deployment_block`, `deployment_block_hash` | Reviewed sealed-deployment anchor, at or before its outgoing retirement; the destination anchor must also precede that handoff |
-| `contracts` | Complete fresh7 graph, including `rewards_canonical`, `principal_exit`, ProtocolPolicy1/Portfolio2/Manager/math/physical executor/core bindings. Historical accounting4 retains its nine base pins; accounting3 retains eight. Use the [API configuration format](FRONTEND_API.md#deployment-configuration). |
+| `contracts` | Complete fresh7 graph, including `rewards_canonical`, `principal_exit`, matching ProtocolPolicy (V12 uses 2)/Portfolio2/Manager/math/physical executor/core bindings. Historical accounting4 retains its nine base pins; accounting3 retains eight. Use the [API configuration format](FRONTEND_API.md#deployment-configuration). |
 | `assets` | Exact historical LP/royalty asset union and descriptors at retirement, using the same API format |
 | `history` | Separate complete creation-to-retirement indexer history, using the [history configuration](FRONTEND_HISTORY.md#configuration-and-genuine-coverage) |
 | `retirement_transaction_hash` | Successful source-retirement transaction containing the matching successor activation |
