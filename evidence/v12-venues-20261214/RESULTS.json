@@ -1,0 +1,1778 @@
+{
+  "admitted": [],
+  "block": 137590000,
+  "current": {
+    "external": {
+      "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551": {
+        "active_L": 2183174546570489921452,
+        "fee_ppm": [
+          10999,
+          10999
+        ],
+        "local_mark_only": {
+          "Insufficient continuous depth": 6,
+          "insufficient main allocation": 4,
+          "swap output floor": 2
+        },
+        "matched": {
+          "pre-swap venue deviation": 12
+        },
+        "passes_initial_spot_screen": false,
+        "positive_eth_capacity": {
+          "amount_in": 101249685316567030,
+          "amount_out": 4856790289466018934567,
+          "sqrt_x96": 17360633629095344311608000682648,
+          "stop": "band"
+        },
+        "positive_zzz_capacity": {
+          "amount_in": 163831660297299,
+          "amount_out": 3307110165,
+          "sqrt_x96": 17536888241349456170608166986407,
+          "stop": "gap"
+        },
+        "price_wei": 20410521396760
+      },
+      "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417": {
+        "active_L": 1824799176298748,
+        "fee_ppm": [
+          11005,
+          11005
+        ],
+        "local_mark_only": {
+          "Insufficient continuous depth": 6,
+          "post-swap venue deviation": 6
+        },
+        "matched": {
+          "pre-swap venue deviation": 12
+        },
+        "passes_initial_spot_screen": false,
+        "positive_eth_capacity": {
+          "amount_in": 36050013137,
+          "amount_out": 9530012602910020,
+          "sqrt_x96": 40755204673044478865862662013880,
+          "stop": "band"
+        },
+        "positive_zzz_capacity": {
+          "amount_in": 9540169089887716,
+          "amount_out": 34599447867,
+          "sqrt_x96": 41578625323306465801274496174824,
+          "stop": "band"
+        },
+        "price_wei": 3703557452487
+      },
+      "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747": {
+        "active_L": 265494416382117651707,
+        "fee_ppm": [
+          11013,
+          11013
+        ],
+        "local_mark_only": {
+          "Insufficient continuous depth": 6,
+          "insufficient main allocation": 1,
+          "post-swap venue deviation": 4,
+          "swap output floor": 1
+        },
+        "matched": {
+          "pre-swap venue deviation": 12
+        },
+        "passes_initial_spot_screen": false,
+        "positive_eth_capacity": {
+          "amount_in": 6825678739994256,
+          "amount_out": 1065460129899496393279,
+          "sqrt_x96": 31317457067439800646973407469740,
+          "stop": "band"
+        },
+        "positive_zzz_capacity": {
+          "amount_in": 3685802303845406,
+          "amount_out": 22863086891,
+          "sqrt_x96": 31635410033373313693355141608497,
+          "stop": "gap"
+        },
+        "price_wei": 6272089713802
+      },
+      "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155": {
+        "active_L": 153164206016781120327,
+        "fee_ppm": [
+          11008,
+          11008
+        ],
+        "local_mark_only": {
+          "Insufficient continuous depth": 2,
+          "insufficient main allocation": 3,
+          "post-swap venue deviation": 7
+        },
+        "matched": {
+          "Insufficient continuous depth": 2,
+          "insufficient main allocation": 2,
+          "post-swap venue deviation": 7,
+          "swap output floor": 1
+        },
+        "passes_initial_spot_screen": true,
+        "positive_eth_capacity": {
+          "amount_in": 2616629671051227,
+          "amount_out": 925001364393633261018,
+          "sqrt_x96": 47129167588966719098184382152947,
+          "stop": "band"
+        },
+        "positive_zzz_capacity": {
+          "amount_in": 925989981442899577032,
+          "amount_out": 2511335208808139,
+          "sqrt_x96": 48081368176201030742158044743023,
+          "stop": "band"
+        },
+        "price_wei": 2769527646684
+      }
+    },
+    "observer_wei": 2776284976322,
+    "per_order": [
+      {
+        "after_x96": 17126675873427810897774259716324,
+        "amount_in": 238866058548332402,
+        "amount_out": 11303621831900906880001,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8687,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 84317258269172579636984,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "edge_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 15661315510311878935188426683255,
+        "amount_in": 1194330292741662004,
+        "amount_out": 51682413221036260287247,
+        "budget_eth": 5,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8799,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 421586291345862896066989,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "edge_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 9554642341933296022,
+        "budget_eth": 40,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_eth",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 17071939372962356800781450411313,
+        "amount_in": 271607093356787679,
+        "amount_out": 12811915483959394906832,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8691,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 95874506313209373642897,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "full_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 15435045371709569646911648707156,
+        "amount_in": 1358035466783938389,
+        "amount_out": 57917408348641301148685,
+        "budget_eth": 5,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8816,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 479372531566046866096548,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "full_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 10864283734271507109,
+        "budget_eth": 40,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_eth",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 87530234141373092459684,
+        "budget_eth": 1,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 437651170706865459416869,
+        "budget_eth": 5,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 3501209365654923672093205,
+        "budget_eth": 40,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 122053305055231531380162,
+        "budget_eth": 1,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 610266525276157656540615,
+        "budget_eth": 5,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 4882132202209261248002597,
+        "budget_eth": 40,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "after_x96": 15938679300805615257346401147177,
+        "amount_in": 1000000000000000000,
+        "amount_out": 44039505089256552077616,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8778,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 352989699673516987221965,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "whole",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 11680654478984478811723635996469,
+        "amount_in": 5000000000000000000,
+        "amount_out": 161371664698430690929732,
+        "budget_eth": 5,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 9104,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 1764948498367584936109827,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "whole",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 40000000000000000000,
+        "budget_eth": 40,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 17536886477004408396070604126499,
+        "amount_in": 1000000000000,
+        "amount_out": 48455445189534217,
+        "budget_eth": 0,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8655,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 352989699673516987,
+        "own_mark": null,
+        "passes_floor": false,
+        "scenario": "small",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 360193571095350222468216,
+        "budget_eth": 1,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 1800967855476751112341083,
+        "budget_eth": 5,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 14407742843814008898728664,
+        "budget_eth": 40,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 48994338780522867,
+        "budget_eth": 0,
+        "id": "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "small",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "after_x96": 16146652849220212168276709982001,
+        "amount_in": 238867088739294507,
+        "amount_out": 9841454206121431354099,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8857,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 84317621915970899452454,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "edge_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 15980709047952837003929184458694,
+        "amount_in": 1194335443696472528,
+        "amount_out": 48685976868821658022906,
+        "budget_eth": 5,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8869,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 421588109579854494791346,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "edge_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 14662191616383170163847326848387,
+        "amount_in": 9554683549571780212,
+        "amount_out": 357327427247408729725411,
+        "budget_eth": 40,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8962,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 3372704876638835954094899,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "edge_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 16140909423575157393175873424995,
+        "amount_in": 271608268238924059,
+        "amount_out": 11185889044464054309845,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8857,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 95874921034501846199123,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "full_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 15952618608997663325573821873756,
+        "amount_in": 1358041341194620290,
+        "amount_out": 55261454134413048875553,
+        "budget_eth": 5,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8871,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 479374605172509229230670,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "full_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 14475104934601691146662356801417,
+        "amount_in": 10864330729556962306,
+        "amount_out": 401120947074239849718312,
+        "budget_eth": 40,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8975,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 3834996841380073828903512,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "full_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 87530585225527873028183,
+        "budget_eth": 1,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 437652926127639362259367,
+        "budget_eth": 5,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 3501223409021114894472995,
+        "budget_eth": 40,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 122053794611575848953870,
+        "budget_eth": 1,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 610268973057879242968379,
+        "budget_eth": 5,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 4882151784463033941225674,
+        "budget_eth": 40,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "after_x96": 16014183929336027896267125682072,
+        "amount_in": 1000000000000000000,
+        "amount_out": 40850096416586863761149,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8866,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 352989699673516987221965,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "whole",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 15352266995217179965283358566377,
+        "amount_in": 5000000000000000000,
+        "amount_out": 195793198550162217677237,
+        "budget_eth": 5,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8913,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 1764948498367584936109827,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "whole",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 40000000000000000000,
+        "budget_eth": 40,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 32122508300411435244459947939284,
+        "amount_in": 1000000000000,
+        "amount_out": 208360033773498056,
+        "budget_eth": 0,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 4216,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 352989699673516987,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "small",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 360193571095350222468216,
+        "budget_eth": 1,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 1800967855476751112341083,
+        "budget_eth": 5,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 14407742843814008898728664,
+        "budget_eth": 40,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "after_x96": 52763139789959009771871488662061,
+        "amount_in": 270010662134715144,
+        "amount_out": 771673355882,
+        "budget_eth": 0,
+        "final_spot": false,
+        "gross_loss_bps_ceil": -294,
+        "id": "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 734634013836,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": true,
+        "scenario": "small",
+        "status": "quoted",
+        "zero_for_one": false
+      },
+      {
+        "after_x96": 26864129328159756127861327878575,
+        "amount_in": 238868462341518590,
+        "amount_out": 30543634561691480997854,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 6451,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 84318106783407449385607,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "edge_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 1194342311707592943,
+        "budget_eth": 5,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_eth",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 9554738493660743535,
+        "budget_eth": 40,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_eth",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 26627795664464864789502595279922,
+        "amount_in": 271609834764718723,
+        "amount_out": 34226732253354848602122,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 6502,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 95875474001971635462023,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "full_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 1358049173823593610,
+        "budget_eth": 5,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_eth",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 10864393390588748872,
+        "budget_eth": 40,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_eth",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 87531053342115337234689,
+        "budget_eth": 1,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 437655266710576684012281,
+        "budget_eth": 5,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 3501242133684613469576891,
+        "budget_eth": 40,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 122054447359477321520559,
+        "budget_eth": 1,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 610272236797386606882406,
+        "budget_eth": 5,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 4882177894379092853258279,
+        "budget_eth": 40,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "after_x96": 22857214266001427838186923946829,
+        "amount_in": 1000000000000000000,
+        "amount_out": 107236587129884633322114,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 7023,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 352989699673516987221965,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "whole",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 5000000000000000000,
+        "budget_eth": 5,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 40000000000000000000,
+        "budget_eth": 40,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 31635361891002637406579694085996,
+        "amount_in": 1000000000000,
+        "amount_out": 157680386299672832,
+        "budget_eth": 0,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 5623,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "initial_spot": false,
+        "minimum_at_comparison_mark": 352989699673516987,
+        "own_mark": null,
+        "passes_floor": false,
+        "scenario": "small",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 360193571095350222468216,
+        "budget_eth": 1,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 1800967855476751112341083,
+        "budget_eth": 5,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 14407742843814008898728664,
+        "budget_eth": 40,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 159436494953090703,
+        "budget_eth": 0,
+        "id": "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "small",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "after_x96": 24708036380174439958738632729645,
+        "amount_in": 238867603838216747,
+        "amount_out": 44269623410556309724388,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 4855,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 84317803740584763102334,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "edge_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 8453234439850405636962824820800,
+        "amount_in": 1194338019191083729,
+        "amount_out": 75730178537650568068263,
+        "budget_eth": 5,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8240,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 421589018702923813393736,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "edge_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 1250523515849228718691737457605,
+        "amount_in": 9554704153528669824,
+        "amount_out": 89654488591470320673076,
+        "budget_eth": 40,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 9740,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 3372712149623390504325974,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "edge_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 23181874373306919721425256644449,
+        "amount_in": 271608855683916754,
+        "amount_out": 47224198947690223182108,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 5173,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 95875128396533392318553,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "full_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 7596479743820638683128330208353,
+        "amount_in": 1358044278419583767,
+        "amount_out": 77386460200688280834886,
+        "budget_eth": 5,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 8418,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 479375641982666960533801,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "full_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 1103264261896125899533646126077,
+        "amount_in": 10864354227356670130,
+        "amount_out": 89939170780159093140142,
+        "budget_eth": 40,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 9771,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 3835005135861335682152482,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "full_eth",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 87530760768661415337534,
+        "budget_eth": 1,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 437653803843307074526508,
+        "budget_eth": 5,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 3501230430746456591529544,
+        "budget_eth": 40,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "edge_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 122054039391220720028861,
+        "budget_eth": 1,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 610270196956103598343334,
+        "budget_eth": 5,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 4882161575648828783144731,
+        "budget_eth": 40,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "full_zzz",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "after_x96": 9759960861831125090428440391995,
+        "amount_in": 1000000000000000000,
+        "amount_out": 73204009703837313208834,
+        "budget_eth": 1,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 7968,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 352989699673516987221965,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "whole",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 2333950220008255307252601006570,
+        "amount_in": 5000000000000000000,
+        "amount_out": 87560003680375495279374,
+        "budget_eth": 5,
+        "final_spot": false,
+        "gross_loss_bps_ceil": 9514,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 1764948498367584936109827,
+        "own_mark": "spot+gross+additional",
+        "passes_floor": false,
+        "scenario": "whole",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 40000000000000000000,
+        "budget_eth": 40,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": true
+      },
+      {
+        "after_x96": 47607463845272716009203410105488,
+        "amount_in": 1000000000000,
+        "amount_out": 357096331535784630,
+        "budget_eth": 0,
+        "final_spot": true,
+        "gross_loss_bps_ceil": 86,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 352989699673516987,
+        "own_mark": null,
+        "passes_floor": true,
+        "scenario": "small",
+        "status": "quoted",
+        "zero_for_one": true
+      },
+      {
+        "amount_in": 360193571095350222468216,
+        "budget_eth": 1,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 1800967855476751112341083,
+        "budget_eth": 5,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "amount_in": 14407742843814008898728664,
+        "budget_eth": 40,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "own_mark": "Insufficient continuous depth",
+        "scenario": "whole",
+        "status": "incomplete_input",
+        "zero_for_one": false
+      },
+      {
+        "after_x96": 47607833280688609825071967833205,
+        "amount_in": 361072402074511604,
+        "amount_out": 988988162717,
+        "budget_eth": 0,
+        "final_spot": true,
+        "gross_loss_bps_ceil": 135,
+        "id": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+        "initial_spot": true,
+        "minimum_at_comparison_mark": 982391087538,
+        "own_mark": null,
+        "passes_floor": true,
+        "scenario": "small",
+        "status": "quoted",
+        "zero_for_one": false
+      }
+    ],
+    "quoted": {
+      "incomplete_input": 49,
+      "quoted": 31
+    }
+  },
+  "gas_verified": false,
+  "historical": {
+    "attempts": 462,
+    "distinct_source_blocks": 154,
+    "input_wei": {
+      "1": [
+        125049163868072141,
+        286067699806411930
+      ],
+      "5": [
+        630948813105476993,
+        1431145212995203786
+      ],
+      "40": [
+        5092712314684739779,
+        11457145043182447471
+      ]
+    },
+    "outcomes_by_size": {
+      "1": {
+        "Insufficient continuous depth": 24,
+        "No active historical depth": 1,
+        "insufficient main allocation": 79,
+        "post-swap venue deviation": 62,
+        "pre-swap venue deviation": 321,
+        "swap output floor": 53
+      },
+      "5": {
+        "Insufficient continuous depth": 32,
+        "No active historical depth": 1,
+        "insufficient main allocation": 24,
+        "post-swap venue deviation": 151,
+        "pre-swap venue deviation": 321,
+        "swap output floor": 11
+      },
+      "40": {
+        "Insufficient continuous depth": 55,
+        "No active historical depth": 1,
+        "post-swap venue deviation": 163,
+        "pre-swap venue deviation": 321
+      }
+    },
+    "successes": [],
+    "venues": {
+      "0x012aa49a334942d5d1c4a6bb1e244b3d3066b00249f6f5fd8a35a9146583e551": {
+        "active": 93,
+        "positions": 93,
+        "sampled_l": 23
+      },
+      "0x07ee2b09374d11c2d87d0a0418481394a03bc05f01282e2f799b69dfa4c65417": {
+        "active": 154,
+        "aligned": 27,
+        "positions": 154,
+        "sampled_l": 48
+      },
+      "0x19820dbeeaeb726070d4db09e562d6860e94ff4f81b3e2fc00a402842b7d1747": {
+        "active": 117,
+        "aligned": 54,
+        "positions": 139,
+        "sampled_l": 38
+      },
+      "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155": {
+        "active": 154,
+        "aligned": 137,
+        "positions": 154,
+        "sampled_l": 45
+      }
+    }
+  },
+  "pool_counts": {
+    "active": 4,
+    "all": 102,
+    "alternates": 46,
+    "destination_excluded": 1,
+    "hooks": 7,
+    "static_fee_at_least_200bps": 48
+  },
+  "production_approved": false,
+  "qualifying_references": [],
+  "synthetic": {
+    "cases": [
+      {
+        "budget_eth": 1,
+        "cases": [
+          {
+            "before": 999999999999993211,
+            "distance_bps": 9253,
+            "idle": [
+              0,
+              59
+            ],
+            "inventory": [
+              967522059024023443,
+              11698345541960999855412
+            ],
+            "main": [
+              125600,
+              131000,
+              1446705696374854092987
+            ],
+            "residual": [
+              128200,
+              129200,
+              4831868340317006054877
+            ],
+            "retained": 995910975494097366,
+            "scenario": "edge_eth",
+            "screened_order": {
+              "amount_in": 238867603838216747,
+              "amount_in_wei": 238867603838216747,
+              "amount_out": 84565734906419324574080,
+              "fee_ppm": 11008,
+              "minimum_out": 84317803740584763102334,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47255895884497862899444933606262,
+              "zero_for_one": true
+            },
+            "zero_impact_order": {
+              "amount_in": 238867603838216747,
+              "amount_in_wei": 238867603838216747,
+              "amount_out": 85091462609174468278350,
+              "fee_ppm": 11008,
+              "minimum_out": 84317803740584763102334,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": true
+            }
+          },
+          {
+            "before": 1000000000000000000,
+            "distance_bps": 10248,
+            "idle": [
+              0,
+              60
+            ],
+            "inventory": [
+              1000000000000000000,
+              0
+            ],
+            "main": [
+              125600,
+              131000,
+              1443874322161517033073
+            ],
+            "residual": [
+              128200,
+              129200,
+              4836900817829904160714
+            ],
+            "retained": 995124611993943809,
+            "scenario": "full_eth",
+            "screened_order": {
+              "amount_in": 271608855683916754,
+              "amount_in_wei": 271608855683916754,
+              "amount_out": 96075680253554848532056,
+              "fee_ppm": 11008,
+              "minimum_out": 95875128396533392318553,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47215910500595638804374186719374,
+              "zero_for_one": true
+            },
+            "zero_impact_order": {
+              "amount_in": 271608855683916754,
+              "amount_in_wei": 271608855683916754,
+              "amount_out": 96754831615433200812363,
+              "fee_ppm": 11008,
+              "minimum_out": 95875128396533392318553,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": true
+            }
+          },
+          {
+            "before": 999999999999810900,
+            "distance_bps": 8620,
+            "idle": [
+              0,
+              0
+            ],
+            "inventory": [
+              95146290510294889,
+              325922488939971474169046
+            ],
+            "main": [
+              125600,
+              131000,
+              1438752401042425172661
+            ],
+            "residual": [
+              126800,
+              127600,
+              6088964281853687728243
+            ],
+            "retained": 995692797914898526,
+            "scenario": "edge_zzz",
+            "screened_order": {
+              "amount_in": 89393196144999775172156,
+              "amount_in_wei": 248180987442820468,
+              "amount_out": 243873785357856230,
+              "fee_ppm": 11008,
+              "minimum_out": 243217367693913229,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47856808156747317457357100272756,
+              "zero_for_one": false
+            },
+            "zero_impact_order": {
+              "amount_in": 87530760768661415337534,
+              "amount_in_wei": 243010336088120589,
+              "amount_out": 240335278308462557,
+              "fee_ppm": 11008,
+              "minimum_out": 238150129366308407,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": false
+            }
+          },
+          {
+            "before": 999999999999791015,
+            "distance_bps": 10447,
+            "idle": [
+              0,
+              9
+            ],
+            "inventory": [
+              0,
+              360193571095350222468151
+            ],
+            "main": [
+              125600,
+              131000,
+              1431094909992785173575
+            ],
+            "residual": [
+              126800,
+              127600,
+              6100178486416893691793
+            ],
+            "retained": 993193727663194896,
+            "scenario": "full_zzz",
+            "screened_order": {
+              "amount_in": 123914504482659231766668,
+              "amount_in_wei": 344021977143663843,
+              "amount_out": 337215704806995830,
+              "fee_ppm": 11008,
+              "minimum_out": 337141537600720109,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47975414532129664732649364497276,
+              "zero_for_one": false
+            },
+            "zero_impact_order": {
+              "amount_in": 122054039391220720028861,
+              "amount_in_wei": 338856795861330487,
+              "amount_out": 335126660252488961,
+              "fee_ppm": 11008,
+              "minimum_out": 332079659944034478,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": false
+            }
+          }
+        ],
+        "direction_capacity": [
+          {
+            "amount_in": 390090812649655846,
+            "amount_out": 137564855241033430088298,
+            "sqrt_x96": 47071777705901374718801922249649,
+            "stop": "band"
+          },
+          {
+            "amount_in": 137711880928244478953072,
+            "amount_out": 374393366886376276,
+            "sqrt_x96": 48022818784424802163194123486179,
+            "stop": "band"
+          }
+        ],
+        "first_passing_integer_multiple": 38,
+        "liquidity": 22806128927586236050851,
+        "virtual_eth_wei": 38000000000000000000
+      },
+      {
+        "budget_eth": 5,
+        "cases": [
+          {
+            "before": 4999999999999966062,
+            "distance_bps": 9253,
+            "idle": [
+              0,
+              51
+            ],
+            "inventory": [
+              4837610295120117219,
+              58491727709804999277076
+            ],
+            "main": [
+              125600,
+              131000,
+              7233528481874270432860
+            ],
+            "residual": [
+              128200,
+              129200,
+              24159341701585030511147
+            ],
+            "retained": 4979554877470486842,
+            "scenario": "edge_eth",
+            "screened_order": {
+              "amount_in": 1194338019191083729,
+              "amount_in_wei": 1194338019191083729,
+              "amount_out": 422828674532096620735861,
+              "fee_ppm": 11008,
+              "minimum_out": 421589018702923813393736,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47255895884497862900928012787358,
+              "zero_for_one": true
+            },
+            "zero_impact_order": {
+              "amount_in": 1194338019191083729,
+              "amount_in_wei": 1194338019191083729,
+              "amount_out": 425457313045872339230593,
+              "fee_ppm": 11008,
+              "minimum_out": 421589018702923813393736,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": true
+            }
+          },
+          {
+            "before": 5000000000000000000,
+            "distance_bps": 10248,
+            "idle": [
+              0,
+              46
+            ],
+            "inventory": [
+              5000000000000000000,
+              0
+            ],
+            "main": [
+              125600,
+              131000,
+              7219371610807585154694
+            ],
+            "residual": [
+              128200,
+              129200,
+              24184504089149520915719
+            ],
+            "retained": 4975623059969719057,
+            "scenario": "full_eth",
+            "screened_order": {
+              "amount_in": 1358044278419583767,
+              "amount_in_wei": 1358044278419583767,
+              "amount_out": 480378401267774241949971,
+              "fee_ppm": 11008,
+              "minimum_out": 479375641982666960533801,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47215910500595638804867716362638,
+              "zero_for_one": true
+            },
+            "zero_impact_order": {
+              "amount_in": 1358044278419583767,
+              "amount_in_wei": 1358044278419583767,
+              "amount_out": 483774158077166003341432,
+              "fee_ppm": 11008,
+              "minimum_out": 479375641982666960533801,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": true
+            }
+          },
+          {
+            "before": 4999999999999054500,
+            "distance_bps": 8620,
+            "idle": [
+              0,
+              0
+            ],
+            "inventory": [
+              475731452551474447,
+              1629612444699857370124942
+            ],
+            "main": [
+              125600,
+              131000,
+              7193762005212125850575
+            ],
+            "residual": [
+              126800,
+              127600,
+              30444821409268438739675
+            ],
+            "retained": 4978463989574492637,
+            "scenario": "edge_zzz",
+            "screened_order": {
+              "amount_in": 446965980724998873710871,
+              "amount_in_wei": 1240904937214102335,
+              "amount_out": 1219368926789281145,
+              "fee_ppm": 11008,
+              "minimum_out": 1216086838469566145,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47856808156747317455879787476995,
+              "zero_for_one": false
+            },
+            "zero_impact_order": {
+              "amount_in": 437653803843307074526508,
+              "amount_in_wei": 1215051680440602940,
+              "amount_out": 1201676391542312783,
+              "fee_ppm": 11008,
+              "minimum_out": 1190750646831542033,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": false
+            }
+          },
+          {
+            "before": 4999999999998955079,
+            "distance_bps": 10447,
+            "idle": [
+              0,
+              18
+            ],
+            "inventory": [
+              0,
+              1800967855476751112341031
+            ],
+            "main": [
+              125600,
+              131000,
+              7155474549963925859392
+            ],
+            "residual": [
+              126800,
+              127600,
+              30500892432084468560668
+            ],
+            "retained": 4965968638315974491,
+            "scenario": "full_zzz",
+            "screened_order": {
+              "amount_in": 619572522413296157046442,
+              "amount_in_wei": 1720109885718319211,
+              "amount_out": 1686078524034979148,
+              "fee_ppm": 11008,
+              "minimum_out": 1685707688003600540,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47975414532129664731421489776516,
+              "zero_for_one": false
+            },
+            "zero_impact_order": {
+              "amount_in": 610270196956103598343334,
+              "amount_in_wei": 1694283979306652433,
+              "amount_out": 1675633301262444803,
+              "fee_ppm": 11008,
+              "minimum_out": 1660398299720172387,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": false
+            }
+          }
+        ],
+        "direction_capacity": [
+          {
+            "amount_in": 1950454063248279232,
+            "amount_out": 687824276205167151853452,
+            "sqrt_x96": 47071777705901374717820909801321,
+            "stop": "band"
+          },
+          {
+            "amount_in": 688559404641222394765377,
+            "amount_out": 1871966834431881384,
+            "sqrt_x96": 48022818784424802163194124239545,
+            "stop": "band"
+          }
+        ],
+        "first_passing_integer_multiple": 38,
+        "liquidity": 114030644637931180254258,
+        "virtual_eth_wei": 190000000000000000000
+      },
+      {
+        "budget_eth": 40,
+        "cases": [
+          {
+            "before": 39999999999999728504,
+            "distance_bps": 9253,
+            "idle": [
+              0,
+              47
+            ],
+            "inventory": [
+              38700882360960937755,
+              467933821678439994168262
+            ],
+            "main": [
+              125600,
+              131000,
+              57868227854994163430080
+            ],
+            "residual": [
+              128200,
+              129200,
+              193274733612680244413168
+            ],
+            "retained": 39836439019763894761,
+            "scenario": "edge_eth",
+            "screened_order": {
+              "amount_in": 9554704153528669824,
+              "amount_in_wei": 9554704153528669824,
+              "amount_out": 3382629396256772963752350,
+              "fee_ppm": 11008,
+              "minimum_out": 3372712149623390504325974,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47255895884497862901113398645149,
+              "zero_for_one": true
+            },
+            "zero_impact_order": {
+              "amount_in": 9554704153528669824,
+              "amount_in_wei": 9554704153528669824,
+              "amount_out": 3403658504366978711683585,
+              "fee_ppm": 11008,
+              "minimum_out": 3372712149623390504325974,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": true
+            }
+          },
+          {
+            "before": 40000000000000000000,
+            "distance_bps": 10248,
+            "idle": [
+              0,
+              3
+            ],
+            "inventory": [
+              40000000000000000000,
+              0
+            ],
+            "main": [
+              125600,
+              131000,
+              57754972886460681242895
+            ],
+            "residual": [
+              128200,
+              129200,
+              193476032713196167475287
+            ],
+            "retained": 39804984479757752477,
+            "scenario": "full_eth",
+            "screened_order": {
+              "amount_in": 10864354227356670130,
+              "amount_in_wei": 10864354227356670130,
+              "amount_out": 3843027210142193935954926,
+              "fee_ppm": 11008,
+              "minimum_out": 3835005135861335682152482,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47215910500595638804836873484717,
+              "zero_for_one": true
+            },
+            "zero_impact_order": {
+              "amount_in": 10864354227356670130,
+              "amount_in_wei": 10864354227356670130,
+              "amount_out": 3870193264617328027091654,
+              "fee_ppm": 11008,
+              "minimum_out": 3835005135861335682152482,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": true
+            }
+          },
+          {
+            "before": 39999999999992436001,
+            "distance_bps": 8620,
+            "idle": [
+              0,
+              4
+            ],
+            "inventory": [
+              3805851620411795578,
+              13036899557598858960279501
+            ],
+            "main": [
+              125600,
+              131000,
+              57550096041697006766407
+            ],
+            "residual": [
+              126800,
+              127600,
+              243558571274147510197335
+            ],
+            "retained": 39827711916595941110,
+            "scenario": "edge_zzz",
+            "screened_order": {
+              "amount_in": 3575727845799990985035404,
+              "amount_in_wei": 9927239497712818673,
+              "amount_out": 9754951414314249149,
+              "fee_ppm": 11008,
+              "minimum_out": 9728694707756529158,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47856808156747317455480246373060,
+              "zero_for_one": false
+            },
+            "zero_impact_order": {
+              "amount_in": 3501230430746456591529544,
+              "amount_in_wei": 9720413443524823509,
+              "amount_out": 9613411132338502252,
+              "fee_ppm": 11008,
+              "minimum_out": 9526005174652336257,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": false
+            }
+          },
+          {
+            "before": 39999999999991640639,
+            "distance_bps": 10447,
+            "idle": [
+              0,
+              21
+            ],
+            "inventory": [
+              0,
+              14407742843814008898728662
+            ],
+            "main": [
+              125600,
+              131000,
+              57243796399711406853917
+            ],
+            "residual": [
+              126800,
+              127600,
+              244007139456675748700986
+            ],
+            "retained": 39727749106527795942,
+            "scenario": "full_zzz",
+            "screened_order": {
+              "amount_in": 4956580179306369252797731,
+              "amount_in_wei": 13760879085746553679,
+              "amount_out": 13488628192279833179,
+              "fee_ppm": 11008,
+              "minimum_out": 13485661504028804317,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47975414532129664731114520488378,
+              "zero_for_one": false
+            },
+            "zero_impact_order": {
+              "amount_in": 4882161575648828783144731,
+              "amount_in_wei": 13554271834453219456,
+              "amount_out": 13405066410099558416,
+              "fee_ppm": 11008,
+              "minimum_out": 13283186397761379093,
+              "sqrt_x96": 47549676026212299074347894377567,
+              "tick": 127950,
+              "venue_after_x96": 47549676026212299074347894377567,
+              "zero_for_one": false
+            }
+          }
+        ],
+        "direction_capacity": [
+          {
+            "amount_in": 15603632505986233860,
+            "amount_out": 5502594209641337216592572,
+            "sqrt_x96": 47071777705901374717667627773131,
+            "stop": "band"
+          },
+          {
+            "amount_in": 5508475237129779158123048,
+            "amount_out": 14975734675455051076,
+            "sqrt_x96": 48022818784424802163194124341036,
+            "stop": "band"
+          }
+        ],
+        "first_passing_integer_multiple": 38,
+        "liquidity": 912245157103449442034070,
+        "virtual_eth_wei": 1520000000000000000000
+      }
+    ],
+    "model_fee": [
+      11008,
+      11008
+    ],
+    "spot_x96": 47549676026212299074347894377567,
+    "tick": 127950
+  }
+}

@@ -3156,6 +3156,43 @@ This source behavior requires the reviewed new Registry deployment. Existing
 Anvil/old releases are not upgraded by changing configuration or this runbook.
 [Scope and evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/comprehensive-popl-20261029/VERIFICATION.md).
 
+### Screen a deeper rebalance venue
+
+**Do not admit any of the four active alternatives from the [14 December
+screen](POOL_SELECTION.md#rebalance-depth-at-1-5-and-40-eth).** None passed
+at 1, 5 or 40 ETH of total inventory. Missing independent prices also block
+admission. To inspect the recorded result locally, run
+`python -B rehearsal/v12-venues/assess.py` and
+`python -B rehearsal/v12-venues/capacity_review.py` from the repository root.
+Both read the saved snapshot offline. They cannot approve a new pool.
+
+1. For a new review, pin the chain, block number and hash, core and StateView
+   runtime identities, full keys and IDs, static and directional fees, both
+   slot0 tuples and initialized tick books. Verify usable external liquidity
+   across every crossed tick after excluding our main and residual. Check
+   both independent valuation sources at the same block. Reject stale or
+   divergent prices. Two RPCs reading one market count as one market.
+2. Use actual ETH wei and ZZZ raw units (18 decimals). Include attributable
+   idle and available compound, excluding holder and burn reserves. Simulate
+   both directions near the 85% trigger and with all inventory in one token.
+   For 40 ETH at the recorded mark, try roughly 9.55 ETH or 3.50 million
+   ZZZ near the trigger and 10.86 ETH or 4.96 million ZZZ when one-sided.
+   Recompute inputs for the exact tick, market, mode, size and fee before use.
+3. Require full input consumption, minimum output, valid before/after venue
+   spot, actual main and residual mint debts and the retained principal floor.
+   An external swap moves its own pool. The LP destination must independently
+   remain able to mint an active main. A tiny quote or high active liquidity
+   on one side cannot qualify the reverse direction. Include the single-main
+   policy and the largest expected future inventory before approval.
+4. Verify the complete transaction, callbacks and post-state under the actual
+   reviewed solver, gas and financial limits. The public Quoter's reported
+   inner gas cannot prove the 200,000 default quote allowance or the 24M
+   maintenance budget with 25% padding. Recheck under withdrawals, competing
+   swaps and delayed inclusion. If a quote fails, preserve custody and pending
+   work, identify the failing guard and refresh. Never force a trade simply
+   to pass this review. A passing review still requires separate governance
+   admission below.
+
 ### Add or remove an execution pool after sealing
 
 This changes the swap venue, not the LP contribution destination. Use the fresh
@@ -4593,13 +4630,13 @@ references. No automatic TVL selection/rotation or pool-trade freshness claim
 is implemented. Current two-source agreement and all financial/custody guards
 remain; an incompatible hook/venue cannot be admitted by entering its ID.
 
-The frozen contribution basis also requires an untouched reference during the
-transaction. Using this pool as LP destination changes its L; executing a swap
-there can change its spot/tick/L. Either can invalidate the final source
-fingerprint and revert activation/growth. Review the destination **and** every
-candidate execution venue, then simulate the selected complete route. A deepest
-reference/best-swap-venue collision remains a qualification constraint; preserve
-the existing guard rather than hiding the source change.
+Keep a same-core reference separate from the principal LP destination.
+Older frozen-price profiles can reject a swap that changes a reference.
+Fresh execution-price1/LP-routing3 supports a [reviewed swap through a
+reference](#use-a-price-reference-pool-for-swaps) with captured valuation,
+exact post-swap state and live source checks. Verify the actual profile
+before simulating the complete route. Never assume a shared reference is
+safe or substitute an unreviewed pool when those checks fail.
 
 | Operation | Inputs | Result |
 | --- | --- | --- |

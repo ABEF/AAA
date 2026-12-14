@@ -4,6 +4,12 @@
 qualifies no complete route. Low fees, raw active L or positive v3 quotes do not
 admit an unsupported venue or replace complete native-v4 operation proof.
 
+The [1, 5 and 40 ETH rebalance screen](POOL_SELECTION.md#rebalance-depth-at-1-5-and-40-eth)
+found no qualifying alternate among 46 static hookless candidates below the
+modeled 200 bps venue fee ceiling. At the pinned block only one active
+alternative aligned with the research mark, and its capacity was insufficient
+even for the 1 ETH case. Keep venue admission and production selection open.
+
 ## Reference and venue overlap
 
 The fresh explicit execution-price1/LP-routing3 graph permits a reviewed external

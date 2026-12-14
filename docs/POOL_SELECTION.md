@@ -1,5 +1,114 @@
 # Selected Robinhood ETH / ZZZ pool
 
+## Rebalance depth at 1, 5 and 40 ETH
+
+**No alternate venue qualified at Robinhood block 137,590,000** (14 December
+2026, 04:39:49 UTC). Keep the launch choice open. The
+[market screen](../evidence/v12-venues-20261214/INDEX.json) checks an
+external swap for a ±25% main with optional residual. The 1, 5 and 40 ETH
+values describe the entire bucket, including both assets. A rebalance swaps
+only enough of the excess asset to restore the required main allocation.
+
+### Current snapshot
+
+Both public RPCs agreed on the [102 pool keys and current states](../evidence/v12-venues-20261214/POOLS.json)
+from genesis through the pinned block on the [official v4 manager](https://developers.uniswap.org/docs/protocols/v4/deployments).
+Seven use hooks. Another 48 have static LP fees at or above the study's
+200 bps venue ceiling. Exclude the supplied LP destination, which still
+had no active liquidity. Of the 46 external candidates, 42 had no open
+liquidity anywhere in their reconstructed tick books. Four remained.
+
+| Native ETH/ZZZ pool ID prefix | All-in fee | ETH per ZZZ relative to comparison price | ETH input to first gap or 2% own-spot limit | ZZZ input to first gap or 2% own-spot limit |
+| --- | ---: | ---: | ---: | ---: |
+| `0x012aa49a` | 1.0999% | 7.3517× | 0.101250 | 0.000164 |
+| `0x19820dbe` | 1.1013% | 2.2592× | 0.006826 | 0.003686 |
+| `0x9fa18577` | 1.1008% | 0.9976× | 0.002617 | 925.990 |
+| `0x07ee2b09` | 1.1005% | 1.3340× | 0.000000036 | 0.009540 |
+
+The comparison mark was 0.000002776285 ETH per ZZZ from the separate hooked
+market `0x6538…391f`. It supplied research units only. It is ineligible as
+a V12 execution venue and has no independent reference approval. The two
+providers observed the same chain, so they cannot establish independent
+prices. These capacities use each pool's own starting price and the contract's
+raw spot-ratio check before output floors. Only `0x9fa18577` was within the
+initial comparison band. Repeating the economic screen at each venue's own
+mark also produced no passing case.
+
+For the closest pool, these are [actual read-only quotes](../evidence/v12-venues-20261214/QUOTES.json)
+for the first fee-aware swap estimate. Tick rounding put the modeled trigger
+cases at 92.53% of the upper side and 86.20% of the lower side. Both clear
+the 85% threshold while the old main is still active.
+
+| Bucket value | ETH offered | ZZZ quoted | Shortfall at comparison mark, fees included | Reverse ZZZ offered | Reverse result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1 ETH | 0.238868 | 44,269.62 | 48.55% | 87,530.76 | Incomplete input |
+| 5 ETH | 1.194338 | 75,730.18 | 82.40% | 437,653.80 | Incomplete input |
+| 40 ETH | 9.554704 | 89,654.49 | 97.40% | 3,501,230.43 | Incomplete input |
+
+Loss percentages round upward to a basis point. The second direction is a
+separate inventory scenario. Neither direction was submitted. Across the four
+pools both providers agreed on 80 probes including whole-size and small
+controls. The tick model matched all 31 positive outputs exactly. The other
+49 returned the [Quoter's incomplete-input error](https://github.com/Uniswap/v4-periphery/blob/main/src/base/BaseV4Quoter.sol)
+bound to the requested key. A generic RPC error would be inconclusive.
+
+**Could a smaller trade succeed?** The [independent capacity check](../evidence/v12-venues-20261214/BOUNDS.json)
+gave the aligned venue every advantage. Keep all original inventory and
+credit both maximum outputs within the reference band for free. Even then,
+the most favorable 1 ETH case could place less than 0.174 ETH in the main.
+Retaining 97% of the inventory and deploying 60% of that requires about
+0.582 ETH. All twelve cases failed this upper bound. Changing the timer or
+increasing the quote search count cannot repair this snapshot.
+
+### Earlier rebalance attempts
+
+We recovered the [previous 85% / 12h path](LP_EXECUTION_POLICY.md#historical-eth-and-zzz-replay)
+without changing prior positions, clock or accumulated compound. All 154
+refused points for each starting size needed ZZZ → ETH. We paired each with
+the last observed primary block at or before the check. The single archive
+provider returned [540 canonical historical slots](../evidence/v12-venues-20261214/ARCHIVE.json)
+for alternatives with open positions. Calculated active liquidity matched
+all 154 rotating direct samples. No alternate passed at any of the 462
+inventory snapshots. Each substitution is independent. A successful trade
+would change later inventory. The current two-way scenarios cover directions
+absent from that historical sample.
+
+| Starting LP value | Estimated ZZZ input at historical marks, in ETH equivalent |
+| --- | ---: |
+| 1 ETH | 0.1250–0.2861 |
+| 5 ETH | 0.6309–1.4311 |
+| 40 ETH | 5.0927–11.4571 |
+
+These size estimates assume an aligned zero-impact route charging 10,999 ppm.
+The actual history screen uses each alternative's own fees and liquidity.
+The service decision time may follow its anchored observation by up to 300s.
+The single archive source, reference quality, gas and actual inclusion still
+need independent qualification.
+
+### What to look for next
+
+A [synthetic depth control](../evidence/v12-venues-20261214/RESULTS.json)
+kept both prices aligned initially, used the closest venue's 11,008 ppm fee
+and held active liquidity constant across the execution band. We varied
+virtual ETH reserves in whole multiples of bucket value. The first passing
+multiple in this grid was 38 for all four inventory cases at each size.
+
+| Bucket | ETH needed when all ETH | ZZZ needed when all ZZZ | Virtual ETH side of passing control |
+| --- | ---: | ---: | ---: |
+| 1 ETH | 0.27161 | 123,915 | 38 ETH |
+| 5 ETH | 1.35804 | 619,573 | 190 ETH |
+| 40 ETH | 10.86435 | 4,956,581 | 1,520 ETH |
+
+Use these as order sizes for further screening. Virtual ETH is active liquidity
+times 2⁹⁶ divided by the square-root price in Q96, expressed in ETH units.
+It does **not** specify a deposit, a universal minimum or a TVL requirement.
+Tick boundaries, initial price differences, other LP withdrawals and fees
+can change the result. A new market needs real independent prices, live
+bidirectional quotes and complete guarded post-withdrawal simulation including
+gas. See the [operator procedure](OPERATOR_MANUAL.md#screen-a-deeper-rebalance-venue).
+
+## Earlier integration scope
+
 The [new current-F6 physical LP run](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/pool-lifecycle-20261120/REVIEW.md)
 passed against the supplied initialized pool, originally activeL0, with explicitly local
 funding. The initial fork-only main LP can be created/increased, earn/collect actual

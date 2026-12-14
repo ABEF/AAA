@@ -1,0 +1,86 @@
+{
+  "band": [
+    47071777705901374717638422298061,
+    48022818784424802163194124417189
+  ],
+  "conditional_on_observer": "0x6538e2c223ed70228114983afecbe5e69fe627e2fafdf367bdd6bdeff2ad391f",
+  "maximum_out_favoring_venue": [
+    2203630040963247,
+    1035947719757066161896
+  ],
+  "optimistic_main_bounds": [
+    {
+      "budget_eth": 1,
+      "max_main_wei": 80449207330436846,
+      "minimum_main_wei": 581999999999996049,
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 1,
+      "max_main_wei": 6544624909869980,
+      "minimum_main_wei": 582000000000000000,
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 1,
+      "max_main_wei": 173670975394854763,
+      "minimum_main_wei": 581999999999889944,
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 1,
+      "max_main_wei": 3931246953837855,
+      "minimum_main_wei": 581999999999878371,
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 5,
+      "max_main_wei": 376067537012704311,
+      "minimum_main_wei": 2909999999999980249,
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 5,
+      "max_main_wei": 6544624909869980,
+      "minimum_main_wei": 2910000000000000000,
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 5,
+      "max_main_wei": 852629889158922398,
+      "minimum_main_wei": 2909999999999449719,
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 5,
+      "max_main_wei": 3931246953837855,
+      "minimum_main_wei": 2909999999999391857,
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 40,
+      "max_main_wei": 2962727921732544623,
+      "minimum_main_wei": 23279999999999841990,
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 40,
+      "max_main_wei": 6544624909869980,
+      "minimum_main_wei": 23280000000000000000,
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 40,
+      "max_main_wei": 6793520384594514204,
+      "minimum_main_wei": 23279999999995597753,
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 40,
+      "max_main_wei": 3931246953837855,
+      "minimum_main_wei": 23279999999995134852,
+      "scenario": "full_zzz"
+    }
+  ],
+  "venue": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155"
+}
