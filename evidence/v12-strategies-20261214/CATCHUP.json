@@ -1,0 +1,898 @@
+{
+  "control": {
+    "after": {
+      "active_liquidity": "1016035407967630885752482",
+      "actor_contract": [
+        "0",
+        "0"
+      ],
+      "burn": [
+        "78150983657561112",
+        "68434730051356123398"
+      ],
+      "center_x96": "2725531647912241696860247425024",
+      "collective": [
+        "156233723231038485",
+        "136846684728441194841"
+      ],
+      "compound": [
+        "0",
+        "0"
+      ],
+      "dust": [
+        "2",
+        "9"
+      ],
+      "elapsed": 1297081,
+      "entrant": [
+        "999873901035029493266",
+        "9967853513128433083574"
+      ],
+      "idle": [
+        "0",
+        "2"
+      ],
+      "ids": [
+        14,
+        15
+      ],
+      "individual": [
+        "1249869335568575693",
+        "1094773330428140912791"
+      ],
+      "keeper": [
+        "9969301623825786011135494",
+        "65047376502758133667938687"
+      ],
+      "last_adjustment": 1297081,
+      "liability": [
+        "1406103058799614178",
+        "1231620015156582107632"
+      ],
+      "liquidity": [
+        "4035407967630885752482",
+        "13948668572799195188194"
+      ],
+      "main": [
+        "16565982495999487431",
+        "15421789497416355155625"
+      ],
+      "pool_manager": [
+        "29633805102585150495366",
+        "34941355588983529960746698"
+      ],
+      "prices_hi": [
+        "2000000000000000000000",
+        "1690000000000000000"
+      ],
+      "prices_lo": [
+        "2000000000000000000000",
+        "1690000000000000000"
+      ],
+      "reference_x96": "2725531647912241696860247425024",
+      "residual": [
+        "19543445478602490162",
+        "0"
+      ],
+      "scales": [
+        "1000000000000000000",
+        "1000000000000000000"
+      ],
+      "share_total": "109552826103019402033822",
+      "spot_x96": "2724324296089551896538878529570",
+      "ticks": [
+        [
+          68400,
+          73800
+        ],
+        [
+          71000,
+          72000
+        ]
+      ],
+      "trader": [
+        "9969301623825786011135494",
+        "65047376502758133667938687"
+      ]
+    },
+    "before": {
+      "active_liquidity": "1012000000000000000000000",
+      "actor_contract": [
+        "0",
+        "0"
+      ],
+      "burn": [
+        "78150983657561112",
+        "68434730051356123398"
+      ],
+      "center_x96": "3107584205279494239067893137408",
+      "collective": [
+        "156233723231038485",
+        "136846684728441194841"
+      ],
+      "compound": [
+        "17133988648438586",
+        "0"
+      ],
+      "dust": [
+        "2",
+        "9"
+      ],
+      "elapsed": 1297081,
+      "entrant": [
+        "999873901035029493266",
+        "9967853513128433083574"
+      ],
+      "idle": [
+        "0",
+        "1"
+      ],
+      "ids": [
+        12,
+        13
+      ],
+      "individual": [
+        "1249869335568575693",
+        "1094773330428140912791"
+      ],
+      "keeper": [
+        "9969301623825786011135494",
+        "65047376502758133667938687"
+      ],
+      "last_adjustment": 1124101,
+      "liability": [
+        "1406103058799614178",
+        "1231620015156582107632"
+      ],
+      "liquidity": [
+        "4340353156590507593997",
+        "14972857200138756541182"
+      ],
+      "main": [
+        "29504632047663410388",
+        "0"
+      ],
+      "pool_manager": [
+        "29633787968596502056780",
+        "34941355588983529960746699"
+      ],
+      "prices_hi": [
+        "2000000000000000000000",
+        "1690000000000000000"
+      ],
+      "prices_lo": [
+        "2000000000000000000000",
+        "1690000000000000000"
+      ],
+      "reference_x96": "2725531647912241696860247425024",
+      "residual": [
+        "19756804060887247116",
+        "0"
+      ],
+      "scales": [
+        "1000000000000000000",
+        "1000000000000000000"
+      ],
+      "share_total": "109552826103019402033822",
+      "spot_x96": "2725531647912241696863103325549",
+      "ticks": [
+        [
+          71000,
+          76400
+        ],
+        [
+          72200,
+          73200
+        ]
+      ],
+      "trader": [
+        "9969301623825786011135494",
+        "65047376502758133667938687"
+      ]
+    },
+    "collected": [
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "day": 15,
+    "earliest": 1296901,
+    "final_holder_usd": "103175.32414305",
+    "gas": {
+      "action": "replace",
+      "call_gas": 14474915,
+      "cap": 24000000,
+      "estimate": 11579932,
+      "padded": 14474915,
+      "trace_gas": 10748332
+    },
+    "index": 5,
+    "jitter": 180,
+    "marked_cost_usd": "275.45999456",
+    "observations": [
+      {
+        "identity": "b7b9a4a2716a9c16aa2f1c5554eaaca023df7ac11c41a454a84c943691473d9d",
+        "offset": 0,
+        "ready": false,
+        "sides": [
+          1,
+          1
+        ]
+      },
+      {
+        "identity": "b7b9a4a2716a9c16aa2f1c5554eaaca023df7ac11c41a454a84c943691473d9d",
+        "offset": 240,
+        "ready": false,
+        "sides": [
+          1,
+          1
+        ]
+      },
+      {
+        "identity": "b7b9a4a2716a9c16aa2f1c5554eaaca023df7ac11c41a454a84c943691473d9d",
+        "offset": 480,
+        "ready": false,
+        "sides": [
+          1,
+          1
+        ]
+      },
+      {
+        "identity": "b7b9a4a2716a9c16aa2f1c5554eaaca023df7ac11c41a454a84c943691473d9d",
+        "offset": 600,
+        "ready": false,
+        "sides": [
+          1,
+          1
+        ]
+      },
+      {
+        "identity": "b7b9a4a2716a9c16aa2f1c5554eaaca023df7ac11c41a454a84c943691473d9d",
+        "offset": 840,
+        "ready": false,
+        "sides": [
+          1,
+          1
+        ]
+      },
+      {
+        "identity": "b7b9a4a2716a9c16aa2f1c5554eaaca023df7ac11c41a454a84c943691473d9d",
+        "offset": 900,
+        "ready": true,
+        "sides": [
+          1,
+          1
+        ]
+      }
+    ],
+    "operations": [
+      {
+        "collected": [],
+        "elapsed": 1296001,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296001,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296001,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296001,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296001,
+        "gas": {
+          "action": "observe",
+          "call_gas": 1046579,
+          "cap": 24000000,
+          "estimate": 837263,
+          "padded": 1046579,
+          "trace_gas": 834463
+        },
+        "label": "observe",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296241,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296241,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296241,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296241,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296241,
+        "gas": {
+          "action": "observe",
+          "call_gas": 1044482,
+          "cap": 24000000,
+          "estimate": 835585,
+          "padded": 1044482,
+          "trace_gas": 832785
+        },
+        "label": "observe",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296481,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296481,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296481,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296481,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296481,
+        "gas": {
+          "action": "observe",
+          "call_gas": 1044482,
+          "cap": 24000000,
+          "estimate": 835585,
+          "padded": 1044482,
+          "trace_gas": 832785
+        },
+        "label": "observe",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296601,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296601,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296601,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296601,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296601,
+        "gas": {
+          "action": "observe",
+          "call_gas": 1091154,
+          "cap": 24000000,
+          "estimate": 872923,
+          "padded": 1091154,
+          "trace_gas": 870123
+        },
+        "label": "observe",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296841,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296841,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296841,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296841,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296841,
+        "gas": {
+          "action": "observe",
+          "call_gas": 1091154,
+          "cap": 24000000,
+          "estimate": 872923,
+          "padded": 1091154,
+          "trace_gas": 870123
+        },
+        "label": "observe",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296901,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296901,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296901,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296901,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1296901,
+        "gas": {
+          "action": "observe",
+          "call_gas": 1385075,
+          "cap": 24000000,
+          "estimate": 1108060,
+          "padded": 1385075,
+          "trace_gas": 1105260
+        },
+        "label": "observe",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1297081,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1297081,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57510,
+          "cap": 24000000,
+          "estimate": 46008,
+          "padded": 57510,
+          "trace_gas": 46008
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1297081,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [],
+        "elapsed": 1297081,
+        "gas": {
+          "action": "simulated round",
+          "call_gas": 57495,
+          "cap": 24000000,
+          "estimate": 45996,
+          "padded": 57495,
+          "trace_gas": 45996
+        },
+        "label": "simulated round",
+        "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "plans": [],
+        "swaps": []
+      },
+      {
+        "collected": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "elapsed": 1297081,
+        "gas": {
+          "action": "replace",
+          "call_gas": 14474915,
+          "cap": 24000000,
+          "estimate": 11579932,
+          "padded": 14474915,
+          "trace_gas": 10748332
+        },
+        "label": "replace",
+        "ledger_event_sha256": "b2d0a6ecd3ff5b7584173a8919cddd802a5ccb5ae4de349525a3e195c2cdf768",
+        "plans": [
+          {
+            "amount": "13169142122597118495",
+            "expected_output": "15421789497416355155627",
+            "revision": 1,
+            "zero_for_one": true
+          }
+        ],
+        "swaps": [
+          {
+            "delta": [
+              "-13169142122597118495",
+              "15421789497416355155627"
+            ],
+            "fee_ppm": 10020,
+            "liquidity_after": "1012000000000000000000000",
+            "spot_after_x96": "2724324296089551896538878529570",
+            "target_pool": true,
+            "tick_after": 70756
+          }
+        ]
+      }
+    ],
+    "rounding": [
+      2,
+      1
+    ],
+    "side": 1,
+    "swaps": [
+      {
+        "delta": [
+          "-13169142122597118495",
+          "15421789497416355155627"
+        ],
+        "fee_ppm": 10020,
+        "liquidity_after": "1012000000000000000000000",
+        "spot_after_x96": "2724324296089551896538878529570",
+        "target_pool": true,
+        "tick_after": 70756
+      }
+    ],
+    "wait_from_day14_seconds": 86581
+  },
+  "deployment": false,
+  "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "prefix_diff_calls": 89,
+  "production_approved": false,
+  "public_transactions": 0,
+  "rights": {
+    "active": 1000,
+    "active_by_weight_1_2_3": [
+      600,
+      300,
+      100
+    ],
+    "allocation_nodes": 4094,
+    "deposit_usd": "110099000000000000000000",
+    "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+    "minted": 1000,
+    "owner_count": 2,
+    "rights_sha256": "d615fb237d4abc3ae97ce51f0d17f8c1559a57fa858b4f416ed4a3019975500d",
+    "royalty_weight": 1500,
+    "shares": "109552826103019402033822"
+  },
+  "sealing": false,
+  "source": "4e657c42820d3bc46640377b6724508687e2a74a7b068d306d071dfc6902b2a5"
+}

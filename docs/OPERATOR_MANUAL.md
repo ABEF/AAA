@@ -3952,6 +3952,39 @@ restart with original journal/pending/nonce/spend state preserved. Never relabel
 an accounting4 service or deployment as profile7. Publication does not perform
 an operating rollout or change the existing Anvil chain.
 
+#### Review a proposed trigger or cooldown change
+
+Keep the **85% / 12-hour** baseline pending market evidence. In the
+[matched V12 comparison](LP_EXECUTION_POLICY.md#matched-v12-strategy-comparison)
+waiting for 90% helped on two paths and hurt on two. The 48-hour alternative
+once looked better solely because it still owed a rebalance.
+
+1. Compare the same starting NFT books, absolute market prices, external
+   depth, raw contributions, receipt timing and fees. Record both legs,
+   idle, compound and funded LP claims once per bucket. Compare at the same
+   closing marks. Track gas and failed calls separately. Flag an inactive main,
+   cooldown, pending geometry or unfinished confirmation. Continue through
+   the next eligible adjustment before calling a delayed expense a saving.
+2. For a separately approved policy change, stop new keeper work, resolve
+   submitted intents and read the policy, pool, positions and observations
+   at one confirmed block. Simulate one change and recheck all inputs before
+   execution. Only governance can change these settings.
+   - **Global threshold.** Read `PortfolioPolicy.thresholdBps()`. The trial
+     used `setTriggerBps(9000, reviewHash)` for 90%. The hash must identify
+     this reviewed change. Do not edit the pool's legacy `triggerBps`.
+   - **Pool cooldown.** Read `PoolRegistry.get(poolId)` and change only
+     `minRebalanceInterval` in the complete tuple. The trial used 172800
+     seconds. Simulate `PoolRegistry.configureNative(fullConfig)`.
+3. Check the confirmed receipt, revision, full configuration and unchanged
+   position IDs. Re-evaluate the clock from the last actual replacement.
+   Confirm any required observation reset and obtain fresh evidence and
+   jitter. Dry-run the matching keeper before resuming. No contract reseal
+   or code restart is needed solely for a fresh on-chain read.
+4. To reverse an approved change, re-read the current state and restore only
+   the reviewed prior field. A threshold reversal needs its own review hash.
+   Reducing the interval can make work due immediately. Never restore an old
+   schedule, nonce or full tuple over intervening changes.
+
 ### Optional main and residual mode
 
 Resolve `Strategy.portfolioPolicy()` and verify the exact policy/runtime/Access

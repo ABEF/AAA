@@ -1,0 +1,824 @@
+{
+  "altered_input_refusals": [
+    [
+      "marks",
+      "Different marks"
+    ],
+    [
+      "clock",
+      "Early or delayed execution"
+    ],
+    [
+      "budget",
+      "Wrong gas policy"
+    ],
+    [
+      "funding",
+      "Rights drift on replacement"
+    ]
+  ],
+  "branches_sha256": "4e657c42820d3bc46640377b6724508687e2a74a7b068d306d071dfc6902b2a5",
+  "paths": {
+    "fall": {
+      "arms": {
+        "baseline": {
+          "adjustments": 3,
+          "change_at_initial_marks_after_inputs_usd": "-13139.22686940",
+          "change_bridge_initial_marks": {
+            "interim_net": "1779.80915524",
+            "market_inventory": "7810.23592894",
+            "replacement_inventory": "-22729.27195358"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "0"
+          ],
+          "difference_vs_85_12_usd": "0.00000000",
+          "ending_holder_raw": [
+            "11839343793827739358",
+            "51549811951421951327845"
+          ],
+          "ending_holder_usd": "68527.02398539",
+          "ending_principal_usd": "65058.17337724",
+          "new_funded_lp_usd": "1303.56578665",
+          "one_time_padded_setting": 0,
+          "padded_replacements": 43991569,
+          "steps": [
+            {
+              "adjustment_cost_bps": "24.26552935",
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": "35.37087638",
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 2
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 13,
+              "decision_after_market_seconds": 841,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "35.03256504",
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 2
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-13338.10520906"
+        },
+        "interval": {
+          "adjustments": 2,
+          "change_at_initial_marks_after_inputs_usd": "-8098.42028372",
+          "change_bridge_initial_marks": {
+            "interim_net": "1595.88969750",
+            "market_inventory": "4597.73248497",
+            "replacement_inventory": "-14292.04246619"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "0"
+          ],
+          "difference_vs_85_12_usd": "-705.15155417",
+          "ending_holder_raw": [
+            "6653610800070001132",
+            "62660518196648176509947"
+          ],
+          "ending_holder_usd": "67821.87243122",
+          "ending_principal_usd": "64462.30185645",
+          "new_funded_lp_usd": "1194.28575327",
+          "one_time_padded_setting": 453583,
+          "padded_replacements": 29025942,
+          "steps": [
+            {
+              "adjustment_cost_bps": "24.26552935",
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": false,
+              "main_active_on_arrival": false,
+              "status": "cooldown",
+              "trigger_side": 2
+            },
+            {
+              "adjustment_cost_bps": "35.12510758",
+              "day": 13,
+              "decision_after_market_seconds": 901,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 2
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-14043.25676323"
+        },
+        "threshold": {
+          "adjustments": 1,
+          "change_at_initial_marks_after_inputs_usd": "4335.79061937",
+          "change_bridge_initial_marks": {
+            "interim_net": "1940.49298144",
+            "market_inventory": "12794.00271208",
+            "replacement_inventory": "-10398.70507415"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "0"
+          ],
+          "difference_vs_85_12_usd": "7618.04631548",
+          "ending_holder_raw": [
+            "7357270810369628044",
+            "70609803080607614344324"
+          ],
+          "ending_holder_usd": "76145.07030087",
+          "ending_principal_usd": "72580.74565150",
+          "new_funded_lp_usd": "1399.03982786",
+          "one_time_padded_setting": 98827,
+          "padded_replacements": 14622742,
+          "steps": [
+            {
+              "adjustment_cost_bps": null,
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "35.26995225",
+              "day": 13,
+              "decision_after_market_seconds": 841,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 2
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-5720.05889359"
+        }
+      },
+      "zzz_usd18": [
+        "1701125317244116972",
+        "1210000000000000000",
+        "1010000000000000000",
+        "870000000000000000"
+      ]
+    },
+    "reversal": {
+      "arms": {
+        "baseline": {
+          "adjustments": 4,
+          "change_at_initial_marks_after_inputs_usd": "-13264.00305848",
+          "change_bridge_initial_marks": {
+            "interim_net": "2606.59724930",
+            "market_inventory": "-3482.77506871",
+            "replacement_inventory": "-12387.82523907"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "25086020189320419287"
+          ],
+          "difference_vs_85_12_usd": "0.00000000",
+          "ending_holder_raw": [
+            "15821849369743500186",
+            "45742970830150890860114"
+          ],
+          "ending_holder_usd": "90257.78227261",
+          "ending_principal_usd": "85413.17532767",
+          "new_funded_lp_usd": "2372.15472151",
+          "one_time_padded_setting": 0,
+          "padded_replacements": 58470546,
+          "steps": [
+            {
+              "adjustment_cost_bps": "24.26552935",
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": "29.52345726",
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 2
+            },
+            {
+              "adjustment_cost_bps": "24.19736776",
+              "day": 13,
+              "decision_after_market_seconds": 841,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": "29.40851104",
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 2
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-12687.80233270"
+        },
+        "interval": {
+          "adjustments": 2,
+          "change_at_initial_marks_after_inputs_usd": "-6827.17021276",
+          "change_bridge_initial_marks": {
+            "interim_net": "2626.44233026",
+            "market_inventory": "-1580.47896792",
+            "replacement_inventory": "-7873.13357510"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "25086020189320419287"
+          ],
+          "difference_vs_85_12_usd": "6103.36872623",
+          "ending_holder_raw": [
+            "16853728975897359091",
+            "48895519313758405018997"
+          ],
+          "ending_holder_usd": "96361.15099884",
+          "ending_principal_usd": "91495.99069643",
+          "new_funded_lp_usd": "2392.70807897",
+          "one_time_padded_setting": 453583,
+          "padded_replacements": 29315998,
+          "steps": [
+            {
+              "adjustment_cost_bps": "24.26552935",
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "cooldown",
+              "trigger_side": 2
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 13,
+              "decision_after_market_seconds": 841,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "35.11827590",
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 2
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-6584.43360647"
+        },
+        "threshold": {
+          "adjustments": 0,
+          "change_at_initial_marks_after_inputs_usd": "3168.08979704",
+          "change_bridge_initial_marks": {
+            "interim_net": "2772.85827519",
+            "market_inventory": "395.23152184",
+            "replacement_inventory": "0.00000000"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "25086020189320419287"
+          ],
+          "difference_vs_85_12_usd": "14971.86883346",
+          "ending_holder_raw": [
+            "14463151774893589499",
+            "59547835453872921644820"
+          ],
+          "ending_holder_usd": "105229.65110607",
+          "ending_principal_usd": "100234.50117821",
+          "new_funded_lp_usd": "2522.69770443",
+          "one_time_padded_setting": 98827,
+          "padded_replacements": 0,
+          "steps": [
+            {
+              "adjustment_cost_bps": null,
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 13,
+              "decision_after_market_seconds": 841,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "2284.06650077"
+        }
+      },
+      "zzz_usd18": [
+        "1701125317244116972",
+        "1333678164071130094",
+        "1634376425219272324",
+        "1281379028720431064"
+      ]
+    },
+    "rise": {
+      "arms": {
+        "baseline": {
+          "adjustments": 2,
+          "change_at_initial_marks_after_inputs_usd": "8917.75721689",
+          "change_bridge_initial_marks": {
+            "interim_net": "1234.53869494",
+            "market_inventory": "24629.02872671",
+            "replacement_inventory": "-16945.81020475"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "0"
+          ],
+          "difference_vs_85_12_usd": "0.00000000",
+          "ending_holder_raw": [
+            "55080937974231450243",
+            "5104965690780292992745"
+          ],
+          "ending_holder_usd": "123536.88605831",
+          "ending_principal_usd": "118895.04586279",
+          "new_funded_lp_usd": "1169.87001610",
+          "one_time_padded_setting": 0,
+          "padded_replacements": 28889397,
+          "steps": [
+            {
+              "adjustment_cost_bps": "24.26552935",
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "27.77282660",
+              "day": 13,
+              "decision_after_market_seconds": 841,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-47867.43004667"
+        },
+        "interval": {
+          "adjustments": 2,
+          "change_at_initial_marks_after_inputs_usd": "8917.75721689",
+          "change_bridge_initial_marks": {
+            "interim_net": "1234.53869494",
+            "market_inventory": "24629.02872671",
+            "replacement_inventory": "-16945.81020475"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "0"
+          ],
+          "difference_vs_85_12_usd": "0.00000000",
+          "ending_holder_raw": [
+            "55080937974231450243",
+            "5104965690780292992745"
+          ],
+          "ending_holder_usd": "123536.88605831",
+          "ending_principal_usd": "118895.04586279",
+          "new_funded_lp_usd": "1169.87001610",
+          "one_time_padded_setting": 453583,
+          "padded_replacements": 28889397,
+          "steps": [
+            {
+              "adjustment_cost_bps": "24.26552935",
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "27.77282660",
+              "day": 13,
+              "decision_after_market_seconds": 901,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-47867.43004667"
+        },
+        "threshold": {
+          "adjustments": 2,
+          "change_at_initial_marks_after_inputs_usd": "-3737.83249685",
+          "change_bridge_initial_marks": {
+            "interim_net": "1054.06180388",
+            "market_inventory": "18825.59824639",
+            "replacement_inventory": "-23617.49254712"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "0"
+          ],
+          "difference_vs_85_12_usd": "-3524.04541929",
+          "ending_holder_raw": [
+            "43615891957158770633",
+            "12511853711718914595160"
+          ],
+          "ending_holder_usd": "120012.84063902",
+          "ending_principal_usd": "115541.97855083",
+          "new_funded_lp_usd": "998.89190878",
+          "one_time_padded_setting": 98827,
+          "padded_replacements": 29048068,
+          "steps": [
+            {
+              "adjustment_cost_bps": null,
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "27.64574264",
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 13,
+              "decision_after_market_seconds": 841,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "28.05779362",
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 1
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-51391.47546596"
+        }
+      },
+      "zzz_usd18": [
+        "1701125317244116972",
+        "1950000000000000000",
+        "2240000000000000000",
+        "2620000000000000000"
+      ]
+    },
+    "whipsaw": {
+      "arms": {
+        "baseline": {
+          "adjustments": 3,
+          "change_at_initial_marks_after_inputs_usd": "-10193.57419000",
+          "change_bridge_initial_marks": {
+            "interim_net": "2078.29835374",
+            "market_inventory": "-69.23691773",
+            "replacement_inventory": "-12202.63562601"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "0"
+          ],
+          "difference_vs_85_12_usd": "0.00000000",
+          "ending_holder_raw": [
+            "37515531033401591771",
+            "16653409512572937263259"
+          ],
+          "ending_holder_usd": "103175.32414305",
+          "ending_principal_usd": "98281.68019984",
+          "new_funded_lp_usd": "2116.08369686",
+          "one_time_padded_setting": 0,
+          "padded_replacements": 43771488,
+          "steps": [
+            {
+              "adjustment_cost_bps": "24.26552935",
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "32.43164085",
+              "day": 13,
+              "decision_after_market_seconds": 841,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 2
+            },
+            {
+              "adjustment_cost_bps": "27.94926821",
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 1
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-20645.30977519"
+        },
+        "interval": {
+          "adjustments": 2,
+          "change_at_initial_marks_after_inputs_usd": "-5247.70353712",
+          "change_bridge_initial_marks": {
+            "interim_net": "2078.29835374",
+            "market_inventory": "-69.23691773",
+            "replacement_inventory": "-7256.76497313"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "0"
+          ],
+          "difference_vs_85_12_usd": "275.45999456",
+          "ending_holder_raw": [
+            "50684673155998710268",
+            "1231620015156582107633"
+          ],
+          "ending_holder_usd": "103450.78413761",
+          "ending_principal_usd": "98557.14019440",
+          "new_funded_lp_usd": "2116.08369686",
+          "one_time_padded_setting": 453583,
+          "padded_replacements": 29296573,
+          "steps": [
+            {
+              "adjustment_cost_bps": "24.26552935",
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "32.43164085",
+              "day": 13,
+              "decision_after_market_seconds": 901,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 2
+            },
+            {
+              "adjustment_cost_bps": null,
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": false,
+              "main_active_on_arrival": false,
+              "status": "cooldown",
+              "trigger_side": 1
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-20369.84978063"
+        },
+        "threshold": {
+          "adjustments": 3,
+          "change_at_initial_marks_after_inputs_usd": "-11136.92788486",
+          "change_bridge_initial_marks": {
+            "interim_net": "2053.99485987",
+            "market_inventory": "-362.27068864",
+            "replacement_inventory": "-12828.65205609"
+          },
+          "contribution_raw": [
+            "13500000000000000",
+            "0"
+          ],
+          "difference_vs_85_12_usd": "-993.47852914",
+          "ending_holder_raw": [
+            "37158650428175504910",
+            "16487896306245911016673"
+          ],
+          "ending_holder_usd": "102181.84561391",
+          "ending_principal_usd": "97315.44975657",
+          "new_funded_lp_usd": "2088.83561098",
+          "one_time_padded_setting": 98827,
+          "padded_replacements": 43627808,
+          "steps": [
+            {
+              "adjustment_cost_bps": null,
+              "day": 11,
+              "decision_after_market_seconds": 660,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "inside",
+              "trigger_side": 0
+            },
+            {
+              "adjustment_cost_bps": "25.87814031",
+              "day": 12,
+              "decision_after_market_seconds": 773,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 1
+            },
+            {
+              "adjustment_cost_bps": "32.49735225",
+              "day": 13,
+              "decision_after_market_seconds": 841,
+              "main_active_after": true,
+              "main_active_on_arrival": true,
+              "status": "adjusted",
+              "trigger_side": 2
+            },
+            {
+              "adjustment_cost_bps": "27.93775023",
+              "day": 14,
+              "decision_after_market_seconds": 900,
+              "main_active_after": true,
+              "main_active_on_arrival": false,
+              "status": "adjusted",
+              "trigger_side": 1
+            }
+          ],
+          "versus_untraded_assets_at_end_usd": "-21638.78830434"
+        }
+      },
+      "zzz_usd18": [
+        "1701125317244116972",
+        "1730000000000000000",
+        "1300000000000000000",
+        "1690000000000000000"
+      ]
+    }
+  },
+  "production_approved": false,
+  "source_sha256": {
+    "baseline": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab",
+    "interval": "2debcda364d680b378912c5f3beb349f8ae9afda8d5624a296c5aba2d3be77bf",
+    "threshold": "928c62848676cf17593b2e67ce6fa97c0d54e48dd65b16af8a8cf3106a0eeecc"
+  },
+  "whipsaw_flat_extension": {
+    "after_vs_baseline_usd": "0.00000000",
+    "compared_snapshot_exceptions": [
+      "elapsed",
+      "last_adjustment"
+    ],
+    "elapsed_seconds": 86581,
+    "late_cost_usd": "275.45999456",
+    "padded_replacement": 14474915,
+    "pre_adjustment_lead_usd": "275.45999456"
+  }
+}

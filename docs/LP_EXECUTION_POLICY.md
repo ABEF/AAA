@@ -295,6 +295,55 @@ The thinner-depth estimates use the same trade sizes in a single liquidity
 interval. They cannot establish actual quote acceptance, tick-crossing cost or
 the strategy's chosen size at a different depth.
 
+### Matched V12 strategy comparison
+
+Keep **85% of the actual centre-to-boundary distance and a 12-hour minimum**
+as the working baseline. A 90% trigger is worth checking on the selected
+market. The result changes with the path. No setting was adopted.
+
+The [paired trials](../evidence/v12-strategies-20261214/INDEX.json) start
+from the same 1,000 active NFTs, two positions and nominal ±25% main range.
+Within each row the target prices, reference marks, contribution amounts,
+harvest opportunities and delay draws match. The synthetic trader moves to
+the same absolute prices. Its required inputs and each LP's own subsequent
+price impact can differ. The timer starts only when eligible, so the 48-hour
+case sometimes acts later at the same price.
+
+Each amount is the **difference in total holder value versus 85% / 12h**
+at that path's closing ETH and ZZZ marks. Positive means holders had more
+at that point. Principal includes idle and compound. Funded LP rewards count
+once. Royalties, gas, buyback reserves and dust are excluded. Compare across
+each row. These scenarios have no market probability assigned.
+
+| Synthetic path after the common first rise | 90% / 12h | 85% / 48h | Replacements by day 14, baseline / 90% / 48h |
+| --- | ---: | ---: | ---: |
+| Original reversals | +$14,971.87 | +$6,103.37 | 4 / 0 / 2 |
+| Rise through $1.95, $2.24, $2.62 | −$3,524.05 | $0.00 | 2 / 2 / 2 |
+| Fall through $1.21, $1.01, $0.87 | +$7,618.05 | −$705.15 | 3 / 1 / 2 |
+| Reversal through $1.73, $1.30, $1.69 | −$993.48 | +$275.46 pending | 3 / 3 / 2 |
+
+The original prices deliberately targeted **85.8% of the baseline's
+changing range**. The unchanged initial range never reached 90% on those
+samples. The 90% arm therefore avoided all four trades. On the separate
+$1.73 reversal it traded three times and finished behind. The original
+$13,264.00 decline values inventory at **opening** prices net of inputs.
+It includes changes in asset quantities and is distinct from the table's
+closing-price differences and the cost of each swap.
+
+At the last $1.69 observation, the 48-hour arm was outside the main range.
+The [flat-price extension](../evidence/v12-strategies-20261214/CATCHUP.json)
+held trading, contributions and other jobs still. After another 86,581 seconds,
+fresh observations and a 180-second delay, replacement cost $275.46.
+Both strategies then held identical assets and liabilities. Their clocks
+differed. Future price changes, fees or delayed inclusion could change this result.
+
+Use the [per-path results](../evidence/v12-strategies-20261214/RESULTS.json)
+to inspect raw ending balances, additions, funded rewards, costs and inactive
+checkpoints. The comparison samples activity at discrete times. Its projected
+contract gas excludes real network charges and cannot predict an hourly service
+bill. Rehearse on independent market data with matched order flow and depth,
+actual wallet and keeper fees, failed operations and recovery before tuning.
+
 <a id="implemented-outside-only-upkeep-policy2"></a>
 
 ## Historical outside-only policy2

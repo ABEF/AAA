@@ -1,0 +1,135 @@
+{
+  "controls": {
+    "INTERVAL": {
+      "costs_by_label": {
+        "allow test trader": {
+          "count": 2,
+          "padded_total": 114934
+        },
+        "approve exact ZZZ": {
+          "count": 1,
+          "padded_total": 57482
+        },
+        "entry": {
+          "count": 2,
+          "padded_total": 25109830
+        },
+        "harvest": {
+          "count": 2,
+          "padded_total": 2119506
+        },
+        "market movement": {
+          "count": 4,
+          "padded_total": 1595972
+        },
+        "observe": {
+          "count": 13,
+          "padded_total": 14168988
+        },
+        "replace": {
+          "count": 2,
+          "padded_total": 29315998
+        },
+        "simulated round": {
+          "count": 96,
+          "padded_total": 5472680
+        }
+      },
+      "decisions": [
+        {
+          "day": 11,
+          "max_observed_progress_ppm_floor": 858000,
+          "reason": "ordinary"
+        },
+        {
+          "day": 12,
+          "max_observed_progress_ppm_floor": 858000,
+          "reason": "cooldown"
+        },
+        {
+          "day": 13,
+          "max_observed_progress_ppm_floor": 155865,
+          "reason": "no matching trigger"
+        },
+        {
+          "day": 14,
+          "max_observed_progress_ppm_floor": 980120,
+          "reason": "ordinary"
+        }
+      ],
+      "raw_rounding": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "THRESHOLD": {
+      "costs_by_label": {
+        "allow test trader": {
+          "count": 2,
+          "padded_total": 114934
+        },
+        "approve exact ZZZ": {
+          "count": 1,
+          "padded_total": 57482
+        },
+        "entry": {
+          "count": 2,
+          "padded_total": 24974243
+        },
+        "harvest": {
+          "count": 2,
+          "padded_total": 2076756
+        },
+        "market movement": {
+          "count": 4,
+          "padded_total": 1544211
+        },
+        "simulated round": {
+          "count": 96,
+          "padded_total": 5472680
+        }
+      },
+      "decisions": [
+        {
+          "day": 11,
+          "max_observed_progress_ppm_floor": 858000,
+          "reason": "no matching trigger"
+        },
+        {
+          "day": 12,
+          "max_observed_progress_ppm_floor": 149314,
+          "reason": "no matching trigger"
+        },
+        {
+          "day": 13,
+          "max_observed_progress_ppm_floor": 674824,
+          "reason": "no matching trigger"
+        },
+        {
+          "day": 14,
+          "max_observed_progress_ppm_floor": 291834,
+          "reason": "no matching trigger"
+        }
+      ],
+      "raw_rounding": []
+    }
+  },
+  "files": {
+    "INTERVAL": "2debcda364d680b378912c5f3beb349f8ae9afda8d5624a296c5aba2d3be77bf",
+    "THRESHOLD": "928c62848676cf17593b2e67ce6fa97c0d54e48dd65b16af8a8cf3106a0eeecc"
+  },
+  "live_calls": 0,
+  "manual_alteration_refusals": [
+    "Reference mismatch prices_lo",
+    "Different raw top-up",
+    "Different market endpoint"
+  ],
+  "production_approved": false,
+  "source": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab"
+}

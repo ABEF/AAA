@@ -1,0 +1,491 @@
+{
+  "actual_holder_debits": [
+    "13500000000000000",
+    "25086020189320419287"
+  ],
+  "alternate_ledger_sha256": "2debcda364d680b378912c5f3beb349f8ae9afda8d5624a296c5aba2d3be77bf",
+  "baseline_ledger_sha256": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab",
+  "branch": "interval",
+  "checks": {
+    "captured_unchanged_roles": [
+      "nft",
+      "membership",
+      "royalties",
+      "royalty_rewards",
+      "claim_router"
+    ],
+    "events": {
+      "FeesAllocated": 6,
+      "FeesCollected": 8,
+      "MembershipDustSettled": 6,
+      "PoolRewardsCredited": 12,
+      "ShareWeightSynchronized": 2,
+      "SharesAdded": 2
+    },
+    "final_controls": [
+      "ordinal_1_and_1000_values_exchanged",
+      "ETH_classes_exchanged"
+    ],
+    "new_actions": 123,
+    "new_nft_values": 1015,
+    "prior_actions": 100,
+    "resolutions": [
+      {
+        "change": true,
+        "decision": "replace",
+        "index": 1,
+        "top_up": {
+          "asset": "ETH",
+          "incumbent_usd18": "112413415860126740493655",
+          "net_usd18": "26983075067941112146",
+          "ordinal": 1000,
+          "shares": "26290124889601387930"
+        }
+      },
+      {
+        "change": false,
+        "decision": "hold",
+        "index": 2,
+        "top_up": null
+      },
+      {
+        "change": false,
+        "decision": "hold",
+        "index": 3,
+        "top_up": {
+          "asset": "ZZZ",
+          "incumbent_usd18": "110928368820807643809299",
+          "net_usd18": "40800946502193854982",
+          "ordinal": 1000,
+          "shares": "40295003383796238122"
+        }
+      },
+      {
+        "change": true,
+        "decision": "replace",
+        "index": 4,
+        "top_up": null
+      }
+    ],
+    "stages": [
+      {
+        "actions": 131,
+        "active": 1000,
+        "burn": [
+          "60454591573814681",
+          "41493470730323609689"
+        ],
+        "components_sha256": "5bf55c24a4ffd679766b2c2b58b33c78923dfe230d4cf9270d300ccbbecf1748",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 951060,
+        "new_shares": "26290124889601387930",
+        "phase_sha256": "8fcb18047b57de2c6df6d27fb1cc859a7223e52dd22ff88aeea205b913903e28",
+        "positions": 2,
+        "quantity_digest": "c2d0b2d61a19d2cd8b12153e4977c2133f0ef1f0b2a9f52d2489d7247ae6a152",
+        "reads": {
+          "account_diff_sha256": "55cad12d2fccdd053ced2d1d4d2ff2f237152f36c2cd62e615f1ef91b8d2d423",
+          "checked_nfts": 3,
+          "display_remainder_usd18": 509,
+          "idle": [
+            "26327889841199764",
+            "10999276304258528705"
+          ],
+          "nft_value_and_rewards_sha256": "a8af9c319082683eb680a060162b9b36e791367f13206c31d58bf84db4d9cf1b",
+          "physical": [
+            "54106188030372155751",
+            "2443474272729867053683"
+          ],
+          "total_nav_usd18": "112440399170642438006868",
+          "values_sha256": "8435f42ac9c01539150ad45285ff30f0e6df8dd92e7c12ae3f4cf34450233ec4"
+        },
+        "stage": "before1",
+        "total_shares": "109552826103019402033822"
+      },
+      {
+        "actions": 132,
+        "active": 1000,
+        "burn": [
+          "60454591573814681",
+          "41493470730323609689"
+        ],
+        "components_sha256": "5bf55c24a4ffd679766b2c2b58b33c78923dfe230d4cf9270d300ccbbecf1748",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 951060,
+        "new_shares": "0",
+        "phase_sha256": "8fcb18047b57de2c6df6d27fb1cc859a7223e52dd22ff88aeea205b913903e28",
+        "positions": 2,
+        "quantity_digest": "c2d0b2d61a19d2cd8b12153e4977c2133f0ef1f0b2a9f52d2489d7247ae6a152",
+        "reads": {
+          "account_diff_sha256": "dd7d76cad3885349d0926b6b44d818f2dec2afcea6c50a0c9cde1e2d008b97b6",
+          "checked_nfts": 3,
+          "display_remainder_usd18": 507,
+          "idle": [
+            "0",
+            "2"
+          ],
+          "nft_value_and_rewards_sha256": "df1de9e4daf0fcd1fd6e86738bfe2dffda101546fe071ceb2d44346928286025",
+          "physical": [
+            "41081811721442398167",
+            "17637696147975029214068"
+          ],
+          "total_nav_usd18": "112167556589977272013629",
+          "values_sha256": "f7f64394b1f7ff94e5f87c92862ba62c1776004c9d09dd241ab33a0321383e71"
+        },
+        "stage": "after1",
+        "total_shares": "109552826103019402033822"
+      },
+      {
+        "actions": 163,
+        "active": 1000,
+        "burn": [
+          "60454591573814681",
+          "66579971809412602772"
+        ],
+        "components_sha256": "cfaf39e10db22522804692c4a7d0cbb3d2ea6e18e2dc607473096295a2cae7ca",
+        "compound": [
+          "0",
+          "25086501079088993083"
+        ],
+        "dust": [
+          0,
+          16
+        ],
+        "elapsed": 1037573,
+        "new_shares": "0",
+        "phase_sha256": "ade666859d9df9a4cd4d49a837f595318de6e98e4978b266341a0da92b2c193e",
+        "positions": 2,
+        "quantity_digest": "c2d0b2d61a19d2cd8b12153e4977c2133f0ef1f0b2a9f52d2489d7247ae6a152",
+        "reads": {
+          "account_diff_sha256": "1a1cdd5597312f2eed7162f486098a00cd55298525d3cc891e0cdfad2afc5563",
+          "checked_nfts": 3,
+          "display_remainder_usd18": 503,
+          "idle": [
+            "0",
+            "2"
+          ],
+          "nft_value_and_rewards_sha256": "665900ed72e309aeb03b8a246a23e1136aa2cc92fb6d312b3dbcd4615104913c",
+          "physical": [
+            "2832222417476857695",
+            "67208822571680660697395"
+          ],
+          "total_nav_usd18": "95332841250437235042631",
+          "values_sha256": "c98a00f4f8550ad14bb01006aa76b2e943fb9ce59423a84555b2f937b3995413"
+        },
+        "stage": "before2",
+        "total_shares": "109552826103019402033822"
+      },
+      {
+        "actions": 163,
+        "active": 1000,
+        "burn": [
+          "60454591573814681",
+          "66579971809412602772"
+        ],
+        "components_sha256": "cfaf39e10db22522804692c4a7d0cbb3d2ea6e18e2dc607473096295a2cae7ca",
+        "compound": [
+          "0",
+          "25086501079088993083"
+        ],
+        "dust": [
+          0,
+          16
+        ],
+        "elapsed": 1037573,
+        "new_shares": "0",
+        "phase_sha256": "ade666859d9df9a4cd4d49a837f595318de6e98e4978b266341a0da92b2c193e",
+        "positions": 2,
+        "quantity_digest": "c2d0b2d61a19d2cd8b12153e4977c2133f0ef1f0b2a9f52d2489d7247ae6a152",
+        "same_state_as": "before2",
+        "stage": "after2",
+        "total_shares": "109552826103019402033822"
+      },
+      {
+        "actions": 191,
+        "active": 1000,
+        "burn": [
+          "77236416453452623",
+          "66580093706584915822"
+        ],
+        "components_sha256": "d22c81b3265159cabf144a6f15c9e2caa737b599a989134d0db1c87bce42a0de",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 1124041,
+        "new_shares": "40295003383796238122",
+        "phase_sha256": "f8d15e672acff34fc8acaafed2850b5ac1bfc999b64b5785168a441402903aab",
+        "positions": 2,
+        "quantity_digest": "bf7a880497fd8c4683859c24b748987648ec98456003b350dfcc72e62f1e3293",
+        "reads": {
+          "account_diff_sha256": "3570693233437aa9a5d6444141bbdaa3b989d6ee5841448a6815ad23940b25fd",
+          "checked_nfts": 3,
+          "display_remainder_usd18": 494,
+          "idle": [
+            "16781875416074603",
+            "25086622976261306139"
+          ],
+          "nft_value_and_rewards_sha256": "237aec8bb9920c31bef24eae0538655a32a28ce887f131962e4187df1c8a33ca",
+          "physical": [
+            "36002878435497981064",
+            "23794303172895759653463"
+          ],
+          "total_nav_usd18": "110969118725354112995386",
+          "values_sha256": "ec7c0149423c330069f8c386aaeac938f2a2c3a490150a1918402104d27b2f7b"
+        },
+        "stage": "before3",
+        "total_shares": "109593121106403198271944"
+      },
+      {
+        "actions": 191,
+        "active": 1000,
+        "burn": [
+          "77236416453452623",
+          "66580093706584915822"
+        ],
+        "components_sha256": "d22c81b3265159cabf144a6f15c9e2caa737b599a989134d0db1c87bce42a0de",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 1124041,
+        "new_shares": "0",
+        "phase_sha256": "f8d15e672acff34fc8acaafed2850b5ac1bfc999b64b5785168a441402903aab",
+        "positions": 2,
+        "quantity_digest": "bf7a880497fd8c4683859c24b748987648ec98456003b350dfcc72e62f1e3293",
+        "same_state_as": "before3",
+        "stage": "after3",
+        "total_shares": "109593121106403198271944"
+      },
+      {
+        "actions": 222,
+        "active": 1000,
+        "burn": [
+          "77236416453452623",
+          "90446889260747957623"
+        ],
+        "components_sha256": "e6dd3d704355eabb24dbe13912ff31bbb8dd6aee789a59fbb0cfc833b065a1ae",
+        "compound": [
+          "0",
+          "23866795554163041801"
+        ],
+        "dust": [
+          0,
+          15
+        ],
+        "elapsed": 1210500,
+        "new_shares": "0",
+        "phase_sha256": "24b4ec9a9819d04b3d495e4563abc7c8bbc66eea0a3fc704371d94ad41bcd0f2",
+        "positions": 2,
+        "quantity_digest": "bf7a880497fd8c4683859c24b748987648ec98456003b350dfcc72e62f1e3293",
+        "reads": {
+          "account_diff_sha256": "36326208596dfc07e6f375e94e1b96d0d02c6c8f54b72d09ffe429ce2add5e23",
+          "checked_nfts": 3,
+          "display_remainder_usd18": 510,
+          "idle": [
+            "16781875416074603",
+            "25086622976261306139"
+          ],
+          "nft_value_and_rewards_sha256": "15b85ee234fa7e9d24753e58814028b6bdf9fe96fd9252c716d570aa36234099",
+          "physical": [
+            "400769798380131102",
+            "70955281741179847723258"
+          ],
+          "total_nav_usd18": "91818441231579041282823",
+          "values_sha256": "0e2e332a16dd462f9dd65a1e02f651dc0869a4513ca8279876fa9ad379ad6308"
+        },
+        "stage": "before4",
+        "total_shares": "109593121106403198271944"
+      },
+      {
+        "actions": 223,
+        "active": 1000,
+        "burn": [
+          "77236416453452623",
+          "90446889260747957623"
+        ],
+        "components_sha256": "e6dd3d704355eabb24dbe13912ff31bbb8dd6aee789a59fbb0cfc833b065a1ae",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          15
+        ],
+        "elapsed": 1210500,
+        "new_shares": "0",
+        "phase_sha256": "24b4ec9a9819d04b3d495e4563abc7c8bbc66eea0a3fc704371d94ad41bcd0f2",
+        "positions": 2,
+        "quantity_digest": "bf7a880497fd8c4683859c24b748987648ec98456003b350dfcc72e62f1e3293",
+        "reads": {
+          "account_diff_sha256": "4fed7ea1bb9e20b006b73c7f0eee4f2c8034c06aea785a2beed4b4b988fb7cb8",
+          "checked_nfts": 1000,
+          "display_remainder_usd18": 499,
+          "idle": [
+            "0",
+            "1"
+          ],
+          "nft_value_and_rewards_sha256": "693bb398fe07ef1fcdaee6196add41b11fbad79f4b3ce81498ca893187583619",
+          "physical": [
+            "15464088126771697712",
+            "47267680432832769895295"
+          ],
+          "total_nav_usd18": "91495990696434374706019",
+          "values_sha256": "70ffe30d8520a65908dca78870bd400af6d12517adc0104150d603e3378732e1"
+        },
+        "stage": "after4",
+        "total_shares": "109593121106403198271944"
+      }
+    ]
+  },
+  "claimable_components_calls": 2030,
+  "common_price_vector": {
+    "lower_usd18": [
+      "2000000000000000000000",
+      "1387155076646443039"
+    ],
+    "scales": [
+      "1000000000000000000",
+      "1000000000000000000"
+    ]
+  },
+  "current_lp_value_calls": 1015,
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "independent_audit": false,
+  "outcomes": {
+    "alternative": {
+      "funded_lp": {
+        "digest": "4960e4f9dcdbd966e7de8797932cd773d594b9eb6b3e233c9f643e9b26b8f16a",
+        "equal": 0,
+        "gain": 1000,
+        "loss": 0,
+        "max_usd18_floor": "4171400999446671923",
+        "min_usd18_floor": "2481300120819772907",
+        "ordinal_1000_usd18_floor": "4171400999446671923",
+        "sum_usd18_floor": "2485913863571606117694"
+      },
+      "holder_net": {
+        "digest": "7fc014ac407caaf70f48491a6a088a6779f2c8210a927d0b80a904b841bdc0db",
+        "equal": 0,
+        "gain": 0,
+        "loss": 1000,
+        "max_usd18_floor": "-6811632128675666169",
+        "min_usd18_floor": "-12952211542790119771",
+        "ordinal_1000_usd18_floor": "-12952211542790119771",
+        "sum_usd18_floor": "-6827170212759568203360"
+      },
+      "principal_net": {
+        "digest": "838975a577c7d2c171a4022f5a6621aeca8e45cc9da9345cc52ba980b7c1458e",
+        "equal": 0,
+        "gain": 0,
+        "loss": 1000,
+        "max_usd18_floor": "-9292932249495439077",
+        "min_usd18_floor": "-17123612542236791695",
+        "ordinal_1000_usd18_floor": "-17123612542236791695",
+        "sum_usd18_floor": "-9313084076331174321054"
+      }
+    },
+    "alternative_minus_ordinary": {
+      "funded_lp": {
+        "digest": "cd2402218f1f7dc84941a4ce76240dcb67c2f5733ee7adc45219dc412092d818",
+        "equal": 0,
+        "gain": 1000,
+        "loss": 0,
+        "max_usd18_floor": "21341116338850936",
+        "min_usd18_floor": "20788937602160153",
+        "ordinal_1000_usd18_floor": "20788937602160153",
+        "sum_usd18_floor": "21324348083564780240"
+      },
+      "holder_net": {
+        "digest": "08e87d4b578576bf777173002856e6696f4634301f5376b5a1bfc0f1a05cd348",
+        "equal": 0,
+        "gain": 1000,
+        "loss": 0,
+        "max_usd18_floor": "10443683096850971944",
+        "min_usd18_floor": "6424298868647282272",
+        "ordinal_1000_usd18_floor": "10443683096850971944",
+        "sum_usd18_floor": "6436832845717926889574"
+      },
+      "principal_net": {
+        "digest": "228a632c26edddf110a780c6c20dda56354be7be3e495bf86aa88c03d3044cd3",
+        "equal": 0,
+        "gain": 1000,
+        "loss": 0,
+        "max_usd18_floor": "10422894159248811790",
+        "min_usd18_floor": "6402999108824982340",
+        "ordinal_1000_usd18_floor": "10422894159248811790",
+        "sum_usd18_floor": "6415508497634362109333"
+      }
+    },
+    "ordinary": {
+      "funded_lp": {
+        "digest": "ad807f1542563bfa1ecb3bdc39d5c1acec36d5d6feb4efb25190f4d98ca67016",
+        "equal": 0,
+        "gain": 1000,
+        "loss": 0,
+        "max_usd18_floor": "4150612061844511770",
+        "min_usd18_floor": "2460000360997472976",
+        "ordinal_1000_usd18_floor": "4150612061844511770",
+        "sum_usd18_floor": "2464589515488041337453"
+      },
+      "holder_net": {
+        "digest": "8a1d7d4022f61129ae0e63ddb62b51368183b29629fef259e42227e9da2d3163",
+        "equal": 0,
+        "gain": 0,
+        "loss": 1000,
+        "max_usd18_floor": "-13235930997322948441",
+        "min_usd18_floor": "-23395894639641091715",
+        "ordinal_1000_usd18_floor": "-23395894639641091715",
+        "sum_usd18_floor": "-13264003058477495092934"
+      },
+      "principal_net": {
+        "digest": "1a6af7c0c75727fac70fb5aba07b3d4948eeb0923d5dc9e578d6ee7eae815bb5",
+        "equal": 0,
+        "gain": 0,
+        "loss": 1000,
+        "max_usd18_floor": "-15695931358320421417",
+        "min_usd18_floor": "-27546506701485603485",
+        "ordinal_1000_usd18_floor": "-27546506701485603485",
+        "sum_usd18_floor": "-15728592573965536430388"
+      }
+    }
+  },
+  "owned_child_stopped": true,
+  "production_approved": false,
+  "profile": "guarded-fixed-artwork-review-20261213",
+  "scope": [
+    "Prior 100 actions and ordinary 85 percent, 12h terminal book reused through verified exact hashes. No old actions or contract suites repeated.",
+    "Each changed decision pair checks all holder weights, funded LP components and phase in projected storage. Identical intermediate states reuse before checks. Final views read all 1000 NFTs by ordinal on the private overlay. Earlier changed states sample ordinals 1, 999 and 1000.",
+    "Single bucket, two wallets, no new activations or claims. Preserved ledger overlays for NFT, membership and royalty rights. No requalification of the royalty book or account history.",
+    "Outcomes mark both physical positions, idle and compound by exact fractional shares plus funded individual and collective LP units, less actual contributions for ordinal 1000. Exclude royalties, unrelated reserves, gas and uncollected future fees. Mark vector fixed to opening lower USD prices. On-chain display flooring checked separately.",
+    "Four synthetic endpoints. These simulated counterfactuals are not rankings for a live market or authority to change policy."
+  ],
+  "sealing": false,
+  "source_sha256": "1ee4ce2ff4111343947416fe89a345f9337d0ed8186af548174a5e505d5d627c",
+  "submitted_transactions": 0,
+  "turnover_holder_oracle_sha256": "0aec782ea8c14703ef718f1504f359fd4d3472802283f98afab44e5160634ccc",
+  "verified_final_nfts": 1000
+}

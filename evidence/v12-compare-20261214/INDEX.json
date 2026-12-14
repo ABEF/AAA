@@ -1,0 +1,92 @@
+{
+  "base_revision": "9404788cb31cbb78917fb92b920b4cc06d09a697",
+  "controls": [
+    "No replay of the prior 85 percent, 12-hour baseline. Begin from its exact pre-path day 10 dual checkpoint on separate PID-checked Anvil children. Each cumulative call-only state diff is carried forward within its branch. All eight before/after pins checked per branch.",
+    "The THRESHOLD branch changes only the global trigger to 9000 bps through PortfolioPolicy.setTriggerBps(uint16,bytes32) with a nonzero synthetic review reference. The INTERVAL branch uses PoolRegistry.configureNative with the exact current pool tuple except minRebalanceInterval=172800. Both still require ordinary geometry, fresh reference and actual readiness. No manual replacement or emergency exception.",
+    "The original external spot after each market move and the original reference source and timestamps at each economic point are fixed. External orders vary in size to reach these identical absolute spots. Branch-specific impact from the holder or protocol swap remains in the market until the next scripted target. No new target follows a changed center.",
+    "All branches use identical day 11 growth of 13500000000000000 native units and day 13 growth of 25086020189320419287 ZZZ units on NFT 1000. Both day 12 and day 14 harvest independently. A held branch has no final replacement swap. Every terminal work sequence includes actual fee collection.",
+    "Gas uses unchanged 32M with 20 percent padding on Entry, 24M with 25 percent padding on other calls. Gas costs are separate from wallet cash. Setup costs are separate from the per-cycle rows. Three altered-input checks distinguish a changed price, debit or external target."
+  ],
+  "deployment": false,
+  "limitations": [
+    "Finite absolute price samples and fixed times, two holder addresses, the same authorized synthetic governance and trader EOA, synthetic reference feeds and lab liquidity. No continuous evidence across gaps, optimality, proven protection against manipulation or live service qualification.",
+    "An inactive branch records the comparison endpoint using the baseline delay for clock alignment. This does not imply the software draws jitter or makes a transaction on inactive prices.",
+    "No public execution, signing, journal adoption, public provider check, deployment, sealing or real policy change."
+  ],
+  "observed": [
+    "The 90 percent trigger never became eligible. Both spot and reference stayed inside 90 percent at every sampled decision. The maximum measured fraction was approximately 85.8 percent. A passive no-replacement policy and a 100 percent trigger would have the same financial actions at these marks only. They were not rerun or separately gas-qualified.",
+    "At 48 hours the first and fourth adjustments passed. The second sample window failed the cooldown. The third window did not meet the price trigger. Both adjusted positions retained both LP legs. Gas rows cover the two valid adjustments, conditional observations including stale record reset, contributions, lab controls and setup separately.",
+    "Holder rights, original deposits, reserve guards and dual-position accounting remained enforced. No unplanned refusal. The pre-path ledger and marker fields use the same raw units and role conventions as TURNOVER.json."
+  ],
+  "production_approved": false,
+  "public_transactions": 0,
+  "result": "PASS for two isolated comparisons on the earlier V12 synthetic fixture",
+  "sealing": false,
+  "source_and_receipt_sha256": {
+    "evidence/v12-compare-20261214/COMPARISON.json": "c73ec43385b591d59ceaeebe0ce9a094464140fe841a501271a7ac602ef28ea8",
+    "evidence/v12-compare-20261214/INTERVAL.json": "2debcda364d680b378912c5f3beb349f8ae9afda8d5624a296c5aba2d3be77bf",
+    "evidence/v12-compare-20261214/THRESHOLD.json": "928c62848676cf17593b2e67ce6fa97c0d54e48dd65b16af8a8cf3106a0eeecc",
+    "evidence/v12-turnover-20261214/INDEX.json": "e26ec8edbae45712eb0bae300658b08abe6dcad4ff5b9401bb99efd77d30e08f",
+    "evidence/v12-turnover-20261214/TURNOVER.json": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab",
+    "rehearsal/v12-aging/aging.py": "252c06e28f8710e5c57235b7fa5a891ef5a46dc2a883b63b8191860b001926f7",
+    "rehearsal/v12-aging/settle.py": "71b9171d480110f984011b49bf3925b157534db3855587abfaada0a85205b097",
+    "rehearsal/v12-cohorts/cohorts.py": "05fb8cbea1461f9e80db741658dc80490bb42cdc325ebc96de6a380642d488e2",
+    "rehearsal/v12-cohorts/ledger.py": "21dcd85d020c61f850e9ea9b9c91b1e55c8992a40eefcfcae8e1b21b0bbe9389",
+    "rehearsal/v12-compare/branches.py": "5f756632a78626066ea1acaca5c3fa616c388e3d931143d7c7697e50af05d7c4",
+    "rehearsal/v12-compare/fixed_path.py": "936dc68a43496bd7bc130de95d12bcde49623db0e254a43e2be26a9d010925d9",
+    "rehearsal/v12-continuity/interruptions.py": "8116a8cdf9542d8e2a2b821eaff242790d0fba9cc2acabc6e63a8aad8b36255a",
+    "rehearsal/v12-continuity/journey.py": "f39753d42ef3312cebe83a282b173ae38aa27655319af4c5b080dd4d7a611a4e",
+    "rehearsal/v12-continuity/market_move.py": "3efb1f4462e18672b60778ab7f5e6684626abd28f23417d67c546bf674a137be",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-graph/accounting.py": "679a4078ffc67e00b9774dd63b2f354615a0f593a0a9cac2a36bfd166e2c2acf",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/cohort.py": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-guard-graph/seed.py": "3830b01306a86915ce730cbf562f53fc4a73ab181fce73b9c74710f5133db12f",
+    "rehearsal/v12-lifecycle/authority.py": "2f64d821b8c768ef04cadadaa2090d7fd4bb4fef3c9a74a5aead1c093c137093",
+    "rehearsal/v12-lifecycle/closing_fees.py": "d78fcf9681d59fe5ee55b203f2159a23d965f829376a7fb17aeea56cb04ba84c",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "rehearsal/v12-lifecycle/swing.py": "7e0b454d3a4a13e59975dace44749f0f4ffebb0996974f0b3dafbe57f8a0eefc",
+    "rehearsal/v12-lifecycle/timing.py": "b14e87c0f887591ec18d7f0e7f839886cf089531dac739413de084835786efe8",
+    "rehearsal/v12-turnover/mint_debt.py": "7b92625b1f21aafdfb2648d3717fcddf4d7051616778e4b15e5147af0e5b2601",
+    "rehearsal/v12-turnover/ordinary.py": "66fdd532ac0385a9aae77b8c0150e917c86f76fcf8ed8c8046dc20d76f37558e",
+    "src/ZZZPoolRegistry.sol": "ada00046465ce293619b8094a4244345998bb614b80c58fe018f1b33b254b3fa",
+    "src/ZZZPortfolioPolicy.sol": "9259699d638b34fcfdd94a2156dfe22aa3d169e2c15feeac8db68d261b76db36",
+    "src/ZZZRebalanceConfirmation.sol": "3456e827dd9f0cabe78267e077d50a56b417eb7e3227fdc8f097f0fd3fad1af3",
+    "src/ZZZStrategy.sol": "ea3a8d45fd18325dfa952b53d5c1dde185b657c95e7a9212d0c6e5aa750af2bb"
+  },
+  "stages": [
+    {
+      "calls_excluding_setup": 2882,
+      "command": "python -I -B rehearsal/v12-compare/branches.py --cache <Q03_FULLGRAPH> --population <GUARDED_V12_POPULATION> --anvil <PINNED_ANVIL> --prefix cache-serial-cohorts-2/private-reopened.json --output <NEW_DIR> --policy threshold",
+      "maximum_entry_padded": 12839585,
+      "outcome": "PASS",
+      "policy": "threshold",
+      "result": "THRESHOLD.json",
+      "setup_padded": 98827,
+      "source": "<NEW_DIR>/result.json",
+      "terminal": "6de94c42178864b3958fd17c33819e57d3bf8cffa0b307f9f907f49dd08f29ae"
+    },
+    {
+      "calls_excluding_setup": 3153,
+      "command": "python -I -B rehearsal/v12-compare/branches.py --cache <Q03_FULLGRAPH> --population <GUARDED_V12_POPULATION> --anvil <PINNED_ANVIL> --prefix cache-serial-cohorts-2/private-reopened.json --output <NEW_DIR> --policy interval",
+      "maximum_entry_padded": 12975172,
+      "outcome": "PASS",
+      "policy": "interval",
+      "result": "INTERVAL.json",
+      "setup_padded": 453583,
+      "source": "<NEW_DIR>/result.json",
+      "terminal": "19e77275ce2e59216ab6d574681d6767c6297f58ce2e1330a105dcf845bd591e"
+    },
+    {
+      "calls_excluding_setup": 0,
+      "command": "python -I -B rehearsal/v12-compare/fixed_path.py --output <NEW_RESULT_FILE>",
+      "outcome": "PASS",
+      "result": "COMPARISON.json"
+    }
+  ],
+  "workload": "Conditional comparison of two governance-configurable policies on the identical day 11\u201314 absolute market path"
+}

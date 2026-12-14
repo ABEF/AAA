@@ -106,6 +106,22 @@ only the Python digest and named count changed (2,297 to 2,301). The new
 offline arithmetic screen and focused checks have [separate scope](../evidence/v12-audit-20261213/INDEX.json).
 Do not repin old workers or checkpoints based on a matching Solidity inventory.
 
+### P10 paired strategy workloads
+
+The [strategy evidence](../evidence/v12-strategies-20261214/INDEX.json)
+compares the same synthetic prices under three combinations of permitted settings.
+It reuses the ordinary reversal control and changes one governance field at a time.
+The 90% and 48-hour reversal branches include actual top-ups and independent
+final reads for all 1,000 NFTs. The nine continuations reuse the appropriate
+day-eleven prefixes. They check aggregate cash, LP custody, credited fee books
+and unchanged share rights. The separate delayed settlement completes only
+the outstanding adjustment at a flat price.
+
+Do not count prefixes as new workload coverage or equate the recorded sample
+transactions to normal daemon volume. For actual markets measure order flow,
+time active, gas and paid failures, refresh delays and peak transaction size
+through the next eligible replacement. See the [operator comparison](OPERATOR_MANUAL.md#review-a-proposed-trigger-or-cooldown-change).
+
 ## Function and implementation scope
 
 The counts below refer to the earlier bitmap V10 inventory. Keep its callable
