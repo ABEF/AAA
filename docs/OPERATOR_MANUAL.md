@@ -3193,6 +3193,40 @@ Both read the saved snapshot offline. They cannot approve a new pool.
    to pass this review. A passing review still requires separate governance
    admission below.
 
+### When a rebalance would require too much trading
+
+**Keep the ordinary guards enabled.** Check the [low-swap comparison](LP_EXECUTION_POLICY.md#smaller-and-zero-swaps-at-1-5-and-40-eth)
+before changing range or mode. A refusal leaves the old LP in place.
+A successful zero-swap replacement closes the old positions and opens a
+new main, sometimes with a new residual. It still needs gas and resets
+the adjustment clock.
+
+1. Re-read both LP IDs, actual ticks, spot, independent prices, pending
+   settings, idle and compound at one confirmed block. Convert the two
+   legs to raw ETH wei and ZZZ units separately. Exclude holder rewards
+   and burn reserves. Never add the two liquidity numbers.
+2. Simulate the full replacement using the active mode and approved
+   widths. In hybrid mode the balancer can skip trading when the new
+   active main naturally funds the configured minimum (at least 60%).
+   Final debt, residual, idle and loss checks still apply. An entirely
+   one-sided inventory cannot fund a new interior main without a trade.
+   Disabling residual mode can increase required turnover.
+3. For a required trade, check external depth after withdrawing both
+   ranges, gross input relative to the whole inventory, complete fill,
+   net output, both ending prices and funded LP. A failed search alone
+   cannot prove the best possible trade. If the simulation refuses, keep
+   hourly harvesting independent, alert on time out of range and refresh
+   the complete review before retrying. Reconcile any pending receipt first.
+4. Do not copy the modeled 5% input cap, asymmetric ticks or alternative
+   quote sizes into keeper configuration or forced calls. V12 has no such
+   ordinary settings. Unequal bounds may appear as an operator range
+   change. No restart, key change or journal change is needed for this study.
+
+For offline review, run `python -B rehearsal/v12-low-swap/check_paths.py`
+and `python -B rehearsal/v12-low-swap/check_snapshot.py` from the repository
+root. Both read saved evidence. The [study index](../evidence/v12-low-swap-20261214/INDEX.json)
+lists the reproduction order and interpretation limits.
+
 ### Add or remove an execution pool after sealing
 
 This changes the swap venue, not the LP contribution destination. Use the fresh

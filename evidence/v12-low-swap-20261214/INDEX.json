@@ -1,0 +1,239 @@
+{
+  "admitted": [],
+  "anchor": "0xe1a6217c426b1317915546e13f64a3ea83fe16637bd08638eccc9998437dd5f4",
+  "at_utc": "2026-12-14T04:39:49Z",
+  "base": "8bf1fc16edce4b8d22899f754cc9e94271176ee1",
+  "block": 137590000,
+  "chain": 4663,
+  "date": "2026-12-14",
+  "decision": "Retain centered V12. Reject adopting a skew or changed search based on offline screens. No production pool selected.",
+  "deployment": false,
+  "files": {
+    "LEGS": "216 combinations including the 72 main-only snapshot cases. Both prior residual directions and the main repriced together. Flat inputs are fee-aware solver examples, never minimum orders.",
+    "NEAR": "Eight borderline external venue cases with separate eight-quote research search. Two modeled fits at 1 ETH, in different directions. No combined 16-probe fallback. Standard last diagnostic may conflate post-swap venue deviation with quote failure.",
+    "PATHS": "36 new dynamic strategies with their own eligibility, trades and fees on the same recorded tape. 93 replacements including 16 without swaps.",
+    "SENSITIVITY": "39 additional full paths. Four more paired jitter seeds for zero and 5% capped shaped 50% far side, one spacing. Five seeds additionally requiring one spacing post-trade in the capped arm.",
+    "SNAPSHOT": "12 matched old-main portfolios times six geometry choices. Historical external input bounds use 154 distinct refused decisions per size without projecting any success onto the same refused chronology."
+  },
+  "five_seed_results": [
+    {
+      "closing_held_assets_wei": 713794406461145811,
+      "closing_unchanged_lp_wei": 511599544110540639,
+      "opening_eth": 1,
+      "same_with_final_gap": {
+        "accepted": [
+          12,
+          14
+        ],
+        "active_time_bps_floor": [
+          7986,
+          8453
+        ],
+        "behind_passive": 0,
+        "closing_wei": [
+          655547714059910200,
+          704652707851945463
+        ]
+      },
+      "shaped_50_gap1_cap500": {
+        "accepted": [
+          13,
+          15
+        ],
+        "active_time_bps_floor": [
+          8303,
+          8586
+        ],
+        "behind_passive": 0,
+        "closing_wei": [
+          674354231075413837,
+          691706414254211199
+        ]
+      }
+    },
+    {
+      "closing_held_assets_wei": 3568972032305729059,
+      "closing_unchanged_lp_wei": 2266119307853801035,
+      "opening_eth": 5,
+      "same_with_final_gap": {
+        "accepted": [
+          5,
+          8
+        ],
+        "active_time_bps_floor": [
+          4842,
+          5811
+        ],
+        "behind_passive": 3,
+        "closing_wei": [
+          2159796231761571306,
+          2477615803658825197
+        ]
+      },
+      "shaped_50_gap1_cap500": {
+        "accepted": [
+          12,
+          14
+        ],
+        "active_time_bps_floor": [
+          7572,
+          8579
+        ],
+        "behind_passive": 0,
+        "closing_wei": [
+          2378542612477406470,
+          2549036452464613678
+        ]
+      }
+    },
+    {
+      "closing_held_assets_wei": 28551776258445832473,
+      "closing_unchanged_lp_wei": 15843535310015918093,
+      "opening_eth": 40,
+      "same_with_final_gap": {
+        "accepted": [
+          1,
+          1
+        ],
+        "active_time_bps_floor": [
+          1986,
+          1986
+        ],
+        "behind_passive": 0,
+        "closing_wei": [
+          15846555455590371184,
+          15849293218712750036
+        ]
+      },
+      "shaped_50_gap1_cap500": {
+        "accepted": [
+          1,
+          5
+        ],
+        "active_time_bps_floor": [
+          1986,
+          4668
+        ],
+        "behind_passive": 1,
+        "closing_wei": [
+          14292962914584729541,
+          15901567792429741186
+        ]
+      }
+    }
+  ],
+  "geometry_counts": {
+    "depth_excluded": 193,
+    "near_fill": 2,
+    "no_swap": 15,
+    "unresolved": 6
+  },
+  "inputs": {
+    "alternate": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155",
+    "archive": "evidence/v12-history-20261214/INDEX.json",
+    "history": "Three original 85/12 controls with nominal 1, 5, 40 ETH at opening. September 18 through November 8. Every arm begins with identical tokens per size.",
+    "observer": "0x6538e2c223ed70228114983afecbe5e69fe627e2fafdf367bdd6bdeff2ad391f",
+    "snapshot": "At adjustment, 1, 5, 40 ETH marked inventory per case. Conditional synthetic LP destination at observer mark. One aligned separate venue. No historical use of later venue data.",
+    "venue": "evidence/v12-venues-20261214/INDEX.json"
+  },
+  "limitations": [
+    "Model uses conditional market marks and equal price bounds, no approved USD or independent feed evidence.",
+    "The external historical order path does not respond to trial liquidity. Excludes real inclusion, keeper costs and trading feedback. Same history across timer variations.",
+    "Ordinary symmetric approvals cannot authorize shaped ticks. Production changes would require new geometry identity, preserving corroboration, pending settings and normal timing.",
+    "No per-poll transcript in PATHS. Execution checks and cooldown alone do not prove continuous observation. No keeper, receipt, on-chain safety, bytecode, deployment or provider qualification.",
+    "Closing holder value in ETH includes all principal, idle, available compound and funded LP rewards. Excludes separate burn, dust, royalties and gas. No standalone compound, user flows or LP exits.",
+    "first_out_after_s is the first positive-duration inactivity before the next replacement or study end. Null means no observed exit before that cutoff."
+  ],
+  "offline": [
+    "python -B rehearsal/v12-low-swap/paths.py",
+    "python -B rehearsal/v12-low-swap/sensitivity.py",
+    "python -B rehearsal/v12-low-swap/snapshot.py",
+    "python -B rehearsal/v12-low-swap/two_legs.py",
+    "python -B rehearsal/v12-low-swap/near.py",
+    "python -B rehearsal/v12-low-swap/check_paths.py",
+    "python -B rehearsal/v12-low-swap/check_snapshot.py"
+  ],
+  "parameters": {
+    "assumed_venue_and_deviation_bps": 200,
+    "confirmation_s": 600,
+    "cooldown_s": 43200,
+    "delay_s": [
+      60,
+      300
+    ],
+    "extra_loss_bps": 100,
+    "gas": "No transaction estimates. 200k quote limit and 24M maintenance with 25% padding still require proof.",
+    "gross_trade_research_caps_bps": [
+      0,
+      500
+    ],
+    "idle_ceiling_bps": 500,
+    "maintenance_loss_bps": 300,
+    "max_quotes_per_search": 8,
+    "minimum_main_bps": 6000,
+    "observation_gap_s": 300,
+    "poll_s": 240,
+    "residual_ceiling_bps": 4000,
+    "threshold": 8500,
+    "widths_bps": [
+      2500,
+      5000
+    ]
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "schema": "v12-low-swap/1",
+  "sealing": false,
+  "source_and_receipt_sha256": {
+    "evidence/v12-history-20261214/COMPARISON.json": "68205f01f9ce8a506b7121167f2115af94dcab14ba19a354e61eaed44b3db3b4",
+    "evidence/v12-history-20261214/HISTORY.json": "a910d55d195158fd41b47e2dc3761e91a188159b7ef2eb663c1411bb6e2e971a",
+    "evidence/v12-history-20261214/INDEX.json": "8d03166cc163c277e188eee1dae8592b91ff16cb549e85b366a5ddbf2d78fea2",
+    "evidence/v12-history-20261214/marks-00.json.gz": "f8c1c5095a223ba6acf5742477d1fc47875c20807985ee93e55d53194c116e09",
+    "evidence/v12-history-20261214/marks-01.json.gz": "176343c61f53a218607ff79906fcbf3861c24a42fd4f3923e9548ea2e8ab1f08",
+    "evidence/v12-history-20261214/marks-02.json.gz": "f69f042b42cc86a8ba65a4ee74a74039b94485ee410d592f0c3c4b7689357c27",
+    "evidence/v12-history-20261214/pool-00.json.gz": "8f2d8453d6b667481a1e1565176a860a0864f0f422104205041d057d366e639a",
+    "evidence/v12-history-20261214/pool-01.json.gz": "7144e34385e77c75bc4d70d1eead0a72cee9ac56f86c8ed8f0692eb6a821767e",
+    "evidence/v12-low-swap-20261214/LEGS.json": "83ff11e59039e3c3e4e2c6e1d968599ea54dcb515cefae9040778563c2dd1b7b",
+    "evidence/v12-low-swap-20261214/NEAR.json": "61461cc3df5aef698e81d462bdf3327899975686da717da90995d2b9af01833c",
+    "evidence/v12-low-swap-20261214/PATHS.json": "e2020ac838453eeaf33f1bea9ced9df70aff213680872435a87df056d887ba48",
+    "evidence/v12-low-swap-20261214/SENSITIVITY.json": "aeae78ed5b8efc8a211e41ef6a3b3155e4a8680541936160e0e04fe6b9193bf9",
+    "evidence/v12-low-swap-20261214/SNAPSHOT.json": "76df0deedda6ee6816d339cbc93d2e009a25e4785938dac67f2223335902a05d",
+    "evidence/v12-venues-20261214/BOOKS.json": "d3c24184a5b0ff4a2f2a56bb1ce412662c950b15282a3c8665d463b919997bbf",
+    "evidence/v12-venues-20261214/INDEX.json": "e82efb7fa9ccde25626283fba2b25826d2fb53d446c6f56839c5d1bcb836efed",
+    "evidence/v12-venues-20261214/POOLS.json": "721a64578571e54b788fe9e8abb736aa1ef693334d2378b3865bf6498d87082a",
+    "evidence/v12-venues-20261214/RESULTS.json": "fc59553b88b08c023fedc194debbc9bd282a74250a00d75aed338f6e32243e5c",
+    "rehearsal/v12-history/archive.py": "732c04cb995cda133e5ed6e2fc283e3b08d43292d6af5d4364b37bde18c6de10",
+    "rehearsal/v12-history/capture.py": "21078ef864650af3b721dcae9f2bdf470ae93c49c7acc37b0ec1579d1c0d96c2",
+    "rehearsal/v12-history/compare.py": "1db0b56fee0993d814e6deeb157de2f7e56af620c3b25116d69c983295696809",
+    "rehearsal/v12-history/market.py": "2b5111ef4e5aec1d0bcca90a22652aa22d891bff857ee6e3283110476f48f898",
+    "rehearsal/v12-history/portfolio.py": "bc9eaa8abe0e43ea9710b357bd289bbe3af3cec7f1a6e0cf8facc9c4b7d8372d",
+    "rehearsal/v12-history/tape.py": "f54cc31be073f244499328d24b876d85840fcafca68a9c53db2b3e2856f14b34",
+    "rehearsal/v12-history/timing.py": "f8f40f3cd28e7c4ce3ff2c99c6d9b1f74c191904c16a62b31d4fdc678e3a980e",
+    "rehearsal/v12-low-swap/check_paths.py": "79d0c3d748903eedb4f8557d1c997e2143beefae74a635bee4037c661acddb24",
+    "rehearsal/v12-low-swap/check_snapshot.py": "b5b1e22e40acdbe30ef5a760f38a49076a309ffb2043513b8570316c9385134a",
+    "rehearsal/v12-low-swap/floor_bound.py": "e32b365ce850ffcab2a0ed020d78883800854f9ff336a29d909fe1d37f49649d",
+    "rehearsal/v12-low-swap/near.py": "cfe4f82009c68906f9cd34b92af2e5d9a52003c272fe67c1999d7c9c0fe6907f",
+    "rehearsal/v12-low-swap/paths.py": "55e00dc044ce4e3aecdaec3da2706a5723c90a97cf8a07ba2084c1d2956eccb8",
+    "rehearsal/v12-low-swap/sensitivity.py": "d61bf02c8f8c20deeba5ab11df44a78855ef6e9ae8089456ca213ed3c99a693e",
+    "rehearsal/v12-low-swap/sizing.py": "6dd00335afb74ac408663f3bddf607147c91eaf401734b88472374a90d92620b",
+    "rehearsal/v12-low-swap/snapshot.py": "2d3c78e25aa28ccb1ebab86996dd38e583bf0d09c02de81343c4babf350008ed",
+    "rehearsal/v12-low-swap/two_legs.py": "ceb9ec73009c5bdb1f1c0d4c36ee3f714bde5d1c5fa16857b0889495254cc96d",
+    "rehearsal/v12-venues/assess.py": "dde7f64738fbeedcfdd4341140cc764d53b313ba69dac03cf853bb25802e07bd",
+    "rehearsal/v12-venues/book_events.py": "6f9ccaf7c82742f722ad153df0801b8966eb2201d51c506d9e78a0e96c48e70a",
+    "rehearsal/v12-venues/capacity_review.py": "8a741e4fd4df26b081efb763c92761a3c936c4f44152e1e24841b5e305708d64",
+    "rehearsal/v12-venues/demand.py": "6be150eae384430c65e2d8bbbb19c367669fe89d58d70eef58f3569e31b26b3b",
+    "rehearsal/v12-venues/depth.py": "889b50e25b5d4b85c2cd56660f3f93c304bbc7e3a0290b53a293dd8cc5295b24",
+    "rehearsal/v12-venues/quotes.py": "daedc354482ca5f3059250dfd5ff188852e599adcd65df39fd5a639e8ef0aac2",
+    "rehearsal/v12-venues/snapshots.py": "aa49ca2431e628ef7d55066b79329280239681aeb9e8e5cfe7db4270e58cdbcd",
+    "rehearsal/v12-venues/survey.py": "3a9641adb075951fc66e2a54f04174bcd69ed0a7fc221a390e636713b129b7d5",
+    "src/ZZZLPBalanceMath.sol": "50875a36c3f23299e66e182f5a77d77c8b33118cbdef24e969671348a48da725",
+    "src/ZZZLPBalancer.sol": "a69eec99b396eb668fdbc3f314a1a0bd99899b7579f12990c3ebc92474442212",
+    "src/ZZZMigrationBudget.sol": "0764bdd55937b132588c1d9f181b4d2156104cf68399e8a544e6ba24dde1a39d",
+    "src/ZZZOracle.sol": "56b232b0b07a020e2e509f3d837495d57f73d6e72025053a7391211f44f6715e",
+    "src/ZZZPoolRegistry.sol": "ada00046465ce293619b8094a4244345998bb614b80c58fe018f1b33b254b3fa",
+    "src/ZZZPortfolioPolicy.sol": "9259699d638b34fcfdd94a2156dfe22aa3d169e2c15feeac8db68d261b76db36",
+    "src/ZZZStrategy.sol": "ea3a8d45fd18325dfa952b53d5c1dde185b657c95e7a9212d0c6e5aa750af2bb",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/tick_math.py": "5224a360f3fecbc9c1d42094863e74771cee8036a60d8b81647d9e6d45e0c70a"
+  }
+}

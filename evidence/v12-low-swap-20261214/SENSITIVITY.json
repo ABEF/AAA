@@ -1,0 +1,1301 @@
+{
+  "authorized": false,
+  "gap": 1,
+  "gas_verified": false,
+  "results": [
+    {
+      "opening_eth": 1,
+      "passive_wei": 511599544110540639,
+      "samples": [
+        {
+          "clock": {
+            "accepted": 13,
+            "checks": 18444,
+            "draws": 22,
+            "rejected": 2,
+            "resets": 102,
+            "samples": 243
+          },
+          "closing_holder_wei": 704652707851945463,
+          "events_sha256": "090c44d1a99405d23526208655511ce6aa6106af009cfca60adc69572251e493",
+          "execution_cost_wei": 2807736246978531,
+          "failures": {
+            "post-trade main margin": 2
+          },
+          "gross_fee_wei": 384788900775812568,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 682807,
+            "external_active": 4341731,
+            "main_out": 682807,
+            "main_out_with_depth": 657006,
+            "total": 4415940,
+            "two_positions": 4289258
+          },
+          "seed": "zzz-market-01",
+          "swapped_wei": 193841103765024653,
+          "vs_passive_wei": 193053163741404824,
+          "zero": 3
+        },
+        {
+          "clock": {
+            "accepted": 13,
+            "checks": 18447,
+            "draws": 26,
+            "rejected": 4,
+            "resets": 139,
+            "samples": 307
+          },
+          "closing_holder_wei": 679506988012350350,
+          "events_sha256": "3f1a1bce28e7e60280b375c5477939f9163829a6baeef541add9b694a23c1f60",
+          "execution_cost_wei": 2811811763380262,
+          "failures": {
+            "no qualifying quote; last check: swap output floor": 1,
+            "post-trade main margin": 3
+          },
+          "gross_fee_wei": 377184026250884171,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 741934,
+            "external_active": 4341731,
+            "main_out": 741934,
+            "main_out_with_depth": 716133,
+            "total": 4415940,
+            "two_positions": 4284910
+          },
+          "seed": "zzz-market-02",
+          "swapped_wei": 204022506803297601,
+          "vs_passive_wei": 167907443901809711,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18820,
+            "draws": 230,
+            "rejected": 136,
+            "resets": 1479,
+            "samples": 3081
+          },
+          "closing_holder_wei": 527204820577929445,
+          "events_sha256": "767f2efeb88ba4de3f11f347376ffa32493bc4d8eefba0cb8b0a8c9f0e2b1601",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 136
+          },
+          "gross_fee_wei": 156077634195818980,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4280407
+          },
+          "seed": "zzz-market-02",
+          "swapped_wei": 0,
+          "vs_passive_wei": 15605276467388806,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 15,
+            "checks": 18441,
+            "draws": 22,
+            "rejected": 1,
+            "resets": 130,
+            "samples": 272
+          },
+          "closing_holder_wei": 679594544799276019,
+          "events_sha256": "9458a508078e4d9d2afdd56c13decc5c306b3546cc96bdbe8fc396dd4ecd0250",
+          "execution_cost_wei": 3026165015392346,
+          "failures": {
+            "no qualifying quote; last check: swap output floor": 1
+          },
+          "gross_fee_wei": 386422205478781112,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 749100,
+            "external_active": 4341731,
+            "main_out": 749100,
+            "main_out_with_depth": 723299,
+            "total": 4415940,
+            "two_positions": 4284910
+          },
+          "seed": "zzz-market-02",
+          "swapped_wei": 222985070452906919,
+          "vs_passive_wei": 167995000688735380,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 14,
+            "checks": 18461,
+            "draws": 35,
+            "rejected": 6,
+            "resets": 235,
+            "samples": 476
+          },
+          "closing_holder_wei": 655547714059910200,
+          "events_sha256": "d0d36b634ce318b00e82d446ce301e9e3c7b1935184e80888030ef7e05e41636",
+          "execution_cost_wei": 2791620349616005,
+          "failures": {
+            "no qualifying quote; last check: insufficient main allocation": 2,
+            "no qualifying quote; last check: swap output floor": 1,
+            "post-trade main margin": 3
+          },
+          "gross_fee_wei": 383969398659770283,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 888951,
+            "external_active": 4341731,
+            "main_out": 888951,
+            "main_out_with_depth": 863150,
+            "total": 4415940,
+            "two_positions": 4284882
+          },
+          "seed": "zzz-market-03",
+          "swapped_wei": 201015095355194761,
+          "vs_passive_wei": 143948169949369561,
+          "zero": 2
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18809,
+            "draws": 229,
+            "rejected": 137,
+            "resets": 1503,
+            "samples": 3061
+          },
+          "closing_holder_wei": 527204820577929445,
+          "events_sha256": "c06dc2bd8a11e74dad441236efc5a1a1f7e23828a717a5e0d662f8ddd59a0f96",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 137
+          },
+          "gross_fee_wei": 156077634195818980,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4280458
+          },
+          "seed": "zzz-market-03",
+          "swapped_wei": 0,
+          "vs_passive_wei": 15605276467388806,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 13,
+            "checks": 18441,
+            "draws": 20,
+            "rejected": 2,
+            "resets": 112,
+            "samples": 256
+          },
+          "closing_holder_wei": 674354231075413837,
+          "events_sha256": "43801da0468234ea19682688cd6e59f72cf2f0bd86a4eea115db40a5fb212129",
+          "execution_cost_wei": 2501280191999762,
+          "failures": {
+            "no qualifying quote; last check: insufficient main allocation": 1,
+            "no qualifying quote; last check: swap output floor": 1
+          },
+          "gross_fee_wei": 383955586923645430,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 689149,
+            "external_active": 4341731,
+            "main_out": 689149,
+            "main_out_with_depth": 663348,
+            "total": 4415940,
+            "two_positions": 4284882
+          },
+          "seed": "zzz-market-03",
+          "swapped_wei": 181349748234263275,
+          "vs_passive_wei": 162754686964873198,
+          "zero": 2
+        },
+        {
+          "clock": {
+            "accepted": 13,
+            "checks": 18441,
+            "draws": 19,
+            "rejected": 2,
+            "resets": 162,
+            "samples": 309
+          },
+          "closing_holder_wei": 675897631050409130,
+          "events_sha256": "6960d45552d1968cdfa7f8a0bcbc8f2ca503076fbb4b18a46835a0efb9e4ee86",
+          "execution_cost_wei": 2601699409942349,
+          "failures": {
+            "no qualifying quote; last check: swap output floor": 1,
+            "post-trade main margin": 1
+          },
+          "gross_fee_wei": 378835594529018896,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 765189,
+            "external_active": 4341731,
+            "main_out": 765189,
+            "main_out_with_depth": 739388,
+            "total": 4415940,
+            "two_positions": 4289107
+          },
+          "seed": "zzz-market-04",
+          "swapped_wei": 179714479395893327,
+          "vs_passive_wei": 164298086939868491,
+          "zero": 4
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18815,
+            "draws": 237,
+            "rejected": 144,
+            "resets": 1411,
+            "samples": 2946
+          },
+          "closing_holder_wei": 537523461117425756,
+          "events_sha256": "c49e7be225c53235a2e3f26465bfae59b595fd87571ba92e7b471e657b50f63f",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 144
+          },
+          "gross_fee_wei": 166605213658255136,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3469834,
+            "external_active": 4341731,
+            "main_out": 3469834,
+            "main_out_with_depth": 3444033,
+            "total": 4415940,
+            "two_positions": 4289107
+          },
+          "seed": "zzz-market-04",
+          "swapped_wei": 0,
+          "vs_passive_wei": 25923917006885117,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 13,
+            "checks": 18434,
+            "draws": 17,
+            "rejected": 1,
+            "resets": 108,
+            "samples": 225
+          },
+          "closing_holder_wei": 686412355817140973,
+          "events_sha256": "fe8246bd9313f4a9af2fa9e25dfe3f9a7994fdd1ce06db3937cb07ac22505578",
+          "execution_cost_wei": 2604070790551093,
+          "failures": {
+            "no qualifying quote; last check: swap output floor": 1
+          },
+          "gross_fee_wei": 391364728170521371,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 624386,
+            "external_active": 4341731,
+            "main_out": 624386,
+            "main_out_with_depth": 598585,
+            "total": 4415940,
+            "two_positions": 4289107
+          },
+          "seed": "zzz-market-04",
+          "swapped_wei": 181247992074687614,
+          "vs_passive_wei": 174812811706600334,
+          "zero": 2
+        },
+        {
+          "clock": {
+            "accepted": 12,
+            "checks": 18452,
+            "draws": 25,
+            "rejected": 7,
+            "resets": 142,
+            "samples": 310
+          },
+          "closing_holder_wei": 673421421093957418,
+          "events_sha256": "06ac7641985425f73c88cd044ce72a39e3506c3b61bc1842a1989539bcf9e966",
+          "execution_cost_wei": 2342190018084329,
+          "failures": {
+            "no qualifying quote; last check: external depth or quote unavailable": 2,
+            "no qualifying quote; last check: insufficient main allocation": 1,
+            "no qualifying quote; last check: swap output floor": 1,
+            "post-trade main margin": 1,
+            "research input cap": 2
+          },
+          "gross_fee_wei": 384081607615599467,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 712990,
+            "external_active": 4341731,
+            "main_out": 712990,
+            "main_out_with_depth": 687189,
+            "total": 4415940,
+            "two_positions": 4289082
+          },
+          "seed": "zzz-market-05",
+          "swapped_wei": 168880405854113448,
+          "vs_passive_wei": 161821876983416779,
+          "zero": 3
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18825,
+            "draws": 238,
+            "rejected": 145,
+            "resets": 1409,
+            "samples": 2986
+          },
+          "closing_holder_wei": 537523461117425756,
+          "events_sha256": "cc1510ea0e00d2848db6ffd9e5968398e23b7a13b5cba5455c983e66c2d2e5f7",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 145
+          },
+          "gross_fee_wei": 166605213658255136,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3469834,
+            "external_active": 4341731,
+            "main_out": 3469834,
+            "main_out_with_depth": 3444033,
+            "total": 4415940,
+            "two_positions": 4289082
+          },
+          "seed": "zzz-market-05",
+          "swapped_wei": 0,
+          "vs_passive_wei": 25923917006885117,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 13,
+            "checks": 18450,
+            "draws": 24,
+            "rejected": 5,
+            "resets": 123,
+            "samples": 278
+          },
+          "closing_holder_wei": 685099105337858244,
+          "events_sha256": "7dcda7faaf7f32271850d44843599c8e670103f0515ffa8ff7c776c053b2dc26",
+          "execution_cost_wei": 2379090377882125,
+          "failures": {
+            "no qualifying quote; last check: external depth or quote unavailable": 2,
+            "no qualifying quote; last check: insufficient main allocation": 1,
+            "research input cap": 2
+          },
+          "gross_fee_wei": 389800641183354294,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 689375,
+            "external_active": 4341731,
+            "main_out": 689375,
+            "main_out_with_depth": 663574,
+            "total": 4415940,
+            "two_positions": 4289082
+          },
+          "seed": "zzz-market-05",
+          "swapped_wei": 171240276334423677,
+          "vs_passive_wei": 173499561227317605,
+          "zero": 2
+        }
+      ]
+    },
+    {
+      "opening_eth": 5,
+      "passive_wei": 2266119307853801035,
+      "samples": [
+        {
+          "clock": {
+            "accepted": 8,
+            "checks": 18606,
+            "draws": 113,
+            "rejected": 60,
+            "resets": 668,
+            "samples": 1440
+          },
+          "closing_holder_wei": 2159796231761571306,
+          "events_sha256": "0c57e96a413741155558a11d8b589be7f2f73a6b0862810a9d862fa71f4c73ae",
+          "execution_cost_wei": 6743403836672280,
+          "failures": {
+            "no qualifying quote; last check: insufficient main allocation": 14,
+            "no qualifying quote; last check: post-swap spot deviation": 1,
+            "no qualifying quote; last check: swap output floor": 13,
+            "post-trade main margin": 32
+          },
+          "gross_fee_wei": 772940156603676209,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 1966564,
+            "external_active": 4341731,
+            "main_out": 1966564,
+            "main_out_with_depth": 1940763,
+            "total": 4415940,
+            "two_positions": 4289258
+          },
+          "seed": "zzz-market-01",
+          "swapped_wei": 362243323126136859,
+          "vs_passive_wei": -106323076092229729,
+          "zero": 3
+        },
+        {
+          "clock": {
+            "accepted": 7,
+            "checks": 18630,
+            "draws": 134,
+            "rejected": 67,
+            "resets": 789,
+            "samples": 1651
+          },
+          "closing_holder_wei": 2160524988080797744,
+          "events_sha256": "fdaaf317847b7ae673f241fe386fc6c75940e87784ef46f3a091a6c3dab57ee8",
+          "execution_cost_wei": 6381312145153027,
+          "failures": {
+            "no qualifying quote; last check: insufficient main allocation": 20,
+            "no qualifying quote; last check: post-swap spot deviation": 1,
+            "no qualifying quote; last check: swap output floor": 22,
+            "post-trade main margin": 24
+          },
+          "gross_fee_wei": 736756679021377170,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 2116073,
+            "external_active": 4341731,
+            "main_out": 2116073,
+            "main_out_with_depth": 2090272,
+            "total": 4415940,
+            "two_positions": 4284910
+          },
+          "seed": "zzz-market-02",
+          "swapped_wei": 372570629084719482,
+          "vs_passive_wei": -105594319773003291,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18820,
+            "draws": 230,
+            "rejected": 136,
+            "resets": 1479,
+            "samples": 3081
+          },
+          "closing_holder_wei": 2290163280470186408,
+          "events_sha256": "9ea81640312cad1c66fb686205935871c72f21827d2be07c2506024651a4a390",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 136
+          },
+          "gross_fee_wei": 415041053146291014,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4280407
+          },
+          "seed": "zzz-market-02",
+          "swapped_wei": 0,
+          "vs_passive_wei": 24043972616385373,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 13,
+            "checks": 18455,
+            "draws": 26,
+            "rejected": 7,
+            "resets": 130,
+            "samples": 300
+          },
+          "closing_holder_wei": 2378542612477406470,
+          "events_sha256": "fbe4d54860020841eab8eb8fef9d66ef705f7aa703116b9d4447615caaac33fa",
+          "execution_cost_wei": 8593226603125844,
+          "failures": {
+            "insufficient residual range": 1,
+            "no qualifying quote; last check: insufficient main allocation": 2,
+            "no qualifying quote; last check: swap output floor": 4
+          },
+          "gross_fee_wei": 930601352356394424,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 683090,
+            "external_active": 4341731,
+            "main_out": 683090,
+            "main_out_with_depth": 657289,
+            "total": 4415940,
+            "two_positions": 4284910
+          },
+          "seed": "zzz-market-02",
+          "swapped_wei": 499752532574025344,
+          "vs_passive_wei": 112423304623605435,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 5,
+            "checks": 18676,
+            "draws": 150,
+            "rejected": 84,
+            "resets": 875,
+            "samples": 1881
+          },
+          "closing_holder_wei": 2477615803658825197,
+          "events_sha256": "7a6cf9abf75216b64e496b76ac329bf7570744fef3eeeb9f33d642ab5a9a7719",
+          "execution_cost_wei": 3602281915356192,
+          "failures": {
+            "no qualifying quote; last check: external depth or quote unavailable": 1,
+            "no qualifying quote; last check: insufficient main allocation": 13,
+            "no qualifying quote; last check: post-swap spot deviation": 1,
+            "no qualifying quote; last check: swap output floor": 28,
+            "post-trade main margin": 41
+          },
+          "gross_fee_wei": 703687427671958122,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 2277312,
+            "external_active": 4341731,
+            "main_out": 2277312,
+            "main_out_with_depth": 2251511,
+            "total": 4415940,
+            "two_positions": 4284882
+          },
+          "seed": "zzz-market-03",
+          "swapped_wei": 197610297175473890,
+          "vs_passive_wei": 211496495805024162,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18809,
+            "draws": 229,
+            "rejected": 137,
+            "resets": 1503,
+            "samples": 3061
+          },
+          "closing_holder_wei": 2290163280470186408,
+          "events_sha256": "51e9017c8d5d4704577e6d7c752ff9c4aefea0cb7cebdb8eb5f96b4137267696",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 137
+          },
+          "gross_fee_wei": 415041053146291014,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4280458
+          },
+          "seed": "zzz-market-03",
+          "swapped_wei": 0,
+          "vs_passive_wei": 24043972616385373,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 12,
+            "checks": 18469,
+            "draws": 37,
+            "rejected": 13,
+            "resets": 250,
+            "samples": 492
+          },
+          "closing_holder_wei": 2465787922693673933,
+          "events_sha256": "a346c1c402dd5fd3eb4ebe3ee218a941b90b45ee60bb0a17e4aeba2d7991af66",
+          "execution_cost_wei": 7253851750715728,
+          "failures": {
+            "no qualifying quote; last check: external depth or quote unavailable": 1,
+            "no qualifying quote; last check: insufficient main allocation": 4,
+            "no qualifying quote; last check: swap output floor": 8
+          },
+          "gross_fee_wei": 944460776489577402,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 1071889,
+            "external_active": 4341731,
+            "main_out": 1071889,
+            "main_out_with_depth": 1046088,
+            "total": 4415940,
+            "two_positions": 4284882
+          },
+          "seed": "zzz-market-03",
+          "swapped_wei": 429514139278946601,
+          "vs_passive_wei": 199668614839872898,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 8,
+            "checks": 18614,
+            "draws": 112,
+            "rejected": 66,
+            "resets": 675,
+            "samples": 1440
+          },
+          "closing_holder_wei": 2178884802977435725,
+          "events_sha256": "19e9796c87f01459203f81d233e6699dcfea5786a2458fdb15624e0987880cf3",
+          "execution_cost_wei": 9953219874442167,
+          "failures": {
+            "no qualifying quote; last check: external depth or quote unavailable": 1,
+            "no qualifying quote; last check: insufficient main allocation": 14,
+            "no qualifying quote; last check: post-swap spot deviation": 1,
+            "no qualifying quote; last check: swap output floor": 18,
+            "post-trade main margin": 32
+          },
+          "gross_fee_wei": 756255589212133395,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 1849560,
+            "external_active": 4341731,
+            "main_out": 1849560,
+            "main_out_with_depth": 1823759,
+            "total": 4415940,
+            "two_positions": 4289107
+          },
+          "seed": "zzz-market-04",
+          "swapped_wei": 417149022302526883,
+          "vs_passive_wei": -87234504876365310,
+          "zero": 3
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18815,
+            "draws": 237,
+            "rejected": 144,
+            "resets": 1411,
+            "samples": 2946
+          },
+          "closing_holder_wei": 2319031733958733000,
+          "events_sha256": "2a5a790180bfc9c9940e40b27fe5a2866e8d1859a24f1247db1f4e86856c0e01",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 144
+          },
+          "gross_fee_wei": 443844714387369612,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3469834,
+            "external_active": 4341731,
+            "main_out": 3469834,
+            "main_out_with_depth": 3444033,
+            "total": 4415940,
+            "two_positions": 4289107
+          },
+          "seed": "zzz-market-04",
+          "swapped_wei": 0,
+          "vs_passive_wei": 52912426104931965,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 14,
+            "checks": 18440,
+            "draws": 19,
+            "rejected": 2,
+            "resets": 98,
+            "samples": 234
+          },
+          "closing_holder_wei": 2549036452464613678,
+          "events_sha256": "4af93d7bb50561eb2f4bc5f71bf5cb58e11937ee3ff9cda8f593bd5d90aace39",
+          "execution_cost_wei": 10856112174188441,
+          "failures": {
+            "no qualifying quote; last check: insufficient main allocation": 2
+          },
+          "gross_fee_wei": 961729974428015453,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 627353,
+            "external_active": 4341731,
+            "main_out": 627353,
+            "main_out_with_depth": 601552,
+            "total": 4415940,
+            "two_positions": 4289107
+          },
+          "seed": "zzz-market-04",
+          "swapped_wei": 562168500796773282,
+          "vs_passive_wei": 282917144610812643,
+          "zero": 3
+        },
+        {
+          "clock": {
+            "accepted": 7,
+            "checks": 18660,
+            "draws": 144,
+            "rejected": 73,
+            "resets": 792,
+            "samples": 1742
+          },
+          "closing_holder_wei": 2413330482888606093,
+          "events_sha256": "6d62c43552ea1354888fd8ee559120a5adbd8d35b5a068171dda7203669791f3",
+          "execution_cost_wei": 6708896337799200,
+          "failures": {
+            "no qualifying quote; last check: insufficient main allocation": 15,
+            "no qualifying quote; last check: swap output floor": 26,
+            "post-trade main margin": 32
+          },
+          "gross_fee_wei": 701619199773056598,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 2103524,
+            "external_active": 4341731,
+            "main_out": 2103524,
+            "main_out_with_depth": 2077723,
+            "total": 4415940,
+            "two_positions": 4289082
+          },
+          "seed": "zzz-market-05",
+          "swapped_wei": 307906373904237309,
+          "vs_passive_wei": 147211175034805058,
+          "zero": 2
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18825,
+            "draws": 238,
+            "rejected": 145,
+            "resets": 1409,
+            "samples": 2986
+          },
+          "closing_holder_wei": 2319031733958733000,
+          "events_sha256": "43129d6d3913a4d53449b9cf4588efef992615e69305551b6f4b979bbe795bc6",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 145
+          },
+          "gross_fee_wei": 443844714387369612,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3469834,
+            "external_active": 4341731,
+            "main_out": 3469834,
+            "main_out_with_depth": 3444033,
+            "total": 4415940,
+            "two_positions": 4289082
+          },
+          "seed": "zzz-market-05",
+          "swapped_wei": 0,
+          "vs_passive_wei": 52912426104931965,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 13,
+            "checks": 18456,
+            "draws": 24,
+            "rejected": 9,
+            "resets": 115,
+            "samples": 285
+          },
+          "closing_holder_wei": 2481667028973135503,
+          "events_sha256": "f8ddab23791fb27624e21895ca6d2034884232ef3dafe61da839edf1bc7bd6a6",
+          "execution_cost_wei": 8467677611207370,
+          "failures": {
+            "no qualifying quote; last check: external depth or quote unavailable": 1,
+            "no qualifying quote; last check: insufficient main allocation": 4,
+            "no qualifying quote; last check: swap output floor": 4
+          },
+          "gross_fee_wei": 933840360490141012,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 630718,
+            "external_active": 4341731,
+            "main_out": 630718,
+            "main_out_with_depth": 604917,
+            "total": 4415940,
+            "two_positions": 4289082
+          },
+          "seed": "zzz-market-05",
+          "swapped_wei": 475794328221964826,
+          "vs_passive_wei": 215547721119334468,
+          "zero": 2
+        }
+      ]
+    },
+    {
+      "opening_eth": 40,
+      "passive_wei": 15843535310015918093,
+      "samples": [
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18830,
+            "draws": 239,
+            "rejected": 146,
+            "resets": 1465,
+            "samples": 3070
+          },
+          "closing_holder_wei": 15849293218712750036,
+          "events_sha256": "bc48be0e0a356ab327962a544b50905413cf6421afb53bf31910933c855a3623",
+          "execution_cost_wei": 0,
+          "failures": {
+            "no qualifying quote; last check: external depth or quote unavailable": 1,
+            "no qualifying quote; last check: insufficient main allocation": 74,
+            "no qualifying quote; last check: post-swap spot deviation": 8,
+            "no qualifying quote; last check: swap output floor": 63
+          },
+          "gross_fee_wei": 704750438780330670,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4289258
+          },
+          "seed": "zzz-market-01",
+          "swapped_wei": 0,
+          "vs_passive_wei": 5757908696831943,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18820,
+            "draws": 230,
+            "rejected": 136,
+            "resets": 1479,
+            "samples": 3081
+          },
+          "closing_holder_wei": 15849147233701555763,
+          "events_sha256": "70196dedeb0fe18eedfe4a8084baf29b62b9567abb66afef2bd370eeac481e7e",
+          "execution_cost_wei": 0,
+          "failures": {
+            "no qualifying quote; last check: insufficient main allocation": 61,
+            "no qualifying quote; last check: post-swap spot deviation": 13,
+            "no qualifying quote; last check: swap output floor": 61,
+            "post-trade main margin": 1
+          },
+          "gross_fee_wei": 704701691864640052,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4280407
+          },
+          "seed": "zzz-market-02",
+          "swapped_wei": 0,
+          "vs_passive_wei": 5611923685637670,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18820,
+            "draws": 230,
+            "rejected": 136,
+            "resets": 1479,
+            "samples": 3081
+          },
+          "closing_holder_wei": 15849147233701555763,
+          "events_sha256": "70196dedeb0fe18eedfe4a8084baf29b62b9567abb66afef2bd370eeac481e7e",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 136
+          },
+          "gross_fee_wei": 704701691864640052,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4280407
+          },
+          "seed": "zzz-market-02",
+          "swapped_wei": 0,
+          "vs_passive_wei": 5611923685637670,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18818,
+            "draws": 242,
+            "rejected": 141,
+            "resets": 1422,
+            "samples": 2999
+          },
+          "closing_holder_wei": 15901567792429741186,
+          "events_sha256": "4f9ef42112d33569ee2e4302f8804a6d266307a3749e02f6760d58abb6b92b04",
+          "execution_cost_wei": 1079707899946013,
+          "failures": {
+            "immediate retrigger": 2,
+            "no qualifying quote; last check: external depth or quote unavailable": 1,
+            "no qualifying quote; last check: insufficient main allocation": 56,
+            "no qualifying quote; last check: post-swap spot deviation": 8,
+            "no qualifying quote; last check: swap output floor": 74
+          },
+          "gross_fee_wei": 752490408812199716,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3469834,
+            "external_active": 4341731,
+            "main_out": 3469834,
+            "main_out_with_depth": 3444033,
+            "total": 4415940,
+            "two_positions": 4284910
+          },
+          "seed": "zzz-market-02",
+          "swapped_wei": 65884680502587583,
+          "vs_passive_wei": 58032482413823093,
+          "zero": 0
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18809,
+            "draws": 229,
+            "rejected": 137,
+            "resets": 1503,
+            "samples": 3061
+          },
+          "closing_holder_wei": 15849147233701555763,
+          "events_sha256": "3a7a2b11ffd6e79df70e70bf5b3fdd74eac21e84ee390fa496acac3933b50bed",
+          "execution_cost_wei": 0,
+          "failures": {
+            "immediate retrigger": 4,
+            "no qualifying quote; last check: insufficient main allocation": 55,
+            "no qualifying quote; last check: post-swap spot deviation": 4,
+            "no qualifying quote; last check: swap output floor": 73,
+            "post-trade main margin": 1
+          },
+          "gross_fee_wei": 704701691864640052,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4280458
+          },
+          "seed": "zzz-market-03",
+          "swapped_wei": 0,
+          "vs_passive_wei": 5611923685637670,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18809,
+            "draws": 229,
+            "rejected": 137,
+            "resets": 1503,
+            "samples": 3061
+          },
+          "closing_holder_wei": 15849147233701555763,
+          "events_sha256": "3a7a2b11ffd6e79df70e70bf5b3fdd74eac21e84ee390fa496acac3933b50bed",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 137
+          },
+          "gross_fee_wei": 704701691864640052,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4280458
+          },
+          "seed": "zzz-market-03",
+          "swapped_wei": 0,
+          "vs_passive_wei": 5611923685637670,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18817,
+            "draws": 224,
+            "rejected": 138,
+            "resets": 1421,
+            "samples": 2962
+          },
+          "closing_holder_wei": 15901566398942632529,
+          "events_sha256": "10a7bdc1ef71b33e20d29f06700455c016a8264714d381bace8357b05d608ce5",
+          "execution_cost_wei": 1080939607898577,
+          "failures": {
+            "immediate retrigger": 1,
+            "no qualifying quote; last check: external depth or quote unavailable": 1,
+            "no qualifying quote; last check: insufficient main allocation": 60,
+            "no qualifying quote; last check: post-swap spot deviation": 11,
+            "no qualifying quote; last check: swap output floor": 65
+          },
+          "gross_fee_wei": 752486477852500755,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3469834,
+            "external_active": 4341731,
+            "main_out": 3469834,
+            "main_out_with_depth": 3444033,
+            "total": 4415940,
+            "two_positions": 4284882
+          },
+          "seed": "zzz-market-03",
+          "swapped_wei": 65877267099427085,
+          "vs_passive_wei": 58031088926714436,
+          "zero": 0
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18815,
+            "draws": 230,
+            "rejected": 138,
+            "resets": 1503,
+            "samples": 3078
+          },
+          "closing_holder_wei": 15846555455590371184,
+          "events_sha256": "d18b7d964b7bea34590c57046478df8e33932d914a52f277bf442f0f399d403f",
+          "execution_cost_wei": 0,
+          "failures": {
+            "immediate retrigger": 3,
+            "no qualifying quote; last check: external depth or quote unavailable": 2,
+            "no qualifying quote; last check: insufficient main allocation": 64,
+            "no qualifying quote; last check: post-swap spot deviation": 14,
+            "no qualifying quote; last check: swap output floor": 54,
+            "post-trade main margin": 1
+          },
+          "gross_fee_wei": 701880915515288846,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4289107
+          },
+          "seed": "zzz-market-04",
+          "swapped_wei": 0,
+          "vs_passive_wei": 3020145574453091,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18815,
+            "draws": 230,
+            "rejected": 138,
+            "resets": 1503,
+            "samples": 3078
+          },
+          "closing_holder_wei": 15846555455590371184,
+          "events_sha256": "d18b7d964b7bea34590c57046478df8e33932d914a52f277bf442f0f399d403f",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 138
+          },
+          "gross_fee_wei": 701880915515288846,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4289107
+          },
+          "seed": "zzz-market-04",
+          "swapped_wei": 0,
+          "vs_passive_wei": 3020145574453091,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 5,
+            "checks": 18670,
+            "draws": 143,
+            "rejected": 88,
+            "resets": 920,
+            "samples": 1935
+          },
+          "closing_holder_wei": 14292962914584729541,
+          "events_sha256": "1cfa56c5e6d51cb44b57c127fd43387ff0ae763c59793c1215b66f36a7cd8e95",
+          "execution_cost_wei": 14623452768017871,
+          "failures": {
+            "immediate retrigger": 1,
+            "no qualifying quote; last check: external depth or quote unavailable": 1,
+            "no qualifying quote; last check: insufficient main allocation": 37,
+            "no qualifying quote; last check: post-swap spot deviation": 13,
+            "no qualifying quote; last check: swap output floor": 36
+          },
+          "gross_fee_wei": 1105375585169239762,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 2354538,
+            "external_active": 4341731,
+            "main_out": 2354538,
+            "main_out_with_depth": 2328737,
+            "total": 4415940,
+            "two_positions": 4289107
+          },
+          "seed": "zzz-market-04",
+          "swapped_wei": 608689033827276157,
+          "vs_passive_wei": -1550572395431188552,
+          "zero": 2
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18829,
+            "draws": 242,
+            "rejected": 140,
+            "resets": 1477,
+            "samples": 3066
+          },
+          "closing_holder_wei": 15846555455590371184,
+          "events_sha256": "d5d64470a8832da608d9cfe199d7fc646ed931cebdadbf25de0438b724f67d18",
+          "execution_cost_wei": 0,
+          "failures": {
+            "immediate retrigger": 2,
+            "no qualifying quote; last check: insufficient main allocation": 72,
+            "no qualifying quote; last check: post-swap spot deviation": 7,
+            "no qualifying quote; last check: swap output floor": 59
+          },
+          "gross_fee_wei": 701880915515288846,
+          "input_cap_bps": 500,
+          "require_post_gap": true,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4289082
+          },
+          "seed": "zzz-market-05",
+          "swapped_wei": 0,
+          "vs_passive_wei": 3020145574453091,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18829,
+            "draws": 242,
+            "rejected": 140,
+            "resets": 1477,
+            "samples": 3066
+          },
+          "closing_holder_wei": 15846555455590371184,
+          "events_sha256": "d5d64470a8832da608d9cfe199d7fc646ed931cebdadbf25de0438b724f67d18",
+          "execution_cost_wei": 0,
+          "failures": {
+            "zero-swap main shortfall": 140
+          },
+          "gross_fee_wei": 701880915515288846,
+          "input_cap_bps": 0,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4289082
+          },
+          "seed": "zzz-market-05",
+          "swapped_wei": 0,
+          "vs_passive_wei": 3020145574453091,
+          "zero": 1
+        },
+        {
+          "clock": {
+            "accepted": 1,
+            "checks": 18829,
+            "draws": 242,
+            "rejected": 140,
+            "resets": 1477,
+            "samples": 3066
+          },
+          "closing_holder_wei": 15846555455590371184,
+          "events_sha256": "d5d64470a8832da608d9cfe199d7fc646ed931cebdadbf25de0438b724f67d18",
+          "execution_cost_wei": 0,
+          "failures": {
+            "immediate retrigger": 2,
+            "no qualifying quote; last check: insufficient main allocation": 72,
+            "no qualifying quote; last check: post-swap spot deviation": 7,
+            "no qualifying quote; last check: swap output floor": 59
+          },
+          "gross_fee_wei": 701880915515288846,
+          "input_cap_bps": 500,
+          "require_post_gap": false,
+          "seconds": {
+            "both_out": 3538873,
+            "external_active": 4341731,
+            "main_out": 3538873,
+            "main_out_with_depth": 3513072,
+            "total": 4415940,
+            "two_positions": 4289082
+          },
+          "seed": "zzz-market-05",
+          "swapped_wei": 0,
+          "vs_passive_wei": 3020145574453091,
+          "zero": 1
+        }
+      ]
+    }
+  ],
+  "width_bps": 5000
+}

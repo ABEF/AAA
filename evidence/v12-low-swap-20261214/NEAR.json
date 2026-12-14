@@ -1,0 +1,730 @@
+{
+  "authorized": false,
+  "block_hash": "0xe1a6217c426b1317915546e13f64a3ea83fe16637bd08638eccc9998437dd5f4",
+  "cases": [
+    {
+      "budget_eth": 1,
+      "eth_in": true,
+      "fill": {
+        "idle": [
+          0,
+          0
+        ],
+        "idle_wei": 0,
+        "main": [
+          127600,
+          135000,
+          1145495644793407162404
+        ],
+        "main_wei": 600099520234285098,
+        "residual": [
+          128200,
+          130800,
+          1993574879418314210346
+        ],
+        "residual_wei": 399892957878183023,
+        "retained_wei": 999992478112468121
+      },
+      "gap": 1,
+      "inventory": [
+        967522059024023443,
+        11698345541960999855412
+      ],
+      "old_residual_eth": null,
+      "quotes": [
+        {
+          "extra_bps": 0,
+          "floor": 237436794472305451174,
+          "input_raw": 672645107468894,
+          "output_raw": 239574773615944189987,
+          "reason": "sizing floor",
+          "venue_after_tick": 127922,
+          "venue_after_x96": 47483722290342464043934230085996
+        },
+        {
+          "extra_bps": 1,
+          "floor": 237460538151752720760,
+          "input_raw": 672712371979641,
+          "output_raw": 239598668723979249412,
+          "reason": "sizing floor",
+          "venue_after_tick": 127922,
+          "venue_after_x96": 47483709929977389646780938063138
+        },
+        {
+          "extra_bps": 5,
+          "floor": 237555512869541799103,
+          "gross_wei": 672981430022629,
+          "input_raw": 672981430022629,
+          "output_raw": 239694249031717421469,
+          "reason": null,
+          "venue_after_tick": 127922,
+          "venue_after_x96": 47483660488581442256755858279408
+        }
+      ],
+      "scenario": "edge_eth",
+      "seed": 672645107468894,
+      "standard_last_diagnostic": "no qualifying quote; last check: external depth or quote unavailable",
+      "ticks": [
+        127600,
+        135000
+      ],
+      "width_bps": 5000
+    },
+    {
+      "budget_eth": 5,
+      "eth_in": true,
+      "fill": null,
+      "gap": 1,
+      "inventory": [
+        4837610295120117219,
+        58491727709804999277076
+      ],
+      "old_residual_eth": null,
+      "quotes": [
+        {
+          "extra_bps": 0,
+          "floor": 1187183972361526196904,
+          "input_raw": 3363225537344467,
+          "output_raw": 1185529777128616155809,
+          "reason": "execution guards",
+          "venue_after_tick": 127715,
+          "venue_after_x96": 46994402502785362532877657117658
+        },
+        {
+          "extra_bps": 1,
+          "floor": 1187302690758762544834,
+          "input_raw": 3363561859898202,
+          "output_raw": 1185646802844949501627,
+          "reason": "execution guards",
+          "venue_after_tick": 127715,
+          "venue_after_x96": 46994341968194983167853513659869
+        },
+        {
+          "extra_bps": 5,
+          "floor": 1187777564347707230570,
+          "input_raw": 3364907150113140,
+          "output_raw": 1186114902695427104550,
+          "reason": "execution guards",
+          "venue_after_tick": 127715,
+          "venue_after_x96": 46994099831392978141728643485021
+        },
+        {
+          "extra_bps": 10,
+          "floor": 1188371156333887911245,
+          "input_raw": 3366588762881812,
+          "output_raw": 1186700020725185980296,
+          "reason": "execution guards",
+          "venue_after_tick": 127715,
+          "venue_after_x96": 46993797163899329637031925112437
+        },
+        {
+          "extra_bps": 25,
+          "floor": 1190151932292430306261,
+          "input_raw": 3371633601187829,
+          "output_raw": 1188455329593606070740,
+          "reason": "execution guards",
+          "venue_after_tick": 127714,
+          "venue_after_x96": 46992889184810046338975488024130
+        },
+        {
+          "extra_bps": 50,
+          "floor": 1193119892223334062627,
+          "input_raw": 3380041665031190,
+          "output_raw": 1191380693646855776098,
+          "reason": "execution guards",
+          "venue_after_tick": 127714,
+          "venue_after_x96": 46991375964295594932789517396926
+        },
+        {
+          "extra_bps": 100,
+          "floor": 1199055812085141575360,
+          "input_raw": 3396857792717912,
+          "output_raw": 1197230856590935953864,
+          "reason": "execution guards",
+          "venue_after_tick": 127712,
+          "venue_after_x96": 46988349815611628071295098085168
+        },
+        {
+          "extra_bps": 150,
+          "floor": 1204991731946949441083,
+          "input_raw": 3413673920404635,
+          "output_raw": 1203080266106433226844,
+          "reason": "execution guards",
+          "venue_after_tick": 127711,
+          "venue_after_x96": 46985324056658158704314061601282
+        }
+      ],
+      "scenario": "edge_eth",
+      "seed": 3363225537344467,
+      "standard_last_diagnostic": "no qualifying quote; last check: insufficient main allocation",
+      "ticks": [
+        127600,
+        135000
+      ],
+      "width_bps": 5000
+    },
+    {
+      "budget_eth": 40,
+      "eth_in": true,
+      "fill": null,
+      "gap": 1,
+      "inventory": [
+        38700882360960937755,
+        467933821678439994168262
+      ],
+      "old_residual_eth": null,
+      "quotes": [
+        {
+          "extra_bps": 0,
+          "floor": 9497471778892205339368,
+          "input_raw": 26905804298755724,
+          "output_raw": 8699789064737447926606,
+          "reason": "execution guards",
+          "venue_after_tick": 125988,
+          "venue_after_x96": 43107456776394397614634202939728
+        },
+        {
+          "extra_bps": 1,
+          "floor": 9498421526070094710841,
+          "input_raw": 26908494879185600,
+          "output_raw": 8700576800001496780744,
+          "reason": "execution guards",
+          "venue_after_tick": 125988,
+          "venue_after_x96": 43107049299875298618144098870177
+        },
+        {
+          "extra_bps": 5,
+          "floor": 9502220514781651490750,
+          "input_raw": 26919257200905102,
+          "output_raw": 8703727592140770339730,
+          "reason": "execution guards",
+          "venue_after_tick": 125987,
+          "venue_after_x96": 43105419470830047133154181192144
+        },
+        {
+          "extra_bps": 10,
+          "floor": 9506969250671097642133,
+          "input_raw": 26932710103054480,
+          "output_raw": 8707665747283458987096,
+          "reason": "execution guards",
+          "venue_after_tick": 125986,
+          "venue_after_x96": 43103382357827175320033615168150
+        },
+        {
+          "extra_bps": 25,
+          "floor": 9521215458339436096279,
+          "input_raw": 26973068809502614,
+          "output_raw": 8719477979675425622854,
+          "reason": "execution guards",
+          "venue_after_tick": 125983,
+          "venue_after_x96": 43097272173914463663032050346100
+        },
+        {
+          "extra_bps": 50,
+          "floor": 9544959137786666500201,
+          "input_raw": 27040333320249503,
+          "output_raw": 8739157593373098670339,
+          "reason": "execution guards",
+          "venue_after_tick": 125979,
+          "venue_after_x96": 43087092382742586635634953094948
+        },
+        {
+          "extra_bps": 100,
+          "floor": 9592446496681127661034,
+          "input_raw": 27174862341743282,
+          "output_raw": 8778488943399077744567,
+          "reason": "execution guards",
+          "venue_after_tick": 125969,
+          "venue_after_x96": 43066747220691981480819201905339
+        },
+        {
+          "extra_bps": 150,
+          "floor": 9639933855575588468877,
+          "input_raw": 27309391363237060,
+          "output_raw": 8817783167456290240071,
+          "reason": "execution guards",
+          "venue_after_tick": 125960,
+          "venue_after_x96": 43046421263012707155937564313124
+        }
+      ],
+      "scenario": "edge_eth",
+      "seed": 26905804298755724,
+      "standard_last_diagnostic": "no qualifying quote; last check: insufficient main allocation",
+      "ticks": [
+        127600,
+        135000
+      ],
+      "width_bps": 5000
+    },
+    {
+      "budget_eth": 1,
+      "eth_in": false,
+      "fill": null,
+      "gap": 2,
+      "inventory": [
+        95146290510294889,
+        325922488939971474169046
+      ],
+      "old_residual_eth": null,
+      "quotes": [
+        {
+          "extra_bps": 0,
+          "floor": 5027782124578103,
+          "input_raw": 1847933467491359728292,
+          "output_raw": 4963011919696442,
+          "reason": "execution guards",
+          "venue_after_tick": 128368,
+          "venue_after_x96": 48553017676416737107434423110612
+        },
+        {
+          "extra_bps": 1,
+          "floor": 5028284902790560,
+          "input_raw": 1848118260838108864265,
+          "output_raw": 4963498556528798,
+          "reason": "execution guards",
+          "venue_after_tick": 128368,
+          "venue_after_x96": 48553112213328116550095406442531
+        },
+        {
+          "extra_bps": 5,
+          "floor": 5030296015640392,
+          "input_raw": 1848857434225105408157,
+          "output_raw": 4965445084907927,
+          "reason": "execution guards",
+          "venue_after_tick": 128368,
+          "venue_after_x96": 48553490360973634320737787942310
+        },
+        {
+          "extra_bps": 10,
+          "floor": 5032809906702680,
+          "input_raw": 1849781400958851088021,
+          "output_raw": 4967878202744511,
+          "reason": "execution guards",
+          "venue_after_tick": 128368,
+          "venue_after_x96": 48553963045530531534040118222077
+        },
+        {
+          "extra_bps": 25,
+          "floor": 5040351579889548,
+          "input_raw": 1852553301160088127613,
+          "output_raw": 4975177272018685,
+          "reason": "execution guards",
+          "venue_after_tick": 128368,
+          "venue_after_x96": 48555381099201223173947109061379
+        },
+        {
+          "extra_bps": 50,
+          "floor": 5052921035200993,
+          "input_raw": 1857173134828816526934,
+          "output_raw": 4987341440106727,
+          "reason": "execution guards",
+          "venue_after_tick": 128369,
+          "venue_after_x96": 48557744521985709240459277736181
+        },
+        {
+          "extra_bps": 100,
+          "floor": 5078059945823883,
+          "input_raw": 1866412802166273325575,
+          "output_raw": 5011666224271821,
+          "reason": "execution guards",
+          "venue_after_tick": 128371,
+          "venue_after_x96": 48562471367554681373483615085785
+        },
+        {
+          "extra_bps": 150,
+          "floor": 5103198856446774,
+          "input_raw": 1875652469503730124217,
+          "output_raw": 5035986273574602,
+          "reason": "execution guards",
+          "venue_after_tick": 128373,
+          "venue_after_x96": 48567198213123653506507952435388
+        }
+      ],
+      "scenario": "edge_zzz",
+      "seed": 1847933467491359728292,
+      "standard_last_diagnostic": "no qualifying quote; last check: insufficient main allocation",
+      "ticks": [
+        125600,
+        128400
+      ],
+      "width_bps": 2500
+    },
+    {
+      "budget_eth": 1,
+      "eth_in": false,
+      "fill": null,
+      "gap": 1,
+      "inventory": [
+        57138212113906262,
+        339612754428038725504379
+      ],
+      "old_residual_eth": true,
+      "quotes": [
+        {
+          "extra_bps": 0,
+          "floor": 3210699916167374,
+          "input_raw": 1180074967877663168374,
+          "output_raw": 3191798668971857,
+          "reason": "execution guards",
+          "venue_after_tick": 128226,
+          "venue_after_x96": 48211353428743909139771542830494
+        },
+        {
+          "extra_bps": 1,
+          "floor": 3211020986158991,
+          "input_raw": 1180192975374450934691,
+          "output_raw": 3192113851658571,
+          "reason": "execution guards",
+          "venue_after_tick": 128226,
+          "venue_after_x96": 48211413799230521299635148764559
+        },
+        {
+          "extra_bps": 5,
+          "floor": 3212305266125458,
+          "input_raw": 1180665005361601999959,
+          "output_raw": 3193374574512010,
+          "reason": "execution guards",
+          "venue_after_tick": 128226,
+          "venue_after_x96": 48211655281176969939090607052751
+        },
+        {
+          "extra_bps": 10,
+          "floor": 3213910616083541,
+          "input_raw": 1181255042845540831543,
+          "output_raw": 3194950460318845,
+          "reason": "execution guards",
+          "venue_after_tick": 128227,
+          "venue_after_x96": 48211957133610030738409153999043
+        },
+        {
+          "extra_bps": 25,
+          "floor": 3218726665957792,
+          "input_raw": 1183025155297357326295,
+          "output_raw": 3199677999343154,
+          "reason": "execution guards",
+          "venue_after_tick": 128227,
+          "venue_after_x96": 48212862690909213136364794837919
+        },
+        {
+          "extra_bps": 50,
+          "floor": 3226753415748211,
+          "input_raw": 1185975342717051484216,
+          "output_raw": 3207556836418583,
+          "reason": "execution guards",
+          "venue_after_tick": 128228,
+          "venue_after_x96": 48214371953074517132957529569379
+        },
+        {
+          "extra_bps": 100,
+          "floor": 3242806915329048,
+          "input_raw": 1191875717556439800058,
+          "output_raw": 3223313030867129,
+          "reason": "execution guards",
+          "venue_after_tick": 128229,
+          "venue_after_x96": 48217390477405125126143516308265
+        },
+        {
+          "extra_bps": 150,
+          "floor": 3258860414909884,
+          "input_raw": 1197776092395828115900,
+          "output_raw": 3239067252688014,
+          "reason": "execution guards",
+          "venue_after_tick": 128230,
+          "venue_after_x96": 48220409001735733119330020323116
+        }
+      ],
+      "scenario": "edge_zzz",
+      "seed": 1180074967877663168374,
+      "standard_last_diagnostic": "no qualifying quote; last check: insufficient main allocation",
+      "ticks": [
+        125600,
+        128200
+      ],
+      "width_bps": 2500
+    },
+    {
+      "budget_eth": 1,
+      "eth_in": false,
+      "fill": {
+        "idle": [
+          0,
+          15
+        ],
+        "idle_wei": 0,
+        "main": [
+          125600,
+          128200,
+          2921666280563505667037
+        ],
+        "main_wei": 600114725591812416,
+        "residual": [
+          126800,
+          127600,
+          6228705817495729821999
+        ],
+        "residual_wei": 399856258729089066,
+        "retained_wei": 999970984320901482
+      },
+      "gap": 1,
+      "inventory": [
+        58896923828734235,
+        338979277774947611355200
+      ],
+      "old_residual_eth": false,
+      "quotes": [
+        {
+          "extra_bps": 0,
+          "floor": 1469148998191769,
+          "input_raw": 539977575642816582617,
+          "output_raw": 1470488063580063,
+          "reason": "sizing floor",
+          "venue_after_tick": 128090,
+          "venue_after_x96": 47883891258116811189506660476414
+        },
+        {
+          "extra_bps": 1,
+          "floor": 1469295913091587,
+          "input_raw": 540031573400380864276,
+          "output_raw": 1470634263975896,
+          "reason": "sizing floor",
+          "venue_after_tick": 128090,
+          "venue_after_x96": 47883918882386360639575992093225
+        },
+        {
+          "extra_bps": 5,
+          "floor": 1469883572690864,
+          "input_raw": 540247564430637990909,
+          "output_raw": 1471219063872370,
+          "reason": "sizing floor",
+          "venue_after_tick": 128090,
+          "venue_after_x96": 47884029379464558439850732180643
+        },
+        {
+          "extra_bps": 10,
+          "floor": 1470618147189960,
+          "input_raw": 540517553218459399200,
+          "output_raw": 1471950059947553,
+          "reason": "sizing floor",
+          "venue_after_tick": 128090,
+          "venue_after_x96": 47884167500812305690193769332942
+        },
+        {
+          "extra_bps": 25,
+          "floor": 1472821870687248,
+          "input_raw": 541327519581923624074,
+          "output_raw": 1474143022870719,
+          "reason": "sizing floor",
+          "venue_after_tick": 128090,
+          "venue_after_x96": 47884581864855547441224432617732
+        },
+        {
+          "extra_bps": 50,
+          "floor": 1476494743182727,
+          "input_raw": 542677463521030665531,
+          "output_raw": 1477797876736914,
+          "reason": "sizing floor",
+          "venue_after_tick": 128091,
+          "venue_after_x96": 47885272471594283692941687483085
+        },
+        {
+          "extra_bps": 100,
+          "floor": 1483840488173686,
+          "gross_wei": 1514122947116007,
+          "input_raw": 545377351399244748444,
+          "output_raw": 1485107268214166,
+          "reason": null,
+          "venue_after_tick": 128091,
+          "venue_after_x96": 47886653685071756196376714489756
+        }
+      ],
+      "scenario": "edge_zzz",
+      "seed": 539977575642816582617,
+      "standard_last_diagnostic": "no qualifying quote; last check: external depth or quote unavailable",
+      "ticks": [
+        125600,
+        128200
+      ],
+      "width_bps": 2500
+    },
+    {
+      "budget_eth": 5,
+      "eth_in": false,
+      "fill": null,
+      "gap": 1,
+      "inventory": [
+        294484619143671175,
+        1694896388874738053942147
+      ],
+      "old_residual_eth": false,
+      "quotes": [
+        {
+          "extra_bps": 0,
+          "floor": 7345744990958844,
+          "input_raw": 2699887878214081832504,
+          "output_raw": 7186601974464868,
+          "reason": "execution guards",
+          "venue_after_tick": 128546,
+          "venue_after_x96": 48988862040094813384465080146848
+        },
+        {
+          "extra_bps": 1,
+          "floor": 7346479565457939,
+          "input_raw": 2700157867001903240688,
+          "output_raw": 7187300370472201,
+          "reason": "execution guards",
+          "venue_after_tick": 128546,
+          "venue_after_x96": 48989000161442560634753803322792
+        },
+        {
+          "extra_bps": 5,
+          "floor": 7349417863454322,
+          "input_raw": 2701237822153188873421,
+          "output_raw": 7190093915120320,
+          "reason": "execution guards",
+          "venue_after_tick": 128547,
+          "venue_after_x96": 48989552646833549635906626922705
+        },
+        {
+          "extra_bps": 10,
+          "floor": 7353090735949802,
+          "input_raw": 2702587766092295914337,
+          "output_raw": 7193585757325241,
+          "reason": "execution guards",
+          "venue_after_tick": 128547,
+          "venue_after_x96": 48990243253572285887347139146630
+        },
+        {
+          "extra_bps": 25,
+          "floor": 7364109353436241,
+          "input_raw": 2706637597909617037086,
+          "output_raw": 7204060693278445,
+          "reason": "execution guards",
+          "venue_after_tick": 128548,
+          "venue_after_x96": 48992315073788494641670227646304
+        },
+        {
+          "extra_bps": 50,
+          "floor": 7382473715913638,
+          "input_raw": 2713387317605152241667,
+          "output_raw": 7221516951245029,
+          "reason": "execution guards",
+          "venue_after_tick": 128549,
+          "venue_after_x96": 48995768107482175898874857869794
+        },
+        {
+          "extra_bps": 100,
+          "floor": 7419202440868432,
+          "input_raw": 2726886756996222650830,
+          "output_raw": 7256422086718096,
+          "reason": "execution guards",
+          "venue_after_tick": 128552,
+          "venue_after_x96": 49002674174869538413284635592739
+        },
+        {
+          "extra_bps": 150,
+          "floor": 7455931165823226,
+          "input_raw": 2740386196387293059992,
+          "output_raw": 7291317385044362,
+          "reason": "execution guards",
+          "venue_after_tick": 128555,
+          "venue_after_x96": 49009580242256900927693896039720
+        }
+      ],
+      "scenario": "edge_zzz",
+      "seed": 2699887878214081832504,
+      "standard_last_diagnostic": "no qualifying quote; last check: insufficient main allocation",
+      "ticks": [
+        125600,
+        128200
+      ],
+      "width_bps": 2500
+    },
+    {
+      "budget_eth": 40,
+      "eth_in": false,
+      "fill": null,
+      "gap": 1,
+      "inventory": [
+        2355876953149369406,
+        13559171110997904431792112
+      ],
+      "old_residual_eth": false,
+      "quotes": [
+        {
+          "extra_bps": 0,
+          "floor": 58765959927670745,
+          "input_raw": 21599103025712651418289,
+          "reason": "Insufficient continuous depth"
+        },
+        {
+          "extra_bps": 1,
+          "floor": 58771836523663511,
+          "input_raw": 21601262936015222683431,
+          "reason": "Insufficient continuous depth"
+        },
+        {
+          "extra_bps": 5,
+          "floor": 58795342907634580,
+          "input_raw": 21609902577225507743999,
+          "reason": "Insufficient continuous depth"
+        },
+        {
+          "extra_bps": 10,
+          "floor": 58824725887598415,
+          "input_raw": 21620702128738364069708,
+          "reason": "Insufficient continuous depth"
+        },
+        {
+          "extra_bps": 25,
+          "floor": 58912874827489921,
+          "input_raw": 21653100783276933046835,
+          "reason": "Insufficient continuous depth"
+        },
+        {
+          "extra_bps": 50,
+          "floor": 59059789727309098,
+          "input_raw": 21707098540841214675381,
+          "reason": "Insufficient continuous depth"
+        },
+        {
+          "extra_bps": 100,
+          "floor": 59353619526947451,
+          "input_raw": 21815094055969777932472,
+          "reason": "Insufficient continuous depth"
+        },
+        {
+          "extra_bps": 150,
+          "floor": 59647449326585806,
+          "input_raw": 21923089571098341189564,
+          "reason": "Insufficient continuous depth"
+        }
+      ],
+      "scenario": "edge_zzz",
+      "seed": 21599103025712651418289,
+      "standard_last_diagnostic": "no qualifying quote; last check: insufficient main allocation",
+      "ticks": [
+        125600,
+        128200
+      ],
+      "width_bps": 2500
+    }
+  ],
+  "extra_order_bps": [
+    0,
+    1,
+    5,
+    10,
+    25,
+    50,
+    100,
+    150
+  ],
+  "gas_verified": false,
+  "outcomes": {
+    "depth_excluded": 193,
+    "near_fill": 2,
+    "no_swap": 15,
+    "unresolved": 6
+  },
+  "venue": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155"
+}

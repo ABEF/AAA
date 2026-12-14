@@ -462,6 +462,119 @@ compound. There are no standalone compound jobs, entries, exits or NFT
 transfers in this study. Compare against independent live sources and real
 post-withdrawal routes before considering any policy change.
 
+### Smaller and zero swaps at 1, 5 and 40 ETH
+
+**Keep the V12 centered strategy and venue gate unchanged.** The
+[offline comparison](../evidence/v12-low-swap-20261214/INDEX.json)
+found no reliable low-turnover replacement at 40 ETH. A range shaped around
+the available tokens is worth studying at smaller sizes. It requires a new
+strategy design and has no ordinary V12 operator switch.
+
+**Common starting point.** Each size opens with the same ±25% LP and raw token
+amounts across strategies. Reuse the [51-day market path](#historical-eth-and-zzz-replay)
+and its 85% trigger, separate same-side market comparison, observation clock,
+jitter and hourly fee split. Remove both modeled legs from available swap
+depth. At replacement count both legs, attributed idle and eligible compound.
+The first comparison uses the original delay seed. Each strategy carries its
+own fills, liquidity, fees, balances and next eligible time forward.
+
+- **Centered.** Recalculate around the reference at ±25% or ±50%. Even
+  without the extra trade cap, the original ±25% hybrid control refused
+  154 attempts per size. The old main was already outside at 134 of those.
+  The most capital that could fund a new centered main without a swap was
+  below 15.49% across the two widths and all sizes. The minimum is 60%. With a separate
+  venue and fixed target price, even a [generous lower bound](../rehearsal/v12-low-swap/floor_bound.py)
+  on the required input exceeded 23% of then-current inventory at every
+  attempt. That bound allows favorable execution, zero fees and the full 3%
+  loss budget. It does not apply when the swap moves the LP pool itself.
+- **Inventory-shaped main, research only.** Start from the same reference
+  and keep the far edge. Bring the opposite edge closer to reduce the
+  amount of the scarce token needed. Retain one or two full tick spacings
+  beyond both prices at planning. Choose the widest tested range that
+  works without a swap, otherwise maximize natural main coverage. For
+  entirely one-sided funds minimize missing-asset weight. A fully one-sided
+  balance still needs a trade to fund an interior main. The residual stays
+  on the excess side under its existing half-side and gap rules.
+- **Two trade policies.** Either require zero input, or allow the bounded
+  solver's full trade only up to 5% of the current inventory at the reference.
+  This research cap is on gross input per adjustment. It is separate from
+  execution loss and the idle ceiling. Keep the 60% minimum main, 40% maximum
+  residual, 5% idle ceiling, 3% maximum maintenance loss,
+  1% additional loss after fees and 200 bps modeled spot and gross swap limits.
+  Reject an immediate retrigger. No partial settlement or staged execution.
+
+#### Closing results on the same recorded market
+
+The [36 paths](../evidence/v12-low-swap-20261214/PATHS.json) include both
+widths, centered and two shortened geometries, both trade policies and all
+three opening values. The table shows the original hybrid control and the
+50% far-side variant with one spacing at planning. The two centered widths
+under both research caps matched the control. Active time measures main
+range coverage. Closing value in ETH includes principal and funded holder
+LP rewards at the last mark. Gas and royalty income are excluded.
+
+| Opening ETH | Strategy | Replacements / swaps | Main active | Gross swapped in ETH equivalent | Closing ETH |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Original control | 0 / 0 | 19.9% | 0 | 0.5116 |
+| 1 | Shaped, zero swap | 1 / 0 | 19.9% | 0 | 0.5276 |
+| 1 | Shaped, capped | 13 / 10 | 83.7% | 0.1923 | 0.6917 |
+| 5 | Original control | 0 / 0 | 19.9% | 0 | 2.2661 |
+| 5 | Shaped, zero swap | 1 / 0 | 19.9% | 0 | 2.2907 |
+| 5 | Shaped, capped | 14 / 11 | 82.1% | 0.5413 | 2.5074 |
+| 40 | Original control | 0 / 0 | 19.9% | 0 | 15.8435 |
+| 40 | Shaped, zero swap | 1 / 0 | 19.9% | 0 | 15.8493 |
+| 40 | Shaped, capped | 1 / 0 | 19.9% | 0 | 15.8493 |
+
+The same starting tokens held outside LP ended at **0.7138, 3.5690 and
+28.5518 ETH** respectively. All nine displayed cases trailed that benchmark.
+Turnover sums gross inputs at each adjustment's reference. For example, the
+1 ETH capped case traded 0.1923 ETH equivalent in total and spent about
+0.00274 ETH in modeled execution loss at contemporaneous pool marks.
+The first replacement left its new main out of range again after 94 minutes
+in this variant. The 12-hour minimum still applied.
+
+**Sensitivity.** Across [five delay seeds](../evidence/v12-low-swap-20261214/SENSITIVITY.json)
+including the first path, the capped variant above finished 31.8–35.2%
+ahead of passive LP at 1 ETH and 5.0–12.5% ahead at 5 ETH. At 40 ETH it
+ranged from 9.79% behind to 0.37% ahead. Requiring a full spacing of
+clearance again after the swap put 5 ETH behind passive LP in three of
+five runs. At 5 ETH the narrower 25% one-spacing capped variant also earned
+higher gross fees than the control while closing 0.5811 ETH below it on
+the first seed. No single setting won across sizes and paths.
+
+#### Single adjustments on a thin external venue
+
+The [matched snapshot](../evidence/v12-low-swap-20261214/SNAPSHOT.json)
+uses the earlier [block 137,590,000 screen](POOL_SELECTION.md#rebalance-depth-at-1-5-and-40-eth).
+Here 1, 5 and 40 ETH denote value **at replacement**. The LP destination is
+synthetic at the comparison price. The external swap uses the recorded
+price-aligned venue. The other active alternatives failed initial alignment.
+Test both directions near the threshold and fully one-sided, starting with
+[one main or a main plus either initial residual asset](../evidence/v12-low-swap-20261214/LEGS.json).
+The old two-leg portfolios start near 60.01/39.99 and drift with price.
+Normalize both old positions together at the later mark.
+
+Of 216 geometry and inventory cases, an optimistic credit of both maximum
+outputs for free still excluded 193. Fifteen shaped cases could redeploy
+without trading. In the remaining eight the standard search found no
+eligible trade. A [separate eight-quote study](../evidence/v12-low-swap-20261214/NEAR.json)
+tried smaller increments near the fee-adjusted estimate. Two shaped 1 ETH
+cases passed modeled floors, with 0.000673 ETH or 545.38 ZZZ input. Six
+remained unresolved. Each search has its own eight probes. Never combine
+them into sixteen or interpret the flat-book estimates as minimum trades.
+
+**Boundaries.** These are conditional estimates. The market path ignores
+feedback into later order flow. The comparison market lacks independent
+price approval. The dates and controls share one historical market, and
+the narrower edge may increase rapid exits. The 50% variants wait for
+ordinary eligibility in this study. A real operator width change has its
+own pending-change rules. V12 recomputes symmetric ticks at the stored
+center. Unrecognized asymmetric ticks could look like a pending range
+change and skip ordinary confirmation. Before considering adoption, bind
+the intended geometry separately from configuration changes and requalify
+the full lifecycle, keeper, timing, price sources, route liquidity, quote
+gas and 24M maintenance budget with 25% padding. No policy change is approved.
+
 <a id="implemented-outside-only-upkeep-policy2"></a>
 
 ## Historical outside-only policy2

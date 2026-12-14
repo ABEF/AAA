@@ -1,0 +1,2664 @@
+{
+  "authorized": false,
+  "free_output": [
+    2203630040963247,
+    1035947719757066161896
+  ],
+  "gas_verified": false,
+  "reference_x96": 47549676026212299074347894377567,
+  "results": [
+    {
+      "budget_eth": 1,
+      "inventory": [
+        967522059024023443,
+        11698345541960999855412
+      ],
+      "old_main": [
+        127800,
+        133000,
+        2602500320475061403356
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 238867603838216747,
+          "gap": 0,
+          "main_required_wei": 581999999999996047,
+          "natural_bps": 739,
+          "optimistic_upper_wei": 80449207330444236,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 40791667009055701,
+          "gap": 1,
+          "main_required_wei": 581999999999996047,
+          "natural_bps": 2969,
+          "optimistic_upper_wei": 323275876087772630,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 71847543794681702,
+          "gap": 2,
+          "main_required_wei": 581999999999996047,
+          "natural_bps": 2017,
+          "optimistic_upper_wei": 219561851206253860,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 207343319298406863,
+          "gap": 0,
+          "main_required_wei": 581999999999996047,
+          "natural_bps": 839,
+          "optimistic_upper_wei": 91395440054522891,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 8226156153691977,
+          "gap": 1,
+          "main_required_wei": 581999999999996047,
+          "natural_bps": 5880,
+          "optimistic_upper_wei": 640125465375444654,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 25370027294448622,
+          "gap": 2,
+          "main_required_wei": 581999999999996047,
+          "natural_bps": 3879,
+          "optimistic_upper_wei": 422277183928133332,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        980124898373276055,
+        7158883830812702286606
+      ],
+      "old_main": [
+        127800,
+        133000,
+        1592618152464888551529
+      ],
+      "old_residual": [
+        130400,
+        131400,
+        5397611950050389966284
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 251572619141064793,
+          "gap": 0,
+          "main_required_wei": 581999999999997581,
+          "natural_bps": 452,
+          "optimistic_upper_wei": 51771047587835043,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 53524457614155441,
+          "gap": 1,
+          "main_required_wei": 581999999999997581,
+          "natural_bps": 1817,
+          "optimistic_upper_wei": 208035993396365566,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 84575979573151712,
+          "gap": 2,
+          "main_required_wei": 581999999999997581,
+          "natural_bps": 1234,
+          "optimistic_upper_wei": 141293462352991438,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 220052755110607929,
+          "gap": 0,
+          "main_required_wei": 581999999999997581,
+          "natural_bps": 513,
+          "optimistic_upper_wei": 58815218115682355,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 20963513274651584,
+          "gap": 1,
+          "main_required_wei": 581999999999997581,
+          "natural_bps": 3598,
+          "optimistic_upper_wei": 411936512861029841,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 38104980407075257,
+          "gap": 2,
+          "main_required_wei": 581999999999997581,
+          "natural_bps": 2373,
+          "optimistic_upper_wei": 271745774878844199,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        980615252054720139,
+        6982261587193605904298
+      ],
+      "old_main": [
+        127800,
+        133000,
+        1553325464112252513065
+      ],
+      "old_residual": [
+        129000,
+        129800,
+        6503313171629285383743
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 252066948304034280,
+          "gap": 0,
+          "main_required_wei": 581999999999997641,
+          "natural_bps": 441,
+          "optimistic_upper_wei": 50655232268990731,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 54019867463892005,
+          "gap": 1,
+          "main_required_wei": 581999999999997641,
+          "natural_bps": 1772,
+          "optimistic_upper_wei": 203552218021551560,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 85071219984461684,
+          "gap": 2,
+          "main_required_wei": 581999999999997641,
+          "natural_bps": 1203,
+          "optimistic_upper_wei": 138248180924630586,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 220547256267599957,
+          "gap": 0,
+          "main_required_wei": 581999999999997641,
+          "natural_bps": 501,
+          "optimistic_upper_wei": 57547580615334215,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 21459100799259755,
+          "gap": 1,
+          "main_required_wei": 581999999999997641,
+          "natural_bps": 3509,
+          "optimistic_upper_wei": 403058093496194550,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 38600474396067871,
+          "gap": 2,
+          "main_required_wei": 581999999999997641,
+          "natural_bps": 2315,
+          "optimistic_upper_wei": 265888870053292994,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        4837610295120117219,
+        58491727709804999277076
+      ],
+      "old_main": [
+        127800,
+        133000,
+        13012501602375307016783
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1194338019191083729,
+          "gap": 0,
+          "main_required_wei": 2909999999999980247,
+          "natural_bps": 739,
+          "optimistic_upper_wei": 376067537012738850,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 203958335045278499,
+          "gap": 1,
+          "main_required_wei": 2909999999999980247,
+          "natural_bps": 2969,
+          "optimistic_upper_wei": 1511184094040876479,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 359237718973408505,
+          "gap": 2,
+          "main_required_wei": 2909999999999980247,
+          "natural_bps": 2017,
+          "optimistic_upper_wei": 1026362935633879121,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1036716596492034308,
+          "gap": 0,
+          "main_required_wei": 2909999999999980247,
+          "natural_bps": 839,
+          "optimistic_upper_wei": 427236751933700476,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 41130780768459880,
+          "gap": 1,
+          "main_required_wei": 2909999999999980247,
+          "natural_bps": 5880,
+          "optimistic_upper_wei": 2992327893972643006,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 126850136472243105,
+          "gap": 2,
+          "main_required_wei": 2909999999999980247,
+          "natural_bps": 3879,
+          "optimistic_upper_wei": 1973975204556580464,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        4900624491866380268,
+        35794419154063511316064
+      ],
+      "old_main": [
+        127800,
+        133000,
+        7963090762324442731623
+      ],
+      "old_residual": [
+        130400,
+        131400,
+        26988059750251949794292
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1257863095705323955,
+          "gap": 0,
+          "main_required_wei": 2909999999999987908,
+          "natural_bps": 452,
+          "optimistic_upper_wei": 232676738299692885,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 267622288070777191,
+          "gap": 1,
+          "main_required_wei": 2909999999999987908,
+          "natural_bps": 1817,
+          "optimistic_upper_wei": 934984680583841162,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 422879897865758553,
+          "gap": 2,
+          "main_required_wei": 2909999999999987908,
+          "natural_bps": 1234,
+          "optimistic_upper_wei": 635020991367567011,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1100263775553039636,
+          "gap": 0,
+          "main_required_wei": 2909999999999987908,
+          "natural_bps": 513,
+          "optimistic_upper_wei": 264335642239497800,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 104817566373257911,
+          "gap": 1,
+          "main_required_wei": 2909999999999987908,
+          "natural_bps": 3598,
+          "optimistic_upper_wei": 1851383131400568936,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 190524902035376275,
+          "gap": 2,
+          "main_required_wei": 2909999999999987908,
+          "natural_bps": 2373,
+          "optimistic_upper_wei": 1221318159310134796,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        4903076260273600688,
+        34911307935968029404534
+      ],
+      "old_main": [
+        127800,
+        133000,
+        7766627320561262539306
+      ],
+      "old_residual": [
+        129000,
+        129800,
+        32516565858146426871294
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1260334741520171391,
+          "gap": 0,
+          "main_required_wei": 2909999999999988207,
+          "natural_bps": 441,
+          "optimistic_upper_wei": 227097661705471325,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 270099337319460014,
+          "gap": 1,
+          "main_required_wei": 2909999999999988207,
+          "natural_bps": 1772,
+          "optimistic_upper_wei": 912565803709771132,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 425356099922308414,
+          "gap": 2,
+          "main_required_wei": 2909999999999988207,
+          "natural_bps": 1203,
+          "optimistic_upper_wei": 619794584225762753,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1102736281337999776,
+          "gap": 0,
+          "main_required_wei": 2909999999999988207,
+          "natural_bps": 501,
+          "optimistic_upper_wei": 257997454737757096,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 107295503996298768,
+          "gap": 1,
+          "main_required_wei": 2909999999999988207,
+          "natural_bps": 3509,
+          "optimistic_upper_wei": 1806991034576392484,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 193002371980339349,
+          "gap": 2,
+          "main_required_wei": 2909999999999988207,
+          "natural_bps": 2315,
+          "optimistic_upper_wei": 1192033635182378771,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        38700882360960937755,
+        467933821678439994168262
+      ],
+      "old_main": [
+        127800,
+        133000,
+        104100012819002456123507
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 9554704153528669824,
+          "gap": 0,
+          "main_required_wei": 23279999999999841988,
+          "natural_bps": 739,
+          "optimistic_upper_wei": 2962727921732816721,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1631666680362227973,
+          "gap": 1,
+          "main_required_wei": 23279999999999841988,
+          "natural_bps": 2969,
+          "optimistic_upper_wei": 11905381001130535166,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2873901751787268024,
+          "gap": 2,
+          "main_required_wei": 23279999999999841988,
+          "natural_bps": 2017,
+          "optimistic_upper_wei": 8085872424375600154,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 8293732771936274452,
+          "gap": 0,
+          "main_required_wei": 23279999999999841988,
+          "natural_bps": 839,
+          "optimistic_upper_wei": 3365848230876504351,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 329046246147679022,
+          "gap": 1,
+          "main_required_wei": 23279999999999841988,
+          "natural_bps": 5880,
+          "optimistic_upper_wei": 23574099144198128593,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1014801091777944826,
+          "gap": 2,
+          "main_required_wei": 23279999999999841988,
+          "natural_bps": 3879,
+          "optimistic_upper_wei": 15551332885055492872,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        39204995934931042151,
+        286355353232508090498947
+      ],
+      "old_main": [
+        127800,
+        133000,
+        63704726098595541846406
+      ],
+      "old_residual": [
+        130400,
+        131400,
+        215904478002015598354341
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 10062904765642591628,
+          "gap": 0,
+          "main_required_wei": 23279999999999903283,
+          "natural_bps": 452,
+          "optimistic_upper_wei": 1815601532028448993,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2140978304566217510,
+          "gap": 1,
+          "main_required_wei": 23279999999999903283,
+          "natural_bps": 1817,
+          "optimistic_upper_wei": 7295785693474252622,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 3383039182926068409,
+          "gap": 2,
+          "main_required_wei": 23279999999999903283,
+          "natural_bps": 1234,
+          "optimistic_upper_wei": 4955136870245103267,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 8802110204424317075,
+          "gap": 0,
+          "main_required_wei": 23279999999999903283,
+          "natural_bps": 513,
+          "optimistic_upper_wei": 2062639353322882932,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 838540530986063269,
+          "gap": 1,
+          "main_required_wei": 23279999999999903283,
+          "natural_bps": 3598,
+          "optimistic_upper_wei": 14446541043621536026,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1524199216283010181,
+          "gap": 2,
+          "main_required_wei": 23279999999999903283,
+          "natural_bps": 2373,
+          "optimistic_upper_wei": 9530076523083927524,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        39224610082188805510,
+        279290463487744235207434
+      ],
+      "old_main": [
+        127800,
+        133000,
+        62133018564490100308032
+      ],
+      "old_residual": [
+        129000,
+        129800,
+        260132526865171414970352
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 10082677932161371126,
+          "gap": 0,
+          "main_required_wei": 23279999999999905668,
+          "natural_bps": 441,
+          "optimistic_upper_wei": 1770968919274676518,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2160794698555680104,
+          "gap": 1,
+          "main_required_wei": 23279999999999905668,
+          "natural_bps": 1772,
+          "optimistic_upper_wei": 7116434678481692384,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 3402848799378467295,
+          "gap": 2,
+          "main_required_wei": 23279999999999905668,
+          "natural_bps": 1203,
+          "optimistic_upper_wei": 4833325613110669203,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 8821890250703998198,
+          "gap": 0,
+          "main_required_wei": 23279999999999905668,
+          "natural_bps": 501,
+          "optimistic_upper_wei": 2011933853308957302,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 858364031970390134,
+          "gap": 1,
+          "main_required_wei": 23279999999999905668,
+          "natural_bps": 3509,
+          "optimistic_upper_wei": 14091404269028124406,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1544018975842714775,
+          "gap": 2,
+          "main_required_wei": 23279999999999905668,
+          "natural_bps": 2315,
+          "optimistic_upper_wei": 9295800330061879319,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_eth"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        1000000000000000000,
+        0
+      ],
+      "old_main": [
+        128000,
+        133200,
+        2628010479757271714128
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 271608855683916754,
+          "gap": 0,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 6544624909870583,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 73604496743049102,
+          "gap": 1,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 26298821599496667,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 104649150993949282,
+          "gap": 2,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 17861580099347545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 240095962945420251,
+          "gap": 0,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 7435112084728495,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 41050753952678720,
+          "gap": 1,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 52074858226145066,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 58188429883087892,
+          "gap": 2,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 34352678771021549,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        1000000000000000000,
+        0
+      ],
+      "old_main": [
+        128000,
+        133200,
+        1608382197872829503157
+      ],
+      "old_residual": [
+        130600,
+        131600,
+        5451038566934888238395
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 271608855683916754,
+          "gap": 0,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 6544624909870583,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 73604496743049102,
+          "gap": 1,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 26298821599496667,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 104649150993949282,
+          "gap": 2,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 17861580099347545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 240095962945420251,
+          "gap": 0,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 7435112084728495,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 41050753952678720,
+          "gap": 1,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 52074858226145066,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 58188429883087892,
+          "gap": 2,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 34352678771021549,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        1000000000000000000,
+        0
+      ],
+      "old_main": [
+        128000,
+        133200,
+        1568706386675661116808
+      ],
+      "old_residual": [
+        129200,
+        130000,
+        6567708534101239752851
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 271608855683916754,
+          "gap": 0,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 6544624909870583,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 73604496743049102,
+          "gap": 1,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 26298821599496667,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 104649150993949282,
+          "gap": 2,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 17861580099347545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 240095962945420251,
+          "gap": 0,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 7435112084728495,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 41050753952678720,
+          "gap": 1,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 52074858226145066,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 58188429883087892,
+          "gap": 2,
+          "main_required_wei": 581999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 34352678771021549,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        5000000000000000000,
+        0
+      ],
+      "old_main": [
+        128000,
+        133200,
+        13140052398786358560132
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1358044278419583767,
+          "gap": 0,
+          "main_required_wei": 2909999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 6544624909870583,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 368022483715245508,
+          "gap": 1,
+          "main_required_wei": 2909999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 26298821599496667,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 523245754969746405,
+          "gap": 2,
+          "main_required_wei": 2909999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 17861580099347545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1200479814727101253,
+          "gap": 0,
+          "main_required_wei": 2909999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 7435112084728495,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 205253769763393596,
+          "gap": 1,
+          "main_required_wei": 2909999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 52074858226145066,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 290942149415439456,
+          "gap": 2,
+          "main_required_wei": 2909999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 34352678771021549,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        4999999999999999996,
+        0
+      ],
+      "old_main": [
+        128000,
+        133200,
+        8041910989364147496216
+      ],
+      "old_residual": [
+        130600,
+        131600,
+        27255192834674441164644
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1358044278419583766,
+          "gap": 0,
+          "main_required_wei": 2909999999999999997,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 6544624909870583,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 368022483715245508,
+          "gap": 1,
+          "main_required_wei": 2909999999999999997,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 26298821599496667,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 523245754969746405,
+          "gap": 2,
+          "main_required_wei": 2909999999999999997,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 17861580099347545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1200479814727101253,
+          "gap": 0,
+          "main_required_wei": 2909999999999999997,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 7435112084728495,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 205253769763393596,
+          "gap": 1,
+          "main_required_wei": 2909999999999999997,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 52074858226145066,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 290942149415439456,
+          "gap": 2,
+          "main_required_wei": 2909999999999999997,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 34352678771021549,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        4999999999999999994,
+        0
+      ],
+      "old_main": [
+        128000,
+        133200,
+        7843531933378305564628
+      ],
+      "old_residual": [
+        129200,
+        130000,
+        32838542670506198729967
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1358044278419583766,
+          "gap": 0,
+          "main_required_wei": 2909999999999999995,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 6544624909870583,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 368022483715245508,
+          "gap": 1,
+          "main_required_wei": 2909999999999999995,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 26298821599496667,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 523245754969746405,
+          "gap": 2,
+          "main_required_wei": 2909999999999999995,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 17861580099347545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1200479814727101252,
+          "gap": 0,
+          "main_required_wei": 2909999999999999995,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 7435112084728495,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 205253769763393596,
+          "gap": 1,
+          "main_required_wei": 2909999999999999995,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 52074858226145066,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 290942149415439456,
+          "gap": 2,
+          "main_required_wei": 2909999999999999995,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 34352678771021549,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        40000000000000000000,
+        0
+      ],
+      "old_main": [
+        128000,
+        133200,
+        105120419190290868462667
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 10864354227356670130,
+          "gap": 0,
+          "main_required_wei": 23279999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 6544624909870583,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2944179869721964057,
+          "gap": 1,
+          "main_required_wei": 23279999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 26298821599496667,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 4185966039757971232,
+          "gap": 2,
+          "main_required_wei": 23279999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 17861580099347545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 9603838517816810014,
+          "gap": 0,
+          "main_required_wei": 23279999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 7435112084728495,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1642030158107148760,
+          "gap": 1,
+          "main_required_wei": 23279999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 52074858226145066,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2327537195323515645,
+          "gap": 2,
+          "main_required_wei": 23279999999999999999,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 34352678771021549,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        39999999999999999969,
+        0
+      ],
+      "old_main": [
+        128000,
+        133200,
+        64335287914913179958477
+      ],
+      "old_residual": [
+        130600,
+        131600,
+        218041542677395529334353
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 10864354227356670121,
+          "gap": 0,
+          "main_required_wei": 23279999999999999980,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 6544624909870583,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2944179869721964054,
+          "gap": 1,
+          "main_required_wei": 23279999999999999980,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 26298821599496667,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 4185966039757971230,
+          "gap": 2,
+          "main_required_wei": 23279999999999999980,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 17861580099347545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 9603838517816810007,
+          "gap": 0,
+          "main_required_wei": 23279999999999999980,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 7435112084728495,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1642030158107148759,
+          "gap": 1,
+          "main_required_wei": 23279999999999999980,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 52074858226145066,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2327537195323515643,
+          "gap": 2,
+          "main_required_wei": 23279999999999999980,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 34352678771021549,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        39999999999999999961,
+        0
+      ],
+      "old_main": [
+        128000,
+        133200,
+        62748255467026444506055
+      ],
+      "old_residual": [
+        129200,
+        130000,
+        262708341364049589860459
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 10864354227356670119,
+          "gap": 0,
+          "main_required_wei": 23279999999999999976,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 6544624909870583,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2944179869721964054,
+          "gap": 1,
+          "main_required_wei": 23279999999999999976,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 26298821599496667,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 4185966039757971229,
+          "gap": 2,
+          "main_required_wei": 23279999999999999976,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 17861580099347545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 9603838517816810005,
+          "gap": 0,
+          "main_required_wei": 23279999999999999976,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 7435112084728495,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1642030158107148759,
+          "gap": 1,
+          "main_required_wei": 23279999999999999976,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 52074858226145066,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2327537195323515643,
+          "gap": 2,
+          "main_required_wei": 23279999999999999976,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 34352678771021549,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_eth"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        95146290510294889,
+        325922488939971474169046
+      ],
+      "old_main": [
+        123200,
+        128400,
+        2568766290425207687290
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 243010336088120589,
+          "gap": 0,
+          "main_required_wei": 581999999999889943,
+          "natural_bps": 1697,
+          "optimistic_upper_wei": 173670975394870715,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 581999999999889943,
+          "natural_bps": 9456,
+          "optimistic_upper_wei": 967524937414145635,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 5130389923039953,
+          "gap": 2,
+          "main_required_wei": 581999999999889943,
+          "natural_bps": 5696,
+          "optimistic_upper_wei": 582880348255619222,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 274731543444915035,
+          "gap": 0,
+          "main_required_wei": 581999999999889943,
+          "natural_bps": 1551,
+          "optimistic_upper_wei": 158763641986890837,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 581999999999889943,
+          "natural_bps": 6530,
+          "optimistic_upper_wei": 668178948743836109,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 2,
+          "main_required_wei": 581999999999889943,
+          "natural_bps": 6530,
+          "optimistic_upper_wei": 668178948743836109,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        57138212113906262,
+        339612754428038725504379
+      ],
+      "old_main": [
+        123200,
+        128400,
+        1542621497760719717788
+      ],
+      "old_residual": [
+        125800,
+        126800,
+        5207076417569048383234
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 281298111024362609,
+          "gap": 0,
+          "main_required_wei": 581999999999885319,
+          "natural_bps": 1019,
+          "optimistic_upper_wei": 105865064402781905,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 3276224404253107,
+          "gap": 1,
+          "main_required_wei": 581999999999885319,
+          "natural_bps": 5678,
+          "optimistic_upper_wei": 589776671535128557,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 43518693474535651,
+          "gap": 2,
+          "main_required_wei": 581999999999885319,
+          "natural_bps": 3421,
+          "optimistic_upper_wei": 355307877248321999,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 313005912925585192,
+          "gap": 0,
+          "main_required_wei": 581999999999885319,
+          "natural_bps": 931,
+          "optimistic_upper_wei": 96777962728358175,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 581999999999885319,
+          "natural_bps": 9203,
+          "optimistic_upper_wei": 955881971176420881,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 6567997030515300,
+          "gap": 2,
+          "main_required_wei": 581999999999885319,
+          "natural_bps": 5388,
+          "optimistic_upper_wei": 559583177360366738,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        58896923828734235,
+        338979277774947611355200
+      ],
+      "old_main": [
+        123200,
+        128400,
+        1590103321207501240028
+      ],
+      "old_residual": [
+        124400,
+        125200,
+        6691372635643654531298
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 279526457177177750,
+          "gap": 0,
+          "main_required_wei": 581999999999885534,
+          "natural_bps": 1050,
+          "optimistic_upper_wei": 109002582925888828,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 1499131630808241,
+          "gap": 1,
+          "main_required_wei": 581999999999885534,
+          "natural_bps": 5853,
+          "optimistic_upper_wei": 607255858289292458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 41742387962210602,
+          "gap": 2,
+          "main_required_wei": 581999999999885534,
+          "natural_bps": 3526,
+          "optimistic_upper_wei": 365838122070457272,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 311234879376314660,
+          "gap": 0,
+          "main_required_wei": 581999999999885534,
+          "natural_bps": 960,
+          "optimistic_upper_wei": 99646167196014421,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 581999999999885534,
+          "natural_bps": 9487,
+          "optimistic_upper_wei": 984211405512373254,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 4790968653829972,
+          "gap": 2,
+          "main_required_wei": 581999999999885534,
+          "natural_bps": 5553,
+          "optimistic_upper_wei": 576167520779904123,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        475731452551474447,
+        1629612444699857370124942
+      ],
+      "old_main": [
+        123200,
+        128400,
+        12843831452126038430773
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1215051680440602940,
+          "gap": 0,
+          "main_required_wei": 2909999999999449718,
+          "natural_bps": 1697,
+          "optimistic_upper_wei": 852629889159000705,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 2909999999999449718,
+          "natural_bps": 9456,
+          "optimistic_upper_wei": 4750020423794754015,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 25651949615199757,
+          "gap": 2,
+          "main_required_wei": 2909999999999449718,
+          "natural_bps": 5696,
+          "optimistic_upper_wei": 2861625010144478291,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1373657717224575171,
+          "gap": 0,
+          "main_required_wei": 2909999999999449718,
+          "natural_bps": 1551,
+          "optimistic_upper_wei": 779443002274748500,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 2909999999999449718,
+          "natural_bps": 6530,
+          "optimistic_upper_wei": 3280394675682006197,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 2,
+          "main_required_wei": 2909999999999449718,
+          "natural_bps": 6530,
+          "optimistic_upper_wei": 3280394675682006197,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        285691060569531314,
+        1698063772140193627456435
+      ],
+      "old_main": [
+        123200,
+        128400,
+        7713107488803598585532
+      ],
+      "old_residual": [
+        125800,
+        126800,
+        26035382087845241929449
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1406490555121813042,
+          "gap": 0,
+          "main_required_wei": 2909999999999426602,
+          "natural_bps": 1019,
+          "optimistic_upper_wei": 513600334198556659,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 16381122021265528,
+          "gap": 1,
+          "main_required_wei": 2909999999999426602,
+          "natural_bps": 5678,
+          "optimistic_upper_wei": 2861279094399668647,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 217593467372678254,
+          "gap": 2,
+          "main_required_wei": 2909999999999426602,
+          "natural_bps": 3421,
+          "optimistic_upper_wei": 1723762655107992187,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1565029564627925955,
+          "gap": 0,
+          "main_required_wei": 2909999999999426602,
+          "natural_bps": 931,
+          "optimistic_upper_wei": 469514605982085193,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 2909999999999426602,
+          "natural_bps": 9203,
+          "optimistic_upper_wei": 4637425033651460146,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 32839985152576495,
+          "gap": 2,
+          "main_required_wei": 2909999999999426602,
+          "natural_bps": 5388,
+          "optimistic_upper_wei": 2714796505584728638,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        294484619143671175,
+        1694896388874738053942147
+      ],
+      "old_main": [
+        123200,
+        128400,
+        7950516606037506183783
+      ],
+      "old_residual": [
+        124400,
+        125200,
+        33456863178218272619505
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1397632285885888743,
+          "gap": 0,
+          "main_required_wei": 2909999999999427670,
+          "natural_bps": 1050,
+          "optimistic_upper_wei": 529287926814091270,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 7495658154041203,
+          "gap": 1,
+          "main_required_wei": 2909999999999427670,
+          "natural_bps": 5853,
+          "optimistic_upper_wei": 2948675028170488112,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 208711939811053007,
+          "gap": 2,
+          "main_required_wei": 2909999999999427670,
+          "natural_bps": 3526,
+          "optimistic_upper_wei": 1776413879218668528,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1556174396881573290,
+          "gap": 0,
+          "main_required_wei": 2909999999999427670,
+          "natural_bps": 960,
+          "optimistic_upper_wei": 483855628320366415,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 2909999999999427670,
+          "natural_bps": 9487,
+          "optimistic_upper_wei": 4779072205331221947,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 23954843269149858,
+          "gap": 2,
+          "main_required_wei": 2909999999999427670,
+          "natural_bps": 5553,
+          "optimistic_upper_wei": 2797718222682415526,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        3805851620411795578,
+        13036899557598858960279501
+      ],
+      "old_main": [
+        123200,
+        128400,
+        102750651617008307440509
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 9720413443524823509,
+          "gap": 0,
+          "main_required_wei": 23279999999995597751,
+          "natural_bps": 1697,
+          "optimistic_upper_wei": 6793520384595138120,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 23279999999995597751,
+          "natural_bps": 9456,
+          "optimistic_upper_wei": 37846855929625077329,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 205215596921598051,
+          "gap": 2,
+          "main_required_wei": 23279999999995597751,
+          "natural_bps": 5696,
+          "optimistic_upper_wei": 22800640801671995136,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 10989261737796601368,
+          "gap": 0,
+          "main_required_wei": 23279999999995597751,
+          "natural_bps": 1551,
+          "optimistic_upper_wei": 6210387404793503045,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 23279999999995597751,
+          "natural_bps": 6530,
+          "optimistic_upper_wei": 26137282286390994457,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 2,
+          "main_required_wei": 23279999999995597751,
+          "natural_bps": 6530,
+          "optimistic_upper_wei": 26137282286390994457,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        2285528484556250518,
+        13584510177121549019953481
+      ],
+      "old_main": [
+        123200,
+        128400,
+        61704859910428788680853
+      ],
+      "old_residual": [
+        125800,
+        126800,
+        208283056702761935462146
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 11251924440974504330,
+          "gap": 0,
+          "main_required_wei": 23279999999995412829,
+          "natural_bps": 1019,
+          "optimistic_upper_wei": 4081283944911585757,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 131048976170124219,
+          "gap": 1,
+          "main_required_wei": 23279999999995412829,
+          "natural_bps": 5678,
+          "optimistic_upper_wei": 22736925294464394425,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1740747738981426025,
+          "gap": 2,
+          "main_required_wei": 23279999999995412829,
+          "natural_bps": 3421,
+          "optimistic_upper_wei": 13697741961380106329,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 12520236517023407635,
+          "gap": 0,
+          "main_required_wei": 23279999999995412829,
+          "natural_bps": 931,
+          "optimistic_upper_wei": 3730960234452196598,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 23279999999995412829,
+          "natural_bps": 9203,
+          "optimistic_upper_wei": 36850926830308053699,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 262719881220611941,
+          "gap": 2,
+          "main_required_wei": 23279999999995412829,
+          "natural_bps": 5388,
+          "optimistic_upper_wei": 21572913127547895258,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        2355876953149369406,
+        13559171110997904431792112
+      ],
+      "old_main": [
+        123200,
+        128400,
+        63604132848300049466758
+      ],
+      "old_residual": [
+        124400,
+        125200,
+        267654905425746180990161
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 11181058287087109939,
+          "gap": 0,
+          "main_required_wei": 23279999999995421373,
+          "natural_bps": 1050,
+          "optimistic_upper_wei": 4206784685835862645,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 59965265232329618,
+          "gap": 1,
+          "main_required_wei": 23279999999995421373,
+          "natural_bps": 5853,
+          "optimistic_upper_wei": 23436092764630950140,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1669695518488424051,
+          "gap": 2,
+          "main_required_wei": 23279999999995421373,
+          "natural_bps": 3526,
+          "optimistic_upper_wei": 14118951754265517055,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 12449395175052586310,
+          "gap": 0,
+          "main_required_wei": 23279999999995421373,
+          "natural_bps": 960,
+          "optimistic_upper_wei": 3845688413158446375,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": false,
+          "flat_input_wei": 0,
+          "gap": 1,
+          "main_required_wei": 23279999999995421373,
+          "natural_bps": 9487,
+          "optimistic_upper_wei": 37984104203746148105,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 191638746153198857,
+          "gap": 2,
+          "main_required_wei": 23279999999995421373,
+          "natural_bps": 5553,
+          "optimistic_upper_wei": 22236286864329390361,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "edge_zzz"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        0,
+        360193571095350222468151
+      ],
+      "old_main": [
+        122600,
+        127800,
+        2641279368695092795382
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 338856795861330487,
+          "gap": 0,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3931246953838218,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 61011612745095967,
+          "gap": 1,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 21901065818993545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 101228504745257353,
+          "gap": 2,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 13194182783404458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 370544445105637336,
+          "gap": 0,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3593801914926423,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 37653690878465039,
+          "gap": 1,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 35496205557661081,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 64301293206010706,
+          "gap": 2,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 20779845304276272,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        0,
+        360193571095350222419347
+      ],
+      "old_main": [
+        122600,
+        127800,
+        1587536646514710553683
+      ],
+      "old_residual": [
+        125200,
+        126200,
+        5358686266263629945223
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 338856795861330487,
+          "gap": 0,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3931246953838218,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 61011612745095967,
+          "gap": 1,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 21901065818993545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 101228504745257353,
+          "gap": 2,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 13194182783404458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 370544445105637336,
+          "gap": 0,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3593801914926423,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 37653690878465039,
+          "gap": 1,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 35496205557661081,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 64301293206010706,
+          "gap": 2,
+          "main_required_wei": 581999999999878369,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 20779845304276272,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 1,
+      "inventory": [
+        0,
+        360193571095350222543640
+      ],
+      "old_main": [
+        122600,
+        127800,
+        1636335612918649461210
+      ],
+      "old_residual": [
+        123800,
+        124600,
+        6885924453448896640223
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 338856795861330487,
+          "gap": 0,
+          "main_required_wei": 581999999999878370,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3931246953838218,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 61011612745095967,
+          "gap": 1,
+          "main_required_wei": 581999999999878370,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 21901065818993545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 101228504745257353,
+          "gap": 2,
+          "main_required_wei": 581999999999878370,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 13194182783404458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 370544445105637336,
+          "gap": 0,
+          "main_required_wei": 581999999999878370,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3593801914926423,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 37653690878465039,
+          "gap": 1,
+          "main_required_wei": 581999999999878370,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 35496205557661081,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 64301293206010706,
+          "gap": 2,
+          "main_required_wei": 581999999999878370,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 20779845304276272,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        0,
+        1800967855476751112341031
+      ],
+      "old_main": [
+        122600,
+        127800,
+        13206396843475463976912
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1694283979306652433,
+          "gap": 0,
+          "main_required_wei": 2909999999999391855,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3931246953838218,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 305058063725479835,
+          "gap": 1,
+          "main_required_wei": 2909999999999391855,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 21901065818993545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 506142523726286762,
+          "gap": 2,
+          "main_required_wei": 2909999999999391855,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 13194182783404458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1852722225528186681,
+          "gap": 0,
+          "main_required_wei": 2909999999999391855,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3593801914926423,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 188268454392325188,
+          "gap": 1,
+          "main_required_wei": 2909999999999391855,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 35496205557661081,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 321506466030053530,
+          "gap": 2,
+          "main_required_wei": 2909999999999391855,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 20779845304276272,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        0,
+        1800967855476751109965245
+      ],
+      "old_main": [
+        122600,
+        127800,
+        7937683232573552755212
+      ],
+      "old_residual": [
+        125200,
+        126200,
+        26793431331318149713772
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1694283979306652430,
+          "gap": 0,
+          "main_required_wei": 2909999999999391851,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3931246953838218,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 305058063725479834,
+          "gap": 1,
+          "main_required_wei": 2909999999999391851,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 21901065818993545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 506142523726286762,
+          "gap": 2,
+          "main_required_wei": 2909999999999391851,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 13194182783404458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1852722225528186678,
+          "gap": 0,
+          "main_required_wei": 2909999999999391851,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3593801914926423,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 188268454392325188,
+          "gap": 1,
+          "main_required_wei": 2909999999999391851,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 35496205557661081,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 321506466030053530,
+          "gap": 2,
+          "main_required_wei": 2909999999999391851,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 20779845304276272,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 5,
+      "inventory": [
+        0,
+        1800967855476751110635652
+      ],
+      "old_main": [
+        122600,
+        127800,
+        8181678064593247292844
+      ],
+      "old_residual": [
+        123800,
+        124600,
+        34429622267244483186964
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1694283979306652431,
+          "gap": 0,
+          "main_required_wei": 2909999999999391852,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3931246953838218,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 305058063725479834,
+          "gap": 1,
+          "main_required_wei": 2909999999999391852,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 21901065818993545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 506142523726286762,
+          "gap": 2,
+          "main_required_wei": 2909999999999391852,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 13194182783404458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1852722225528186679,
+          "gap": 0,
+          "main_required_wei": 2909999999999391852,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3593801914926423,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 188268454392325188,
+          "gap": 1,
+          "main_required_wei": 2909999999999391852,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 35496205557661081,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 321506466030053530,
+          "gap": 2,
+          "main_required_wei": 2909999999999391852,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 20779845304276272,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        0,
+        14407742843814008898728662
+      ],
+      "old_main": [
+        122600,
+        127800,
+        105651174747803711815299
+      ],
+      "old_residual": null,
+      "old_residual_eth": null,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 13554271834453219456,
+          "gap": 0,
+          "main_required_wei": 23279999999995134850,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3931246953838218,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2440464509803838670,
+          "gap": 1,
+          "main_required_wei": 23279999999995134850,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 21901065818993545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 4049140189810294100,
+          "gap": 2,
+          "main_required_wei": 23279999999995134850,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 13194182783404458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 14821777804225493441,
+          "gap": 0,
+          "main_required_wei": 23279999999995134850,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3593801914926423,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1506147635138601502,
+          "gap": 1,
+          "main_required_wei": 23279999999995134850,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 35496205557661081,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2572051728240428243,
+          "gap": 2,
+          "main_required_wei": 23279999999995134850,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 20779845304276272,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        0,
+        14407742843814008881278954
+      ],
+      "old_main": [
+        122600,
+        127800,
+        63501465860588422041703
+      ],
+      "old_residual": [
+        125200,
+        126200,
+        214347450650545197768202
+      ],
+      "old_residual_eth": true,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 13554271834453219440,
+          "gap": 0,
+          "main_required_wei": 23279999999995134823,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3931246953838218,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2440464509803838667,
+          "gap": 1,
+          "main_required_wei": 23279999999995134823,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 21901065818993545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 4049140189810294095,
+          "gap": 2,
+          "main_required_wei": 23279999999995134823,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 13194182783404458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 14821777804225493424,
+          "gap": 0,
+          "main_required_wei": 23279999999995134823,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3593801914926423,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1506147635138601500,
+          "gap": 1,
+          "main_required_wei": 23279999999995134823,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 35496205557661081,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2572051728240428240,
+          "gap": 2,
+          "main_required_wei": 23279999999995134823,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 20779845304276272,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_zzz"
+    },
+    {
+      "budget_eth": 40,
+      "inventory": [
+        0,
+        14407742843814008886570204
+      ],
+      "old_main": [
+        122600,
+        127800,
+        65453424516745978342760
+      ],
+      "old_residual": [
+        123800,
+        124600,
+        275436978137955865570271
+      ],
+      "old_residual_eth": false,
+      "outcomes": [
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 13554271834453219444,
+          "gap": 0,
+          "main_required_wei": 23279999999995134831,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3931246953838218,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2440464509803838668,
+          "gap": 1,
+          "main_required_wei": 23279999999995134831,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 21901065818993545,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 4049140189810294097,
+          "gap": 2,
+          "main_required_wei": 23279999999995134831,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 13194182783404458,
+          "width_bps": 2500
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 14821777804225493429,
+          "gap": 0,
+          "main_required_wei": 23279999999995134831,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 3593801914926423,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 1506147635138601500,
+          "gap": 1,
+          "main_required_wei": 23279999999995134831,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 35496205557661081,
+          "width_bps": 5000
+        },
+        {
+          "excluded_by_depth": true,
+          "flat_input_wei": 2572051728240428241,
+          "gap": 2,
+          "main_required_wei": 23279999999995134831,
+          "natural_bps": 0,
+          "optimistic_upper_wei": 20779845304276272,
+          "width_bps": 5000
+        }
+      ],
+      "scenario": "full_zzz"
+    }
+  ],
+  "venue": "0x9fa18577c6a55769bab7ee3e3885b3a1b32ef6f8e898386638b1147b3c8d7155"
+}

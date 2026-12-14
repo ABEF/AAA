@@ -667,3 +667,5 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /evidence/v12-history-20261214/*.json.gz binary
 /rehearsal/v12-venues/** text eol=lf
 /evidence/v12-venues-20261214/** text eol=lf
+/rehearsal/v12-low-swap/** text eol=lf
+/evidence/v12-low-swap-20261214/** text eol=lf
