@@ -6186,6 +6186,26 @@ movements and contributions can change the proportions between adjustments.
 | Full replacement in either mode | Reconcile both old balances, including harvested fees and dust. Check zero old liquidity and retired residual mapping, new IDs, applied revision, fresh clock and conserved NFT shares. A later adjustment may open a new residual. |
 | Transfer, feed interruption, expired deadline or reversal | Discard stale preparation. Read current owner, allowance, balances, pending work and a fresh block. Verify the trigger again after jitter. Never repeat an approval or count an invalid observation. |
 
+**If a large trade fails before an adjustment**, identify its sender and
+the reverting contract first. The [day-ten refusal](../evidence/v12-market-move-20261214/INDEX.json)
+came from a synthetic external trader. Its 12 million ZZZ cap is a fixture
+input. It is unrelated to keeper gas budgets or holder contribution limits.
+
+1. For a submitted operation, recover the original hash and receipt first.
+   A failed simulation has no settlement to recover. Never resubmit based
+   on an error selector alone.
+2. Check the final pool price, actual LP IDs and liquidity, accrued fees,
+   reserves and remaining allowance at a fresh confirmed block. A reverted
+   swap can leave an earlier approval intact. No operator action is required
+   on an unrelated trader's allowance.
+3. Recheck both markets, the policy revision, pending mode, cooldown and
+   timing evidence. An external trade cannot authorize an adjustment. A
+   pending geometry change can qualify after cooldown under its own rules.
+4. For a blocked protocol action, retain the refusal and obtain a fresh
+   guarded simulation. Stop if depth, execution or accounting checks still
+   fail. Never copy the lab's split into keeper execution, raise limits to
+   reach a target, or force recovery automatically.
+
 Record the active cohort separately for each royalty receipt. A later activation
 must not inherit earlier allocated royalties. Keep previously unallocated amounts
 under the existing unallocated-funds rules and check LP claims separately.

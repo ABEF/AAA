@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from series import Sequence, DAY, number, screen, need, rights, project, hash_rows, mode, walk, record
 from journey import contribute, request, components, move, pay
 from fixture import RPCError
-from interruptions import trade
+from market_move import check_falling_move
 from series import CONF, accounting, math
 
 DAY8 = '56c6945b11b932d7fb910dac55e80c3c2313aeee3d5417224f3eeddbdedf3557'
@@ -40,6 +40,7 @@ class Cohorts(Sequence):
              self.head['parentHash']==info['genesis'] and number(self.head['stateRoot'])!=0,
              'Seed anchor')
         self.state,self.results = {},{}
+        self.origin = dict(initial_genesis=screen.GENESIS_SHA)
         self.entries,self.series,self.maintenance,self.costs,self.rejections = [],[],[],[],[]
         self.legs = (0,number(self.a['zzz']))
         self.initial_calls = node.calls
@@ -62,6 +63,8 @@ class Cohorts(Sequence):
                  and self.spot()==int(self.series[-1]['sqrt_x96']), 'Day 8 handover')
             self.snapshot()
             self.results['reused_day8_sha256']=DAY8
+            self.origin.update(reused_day8_sha256=DAY8, reused_cost_rows=len(self.costs),
+                               calls_scope='Resumed instance only. Earlier projected actions are included in the rows.')
             return
         jobs = list(screen.lab.jobs(Path('cache-q03-fullgraph-20261203')))
         for label,idx in [('fund second fixture holder',0),('ten dormant mints',2)]:
@@ -160,9 +163,7 @@ def stagger(s):
     print('Day 8 digest',screen.lab.sha(s.folder/'private-day8.json'),flush=True)
 
 
-def later(s):
-    # The fixture trader refused the entire wide falling move in a single
-    # action. Accumulate smaller trades under the identical per-trade cap.
+def later(s, *, recovery_only=False):
     s.advance(10*DAY)
     original = s.spot()
     center = s.group_now()[5]
@@ -170,10 +171,20 @@ def later(s):
     edge = accounting._sqrt(bound)
     end = math.isqrt(10000*center**2*edge**2//(1420*edge**2+8580*center**2))
     need(original < end < edge, 'Expected falling market')
-    for i in range(1,5):
-        trade(s,original+(end-original)*i//4)
+    check_falling_move(s, end)
     need(s.get(CONF,'marketSides(uint256)',s.bucket)==[2,2],'Did not reach falling threshold')
-    s.upkeep('replace',2)
+    # Day eight enabled the residual. This is a geometry change subject to
+    # cooldown, not evidence that an ordinary price timer has matured.
+    need(s.one('portfolio_policy','configurationPending(uint256)',s.bucket)==1 and
+         s.get(CONF,'condition(uint256)',s.bucket)==[0,0,1] and
+         s.one(CONF,'ready(uint256)',s.bucket)==1, 'Expected pending geometry change')
+    from outside import marked_adjustment
+    marked_adjustment(s,2)
+    s.results['replacement_trigger']='governed mode change after cooldown'
+    if recovery_only:
+        # A fresh ZZZ entrant immediately after the new dual placement.
+        contribute(s,5,True)
+        return
     s.advance(15*DAY)
     s.receive_royalty(4009)
     contribute(s,5,False)
@@ -187,7 +198,11 @@ def later(s):
 if __name__=='__main__':
     cli=screen.parser()
     cli.add_argument('--day8',type=Path)
+    cli.add_argument('--recovery-only',action='store_true',
+                     help='Resume the reviewed day-eight prefix and stop after the post-recovery entry')
     args=cli.parse_args()
+    if args.recovery_only and not args.day8:
+        cli.error('--recovery-only requires --day8')
     args.output.mkdir(exist_ok=False)
     ctx,info,genesis,_=screen.state(args)
     with screen.lab.Lab(args.anvil,args.population/'private-genesis.json',args.output/'lab',
@@ -195,5 +210,5 @@ if __name__=='__main__':
         s=Cohorts(node,ctx,info,args.output,args.day8)
         if not args.day8:
             stagger(s)
-        later(s)
+        later(s,recovery_only=args.recovery_only)
         s.finish()

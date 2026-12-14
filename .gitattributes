@@ -632,3 +632,4 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /frontend_api/activation_trace.py -text whitespace=cr-at-eol
 /rehearsal/v12-continuity/** text eol=lf
 /evidence/v12-continuity-20261214/** text eol=lf
+/evidence/v12-market-move-20261214/** text eol=lf

@@ -54,9 +54,35 @@ python -I -B rehearsal/v12-continuity/journey.py --population $population --cach
 
 Compare the [individual results](../evidence/v12-continuity-20261214/INDEX.json) by scenario.
 Check all holder totals, fee allocations, IDs, prior position retirement and
-padded gas. Retain refusals. The single wide trader move failed in the sparse
-case. The four-trade variant used the authenticated day-eight prefix. Keep
-that difference visible when assessing market depth.
+padded gas. Retain refusals. The original sparse receipt used the reviewed
+genesis and day-eight prefix despite an incorrect inherited `initial_merged`
+field. Its four external trades remain a separate historical result.
+
+**Reproduce only the [day-ten recovery](../evidence/v12-market-move-20261214/INDEX.json).**
+Use the pinned private day-eight file as `$day8` and two new private output
+directories. The pinned Q03 cache must also contain the reviewed test trader
+source and compiled artifact. No service endpoint or signing material is used.
+
+~~~powershell
+python -I -B rehearsal/v12-continuity/staggered.py --cache $graphCache --population $population --anvil $anvil --day8 $day8 --recovery-only --output $fresh
+python -I -B rehearsal/v12-continuity/market_comparison.py --cache $graphCache --population $population --anvil $anvil --day8 $day8 --output $comparison
+~~~
+
+Compare the new result to the [recovery receipt](../evidence/v12-market-move-20261214/RECOVERY.json).
+The second command independently reconciles the two published paths using
+the saved opening book. It does not accept an arbitrary new result as trusted.
+The 45 inherited cost rows belong to the prefix. Request counts cover only
+the resumed instance.
+
+Require the exact trader runtime, a single price step with no intervening
+initialized tick, the pinned fee and the same liquidity. A missing proof
+stops the check. The first refusal must show successful pool settlement,
+then the trader rejecting the final price. Only the sender nonce may appear
+in the projected post-state. The test reuses the surviving approval for
+the reachable target and separately approves only the measured remainder.
+Check both final IDs, shares, harvested fees and the next activation. The
+mode change was already pending. This branch cannot certify the ordinary
+ten-minute sampling rule.
 
 For the independent 28-day timing model run the following in a fresh lab.
 

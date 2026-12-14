@@ -1,0 +1,51 @@
+{
+  "checks": [
+    "New focused recovery run from the authenticated day-eight prefix. 45 earlier cost records reused. The day-ten replacement used 14,483,507 padded gas of 24M, the subsequent ZZZ activation 13,198,089 of 32M.",
+    "Separate rational-arithmetic reconciliation starting from the same opening book, with no replay of the four historical trades.",
+    "Five read-model refusals for an intervening tick, missing boundary, nonzero protocol fee, changed LP fee or zero depth. One input unit less failed the arithmetic bound for the full target and both actual fills."
+  ],
+  "deployment": false,
+  "exclusions": [
+    "No increase to any trade cap, no automatic order splitting or retry in keeper, no contract or holder-rights changes.",
+    "Synthetic depth and synchronized fixture feeds. The target is not a production recommendation. This is not a proof of ordinary sampled confirmation, provider timing, multi-tick routes or real provider gas.",
+    "The old sparse receipt incorrectly inherited a dense initial_merged label. Keep the original unchanged. The actual sparse prefix is pinned through DAY8. No unchanged full suite or day-15/day-21 replay."
+  ],
+  "finding": "The pool swap returned successfully with all 12,000,000 test ZZZ consumed in the inner call. The final getSlot0 returned sqrtPriceX96 below target. ExternalActor.moveTo reverted on afterPrice != limit (0xa6e27596). The test cap was insufficient before fees. This was an external fixture trade, not a Vault swap.",
+  "fixture_pins": {
+    "actor_artifact_sha256": "d43db421c79ed1124e489f6e3f2619188c33d489a6d56d350e74f38d8f326716",
+    "actor_runtime_sha256": "c1716c9f0d95c54637635a675512e0713ff7968cbc1dea3387c0e757993929ed",
+    "actor_source_sha256": "895469e6fecfef91c306766b05fb6507d6ff9d559b64c6036935ee9133ae3816",
+    "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "day8_sha256": "56c6945b11b932d7fb910dac55e80c3c2313aeee3d5417224f3eeddbdedf3557",
+    "genesis_sha256": "b27fa68cc969ec957d395f26143ed9c449eea94934ccd72a148341d746e7d37e",
+    "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888"
+  },
+  "parent_revision": "d0aecb5ed4038e3a05c992b4c172fc0e9f694f50",
+  "production_approved": false,
+  "proof": [
+    "Reviewed actor source, metadata and runtime with all six owner slots matched. Both direct pool reads and the exact signed settlement delta succeeded. All descendant frames succeeded.",
+    "Tick 72300, spacing 200, no initialized tick up to the target before the next boundary at 79400. Active liquidity stayed constant. Gross input rounds up after 10020 ppm fee, ETH output rounds down at each fill.",
+    "The failed call has a nonce-only projected sender change. The earlier exact allowance, LP, reserves and NFT rights survived. Recovery simulated two independently bounded price targets, reused the first approval, then approved the exact remainder.",
+    "The upcoming two-position replacement was a pending mode change after cooldown. The prior four-trade and new two-trade books match their separate backing hashes exactly. Pool-wide differences are fully attributable to per-order rounding.",
+    "Both legs, NFT rights, ETH and ZZZ receipts, fee balances and replacement clock agreed at day ten. The new sixth activation added main L, kept residual L, range, IDs and clock, reconciled backing and left four dormant."
+  ],
+  "public_transactions": 0,
+  "scope": "Guarded V12 sparse call-only replay. Ten mints, five active through day eight, a sixth activation after the recovered mode change. No operating journal or public chain writes.",
+  "sealing": false,
+  "source_and_receipt_sha256": {
+    "evidence/v12-continuity-20261214/INDEX.json": "93893fbbd47ab1464860772b2f78ca79372c683be4a13eca8e9d541c3e1ca2e3",
+    "evidence/v12-continuity-20261214/STAGGERED.json": "a3b4608e53b9ecac24899971eff09c0d42cbf5b348fffdb2e4c2372f2f27b79d",
+    "evidence/v12-market-move-20261214/COMPARISON.json": "c2dff98fd5d4ae8e1d5ea37bca9e0dd7dfcfff886b154a8a633461a19eabab62",
+    "evidence/v12-market-move-20261214/RECOVERY.json": "d70ab4019b2dab4d42986d9bdb114635ce8f6d99c5bd8fc59d8508666d46f34b",
+    "rehearsal/v12-continuity/journey.py": "f39753d42ef3312cebe83a282b173ae38aa27655319af4c5b080dd4d7a611a4e",
+    "rehearsal/v12-continuity/market_comparison.py": "b70fcb5e7739ac2a9f86a9a521eb75cb800933deddf72910f765d971de68312f",
+    "rehearsal/v12-continuity/market_move.py": "3efb1f4462e18672b60778ab7f5e6684626abd28f23417d67c546bf674a137be",
+    "rehearsal/v12-continuity/outside.py": "95f53c2fd0e4732daa69d266c46b120409f5323823b8d1c494cadb68b0bac259",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-continuity/staggered.py": "ac74c26c5ad373b669b37406baf543fa4b2c4257ca33ca9935a31c81d324b630",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-graph/accounting.py": "679a4078ffc67e00b9774dd63b2f354615a0f593a0a9cac2a36bfd166e2c2acf",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f"
+  }
+}

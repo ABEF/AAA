@@ -1,0 +1,37 @@
+{
+  "current_sha256": "d70ab4019b2dab4d42986d9bdb114635ce8f6d99c5bd8fc59d8508666d46f34b",
+  "day8_sha256": "56c6945b11b932d7fb910dac55e80c3c2313aeee3d5417224f3eeddbdedf3557",
+  "paths": [
+    {
+      "backing_sha256": "64f58a59f52b3cd8a70116d46569e85adcc83bd4cfda2232dd06946ed4912c11",
+      "eth_out": "6786432563391418927379",
+      "fee_book_sha256": "9fd32f4cf419f91e15e48406ec2fc6778e7e24f79e10d20e98872983e8dc5780",
+      "harvested": [
+        "0",
+        "3230236975182091590"
+      ],
+      "position_sha256": "c732c9b4ba61debc6673feee5457e5bc9a7282b421d1d3d2c17b8d2169fbad2b",
+      "rights": "946d8c05c537df5d44b71ac2116df41d49f23b11b4f6792ea9b383e0209f2fa3",
+      "trades": 2,
+      "zzz_in": "12596214959996192717664475"
+    },
+    {
+      "backing_sha256": "a4b5ad2e0640740d15f9e5f82aac72245bfe442872b115fdde7d740d01906299",
+      "eth_out": "6786432563391418927378",
+      "fee_book_sha256": "9fd32f4cf419f91e15e48406ec2fc6778e7e24f79e10d20e98872983e8dc5780",
+      "harvested": [
+        "0",
+        "3230236975182091590"
+      ],
+      "position_sha256": "c732c9b4ba61debc6673feee5457e5bc9a7282b421d1d3d2c17b8d2169fbad2b",
+      "rights": "946d8c05c537df5d44b71ac2116df41d49f23b11b4f6792ea9b383e0209f2fa3",
+      "trades": 4,
+      "zzz_in": "12596214959996192717664476"
+    }
+  ],
+  "pool_change_two_minus_four_raw": [
+    "-1",
+    "-1"
+  ],
+  "previous_sha256": "a3b4608e53b9ecac24899971eff09c0d42cbf5b348fffdb2e4c2372f2f27b79d"
+}

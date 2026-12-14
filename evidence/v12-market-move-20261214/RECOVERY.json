@@ -1,0 +1,1330 @@
+{
+  "calls": 1112,
+  "calls_scope": "Resumed instance only. Earlier projected actions are included in the rows.",
+  "checks": {
+    "first_activation_gas": {
+      "estimate": 10198943,
+      "margin": 19761268,
+      "padded": 12238732,
+      "trace_gas": 9886743
+    },
+    "market_move": {
+      "active_liquidity": "1012025901101078398730330",
+      "actor_artifact_sha256": "d43db421c79ed1124e489f6e3f2619188c33d489a6d56d350e74f38d8f326716",
+      "approved_baseline_sha256": "bf8b43fc72fe49ed7898116e2290163513d6557a412e7521454f7bf30037e20b",
+      "cap_per_order": "12000000000000000000000000",
+      "failed_check": "ExternalActor.moveTo afterPrice != limit",
+      "fee_ppm": 10020,
+      "final_allowance": "0",
+      "initialized_ticks_crossed": 0,
+      "protocol_fee_ppm": 0,
+      "recovered_fills": [
+        {
+          "eth_out": "6542346467703493081319",
+          "reused_approval": true,
+          "sqrt_x96": "3872998232369480461888586325315",
+          "zzz_in": "12000000000000000000000000"
+        },
+        {
+          "eth_out": "244086095687925846060",
+          "reused_approval": false,
+          "sqrt_x96": "3919206240282499593284895305254",
+          "zzz_in": "596214959996192717664475"
+        }
+      ],
+      "required_before_fee": "12470000886097030866633476",
+      "required_with_fee": "12596214959996192717664475",
+      "reverted_eth_out": "6542346467703493081319",
+      "reverted_intermediate_x96": "3872998232369480461888586325315",
+      "reverted_zzz_in": "12000000000000000000000000",
+      "sender_nonce_only": true,
+      "shortfall": "596214959996192717664475",
+      "start_x96": "2942971090883848412898996354660",
+      "target_x96": "3919206240282499593284895305254",
+      "time": 1797730085
+    },
+    "placements": [
+      {
+        "floor_bps": 6000,
+        "idle_usd18": "0",
+        "main_bps": 6001,
+        "residual_bps": 3998
+      }
+    ],
+    "replacement_trigger": "governed mode change after cooldown",
+    "reused_day8_sha256": "56c6945b11b932d7fb910dac55e80c3c2313aeee3d5417224f3eeddbdedf3557"
+  },
+  "contributions": [
+    {
+      "asset": "ZZZ",
+      "checks": {
+        "added_liquidity": "5501197183509736688",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            199990222704
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3999804454094
+          ]
+        ],
+        "gross_principal": [
+          "36269279428536463",
+          "46726134809946510875"
+        ],
+        "incumbent_nav": "119526079085108029943",
+        "issued_shares": "119265583678682151454",
+        "marginal_lp_usd": "119264790361954405701",
+        "net_usd": "119265680574175581707",
+        "residual_liquidity": "0",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      },
+      "elapsed": 3600,
+      "gas": {
+        "estimate": 10621358,
+        "margin": 19254370,
+        "padded": 12745630,
+        "trace_gas": 10000858
+      },
+      "growth": false,
+      "ordinal": 2,
+      "positions": 1,
+      "rights": "c677ce4fc7178984e74c74f5875c036a97229cb0e8eeef7522751e38c9467ef9",
+      "usd": 120
+    },
+    {
+      "asset": "ETH",
+      "checks": {
+        "added_liquidity": "1378310547622621072",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            32241042,
+            0
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            644820855,
+            0
+          ]
+        ],
+        "gross_principal": [
+          "9087180949991972",
+          "11707094764196322998"
+        ],
+        "incumbent_nav": "238791759723390208786",
+        "issued_shares": "29881517321325352821",
+        "marginal_lp_usd": "29881480890810000062",
+        "net_usd": "29881541606127662828",
+        "residual_liquidity": "0",
+        "royalty_weight": 2,
+        "unchanged_incumbent": true
+      },
+      "elapsed": 3600,
+      "gas": {
+        "estimate": 9340427,
+        "margin": 20791487,
+        "padded": 11208513,
+        "trace_gas": 8926527
+      },
+      "growth": true,
+      "ordinal": 1,
+      "positions": 1,
+      "rights": "fe94fb9f8eeab6e8be4ac8feecb431aaadcd8f09beab110a075510351f0f909d",
+      "usd": 30
+    },
+    {
+      "asset": "ETH",
+      "checks": {
+        "added_liquidity": "4585504558410152481",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            77044664,
+            0
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            1540893281,
+            0
+          ]
+        ],
+        "gross_principal": [
+          "36885653798156141",
+          "31573187089728948389"
+        ],
+        "incumbent_nav": "292478647579398551888",
+        "issued_shares": "109807356654944322179",
+        "marginal_lp_usd": "119536452489459275852",
+        "net_usd": "119536750063380049654",
+        "residual_liquidity": "18089350284077616915",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      },
+      "elapsed": 259200,
+      "gas": {
+        "estimate": 10329031,
+        "margin": 19605162,
+        "padded": 12394838,
+        "trace_gas": 9895131
+      },
+      "growth": false,
+      "ordinal": 3,
+      "positions": 2,
+      "rights": "e28b5bf9bf67ffdcfe9dbe8ae68a4b40195b2279cb52c5da27c2c45ed0b6d900",
+      "usd": 120
+    },
+    {
+      "asset": "ZZZ",
+      "checks": {
+        "added_liquidity": "4574674931625148680",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            287382561403
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5747651228067
+          ]
+        ],
+        "gross_principal": [
+          "36798374278091949",
+          "31498849934250419018"
+        ],
+        "incumbent_nav": "412015587817676839349",
+        "issued_shares": "109548477751386669708",
+        "marginal_lp_usd": "119254218885322024160",
+        "net_usd": "119254988445465454163",
+        "residual_liquidity": "18089350284077616915",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      },
+      "elapsed": 432000,
+      "gas": {
+        "estimate": 10942595,
+        "margin": 18868886,
+        "padded": 13131114,
+        "trace_gas": 10282295
+      },
+      "growth": false,
+      "ordinal": 4,
+      "positions": 2,
+      "rights": "aaae9305145788fca3355c685fa3c3c1347ebf3ed263c76fdeb71cfb5522baf2",
+      "usd": 120
+    },
+    {
+      "asset": "ETH",
+      "checks": {
+        "added_liquidity": "4585503500295972514",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            233002921,
+            0
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            4660058426,
+            0
+          ]
+        ],
+        "gross_principal": [
+          "36885683290888696",
+          "31573127366414599549"
+        ],
+        "incumbent_nav": "530818959526294536251",
+        "issued_shares": "109900729736347922833",
+        "marginal_lp_usd": "119536453085792206773",
+        "net_usd": "119536750655042014038",
+        "residual_liquidity": "0",
+        "royalty_weight": 2,
+        "unchanged_incumbent": true
+      },
+      "elapsed": 691200,
+      "gas": {
+        "estimate": 9999633,
+        "margin": 20000440,
+        "padded": 11999560,
+        "trace_gas": 9563033
+      },
+      "growth": false,
+      "ordinal": 5,
+      "positions": 1,
+      "rights": "cf7edf6ac797a5140c6dc47d7f853d49c6da6c7c6d3da96adb4c7ec46fd3b7e2",
+      "usd": 120
+    },
+    {
+      "asset": "ZZZ",
+      "checks": {
+        "added_liquidity": "953063155014848382",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            131966267888
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2639325357776
+          ]
+        ],
+        "gross_principal": [
+          "7666410587949271",
+          "6562252118955355430"
+        ],
+        "incumbent_nav": "650355710372092414015",
+        "issued_shares": "22842055368653953501",
+        "marginal_lp_usd": "24844772032075335340",
+        "net_usd": "24844831189044109341",
+        "residual_liquidity": "0",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      },
+      "elapsed": 691200,
+      "gas": {
+        "estimate": 10018189,
+        "margin": 19978173,
+        "padded": 12021827,
+        "trace_gas": 9415589
+      },
+      "growth": true,
+      "ordinal": 3,
+      "positions": 1,
+      "rights": "946d8c05c537df5d44b71ac2116df41d49f23b11b4f6792ea9b383e0209f2fa3",
+      "usd": 25
+    },
+    {
+      "asset": "ZZZ",
+      "checks": {
+        "added_liquidity": "6083952995613993855",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            643910825300
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            12878216506004
+          ]
+        ],
+        "gross_principal": [
+          "36187396201568067",
+          "57372226081378948225"
+        ],
+        "incumbent_nav": "475012730997896643859",
+        "issued_shares": "155864355035491452960",
+        "marginal_lp_usd": "119266346701309252113",
+        "net_usd": "119266958615754530115",
+        "residual_liquidity": "49945009802932275796",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      },
+      "elapsed": 864000,
+      "gas": {
+        "estimate": 10998407,
+        "margin": 18801911,
+        "padded": 13198089,
+        "trace_gas": 10353107
+      },
+      "growth": false,
+      "ordinal": 6,
+      "positions": 2,
+      "rights": "e11877939357af9ef5ff16fc1781ab945e3c4ed2ef96b54cc6e32cbb45e0d07e",
+      "usd": 120
+    }
+  ],
+  "deployment": false,
+  "elapsed_seconds": 864000,
+  "final_rights": {
+    "active": 6,
+    "minted": 10,
+    "rights_sha256": "e11877939357af9ef5ff16fc1781ab945e3c4ed2ef96b54cc6e32cbb45e0d07e",
+    "unclaimed_royalty_wei": 23046
+  },
+  "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "guarded_costs": [
+    {
+      "action": "fund second fixture holder",
+      "call_gas": 26250,
+      "cap": 24000000,
+      "estimate": 21000,
+      "padded": 26250,
+      "trace_gas": 21000
+    },
+    {
+      "action": "ten dormant mints",
+      "call_gas": 4015780,
+      "cap": 24000000,
+      "estimate": 3212624,
+      "padded": 4015780,
+      "trace_gas": 3134265
+    },
+    {
+      "action": "refresh seed feeds",
+      "call_gas": 57480,
+      "cap": 24000000,
+      "estimate": 45984,
+      "padded": 57480,
+      "trace_gas": 45984
+    },
+    {
+      "action": "refresh seed feeds",
+      "call_gas": 57480,
+      "cap": 24000000,
+      "estimate": 45984,
+      "padded": 57480,
+      "trace_gas": 45984
+    },
+    {
+      "action": "refresh seed feeds",
+      "call_gas": 57465,
+      "cap": 24000000,
+      "estimate": 45972,
+      "padded": 57465,
+      "trace_gas": 45972
+    },
+    {
+      "action": "refresh seed feeds",
+      "call_gas": 57465,
+      "cap": 24000000,
+      "estimate": 45972,
+      "padded": 57465,
+      "trace_gas": 45972
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "royalty receipt",
+      "call_gas": 26328,
+      "cap": 24000000,
+      "estimate": 21062,
+      "padded": 26328,
+      "trace_gas": 21062
+    },
+    {
+      "action": "royalty checkpoint",
+      "call_gas": 149263,
+      "cap": 24000000,
+      "estimate": 119410,
+      "padded": 149263,
+      "trace_gas": 114500
+    },
+    {
+      "action": "approve exact ZZZ",
+      "call_gas": 36107,
+      "cap": 24000000,
+      "estimate": 28885,
+      "padded": 36107,
+      "trace_gas": 28885
+    },
+    {
+      "action": "enable second position",
+      "call_gas": 262028,
+      "cap": 24000000,
+      "estimate": 209622,
+      "padded": 262028,
+      "trace_gas": 209622
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "market movement",
+      "call_gas": 331773,
+      "cap": 24000000,
+      "estimate": 265418,
+      "padded": 331773,
+      "trace_gas": 212335
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50510,
+      "cap": 24000000,
+      "estimate": 40408,
+      "padded": 50510,
+      "trace_gas": 40408
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50510,
+      "cap": 24000000,
+      "estimate": 40408,
+      "padded": 50510,
+      "trace_gas": 40408
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 54025,
+      "cap": 24000000,
+      "estimate": 43220,
+      "padded": 54025,
+      "trace_gas": 43220
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 54025,
+      "cap": 24000000,
+      "estimate": 43220,
+      "padded": 54025,
+      "trace_gas": 43220
+    },
+    {
+      "action": "replace",
+      "call_gas": 14160124,
+      "cap": 24000000,
+      "estimate": 11328099,
+      "padded": 14160124,
+      "trace_gas": 10551999
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "royalty receipt",
+      "call_gas": 26328,
+      "cap": 24000000,
+      "estimate": 21062,
+      "padded": 26328,
+      "trace_gas": 21062
+    },
+    {
+      "action": "royalty checkpoint",
+      "call_gas": 127899,
+      "cap": 24000000,
+      "estimate": 102319,
+      "padded": 127899,
+      "trace_gas": 97409
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "disable",
+      "call_gas": 94344,
+      "cap": 24000000,
+      "estimate": 75475,
+      "padded": 94344,
+      "trace_gas": 70675
+    },
+    {
+      "action": "approve exact ZZZ",
+      "call_gas": 57482,
+      "cap": 24000000,
+      "estimate": 45985,
+      "padded": 57482,
+      "trace_gas": 45985
+    },
+    {
+      "action": "replace",
+      "call_gas": 12222932,
+      "cap": 24000000,
+      "estimate": 9778345,
+      "padded": 12222932,
+      "trace_gas": 9098445
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "royalty receipt",
+      "call_gas": 26328,
+      "cap": 24000000,
+      "estimate": 21062,
+      "padded": 26328,
+      "trace_gas": 21062
+    },
+    {
+      "action": "royalty checkpoint",
+      "call_gas": 106493,
+      "cap": 24000000,
+      "estimate": 85194,
+      "padded": 106493,
+      "trace_gas": 80284
+    },
+    {
+      "action": "approve exact ZZZ",
+      "call_gas": 57467,
+      "cap": 24000000,
+      "estimate": 45973,
+      "padded": 57467,
+      "trace_gas": 45973
+    },
+    {
+      "action": "enable again",
+      "call_gas": 194403,
+      "cap": 24000000,
+      "estimate": 155522,
+      "padded": 194403,
+      "trace_gas": 155522
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "approve test trade",
+      "call_gas": 57467,
+      "cap": 24000000,
+      "estimate": 45973,
+      "padded": 57467,
+      "trace_gas": 45973
+    },
+    {
+      "action": "bounded test trade",
+      "call_gas": 346933,
+      "cap": 24000000,
+      "estimate": 277546,
+      "padded": 346933,
+      "trace_gas": 222037
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50510,
+      "cap": 24000000,
+      "estimate": 40408,
+      "padded": 50510,
+      "trace_gas": 40408
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50510,
+      "cap": 24000000,
+      "estimate": 40408,
+      "padded": 50510,
+      "trace_gas": 40408
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 54025,
+      "cap": 24000000,
+      "estimate": 43220,
+      "padded": 54025,
+      "trace_gas": 43220
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 54025,
+      "cap": 24000000,
+      "estimate": 43220,
+      "padded": 54025,
+      "trace_gas": 43220
+    },
+    {
+      "action": "approve test trade",
+      "call_gas": 57497,
+      "cap": 24000000,
+      "estimate": 45997,
+      "padded": 57497,
+      "trace_gas": 45997
+    },
+    {
+      "action": "bounded test trade",
+      "call_gas": 346958,
+      "cap": 24000000,
+      "estimate": 277566,
+      "padded": 346958,
+      "trace_gas": 222053
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50510,
+      "cap": 24000000,
+      "estimate": 40408,
+      "padded": 50510,
+      "trace_gas": 40408
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50510,
+      "cap": 24000000,
+      "estimate": 40408,
+      "padded": 50510,
+      "trace_gas": 40408
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 54025,
+      "cap": 24000000,
+      "estimate": 43220,
+      "padded": 54025,
+      "trace_gas": 43220
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 54025,
+      "cap": 24000000,
+      "estimate": 43220,
+      "padded": 54025,
+      "trace_gas": 43220
+    },
+    {
+      "action": "replace",
+      "call_gas": 14483507,
+      "cap": 24000000,
+      "estimate": 11586805,
+      "padded": 14483507,
+      "trace_gas": 10723505
+    },
+    {
+      "action": "approve exact ZZZ",
+      "call_gas": 57482,
+      "cap": 24000000,
+      "estimate": 45985,
+      "padded": 57482,
+      "trace_gas": 45985
+    }
+  ],
+  "initial_genesis": "b27fa68cc969ec957d395f26143ed9c449eea94934ccd72a148341d746e7d37e",
+  "maintenance": [
+    {
+      "action": "replace",
+      "backing_sha256": "7ca3905de740b46d73c200fee7d58d0b2dee836df43bf666b14f6076e9112eeb",
+      "elapsed": 172800,
+      "new": [
+        2,
+        3
+      ],
+      "old": [
+        1
+      ],
+      "receipts": [
+        [
+          "572023927897791",
+          "0"
+        ]
+      ],
+      "rights": "fe94fb9f8eeab6e8be4ac8feecb431aaadcd8f09beab110a075510351f0f909d"
+    },
+    {
+      "action": "replace",
+      "backing_sha256": "e6490f0ef78e31731ca07077a0c23c9fc8080dba2c4af5e39a1923a7cbcbacc6",
+      "elapsed": 432000,
+      "new": [
+        4
+      ],
+      "old": [
+        2,
+        3
+      ],
+      "receipts": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "rights": "aaae9305145788fca3355c685fa3c3c1347ebf3ed263c76fdeb71cfb5522baf2"
+    },
+    {
+      "action": "replace",
+      "backing_sha256": "64f58a59f52b3cd8a70116d46569e85adcc83bd4cfda2232dd06946ed4912c11",
+      "elapsed": 864000,
+      "new": [
+        5,
+        6
+      ],
+      "old": [
+        4
+      ],
+      "receipts": [
+        [
+          "0",
+          "3230236975182091590"
+        ]
+      ],
+      "rights": "946d8c05c537df5d44b71ac2116df41d49f23b11b4f6792ea9b383e0209f2fa3"
+    }
+  ],
+  "positions": [
+    {
+      "active": 1,
+      "clock": 1796866085,
+      "elapsed": 0,
+      "event": "first activation",
+      "ids": [
+        1
+      ],
+      "liquidity": [
+        "5513232242394978061"
+      ],
+      "raw": [
+        [
+          "36348823914467751",
+          "46827963155596171179"
+        ]
+      ],
+      "sqrt_x96": "3543187476156597764270423630578",
+      "ticks": [
+        [
+          71800,
+          83000
+        ]
+      ]
+    },
+    {
+      "active": 2,
+      "clock": 1796866085,
+      "elapsed": 3600,
+      "event": "activation",
+      "ids": [
+        1
+      ],
+      "liquidity": [
+        "11014429425904714749"
+      ],
+      "raw": [
+        [
+          "72617905751773621",
+          "93554493147819474896"
+        ]
+      ],
+      "sqrt_x96": "3543193155142040775332078420525",
+      "ticks": [
+        [
+          71800,
+          83000
+        ]
+      ]
+    },
+    {
+      "active": 2,
+      "clock": 1796866085,
+      "elapsed": 3600,
+      "event": "growth",
+      "ids": [
+        1
+      ],
+      "liquidity": [
+        "12392739973527335821"
+      ],
+      "raw": [
+        [
+          "81705150410323511",
+          "105261460494788151890"
+        ]
+      ],
+      "sqrt_x96": "3543192238614054739837298591706",
+      "ticks": [
+        [
+          71800,
+          83000
+        ]
+      ]
+    },
+    {
+      "active": 2,
+      "clock": 1797038885,
+      "elapsed": 172800,
+      "event": "replace",
+      "ids": [
+        2,
+        3
+      ],
+      "liquidity": [
+        "6732969204347318446",
+        "18089350284077616915"
+      ],
+      "raw": [
+        [
+          "54159639324423282",
+          "46359622345572323149"
+        ],
+        [
+          "58480687432124847",
+          "0"
+        ]
+      ],
+      "sqrt_x96": "2942973640601596331212099386656",
+      "ticks": [
+        [
+          68200,
+          79400
+        ],
+        [
+          72600,
+          75200
+        ]
+      ]
+    },
+    {
+      "active": 3,
+      "clock": 1797038885,
+      "elapsed": 259200,
+      "event": "activation",
+      "ids": [
+        2,
+        3
+      ],
+      "liquidity": [
+        "11318473762757470927",
+        "18089350284077616915"
+      ],
+      "raw": [
+        [
+          "91045445363450715",
+          "77932599374763453094"
+        ],
+        [
+          "58480687432124847",
+          "0"
+        ]
+      ],
+      "sqrt_x96": "2942971168778256137166322001700",
+      "ticks": [
+        [
+          68200,
+          79400
+        ],
+        [
+          72600,
+          75200
+        ]
+      ]
+    },
+    {
+      "active": 4,
+      "clock": 1797038885,
+      "elapsed": 432000,
+      "event": "activation",
+      "ids": [
+        2,
+        3
+      ],
+      "liquidity": [
+        "15893148694382619607",
+        "18089350284077616915"
+      ],
+      "raw": [
+        [
+          "127843408079160604",
+          "109432017179249676697"
+        ],
+        [
+          "58480687432124847",
+          "0"
+        ]
+      ],
+      "sqrt_x96": "2942975143812017082887923730949",
+      "ticks": [
+        [
+          68200,
+          79400
+        ],
+        [
+          72600,
+          75200
+        ]
+      ]
+    },
+    {
+      "active": 4,
+      "clock": 1797298085,
+      "elapsed": 432000,
+      "event": "replace",
+      "ids": [
+        4
+      ],
+      "liquidity": [
+        "20362534423087909434"
+      ],
+      "raw": [
+        [
+          "163795291933342723",
+          "140205280808469621868"
+        ]
+      ],
+      "sqrt_x96": "2942972734546278100731676485536",
+      "ticks": [
+        [
+          68200,
+          79400
+        ]
+      ]
+    },
+    {
+      "active": 5,
+      "clock": 1797298085,
+      "elapsed": 691200,
+      "event": "activation",
+      "ids": [
+        4
+      ],
+      "liquidity": [
+        "24948037923383881948"
+      ],
+      "raw": [
+        [
+          "200681435639864234",
+          "171777772898068750881"
+        ]
+      ],
+      "sqrt_x96": "2942970262760903458198595575644",
+      "ticks": [
+        [
+          68200,
+          79400
+        ]
+      ]
+    },
+    {
+      "active": 5,
+      "clock": 1797298085,
+      "elapsed": 691200,
+      "event": "growth",
+      "ids": [
+        4
+      ],
+      "liquidity": [
+        "25901101078398730330"
+      ],
+      "raw": [
+        [
+          "208347657237768960",
+          "178340285783423077567"
+        ]
+      ],
+      "sqrt_x96": "2942971090883848412898996354660",
+      "ticks": [
+        [
+          68200,
+          79400
+        ]
+      ]
+    },
+    {
+      "active": 5,
+      "clock": 1797730085,
+      "elapsed": 864000,
+      "event": "replace",
+      "ids": [
+        5,
+        6
+      ],
+      "liquidity": [
+        "14541196047232295096",
+        "49945009802932275796"
+      ],
+      "raw": [
+        [
+          "86491658701148872",
+          "137123519307229986484"
+        ],
+        [
+          "0",
+          "232412104512052752895"
+        ]
+      ],
+      "sqrt_x96": "3919216169827498524526270789292",
+      "ticks": [
+        [
+          73800,
+          85000
+        ],
+        [
+          75800,
+          77800
+        ]
+      ]
+    },
+    {
+      "active": 6,
+      "clock": 1797730085,
+      "elapsed": 864000,
+      "event": "activation",
+      "ids": [
+        5,
+        6
+      ],
+      "liquidity": [
+        "20625149042846288951",
+        "49945009802932275796"
+      ],
+      "raw": [
+        [
+          "122678534937390188",
+          "194497017761540732502"
+        ],
+        [
+          "0",
+          "232412104512052752895"
+        ]
+      ],
+      "sqrt_x96": "3919223102391304953216151509706",
+      "ticks": [
+        [
+          73800,
+          85000
+        ],
+        [
+          75800,
+          77800
+        ]
+      ]
+    }
+  ],
+  "production_approved": false,
+  "public_transactions": 0,
+  "refusals": [
+    [
+      "wide target after successful pool settlement",
+      "InvalidActorState"
+    ]
+  ],
+  "reused_cost_rows": 45,
+  "reused_day8_sha256": "56c6945b11b932d7fb910dac55e80c3c2313aeee3d5417224f3eeddbdedf3557",
+  "sealing": false,
+  "state_diff_sha256": "d1a6fa0c3a78f4c56f85094f42e030647a71b348505adcad6140a356ddc5c50f"
+}

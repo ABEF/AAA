@@ -37,6 +37,7 @@ class Sequence(Scenario):
         # The previous release already verified a two-to-one merge. Reuse
         # that exact state once. Never go back to it between operations.
         self.state = screen.load(Path('cache-lifecycle-timing-1/private-merged.json'), MERGED)
+        self.origin = dict(initial_merged=MERGED)
         self.current = self.inspect('initial merged')
         need(len(self.current) == 1 and self.group_now()[6] == STAMP, 'Start after merge')
         self.visited.update(self.current)
@@ -178,7 +179,7 @@ class Sequence(Scenario):
     def finish(self):
         need(not self.node.reconstruct and self.node.head()['stateRoot']==self.head['stateRoot']
              and self.last_rights == self.full_rights(), 'Final state')
-        record(self.folder/'result.json',dict(graph=screen.GRAPH_SHA,initial_merged=MERGED,
+        record(self.folder/'result.json',dict(graph=screen.GRAPH_SHA, **self.origin,
             positions=self.series,maintenance=self.maintenance,contributions=self.entries,
             refusals=self.rejections,guarded_costs=self.costs,final_rights=self.last_rights,
             checks=self.results,elapsed_seconds=self.stamp-STAMP,calls=self.node.calls-self.initial_calls,
