@@ -3954,10 +3954,40 @@ an operating rollout or change the existing Anvil chain.
 
 #### Review a proposed trigger or cooldown change
 
-Keep the **85% / 12-hour** baseline pending market evidence. In the
+Keep the **85% / 12-hour** baseline pending selected-pool qualification. In the
 [matched V12 comparison](LP_EXECUTION_POLICY.md#matched-v12-strategy-comparison)
 waiting for 90% helped on two paths and hurt on two. The 48-hour alternative
 once looked better solely because it still owed a rebalance.
+
+**Before changing the trigger, check the ability to trade.** The
+[historical comparison](LP_EXECUTION_POLICY.md#historical-eth-and-zzz-replay)
+used real swaps but simulated the extra positions. The 0.1 ETH example
+favored 85% / 12h in four of five paired timer sequences. At 1 ETH only
+one of 15 full-period arms completed a replacement. A longer cooldown
+cannot create missing depth.
+
+- From the repository root, `python -B rehearsal/v12-history/review.py`
+  checks the published input fingerprints, currency order, volume, elapsed
+  exposure, replacement thresholds and closing books offline. To reproduce
+  the paired model, run `python -B rehearsal/v12-history/compare.py`.
+  It compares against the existing result and stops on a mismatch. Neither
+  command uses a signer, provider, keeper journal or live configuration.
+- Inspect [the raw comparison](../evidence/v12-history-20261214/COMPARISON.json).
+  Match `budget_wei`, `width_bps` and `seed` across arms. Balances are
+  [ETH wei, ZZZ raw units] with 18 decimals each. Divide `seconds.main_out`
+  by 3,600 for hours. `checks` counts observations. `failures` counts
+  hypothetical refused replacements by final solver check. They incurred no
+  network fee here. A positive `end_local_side` flags a local trigger even
+  if the other market or timer would prevent execution.
+- On the eventual pool, capture both position IDs, actual ranges, fee
+  settings, spot and both reference sources at one confirmed block.
+  Exclude both legs from available swap depth. Simulate both directions
+  for expected total inventory and larger future sizes. Confirm the full
+  input, output floor, spot, new main and residual amounts, idle, loss and
+  gas margins. Record actual costs, missing observations and retry time.
+  A stale mark, empty book or refused quote calls for a fresh read and
+  route review. Preserve the existing LP and all safeguards. The historical
+  hooked observer is ineligible for automatic adoption.
 
 1. Compare the same starting NFT books, absolute market prices, external
    depth, raw contributions, receipt timing and fees. Record both legs,

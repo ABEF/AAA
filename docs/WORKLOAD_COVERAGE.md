@@ -117,6 +117,13 @@ day-eleven prefixes. They check aggregate cash, LP custody, credited fee books
 and unchanged share rights. The separate delayed settlement completes only
 the outstanding adjustment at a flat price.
 
+The [historical study](LP_EXECUTION_POLICY.md#historical-eth-and-zzz-replay)
+covers seven sizes, three 17-day restarts at two sizes, four extra timing
+sequences at two sizes and two wider-range comparisons. These 23 paired
+cases reuse one historical series. Seven missing-reference controls cannot
+adjust. The 261 modeled replacements cover no new on-chain calls, gas or
+per-NFT rights proofs. See the [source and input pins](../evidence/v12-history-20261214/INDEX.json).
+
 Do not count prefixes as new workload coverage or equate the recorded sample
 transactions to normal daemon volume. For actual markets measure order flow,
 time active, gas and paid failures, refresh delays and peak transaction size

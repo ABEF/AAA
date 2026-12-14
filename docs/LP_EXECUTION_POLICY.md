@@ -344,6 +344,118 @@ contract gas excludes real network charges and cannot predict an hourly service
 bill. Rehearse on independent market data with matched order flow and depth,
 actual wallet and keeper fees, failed operations and recovery before tuning.
 
+### Historical ETH and ZZZ replay
+
+**Keep 85% / 12h as the comparison baseline. Qualify usable swap depth first.**
+On this test market, changing the trigger did little for larger positions.
+The result for smaller positions depended on the opening size, market path
+and delay draw. No live policy or venue changed.
+
+#### Market history
+
+The [public log archive](../evidence/v12-history-20261214/HISTORY.json)
+covers Robinhood blocks 65,181,311 through 137,000,000. Two endpoints
+agreed on all 9,500 normalized primary events apart from timestamp availability.
+The Robinhood log responses returned zero timestamps. Pinax supplied times
+checked against 16 Robinhood block headers and both endpoint anchors.
+The full pool history includes 9,374 swaps, 124 liquidity changes, one
+initialization and one protocol fee update. Active liquidity reached zero
+on November 9 at block 110,428,709 and remained zero through the end block.
+
+Compare **September 18, 2026 00:00 UTC through November 8, 02:39 UTC**,
+the first full UTC day through the last trade. This excludes the launch
+partial day and the frozen tail. The same 8,684 swaps drive all three arms.
+
+| Observed or reconstructed measure | Value |
+| --- | --- |
+| ETH per ZZZ, open → close | 0.0000100712 → 0.0000035118, down 65.13% |
+| Funded swap endpoint range | 0.0000029676–0.0000109726 ETH per ZZZ |
+| Gross inputs by direction | 128.6417 ETH and 20,556,799.10 ZZZ |
+| External LP fees before adding any trial liquidity | 1.288081 ETH and 205,819.48 ZZZ |
+| Protocol fees, excluded from LP income | 0.090923 ETH and 15,964.64 ZZZ |
+| Median external input for a 1% move where continuously quoted | 0.03113 ETH upward or 5,550.44 ZZZ downward |
+| Unavailable depth to those targets | 83.68 h upward and 156.98 h downward |
+| No active external liquidity | 20.61 h |
+
+The price is ETH per ZZZ. Six swaps ended with zero active liquidity.
+Their extreme end prices cannot support a valuation or an adjustment.
+Their elapsed time **is** included when measuring the recorded main tick
+outside its range. The evidence also gives out-of-range time restricted to
+periods with external liquidity. Depth medians weight each observed state by
+elapsed seconds. Unavailable depth includes gaps before reaching the target.
+Input volumes count each trade once. The combined swap fee changed from
+10,020 to 11,010 ppm. Fee reconstruction subtracts each step's protocol
+charge before estimating a trial LP's share.
+
+#### Comparison at a common 0.1 ETH opening value
+
+Each strategy starts with the same ETH and ZZZ amounts already in a ±25%
+main. These are aggregate positions. The following [first paired run](../evidence/v12-history-20261214/COMPARISON.json)
+values all terminal amounts in ETH at the same closing pool spot, before gas.
+The fee column includes only modeled individual and collective LP rewards.
+Ending value includes those rewards once, together with principal, residual,
+idle and compounding. Buyback, dust and royalties are excluded.
+
+| Threshold / cooldown | Replacements / refused attempts | Main out | Holder fees | Swap cost at each pre-trade spot | Ending value |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 85% / 12h | 11 / 2 | 53.0 h | 0.050398 | 0.002014 | **0.075818** |
+| 90% / 12h | 11 / 3 | 62.0 h | 0.047002 | 0.002056 | 0.068407 |
+| 85% / 48h | 11 / 0 | 181.8 h | 0.041744 | 0.002054 | 0.063952 |
+
+Simply holding the initial tokens ended at 0.071379 ETH. Leaving the original
+LP unchanged with estimated fees ended at 0.054891 ETH. The first strategy
+outperformed both in this run while losing 24.18% of its opening ETH value.
+Swap costs are already reflected in inventory. These marks do not establish
+a liquidation price or a realizable return.
+
+- **Timing.** At 0.1 ETH, 85% / 12h led in four of five paired delay sequences.
+  At 1 ETH, 14 of 15 full-window arms completed zero replacements. One
+  85% / 48h arm completed one. The first sequence left all three 1 ETH
+  arms outside for 983.0 h, ending at 0.511600 ETH each. The 154 baseline
+  refusals ended on insufficient main allocation (74), output floor (56),
+  post-swap spot (22) or missing depth (2). These are the last solver checks,
+  not a unique diagnosis of every rejected quote.
+- **Size and market path.** The 90% trigger led at 0.05 and 0.5 ETH under
+  the first draw. At 5 and 40 ETH no arm adjusted in that draw. Starting
+  afresh in three consecutive 17-day periods, the 0.1 ETH baseline led in
+  the first and the 48-hour cooldown led in the other two. These windows
+  overlap the full study and exclude its final 2 h 39 min.
+- **Range.** With a ±50% opening at 0.1 ETH, the baseline needed three
+  replacements and spent 7.2 h outside. At 1 ETH all three wide arms still
+  failed to adjust. Changing width changes the opening asset mix, so compare
+  each width against its own held tokens.
+
+#### What the study can establish
+
+The [offline model](../rehearsal/v12-history/compare.py) uses the historical
+external tick book after excluding both trial legs. It tests one swap venue,
+eight quote attempts, 200 bps each for the assumed spot and gross swap
+screens, the 1% additional loss floor, 3% maintenance cap, 5% idle ceiling
+and 60% minimum main on replacement. The 600s window, maximum 300s gap,
+240s checks, 900s lead and paired 60–300s delay draws apply. A refused
+screen keeps both positions and requires fresh confirmation with a modeled
+one-hour retry floor. This is a research convention for failed screens.
+
+The separate hooked market `0x6538…391f` supplies 52,204 comparison marks.
+Both latest swap marks must be at most 300s old, with positive observed
+liquidity and matching trigger direction. This age filter is a study
+assumption. The observer has no approved feed status. Its liquidity is
+known at the recorded swap only. Without a qualifying reference the
+control permits zero adjustments. No actual USD feed, execution budget,
+transaction inclusion or gas cost has been established here.
+
+The study fixes historical trades and prices. Each position receives an
+estimated diluted share of observed LP fees along its active segments,
+rounded down per leg and segment. No fees are invented for gaps or our own
+hypothetical trades. The model books the trial swap and mint at its impacted
+price, then resumes the external price path immediately. It omits arbitrage
+volume and future routing changes caused by our liquidity. This matters most
+at large sizes. Hourly, replacement and closing fee checkpoints preserve
+80/10/5/5 with raw-unit carry. Only the next replacement deploys accumulated
+compound. There are no standalone compound jobs, entries, exits or NFT
+transfers in this study. Compare against independent live sources and real
+post-withdrawal routes before considering any policy change.
+
 <a id="implemented-outside-only-upkeep-policy2"></a>
 
 ## Historical outside-only policy2

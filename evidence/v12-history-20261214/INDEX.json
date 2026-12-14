@@ -1,0 +1,238 @@
+{
+  "baseline_revision": "cf2d16617dba4a8fd3073c0fe4a0021355849c28",
+  "date": "2026-12-14",
+  "full_period_five_sequences": [
+    {
+      "budget_wei": 100000000000000000,
+      "order": [
+        "zzz-market-01",
+        "zzz-market-02",
+        "zzz-market-03",
+        "zzz-market-04",
+        "zzz-market-05"
+      ],
+      "policies": {
+        "85/12": {
+          "median": {
+            "closing_holder_wei": 75817804589766158,
+            "execution_cost_wei": 1955996219476433,
+            "funded_reward_wei": 49504633402827124,
+            "gross_fee_wei": 55005148225363473,
+            "main_out_s": 174356
+          },
+          "replacement_counts": [
+            11,
+            9,
+            10,
+            8,
+            13
+          ],
+          "unique_leads": 4
+        },
+        "85/48": {
+          "median": {
+            "closing_holder_wei": 71185594104570516,
+            "execution_cost_wei": 1869062620401811,
+            "funded_reward_wei": 42897889446056343,
+            "gross_fee_wei": 47664321606729287,
+            "main_out_s": 418390
+          },
+          "replacement_counts": [
+            11,
+            8,
+            11,
+            9,
+            9
+          ],
+          "unique_leads": 0
+        },
+        "90/12": {
+          "median": {
+            "closing_holder_wei": 70792038073229636,
+            "execution_cost_wei": 1909535400482809,
+            "funded_reward_wei": 48329027743423284,
+            "gross_fee_wei": 53698919714914767,
+            "main_out_s": 223293
+          },
+          "replacement_counts": [
+            11,
+            8,
+            10,
+            11,
+            10
+          ],
+          "unique_leads": 1
+        }
+      },
+      "width_bps": 2500
+    },
+    {
+      "budget_wei": 1000000000000000000,
+      "order": [
+        "zzz-market-01",
+        "zzz-market-02",
+        "zzz-market-03",
+        "zzz-market-04",
+        "zzz-market-05"
+      ],
+      "policies": {
+        "85/12": {
+          "median": {
+            "closing_holder_wei": 511599544110540639,
+            "execution_cost_wei": 0,
+            "funded_reward_wei": 125046557922708629,
+            "gross_fee_wei": 138940619914120716,
+            "main_out_s": 3538873
+          },
+          "replacement_counts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unique_leads": 0
+        },
+        "85/48": {
+          "median": {
+            "closing_holder_wei": 511599544110540639,
+            "execution_cost_wei": 0,
+            "funded_reward_wei": 125046557922708629,
+            "gross_fee_wei": 138940619914120716,
+            "main_out_s": 3538873
+          },
+          "replacement_counts": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "unique_leads": 1
+        },
+        "90/12": {
+          "median": {
+            "closing_holder_wei": 511599544110540639,
+            "execution_cost_wei": 0,
+            "funded_reward_wei": 125046557922708629,
+            "gross_fee_wei": 138940619914120716,
+            "main_out_s": 3538873
+          },
+          "replacement_counts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "unique_leads": 0
+        }
+      },
+      "width_bps": 2500
+    }
+  ],
+  "inputs": {
+    "ages": "Study requires active external main book and two latest swaps at most 300s old. Secondary depth observed only on its last swap. Age is a model condition.",
+    "assumptions": "200 bps spot and 200 bps venue, 100 bps additional after fee, 300 bps maintenance, 500 bps idle, 6000 bps main, 8 quotes. Equal valuation bounds normalized to 1 ETH. No live feed, USD, gas, keeper or capability approval.",
+    "clock": "Immediate confirmation for 240s polls with deadline wakes. 600s samples with max 300s gap, 900s lead, 60-300s deterministic paired jitter. One-hour simulated refusal backoff. Hourly, replacement and terminal harvest. Compound deployed on next adjustment only.",
+    "fee_estimate": "Observed LP income by step after protocol charges. Dilute per segment and active trial leg, floor Q128 per segment. 20 raw units fund 16 individual, 2 collective, 1 compound, 1 buyback. No gap fees or trial swap fees paid to trial.",
+    "fixed_path": "After each hypothetical execution, resume the original external price and activity immediately. No modeled arbitrage fees, order rerouting or feedback on future liquidity. Ending marks are not sale proceeds.",
+    "opening": "From first full UTC day through last primary swap. Already balanced main at opening spot. Same raw deposits per arm within each trial. No entrants or withdrawals.",
+    "units": "[ETH wei, ZZZ raw 18-decimal units]. All closing marks in ETH wei at final pool spot. Execution costs at own pre-swap marks, already reflected in inventory."
+  },
+  "production_approved": false,
+  "raw_files": [
+    "HISTORY.json",
+    "COMPARISON.json"
+  ],
+  "read_only_sources": {
+    "capture_exceptions": [
+      "Initial exact log comparison stopped on zero timestamps. Normalize only the official zero time field.",
+      "A 429 interrupted capture. Throttled and reused matching verified slices. Final 134181311 to 137000000 query hit a provider timeout. Resumed in five smaller slices.",
+      "A separate hookless market had no swaps in three short exploratory samples. No claim of lifetime inactivity."
+    ],
+    "chain": 4663,
+    "manager": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+    "observer_pool": "0x6538e2c223ed70228114983afecbe5e69fe627e2fafdf367bdd6bdeff2ad391f",
+    "october_overlap": {
+      "blocks": [
+        99566672,
+        102053679
+      ],
+      "fields_compared": [
+        "transactionHash",
+        "blockHash",
+        "logIndex",
+        "topics",
+        "data"
+      ],
+      "modify_rows_from_creation": 108,
+      "original_liquidity_sha256": "cedd09956ae088b71e4d100f66429c696dcf47c90a18f438140e1bd49909616f",
+      "original_swap_sha256": "f12cab06d2964f2d8ebd99fc349f1cb63f5836a4191e3b07baaa5e649860af92",
+      "swap_rows": 406
+    },
+    "primary": "Two endpoint event field matches with Pinax times. All official log timestamps were zero. Header sample and endpoint hashes in HISTORY.json. No claim of independent infrastructure or finality.",
+    "primary_events": {
+      "initializations": 1,
+      "liquidity_changes": 124,
+      "protocol_fee_updates": 1,
+      "swaps": 9374
+    },
+    "primary_pool": "0x501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b",
+    "rpc": [
+      "https://robinhood.rpc.pinax.network",
+      "https://rpc.mainnet.chain.robinhood.com"
+    ],
+    "secondary": "Single Pinax Swap projection from another pool, same currency identity. Hooked market, explicitly unqualified. 52204 marks include warm-up. No order routing through it."
+  },
+  "schema": "v12-historical-strategy-comparison/1",
+  "scope": {
+    "caution": "Nested sizes, seeds and windows on one historical series. No additional EVM coverage or performance forecast. The synthetic earlier comparison has different initial positions and activity.",
+    "missing_reference_controls": 7,
+    "modeled_adjustments": 261,
+    "operator_next": "Keep the 85% / 12h baseline for further qualification. Verify selected external depth excluding both owned legs, actual independent prices, alternatives, gas, holder costs and settlement before considering a change.",
+    "paired_cases": 23,
+    "policies": 3
+  },
+  "scope_of_checks": [
+    "New integer quote kernel calibrated to four pinned synthetic turnover cycles, corrected seed headroom. New timing and fee boundary controls. No unchanged suites run.",
+    "Independent raw event volume, October overlap, threshold, freshness, range time, clock floors, fee books and closing amounts checked. Model-only step exposure added after market directional controls."
+  ],
+  "settings_changed": false,
+  "source_and_receipt_sha256": {
+    "evidence/v10-launch-20261212/PINNED_READS.json": "f39a28c8da9e97ab3e01b22ad868e1a0b8304af0562c049c99940c9eb168daee",
+    "evidence/v12-history-20261214/COMPARISON.json": "68205f01f9ce8a506b7121167f2115af94dcab14ba19a354e61eaed44b3db3b4",
+    "evidence/v12-history-20261214/HISTORY.json": "a910d55d195158fd41b47e2dc3761e91a188159b7ef2eb663c1411bb6e2e971a",
+    "evidence/v12-history-20261214/marks-00.json.gz": "f8c1c5095a223ba6acf5742477d1fc47875c20807985ee93e55d53194c116e09",
+    "evidence/v12-history-20261214/marks-01.json.gz": "176343c61f53a218607ff79906fcbf3861c24a42fd4f3923e9548ea2e8ab1f08",
+    "evidence/v12-history-20261214/marks-02.json.gz": "f69f042b42cc86a8ba65a4ee74a74039b94485ee410d592f0c3c4b7689357c27",
+    "evidence/v12-history-20261214/pool-00.json.gz": "8f2d8453d6b667481a1e1565176a860a0864f0f422104205041d057d366e639a",
+    "evidence/v12-history-20261214/pool-01.json.gz": "7144e34385e77c75bc4d70d1eead0a72cee9ac56f86c8ed8f0692eb6a821767e",
+    "evidence/v12-turnover-20261214/TURNOVER.json": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab",
+    "rehearsal/v12-history/archive.py": "732c04cb995cda133e5ed6e2fc283e3b08d43292d6af5d4364b37bde18c6de10",
+    "rehearsal/v12-history/capture.py": "21078ef864650af3b721dcae9f2bdf470ae93c49c7acc37b0ec1579d1c0d96c2",
+    "rehearsal/v12-history/compare.py": "1db0b56fee0993d814e6deeb157de2f7e56af620c3b25116d69c983295696809",
+    "rehearsal/v12-history/market.py": "2b5111ef4e5aec1d0bcca90a22652aa22d891bff857ee6e3283110476f48f898",
+    "rehearsal/v12-history/market_review.py": "6e9ca8a88849d238a348910575d2efea1421118408e1c65c7f9f980a56ae05f3",
+    "rehearsal/v12-history/portfolio.py": "bc9eaa8abe0e43ea9710b357bd289bbe3af3cec7f1a6e0cf8facc9c4b7d8372d",
+    "rehearsal/v12-history/portfolio_check.py": "9c24b695f60a0797e52b36f8146b5bfec10b6212cf6148cf0f4f1434a9c8184a",
+    "rehearsal/v12-history/review.py": "f24f3a25c7863ce1ee673661f244abdb759e1de13947f4a08645d72a55daad49",
+    "rehearsal/v12-history/tape.py": "f54cc31be073f244499328d24b876d85840fcafca68a9c53db2b3e2856f14b34",
+    "rehearsal/v12-history/timing.py": "f8f40f3cd28e7c4ce3ff2c99c6d9b1f74c191904c16a62b31d4fdc678e3a980e",
+    "rehearsal/v12-history/timing_check.py": "1e028c5c08e0134be7358a5a7ae842c41389f568aa006794dca4e7e66800debe",
+    "src/ZZZFeeController.sol": "a34977f2a84f082b6762a63577654251830aa7177ee0446631731079e34562a8",
+    "src/ZZZLPBalanceMath.sol": "50875a36c3f23299e66e182f5a77d77c8b33118cbdef24e969671348a48da725",
+    "src/ZZZLPBalancer.sol": "a69eec99b396eb668fdbc3f314a1a0bd99899b7579f12990c3ebc92474442212",
+    "src/ZZZMigrationBudget.sol": "0764bdd55937b132588c1d9f181b4d2156104cf68399e8a544e6ba24dde1a39d",
+    "src/ZZZPoolRegistry.sol": "ada00046465ce293619b8094a4244345998bb614b80c58fe018f1b33b254b3fa",
+    "src/ZZZPortfolioPolicy.sol": "9259699d638b34fcfdd94a2156dfe22aa3d169e2c15feeac8db68d261b76db36"
+  },
+  "verification": [
+    "python -B rehearsal/v12-history/archive.py",
+    "python -B rehearsal/v12-history/compare.py",
+    "python -B rehearsal/v12-history/review.py",
+    "python -B rehearsal/v12-history/timing_check.py -v",
+    "python -B rehearsal/v12-history/portfolio_check.py",
+    "python -B rehearsal/v12-history/market_review.py"
+  ]
+}

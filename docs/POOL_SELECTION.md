@@ -13,6 +13,13 @@ interrupts it. No token funding or LP operation follows. ActiveL0 is not what bl
 this attempt; sustainable provider access and complete LP verification still need
 qualification.
 
+**Historical execution check.** The [ETH/ZZZ replay](LP_EXECUTION_POLICY.md#historical-eth-and-zzz-replay)
+reconstructs the test pool from initialization through block 137,000,000.
+The last swap preceded the loss of active liquidity. Assess both directions
+at expected aggregate LP sizes after removing our own legs. Even earlier
+active periods left most 1 ETH adjustments without a usable quote in the
+single-venue study. No production pool or reference was selected.
+
 **Testing target clarified, 20 November 2026:** the supplied pool
 `0x501122bfd256e408a63bddad901cc19a2512d74b2006f0474a3cf480e94afe1b` remains authorized
 for isolated fork testing even when active liquidity is zero. Production-pool selection
