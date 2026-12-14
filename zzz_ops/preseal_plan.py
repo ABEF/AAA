@@ -486,8 +486,11 @@ def _seal_boundary_review(construction,assigned,*,royalty_balance_supported=Fals
 
 def prepare(raw,root=D.ROOT,build_profile=D.DEFAULT_BUILD_PROFILE,*,source_capsule=None):
     profile=D.preparation_profile(build_profile)
-    if build_profile not in (D.DEFAULT_BUILD_PROFILE,D.FIXED_ARTWORK_BUILD_PROFILE):D.fail('preseal_current_build_required')
+    if build_profile not in (D.DEFAULT_BUILD_PROFILE,*D.FIXED_BUILDS):D.fail('preseal_current_build_required')
     value=validate(copy.deepcopy(raw),profile=profile);producer=producer_sources()
+    if (build_profile==D.GUARDED_BUILD_PROFILE and value['bootstrap'] is not None and
+        value['constructor_input']['inputs']['keeper']==value['bootstrap']):
+        D.fail('preseal_bootstrap_is_keeper')
     steps=tuple(_settings(profile))
     fixed_artwork=profile==D.FIXED_ARTWORK_PROFILE
     construction=D.prepare(value['constructor_input'],root=root,build_profile=build_profile,source_capsule=source_capsule)

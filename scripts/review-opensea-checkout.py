@@ -141,14 +141,17 @@ def main(argv=None):
         plan, plan_hash = read_body(args.plan)
         manifest, proof_hash = read_body(args.manifest, drop.MAX_OUTPUT)
         check_plan(plan, manifest, public_only=args.public_only)
+        build = deployment.capsule_profile(args.source_capsule)
         rows = {}
         for phase in (('public',) if args.public_only else PHASES):
             step = phase + ' request, response and source-bound intent'
             rows[phase] = review_stage(phase, plan['stages'][phase], manifest,
                                        args.captures, args.source_capsule)
         step = 'review output'
+        if build != deployment.capsule_profile(args.source_capsule):
+            raise ValueError('Source selection changed')
         result = dict(schema=1, kind='popl_v12_unsigned_checkout_review',
-                      build=deployment.FIXED_ARTWORK_BUILD_PROFILE,
+                      build=build,
                       order_hash=deployment.FIXED_ARTWORK_ORDER_HASH,
                       plan_sha256=plan_hash, manifest_file_sha256=proof_hash,
                       manifest_review_hash=manifest['review_hash'],

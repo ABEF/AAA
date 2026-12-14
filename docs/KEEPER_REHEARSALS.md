@@ -14,11 +14,13 @@ them. For a fresh rehearsal follow [operations](OPERATIONS.md) and
 
 ## Unsigned V12 recovery rehearsal
 
-Use [the current 38-file release](../evidence/v12-continuity-20261214/INDEX.json)
+Use [the current 38-file release](../evidence/v12-keeper-faults-20261214/INDEX.json)
 and the [operator steps](OPERATOR_MANUAL.md#run-the-unsigned-v12-keeper).
 From a trusted checkout obtain the reviewed digest independently of the
 candidate being inspected. Set `inactive` to the clean release root.
-For the receipt timing change use
+For the new known-hash recovery check use
+`e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437`.
+For the previous cadence and its Ubuntu capture use
 `5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c`.
 The [13 December recovery rehearsal](../evidence/v12-keeper-20261213/INDEX.json)
 used the [earlier source](https://github.com/ABEF/AAA/tree/69634911016fe2b786276bdb35a6b30cb6dbe8c6) with digest
@@ -34,10 +36,38 @@ configuration or the host. Refuse mismatches and preserve the original.
 Keep the lab captures, backups, logs, synthetic responses and all private
 configuration outside Git.
 
+### Verify receipt recovery after an outage
+
+Run the [new offline exercise](../rehearsal/v12-keeper-faults/outages.py)
+in a clean tree with the matching 38-file digest, its test fixture and a
+private temporary directory. It uses synthetic responses and disposable
+journals. No node, real intent, signing secret or service is required.
+
+~~~sh
+python3 -I -S -B rehearsal/v12-keeper-faults/outages.py
+~~~
+
+Compare the [recorded result](../evidence/v12-keeper-faults-20261214/INDEX.json).
+The 9,120 seconds are simulated. Six provider failures retain backoff, then
+two healthy pending checks use 240 seconds each. Confirm three receipts,
+one paid revert, cold reload, a rejected conflicting block and no repeated
+charges. At the synthetic price of 30 wei per gas, the three receipts use
+28 million gas **in aggregate**. The unchanged maintenance cap applies per
+transaction with 25% padding. The synthetic daily limit is a fixture input.
+
+The Windows result does not qualify Ubuntu. For a separately authorized
+Ubuntu repeat use the [isolated loader](../rehearsal/v12-keeper-faults/isolated.py),
+the same 38 verified sources, the exercise and only
+`tests_python/test_keeper_v12_writer.py`. Use the previous transient-unit
+isolation below, no signer, no network, fresh private storage and no operating
+journal. Verify the independently reviewed transfer digest and compare the
+result, including source identity. The previous Ubuntu result covers a
+different source release. Retain both on mismatch.
+
 ### Repeat adjustments and staggered activations
 
-For the updated source, compare dry-run decisions against the
-[current capture](../evidence/v12-continuity-20261214/CAPTURE.json). Verify its source digest,
+For the previous cadence source, compare dry-run decisions against the
+[original capture](../evidence/v12-continuity-20261214/CAPTURE.json). Verify its source digest,
 fixture digest, simulated actions and zero submissions separately. Keep the
 two original recovery results below scoped to their earlier writer.
 

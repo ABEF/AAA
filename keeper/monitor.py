@@ -722,6 +722,12 @@ class Keeper:
                 remaining = (1 if settled else 60) if deadline<=now else math.ceil(deadline-now)
                 delay = min(delay,remaining)
             return max(1,delay)
+        # A healthy V12 receipt poll leaves earlier failures visible until
+        # settlement. Do not let those stale failures slow a known hash on
+        # every subsequent healthy poll. The tighter deadlines above win.
+        if (self._v12 and not self._cycle_error and not self.skipped_buckets and
+                not self.blocked_actions and (self.state.get('pending') or {}).get('hash')):
+            return interval
         # Refresh-only recovery never supersedes a known sample/jitter deadline.
         if getattr(self,'_recovery_refresh_due',False) and not self._cycle_error:
             return interval

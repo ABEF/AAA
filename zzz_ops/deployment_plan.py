@@ -39,6 +39,8 @@ FINAL_SIX_BUILD_PROFILE='activation-final-six-20261118'
 DEFAULT_BUILD_PROFILE='activation-bitmap-20261202'
 COMPACT_BUILD_PROFILE='canonical-compact-20261212'
 FIXED_ARTWORK_BUILD_PROFILE='fixed-artwork-20261212'
+GUARDED_BUILD_PROFILE='guarded-fixed-artwork-20261214'
+FIXED_BUILDS=(FIXED_ARTWORK_BUILD_PROFILE,GUARDED_BUILD_PROFILE)
 TRUSTED_BUILDS={
  LEGACY_BUILD_PROFILE:{'directory':BUILD,'files':BUILD_PINS,
   'source_inventory':'source-manifest.json','source_key':'exact_source_sha256','gates':'production-size-gates.json'},
@@ -100,6 +102,14 @@ TRUSTED_BUILDS={
           'START.json':'2907c7cf43dce953094059d9adbd320bdc747439f574642d06aa2d762795c0d0'},
  'source_inventory':'START.json','source_key':'compiler_content_sha256','gates':'normal-size-evidence.json',
  'preparation_profile':FIXED_ARTWORK_PROFILE,'source_count':101,'production_sources':62,'normal_size_gates':49}}
+# Identical wire profile, distinct executable code. Accept only the reviewed
+# uncompressed streams in a separately assembled, complete source capsule.
+TRUSTED_BUILDS[GUARDED_BUILD_PROFILE]={
+ **TRUSTED_BUILDS[FIXED_ARTWORK_BUILD_PROFILE], 'directory':'guarded-v12',
+ 'files':{'compiler-input.json':'89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141',
+          'compiler-output.json':'5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5',
+          'BUILD.json':'864efd5131b15feaf1373f8f2e3963a398f35b046e8ddb529bb5edb3bd8c2856'},
+ 'source_inventory':'BUILD.json','gates':'BUILD.json'}
 NATIVE={
  'pool_manager':'0x8366a39cc670b4001a1121b8f6a443a643e40951',
  'position_manager':'0x58daec3116aae6d93017baaea7749052e8a04fa7',
@@ -314,23 +324,40 @@ def argument_length(types,values):
             total+=32+((size+31)//32)*32
     return total
 
+def capsule_profile(root):
+    # A marker selects validation rules only. The compiler streams and every
+    # source file must independently match the selected release.
+    if root is not None and os.path.lexists(Path(root)/TRUSTED_BUILDS[GUARDED_BUILD_PROFILE]['directory']):
+        return GUARDED_BUILD_PROFILE
+    return FIXED_ARTWORK_BUILD_PROFILE
+
 class Artifacts:
     def __init__(self,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE,*,source_capsule=None):
         spec=trusted_build(build_profile)
         self.profile=build_profile;self.root=Path(root).resolve();self.directory=self.root/spec['directory'];self.file_pins={};raws={}
-        if source_capsule is not None and build_profile!=FIXED_ARTWORK_BUILD_PROFILE:
+        guarded=build_profile==GUARDED_BUILD_PROFILE
+        if guarded and source_capsule is None:fail('guarded_capsule_required')
+        if source_capsule is not None and build_profile!=capsule_profile(source_capsule):
             fail('unexpected_source_capsule')
         self.source_root=self.root if source_capsule is None else Path(source_capsule).resolve()
         if not self.source_root.is_dir():fail('source_capsule_path')
+        if guarded:
+            self.directory=self.source_root/spec['directory']
+            if not self.directory.is_dir() or self.directory.resolve()!=self.directory:fail('guarded_build_path')
         for name,pin in spec['files'].items():
             path=self.directory/name
+            if guarded and (not path.is_file() or path.resolve()!=path):fail('guarded_build_file')
             with path.open('rb') as stream:raw=stream.read(MAX_BUILD+1)
             if len(raw)>MAX_BUILD or sha(raw)!=pin:fail('accepted_build_changed')
             self.file_pins[name]=sha(raw);raws[name]=raw
         def unpack(name):
             with gzip.GzipFile(fileobj=io.BytesIO(raws[name])) as stream:raw=stream.read(MAX_BUILD+1)
             return decode(raw,MAX_BUILD)
-        self.input=unpack('compiler-input.json.gz');self.output=unpack('compiler-output.json.gz')
+        if guarded:
+            self.input=decode(raws['compiler-input.json'],MAX_BUILD)
+            self.output=decode(raws['compiler-output.json'],MAX_BUILD)
+        else:
+            self.input=unpack('compiler-input.json.gz');self.output=unpack('compiler-output.json.gz')
         manifest=decode(raws[spec['source_inventory']],MAX_BUILD);self.source_pins=manifest[spec['source_key']]
         self.source_count=spec.get('source_count',100)
         self.production_sources=spec.get('production_sources',61)
@@ -338,7 +365,7 @@ class Artifacts:
         if (len(self.input['sources'])!=self.source_count or len(self.source_pins)!=self.source_count
             or set(self.input['sources'])!=set(self.source_pins)):
             fail('source_closure')
-        if (build_profile==FIXED_ARTWORK_BUILD_PROFILE
+        if (build_profile in FIXED_BUILDS
             and sum(name.startswith('src/') for name in self.source_pins)!=self.production_sources):
             fail('production_source_closure')
         settings=self.input['settings']
@@ -349,7 +376,7 @@ class Artifacts:
         gates=json.loads(raws[spec['gates']],object_pairs_hook=_pairs,parse_constant=lambda _:fail('nonfinite_json'))['gates']
         if len(gates)!=self.normal_size_gates or not all(g['runtime_ok'] and g['creation_ok'] for g in gates):fail('normal_size_gates')
         self.check_sources()
-        if build_profile==FIXED_ARTWORK_BUILD_PROFILE:
+        if build_profile in FIXED_BUILDS:
             self.check_fixed_artwork()
     def check_fixed_artwork(self):
         source=self.input['sources'].get('src/libraries/ZZZFixedArtwork.sol',{}).get('content','')
@@ -460,6 +487,10 @@ def prepare(raw,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE,*,source_capsule=N
     profile=preparation_profile(build_profile)
     fixed_artwork=profile==FIXED_ARTWORK_PROFILE
     value=validate(raw,profile=profile);artifacts=Artifacts(root,build_profile,source_capsule=source_capsule);rows=[];ledger=bytes.fromhex(artifacts.contract('ZZZRoyaltyRewards')[1]['evm']['bytecode']['object']);parts=(ledger[:24573],ledger[24573:])
+    if build_profile==GUARDED_BUILD_PROFILE:
+        roles=value['inputs']
+        if roles['keeper'] is not None and roles['keeper'] in (roles['governance'],roles['guardian']):
+            fail('keeper_authority_collision')
     if not ledger or len(ledger)>49146:fail('royalty_code_parts')
     specs=[(role,name,'top_level',None,args,None) for role,name,args in TOP]+[(role,name,'internal_create_only',parent,args,getter) for role,name,parent,args,getter in INTERNAL]+[(f'royalty_data_part{i}','ZZZRoyaltyCodeData','inert_internal_create_only','royalty_factory',(f'd:{i}',),f'RoyaltyFactory.part{i}()') for i in range(2)]
     for role,name,mode,parent,refs,getter in specs:
@@ -485,7 +516,7 @@ def prepare(raw,root=ROOT,build_profile=DEFAULT_BUILD_PROFILE,*,source_capsule=N
     result={'schema':1,'kind':'offline_deployment_preparation','profile':profile,'build_profile':artifacts.profile,'offline_only':True,'ready_for_submission':False,'production_approved':False,
         'transaction_submitted':False,'rpc_performed':False,'simulation_performed':False,'address_predictions_performed':False,
         'status':'offline_inputs_and_top_level_payloads_complete_pending_live_verification' if top_complete and not missing else 'blocked_preview_missing_inputs',
-        'input_sha256':sha(canonical(value)),'inputs':value,'accepted_build':{'profile':artifacts.profile,'directory':str(artifacts.directory.relative_to(artifacts.root)).replace('\\','/'),'files_sha256':artifacts.file_pins,'source_count':artifacts.source_count,'production_sources':artifacts.production_sources,'normal_size_gates':artifacts.normal_size_gates,'compiler_settings':artifacts.input['settings']},
+        'input_sha256':sha(canonical(value)),'inputs':value,'accepted_build':{'profile':artifacts.profile,'directory':str(artifacts.directory.relative_to(artifacts.source_root if build_profile==GUARDED_BUILD_PROFILE else artifacts.root)).replace('\\','/'),'files_sha256':artifacts.file_pins,'source_count':artifacts.source_count,'production_sources':artifacts.production_sources,'normal_size_gates':artifacts.normal_size_gates,'compiler_settings':artifacts.input['settings']},
         'limits':LIMITS,'counts':{'top_level':25,'internal_helpers':12,'inert_data_children':2,'total_instances':39},'instances':rows,
         'top_level_constructor_payloads_complete':top_complete,'all_instance_constructor_payloads_complete':all(row['constructor_payload_complete'] for row in rows),
         'input_assignments_complete':not missing,'binding_order_defined':True,'binding_addresses_verified':False,'construction_order':construction_order(profile=profile),'missing_inputs':missing,

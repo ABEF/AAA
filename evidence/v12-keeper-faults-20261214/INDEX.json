@@ -1,0 +1,127 @@
+{
+  "details": [
+    "Fresh temporary journals only. Source-bound V12 writer, real cycle, receipt and scheduler paths. Synthetic pre-existing intents and approved fixture settings. No tests imported for execution.",
+    "Pending bytes and error counters checked through six receipt outages and two missing receipts. Final receipt header conflict rejected. Three cold recoveries recheck the checkpoint without duplicate spend.",
+    "Successful compound crosses UTC midnight. Paid rebalance revert charges gas, keeps clocks unchanged and marks a reset. Later harvest settles only at depth 12. Active reset waits 60s while pending and 1s on settlement.",
+    "Injected OSError immediately before writer call and after atomic write before acknowledgment. Unresolved hashless intent never asks RPC for a missing hash.",
+    "Cold ledger plus dry-run harvest estimation checks 25% gas padding, 24M maintenance cap and synthetic 1,440,000,000 wei daily cap. Three synthetic receipts used 8M, 8M and 12M at 30 wei per gas."
+  ],
+  "keeper_sources": {
+    "keeper/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "keeper/alerts.py": "71f775e0cbe912eb6e0c5e55bd524826113b43e4418b7436133cf42ae9b25b87",
+    "keeper/cast_process.py": "5856fec6fb15e1abb66750394c2fb7a24314686e964eca0e9363b5007aa5ba3a",
+    "keeper/compound_policy.py": "2f50eda0c433747eea616012bdb9ec3a9fc999bbab1bcec34168318dca612308",
+    "keeper/health.py": "5bfdf6efb3ea0e7941efc42dcdf515ecf6083073002d88b98e19cf93a1c9c203",
+    "keeper/monitor.py": "eaf195c27fa428aaec48e60e78e6d8cb3e282a982f2f8d52ee790bb8a321557c",
+    "keeper/operation_review.py": "66dfcbd9a8a14d28405b49288b090834649b8a3294e821b43b61da4eac74a8c3",
+    "keeper/ops.py": "a45b70c4be3003bd78c661941055aa153a37063b0b52a5265db0640244d8cd4b",
+    "keeper/principal.py": "b602340db5c7a52ad281c6b60885e2f74cc2708b731595fac5eeb9e026da6874",
+    "keeper/rebalance_confirmation.py": "20c16651c14065c5676ef308d59c3c7bdaeb9ad0ef350dfba9c55db2ea1bbad0",
+    "keeper/recovery_bundle.py": "7814a5ffc68287227d22606a9208d5c1d216e16434a0b437a11932a6dd8c7dc8",
+    "keeper/royalties.py": "02e04783068eed60db827673c9c27d3a37175edd7dccfa5ddefb8b54c055904c",
+    "keeper/scheduling.py": "84f46af7bad098e78dee87c93d918e3c9e40d4d6bfa1804e6e763cc30a877221",
+    "keeper/sidecar_recovery.py": "a81d176534dc62f0c6cce0d1f0bd6ea2b20f5c4814edf8c8836544b1d21f2cf6",
+    "keeper/v12_profile.py": "39c548dea88a66162f8c05cf26a59ba4d2dd23cf4f026b24ab74bfc9a789bb38",
+    "keeper/watchdog.py": "59b4bb7783453a8f271fd5ab265fd5d2857d55096479be34f10ffe56c8408372",
+    "scripts/keeper-alerts.py": "4f3b6b3efa9401c4039b9dcdc1fa9bf0c4136c2342f02c7286c895bc0ef027c5",
+    "scripts/keeper-recovery.py": "450b87f611b90d2cdb4139bd2bb2cc8f10696821c1ae6b72ccba7613a64ff6cf",
+    "scripts/keeper-schedule.py": "5c07ec965eba5c5a2d94895ba050f17d49b9689923cf67a05f20f2d0bf29c0b4",
+    "scripts/keeper-sidecar-recovery.py": "408858a48eb2eb464d9745e7767603c1142f03aa96ba7b280ae7081f8deeca58",
+    "zzz_ops/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/errors.py": "1dcc2855b45af8f806835f70f7f75200aa5b93ef84ddcf862e1e0f067aba5305",
+    "zzz_ops/ethereum_fees.py": "8c832b5e28beb7d7d5c8d90d6df102bb084a680cf251ded850a2f00fe0cb2ffe",
+    "zzz_ops/execution_price.py": "1d0ff892d43ec450438e7d2a1c2f783e6d9f9aec66f1fe98e3c35f5b09de47e2",
+    "zzz_ops/lp_execution.py": "90c985622387a4de8d52dd075856a4cf25e8c2e5bc62f4a3490978fc8cf746b0",
+    "zzz_ops/physical_portfolio.py": "f119b665860cb4aaa9fbebe81aa1f2564906dff8466d1febf96ea4eef46e719b",
+    "zzz_ops/position.py": "54075cb2329e6e1defb4942683378d6a3995a74a6ea5e1f239a8fcf611e30d4d",
+    "zzz_ops/price_policy.py": "2f5e41da367c04fd811ac14a09bf0662abf8fe46f7a7619a17efa58295ce2958",
+    "zzz_ops/production_v2.py": "109531b48b9c8a85166c9585351dc40b4b534ec5eea14c5b81d895c1b2209889",
+    "zzz_ops/production_v4.py": "ffa0e95b06ca1c166e7e56debcba8829764a204a3f7b7e377fa2310499073d5c",
+    "zzz_ops/protocol_policy.py": "54187394da12510a119985f1e868a35ea0fdf2d27019ee7f5ead2cb59c51f1a3",
+    "zzz_ops/range_policy.py": "4d4d8c1772b45417d98e2aa336e100f59674c7bbbe7f4a35efa8d07f87d90171",
+    "zzz_ops/rebalance_confirmation.py": "77a41f2520be5d5c6768505e7bfe75f68db79d37f611062750ecd02f58185331",
+    "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f",
+    "zzz_ops/state.py": "7d7632f6bf944dba7b2efc15e37a5b0215e135aa680bc702ee2e5b81e11a32ad",
+    "zzz_ops/tick_math.py": "5224a360f3fecbc9c1d42094863e74771cee8036a60d8b81647d9e6d45e0c70a",
+    "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b"
+  },
+  "keeper_sources_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437",
+  "limits": [
+    "Synthetic timestamps, RPC replies, legacy gas price, caps and spend results are deterministic fixtures. No measured chain fees, EVM execution, physical crash, durable disk, real provider, sustained load or production coverage.",
+    "No existing journals opened, live services used, signing, submission, deployment, sealing or release adoption. New source identity needs separate review. Do not relabel old journals or packages."
+  ],
+  "local": {
+    "command": "python -I -S -B rehearsal/v12-keeper-faults/outages.py",
+    "host": "Windows",
+    "python": "3.12.14",
+    "result": {
+      "ambiguous": "operator_recovery_required",
+      "fault_run": {
+        "confirmed_receipts": 3,
+        "failed_delays": [
+          480,
+          960,
+          1920,
+          1920,
+          1920,
+          1920
+        ],
+        "final_header_rejected": true,
+        "healthy_waits": [
+          240,
+          240
+        ],
+        "included_gas": 28000000,
+        "outage_seconds": 9120,
+        "replay_after_interrupt": [
+          "pending_before_write",
+          "settled_after_replace"
+        ],
+        "spend_wei_by_inclusion_day": {
+          "2026-12-15": 840000000
+        },
+        "unsigned_budget": [
+          {
+            "estimate": 16000000,
+            "padded": 20000000,
+            "result": "fits"
+          },
+          {
+            "estimate": 16000001,
+            "padded": 20000002,
+            "result": "cost_cap"
+          },
+          {
+            "estimate": 19200001,
+            "padded": 24000002,
+            "result": "gas_limit_cap"
+          }
+        ]
+      },
+      "keeper_digest": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+    },
+    "status": "PASS"
+  },
+  "previous_model": {
+    "expected_seconds": 240,
+    "failure_backoff_seconds": [
+      480,
+      960,
+      1920
+    ],
+    "resumed_delays_seconds": [
+      1920,
+      1920
+    ],
+    "scenario": "Three failed receipt RPC calls followed by two successful missing-receipt polls with a saved hash and no active schedule.",
+    "source_sha256": "2824d182b9715381a7952b2c5af6e4d6b5f576c26a0c4c1ec667fd28359a59e0",
+    "status": "NONPASS"
+  },
+  "related_sources": {
+    "rehearsal/v12-keeper-faults/isolated.py": "82da4231d0bd9df4d439ac012d1598aa7101ac7ec78aac18619f016112c4ff88",
+    "rehearsal/v12-keeper-faults/outages.py": "5013faba4d21a271500fd12e69dd8948bea038469201560b26229a5910b0c096",
+    "tests_python/test_keeper_v12_writer.py": "b2bc1fa7ae5a71e5c1d80ae4510c483ff485e0362380c32d35dd18fec9ed2377"
+  },
+  "scope": "V12 unsigned pending-receipt recovery and budget boundaries. Windows local synthetic fault model only."
+}

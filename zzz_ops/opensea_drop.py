@@ -176,7 +176,7 @@ def source_identity(root=ROOT, additional=(), *, source_capsule=None):
     root = Path(root).resolve()
     if source_capsule is not None:
         from zzz_ops import deployment_plan as deployment
-        artifacts = deployment.Artifacts(root, deployment.FIXED_ARTWORK_BUILD_PROFILE,
+        artifacts = deployment.Artifacts(root, deployment.capsule_profile(source_capsule),
                                          source_capsule=source_capsule)
         tooling = {name for name in SOURCE_PATHS if not name.endswith('.sol')}
         if not names <= set(artifacts.source_pins) | tooling:

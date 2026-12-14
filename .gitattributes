@@ -633,3 +633,12 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /rehearsal/v12-continuity/** text eol=lf
 /evidence/v12-continuity-20261214/** text eol=lf
 /evidence/v12-market-move-20261214/** text eol=lf
+/evidence/v12-guard-static-20261214/detectors.json.gz -text -diff
+/evidence/v12-aging-20261214/** text eol=lf
+/rehearsal/v12-aging/** text eol=lf
+/evidence/v12-keeper-faults-20261214/** text eol=lf
+/rehearsal/v12-keeper-faults/** text eol=lf
+/zzz_ops/guarded_v12.py text eol=lf
+/scripts/check-guarded-v12-consumers.py text eol=lf
+/scripts/check-local-deployment-evidence.py text eol=lf
+/zzz_ops/deployment_sequence.py text eol=lf

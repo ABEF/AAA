@@ -57,7 +57,7 @@ def validate(plan, manifest, capsule, *, with_policy=False):
     schema = template(with_policy=with_policy)
     drop._keys(plan, schema)
     require(capsule is not None and type(plan['schema']) is int and plan['schema'] == schema['schema']
-            and plan['build'] == D.FIXED_ARTWORK_BUILD_PROFILE and type(plan['chain_id']) is int
+            and plan['build'] == D.capsule_profile(capsule) and type(plan['chain_id']) is int
             and plan['chain_id'] == 4663, 'profile')
     drop._keys(plan['observed_block'], ('number', 'hash', 'timestamp'))
     chain._hash(plan['genesis_hash'])
@@ -327,7 +327,15 @@ def graph_inputs(plan, manifest, capsule):
             (not int(req['fee_bps']) or req['fee_recipient'] not in a.values()), 'payment collision')
     # The inert CREATE children are exact payload bytes. Derive their runtime
     # commitments locally instead of accepting an old factory with the same ABI.
-    build = D.Artifacts(build_profile=D.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=capsule)
+    build = D.Artifacts(build_profile=base['build'], source_capsule=capsule)
+    if build.profile == D.GUARDED_BUILD_PROFILE:
+        from zzz_ops.guarded_v12 import project
+        from zzz_ops.preseal_plan import NATIVE_DEPENDENCIES
+        for role, (target, pin) in NATIVE_DEPENDENCIES.items():
+            require(a[role] == target and chain._hash(records[role]['runtime_keccak256']) == pin,
+                    role+' guarded dependency')
+        for role, expected in project(build, a).items():
+            require(chain._hash(records[role]['runtime_keccak256']) == expected, role+' guarded runtime')
     code = bytes.fromhex(build.contract('ZZZRoyaltyRewards')[1]['evm']['bytecode']['object'])
     require(0 < len(code) <= 49146, 'royalty payload size')
     for role, chunk in zip(PARTS, (code[:24573], code[24573:]), strict=True):
@@ -435,6 +443,7 @@ def observe_bindings(plan, manifest, capsule, rpc):
     require(len(calls)+len(addresses)+8 <= 256, 'graph budget')
     reader = anchored_read(base, manifest, rpc, records, addresses, calls)
     return dict(schema=3, scope='unsealed_v12_binding_graph_only', build=base['build'],
+                guarded_runtime_projection_verified=base['build'] == D.GUARDED_BUILD_PROFILE,
                 anchor=reader.start, final_head=reader.head, runtime_count=len(addresses), getter_count=len(calls),
                 plan_sha256=D.sha(drop.canonical(plan)), policy_plan_sha256=D.sha(drop.canonical(base)),
                 manifest_review_hash=manifest['review_hash'], expectation_sha256=D.sha(drop.canonical(calls)),
@@ -478,7 +487,7 @@ def history_filters(graph, manifest, capsule):
     """Derive the witness selection offline. The observer never accepts supplied filters."""
     from zzz_ops import v12_preseal, v12_authority
     a, _, _ = graph_inputs(graph, manifest, capsule)
-    build = D.Artifacts(build_profile=D.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=capsule)
+    build = D.Artifacts(build_profile=graph['policy_plan']['build'], source_capsule=capsule)
     return dict(scope='filter_templates_only', bindings_plan_sha256=D.sha(drop.canonical(graph)),
                 anchor=graph['policy_plan']['observed_block'], page_blocks=v12_authority.PAGE_BLOCKS,
                 authority_history=[dict(address=a['access'])],
@@ -506,9 +515,10 @@ def observe_preseal(plan, manifest, capsule, rpc):
     for calls in (sale, links):
         current = anchored_read(base, manifest, rpc, records, addresses, calls)
         readers.append(current)
-    build = D.Artifacts(build_profile=D.FIXED_ARTWORK_BUILD_PROFILE, source_capsule=capsule)
+    build = D.Artifacts(build_profile=base['build'], source_capsule=capsule)
     history = v12_preseal.observe(plan, manifest, rpc, build, INSTANCES, addresses, readers)
     return dict(schema=4, scope='unsealed_v12_original_closed_graph_and_permission_history',
+                guarded_runtime_projection_verified=base['build'] == D.GUARDED_BUILD_PROFILE,
                 build=base['build'], anchor=readers[0].start, **history,
                 manifest_review_hash=manifest['review_hash'], plan_sha256=D.sha(drop.canonical(plan)),
                 bindings_plan_sha256=D.sha(drop.canonical(graph)), policy_plan_sha256=D.sha(drop.canonical(base)),
@@ -528,6 +538,7 @@ def observe(plan, manifest, capsule, rpc, *, with_policy=False):
     calls = expected(plan, manifest, addresses)
     reader = anchored_read(plan, manifest, rpc, plan['contracts'], addresses, calls)
     result = dict(schema=plan['schema'], scope='unsealed_v12_configured_sale_only', build=plan['build'],
+                guarded_runtime_projection_verified=False,
                 anchor=reader.start, final_head=reader.head, runtime_count=len(addresses), getter_count=len(calls),
                 plan_sha256=D.sha(drop.canonical(plan)), manifest_review_hash=manifest['review_hash'],
                 expectation_sha256=D.sha(drop.canonical(calls)), mint_end_set=bool(plan['mint_end_revision']),

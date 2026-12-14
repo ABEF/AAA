@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT)not in sys.path:sys.path.insert(0,str(ROOT))
 from zzz_ops.abi import keccak256
 from zzz_ops.deployment_plan import (TOP,INTERNAL,MODULES,TYPES,BUILD,BUILD_PINS,ZERO,LEGACY_BUILD_PROFILE,
- COMPACT_BUILD_PROFILE,FIXED_ARTWORK_BUILD_PROFILE,FIXED_ARTWORK_ORDER_HASH,
+ COMPACT_BUILD_PROFILE,FIXED_ARTWORK_BUILD_PROFILE,GUARDED_BUILD_PROFILE,FIXED_ARTWORK_ORDER_HASH,
  FIXED_ARTWORK_CANONICAL_SCHEMA,preparation_profile,trusted_build,validate)
 LIMIT=128*1024*1024
 LEGACY_RUNNER='ba804ab363243762e48b478a698df538b23185d4b73351ffcb9270a0928b3eb2'
@@ -231,6 +231,7 @@ def reconcile(evidence,build=None):
     require(all(x['expected_pid']==process['pid']and x['observed_listener_pids']==[process['pid']]and x['port']==process['port']for x in owners),'Socket ownership proof differs')
     require(obj('SOURCE_UNCHANGED.json')==stage['tool_sources_sha256'],'Source changed during transactions')
     profile=stage.get('accepted_build_profile',LEGACY_BUILD_PROFILE)
+    require(profile!=GUARDED_BUILD_PROFILE,'Guarded release requires separate deployment evidence')
     fixed=profile==FIXED_ARTWORK_BUILD_PROFILE
     if fixed:
         require(not legacy and process['public_rpc'] is False and cleanup['existing_nodes_contacted'] is False

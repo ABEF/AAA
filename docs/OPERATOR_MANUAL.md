@@ -7,7 +7,9 @@ authorizes a live action.
 
 **Selected fresh release: fixed-artwork V12.** Use the [mint3 procedure](#fixed-artwork-at-mint)
 and [V12 function changes](../profiles/fixed-artwork/FUNCTIONS.md) with the
-assembled `fixed-artwork-20261212` sources. The older mint2/V10 and V11
+matching sources. The [guarded V12 review](#match-guarded-v12-consumers)
+has its own build and runtime pins. Use `fixed-artwork-20261212` only for
+the original fixed-artwork baseline. The older mint2/V10 and V11
 examples, VRF calls, proof records and generated ABI tables remain tied to
 their own builds. No V12 request, callback, reveal or randomness setup exists.
 
@@ -427,6 +429,44 @@ transactions before any restart and never transfer a journal to a replacement
 key. The extra in-range compounding wait remains a software policy. No ordinary
 keeper action may invoke a governance emergency bypass.
 
+### Match guarded V12 consumers
+
+**Who and when.** The operator or an independent reviewer can check offline
+before considering the guarded LP fix. Use [the guarded planner](DEPLOYMENT_PREPARATION.md#prepare-the-guarded-v12-candidate)
+to create a fresh capsule. Keep the existing contracts, journals and services
+unchanged. This check needs no wallet, network connection or gas.
+
+| Private input | What to provide |
+| --- | --- |
+| `--source-capsule` | Fresh guarded directory, including `guarded-v12` and 101 sources. |
+| `--bindings` | [Schema 3](#check-v12-contract-links) JSON. Set `policy_plan.build` to `guarded-fixed-artwork-20261214` explicitly. For schema 4 set the same value inside `bindings_plan.policy_plan`. The template starts on the frozen baseline. |
+| `--manifest` | Fresh source-bound SeaDrop manifest for this capsule, NFT and sale. Use the reviewed Merkle stages and amounts in wei. Do not copy previous hashes. |
+| `--backend` | Original-chain V12 projection draft, accounting 7, mint 3, royalty reporting schema 5, all 26 contract pins, ETH and fixed ZZZ descriptors. Omit history, predecessor, earnings and runtime catalogue attachments for this check only. |
+| `--keeper` | [Unsigned V12 draft](#run-the-unsigned-v12-keeper). Use the enrolled sender, 22 required roles, idle budget and explicit integer confirmation depth. Never supply a key or signer configuration. |
+
+For each JSON input supply its path followed by its independently reviewed
+SHA-256 of the entire file, 64 lowercase hex characters without `0x`. This is
+different from each contract's runtime Keccak hash. Use private files and keep
+their contents out of logs. Each consumer's confirmation count must meet the
+reviewed minimum. Reject a deployment block after the review block or a
+different hash at the same height. Verify earlier anchors separately.
+
+~~~sh
+python3 -I -B scripts/check-guarded-v12-consumers.py --source-capsule "$capsule" \
+  --bindings "$graph" "$graph_sha" --manifest "$manifest" "$manifest_sha" \
+  --backend "$api" "$api_sha" --keeper "$keeper" "$keeper_sha"
+~~~
+
+Verify 39 projected contracts, 1,166 immutable substitutions, both royalty
+code carriers, the external pins, the reviewed service identities and keeper
+digest. On any difference stop and reconcile against independent build and
+constructor evidence. Never take new trusted hashes from an unexpected RPC
+reply. A valid JSON result checks offline consistency only. Authority history,
+deployed identities, operating policy, provider capacity and the complete
+source-bound history checkpoint remain separate. Use the [pre-seal checks](#verify-v12-pre-seal-permissions)
+before any release decision. A new capsule never authorizes switching an
+existing writer or changing an old journal.
+
 ### Check V12 contract links
 
 Before TEAM, first complete [the schema 2 checks](#extend-the-sale-check-to-policy2-and-lp-bindings).
@@ -454,9 +494,11 @@ A match cannot authorize sealing. Complete the [history review](#verify-v12-pre-
 
 Use this **unsigned** procedure for the original unsealed V12 collection.
 Anyone with approved read access can run it. No operator key, gas or service
-restart is needed. It checks the pinned fixed-artwork build. The separate
-[fee correction](ECONOMICS.md#fees-during-an-lp-increase) has different build
-identities. Keep deployment and sealing blocked pending its review.
+restart is needed. For the [fee correction](ECONOMICS.md#fees-during-an-lp-increase)
+use the [guarded build and matching inputs](#match-guarded-v12-consumers).
+Require `guarded_runtime_projection_verified=true` on successful guarded schema
+3 and 4 readbacks. Schema 1 and 2 cannot establish that match. Keep deployment
+and sealing blocked pending independent acceptance.
 
 1. Prepare the [schema 3 input](#check-v12-contract-links) and reviewed
    manifest. Use actual independently verified runtime pins, including the
@@ -578,6 +620,22 @@ fresh synthetic population. Neither authorizes a transaction.
    discrepancy and follow [rejected increase recovery](#handle-a-rejected-lp-increase).
    No keeper restart or policy change is required for this offline check.
 
+#### Verify aged books after a currency fault
+
+At the same confirmed block check both physical positions by ID and range.
+Reconcile ETH and ZZZ separately. Include principal, idle, each fee reserve,
+compound, buyback, remainder and prior payouts. For a transfer, read the
+current owner again before planning the claim. Check a failed mixed claim
+left every book unchanged before preparing a healthy subset.
+
+When a royalty token becomes readable, reconcile earlier receipts against the
+previous cohort before enrolling deferred NFTs. Compare new receipts with
+the expanded cohort. In the [730-day fixture](../evidence/v12-aging-20261214/INDEX.json),
+NFT 1,000 received zero earlier units and two later units in that currency.
+Those counts depend on the fixture. Stop on any missing backing, duplicate
+payout or unexpected eligibility. Preserve the affected block and checkpoint.
+Never split funds manually or grant historical units to a late activation.
+
 #### Check the populated graph and respond to refusals
 
 The [39-instance rehearsal](ROBINHOOD_GAS.md#populated-guarded-v12-graph)
@@ -686,9 +744,11 @@ It writes a private journal and heartbeat. It refuses live mode and signer
 configuration. Keep the desktop monitor paused and existing services stopped
 or running exactly as found. Never point this candidate at their files.
 
-For the [updated timing release](../evidence/v12-continuity-20261214/INDEX.json) use the
-38-file digest `5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c`.
-The 13 December journal and recovery proof belong to the previous source.
+For a new [outage rehearsal](../evidence/v12-keeper-faults-20261214/INDEX.json)
+use the 38-file digest `e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437`.
+Keep the [previous timing evidence](../evidence/v12-continuity-20261214/INDEX.json)
+under `5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c`.
+The 13 December journal and recovery proof belong to an earlier source.
 Leave them intact. Never change identity fields to pass restore. Recover
 outstanding work with its original writer before reviewing a separate cutover.
 
@@ -696,7 +756,19 @@ With a saved transaction hash and an active observation or reset, this
 version checks the receipt again within 60 seconds of sleep under healthy
 conditions. After recording a receipt, it can wake in one second to recheck
 a due observation. It never resends. A missing hash still needs discovery.
-RPC failures retain backoff. Sleep limits exclude RPC work and block inclusion.
+RPC failures retain backoff. After a successful check of a known transaction
+that still lacks confirmation, ordinary polling returns to the configured interval
+(240 seconds in the rehearsal). The faster active-window checks still take
+priority. Retain the failure counter until settlement. Sleep limits exclude
+RPC work and block inclusion.
+
+If the worker stops during a journal write, fence it before inspecting the
+saved file. Check the original source identity, sender, nonce, hash, inclusion
+block, canonical receipt and spend on the inclusion day. A paid revert still
+uses gas and earns no maintenance credit. A conflicting final header, missing
+hash or uncertain ledger requires reconciliation before any new work. Never
+resubmit on timeout or clear pending state to restore service.
+See [outage and spending checks](KEEPER_REHEARSALS.md#verify-receipt-recovery-after-an-outage).
 Alert on a missed sample or repeated resets and record receipt delays, RPC
 latency, lost observation windows and paid reset costs separately. After a
 gap above 300 seconds, start fresh evidence. Never backdate a sample.
@@ -5570,7 +5642,8 @@ faults even when the separate healthy-currency balance view still works.
 
 ### Fixed artwork at mint
 
-For the fresh release use `fixed-artwork-20261212`, with mint artwork
+For the original baseline use `fixed-artwork-20261212`. For the guarded LP
+review use [the separate build](#match-guarded-v12-consumers). Both use mint artwork
 profile 3, ProtocolPolicy 2 and the fixed-artwork canonical schema. Assemble
 the exact source into a new directory. Prior mint2 builds still use their
 original policy and procedures below. [Fresh build procedure](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
@@ -5757,7 +5830,7 @@ integers for the numeric fields here and actual Booleans for both pause flags.
 
 | Template fields | What to supply and verify |
 | --- | --- |
-| `schema`, `build`, `chain_id`, `genesis_hash` | `1`, `fixed-artwork-20261212`, `4663` and the independently verified genesis hash. Hashes use `0x` and 64 hex digits. |
+| `schema`, `build`, `chain_id`, `genesis_hash` | `1`, the matching `fixed-artwork-20261212` or `guarded-fixed-artwork-20261214`, `4663` and the independently verified genesis hash. Hashes use `0x` and 64 hex digits. |
 | `observed_block`, `minimum_confirmations` | Confirmed canonical header with positive uint64 `number`, `timestamp` in Unix seconds and exact `hash`. Use the reviewed depth from 1 to 1,024. Anchor and both observed heads must precede `teamStart`. |
 | `bootstrap`, `governance` | Access bootstrap and governance addresses. Require `pendingGovernance()` zero and active bootstrap configuration rights. |
 | `mint_paused`, `protocol_paused` | Independently intended `NFT.mintPaused()` and `Access.paused()`. A snapshot match does not require either flag to be true. Verify intended closure separately. |

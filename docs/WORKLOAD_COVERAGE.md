@@ -56,6 +56,15 @@ per view check allocation arithmetic. Only ten claimable calls per view were
 sampled. Retain the release gates for actual wallets, aged state, other
 market and fault combinations, selected dependencies and full fees.
 
+The [aging extension](../evidence/v12-aging-20261214/INDEX.json) samples
+five fee cycles over 730 synthetic days with the two physical positions
+retained. It compares all 1,000 balances for one recovered currency and
+reconciles 2,000 LP components in aggregate. It does not rederive every LP
+phase, replay every intervening block or qualify provider throughput.
+The [new pending-receipt model](../evidence/v12-keeper-faults-20261214/INDEX.json)
+uses simulated time and three charged receipts. A separate Ubuntu replay
+and sustained real inclusion measurements remain open.
+
 The V12 baseline covers 62 project sources, 49 concrete objects and 40 callable
 contracts with 948 functions, 40 constructors and 13 receive hooks. It records
 1,047 implemented Solidity definitions, 29 modifiers and 214 Python files

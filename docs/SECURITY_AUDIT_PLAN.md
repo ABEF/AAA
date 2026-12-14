@@ -6,6 +6,14 @@ retains its source/ABI/storage/static findings; the [26 November keeper audit](h
 adds separately scoped source and operating evidence. None is independent production approval.
 
 
+For the [guarded build](DEPLOYMENT_PREPARATION.md#prepare-the-guarded-v12-candidate)
+review the [598 detector records](../evidence/v12-guard-static-20261214/INDEX.json)
+with their original scope. Reassess the 202 internal risk dispositions and
+the dependency and transitive paths outside direct matches. Verify the exact
+optimizer and compiler advisories, asset liveness, externally controlled
+callbacks, actual deployment immutables, authority history and runtime limits.
+The monitor's unsigned outage rehearsal cannot establish live signer safety.
+
 Use the [V12 audit prompt](WHOLE_PROJECT_AUDIT_PROMPT.md) for the selected
 [fixed-artwork candidate](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
 with accounting7, custody5, portfolio2, mint3, ProtocolPolicy2 and canonical V12.

@@ -19,6 +19,9 @@ Public sale review alone cannot qualify the two presales.
 
 For V12 use the [complete call sheet](docs/V12_CALLS.md), [operator procedures](docs/OPERATOR_MANUAL.md#choose-the-v12-operation)
 and [current qualification results](TODO.md#evidence-by-release).
+The [guarded V12 review](docs/OPERATOR_MANUAL.md#match-guarded-v12-consumers)
+checks the LP accounting fix against 39 expected runtimes and both service
+configurations offline. It has separate build and keeper identities.
 The [V12 keeper](docs/OPERATOR_MANUAL.md#run-the-unsigned-v12-keeper) can
 simulate maintenance and recover a pending journal in isolation. It cannot sign
 or send transactions. Management records and diagnostics remain unsigned.

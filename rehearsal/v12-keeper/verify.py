@@ -13,6 +13,7 @@ import stat
 
 EVIDENCE = Path(__file__).resolve().parents[2] / "evidence"
 RELEASES = {
+    "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437": "v12-keeper-faults-20261214",
     "268eb761bc9e924a57fe1250b9709118b32aa4d84db3cccf07ef40e816f155f7": "v12-keeper-20261213",
     "5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c": "v12-continuity-20261214",
 }

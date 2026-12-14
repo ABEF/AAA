@@ -210,6 +210,14 @@ neither website routes nor responses. [Setup and recovery](OPERATOR_MANUAL.md#qu
 
 ### V12 deployment identity
 
+Both V12 builds use the same schema. The gross-debt correction changes
+`liquidity` and `lp_position_executor` together. Before attaching databases,
+check the [guarded projection and unsigned keeper](OPERATOR_MANUAL.md#match-guarded-v12-consumers)
+against the same graph, ZZZ address, decimals and runtime. Keep the financial
+reader's sealed-state checks and live code verification. Never substitute
+this offline result for a new history checkpoint, approved runtime catalogue
+or provider trial.
+
 Use all 26 distinct reviewed roles including `seadrop` and `seadrop_mint`.
 The API verifies helper1, LP routing3, the Policy2 controller,
 `MINT_ARTWORK_PROFILE() == 3` and the following two separate identities.

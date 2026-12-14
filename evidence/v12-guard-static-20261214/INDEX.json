@@ -1,0 +1,153 @@
+{
+  "absent_from_bitmap": 54,
+  "advisories": {
+    "SOL-2025-1": "No array copy or clearing added by the gross-debt change. Retain the storage slot wrap assumption and final compiler review.",
+    "SOL-2026-10 / SOL-2026-7": "Published Yul optimizer condition absent. The new entry since the bitmap screen is SOL-2026-10.",
+    "SOL-2026-4 / SOL-2026-2": "No direct resolved source call cycles. Modifiers, indirect calls, generated helpers and optimizer spills are not proved by this.",
+    "SOL-2026-6": "No named custom-error arguments found in require calls in function definitions.",
+    "SOL-2026-8 viaIR": "No recursive struct references detected in the source AST.",
+    "SOL-2026-9 / SOL-2026-5 / SOL-2026-8 legacy": "Legacy codegen condition absent with viaIR.",
+    "scope": "0.8.26. Ten variant entries observed via official moving text. No raw registry digest or immutable snapshot.",
+    "sources": [
+      "https://raw.githubusercontent.com/ethereum/solidity/develop/docs/bugs_by_version.json",
+      "https://raw.githubusercontent.com/ethereum/solidity/develop/docs/bugs.json"
+    ]
+  },
+  "analyzer": {
+    "analyzer": "Slither 0.11.6 / crytic-compile 0.4.2",
+    "arguments": [
+      "-m",
+      "slither",
+      ".",
+      "--foundry-ignore-compile",
+      "--foundry-out-directory",
+      "out",
+      "--foundry-build-info-directory",
+      "build-info",
+      "--config-file",
+      "slither.config.json",
+      "--json",
+      "slither.json",
+      "--json-types",
+      "detectors,compilations",
+      "--disable-color"
+    ],
+    "controls": {
+      "foundry.toml": "1e1c1372260eff6f48d73f914c755a2ecb3feea6e7167769d25d407b43e01f72",
+      "package-lock.json": "4f88f4ce04a06f93158e3def09b94414f2093745964e1996f207b180e8cc7a11",
+      "requirements-slither.lock": "97261a0c3c85406691e72930848dd3ae8fd4fd8ab97b2f1761a4634b5f23f749",
+      "scripts/check-slither-review.py": "e6f2ffc19feedf3d8251cb05803426d404b6360a84602865a74603950adb5cd7",
+      "slither.config.json": "60d1763e090e182dca4a996b92770b9f9ff40ce0dfa8873fdb93fdf626eaee0f"
+    },
+    "detectors": 598,
+    "elapsed_seconds": 31.454,
+    "exit_code": 4294967295,
+    "impact": {
+      "High": 79,
+      "Informational": 154,
+      "Low": 233,
+      "Medium": 118,
+      "Optimization": 14
+    },
+    "independent_audit": false,
+    "input_sha256": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+    "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "production_approved": false,
+    "release_sha256": "94dd2831734962bd0fd65fe3ffff195d1d6456fceaff0e272470936fd57f624e",
+    "report_sha256": "06513a54d726f5e14e88ecd40f461e3db37967de273a9dcf3343064d4045e076",
+    "source_count": 101,
+    "success": true,
+    "tools": {
+      "forge.exe": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+      "foundry.py": "931faae3a50bf522cfab8c2ac0b636d7d79d62997101ef5f27253ea52c4e03c3",
+      "python.exe": "82264b3fe4248d1ff3564a0296cbb4a266ef968799bd85902ab5eaaf3e17eb62",
+      "solc.exe": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+    }
+  },
+  "baseline": "evidence/bitmap-static-20261203/static-review.json",
+  "baseline_sha256": "2df3907c973c554e049e439802eff9f3f483694d3a5b653fa5eecc285a889580",
+  "changed_against_bitmap": [
+    "src/ZZZAccessController.sol",
+    "src/ZZZCanonicalHandoff.sol",
+    "src/ZZZLPPositionExecutor.sol",
+    "src/ZZZNFT.sol",
+    "src/ZZZNFTCanonical.sol",
+    "src/ZZZProtocolPolicy.sol",
+    "src/ZZZVaultCanonical.sol",
+    "src/interfaces/IZZZ.sol",
+    "src/interfaces/IZZZNFTCanonical.sol",
+    "src/interfaces/IZZZProtocolPolicy.sol",
+    "src/libraries/ZZZFixedArtwork.sol"
+  ],
+  "compiler_screen": {
+    "direct_call_cycle_ids": [],
+    "function_definitions": 1841,
+    "named_require_errors": [],
+    "recursive_struct_ids": [],
+    "require_sites": 4,
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "details": {
+          "yul": false
+        },
+        "enabled": true,
+        "runs": 1
+      },
+      "viaIR": true
+    },
+    "structs": 72,
+    "units": 101
+  },
+  "controls_rejected": [
+    "missing detector",
+    "duplicate detector",
+    "changed impact",
+    "changed executor digest"
+  ],
+  "date": "2026-12-14",
+  "dependency_findings_excluded": true,
+  "detector_classes": 102,
+  "direct_contexts": 181,
+  "dispositions": {
+    "accepted_risk": 202,
+    "false_positive": 188,
+    "informational": 208
+  },
+  "exact_reuse": 417,
+  "independent_audit": false,
+  "limits": [
+    "Analyzer exit is findings-present. Review coverage does not prove security or authorize release.",
+    "Internal grouped dispositions. Exact reuse binds normalized detector content and its directly referenced files only. Transitive or runtime dependencies can still change.",
+    "Accepted risks include unavailable dependencies, balance-delta refusals, authority and protocol trust, complex callbacks and maximum workload gas. No public or live integration exercised.",
+    "No new compilation or test suites. The offline checker reconstructs matcher coverage, not raw AST generation or the advisory web lookup.",
+    "Tool version and selected file pins do not attest the complete host, installed environment or all compiler behavior."
+  ],
+  "manager_executor": {
+    "High": 15,
+    "Informational": 13,
+    "Low": 10,
+    "Medium": 17
+  },
+  "parsed_contracts": 235,
+  "private_hashes": {
+    "build_info": "930c9cbe92a9fd9742120cea8ee6900dd5c63ec04a8a47abe2431807b59957c2",
+    "capture": "a07aa22ba568360ab790feda3ef96626476546ed5235e6e3a4b4c6d74297dc67",
+    "full_report": "06513a54d726f5e14e88ecd40f461e3db37967de273a9dcf3343064d4045e076",
+    "log": "802f513f80e2f486aac50beaf636f8061cabbea8fbe5e7bb3f73929c5b82498e"
+  },
+  "production_approved": false,
+  "profile": "guarded-fixed-artwork-review-20261213",
+  "projection_sha256": "5901dce7141fceab13700b2a1e6326f4a341ea0dc2e8ce883eabd3bf56cce316",
+  "read_full_review": "Add --export <fresh-private-file> to --check to materialize the complete matcher review with prior context.",
+  "regenerate": "Run scan.py with --build <guarded-stream-dir> --tools <pinned-tools-root> --output <fresh-private-dir>. Compare with review.py --compare <fresh-private-dir>. Never replace original evidence.",
+  "release_sha256": "94dd2831734962bd0fd65fe3ffff195d1d6456fceaff0e272470936fd57f624e",
+  "replay": "python -I -B rehearsal/v12-guard-static/review.py --check",
+  "scan_sources_sha256_lf": {
+    "review.py": "1b47ab189cc09d8d889bed501996f1187f19b8f571f30dec85379170172bd8b5",
+    "scan.py": "01dc1a016321a3208f04878bd031209b38ed1ece08c82f7033e38b2d95d5150d"
+  },
+  "source_bound_review_sha256": "b9fef293a227d62c96c6002c098acf533570c3818f7421a3a44f7f0b3fc75049",
+  "strict_matcher_coverage": true,
+  "total": 598
+}

@@ -125,6 +125,8 @@ def prepare(raw, deployer, starting_nonce, root=D.ROOT, build_profile=D.DEFAULT_
     profile=D.preparation_profile(build_profile)
     sequence=derive(deployer,starting_nonce,profile=profile);producer=producer_sources()
     value=D.validate(copy.deepcopy(raw),profile=profile);original=copy.deepcopy(value)
+    if build_profile==D.GUARDED_BUILD_PROFILE and value['inputs']['keeper']==sequence['deployer']:
+        D.fail('deployer_is_keeper')
     if profile==D.FIXED_ARTWORK_PROFILE and value['inputs']['sequencer']==sequence['deployer']:
         D.fail('deployer_is_sequencer')
     for role,predicted in sequence['predicted_addresses'].items():

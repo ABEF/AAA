@@ -30,9 +30,11 @@ are refused; the planner does not install packages or fetch replacement evidence
 
 ### Fixed artwork release candidate
 
-The selected fresh source family is **`fixed-artwork-20261212`** with
+The frozen source baseline is **`fixed-artwork-20261212`** with
 `schema17/mint3/V12/execution1/LP3`. It applies a reviewed source overlay
 to the pinned V10 base. V12 identifies the fixed-artwork canonical records.
+Use [the guarded procedure](#prepare-the-guarded-v12-candidate) for the LP
+correction. The commands below reproduce the earlier baseline.
 Use the explicit build and capsule flags throughout. Omitting them selects
 the mint2 default. Assemble the capsule into a new directory. The middle
 command is optional for independent build reproduction only.
@@ -58,9 +60,10 @@ See the [operator checks](OPERATOR_MANUAL.md#fixed-artwork-at-mint) and
 
 Use `guarded-fixed-artwork-review-20261213` for the
 [separate gross-debt guard](ECONOMICS.md#fees-during-an-lp-increase).
-This is a **review-only identity**. The production planner still accepts its
-original sources. Do not copy the guard into an old capsule or transfer the
-frozen deployment, history or static-analysis approval to the new code.
+This is the original **reproduction identity**. For new unsigned plans use
+[guarded-fixed-artwork-20261214](#prepare-the-guarded-v12-candidate) with
+a separate source directory. Retain the frozen V12 inputs and results for
+comparison. Never reuse their runtime pins, approvals or history.
 
 The [reproduction](../evidence/v12-guard-release-20261213/INDEX.json)
 starts from pinned Git blobs, installed dependency bytes and the fixed-artwork
@@ -114,6 +117,54 @@ control or fees. On drift stop, keep the original files and start a fresh review
 with independently reconciled inputs. No service restart is required. Keep
 the [actual pre-seal checks](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions),
 independent code review and separate release approval mandatory.
+
+### Prepare the guarded V12 candidate
+
+Use this for the new **offline** review. The family remains mint3, Policy2,
+canonical V12. Both the Liquidity Manager and the LP Position Executor change
+even though the constructor types and public methods stay the same. The
+reviewed input and output streams, source inventory and 49 size records have
+separate exact hashes. Start from the verified `input.json.gz` and
+`output.json.gz` produced by the [guard reproduction](#review-the-guarded-v12-build-offline).
+Choose an unused directory for `$capsule`. No compilation or node is needed
+when the reviewed streams are available.
+
+~~~powershell
+$build = "guarded-fixed-artwork-20261214"
+python -I -B rehearsal/v12-guard-release/capsule.py --build $newBuild --output $capsule
+if ($LASTEXITCODE -ne 0) { throw "Stop on capsule mismatch" }
+python -I -B scripts/prepare-deployment.py --build-profile $build --source-capsule $capsule --input $constructors --output $newPlan
+if ($LASTEXITCODE -ne 0) { throw "Stop on constructor refusal" }
+python -I -B scripts/prepare-deployment-sequence.py --build-profile $build --source-capsule $capsule --input $constructors --deployer $sender --starting-nonce $nonce --output $newOrder
+if ($LASTEXITCODE -ne 0) { throw "Stop on sequence refusal" }
+python -I -B scripts/prepare-preseal.py --build-profile $build --source-capsule $capsule --input $setup --output $newSetup
+if ($LASTEXITCODE -ne 0) { throw "Stop on setup refusal" }
+~~~
+
+Use the fixed-artwork constructor and pre-seal [input formats](#inputs-and-outputs).
+`$sender` is the proposed public CREATE sender and `$nonce` its independently
+reviewed decimal starting nonce. Each output must be new. Keep unknown fields
+null. A command can successfully write a **blocked preview**. Inspect missing
+fields and compare 25 proposed creations, 19 bindings and all 39 instances.
+The keeper must differ from the sender, guardian and governance. Resolve
+Activation Entry's assets from `Registry.activationAssets()` and Claim Router's
+ledger from `NFT.royaltyRewards()` only against independently verified parent
+records. The constructor planner deliberately keeps those getters unresolved.
+
+Generate fresh SeaDrop source pins and a new reviewed manifest using the same
+capsule. Follow [the operator cross-check](OPERATOR_MANUAL.md#match-guarded-v12-consumers).
+Keep the previous local deployment runner and its evidence checker on their own
+profiles. Neither qualifies this candidate. This procedure grants no authority
+to create contracts, configure them, seal, switch services or open the sale.
+
+[Offline evidence](../evidence/v12-guard-admission-20261214/INDEX.json)
+records source and fixture hashes, including two distinct scenarios for
+constructor inputs and populated runtime comparisons. Inspect the
+[internal static review](../evidence/v12-guard-static-20261214/INDEX.json)
+with `python -I -B rehearsal/v12-guard-static/review.py --check`. Add
+`--export $newPrivateFile` for the individual dispositions. Prior matches
+cover directly referenced bytes only. Recheck transitive dependencies and
+get independent review of the final code and configuration.
 
 ### Frozen mint2 preparation profiles
 

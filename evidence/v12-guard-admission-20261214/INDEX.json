@@ -1,0 +1,105 @@
+{
+  "base": "7797c5afb6f030844f30a7d29f197b966c62e93f",
+  "construction": {
+    "calls_planned": 44,
+    "constructor_matches": 39,
+    "order_matches": true,
+    "planner_getters_pending": [
+      "activation_entry",
+      "claim_router"
+    ],
+    "preseal_missing_count": 23,
+    "preseal_status": "blocked_preview_missing_inputs",
+    "refusals": 5
+  },
+  "date": "2026-12-14",
+  "deployment": false,
+  "filters": {
+    "authority_targets": 1,
+    "history_verified": false,
+    "module_targets": 38,
+    "nft_keyed_seadrop": true,
+    "topic_count": 127
+  },
+  "fixture_sha256": {
+    "context": "5ebcb098407e6a13f7738a843aa8badf21cf3952011ccb40e30fa5905debe6b0",
+    "graph": "ab5422c59d33e98b8296a0885a6b040220f84e20cbfa6e2c1da9762cc1fa4033",
+    "prior": "f724be0ac3d17c72977a41ce010bd410195937fed637b6034501958eda1e2db5",
+    "request": "92aef23f09dffeb4bffb55e250dcbe1c48209453038dbe8a87605b15b029f476"
+  },
+  "guarded_compiler_streams_sha256": {
+    "input": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+    "manifest": "864efd5131b15feaf1373f8f2e3963a398f35b046e8ddb529bb5edb3bd8c2856",
+    "output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5"
+  },
+  "limits": [
+    "Separate private constructor and runtime fixtures. No assertion they represent one deployment. No real grant logs, external provider, wallet, production authority, pricing or fee acceptance.",
+    "No live approvals, journals, signing, public transactions, deployment or sealing. Static and aged reviews have separate records. The Windows outage test has its own new release. Prior Ubuntu evidence remains scoped to its original writer."
+  ],
+  "normal_size_gates": 49,
+  "production_approved": false,
+  "production_sources": 62,
+  "public_transactions": false,
+  "readers": {
+    "backend_contracts": 26,
+    "build": "guarded-fixed-artwork-20261214",
+    "configuration_adopted": false,
+    "deployment_anchor_verified": false,
+    "deployment_verified": false,
+    "drift_refusals": 14,
+    "history_verified": false,
+    "immutable_words": 1166,
+    "keeper_contracts": 22,
+    "keeper_identity": "4fa48c4f0be557992db63fe8f5a852c429f9158bbeea2d52b9cb302a603f5361",
+    "keeper_sources_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437",
+    "operational_policy_verified": false,
+    "production_approved": false,
+    "projected_contracts": 39,
+    "rpc_performed": false,
+    "sale_proofs": 2,
+    "schema": 1,
+    "source_capsule_checked": true,
+    "transaction_submitted": false
+  },
+  "reproduction": [
+    "With matching private reviewed compiler streams use python -I -B rehearsal/v12-guard-release/capsule.py --build BUILD --output NEW_DIRECTORY. No compiler invocation in this step.",
+    "python -I -B rehearsal/v12-guard-release/qualify.py --capsule NEW_DIRECTORY --request PRIVATE_REQUEST --prior ONE_CHANGE --graph POPULATION --context CONTINUATION_CONTEXT",
+    "Use the same inputs with --filters-only for the independent permission filter check. File identities are pinned. The private source and configuration files remain outside Git.",
+    "Run the keeper verifier separately with each checkout and its own independent 38-file pin. Previous cadence materialized from base Git blobs. Both original pins passed and both cross-selections were refused."
+  ],
+  "schema": 1,
+  "scope": "Guarded fixed-artwork V12 offline admission only. No configuration adoption or live deployment observations.",
+  "sealing": false,
+  "source_and_receipt_sha256": {
+    "frontend_api/service.py": "db04f953e8f8f44c458f5b34dbec493d2a834d135b66935cb0cd158be806efb9",
+    "keeper/monitor.py": "eaf195c27fa428aaec48e60e78e6d8cb3e282a982f2f8d52ee790bb8a321557c",
+    "keeper/v12_profile.py": "39c548dea88a66162f8c05cf26a59ba4d2dd23cf4f026b24ab74bfc9a789bb38",
+    "rehearsal/v12-guard-graph/graph.json": "0b88797cfbee0bf255f3172a24696235ddeac97f205456e44685f164f060fafd",
+    "rehearsal/v12-guard-release/capsule.py": "39e6f83a88fdd5f9d47adb8c02340fe1b04184b1610ebdebbcdbabc91dd4d537",
+    "rehearsal/v12-guard-release/qualify.py": "b40b2893a2b248c45cc539a7d3f59c7ba3c6b020eb0e6adcdcdf60bb368be435",
+    "rehearsal/v12-guard-release/rebuild.py": "df04e33a362781cafcadbc188245b1d76316959222389053df5859ef8d6c94e4",
+    "rehearsal/v12-keeper/verify.py": "b9c7d016cc5ded49d6a1e7bfecff9cc0a66aec8286b3cbf9c0d4ee73d56788a7",
+    "scripts/check-guarded-v12-consumers.py": "6d2ffa44b2dc2b7c022b3d785d85b8f6a06c89d62cafb8fcbc843bd16b812ccd",
+    "scripts/check-local-deployment-evidence.py": "a8236f16b7f21d748137cde9c4792e0b94655d11a75ec8107ac6ab2a89848633",
+    "scripts/observe-fixed-artwork-mint.py": "e0d1e5c50f52513ab02f662b3df02290ef5181201a102d232bb35001d7dd4b98",
+    "scripts/prepare-deployment-sequence.py": "af3fa8fd862b550b48e9ab7ee234a6c6892d9b3843c6615ea7251b42e5b3c874",
+    "scripts/prepare-deployment.py": "51c84afde068a3c9a2709eebc6801d8482a00558dab28089d0c3894a2dd8cd93",
+    "scripts/prepare-preseal.py": "7ccff7ad987a2ba4cf4af5119c5263c7c354b771199ceab651113f892e0c609d",
+    "scripts/review-opensea-checkout.py": "54ee156965ebd88110e875bab0507cef88e546e0d889ee67052c493981803ac5",
+    "tests_python/test_fixed_mint_observation.py": "32344d6d3329bf084b0d5610f7d2efa255fc0c70af3f30f691c809da672042f5",
+    "tests_python/test_v12_preparation.py": "fe2e89d041ee06b4cb78bf7de8fa281e10fd5b1589d9f352ce9ae48ac39f2596",
+    "zzz_ops/deployment_plan.py": "c9dd6aa98f220861deb874ec3e7a0769ef50f644690979b471955a75e10cc32b",
+    "zzz_ops/deployment_sequence.py": "2036faca74b286e5da301a298f457552a1a9ff581b424b167749d96e2895fa83",
+    "zzz_ops/guarded_v12.py": "50ad1b4cf898529e6b4e2c0d3d5df3f8ff9933672afc39a42c1c8ec5ed254b22",
+    "zzz_ops/opensea_drop.py": "91aaf5b52c68f643f7a650bcf87227cc6f2419290107586db3d80eaa554175cf",
+    "zzz_ops/preseal_plan.py": "c4d8cece90a9a346362bf14f4ab04b1621b25888e954584f882822b100f37260",
+    "zzz_ops/v12_preseal.py": "bae6ca619164b91f20fb2d0a7672405b3d6abab1fccac2bf3c45bf7d32ddf939"
+  },
+  "source_files": 101,
+  "verified": [
+    "Constructor fixture compares 37 complete planner initcodes directly and 2 after independently supplying only the reviewed getter values. Conditional sequence contains 25 creations and 19 bindings. Unknown configuration was retained in the blocked setup preview.",
+    "New 39-role runtime projection compared to the prior populated graph at its own addresses. New draft uses the reviewed Registry dependency pins, separate synthetic authorities and Merkle sale terms. No reuse of the lab grants or assertion of genuine checkout. Five planner controls and fourteen profile, identity, code, authority, anchor, confirmation or dependency controls refused.",
+    "Fresh wire controls separately covered valid JSON, wrong file digest, duplicate keys, 512 KiB overflow, depth 13 and fractional input. The consumer exercise called the checker in process.",
+    "First composition refused an inconsistent synthetic sale revision. Corrected the synthetic input to sale revision 2 for configuration revision 4 without changing revision checks."
+  ]
+}

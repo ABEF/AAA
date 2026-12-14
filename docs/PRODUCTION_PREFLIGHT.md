@@ -1,7 +1,9 @@
 # Current production inventory and read-only preflight
 
 **V12 is undeployed and production remains NOT APPROVED.** Use the
-[fixed-artwork build](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+[fixed-artwork baseline](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+or the separately pinned [guarded candidate](DEPLOYMENT_PREPARATION.md#prepare-the-guarded-v12-candidate)
+for its own scope.
 The full inventory observer and validator only admit the earlier mint2
 graph in their schema17 path. Keep V12 full-graph admission blocked.
 Never rewrite the V10 inventory, runtime pins or history to request a pass.
@@ -55,6 +57,16 @@ service adoption and release approval open. The earlier rehearsal covers only
 the original sale scope. Keep zero-deadline observations interim.
 
 ### Companion binding check
+
+For `guarded-fixed-artwork-20261214` complete the
+[offline consumer comparison](OPERATOR_MANUAL.md#match-guarded-v12-consumers).
+Keep the same explicit build in the sale plan, schema 3 and schema 4. Only
+the latter two project all 39 runtimes and pin the five Registry dependencies
+before reading the chain. For them require a successful guarded projection,
+then compare every actual runtime at the confirmed block. Earlier V12 pins
+cannot stand in for the guarded manager or executor. Filter generation alone
+verifies no events. Reconstruct the grants, withdrawals of authority and
+creation history separately even if all projected hashes match.
 
 Run [schema 3](OPERATOR_MANUAL.md#check-v12-contract-links) separately with
 the complete schema 2 input nested unchanged. The shared observer rejects known
