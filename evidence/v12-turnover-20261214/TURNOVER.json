@@ -1,0 +1,4987 @@
+{
+  "approval": false,
+  "calls": 3221,
+  "current_pin": "d68a7982330b887d6b3ee8af371d31e54205156bd8e249b5c18cc6a978f99180",
+  "cycles": [
+    {
+      "after": {
+        "active_liquidity": "1016755149957923203969895",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "60454591573814681",
+          "41493470730323609689"
+        ],
+        "center_x96": "2716604497087161016952429740032",
+        "collective": [
+          "120840939063545623",
+          "82964166086376167423"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "0"
+        ],
+        "elapsed": 951060,
+        "entrant": [
+          "999873901035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "0",
+          "2"
+        ],
+        "ids": [
+          10,
+          11
+        ],
+        "individual": [
+          "966727062228632797",
+          "663713181291620693447"
+        ],
+        "keeper": [
+          "9969239708788325378590255",
+          "65213173098141961740928769"
+        ],
+        "last_adjustment": 951060,
+        "liability": [
+          "1087568001292178420",
+          "746677347377996860870"
+        ],
+        "liquidity": [
+          "4755149957923203969895",
+          "15916854907429926226972"
+        ],
+        "main": [
+          "18780745175149212376",
+          "17637696147975029214068"
+        ],
+        "pool_manager": [
+          "29696056371495374222796",
+          "34776070877526801505517096"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1701125413170087123"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1701125413170087123"
+        ],
+        "reference_x96": "2716604497087161016952429740032",
+        "residual": [
+          "22301066546293185791",
+          "0"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109552826103019402033822",
+        "spot_x96": "2715415822356371351875413905445",
+        "ticks": [
+          [
+            68400,
+            73600
+          ],
+          [
+            71000,
+            72000
+          ]
+        ],
+        "trader": [
+          "9969239708788325378590255",
+          "65213173098141961740928769"
+        ]
+      },
+      "before": {
+        "active_liquidity": "1016792197229247361049258",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "60454591573814681",
+          "41493470730323609689"
+        ],
+        "center_x96": "3006949871045291804055700504576",
+        "collective": [
+          "120840939063545623",
+          "82964166086376167423"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "0"
+        ],
+        "elapsed": 951060,
+        "entrant": [
+          "999873901035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "26327889841199764",
+          "10999276304258528705"
+        ],
+        "ids": [
+          8,
+          9
+        ],
+        "individual": [
+          "966727062228632797",
+          "663713181291620693447"
+        ],
+        "keeper": [
+          "9969239708788325378590255",
+          "65213173098141961740928769"
+        ],
+        "last_adjustment": 777600,
+        "liability": [
+          "1087568001292178420",
+          "746677347377996860870"
+        ],
+        "liquidity": [
+          "4792197229247361049258",
+          "20717564495268299185419"
+        ],
+        "main": [
+          "31458495535622053521",
+          "2443474272729867053683"
+        ],
+        "pool_manager": [
+          "29696030043605533023032",
+          "34776059878250497246988393"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1701125413170087123"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1701125413170087123"
+        ],
+        "reference_x96": "2716604497087161016952429740032",
+        "residual": [
+          "22647692494750102230",
+          "0"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109552826103019402033822",
+        "spot_x96": "2716604497087161016750648181179",
+        "ticks": [
+          [
+            70400,
+            75800
+          ],
+          [
+            71600,
+            72400
+          ]
+        ],
+        "trader": [
+          "9969239708788325378590255",
+          "65213173098141961740928769"
+        ]
+      },
+      "collected": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "day": 11,
+      "gas": {
+        "action": "replace",
+        "call_gas": 14498943,
+        "cap": 24000000,
+        "estimate": 11599154,
+        "padded": 14498943,
+        "trace_gas": 10743554
+      },
+      "index": 1,
+      "intervening": {
+        "after": {
+          "active_liquidity": "1016792197229247361049258",
+          "actor_contract": [
+            "0",
+            "0"
+          ],
+          "burn": [
+            "60454591573814681",
+            "41493470730323609689"
+          ],
+          "center_x96": "3006949871045291804055700504576",
+          "collective": [
+            "120840939063545623",
+            "82964166086376167423"
+          ],
+          "compound": [
+            "0",
+            "0"
+          ],
+          "dust": [
+            "0",
+            "0"
+          ],
+          "elapsed": 950640,
+          "entrant": [
+            "999873901035029493266",
+            "9967853513128433083574"
+          ],
+          "idle": [
+            "26327889841199764",
+            "10999276304258528705"
+          ],
+          "ids": [
+            8,
+            9
+          ],
+          "individual": [
+            "966727062228632797",
+            "663713181291620693447"
+          ],
+          "keeper": [
+            "9969239708788325378590255",
+            "65213173098141961740928769"
+          ],
+          "last_adjustment": 777600,
+          "liability": [
+            "1087568001292178420",
+            "746677347377996860870"
+          ],
+          "liquidity": [
+            "4792197229247361049258",
+            "20717564495268299185419"
+          ],
+          "main": [
+            "31458495535622053521",
+            "2443474272729867053683"
+          ],
+          "pool_manager": [
+            "29696030043605533023032",
+            "34776059878250497246988393"
+          ],
+          "prices_hi": [
+            "2000000000000000000000",
+            "1701125317244116972"
+          ],
+          "prices_lo": [
+            "2000000000000000000000",
+            "1701125317244116972"
+          ],
+          "reference_x96": "2716604573681435284804407918592",
+          "residual": [
+            "22647692494750102230",
+            "0"
+          ],
+          "scales": [
+            "1000000000000000000",
+            "1000000000000000000"
+          ],
+          "share_total": "109552826103019402033822",
+          "spot_x96": "2716604497087161016750648181179",
+          "ticks": [
+            [
+              70400,
+              75800
+            ],
+            [
+              71600,
+              72400
+            ]
+          ],
+          "trader": [
+            "9969239708788325378590255",
+            "65213173098141961740928769"
+          ]
+        },
+        "before": {
+          "active_liquidity": "1016790269375204031914257",
+          "actor_contract": [
+            "0",
+            "0"
+          ],
+          "burn": [
+            "42136245093301662",
+            "41493470730323609689"
+          ],
+          "center_x96": "3006949871045291804055700504576",
+          "collective": [
+            "84204246102519585",
+            "82964166086376167423"
+          ],
+          "compound": [
+            "8009543360686745",
+            "10999274345078787907"
+          ],
+          "dust": [
+            "11",
+            "0"
+          ],
+          "elapsed": 950640,
+          "entrant": [
+            "999887401035029493266",
+            "9967853513128433083574"
+          ],
+          "idle": [
+            "0",
+            "0"
+          ],
+          "ids": [
+            8,
+            9
+          ],
+          "individual": [
+            "673633518540424457",
+            "663713181291620693447"
+          ],
+          "keeper": [
+            "9969239708788325378590255",
+            "65213173098141961740928769"
+          ],
+          "last_adjustment": 777600,
+          "liability": [
+            "757837764642944042",
+            "746677347377996860870"
+          ],
+          "liquidity": [
+            "4790269375204031914257",
+            "20717564495268299185419"
+          ],
+          "main": [
+            "31445836151784568987",
+            "2442495917964634274841"
+          ],
+          "pool_manager": [
+            "29696382910535143283437",
+            "34776059878252456426729191"
+          ],
+          "prices_hi": [
+            "2000000000000000000000",
+            "1701125317244116972"
+          ],
+          "prices_lo": [
+            "2000000000000000000000",
+            "1701125317244116972"
+          ],
+          "reference_x96": "2716604573681435284804407918592",
+          "residual": [
+            "22647692494750102230",
+            "0"
+          ],
+          "scales": [
+            "1000000000000000000",
+            "1000000000000000000"
+          ],
+          "share_total": "109526535978129800645892",
+          "spot_x96": "2716604573681435284219456283473",
+          "ticks": [
+            [
+              70400,
+              75800
+            ],
+            [
+              71600,
+              72400
+            ]
+          ],
+          "trader": [
+            "9969239708788325378590255",
+            "65213173098141961740928769"
+          ]
+        },
+        "entry": {
+          "asset": "ETH",
+          "checks": {
+            "added_liquidity": "1927854043329135001",
+            "approvals_reconciled": true,
+            "backed_both_assets": true,
+            "compound_released": [
+              [
+                26327887847800528,
+                10999274345078787907
+              ],
+              [
+                1993399236,
+                0
+              ]
+            ],
+            "fee_checkpoints": [
+              [
+                366366889742275673,
+                0
+              ],
+              [
+                39867984732,
+                0
+              ]
+            ],
+            "gross_principal": [
+              "12655444864677554",
+              "982985785247579459"
+            ],
+            "incumbent_nav": "112413415860126740493655",
+            "issued_shares": "26290124889601387930",
+            "marginal_lp_usd": "26983071735130854043",
+            "net_usd": "26983075067941112146",
+            "residual_liquidity": "20717564495268299185419",
+            "royalty_weight": 1,
+            "unchanged_incumbent": true
+          },
+          "elapsed": 950640,
+          "gas": {
+            "estimate": 10112215,
+            "margin": 19865342,
+            "padded": 12134658,
+            "trace_gas": 9648815
+          },
+          "growth": true,
+          "ordinal": 1000,
+          "positions": 2,
+          "rights": "d615fb237d4abc3ae97ce51f0d17f8c1559a57fa858b4f416ed4a3019975500d",
+          "usd": 27
+        },
+        "kind": "ETH"
+      },
+      "jitter": 60,
+      "move_after": {
+        "active_liquidity": "1016790269375204031914257",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "42136245093301662",
+          "41493470730323609689"
+        ],
+        "center_x96": "3006949871045291804055700504576",
+        "collective": [
+          "84204246102519585",
+          "82964166086376167423"
+        ],
+        "compound": [
+          "8009543360686745",
+          "10999274345078787907"
+        ],
+        "dust": [
+          "11",
+          "0"
+        ],
+        "elapsed": 950400,
+        "entrant": [
+          "999887401035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "0",
+          "0"
+        ],
+        "ids": [
+          8,
+          9
+        ],
+        "individual": [
+          "673633518540424457",
+          "663713181291620693447"
+        ],
+        "keeper": [
+          "9969239708788325378590255",
+          "65213173098141961740928769"
+        ],
+        "last_adjustment": 777600,
+        "liability": [
+          "757837764642944042",
+          "746677347377996860870"
+        ],
+        "liquidity": [
+          "4790269375204031914257",
+          "20717564495268299185419"
+        ],
+        "main": [
+          "31445836151784568987",
+          "2442495917964634274841"
+        ],
+        "pool_manager": [
+          "29696382910535143283437",
+          "34776059878252456426729191"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1701125317244116972"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1701125317244116972"
+        ],
+        "reference_x96": "2716604573681435284804407918592",
+        "residual": [
+          "22647692494750102230",
+          "0"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109526535978129800645892",
+        "spot_x96": "2716604573681435284219456283473",
+        "ticks": [
+          [
+            70400,
+            75800
+          ],
+          [
+            71600,
+            72400
+          ]
+        ],
+        "trader": [
+          "9969239708788325378590255",
+          "65213173098141961740928769"
+        ]
+      },
+      "move_before": {
+        "active_liquidity": "1016790269375204031914257",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "42136245093301662",
+          "41493470730323609689"
+        ],
+        "center_x96": "3006949871045291804055700504576",
+        "collective": [
+          "84204246102519585",
+          "82964166086376167423"
+        ],
+        "compound": [
+          "8009543360686745",
+          "10999274345078787907"
+        ],
+        "dust": [
+          "11",
+          "0"
+        ],
+        "elapsed": 950400,
+        "entrant": [
+          "999887401035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "0",
+          "0"
+        ],
+        "ids": [
+          8,
+          9
+        ],
+        "individual": [
+          "673633518540424457",
+          "663713181291620693447"
+        ],
+        "keeper": [
+          "9972167734447972800949186",
+          "61438346478315058528373837"
+        ],
+        "last_adjustment": 777600,
+        "liability": [
+          "757837764642944042",
+          "746677347377996860870"
+        ],
+        "liquidity": [
+          "4790269375204031914257",
+          "20717564495268299185419"
+        ],
+        "main": [
+          "17896333685750432494",
+          "20083474884009999624573"
+        ],
+        "pool_manager": [
+          "26768357250887720924506",
+          "38550886498079359639284123"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1387155076646443039"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1387155076646443039"
+        ],
+        "reference_x96": "3008375711995140334870620798976",
+        "residual": [
+          "0",
+          "30324098157424590030552"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109526535978129800645892",
+        "spot_x96": "3008375711995140334236111513512",
+        "ticks": [
+          [
+            70400,
+            75800
+          ],
+          [
+            71600,
+            72400
+          ]
+        ],
+        "trader": [
+          "9972167734447972800949186",
+          "61438346478315058528373837"
+        ]
+      },
+      "observations": [
+        {
+          "identity": "58849befd8984a3a32adecf25c661097539268b5a0b996c067d589c567e118ad",
+          "offset": 0,
+          "ready": false,
+          "sides": [
+            1,
+            1
+          ]
+        },
+        {
+          "identity": "58849befd8984a3a32adecf25c661097539268b5a0b996c067d589c567e118ad",
+          "offset": 240,
+          "ready": false,
+          "sides": [
+            1,
+            1
+          ]
+        },
+        {
+          "identity": "58849befd8984a3a32adecf25c661097539268b5a0b996c067d589c567e118ad",
+          "offset": 480,
+          "ready": false,
+          "sides": [
+            1,
+            1
+          ]
+        },
+        {
+          "identity": "58849befd8984a3a32adecf25c661097539268b5a0b996c067d589c567e118ad",
+          "offset": 600,
+          "ready": true,
+          "sides": [
+            1,
+            1
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "market movement",
+            "call_gas": 375550,
+            "cap": 24000000,
+            "estimate": 300440,
+            "padded": 375550,
+            "trace_gas": 240352
+          },
+          "label": "market movement",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": [
+            {
+              "delta": [
+                "-2928025659647422358931",
+                "3774826619826903212554932"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1016790269375204031914257",
+              "spot_after_x96": "2716604573681435284219456283473",
+              "target_pool": true,
+              "tick_after": 70699
+            }
+          ]
+        },
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 50510,
+            "cap": 24000000,
+            "estimate": 40408,
+            "padded": 50510,
+            "trace_gas": 40408
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 50510,
+            "cap": 24000000,
+            "estimate": 40408,
+            "padded": 50510,
+            "trace_gas": 40408
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 54025,
+            "cap": 24000000,
+            "estimate": 43220,
+            "padded": 54025,
+            "trace_gas": 43220
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 54025,
+            "cap": 24000000,
+            "estimate": 43220,
+            "padded": 54025,
+            "trace_gas": 43220
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950400,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1101474,
+            "cap": 24000000,
+            "estimate": 881179,
+            "padded": 1101474,
+            "trace_gas": 878379
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950640,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950640,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950640,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950640,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [
+            [
+              "366366889742275673",
+              "0"
+            ],
+            [
+              "39867984732",
+              "0"
+            ]
+          ],
+          "elapsed": 950640,
+          "gas": {
+            "cap": 32000000,
+            "estimate": 10112215,
+            "margin": 19865342,
+            "padded": 12134658,
+            "trace_gas": 9648815
+          },
+          "label": "entry",
+          "ledger_event_sha256": "f6e06e63e5e15fbb8496c567c8c54b74e5b1c0ae123f6986c5a7bc78c4c63881",
+          "plans": [
+            {
+              "amount": "844555135322446",
+              "expected_output": "982987744427320257",
+              "revision": 1,
+              "zero_for_one": true
+            }
+          ],
+          "swaps": [
+            {
+              "delta": [
+                "-844555135322446",
+                "982987744427320257"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1016790269375204031914257",
+              "spot_after_x96": "2716604497087161016750648181179",
+              "target_pool": true,
+              "tick_after": 70699
+            }
+          ]
+        },
+        {
+          "collected": [],
+          "elapsed": 950640,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1056627,
+            "cap": 24000000,
+            "estimate": 845301,
+            "padded": 1056627,
+            "trace_gas": 842501
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950880,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950880,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950880,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950880,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 950880,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1056627,
+            "cap": 24000000,
+            "estimate": 845301,
+            "padded": 1056627,
+            "trace_gas": 842501
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 951000,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 951000,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 951000,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 951000,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 951000,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1402312,
+            "cap": 24000000,
+            "estimate": 1121849,
+            "padded": 1402312,
+            "trace_gas": 1119049
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 951060,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 951060,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 951060,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 951060,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "elapsed": 951060,
+          "gas": {
+            "action": "replace",
+            "call_gas": 14498943,
+            "cap": 24000000,
+            "estimate": 11599154,
+            "padded": 14498943,
+            "trace_gas": 10743554
+          },
+          "label": "replace",
+          "ledger_event_sha256": "1fa8dd6e4d636a6a37c74be6ff5e78c7927c4cc54e25c26cd85cb124883ab57a",
+          "plans": [
+            {
+              "amount": "13050704198770957346",
+              "expected_output": "15183222598940903631683",
+              "revision": 1,
+              "zero_for_one": true
+            }
+          ],
+          "swaps": [
+            {
+              "delta": [
+                "-13050704198770957346",
+                "15183222598940903631683"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1012000000000000000000000",
+              "spot_after_x96": "2715415822356371351875413905445",
+              "target_pool": true,
+              "tick_after": 70690
+            }
+          ]
+        }
+      ],
+      "side": 1,
+      "swaps": [
+        {
+          "delta": [
+            "-13050704198770957346",
+            "15183222598940903631683"
+          ],
+          "fee_ppm": 10020,
+          "liquidity_after": "1012000000000000000000000",
+          "spot_after_x96": "2715415822356371351875413905445",
+          "target_pool": true,
+          "tick_after": 70690
+        }
+      ]
+    },
+    {
+      "after": {
+        "active_liquidity": "1016392569702093358456353",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "60454591573814681",
+          "66579971809412602772"
+        ],
+        "center_x96": "3068096825047404814768344662016",
+        "collective": [
+          "120840939063545623",
+          "133137168244554153589"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "16"
+        ],
+        "elapsed": 1037573,
+        "entrant": [
+          "999873901035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "0",
+          "0"
+        ],
+        "ids": [
+          12,
+          13
+        ],
+        "individual": [
+          "966727062228632797",
+          "1065097198557044582775"
+        ],
+        "keeper": [
+          "9972672153129336706294079",
+          "60612626897224293216773427"
+        ],
+        "last_adjustment": 1037573,
+        "liability": [
+          "1087568001292178420",
+          "1198234366801598736364"
+        ],
+        "liquidity": [
+          "4392569702093358456353",
+          "18991911234871384166378"
+        ],
+        "main": [
+          "16066928371572433211",
+          "18816135669448311442187"
+        ],
+        "pool_manager": [
+          "26263612030484046518972",
+          "39376140434923967338803847"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1333678164071130094"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1333678164071130094"
+        ],
+        "reference_x96": "3068096825047404814768344662016",
+        "residual": [
+          "0",
+          "28359810294025115736752"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109552826103019402033822",
+        "spot_x96": "3069651402342075921598561269420",
+        "ticks": [
+          [
+            70800,
+            76200
+          ],
+          [
+            72000,
+            72800
+          ]
+        ],
+        "trader": [
+          "9972672153129336706294079",
+          "60612626897224293216773427"
+        ]
+      },
+      "before": {
+        "active_liquidity": "1016755149957923203969895",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "60454591573814681",
+          "66579971809412602772"
+        ],
+        "center_x96": "2716604497087161016952429740032",
+        "collective": [
+          "120840939063545623",
+          "133137168244554153589"
+        ],
+        "compound": [
+          "0",
+          "25086501079088993083"
+        ],
+        "dust": [
+          "0",
+          "16"
+        ],
+        "elapsed": 1037573,
+        "entrant": [
+          "999873901035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "0",
+          "2"
+        ],
+        "ids": [
+          10,
+          11
+        ],
+        "individual": [
+          "966727062228632797",
+          "1065097198557044582775"
+        ],
+        "keeper": [
+          "9972672153129336706294079",
+          "60612626897224293216773427"
+        ],
+        "last_adjustment": 951060,
+        "liability": [
+          "1087568001292178420",
+          "1198234366801598736364"
+        ],
+        "liquidity": [
+          "4755149957923203969895",
+          "15916854907429926226972"
+        ],
+        "main": [
+          "2832222417476857695",
+          "38805056362906718225701"
+        ],
+        "pool_manager": [
+          "26263612030484046518972",
+          "39376115348422888249810762"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1333678164071130094"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1333678164071130094"
+        ],
+        "reference_x96": "3068096825047404814768344662016",
+        "residual": [
+          "0",
+          "28403766208773942471694"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109552826103019402033822",
+        "spot_x96": "3068096825047404814417407353183",
+        "ticks": [
+          [
+            68400,
+            73600
+          ],
+          [
+            71000,
+            72000
+          ]
+        ],
+        "trader": [
+          "9972672153129336706294079",
+          "60612626897224293216773427"
+        ]
+      },
+      "collected": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "day": 12,
+      "gas": {
+        "action": "replace",
+        "call_gas": 14734394,
+        "cap": 24000000,
+        "estimate": 11787515,
+        "padded": 14734394,
+        "trace_gas": 10874215
+      },
+      "index": 2,
+      "intervening": {
+        "after": {
+          "active_liquidity": "1016755149957923203969895",
+          "actor_contract": [
+            "0",
+            "0"
+          ],
+          "burn": [
+            "60454591573814681",
+            "66579971809412602772"
+          ],
+          "center_x96": "2716604497087161016952429740032",
+          "collective": [
+            "120840939063545623",
+            "133137168244554153589"
+          ],
+          "compound": [
+            "0",
+            "25086501079088993083"
+          ],
+          "dust": [
+            "0",
+            "16"
+          ],
+          "elapsed": 1037040,
+          "entrant": [
+            "999873901035029493266",
+            "9967853513128433083574"
+          ],
+          "idle": [
+            "0",
+            "2"
+          ],
+          "ids": [
+            10,
+            11
+          ],
+          "individual": [
+            "966727062228632797",
+            "1065097198557044582775"
+          ],
+          "keeper": [
+            "9972672153129336706294079",
+            "60612626897224293216773427"
+          ],
+          "last_adjustment": 951060,
+          "liability": [
+            "1087568001292178420",
+            "1198234366801598736364"
+          ],
+          "liquidity": [
+            "4755149957923203969895",
+            "15916854907429926226972"
+          ],
+          "main": [
+            "2832222417476857695",
+            "38805056362906718225701"
+          ],
+          "pool_manager": [
+            "26263612030484046518972",
+            "39376115348422888249810762"
+          ],
+          "prices_hi": [
+            "2000000000000000000000",
+            "1333678164071130094"
+          ],
+          "prices_lo": [
+            "2000000000000000000000",
+            "1333678164071130094"
+          ],
+          "reference_x96": "3068096825047404814768344662016",
+          "residual": [
+            "0",
+            "28403766208773942471694"
+          ],
+          "scales": [
+            "1000000000000000000",
+            "1000000000000000000"
+          ],
+          "share_total": "109552826103019402033822",
+          "spot_x96": "3068096825047404814417407353183",
+          "ticks": [
+            [
+              68400,
+              73600
+            ],
+            [
+              71000,
+              72000
+            ]
+          ],
+          "trader": [
+            "9972672153129336706294079",
+            "60612626897224293216773427"
+          ]
+        },
+        "before": {
+          "active_liquidity": "1016755149957923203969895",
+          "actor_contract": [
+            "0",
+            "0"
+          ],
+          "burn": [
+            "60454591573814681",
+            "41493470730323609689"
+          ],
+          "center_x96": "2716604497087161016952429740032",
+          "collective": [
+            "120840939063545623",
+            "82964166086376167423"
+          ],
+          "compound": [
+            "0",
+            "0"
+          ],
+          "dust": [
+            "0",
+            "0"
+          ],
+          "elapsed": 1037040,
+          "entrant": [
+            "999873901035029493266",
+            "9967853513128433083574"
+          ],
+          "idle": [
+            "0",
+            "2"
+          ],
+          "ids": [
+            10,
+            11
+          ],
+          "individual": [
+            "966727062228632797",
+            "663713181291620693447"
+          ],
+          "keeper": [
+            "9972672153129336706294079",
+            "60612626897224293216773427"
+          ],
+          "last_adjustment": 951060,
+          "liability": [
+            "1087568001292178420",
+            "746677347377996860870"
+          ],
+          "liquidity": [
+            "4755149957923203969895",
+            "15916854907429926226972"
+          ],
+          "main": [
+            "2832222417476857695",
+            "38805056362906718225701"
+          ],
+          "pool_manager": [
+            "26263612030484046518972",
+            "39376617078444470029672438"
+          ],
+          "prices_hi": [
+            "2000000000000000000000",
+            "1333678164071130094"
+          ],
+          "prices_lo": [
+            "2000000000000000000000",
+            "1333678164071130094"
+          ],
+          "reference_x96": "3068096825047404814768344662016",
+          "residual": [
+            "0",
+            "28403766208773942471694"
+          ],
+          "scales": [
+            "1000000000000000000",
+            "1000000000000000000"
+          ],
+          "share_total": "109552826103019402033822",
+          "spot_x96": "3068096825047404814417407353183",
+          "ticks": [
+            [
+              68400,
+              73600
+            ],
+            [
+              71000,
+              72000
+            ]
+          ],
+          "trader": [
+            "9972672153129336706294079",
+            "60612626897224293216773427"
+          ]
+        },
+        "fees": [
+          [
+            "0",
+            "501730021581779861676"
+          ]
+        ],
+        "kind": "harvest"
+      },
+      "jitter": 173,
+      "move_after": {
+        "active_liquidity": "1016755149957923203969895",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "60454591573814681",
+          "41493470730323609689"
+        ],
+        "center_x96": "2716604497087161016952429740032",
+        "collective": [
+          "120840939063545623",
+          "82964166086376167423"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "0"
+        ],
+        "elapsed": 1036800,
+        "entrant": [
+          "999873901035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "0",
+          "2"
+        ],
+        "ids": [
+          10,
+          11
+        ],
+        "individual": [
+          "966727062228632797",
+          "663713181291620693447"
+        ],
+        "keeper": [
+          "9972672153129336706294079",
+          "60612626897224293216773427"
+        ],
+        "last_adjustment": 951060,
+        "liability": [
+          "1087568001292178420",
+          "746677347377996860870"
+        ],
+        "liquidity": [
+          "4755149957923203969895",
+          "15916854907429926226972"
+        ],
+        "main": [
+          "2832222417476857695",
+          "38805056362906718225701"
+        ],
+        "pool_manager": [
+          "26263612030484046518972",
+          "39376617078444470029672438"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1333678164071130094"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1333678164071130094"
+        ],
+        "reference_x96": "3068096825047404814768344662016",
+        "residual": [
+          "0",
+          "28403766208773942471694"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109552826103019402033822",
+        "spot_x96": "3068096825047404814417407353183",
+        "ticks": [
+          [
+            68400,
+            73600
+          ],
+          [
+            71000,
+            72000
+          ]
+        ],
+        "trader": [
+          "9972672153129336706294079",
+          "60612626897224293216773427"
+        ]
+      },
+      "move_before": {
+        "active_liquidity": "1016755149957923203969895",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "60454591573814681",
+          "41493470730323609689"
+        ],
+        "center_x96": "2716604497087161016952429740032",
+        "collective": [
+          "120840939063545623",
+          "82964166086376167423"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "0"
+        ],
+        "elapsed": 1036800,
+        "entrant": [
+          "999873901035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "0",
+          "2"
+        ],
+        "ids": [
+          10,
+          11
+        ],
+        "individual": [
+          "966727062228632797",
+          "663713181291620693447"
+        ],
+        "keeper": [
+          "9969239708788325378590255",
+          "65213173098141961740928769"
+        ],
+        "last_adjustment": 951060,
+        "liability": [
+          "1087568001292178420",
+          "746677347377996860870"
+        ],
+        "liquidity": [
+          "4755149957923203969895",
+          "15916854907429926226972"
+        ],
+        "main": [
+          "18780745175149212376",
+          "17637696147975029214068"
+        ],
+        "pool_manager": [
+          "29696056371495374222796",
+          "34776070877526801505517096"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1702615076270845561"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1702615076270845561"
+        ],
+        "reference_x96": "2715415822356371351968820494336",
+        "residual": [
+          "22301066546293185791",
+          "0"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109552826103019402033822",
+        "spot_x96": "2715415822356371351875413905445",
+        "ticks": [
+          [
+            68400,
+            73600
+          ],
+          [
+            71000,
+            72000
+          ]
+        ],
+        "trader": [
+          "9969239708788325378590255",
+          "65213173098141961740928769"
+        ]
+      },
+      "observations": [
+        {
+          "identity": "a9849991d07a8285473ccaf8d3fdc434e30cf42d4f0c11e622fa651ac2e7d861",
+          "offset": 0,
+          "ready": false,
+          "sides": [
+            2,
+            2
+          ]
+        },
+        {
+          "identity": "a9849991d07a8285473ccaf8d3fdc434e30cf42d4f0c11e622fa651ac2e7d861",
+          "offset": 240,
+          "ready": false,
+          "sides": [
+            2,
+            2
+          ]
+        },
+        {
+          "identity": "a9849991d07a8285473ccaf8d3fdc434e30cf42d4f0c11e622fa651ac2e7d861",
+          "offset": 480,
+          "ready": false,
+          "sides": [
+            2,
+            2
+          ]
+        },
+        {
+          "identity": "a9849991d07a8285473ccaf8d3fdc434e30cf42d4f0c11e622fa651ac2e7d861",
+          "offset": 600,
+          "ready": true,
+          "sides": [
+            2,
+            2
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "test trader allowance",
+            "call_gas": 57467,
+            "cap": 24000000,
+            "estimate": 45973,
+            "padded": 57467,
+            "trace_gas": 45973
+          },
+          "label": "test trader allowance",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "market movement",
+            "call_gas": 481422,
+            "cap": 24000000,
+            "estimate": 385137,
+            "padded": 481422,
+            "trace_gas": 308110
+          },
+          "label": "market movement",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": [
+            {
+              "delta": [
+                "3432444341011327703824",
+                "-4600546200917668524155342"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1016755149957923203969895",
+              "spot_after_x96": "3068096825047404814417407353183",
+              "target_pool": true,
+              "tick_after": 73133
+            }
+          ]
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 50510,
+            "cap": 24000000,
+            "estimate": 40408,
+            "padded": 50510,
+            "trace_gas": 40408
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 50510,
+            "cap": 24000000,
+            "estimate": 40408,
+            "padded": 50510,
+            "trace_gas": 40408
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 54025,
+            "cap": 24000000,
+            "estimate": 43220,
+            "padded": 54025,
+            "trace_gas": 43220
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 54025,
+            "cap": 24000000,
+            "estimate": 43220,
+            "padded": 54025,
+            "trace_gas": 43220
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1036800,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1056080,
+            "cap": 24000000,
+            "estimate": 844864,
+            "padded": 1056080,
+            "trace_gas": 842064
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037040,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037040,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037040,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037040,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [
+            [
+              "0",
+              "501730021581779861676"
+            ]
+          ],
+          "elapsed": 1037040,
+          "gas": {
+            "action": "harvest",
+            "call_gas": 1081128,
+            "cap": 24000000,
+            "estimate": 864902,
+            "padded": 1081128,
+            "trace_gas": 726552
+          },
+          "label": "harvest",
+          "ledger_event_sha256": "091019bf61e38abb2b656c8dcc61a36a68e4514422456c6e2b31edc51da1a74c",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037040,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1053983,
+            "cap": 24000000,
+            "estimate": 843186,
+            "padded": 1053983,
+            "trace_gas": 840386
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037280,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037280,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037280,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037280,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037280,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1053983,
+            "cap": 24000000,
+            "estimate": 843186,
+            "padded": 1053983,
+            "trace_gas": 840386
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037400,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037400,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1395463,
+            "cap": 24000000,
+            "estimate": 1116370,
+            "padded": 1395463,
+            "trace_gas": 1113570
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037573,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037573,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037573,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1037573,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "elapsed": 1037573,
+          "gas": {
+            "action": "replace",
+            "call_gas": 14734394,
+            "cap": 24000000,
+            "estimate": 11787515,
+            "padded": 14734394,
+            "trace_gas": 10874215
+          },
+          "label": "replace",
+          "ledger_event_sha256": "7b2742e23e7dd0ee62dba937ea601a8c69ba488337ef8b7828aa572221d9fc00",
+          "plans": [
+            {
+              "amount": "20057963109286322511539",
+              "expected_output": "13234705954095575517",
+              "revision": 1,
+              "zero_for_one": false
+            }
+          ],
+          "swaps": [
+            {
+              "delta": [
+                "13234705954095575517",
+                "-20057963109286322511539"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1012000000000000000000000",
+              "spot_after_x96": "3069651402342075921598561269420",
+              "target_pool": true,
+              "tick_after": 73143
+            }
+          ]
+        }
+      ],
+      "side": 2,
+      "swaps": [
+        {
+          "delta": [
+            "13234705954095575517",
+            "-20057963109286322511539"
+          ],
+          "fee_ppm": 10020,
+          "liquidity_after": "1012000000000000000000000",
+          "spot_after_x96": "3069651402342075921598561269420",
+          "target_pool": true,
+          "tick_after": 73143
+        }
+      ]
+    },
+    {
+      "after": {
+        "active_liquidity": "1016357931614851668999704",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "76924929819140025",
+          "66580022787546882256"
+        ],
+        "center_x96": "2771525135516614014618373718016",
+        "collective": [
+          "153781615554196311",
+          "133137270200822712557"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "0"
+        ],
+        "elapsed": 1124041,
+        "entrant": [
+          "999873901035029493266",
+          "9942767492939112664287"
+        ],
+        "idle": [
+          "0",
+          "2"
+        ],
+        "ids": [
+          14,
+          15
+        ],
+        "individual": [
+          "1230252474153838314",
+          "1065098014207193054546"
+        ],
+        "keeper": [
+          "9969801169872710994699901",
+          "64465575837353077101083291"
+        ],
+        "last_adjustment": 1124041,
+        "liability": [
+          "1384034089708034625",
+          "1198235284408015767103"
+        ],
+        "liquidity": [
+          "4357931614851668999704",
+          "14598494493076161495138"
+        ],
+        "main": [
+          "16864602158682650708",
+          "16498819836680089034897"
+        ],
+        "pool_manager": [
+          "29134282350683096931601",
+          "35523216579846788223603061"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1634374282345077725"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1634374282345077725"
+        ],
+        "reference_x96": "2771525135516614014618373718016",
+        "residual": [
+          "20048920383534037325",
+          "0"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109596881462090453217341",
+        "spot_x96": "2770412663585868565903505975153",
+        "ticks": [
+          [
+            68800,
+            74000
+          ],
+          [
+            71400,
+            72400
+          ]
+        ],
+        "trader": [
+          "9969801169872710994699901",
+          "64465575837353077101083291"
+        ]
+      },
+      "before": {
+        "active_liquidity": "1016395529964613560010761",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "76924929819140025",
+          "66580022787546882256"
+        ],
+        "center_x96": "3068096825047404814768344662016",
+        "collective": [
+          "153781615554196311",
+          "133137270200822712557"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "0"
+        ],
+        "elapsed": 1124041,
+        "entrant": [
+          "999873901035029493266",
+          "9942767492939112664287"
+        ],
+        "idle": [
+          "16471220048829063",
+          "50978134279484"
+        ],
+        "ids": [
+          12,
+          13
+        ],
+        "individual": [
+          "1230252474153838314",
+          "1065098014207193054546"
+        ],
+        "keeper": [
+          "9969801169872710994699901",
+          "64465575837353077101083291"
+        ],
+        "last_adjustment": 1037573,
+        "liability": [
+          "1384034089708034625",
+          "1198235284408015767103"
+        ],
+        "liquidity": [
+          "4395529964613560010761",
+          "18991911234871384166378"
+        ],
+        "main": [
+          "28281222129495474455",
+          "2288953518619221125240"
+        ],
+        "pool_manager": [
+          "29134265879463048102538",
+          "35523216579795810089323579"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1634374282345077725"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1634374282345077725"
+        ],
+        "reference_x96": "2771525135516614014618373718016",
+        "residual": [
+          "20350190383164434769",
+          "0"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109596881462090453217341",
+        "spot_x96": "2771525135516614014076024343565",
+        "ticks": [
+          [
+            70800,
+            76200
+          ],
+          [
+            72000,
+            72800
+          ]
+        ],
+        "trader": [
+          "9969801169872710994699901",
+          "64465575837353077101083291"
+        ]
+      },
+      "collected": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "day": 13,
+      "gas": {
+        "action": "replace",
+        "call_gas": 14502132,
+        "cap": 24000000,
+        "estimate": 11601705,
+        "padded": 14502132,
+        "trace_gas": 10755705
+      },
+      "index": 3,
+      "intervening": {
+        "after": {
+          "active_liquidity": "1016395529964613560010761",
+          "actor_contract": [
+            "0",
+            "0"
+          ],
+          "burn": [
+            "76924929819140025",
+            "66580022787546882256"
+          ],
+          "center_x96": "3068096825047404814768344662016",
+          "collective": [
+            "153781615554196311",
+            "133137270200822712557"
+          ],
+          "compound": [
+            "0",
+            "0"
+          ],
+          "dust": [
+            "0",
+            "0"
+          ],
+          "elapsed": 1123440,
+          "entrant": [
+            "999873901035029493266",
+            "9942767492939112664287"
+          ],
+          "idle": [
+            "16471220048829063",
+            "50978134279484"
+          ],
+          "ids": [
+            12,
+            13
+          ],
+          "individual": [
+            "1230252474153838314",
+            "1065098014207193054546"
+          ],
+          "keeper": [
+            "9969801169872710994699901",
+            "64465575837353077101083291"
+          ],
+          "last_adjustment": 1037573,
+          "liability": [
+            "1384034089708034625",
+            "1198235284408015767103"
+          ],
+          "liquidity": [
+            "4395529964613560010761",
+            "18991911234871384166378"
+          ],
+          "main": [
+            "28281222129495474455",
+            "2288953518619221125240"
+          ],
+          "pool_manager": [
+            "29134265879463048102538",
+            "35523216579795810089323579"
+          ],
+          "prices_hi": [
+            "2000000000000000000000",
+            "1634376425219272324"
+          ],
+          "prices_lo": [
+            "2000000000000000000000",
+            "1634376425219272324"
+          ],
+          "reference_x96": "2771523318606033427198216503296",
+          "residual": [
+            "20350190383164434769",
+            "0"
+          ],
+          "scales": [
+            "1000000000000000000",
+            "1000000000000000000"
+          ],
+          "share_total": "109596881462090453217341",
+          "spot_x96": "2771525135516614014076024343565",
+          "ticks": [
+            [
+              70800,
+              76200
+            ],
+            [
+              72000,
+              72800
+            ]
+          ],
+          "trader": [
+            "9969801169872710994699901",
+            "64465575837353077101083291"
+          ]
+        },
+        "before": {
+          "active_liquidity": "1016392569702093358456353",
+          "actor_contract": [
+            "0",
+            "0"
+          ],
+          "burn": [
+            "60454591573814681",
+            "66579971809412602772"
+          ],
+          "center_x96": "3068096825047404814768344662016",
+          "collective": [
+            "120840939063545623",
+            "133137168244554153589"
+          ],
+          "compound": [
+            "0",
+            "0"
+          ],
+          "dust": [
+            "0",
+            "16"
+          ],
+          "elapsed": 1123440,
+          "entrant": [
+            "999873901035029493266",
+            "9967853513128433083574"
+          ],
+          "idle": [
+            "0",
+            "0"
+          ],
+          "ids": [
+            12,
+            13
+          ],
+          "individual": [
+            "966727062228632797",
+            "1065097198557044582775"
+          ],
+          "keeper": [
+            "9969801169872710994699901",
+            "64465575837353077101083291"
+          ],
+          "last_adjustment": 1037573,
+          "liability": [
+            "1087568001292178420",
+            "1198234366801598736364"
+          ],
+          "liquidity": [
+            "4392569702093358456353",
+            "18991911234871384166378"
+          ],
+          "main": [
+            "28262257860877429154",
+            "2287311241312428921215"
+          ],
+          "pool_manager": [
+            "29134595287109758113150",
+            "35523191494795183454493983"
+          ],
+          "prices_hi": [
+            "2000000000000000000000",
+            "1634376425219272324"
+          ],
+          "prices_lo": [
+            "2000000000000000000000",
+            "1634376425219272324"
+          ],
+          "reference_x96": "2771523318606033427198216503296",
+          "residual": [
+            "20350190383164434769",
+            "0"
+          ],
+          "scales": [
+            "1000000000000000000",
+            "1000000000000000000"
+          ],
+          "share_total": "109552826103019402033822",
+          "spot_x96": "2771523318606033427166493988382",
+          "ticks": [
+            [
+              70800,
+              76200
+            ],
+            [
+              72000,
+              72800
+            ]
+          ],
+          "trader": [
+            "9969801169872710994699901",
+            "64465575837353077101083291"
+          ]
+        },
+        "entry": {
+          "asset": "ZZZ",
+          "checks": {
+            "added_liquidity": "2960262520201554408",
+            "approvals_reconciled": true,
+            "backed_both_assets": true,
+            "compound_released": [
+              [
+                16470338245325344,
+                0
+              ],
+              [
+                0,
+                50978134279484
+              ]
+            ],
+            "fee_checkpoints": [
+              [
+                329406764906506893,
+                0
+              ],
+              [
+                0,
+                1019562685589691
+              ]
+            ],
+            "gross_principal": [
+              "19046586548022909",
+              "1541544106444890408"
+            ],
+            "incumbent_nav": "100996164817939832665159",
+            "issued_shares": "44055359071051183519",
+            "marginal_lp_usd": "40612636442055055401",
+            "net_usd": "40614400049062493401",
+            "residual_liquidity": "18991911234871384166378",
+            "royalty_weight": 1,
+            "unchanged_incumbent": true
+          },
+          "elapsed": 1123440,
+          "gas": {
+            "estimate": 10851572,
+            "margin": 18978113,
+            "padded": 13021887,
+            "trace_gas": 10099272
+          },
+          "growth": true,
+          "ordinal": 1000,
+          "positions": 2,
+          "rights": "12733ca74aef8b13603e7ecd021b47f2404fcd5d079c2911b6c4a4d500a23e4d",
+          "usd": 41
+        },
+        "kind": "ZZZ"
+      },
+      "jitter": 241,
+      "move_after": {
+        "active_liquidity": "1016392569702093358456353",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "60454591573814681",
+          "66579971809412602772"
+        ],
+        "center_x96": "3068096825047404814768344662016",
+        "collective": [
+          "120840939063545623",
+          "133137168244554153589"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "16"
+        ],
+        "elapsed": 1123200,
+        "entrant": [
+          "999873901035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "0",
+          "0"
+        ],
+        "ids": [
+          12,
+          13
+        ],
+        "individual": [
+          "966727062228632797",
+          "1065097198557044582775"
+        ],
+        "keeper": [
+          "9969801169872710994699901",
+          "64465575837353077101083291"
+        ],
+        "last_adjustment": 1037573,
+        "liability": [
+          "1087568001292178420",
+          "1198234366801598736364"
+        ],
+        "liquidity": [
+          "4392569702093358456353",
+          "18991911234871384166378"
+        ],
+        "main": [
+          "28262257860877429154",
+          "2287311241312428921215"
+        ],
+        "pool_manager": [
+          "29134595287109758113150",
+          "35523191494795183454493983"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1634376425219272324"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1634376425219272324"
+        ],
+        "reference_x96": "2771523318606033427198216503296",
+        "residual": [
+          "20350190383164434769",
+          "0"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109552826103019402033822",
+        "spot_x96": "2771523318606033427166493988382",
+        "ticks": [
+          [
+            70800,
+            76200
+          ],
+          [
+            72000,
+            72800
+          ]
+        ],
+        "trader": [
+          "9969801169872710994699901",
+          "64465575837353077101083291"
+        ]
+      },
+      "move_before": {
+        "active_liquidity": "1016392569702093358456353",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "60454591573814681",
+          "66579971809412602772"
+        ],
+        "center_x96": "3068096825047404814768344662016",
+        "collective": [
+          "120840939063545623",
+          "133137168244554153589"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "16"
+        ],
+        "elapsed": 1123200,
+        "entrant": [
+          "999873901035029493266",
+          "9967853513128433083574"
+        ],
+        "idle": [
+          "0",
+          "0"
+        ],
+        "ids": [
+          12,
+          13
+        ],
+        "individual": [
+          "966727062228632797",
+          "1065097198557044582775"
+        ],
+        "keeper": [
+          "9972672153129336706294079",
+          "60612626897224293216773427"
+        ],
+        "last_adjustment": 1037573,
+        "liability": [
+          "1087568001292178420",
+          "1198234366801598736364"
+        ],
+        "liquidity": [
+          "4392569702093358456353",
+          "18991911234871384166378"
+        ],
+        "main": [
+          "16066928371572433211",
+          "18816135669448311442187"
+        ],
+        "pool_manager": [
+          "26263612030484046518972",
+          "39376140434923967338803847"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1332327664927209382"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1332327664927209382"
+        ],
+        "reference_x96": "3069651402342075922051363766272",
+        "residual": [
+          "0",
+          "28359810294025115736752"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109552826103019402033822",
+        "spot_x96": "3069651402342075921598561269420",
+        "ticks": [
+          [
+            70800,
+            76200
+          ],
+          [
+            72000,
+            72800
+          ]
+        ],
+        "trader": [
+          "9972672153129336706294079",
+          "60612626897224293216773427"
+        ]
+      },
+      "observations": [
+        {
+          "identity": "0d8341fb4de0f07d7f947653c06867cd9ee5159e381350d7d0e9c7bbc34ab13b",
+          "offset": 0,
+          "ready": false,
+          "sides": [
+            1,
+            1
+          ]
+        },
+        {
+          "identity": "0d8341fb4de0f07d7f947653c06867cd9ee5159e381350d7d0e9c7bbc34ab13b",
+          "offset": 240,
+          "ready": false,
+          "sides": [
+            1,
+            1
+          ]
+        },
+        {
+          "identity": "0d8341fb4de0f07d7f947653c06867cd9ee5159e381350d7d0e9c7bbc34ab13b",
+          "offset": 480,
+          "ready": false,
+          "sides": [
+            1,
+            1
+          ]
+        },
+        {
+          "identity": "0d8341fb4de0f07d7f947653c06867cd9ee5159e381350d7d0e9c7bbc34ab13b",
+          "offset": 600,
+          "ready": true,
+          "sides": [
+            1,
+            1
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "market movement",
+            "call_gas": 376577,
+            "cap": 24000000,
+            "estimate": 301261,
+            "padded": 376577,
+            "trace_gas": 241009
+          },
+          "label": "market movement",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": [
+            {
+              "delta": [
+                "-2870983256625711594178",
+                "3852948940128783884309864"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1016392569702093358456353",
+              "spot_after_x96": "2771523318606033427166493988382",
+              "target_pool": true,
+              "tick_after": 71099
+            }
+          ]
+        },
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 50510,
+            "cap": 24000000,
+            "estimate": 40408,
+            "padded": 50510,
+            "trace_gas": 40408
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 50510,
+            "cap": 24000000,
+            "estimate": 40408,
+            "padded": 50510,
+            "trace_gas": 40408
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 54025,
+            "cap": 24000000,
+            "estimate": 43220,
+            "padded": 54025,
+            "trace_gas": 43220
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 54025,
+            "cap": 24000000,
+            "estimate": 43220,
+            "padded": 54025,
+            "trace_gas": 43220
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123200,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1063832,
+            "cap": 24000000,
+            "estimate": 851065,
+            "padded": 1063832,
+            "trace_gas": 848265
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123440,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123440,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123440,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123440,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123440,
+          "gas": {
+            "action": "approve exact ZZZ",
+            "call_gas": 57482,
+            "cap": 24000000,
+            "estimate": 45985,
+            "padded": 57482,
+            "trace_gas": 45985
+          },
+          "label": "approve exact ZZZ",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [
+            [
+              "329406764906506893",
+              "0"
+            ],
+            [
+              "0",
+              "1019562685589691"
+            ]
+          ],
+          "elapsed": 1123440,
+          "gas": {
+            "cap": 32000000,
+            "estimate": 10851572,
+            "margin": 18978113,
+            "padded": 13021887,
+            "trace_gas": 10099272
+          },
+          "label": "entry",
+          "ledger_event_sha256": "e25d02209b6ca2f64c86e76e9480bd471e5bd84bae18bc0bc36ae15a3c80823a",
+          "plans": [
+            {
+              "amount": "23544476082875528879",
+              "expected_output": "19047468351526628",
+              "revision": 1,
+              "zero_for_one": false
+            }
+          ],
+          "swaps": [
+            {
+              "delta": [
+                "19047468351526628",
+                "-23544476082875528879"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1016392569702093358456353",
+              "spot_after_x96": "2771525135516614014076024343565",
+              "target_pool": true,
+              "tick_after": 71099
+            }
+          ]
+        },
+        {
+          "collected": [],
+          "elapsed": 1123440,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1061722,
+            "cap": 24000000,
+            "estimate": 849377,
+            "padded": 1061722,
+            "trace_gas": 846577
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123680,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123680,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123680,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123680,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123680,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1061734,
+            "cap": 24000000,
+            "estimate": 849387,
+            "padded": 1061734,
+            "trace_gas": 846587
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123800,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1123800,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1411349,
+            "cap": 24000000,
+            "estimate": 1129079,
+            "padded": 1411349,
+            "trace_gas": 1126279
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1124041,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1124041,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1124041,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1124041,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "elapsed": 1124041,
+          "gas": {
+            "action": "replace",
+            "call_gas": 14502132,
+            "cap": 24000000,
+            "estimate": 11601705,
+            "padded": 14502132,
+            "trace_gas": 10755705
+          },
+          "label": "replace",
+          "ledger_event_sha256": "e6799e788af165ae97c8f4725e4a137bc787f1be84ba28af571ba426c1467684",
+          "plans": [
+            {
+              "amount": "11734361190492050252",
+              "expected_output": "14209866267082733630176",
+              "revision": 1,
+              "zero_for_one": true
+            }
+          ],
+          "swaps": [
+            {
+              "delta": [
+                "-11734361190492050252",
+                "14209866267082733630176"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1012000000000000000000000",
+              "spot_after_x96": "2770412663585868565903505975153",
+              "target_pool": true,
+              "tick_after": 71091
+            }
+          ]
+        }
+      ],
+      "side": 1,
+      "swaps": [
+        {
+          "delta": [
+            "-11734361190492050252",
+            "14209866267082733630176"
+          ],
+          "fee_ppm": 10020,
+          "liquidity_after": "1012000000000000000000000",
+          "spot_after_x96": "2770412663585868565903505975153",
+          "target_pool": true,
+          "tick_after": 71091
+        }
+      ]
+    },
+    {
+      "after": {
+        "active_liquidity": "1016025803040602894059622",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "76924929819140025",
+          "90041950587722820586"
+        ],
+        "center_x96": "3130082436095569179840383811584",
+        "collective": [
+          "153781615554196311",
+          "180061125801174589217"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "15"
+        ],
+        "elapsed": 1210500,
+        "entrant": [
+          "999873901035029493266",
+          "9942767492939112664287"
+        ],
+        "idle": [
+          "0",
+          "0"
+        ],
+        "ids": [
+          16,
+          17
+        ],
+        "individual": [
+          "1230252474153838314",
+          "1440488859010008067826"
+        ],
+        "keeper": [
+          "9973161091889210519954627",
+          "59778099562173699782594208"
+        ],
+        "last_adjustment": 1210500,
+        "liability": [
+          "1384034089708034625",
+          "1620549984811182657043"
+        ],
+        "liquidity": [
+          "4025803040602894059622",
+          "17418201955353784458593"
+        ],
+        "main": [
+          "14437815280035465561",
+          "17587155997707915568885"
+        ],
+        "pool_manager": [
+          "25774360334183571676875",
+          "40210247078397962199263861"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1281379028720431064"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1281379028720431064"
+        ],
+        "reference_x96": "3130082436095569179840383811584",
+        "residual": [
+          "0",
+          "26535264847631792634186"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109596881462090453217341",
+        "spot_x96": "3131536479104306050197698066021",
+        "ticks": [
+          [
+            71200,
+            76600
+          ],
+          [
+            72400,
+            73200
+          ]
+        ],
+        "trader": [
+          "9973161091889210519954627",
+          "59778099562173699782594208"
+        ]
+      },
+      "before": {
+        "active_liquidity": "1016357931614851668999704",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "76924929819140025",
+          "90041950587722820586"
+        ],
+        "center_x96": "2771525135516614014618373718016",
+        "collective": [
+          "153781615554196311",
+          "180061125801174589217"
+        ],
+        "compound": [
+          "0",
+          "23461927800175938330"
+        ],
+        "dust": [
+          "0",
+          "15"
+        ],
+        "elapsed": 1210500,
+        "entrant": [
+          "999873901035029493266",
+          "9942767492939112664287"
+        ],
+        "idle": [
+          "0",
+          "2"
+        ],
+        "ids": [
+          14,
+          15
+        ],
+        "individual": [
+          "1230252474153838314",
+          "1440488859010008067826"
+        ],
+        "keeper": [
+          "9973161091889210519954627",
+          "59778099562173699782594208"
+        ],
+        "last_adjustment": 1124041,
+        "liability": [
+          "1384034089708034625",
+          "1620549984811182657043"
+        ],
+        "liquidity": [
+          "4357931614851668999704",
+          "14598494493076161495138"
+        ],
+        "main": [
+          "2543920337436243770",
+          "36282394550334875999827"
+        ],
+        "pool_manager": [
+          "25774360334183571676875",
+          "40210223616470162023325529"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1281379028720431064"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1281379028720431064"
+        ],
+        "reference_x96": "3130082436095569179840383811584",
+        "residual": [
+          "0",
+          "26577381940273706904823"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109596881462090453217341",
+        "spot_x96": "3130082436095569179049911120288",
+        "ticks": [
+          [
+            68800,
+            74000
+          ],
+          [
+            71400,
+            72400
+          ]
+        ],
+        "trader": [
+          "9973161091889210519954627",
+          "59778099562173699782594208"
+        ]
+      },
+      "collected": [
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "day": 14,
+      "gas": {
+        "action": "replace",
+        "call_gas": 14735077,
+        "cap": 24000000,
+        "estimate": 11788061,
+        "padded": 14735077,
+        "trace_gas": 10874761
+      },
+      "index": 4,
+      "intervening": {
+        "after": {
+          "active_liquidity": "1016357931614851668999704",
+          "actor_contract": [
+            "0",
+            "0"
+          ],
+          "burn": [
+            "76924929819140025",
+            "90041950587722820586"
+          ],
+          "center_x96": "2771525135516614014618373718016",
+          "collective": [
+            "153781615554196311",
+            "180061125801174589217"
+          ],
+          "compound": [
+            "0",
+            "23461927800175938330"
+          ],
+          "dust": [
+            "0",
+            "15"
+          ],
+          "elapsed": 1209840,
+          "entrant": [
+            "999873901035029493266",
+            "9942767492939112664287"
+          ],
+          "idle": [
+            "0",
+            "2"
+          ],
+          "ids": [
+            14,
+            15
+          ],
+          "individual": [
+            "1230252474153838314",
+            "1440488859010008067826"
+          ],
+          "keeper": [
+            "9973161091889210519954627",
+            "59778099562173699782594208"
+          ],
+          "last_adjustment": 1124041,
+          "liability": [
+            "1384034089708034625",
+            "1620549984811182657043"
+          ],
+          "liquidity": [
+            "4357931614851668999704",
+            "14598494493076161495138"
+          ],
+          "main": [
+            "2543920337436243770",
+            "36282394550334875999827"
+          ],
+          "pool_manager": [
+            "25774360334183571676875",
+            "40210223616470162023325529"
+          ],
+          "prices_hi": [
+            "2000000000000000000000",
+            "1281379028720431064"
+          ],
+          "prices_lo": [
+            "2000000000000000000000",
+            "1281379028720431064"
+          ],
+          "reference_x96": "3130082436095569179840383811584",
+          "residual": [
+            "0",
+            "26577381940273706904823"
+          ],
+          "scales": [
+            "1000000000000000000",
+            "1000000000000000000"
+          ],
+          "share_total": "109596881462090453217341",
+          "spot_x96": "3130082436095569179049911120288",
+          "ticks": [
+            [
+              68800,
+              74000
+            ],
+            [
+              71400,
+              72400
+            ]
+          ],
+          "trader": [
+            "9973161091889210519954627",
+            "59778099562173699782594208"
+          ]
+        },
+        "before": {
+          "active_liquidity": "1016357931614851668999704",
+          "actor_contract": [
+            "0",
+            "0"
+          ],
+          "burn": [
+            "76924929819140025",
+            "66580022787546882256"
+          ],
+          "center_x96": "2771525135516614014618373718016",
+          "collective": [
+            "153781615554196311",
+            "133137270200822712557"
+          ],
+          "compound": [
+            "0",
+            "0"
+          ],
+          "dust": [
+            "0",
+            "0"
+          ],
+          "elapsed": 1209840,
+          "entrant": [
+            "999873901035029493266",
+            "9942767492939112664287"
+          ],
+          "idle": [
+            "0",
+            "2"
+          ],
+          "ids": [
+            14,
+            15
+          ],
+          "individual": [
+            "1230252474153838314",
+            "1065098014207193054546"
+          ],
+          "keeper": [
+            "9973161091889210519954627",
+            "59778099562173699782594208"
+          ],
+          "last_adjustment": 1124041,
+          "liability": [
+            "1384034089708034625",
+            "1198235284408015767103"
+          ],
+          "liquidity": [
+            "4357931614851668999704",
+            "14598494493076161495138"
+          ],
+          "main": [
+            "2543920337436243770",
+            "36282394550334875999827"
+          ],
+          "pool_manager": [
+            "25774360334183571676875",
+            "40210692855026165542092144"
+          ],
+          "prices_hi": [
+            "2000000000000000000000",
+            "1281379028720431064"
+          ],
+          "prices_lo": [
+            "2000000000000000000000",
+            "1281379028720431064"
+          ],
+          "reference_x96": "3130082436095569179840383811584",
+          "residual": [
+            "0",
+            "26577381940273706904823"
+          ],
+          "scales": [
+            "1000000000000000000",
+            "1000000000000000000"
+          ],
+          "share_total": "109596881462090453217341",
+          "spot_x96": "3130082436095569179049911120288",
+          "ticks": [
+            [
+              68800,
+              74000
+            ],
+            [
+              71400,
+              72400
+            ]
+          ],
+          "trader": [
+            "9973161091889210519954627",
+            "59778099562173699782594208"
+          ]
+        },
+        "fees": [
+          [
+            "0",
+            "469238556003518766615"
+          ]
+        ],
+        "kind": "harvest"
+      },
+      "jitter": 300,
+      "move_after": {
+        "active_liquidity": "1016357931614851668999704",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "76924929819140025",
+          "66580022787546882256"
+        ],
+        "center_x96": "2771525135516614014618373718016",
+        "collective": [
+          "153781615554196311",
+          "133137270200822712557"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "0"
+        ],
+        "elapsed": 1209600,
+        "entrant": [
+          "999873901035029493266",
+          "9942767492939112664287"
+        ],
+        "idle": [
+          "0",
+          "2"
+        ],
+        "ids": [
+          14,
+          15
+        ],
+        "individual": [
+          "1230252474153838314",
+          "1065098014207193054546"
+        ],
+        "keeper": [
+          "9973161091889210519954627",
+          "59778099562173699782594208"
+        ],
+        "last_adjustment": 1124041,
+        "liability": [
+          "1384034089708034625",
+          "1198235284408015767103"
+        ],
+        "liquidity": [
+          "4357931614851668999704",
+          "14598494493076161495138"
+        ],
+        "main": [
+          "2543920337436243770",
+          "36282394550334875999827"
+        ],
+        "pool_manager": [
+          "25774360334183571676875",
+          "40210692855026165542092144"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1281379028720431064"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1281379028720431064"
+        ],
+        "reference_x96": "3130082436095569179840383811584",
+        "residual": [
+          "0",
+          "26577381940273706904823"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109596881462090453217341",
+        "spot_x96": "3130082436095569179049911120288",
+        "ticks": [
+          [
+            68800,
+            74000
+          ],
+          [
+            71400,
+            72400
+          ]
+        ],
+        "trader": [
+          "9973161091889210519954627",
+          "59778099562173699782594208"
+        ]
+      },
+      "move_before": {
+        "active_liquidity": "1016357931614851668999704",
+        "actor_contract": [
+          "0",
+          "0"
+        ],
+        "burn": [
+          "76924929819140025",
+          "66580022787546882256"
+        ],
+        "center_x96": "2771525135516614014618373718016",
+        "collective": [
+          "153781615554196311",
+          "133137270200822712557"
+        ],
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          "0",
+          "0"
+        ],
+        "elapsed": 1209600,
+        "entrant": [
+          "999873901035029493266",
+          "9942767492939112664287"
+        ],
+        "idle": [
+          "0",
+          "2"
+        ],
+        "ids": [
+          14,
+          15
+        ],
+        "individual": [
+          "1230252474153838314",
+          "1065098014207193054546"
+        ],
+        "keeper": [
+          "9969801169872710994699901",
+          "64465575837353077101083291"
+        ],
+        "last_adjustment": 1124041,
+        "liability": [
+          "1384034089708034625",
+          "1198235284408015767103"
+        ],
+        "liquidity": [
+          "4357931614851668999704",
+          "14598494493076161495138"
+        ],
+        "main": [
+          "16864602158682650708",
+          "16498819836680089034897"
+        ],
+        "pool_manager": [
+          "29134282350683096931601",
+          "35523216579846788223603061"
+        ],
+        "prices_hi": [
+          "2000000000000000000000",
+          "1635687126882445219"
+        ],
+        "prices_lo": [
+          "2000000000000000000000",
+          "1635687126882445219"
+        ],
+        "reference_x96": "2770412663585868566501070471168",
+        "residual": [
+          "20048920383534037325",
+          "0"
+        ],
+        "scales": [
+          "1000000000000000000",
+          "1000000000000000000"
+        ],
+        "share_total": "109596881462090453217341",
+        "spot_x96": "2770412663585868565903505975153",
+        "ticks": [
+          [
+            68800,
+            74000
+          ],
+          [
+            71400,
+            72400
+          ]
+        ],
+        "trader": [
+          "9969801169872710994699901",
+          "64465575837353077101083291"
+        ]
+      },
+      "observations": [
+        {
+          "identity": "592e69565101b04f9a1e442311f450709f1bafebefbbfe5641872714c1497c2b",
+          "offset": 0,
+          "ready": false,
+          "sides": [
+            2,
+            2
+          ]
+        },
+        {
+          "identity": "592e69565101b04f9a1e442311f450709f1bafebefbbfe5641872714c1497c2b",
+          "offset": 240,
+          "ready": false,
+          "sides": [
+            2,
+            2
+          ]
+        },
+        {
+          "identity": "592e69565101b04f9a1e442311f450709f1bafebefbbfe5641872714c1497c2b",
+          "offset": 480,
+          "ready": false,
+          "sides": [
+            2,
+            2
+          ]
+        },
+        {
+          "identity": "592e69565101b04f9a1e442311f450709f1bafebefbbfe5641872714c1497c2b",
+          "offset": 600,
+          "ready": true,
+          "sides": [
+            2,
+            2
+          ]
+        }
+      ],
+      "operations": [
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 61025,
+            "cap": 24000000,
+            "estimate": 48820,
+            "padded": 61025,
+            "trace_gas": 48820
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "test trader allowance",
+            "call_gas": 57467,
+            "cap": 24000000,
+            "estimate": 45973,
+            "padded": 57467,
+            "trace_gas": 45973
+          },
+          "label": "test trader allowance",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "market movement",
+            "call_gas": 481462,
+            "cap": 24000000,
+            "estimate": 385169,
+            "padded": 481462,
+            "trace_gas": 308136
+          },
+          "label": "market movement",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": [
+            {
+              "delta": [
+                "3359922016499525254726",
+                "-4687476275179377318489083"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1016357931614851668999704",
+              "spot_after_x96": "3130082436095569179049911120288",
+              "target_pool": true,
+              "tick_after": 73533
+            }
+          ]
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 50510,
+            "cap": 24000000,
+            "estimate": 40408,
+            "padded": 50510,
+            "trace_gas": 40408
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 50510,
+            "cap": 24000000,
+            "estimate": 40408,
+            "padded": 50510,
+            "trace_gas": 40408
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 54025,
+            "cap": 24000000,
+            "estimate": 43220,
+            "padded": 54025,
+            "trace_gas": 43220
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 54025,
+            "cap": 24000000,
+            "estimate": 43220,
+            "padded": 54025,
+            "trace_gas": 43220
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209600,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1053338,
+            "cap": 24000000,
+            "estimate": 842670,
+            "padded": 1053338,
+            "trace_gas": 839870
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209840,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209840,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209840,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209840,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [
+            [
+              "0",
+              "469238556003518766615"
+            ]
+          ],
+          "elapsed": 1209840,
+          "gas": {
+            "action": "harvest",
+            "call_gas": 1081128,
+            "cap": 24000000,
+            "estimate": 864902,
+            "padded": 1081128,
+            "trace_gas": 726552
+          },
+          "label": "harvest",
+          "ledger_event_sha256": "78e96ccff09810dec98d43b7c61c81a4b3ec73389443bede3d13663eaa0921d9",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1209840,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1051240,
+            "cap": 24000000,
+            "estimate": 840992,
+            "padded": 1051240,
+            "trace_gas": 838192
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210080,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210080,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210080,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210080,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210080,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1051240,
+            "cap": 24000000,
+            "estimate": 840992,
+            "padded": 1051240,
+            "trace_gas": 838192
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210200,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210200,
+          "gas": {
+            "action": "observe",
+            "call_gas": 1391548,
+            "cap": 24000000,
+            "estimate": 1113238,
+            "padded": 1391548,
+            "trace_gas": 1110438
+          },
+          "label": "observe",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210500,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210500,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57510,
+            "cap": 24000000,
+            "estimate": 46008,
+            "padded": 57510,
+            "trace_gas": 46008
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210500,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [],
+          "elapsed": 1210500,
+          "gas": {
+            "action": "simulated round",
+            "call_gas": 57525,
+            "cap": 24000000,
+            "estimate": 46020,
+            "padded": 57525,
+            "trace_gas": 46020
+          },
+          "label": "simulated round",
+          "ledger_event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "plans": [],
+          "swaps": []
+        },
+        {
+          "collected": [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "elapsed": 1210500,
+          "gas": {
+            "action": "replace",
+            "call_gas": 14735077,
+            "cap": 24000000,
+            "estimate": 11788061,
+            "padded": 14735077,
+            "trace_gas": 10874761
+          },
+          "label": "replace",
+          "ledger_event_sha256": "6180b7fd9ac6860274a6b007afd5ea2cd912a912484113d5e24d48057badd8a5",
+          "plans": [
+            {
+              "amount": "18760817573069050639909",
+              "expected_output": "11893894942599221792",
+              "revision": 1,
+              "zero_for_one": false
+            }
+          ],
+          "swaps": [
+            {
+              "delta": [
+                "11893894942599221792",
+                "-18760817573069050639909"
+              ],
+              "fee_ppm": 10020,
+              "liquidity_after": "1012000000000000000000000",
+              "spot_after_x96": "3131536479104306050197698066021",
+              "target_pool": true,
+              "tick_after": 73542
+            }
+          ]
+        }
+      ],
+      "side": 2,
+      "swaps": [
+        {
+          "delta": [
+            "11893894942599221792",
+            "-18760817573069050639909"
+          ],
+          "fee_ppm": 10020,
+          "liquidity_after": "1012000000000000000000000",
+          "spot_after_x96": "3131536479104306050197698066021",
+          "target_pool": true,
+          "tick_after": 73542
+        }
+      ]
+    }
+  ],
+  "deployment": false,
+  "elapsed": 1210500,
+  "entrant_is_trader": false,
+  "epochs": {
+    "confirmation": 600,
+    "gap": 300,
+    "interval": 43200,
+    "main_bps": 6000,
+    "reference": 1
+  },
+  "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "initial_checkpoint": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+  "keeper_is_governance": true,
+  "public_transactions": 0,
+  "rights": {
+    "active": 1000,
+    "active_by_weight_1_2_3": [
+      600,
+      300,
+      100
+    ],
+    "allocation_nodes": 4094,
+    "deposit_usd": "110140000000000000000000",
+    "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+    "minted": 1000,
+    "owner_count": 2,
+    "rights_sha256": "12733ca74aef8b13603e7ecd021b47f2404fcd5d079c2911b6c4a4d500a23e4d",
+    "royalty_weight": 1500,
+    "shares": "109596881462090453217341"
+  },
+  "sealing": false,
+  "snapshots": {
+    "after1": "8e1df0a2a33ea378d50c11b0e2313abfe7851307dc9f682e58046bd0ad675d4d",
+    "after2": "a2c7f128ceb6279ebaa7282c93682d3b238b7177124bdd510d5793d1b5833ebe",
+    "after3": "d6a29570982eb46625aabf52f9e862530e8ca8f4331ab30ebefad9251c1229b1",
+    "after4": "d68a7982330b887d6b3ee8af371d31e54205156bd8e249b5c18cc6a978f99180",
+    "before1": "7b23df03f094802073730a5437bb4e2ad1ff0d6db1384babebf4a6b6f1b30ce4",
+    "before2": "b9331dc902fe6df1cc47231449a6d683a15c772f810177bf3a645f23358396c4",
+    "before3": "a39b6d83bdce6970d1c2ecbae2a8008de51b7de3575668bf9203e44a3ae6be36",
+    "before4": "6c5a3caf665399562fde279e1cdbd4a6e8058667efc484aba0d5c4d11a9dc26f"
+  },
+  "trader_is_keeper": true
+}

@@ -600,6 +600,14 @@ and original fee policy; no new transaction is needed to read its result.
 Unknown/hashless submissions remain unresolved work, not permission to delete,
 reset nonce, reinitialize the old journal or repeat the action from a new wallet.
 
+Before restarting, check [the observation window at key replacement](OPERATOR_MANUAL.md#pending-transactions-during-keeper-key-replacement).
+The bucket can retain ready evidence across a role change. A new worker must
+clear nonempty prior evidence and confirm the reset before resampling. A
+recovered price or a new signer alone cannot acknowledge a pending clear.
+The [V12 rotation check](../evidence/v12-rotation-20261214/INDEX.json) tested
+writer recovery with simulated receipt order. The [separate role check](../evidence/v12-market-risk-20261214/DISAGREEMENT.json)
+exercised projected contract permissions. Neither proves host isolation.
+
 Prepare the new sender's separate reviewed configuration and state identity.
 An unused wallet may use the explicit dry-run `--initialize-state` procedure;
 confirmed and pending nonces must both be zero, with no existing state file.

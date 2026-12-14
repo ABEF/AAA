@@ -1,0 +1,54 @@
+{
+  "base_commit": "5b3b085348c2b4d9963280c4b63c5ff3f7281c72",
+  "deployment": false,
+  "findings": [
+    "At 85.8% pool and 84.2% reference, independent same-side confirmation is absent despite close prices. Matched samples then pass readiness and jitter. A reference-only change one second later cancels submission and the guarded contract refuses the unchanged calldata.",
+    "On return of agreement, the contract can be ready before an observation clear. The unsigned restarted keeper still blocks that call. Only projected on-chain reset and fresh samples were exercised. No synthetic journal clear acknowledgement was invented.",
+    "After a new window, a revoked keeper fails protected calls. Authorized replacement can simulate a protected call against existing on-chain evidence. Old sender can still simulate permissionless collection. These are contract controls, not cutover instructions.",
+    "The four turnover branches use independent pre/post marks per call and one constant opening mark across the entire path. An increased-depth control uses the first exact pre-state. Decreased-depth results are constant-liquidity arithmetic only."
+  ],
+  "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "initial_overlay_sha256": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+  "instructions": [
+    "From repository root, reuse the exact private day-ten overlay and reviewed graph artifacts. New output path only.",
+    "python -I -B rehearsal/v12-market-risk/disagreement.py --anvil <PINNED_ANVIL> --cache cache-q03-fullgraph-20261203 --population cache-guard-graph-population-004 --prefix cache-serial-cohorts-2/private-reopened.json --output <NEW_DIR>",
+    "The child is PID checked. Only local empty blocks and projected call state are used. Synthetic unused, unfunded, nonce-checked sender and fresh dry-run schedule only. The scheduler clock follows the measured child head. The sampled delay is random, so regenerated times and hashes may differ.",
+    "python -I -S -B rehearsal/v12-market-risk/economics.py emits the deterministic report from the pinned TURNOVER.json. ETH then ZZZ, raw integer amounts, rational USD marks and half-even display rounding. Changes in trading inventory can dominate same-call costs. Do not treat either as external actor profit."
+  ],
+  "limitations": [
+    "No true live ordering, real signer, completeness of authority isolation, host fencing, chain inclusion, gas payment or live failure injection established. No independent market profit attribution, actual pool, sustainable return or manipulation-resistance guarantee.",
+    "The keeper uses the real scheduling and saved-reset logic with an isolated clock and RPC adapter. Roles are changed only in this simulated overlay. The transaction-order rotation model is separate from those role tests. No second-host or service adoption."
+  ],
+  "production_approved": false,
+  "release_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437",
+  "scope": "Guarded V12, P10 and Q06. Local independent reference changes, Access role reversal, unsigned keeper decisions, mark attribution and depth sensitivity.",
+  "sealing": false,
+  "source_and_receipt_sha256": {
+    "evidence/v12-keeper-faults-20261214/INDEX.json": "a37f80abb2373d8a692a6b765efd52e3258cf7adb8011e6094346503a9a40788",
+    "evidence/v12-market-risk-20261214/DISAGREEMENT.json": "7a54d41566e23f324dbb7d6079ce5468784839150033764214d567378271b55c",
+    "evidence/v12-market-risk-20261214/ECONOMICS.json": "7dd28bfcead7a205a3bcb2a9e76da6a3d229efe59e8ad96cf47b45cb4903c3a2",
+    "evidence/v12-rotation-20261214/INDEX.json": "2f2fc32b069c52b4c2ec50c42b1242477811025f05f6e90c37d626187b025324",
+    "evidence/v12-turnover-20261214/INDEX.json": "e26ec8edbae45712eb0bae300658b08abe6dcad4ff5b9401bb99efd77d30e08f",
+    "evidence/v12-turnover-depth-20261214/INDEX.json": "4ad40563b4b5054e020d2701344a16d85a5321fab9beff0fbd56cfc615df6a77",
+    "evidence/v12-turnover-oracle-20261214/INDEX.json": "0aec782ea8c14703ef718f1504f359fd4d3472802283f98afab44e5160634ccc",
+    "rehearsal/v12-cohorts/cohorts.py": "05fb8cbea1461f9e80db741658dc80490bb42cdc325ebc96de6a380642d488e2",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "rehearsal/v12-lifecycle/timing.py": "b14e87c0f887591ec18d7f0e7f839886cf089531dac739413de084835786efe8",
+    "rehearsal/v12-market-risk/disagreement.py": "7bc8b26047f1bd77b697ae130f08cb5f6019698b1121b222d77c3e70a9fb6282",
+    "rehearsal/v12-market-risk/economics.py": "c772ab48ed6e4c527bbe38c2edfbe66168a8e09c4f7442db0c9af9cda8860e49",
+    "rehearsal/v12-rotation/review.py": "050548c72d423f844f53b459d3344b8dea01aa80f346cfe7d1f0684ddd17692d",
+    "tests_python/test_keeper_v12_writer.py": "b2bc1fa7ae5a71e5c1d80ae4510c483ff485e0362380c32d35dd18fec9ed2377",
+    "zzz_ops/rebalance_confirmation.py": "77a41f2520be5d5c6768505e7bfe75f68db79d37f611062750ecd02f58185331"
+  },
+  "transactions_sent": 0,
+  "trial_notes": [
+    "The first large spot-only divergence refused the raw Strategy read. The diagnostic confirmed Slippage. A separate smaller divergence exercises reference_disagreement.",
+    "The first schedule write refused an unset nonce. Initialization after an observation also refused the used sender. The lab now checks empty state and both child nonces before using a new synthetic sender.",
+    "Independent merging refused an undeclared account. Only the inspected empty EOA is added to the analysis map, with nonce-only deltas. One edit guard stopped a harness update and that same refusal repeated. A syntax error in an intermediate harness stopped before child startup. No operating journal or prior evidence changed."
+  ]
+}

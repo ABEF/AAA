@@ -1,0 +1,359 @@
+{
+  "at_initial_marks": {
+    "deposits": {
+      "raw": [
+        "13500000000000000",
+        "25086020189320419287"
+      ],
+      "usd": "61.79820026"
+    },
+    "end": {
+      "raw": [
+        "15821849369743500186",
+        "45742970830150890860114"
+      ],
+      "usd": "95096.29294742"
+    },
+    "funded_lp_increase": {
+      "raw": [
+        "626196325065090583",
+        "873872637433185796173"
+      ],
+      "usd": "2464.58951549"
+    },
+    "holder_net": {
+      "raw": [
+        "-2853831624010563095",
+        "-5447364853196094863075"
+      ],
+      "usd": "-13264.00305848"
+    },
+    "interim_net": {
+      "raw": [
+        "679109544049962500",
+        "899955731132469311448"
+      ],
+      "usd": "2606.59724930"
+    },
+    "market": {
+      "raw": [
+        "-3876476675492315300",
+        "3078371232003171715072"
+      ],
+      "usd": "-3482.77506871"
+    },
+    "principal_net": {
+      "raw": [
+        "-3480027949075653678",
+        "-6321237490629280659248"
+      ],
+      "usd": "-15728.59257397"
+    },
+    "replacement": {
+      "raw": [
+        "343535507431789705",
+        "-9425691816331735889595"
+      ],
+      "usd": "-12387.82523907"
+    },
+    "start": {
+      "raw": [
+        "18662180993754063281",
+        "51165249663157665303902"
+      ],
+      "usd": "108298.49780564"
+    },
+    "trader": {
+      "raw": [
+        "993357441237719005441",
+        "-1660246916141358745779629"
+      ],
+      "usd": "-316305.05573665"
+    }
+  },
+  "holder_change_bps_at_initial_marks": "-1224.76334642",
+  "initial_prices_usd18": [
+    "2000000000000000000000",
+    "1387155076646443039"
+  ],
+  "mutation_refusals": [
+    "spot_after_x96",
+    "fee_ppm",
+    "liquidity_after"
+  ],
+  "rows": [
+    {
+      "asset_in": "ETH",
+      "day": 11,
+      "depth_screen": [
+        {
+          "additional_bps_of_post_fee_mark": "4.37558994",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 100,
+          "output_raw": "15183222598940903631683",
+          "total_shortfall_bps": "104.53174653"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "8.74735240",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 50,
+          "output_raw": "15176581949011224376354",
+          "total_shortfall_bps": "108.85970393"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "17.47941493",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 25,
+          "output_raw": "15163318060353198310554",
+          "total_shortfall_bps": "117.50427120"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "43.58426322",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 10,
+          "output_raw": "15123665137614624730411",
+          "total_shortfall_bps": "143.34754890"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "86.79025750",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 5,
+          "output_raw": "15058035798033676789648",
+          "total_shortfall_bps": "186.12061912"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "419.39164398",
+          "below_99pct_post_fee_mark": true,
+          "depth_pct": 1,
+          "output_raw": "14552818646952819420058",
+          "total_shortfall_bps": "515.38933971"
+        }
+      ],
+      "initial_mark_change_usd": {
+        "deposits": "27.00000000",
+        "interim_net": "695.77306643",
+        "market": "5859.38968801",
+        "replacement": "-5039.92408957",
+        "trader": "-619781.41014182"
+      },
+      "input_usd": "26101.40839754",
+      "mint_rounding_raw": [
+        2,
+        1
+      ],
+      "nominal_fee_usd": "261.53611214",
+      "observed_fee_ppm": 10020,
+      "same_call_cost_bps": "24.26552935",
+      "same_call_cost_usd": "272.84258067",
+      "same_call_mark_principal_usd": "112440.39917064"
+    },
+    {
+      "asset_in": "ZZZ",
+      "day": 12,
+      "depth_screen": [
+        {
+          "additional_bps_of_post_fee_mark": "5.06434474",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 100,
+          "output_raw": "13234705954095575517",
+          "total_shortfall_bps": "105.21360001"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "10.12356257",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 50,
+          "output_raw": "13228006835405946315",
+          "total_shortfall_bps": "110.22212447"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "20.22664856",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 25,
+          "output_raw": "13214628923134598800",
+          "total_shortfall_bps": "120.22397754"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "50.41366648",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 10,
+          "output_raw": "13174657049426331230",
+          "total_shortfall_bps": "150.10852154"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "100.32157511",
+          "below_99pct_post_fee_mark": true,
+          "depth_pct": 5,
+          "output_raw": "13108571932089951476",
+          "total_shortfall_bps": "199.51635293"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "482.25561826",
+          "below_99pct_post_fee_mark": true,
+          "depth_pct": 1,
+          "output_raw": "12602837335164314300",
+          "total_shortfall_bps": "577.62341696"
+        }
+      ],
+      "initial_mark_change_usd": {
+        "deposits": "0.00000000",
+        "interim_net": "661.17847922",
+        "market": "-7736.33893421",
+        "replacement": "-1354.09344604",
+        "trader": "483217.66407320"
+      },
+      "input_usd": "26750.86741460",
+      "mint_rounding_raw": [
+        1,
+        2
+      ],
+      "nominal_fee_usd": "268.04369149",
+      "observed_fee_ppm": 10020,
+      "same_call_cost_bps": "29.52345726",
+      "same_call_cost_usd": "281.45550641",
+      "same_call_mark_principal_usd": "95332.84125044"
+    },
+    {
+      "asset_in": "ETH",
+      "day": 13,
+      "depth_screen": [
+        {
+          "additional_bps_of_post_fee_mark": "4.01393412",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 100,
+          "output_raw": "14209866267082733630176",
+          "total_shortfall_bps": "104.17371450"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "8.02464720",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 50,
+          "output_raw": "14204164808904674105021",
+          "total_shortfall_bps": "108.14424024"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "16.03642574",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 25,
+          "output_raw": "14192775607200153387540",
+          "total_shortfall_bps": "116.07574075"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "39.99485815",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 10,
+          "output_raw": "14158717324368185292124",
+          "total_shortfall_bps": "139.79410967"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "79.67107298",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 5,
+          "output_raw": "14102315314306509468752",
+          "total_shortfall_bps": "179.07276883"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "386.05247881",
+          "below_99pct_post_fee_mark": true,
+          "depth_pct": 1,
+          "output_raw": "13666776611584831424107",
+          "total_shortfall_bps": "482.38423297"
+        }
+      ],
+      "initial_mark_change_usd": {
+        "deposits": "34.79820026",
+        "interim_net": "631.28439079",
+        "market": "2823.54220637",
+        "replacement": "-3757.43425013",
+        "trader": "-397328.83089225"
+      },
+      "input_usd": "23468.72238098",
+      "mint_rounding_raw": [
+        2,
+        1
+      ],
+      "nominal_fee_usd": "235.15659826",
+      "observed_fee_ppm": 10020,
+      "same_call_cost_bps": "24.19736776",
+      "same_call_cost_usd": "244.48239850",
+      "same_call_mark_principal_usd": "101036.77431305"
+    },
+    {
+      "asset_in": "ZZZ",
+      "day": 14,
+      "depth_screen": [
+        {
+          "additional_bps_of_post_fee_mark": "4.64322552",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 100,
+          "output_raw": "11893894942599221792",
+          "total_shortfall_bps": "104.79670040"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "9.28214113",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 50,
+          "output_raw": "11888374902029078877",
+          "total_shortfall_bps": "109.38913407"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "18.54706660",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 25,
+          "output_raw": "11877350177972810020",
+          "total_shortfall_bps": "118.56122500"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "46.23902676",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 10,
+          "output_raw": "11844398351206573612",
+          "total_shortfall_bps": "145.97571172"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "92.05241213",
+          "below_99pct_post_fee_mark": false,
+          "depth_pct": 5,
+          "output_raw": "11789883079281254123",
+          "total_shortfall_bps": "191.33004696"
+        },
+        {
+          "additional_bps_of_post_fee_mark": "443.91662232",
+          "below_99pct_post_fee_mark": true,
+          "depth_pct": 1,
+          "output_raw": "11371185073350908120",
+          "total_shortfall_bps": "539.66857777"
+        }
+      ],
+      "initial_mark_change_usd": {
+        "deposits": "0.00000000",
+        "interim_net": "618.36131286",
+        "market": "-4429.36802888",
+        "replacement": "-2236.37345332",
+        "trader": "217587.52122422"
+      },
+      "input_usd": "24039.71819978",
+      "mint_rounding_raw": [
+        1,
+        2
+      ],
+      "nominal_fee_usd": "240.87797636",
+      "observed_fee_ppm": 10020,
+      "same_call_cost_bps": "29.40851104",
+      "same_call_cost_usd": "251.92831458",
+      "same_call_mark_principal_usd": "85665.10364225"
+    }
+  ],
+  "scales": [
+    "1000000000000000000",
+    "1000000000000000000"
+  ],
+  "scope": [
+    "Holder inventory = principal plus funded LP liabilities, no royalty, gas, burn or dust.",
+    "Market motion changes inventory. Interim net includes new fee credits and deposit execution minus external additions.",
+    "Initial-price attribution is a fixed basket comparison. Per-call losses use distinct pre-call marks and are not additive.",
+    "Trader doubles as keeper. Its trade flows exclude gas. No separate keeper or attack profit inferred.",
+    "100% post-close depth matches raw output and ending sqrt price. Thinner depth assumes fixed size, same fee and no tick crossings.",
+    "Additional shortfall vs post-fee mark is illustrative. No live guard, re-optimization, route or profitability conclusion."
+  ],
+  "source_sha256": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab"
+}

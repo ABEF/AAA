@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "scope": "Unsigned V12 keeper replacement on Windows, Python 3.12.14. In-process synthetic scheduling and receipt decisions.",
+  "release_evidence": "evidence/v12-keeper-faults-20261214/INDEX.json",
+  "source_sha256": {
+    "rehearsal/v12-rotation/rotation.py": "da8a8887d9952a4388f9d454077eb729db5fd78680f44eba0b544df02dad4e07",
+    "rehearsal/v12-keeper/replay.py": "927a570e3a69f2874bc2fd76aff72214335e91c7324070b3b2f83f4c7d5178e2",
+    "evidence/v12-continuity-20261214/CAPTURE.json": "21495bdeeebfee56739a63465eb0ed3ca676f1a01d12c65a565be179df805fec"
+  },
+  "command": "python -I -S -B rehearsal/v12-rotation/rotation.py --fixture <private-capture-fixture.json>",
+  "independent_check": "python -I -S -B rehearsal/v12-rotation/review.py",
+  "private_fixture": "Earlier guarded read dataset only. The new synthetic controller changes its answer for keepers(address). Fresh-sender simulations map the from field to the sender in the captured responses. Runtime replies are synthetic code markers. No previous release journal is used.",
+  "design": [
+    "Each isolated case uses new temporary files. Old intent seeded with the real release writer after unused-sender initialization. No network, signer, service, live state, deployment or seal.",
+    "Model revocation at block 100 index 1. A successful old compound is at index 0. An old paid compound revert and a permissionless harvest success are at index 2 in distinct scenarios. Each includes synthetic gas accounting at 7 wei per unit.",
+    "Reject a foreign sender. Wait at depth 11. Recover at depth 12, even with no authorized sender. Verify old nonce, receipt anchor, exact cost, harvest and compound clocks, and failed-action retry deadline.",
+    "Two cold reader restarts after settlement require old authorization refusal, unchanged settled journal and no new receipt or simulation. Cross-sender opening refused. Do not initialize a replacement with nonzero latest or pending nonce.",
+    "Initialize a distinct clean journal only after settlement in this rehearsal. Two new dry simulations invoke four read methods. A fresh reader checks the empty pending slot and zero spend. Pending and hashless branches withhold cutover by procedure.",
+    "Each journal retains its own spend. The operator must account across the two wallets independently."
+  ],
+  "limits": [
+    "The model supplies receipt inclusion, status and index order. It does not execute Access.setKeeper, prove real contract authorization or measure market costs. The historical stable read replies do not simulate state changes resulting from the receipts.",
+    "Restart means reconstruction of the unsigned writer from disk. No process crash, independent host fencing, automatic prevention of concurrent senders or signing qualification. Human cutover remains required.",
+    "No production or operating approval."
+  ],
+  "preserved_lab_refusals": [
+    "The first lab expected a sender-text error. The real writer rejected cross-identity reuse earlier with journal_envelope.",
+    "The second lab expected a single fee event. The guarded two-position capture supplies two events. The final model keeps both and verifies the collection clock."
+  ],
+  "result": {
+    "cases": {
+      "after": {
+        "charged_wei": 544824,
+        "fresh_gas_spend": 0,
+        "fresh_nonce": 0,
+        "fresh_simulation_calls": 4,
+        "next_nonce": 1,
+        "old_blocked_after_settlement": true,
+        "old_clocks": [],
+        "old_journal_unchanged_after_rotation": true,
+        "order_index": 2,
+        "receipt_status": 0,
+        "reverted_cooldown": true
+      },
+      "before": {
+        "charged_wei": 56291606,
+        "fresh_gas_spend": 0,
+        "fresh_nonce": 0,
+        "fresh_simulation_calls": 4,
+        "next_nonce": 1,
+        "old_blocked_after_settlement": true,
+        "old_clocks": [
+          "compound",
+          "harvest"
+        ],
+        "old_journal_unchanged_after_rotation": true,
+        "order_index": 0,
+        "receipt_status": 1,
+        "reverted_cooldown": false
+      },
+      "hashless": {
+        "alternate_journal_opened": false,
+        "cold_restarts": 2,
+        "outcome": "held",
+        "polls": 0,
+        "prior_spend_unchanged": true
+      },
+      "no_receipt": {
+        "alternate_journal_opened": false,
+        "cold_restarts": 2,
+        "outcome": "held",
+        "polls": 2,
+        "prior_spend_unchanged": true
+      },
+      "public_harvest": {
+        "charged_wei": 6300000,
+        "fresh_gas_spend": 0,
+        "fresh_nonce": 0,
+        "fresh_simulation_calls": 4,
+        "next_nonce": 1,
+        "old_blocked_after_settlement": true,
+        "old_clocks": [
+          "harvest"
+        ],
+        "old_journal_unchanged_after_rotation": true,
+        "order_index": 2,
+        "receipt_status": 1,
+        "reverted_cooldown": false
+      }
+    },
+    "fixture_sha256": "31e48d57af210573f3e9623ef7a5bbf6fa8f85527c991dad554bc157ce0df6f8",
+    "release": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+  }
+}

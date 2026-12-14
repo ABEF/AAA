@@ -261,6 +261,40 @@ still count under all-in limits. Source spread, rounding and price uncertainty
 consume budget too. [Exact policies](EXECUTION_LOSS_POLICY.md), [fee-aware floor](EXECUTION_QUALITY.md).
 No failure automatically widens a parameter or permits an arbitrary recovery swap.
 
+### Compare repeated adjustments
+
+1. At each confirmed operation capture the pre- and post-call main, residual,
+   idle and compound amounts by asset. Include only value attributed to this
+   bucket. Price both inventories at the **same pre-call reference**. Reconcile
+   fee collection, reserve movements, swaps and integer mint costs before
+   attributing any remainder to execution. Check gas separately.
+2. For a period comparison, fix one initial price per asset and use it for all
+   balances and flows. Add funded individual and collective LP liabilities once.
+   Deduct net external contributions, add back withdrawals and claims, and
+   reconcile any conversions or transfers across the reporting boundary.
+   Keep royalties, buyback reserves and undistributed dust separate. Compare
+   keeper and trader wallets separately whenever the identities allow it.
+3. Investigate sustained value erosion even if every call passes. Compare
+   execution after withdrawing our positions, total and fee-adjusted shortfall,
+   funded earnings and time active. Check depth through initialized ticks,
+   including loss of other providers' liquidity. Review policy before changing
+   any limit. A different price vector at the next call changes the comparison.
+
+In the [four-adjustment trial](../evidence/v12-market-risk-20261214/ECONOMICS.json)
+each replacement used one swap and reduced principal by 24.20–29.52 basis points
+at that call's prices. The intermediate contributions and harvests had already
+credited the fees. Across the period the initial-price basket fell by $13,264.00
+after external additions, including a $2,464.59 increase in funded LP rewards.
+This measures changing token quantities at fixed prices. It includes inventory
+repositioning and cannot establish how much a trader extracted. The synthetic
+keeper and trader shared an address. Gas payments were outside the simulation.
+
+[Doubling external depth](../evidence/v12-turnover-depth-20261214/INDEX.json)
+held the first starting price and swap input constant and retained $5.65 more.
+The thinner-depth estimates use the same trade sizes in a single liquidity
+interval. They cannot establish actual quote acceptance, tick-crossing cost or
+the strategy's chosen size at a different depth.
+
 <a id="implemented-outside-only-upkeep-policy2"></a>
 
 ## Historical outside-only policy2

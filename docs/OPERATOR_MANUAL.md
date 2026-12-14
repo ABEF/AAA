@@ -3424,6 +3424,10 @@ instruction to alter geometry. [Exact diagnostic scope](KEEPER_COORDINATION.md#r
 
 ### Configure rebalance confirmation
 
+For repeated adjustments, follow the [holder cost comparison](LP_EXECUTION_POLICY.md#compare-repeated-adjustments).
+Check each call at its own prices and the entire period at one common price
+vector. The per-operation limit does not cap cumulative losses.
+
 The daemon now honors saved maturity/cooldown/jitter deadlines instead of
 always adding the full outer interval. A recent validated head plus
 monotonic elapsed time estimates local wake-up only; actual chain reads
@@ -3491,6 +3495,23 @@ Old deployments and journals retain their explicit historical profiles.
    renewal. Startup, observed pause and interrupted recovery preserve these
    requirements. A reverted reset or maintenance transaction cannot persist a
    deletion; recover the same hash and do not repeat an ambiguous action.
+
+**If prices diverge after scheduling.** Read `marketSides(bucket)`, `observations(bucket)`
+and `ready(bucket)` on RebalanceConfirmation at one confirmed block. Compare
+the physical and reference sides with the saved observation, policy and current
+main position. With reference confirmation enabled, either side alone is
+insufficient. Large deviations can also revert `Strategy.needsRebalance(bucket)`
+with `Slippage`. Treat a failed read as unknown and investigate the venue and
+feeds. Never enter an emergency bypass just to clear this warning.
+
+A return to matching prices can make `ready` true again before a reset lands.
+If the keeper recorded a reset, let it reconcile any pending transaction first,
+verify the canonical `resetObservation(bucket)` receipt and re-read the empty
+record. A new qualifying window and saved delay are required. Do not copy
+an old deadline or infer a clear from a failed transaction. The [isolated
+disagreement check](../evidence/v12-market-risk-20261214/DISAGREEMENT.json)
+verified that restart preserved the reset and separately simulated the clear. No
+operating receipt was created.
 
 Known confirmation renewal/reset deadlines follow pending recovery and precede
 optional nonce users. Unrelated job failures remain isolated; global authority,
@@ -3828,6 +3849,21 @@ allowance. Never edit historical `spent` entries to make a new review pass.
 Verify old-key rejection on a genuinely keeper-only function, new-key authority,
 matching deployment/source pins and a fresh dry run before the reviewed restart.
 NFT ownership, shares, earned rewards and on-chain timing do not reset.
+
+**Check the observation window during cutover.** At the same confirmed block
+check both `keepers(address)` and `keeperAuthorized(address)` on Access for
+both keys. A lifecycle restriction can hide a grant. Require the revoked key's
+mapping to be false. Simulate a protected call to verify rejection in an
+otherwise eligible state. Collection can still succeed from a revoked address. For each active bucket, read
+`RebalanceConfirmation.observations(bucket)` and `ready(bucket)`. The contract
+can accept a newly authorized key against the previous sender's ready window.
+The maintained keeper requires a clear on first seeing nonempty prior evidence.
+Resolve old pending work and preserve the reset across restarts. Confirm the
+clear before collecting fresh samples. If the role, reset or receipt is
+uncertain, keep automatic submissions stopped.
+[Five settlement scenarios](../evidence/v12-rotation-20261214/INDEX.json)
+and [projected role changes](../evidence/v12-market-risk-20261214/INDEX.json)
+exercise separate parts of this procedure.
 
 The [isolated Ubuntu record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/ubuntu-key-rotation-20261124/REVIEW.md)
 verifies the revocation-before-execution branch and separate replacement journal.

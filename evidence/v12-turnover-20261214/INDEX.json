@@ -1,0 +1,136 @@
+{
+  "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+  "base_commit": "5b3b085348c2b4d9963280c4b63c5ff3f7281c72",
+  "controls": [
+    [
+      "residual",
+      "Position inventory discrepancy"
+    ],
+    [
+      "pool_manager",
+      "Custody conservation"
+    ],
+    [
+      "keeper",
+      "Actor identity"
+    ]
+  ],
+  "conventions": [
+    "Paired quantities and cash balances are raw integer strings in ETH then ZZZ order. prices_lo and prices_hi are USD18 per full asset. Divide by the corresponding scales. Group reference marks for the intervening operation and replacement are separate.",
+    "Elapsed timestamps count seconds from the original guarded population anchor. Each of four days first moves the market to 85.8% of the actual rounded side. Side 1 is rising ZZZ in ETH, side 2 falling. Keep independent and physical oracle inputs distinct. Lab reference feed updates intentionally agree with the intended spot. This does not demonstrate independent markets.",
+    "move_before and move_after bracket the trader. intervening.before and .after bracket one growth or harvest. before and after bracket only Vault.rebalance. Main and residual are floor-valued physical inventories. Idle is attributed to the same bucket. Compound, burn and dust are funded fee reserves. Individual plus collective equals liability. Never count them twice.",
+    "The trader and authorized keeper are the same governance EOA in the historical fixture. Count this balance once. The entrant owns NFT 1000 and is separate. Only movement calls changed the trader balance. No beneficiary gain or live ordering guarantee follows from this role setup.",
+    "operations retains the actual chronological calls. Top-level cycle gas, swaps and collected repeat the last replacement for convenience. Signed swap delta is from the PoolManager caller side. Negative is paid, positive is received. Fee units are ppm. Gas is estimated separately and never debited in this call-only projection.",
+    "Gas budgets preserve full padding with ceil rounding. Contributions are 32M with 20 percent. The other lab calls use 24M with 25 percent. Minimum liquidity in these simulations is 1 and contribution policy is 300 bps. A simulated input is not a production quote."
+  ],
+  "deployment": false,
+  "gas_by_action_padded": {
+    "approve exact ZZZ": {
+      "count": 1,
+      "maximum": 57482,
+      "sum": 57482
+    },
+    "entry": {
+      "count": 2,
+      "maximum": 13021887,
+      "sum": 25156545
+    },
+    "harvest": {
+      "count": 2,
+      "maximum": 1081128,
+      "sum": 2162256
+    },
+    "market movement": {
+      "count": 4,
+      "maximum": 481462,
+      "sum": 1715011
+    },
+    "observe": {
+      "count": 16,
+      "maximum": 1411349,
+      "sum": 18322552
+    },
+    "replace": {
+      "count": 4,
+      "maximum": 14735077,
+      "sum": 58470546
+    },
+    "simulated round": {
+      "count": 96,
+      "maximum": 61025,
+      "sum": 5472680
+    },
+    "test trader allowance": {
+      "count": 2,
+      "maximum": 57467,
+      "sum": 114934
+    }
+  },
+  "isolation": [
+    "The matching private fixture cache, pinned movement plan, actor artifact and checkpoint are required. Begin from day 10 after the second dual opening and final harvest at 1000 active. Carry all successful simulated diffs serially. Reuse earlier proofs only to establish this anchor.",
+    "PID-checked child Anvil, fresh private folder. Empty local time steps preserve the account trie. Calls, gas estimates and traces use current overlays. No public RPC, wallet submission, sealer, actual journal, existing service or live signer.",
+    "Only synthetic feed refreshes and ordinary protocol calls. No role, mode or range setting changed. Cycles share one state, with no reset. Each move and maintenance cost is counted once."
+  ],
+  "limitations": [
+    "Fixed scenario delays cover endpoints and intermediate waits. The harness does not exercise production jitter entropy or keeper scheduling, nor prove uninterrupted truth between observations.",
+    "One synthetic market, same-identity fixture actor, 1000 active NFTs and two holder addresses. No qualified depth, production oracle, actual keeper cost, live MEV, independent actor or long-run economic guarantee.",
+    "The last checkpoint is fixed to this source and exact private state. No authorization for deployment, adoption or launch."
+  ],
+  "production_approved": false,
+  "public_transactions": 0,
+  "result": "PASS for this synthetic, sampled sequence",
+  "sealing": false,
+  "source_and_receipt_sha256": {
+    "evidence/v12-cohorts-20261214/INDEX.json": "e90fa4be2758f759e0a535df779d0148958e6d13f7708f3edd461aee7eb7a79b",
+    "evidence/v12-cohorts-20261214/REOPENED.json": "eae7722026a75c4babb67a4b914c3215e66c8205c20bb8b010a97458978b7bcc",
+    "evidence/v12-guard-graph-20261213/GAS.json": "f08a833c53bd536027940b44a51eb7c2636712887ac4c9051821d1e53a74b679",
+    "evidence/v12-guard-graph-20261213/INDEX.json": "b367a306cf2dd011fe874212772ab60040baaeb69c9c6b03eb6a216c4c6ce456",
+    "evidence/v12-guard-graph-20261213/POPULATION.json": "ab5422c59d33e98b8296a0885a6b040220f84e20cbfa6e2c1da9762cc1fa4033",
+    "evidence/v12-turnover-20261214/MINT_DEBT.json": "d3898bd5778c0fd4419ae818aa3e6338c7365a9988265e4dc0c962e114fdac85",
+    "evidence/v12-turnover-20261214/TURNOVER.json": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab",
+    "rehearsal/v12-aging/aging.py": "252c06e28f8710e5c57235b7fa5a891ef5a46dc2a883b63b8191860b001926f7",
+    "rehearsal/v12-aging/settle.py": "71b9171d480110f984011b49bf3925b157534db3855587abfaada0a85205b097",
+    "rehearsal/v12-cohorts/cohorts.py": "05fb8cbea1461f9e80db741658dc80490bb42cdc325ebc96de6a380642d488e2",
+    "rehearsal/v12-cohorts/ledger.py": "21dcd85d020c61f850e9ea9b9c91b1e55c8992a40eefcfcae8e1b21b0bbe9389",
+    "rehearsal/v12-continuity/journey.py": "f39753d42ef3312cebe83a282b173ae38aa27655319af4c5b080dd4d7a611a4e",
+    "rehearsal/v12-continuity/market_move.py": "3efb1f4462e18672b60778ab7f5e6684626abd28f23417d67c546bf674a137be",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-graph/accounting.py": "679a4078ffc67e00b9774dd63b2f354615a0f593a0a9cac2a36bfd166e2c2acf",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/cohort.py": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-guard-graph/seed.py": "3830b01306a86915ce730cbf562f53fc4a73ab181fce73b9c74710f5133db12f",
+    "rehearsal/v12-lifecycle/closing_fees.py": "d78fcf9681d59fe5ee55b203f2159a23d965f829376a7fb17aeea56cb04ba84c",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "rehearsal/v12-lifecycle/swing.py": "7e0b454d3a4a13e59975dace44749f0f4ffebb0996974f0b3dafbe57f8a0eefc",
+    "rehearsal/v12-lifecycle/timing.py": "b14e87c0f887591ec18d7f0e7f839886cf089531dac739413de084835786efe8",
+    "rehearsal/v12-turnover/mint_debt.py": "7b92625b1f21aafdfb2648d3717fcddf4d7051616778e4b15e5147af0e5b2601",
+    "rehearsal/v12-turnover/ordinary.py": "66fdd532ac0385a9aae77b8c0150e917c86f76fcf8ed8c8046dc20d76f37558e"
+  },
+  "stages": [
+    {
+      "calls_excluding_setup": 3221,
+      "command": "python -I -B rehearsal/v12-turnover/ordinary.py --cache <Q03_FULLGRAPH> --population <GUARDED_V12_POPULATION> --anvil <PINNED_ANVIL> --output <NEW_DIR> --prefix cache-serial-cohorts-2/private-reopened.json",
+      "outcome": "PASS",
+      "receipt": "TURNOVER.json",
+      "receipt_from": "<NEW_DIR>/result.json"
+    },
+    {
+      "calls_excluding_setup": 0,
+      "command": "python -I -B rehearsal/v12-turnover/mint_debt.py --ledger evidence/v12-turnover-20261214/TURNOVER.json --output <NEW_RESULT_FILE>",
+      "outcome": "PASS",
+      "receipt": "MINT_DEBT.json"
+    }
+  ],
+  "unexpected_failures": [],
+  "verified": [
+    "Four ordinary replacements alternate rising, falling, rising, falling. The 43200-second cooldown, ordinary nonmanual condition, 600-second confirmation, 300-second maximum gap and same-side physical/reference match all hold. Samples at offsets 0, 240, 480 and 600 report ready only at 600. Execution follows after fixed test waits 60, 173, 241 and 300 seconds.",
+    "At offset 240 in each cycle the holder contributes 27 USD in ETH, the Vault harvests, the holder contributes 41 USD in ZZZ, or the Vault harvests respectively. Existing identity and observation start survive each intervention. All four replacement harvests therefore collect zero. Intermediate fees remain in the corresponding operation row.",
+    "Both positions are replaced on every cycle, with old position liquidity and relationship cleared. Final dual IDs 16 and 17. Physical amounts and custody, reserve backing, 80/10/5/5 arithmetic, both share trees and all activation rights checked after each replacement.",
+    "Eight checkpoint digests are retained for independent LP accounting. The separate offline rational mint-debt check explains every residual difference as rounded mint debt minus immediate rounded close, six raw units of each asset across all four replacements. Cash reconciliation counts the fixture trader once and checks each of twelve stages."
+  ],
+  "workload": "P10 guarded V12 alternating ordinary adjustments with the optional residual already enabled"
+}

@@ -1,0 +1,29 @@
+{
+  "attempts": [
+    "The first setup refused an in-memory tuple versus its serialized JSON list. No external market action or rebalance occurred. The comparison now uses the same canonical JSON hash on both sides.",
+    "Fresh PID-checked Anvil child. Reused the pinned pre-adjustment state and prior cycle 1 receipt. Three new simulated calls under 24M gas with full 25 percent padding. No earlier scenario rerun."
+  ],
+  "base_revision": "5b3b085348c2b4d9963280c4b63c5ff3f7281c72",
+  "command": "python -I -B rehearsal/v12-turnover-depth/depth.py --cache <Q03_FULLGRAPH> --population <GUARDED_V12_POPULATION> --anvil <PINNED_ANVIL> --output <NEW_DIR> --prefix cache-serial-turnover-1/private-before1.json",
+  "controls": [
+    "Only the approved external actor owner supplied liquidity, through provide with exact native value and ZZZ allowance. Both deposits and allowance consumption verified. The same fixture EOA also holds governance and keeper permissions.",
+    "The additional external position left holder balances, main and residual inventory, initial price, clocks, readiness and all marks unchanged. The ordinary guarded dual replacement kept all NFT rights and retained the required active main allocation.",
+    "Signed deltas and paired raw quantities are ETH then ZZZ. Post-close external liquidity doubled, swap input and ppm fee stayed equal. Both v4 mint debts and reserve flows reconcile. Principal includes both positions, idle and compound marked at identical pre-operation USD18 lower bounds. Gas is separate."
+  ],
+  "limitations": [
+    "One synthetic upward change. The actor has no removal method. Neither swap crosses its added ticks. No aligned boundary lies within this sampled price change. No continuous depth, dependency, profitability or live provider inference.",
+    "The provider deposits before the guarded call. There is no intervening transaction inside the atomic close and redeployment. No public calls, signer, deployment, sealing or service adoption."
+  ],
+  "production_approved": false,
+  "result": "PASS for one upward-depth comparison on synthetic guarded V12",
+  "source": "<NEW_DIR>/result.json",
+  "source_and_receipt_sha256": {
+    "evidence/v12-turnover-20261214/INDEX.json": "e26ec8edbae45712eb0bae300658b08abe6dcad4ff5b9401bb99efd77d30e08f",
+    "evidence/v12-turnover-20261214/TURNOVER.json": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab",
+    "evidence/v12-turnover-depth-20261214/DEPTH.json": "5f3219f41e676e89e170f45078aea214ae31f69d5a1f1972bfe70368ad6e7095",
+    "rehearsal/v12-continuity/market_move.py": "3efb1f4462e18672b60778ab7f5e6684626abd28f23417d67c546bf674a137be",
+    "rehearsal/v12-turnover-depth/depth.py": "5a1c111d48e7be4da69fd2377b0529bf0af851a31b7b259527d8b96ef18f9b22",
+    "rehearsal/v12-turnover/mint_debt.py": "7b92625b1f21aafdfb2648d3717fcddf4d7051616778e4b15e5147af0e5b2601",
+    "rehearsal/v12-turnover/ordinary.py": "66fdd532ac0385a9aae77b8c0150e917c86f76fcf8ed8c8046dc20d76f37558e"
+  }
+}
