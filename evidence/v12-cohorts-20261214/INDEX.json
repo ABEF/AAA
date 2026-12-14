@@ -1,0 +1,122 @@
+{
+  "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+  "base_commit": "c655bd191dfab7d46f2121452b113c0d56f923fe",
+  "deployment": false,
+  "expected_refusals": [
+    [
+      "previous holder",
+      "Unauthorized"
+    ],
+    [
+      "ETH then broken royalty",
+      "Atomic rollback"
+    ]
+  ],
+  "isolation": [
+    "The first two commands use fresh PID-checked Anvil children. Each begins at the exact 999-active base and overlays the pinned single-main state. Time advances in empty local blocks only. Inputs require matching private caches, including cache-lifecycle-timing-1/private-merged.json and the movement script fixture.",
+    "Each successful action carries its exact call-only state diff. eth_estimateGas, padded eth_call and debug_traceCall outcomes are checked. The second stage imports the prior terminal state and successful logs verbatim. Private data stay outside Git.",
+    "The third stage authenticates the same population and reads only the pinned terminal image and event record. Claims are checked against both original currency logs and holder payment deltas."
+  ],
+  "limitations": [
+    "One synthetic market, two holder addresses, simulated depth, mock feeds and 64 instances of one ERC20 runtime. A real-token compatibility review, live authority wrappers and real provider fees remain separate.",
+    "The market changes here are operator geometry adjustments. Ordinary confirmation-window and jitter checks were outside this extension. All clocks are sampled. No continuous operating acceptance.",
+    "Three assets have individual RPC getter comparisons at day 7. The 65-asset check at day 10 uses complete pinned private storage. The overlap cannot be counted twice. The LP per-ID replay has separate evidence."
+  ],
+  "limits": {
+    "activation_growth": [
+      32000000,
+      120
+    ],
+    "maintenance_and_lab": [
+      24000000,
+      125
+    ],
+    "meaning": "Gas ceiling, percent of estimate rounded up. Entry uses the existing reviewed 300 bps contribution policy and synthetic minimum liquidity input of 1.",
+    "selected_claims": [
+      12000000,
+      120
+    ]
+  },
+  "padded_gas": {
+    "activation": 26300064,
+    "growth": 12788189,
+    "harvest": [
+      1492668,
+      1514090
+    ],
+    "replacement": [
+      14241173,
+      12642219,
+      14491849
+    ],
+    "selected_claim_max": 1078670
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "result": "PASS for this synthetic projection",
+  "sealing": false,
+  "source_and_receipt_sha256": {
+    "evidence/v12-cohorts-20261214/LEDGER.json": "81c903cbdf63998cbaa72b4948713a9cba7b363d3ecdd920d2fd107b534e1e4d",
+    "evidence/v12-cohorts-20261214/REOPENED.json": "eae7722026a75c4babb67a4b914c3215e66c8205c20bb8b010a97458978b7bcc",
+    "evidence/v12-cohorts-20261214/STAGGER.json": "b01de2c90d1848192d25b4dc6c03fdd73fa8655441bc40e0074fa104b509fd72",
+    "evidence/v12-guard-graph-20261213/GAS.json": "f08a833c53bd536027940b44a51eb7c2636712887ac4c9051821d1e53a74b679",
+    "evidence/v12-guard-graph-20261213/INDEX.json": "b367a306cf2dd011fe874212772ab60040baaeb69c9c6b03eb6a216c4c6ce456",
+    "evidence/v12-guard-graph-20261213/POPULATION.json": "ab5422c59d33e98b8296a0885a6b040220f84e20cbfa6e2c1da9762cc1fa4033",
+    "profiles/fixed-artwork/src/libraries/ZZZFixedArtwork.sol": "ed069ee864701930b2f90aaaf7044258ab51db439f03a3b5594eb857607760d8",
+    "rehearsal/v12-aging/aging.py": "252c06e28f8710e5c57235b7fa5a891ef5a46dc2a883b63b8191860b001926f7",
+    "rehearsal/v12-aging/settle.py": "71b9171d480110f984011b49bf3925b157534db3855587abfaada0a85205b097",
+    "rehearsal/v12-cohorts/cohorts.py": "05fb8cbea1461f9e80db741658dc80490bb42cdc325ebc96de6a380642d488e2",
+    "rehearsal/v12-cohorts/ledger.py": "21dcd85d020c61f850e9ea9b9c91b1e55c8992a40eefcfcae8e1b21b0bbe9389",
+    "rehearsal/v12-cohorts/reopen.py": "baa29f41f021727ae6c76850e390ae59ee5ecbbb870646703513bfa368b96384",
+    "rehearsal/v12-continuity/journey.py": "f39753d42ef3312cebe83a282b173ae38aa27655319af4c5b080dd4d7a611a4e",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-graph/accounting.py": "679a4078ffc67e00b9774dd63b2f354615a0f593a0a9cac2a36bfd166e2c2acf",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/cohort.py": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-guard-graph/seed.py": "3830b01306a86915ce730cbf562f53fc4a73ab181fce73b9c74710f5133db12f",
+    "rehearsal/v12-lifecycle/closing_fees.py": "d78fcf9681d59fe5ee55b203f2159a23d965f829376a7fb17aeea56cb04ba84c",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "rehearsal/v12-lifecycle/swing.py": "7e0b454d3a4a13e59975dace44749f0f4ffebb0996974f0b3dafbe57f8a0eefc",
+    "rehearsal/v12-lifecycle/timing.py": "b14e87c0f887591ec18d7f0e7f839886cf089531dac739413de084835786efe8",
+    "src/ZZZRewards.sol": "d5d011e66799427d656283f677c8e7806b6c83cb06d15a775c2742104bb59a30",
+    "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf",
+    "src/libraries/ExactRoyaltyAllocation.sol": "16011c45d213be23e8841013c626a3afbe7e0f99d0cd316d1dd2c2cf983a7644"
+  },
+  "stages": [
+    {
+      "command": "python -I -B rehearsal/v12-cohorts/cohorts.py --cache <Q03_FULLGRAPH> --population <GUARDED_V12_POPULATION> --anvil <PINNED_ANVIL> --output <NEW_A>",
+      "outcome": "PASS",
+      "receipt": "STAGGER.json",
+      "scenario_calls_excluding_setup": 4729,
+      "scope": "Seven-day branch with 3000 final royalty claimable calls across three assets and backing checks for all 65."
+    },
+    {
+      "command": "python -I -B rehearsal/v12-cohorts/reopen.py --cache <Q03_FULLGRAPH> --population <GUARDED_V12_POPULATION> --anvil <PINNED_ANVIL> --output <NEW_B> --prefix <NEW_A>/private-final.json",
+      "outcome": "PASS",
+      "receipt": "REOPENED.json",
+      "scenario_calls_excluding_setup": 405,
+      "scope": "Day 9 opposite-side reopening and day 10 harvest. Includes all STAGGER cost rows and receipts once."
+    },
+    {
+      "command": "python -I -B rehearsal/v12-cohorts/ledger.py --cache <Q03_FULLGRAPH> --population <GUARDED_V12_POPULATION> --reopened <NEW_B>/private-reopened.json --output <NEW_B>/ledger.json",
+      "outcome": "PASS",
+      "receipt": "LEDGER.json",
+      "scenario_calls_excluding_setup": 0,
+      "scope": "Final complete receiver storage and backing. Offline comparison of 65000 balances including the three assets already sampled by getter."
+    }
+  ],
+  "unexpected_failures": [],
+  "units": "All receipt, allocation and payout amounts are in the individual currency\u2019s smallest units. The repayments arrays store mock number, zero-based NFT index and amount.",
+  "verified": [
+    "Two synthetic ERC20 contracts failed receiver reads across NFT 1000 activation at USD 125 in ETH. Currency 63 had allocated its opening amount before failing. Currency 62 still held the opening amount unallocated. Currency 61 remained healthy.",
+    "Only the healthy currencies enrolled the late NFT immediately. Mock63 recovered on day 2 with 71 raw pending units. Mock62 waited across ZZZ growth at USD 57 and consolidation, recovering on day 7 with 2053 pending units plus its original opening amount. Neither old balance went to the entrant. It later received two future units in each of mocks 61, 62 and 63.",
+    "Four selected payouts and four empty repeats across two wallet addresses. Round-trip transfer, previous-holder refusal and full rollback of a successful internal LP transfer followed by an unreadable royalty. ETH and ZZZ individual and collective reserves remained backed.",
+    "One guarded pool. Main ID 4 at entry, IDs 5 and 6 for dual management, single ID 7, then IDs 8 and 9 with the opposite market direction. Each adjustment used a governed geometry change after cooldown. The independent dual harvest on both sides used simulated real v4 pool trades.",
+    "The independently derived 65000 holder balances at the final checkpoint reconcile all 65 original-currency books, 3666 nonzero royalty-receiver storage words and six paid royalty debts. An extra storage check confirmed the mock failure controls off in all 64 terminal ERC20 states."
+  ],
+  "workload": "Guarded V12 single \u2192 dual \u2192 single \u2192 dual with overlapping currency outages"
+}

@@ -1,0 +1,26 @@
+Compiling 2 files with Solc 0.8.26
+Solc 0.8.26 finished in 12.20s
+Compiler run successful!
+
+Ran 1 test for test/Probe.t.sol:ImportProbe
+[PASS] testImportBoundary() (gas: 4307975105)
+Logs:
+  parked ETH: 17896333685750432494
+  parked ZZZ: 50407573041434589655125
+  records: 72104
+  funding legs: 71
+  export group high: 5730490
+  refused gas delta: 18987404
+  refused domain: 3
+  cursor: 0
+  end exclusive: 64
+  error bytes: 0
+  smaller group: 7961912
+  smaller group: 8409685
+  smaller group: 8473485
+  smaller group: 8409685
+  split gas delta: 33254767
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 55.39s (55.39s CPU time)
+
+Ran 1 test suite in 55.42s (55.39s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

@@ -1,0 +1,133 @@
+{
+  "accounting": [
+    "Compared ordered per-NFT digests after settlement, after commit, and after fully funded abort from the same precommit state.",
+    "Covered NFT ID, mint ordinal, owner, original recipient, stage, fixed order, membership, activation ordinal, weight, contributions, shares, group, bucket supply, 4,000 LP components, 65,000 royalty balances, royalty liabilities and cursors. Verified every funding and return delta.",
+    "Tested premature completion, altered row, premature commit, double funding, premature abort completion and claims on inactive peers. Four successful owner payouts per alternative at ordinal two, including ETH and ZZZ LP and two original royalty currencies."
+  ],
+  "base_commit": "c655bd191dfab7d46f2121452b113c0d56f923fe",
+  "changed_log_refusals": [
+    "positive funding legs",
+    "funding legs",
+    "records",
+    "restored rights",
+    "outer groups",
+    "effective owner payouts",
+    "cursor",
+    "split gas delta"
+  ],
+  "deployment": false,
+  "history": [
+    "The first test-name selector matched nothing and the runner refused it.",
+    "The default aggregate test counter stopped during frozen-rights checks. The new Forge test counter accommodates the entire multi-call rehearsal. It never sets an operational limit.",
+    "Initial wider import grouping reverted with no stage identifier. The final receiver also explicitly starts without the old seed sale cutoff. A separate control on the successful input isolated the wide-group refusal and rollback at LP slot 3. Empty revert data does not prove a specific opcode."
+  ],
+  "import_control": {
+    "domain": 3,
+    "end_exclusive": 64,
+    "first": 0,
+    "refused_gas_delta": 18987404,
+    "revert_data_bytes": 0,
+    "split_group_deltas": [
+      7961912,
+      8409685,
+      8473485,
+      8409685
+    ],
+    "split_total": 33254767,
+    "stale_cursor_rejected": true,
+    "unchanged_after_refusal": true
+  },
+  "inputs": {
+    "activated": 1000,
+    "aliases": 1,
+    "bucket_count": 1,
+    "checkpoint_sha256": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+    "config_sha256": "33badfb982174f3e61e9943132d049e45a7683490e53402d0dac4e9539dce2e8",
+    "generated_harness_sha256": "2cca8c39b28350728a17086aa5f308ae780f04983d4b11aa06da13b501d5f88e",
+    "initial_merged_genesis_sha256": "74237375134d2630c8e53d691cf60f5401490f229e18956b8ee866fd85ab681d",
+    "nfts": 1000,
+    "owners": 2,
+    "physical_ids": [
+      8,
+      9
+    ],
+    "royalty_currencies": 65
+  },
+  "limits": [
+    "Test-only groups of up to 8 unchanged coordinator pages for export. Import uses 4/4/4/2/8/4 pages in slot order. No production grouping contract. Totals exclude preparation, parking, checkpoint sync, retries, overhead and finality.",
+    "19M test call allowance. Aggregate 60B Forge harness counter covers both branches, setup, scans and assertions. Gas-left deltas are comparative only. No transaction or claim gas, fee, cold estimate, provider, operator wallet or sustained throughput qualification. Operational budgets and padding unchanged.",
+    "One synthetic market, two owner wallets, one ERC20 mock model. No escrow or live asset compatibility, historical owner recovery, reorg, concurrent relay, late receipts or independent operational acceptance."
+  ],
+  "preparation": [
+    "Restored the digest-pinned 10-day synthetic source after both ERC20 reads recovered.",
+    "Rebased the empty 39-role synthetic graph at disjoint identities. Preserved synthetic sealed flags. Modeled an already bound inert importer with its royalty deadline unset. No bootstrap, prepareImport or sealing proof.",
+    "Synchronized all 65 currencies, announced, paused and parked both legs, froze and settled six domains. Source and destination use existing guarded runtime templates."
+  ],
+  "production_approved": false,
+  "profile": "Guarded fixed-artwork V12, isolated EVM simulation only",
+  "public_transactions": false,
+  "sealing": false,
+  "source_and_receipt_sha256": {
+    "evidence/v12-cohorts-20261214/INDEX.json": "e90fa4be2758f759e0a535df779d0148958e6d13f7708f3edd461aee7eb7a79b",
+    "evidence/v12-lp-oracle-20261214/INDEX.json": "3272c0fad6568ac968779f92d64a1836c485bf131dceace53b3c17c1eef848c3",
+    "evidence/v12-replacement-20261213/INDEX.json": "166c0a587306ad9eedb7fe5a252a33488273229e03e5598d98618db761bedaf8",
+    "evidence/v12-replacement-20261214/MAXIMUM.txt": "22a1c16cac5524f44f6e7323ba3c4b58e8a85dd023d9d90ca2d4b4de16c8c1fe",
+    "evidence/v12-replacement-20261214/PROBE.txt": "7bbc64ded2b5e525fa3a3f19b006c42c4523cc66efcbc045f7f59b0cffec91e5",
+    "profiles/fixed-artwork/src/ZZZCanonicalHandoff.sol": "8953d0438c6e0a46b739e5895ca5c02708281d17bc5e08469ff3673677ca520d",
+    "rehearsal/v12-guard-graph/graph.json": "0b88797cfbee0bf255f3172a24696235ddeac97f205456e44685f164f060fafd",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-guard-graph/seed.py": "3830b01306a86915ce730cbf562f53fc4a73ab181fce73b9c74710f5133db12f",
+    "rehearsal/v12-replacement/Maximum.t.sol": "36b31173aef17f7df413df2477707cf411ebeda3290f22f00f4e6e4d90cf9e0d",
+    "rehearsal/v12-replacement/Probe.t.sol": "8a8afb79d9ab392b2297d2033cac9107450e8993f1ee5494577b95bff00ca31e",
+    "rehearsal/v12-replacement/maximum.py": "6c8031e3729e3c2091c0b4ee8bf304078edd336f1c0f58ef5c4fe4438ab72889",
+    "rehearsal/v12-replacement/peer.py": "5ca5093e9e104a1433224b5e6e29136e40be772cba1a7fec03fd3f5770b64477",
+    "rehearsal/v12-replacement/plan.py": "c3854eeab203790edb98ed3ed5c1482a906b43aed7c14caa4e05e2553e85afa1",
+    "rehearsal/v12-replacement/probe.py": "aa46457517f694b65e45dc818afc11211c7d0ebe803d5d743b477920f01f8dc7",
+    "rehearsal/v12-replacement/review_maximum.py": "879231466f9df6b7f4d51ed55cdb407beb49dd26bd696bb6b84d05f756f34a98",
+    "zzz_ops/guarded_v12.py": "50ad1b4cf898529e6b4e2c0d3d5df3f8ff9933672afc39a42c1c8ec5ed254b22",
+    "zzz_ops/v12_policy_history.py": "55a21db492bd7319adedc2b84570f44b9f8fcb7291e79bf8a96cc2e691e7c823"
+  },
+  "tools_sha256": {
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  },
+  "verified": {
+    "classified_backing": "0x0d13e1c28d338040983af1baee5ac619592ce88db1999688dce72c776580c0f1",
+    "counts": {
+      "commit": {
+        "direct": 18114,
+        "modeled_grouped": 2530
+      },
+      "funded_abort": {
+        "direct": 18186,
+        "modeled_grouped": 2602
+      }
+    },
+    "export_groups": 1130,
+    "frozen_rights": "0x1aa5ab9a132adb406994eb86b368682fa765ca58722b43e6864c3033dc6cc139",
+    "import_groups": 1320,
+    "legs": 71,
+    "observed_payouts": 8,
+    "page_calls": 18034,
+    "parked_eth_zzz_raw": [
+      "17896333685750432494",
+      "50407573041434589655125"
+    ],
+    "positive_legs": 71,
+    "records_by_domain": {
+      "fee_reserves": 5,
+      "lp_rewards": 3026,
+      "membership": 1001,
+      "nft": 1001,
+      "royalties": 66066,
+      "vault": 1005
+    },
+    "restored_rights": "0x1aa5ab9a132adb406994eb86b368682fa765ca58722b43e6864c3033dc6cc139",
+    "state_root": "0x60f97b644c0c6b0a935e74bf7ff0333c343d94ab28f0fe94f3d2adc1a14d65cd",
+    "successor_rights": "0x1aa5ab9a132adb406994eb86b368682fa765ca58722b43e6864c3033dc6cc139",
+    "test_gasleft_deltas": {
+      "export": 5730472,
+      "import": 15659162
+    }
+  }
+}

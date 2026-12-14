@@ -1,0 +1,11 @@
+{
+  "all_nonzero_words": 3666,
+  "backed_balances_sha256": "1fc08d78586328ee864f95a1189e60f08e41cc016094200313c76bbd3237d54c",
+  "checkpoint": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+  "compared": 65000,
+  "currencies": 65,
+  "holder_payments": 6,
+  "live_calls": 0,
+  "nft_per_currency": 1000,
+  "production_approved": false
+}

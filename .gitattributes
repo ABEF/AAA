@@ -642,3 +642,7 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /scripts/check-guarded-v12-consumers.py text eol=lf
 /scripts/check-local-deployment-evidence.py text eol=lf
 /zzz_ops/deployment_sequence.py text eol=lf
+/rehearsal/v12-cohorts/** text eol=lf
+/rehearsal/v12-lp-oracle/** text eol=lf
+/evidence/v12-cohorts-20261214/** text eol=lf
+/evidence/v12-lp-oracle-20261214/** text eol=lf

@@ -61,6 +61,20 @@ five fee cycles over 730 synthetic days with the two physical positions
 retained. It compares all 1,000 balances for one recovered currency and
 reconciles 2,000 LP components in aggregate. It does not rederive every LP
 phase, replay every intervening block or qualify provider throughput.
+
+The [ten-day extension](../evidence/v12-cohorts-20261214/INDEX.json)
+uses one pool, two wallets and a 999-active starting checkpoint. The
+[independent LP replay](../evidence/v12-lp-oracle-20261214/INDEX.json)
+distributes whole units eagerly from the observed harvests and share issues.
+It checks each effective phase and leaf at eight checkpoints, then compares
+2,000 component reads (4,000 amounts) at day ten. Three injected one-unit
+misallocations preserve total liabilities and fail the per-NFT check.
+The overlapping royalty check compares 3,000 day-seven getters and all
+65,000 day-ten amounts using receiver storage. These are overlapping checks.
+The fixture uses governed geometry changes after cooldown, two instances
+of the same faulty token model and synthetic depth. Earlier history,
+independent verification of share issuance and sustained operation remain open.
+
 The [new pending-receipt model](../evidence/v12-keeper-faults-20261214/INDEX.json)
 uses simulated time and three charged receipts. [Ubuntu 24.04](../evidence/v12-keeper-faults-20261214/UBUNTU.json)
 matched the Windows result exactly. Real provider behavior, sustained inclusion

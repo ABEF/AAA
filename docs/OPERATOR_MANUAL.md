@@ -636,6 +636,30 @@ Those counts depend on the fixture. Stop on any missing backing, duplicate
 payout or unexpected eligibility. Preserve the affected block and checkpoint.
 Never split funds manually or grant historical units to a late activation.
 
+#### Reconcile a second outage or LP change during recovery
+
+1. At one confirmed block, record each currency address, raw balance,
+   `accounted(asset)`, `liabilities(asset)`, `eligibleCount(asset)`,
+   `eligibleWeight(asset)` and `allocationCursor(asset)`. Record the last
+   trusted checkpoint and any deferred membership separately per currency.
+   Treat unreadable values as unknown. Do not retry a successful activation.
+2. Recover each currency independently. Anyone can call `sync(asset)` on
+   RoyaltyRewards with zero value after the balance read works. Recheck the
+   receipt, the previous cohort's credit and the next eligible cohort.
+   In the [two-fault rehearsal](../evidence/v12-cohorts-20261214/INDEX.json),
+   the second recovery was five days after the first. NFT 1,000 earned
+   neither currency's prior receipts, even after it added more ZZZ.
+3. At each change of LP ID, capture both old legs, the replacement IDs and
+   the actual collected balances. Reconcile ETH and ZZZ in raw units. For
+   each NFT compare `Rewards.claimableComponents(id,asset)` with individual
+   and collective credits less payouts. Rarity only affects royalties.
+   Track fee remainder, compound and buyback separately. A balanced total
+   alone can hide a one-unit credit to the wrong NFT or wrong component.
+4. After a transfer, confirm current ownership again. On a reverted mixed
+   claim, verify the LP and royalty debits both rolled back before reviewing
+   a healthy subset. A lost response requires receipt recovery first.
+   Stop the affected operation on any mismatch and keep the original evidence.
+
 #### Check the populated graph and respond to refusals
 
 The [39-instance rehearsal](ROBINHOOD_GAS.md#populated-guarded-v12-graph)
@@ -6088,8 +6112,28 @@ The NFT domain contains one header plus one record per minted NFT. For any
 nonempty collection the LP rewards domain includes 2,023 flat node rows.
 Export and import at most eight rows from one domain per call. Check every
 actual gas estimate and use a smaller batch as necessary. Preserve original
-`RecordExported` order and bytes. The [isolated V12 fixture](CANONICAL_HANDOFF.md#isolated-v12-verification)
-covered three NFTs and both outcomes. It does not qualify maximum workloads.
+`RecordExported` order and bytes. The [three-NFT test](CANONICAL_HANDOFF.md#isolated-v12-verification)
+and [1,000-NFT rehearsal](CANONICAL_HANDOFF.md#guarded-v12-replacement-rehearsal)
+exercise different states. Keep the direct-call budget. The grouped relay
+exists only inside a test.
+
+**If a relay fails or its receipt is missing**, stop and recover its hash
+first. Anyone can advance a valid page. Re-read both handoff IDs, phases,
+source state root, domain count, cursor and rolling root at one confirmed
+block. Reconcile exported records and successful imports with that prefix.
+If the cursor advanced, continue only from the verified new cursor.
+If it stayed put and only gas is limiting, simulate a smaller consecutive
+page from the same cursor. Never skip a row or relax an asset check.
+Stop on disagreement or any single-row failure. Before commitment, review
+the funded return procedure above if forward progress is unsafe.
+
+Before switching readers, compare every ordinal, owner, original mint
+recipient, artwork order, stage, shares, activation weight, claimable LP
+component and original-currency entitlement with the frozen snapshot.
+Check both backing deltas for each leg, including any external receipts
+separately. After abort repeat on the restored source, which can remain
+paused with parked principal. No holder payout should be sent as a test
+on a live system.
 
 ### Historical mint2 handoff comparisons
 

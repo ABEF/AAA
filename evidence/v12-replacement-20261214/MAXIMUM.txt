@@ -1,0 +1,26 @@
+Compiling 1 files with Solc 0.8.26
+Solc 0.8.26 finished in 6.56s
+Compiler run successful!
+
+Ran 1 test for test/Maximum.t.sol:MaximumTest
+[PASS] testMaximum() (gas: 21128502115)
+Logs:
+  parked ETH: 17896333685750432494
+  parked ZZZ: 50407573041434589655125
+  records: 72104
+  funding legs: 71
+  frozen rights: 0x1aa5ab9a132adb406994eb86b368682fa765ca58722b43e6864c3033dc6cc139
+  export group high: 5730472
+  import group high: 15659162
+  shared state root: 0x60f97b644c0c6b0a935e74bf7ff0333c343d94ab28f0fe94f3d2adc1a14d65cd
+  original page calls: 18034
+  outer groups: 2450
+  positive funding legs: 71
+  backing: 0x0d13e1c28d338040983af1baee5ac619592ce88db1999688dce72c776580c0f1
+  successor rights: 0x1aa5ab9a132adb406994eb86b368682fa765ca58722b43e6864c3033dc6cc139
+  restored rights: 0x1aa5ab9a132adb406994eb86b368682fa765ca58722b43e6864c3033dc6cc139
+  effective owner payouts: 8
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 193.87s (193.87s CPU time)
+
+Ran 1 test suite in 193.92s (193.87s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

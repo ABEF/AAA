@@ -290,6 +290,86 @@ The historical 2,801,123 internal gas peak covers selected steps on three
 NFTs. Do not multiply it by these counts. Measure the exact cold envelopes,
 wallet overhead, compressed posting fees, retries and finality separately.
 
+### Guarded V12 replacement rehearsal
+
+The [maximum-count replay](../evidence/v12-replacement-20261214/INDEX.json)
+started at the [reopened day-ten checkpoint](../evidence/v12-cohorts-20261214/INDEX.json).
+It used one pool, one alias, two owners, 1,000 activated NFTs and 65 royalty
+currencies. The receiver is a synthetic projection of the 39-role empty
+graph with an inert importer binding and an unset royalty deadline. These
+are fixture inputs. Bootstrap, preparation of the importer, sealing, escrow
+release and live constructor history still require independent checks.
+
+The source synchronized every currency, announced preparation, paused and
+parked positions 8 and 9 before freezing. Both coordinators processed all
+72,104 rows and compared the six domain roots. Each of the 71 funding legs
+had a positive balance. One fully funded snapshot was used twice.
+
+| Branch | Checked outcome |
+| --- | --- |
+| Commit | Source retired, successor operating, expired sale deadline preserved. |
+| Abort before commit | Import cancelled, each transfer reversed with exact deltas, original system operating but paused, principal parked. |
+
+The rights digest matched before and after each branch. It includes the
+artwork order, owner and original recipient, mint stage, activation order
+and weight, parked principal, contribution and shares, individual and
+collective LP amounts in ETH and ZZZ, royalty liabilities, cursors and
+all 65,000 NFT–currency amounts. Each branch exercised one holder's LP
+ETH, LP ZZZ, royalty ETH and one ERC-20 royalty claim and rejected claims
+on the inactive side. The two branches are mutually exclusive. Aborting
+after a successful commit is impossible.
+
+#### Experimental grouping only
+
+The [test harness](../rehearsal/v12-replacement/Maximum.t.sol) groups
+only relay work. It pins the handoff and initial cursor, reads the frozen
+source bytes again for import and checks the final cursor. Each coordinator
+call still handles at most eight rows. It never groups governance or funding.
+
+| Work | Direct coordinator calls | Simulated outer groups |
+| --- | ---: | ---: |
+| Export | 9,017 | 1,130 |
+| Import | 9,017 | 1,320 |
+| Freeze through commit, including controls and funding | 18,114 | 2,530 |
+| Freeze through fully funded abort | 18,186 | 2,602 |
+
+The final harness used up to eight pages per export group. Import groups
+used two pages for LP rewards, eight for royalties and four elsewhere.
+The [focused control](../rehearsal/v12-replacement/Probe.t.sol) refused
+a stale cursor. Grouping eight LP reward pages at cursor 0 failed within
+the 19M test call allowance, leaving the cursor and rolling root unchanged.
+The failure returned no reason bytes. Four groups of two pages each
+advanced to cursor 64, consuming 33,254,767 simulated gas units in total.
+This supports smaller groups in high-write domains. It does not establish
+a production gas limit, transaction cost or available relay.
+
+Keep the direct plan for operations. Validate actual per-call estimates,
+wallet overhead, retry costs, posting fees and finality. Fewer submissions
+can still cost more gas. The runner also charges all three rights scans,
+test scaffolding and both branches to one counter. Never use that number
+as a transaction limit or fee quote.
+
+#### Recheck this result offline
+
+From the repository root, verify the recorded logs and counts without
+a node or access to the private account files.
+
+```bash
+python3 -I -B rehearsal/v12-replacement/review_maximum.py \
+  evidence/v12-replacement-20261214/MAXIMUM.txt \
+  evidence/v12-replacement-20261214/PROBE.txt
+```
+
+For a changed scenario, the [runner](../rehearsal/v12-replacement/maximum.py)
+requires the matching private Q03 root (`--cache`), original guarded
+population directory (`--population`), day-ten `private-reopened.json`
+(`--checkpoint`), pinned `--solc` and `--forge` executables and a fresh
+private `--output` directory. The [boundary probe](../rehearsal/v12-replacement/probe.py)
+uses `--replay` pointing to the exact successful private output, the same
+two tools and a separate empty output path that does not yet exist.
+The Solidity files are templates for these runners. Never import either
+synthetic allocation into a service or use it for an approval decision.
+
 ### Historical mint2 budgets
 
 For `N=1000, B=1, L=1, A=2, R=1`, V11 has 6,302 rows. Using up to eight rows
