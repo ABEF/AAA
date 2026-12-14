@@ -62,8 +62,9 @@ retained. It compares all 1,000 balances for one recovered currency and
 reconciles 2,000 LP components in aggregate. It does not rederive every LP
 phase, replay every intervening block or qualify provider throughput.
 The [new pending-receipt model](../evidence/v12-keeper-faults-20261214/INDEX.json)
-uses simulated time and three charged receipts. A separate Ubuntu replay
-and sustained real inclusion measurements remain open.
+uses simulated time and three charged receipts. [Ubuntu 24.04](../evidence/v12-keeper-faults-20261214/UBUNTU.json)
+matched the Windows result exactly. Real provider behavior, sustained inclusion
+timing and physical crash recovery remain open.
 
 The V12 baseline covers 62 project sources, 49 concrete objects and 40 callable
 contracts with 948 functions, 40 constructors and 13 receive hooks. It records

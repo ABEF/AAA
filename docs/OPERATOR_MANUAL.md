@@ -768,7 +768,11 @@ block, canonical receipt and spend on the inclusion day. A paid revert still
 uses gas and earns no maintenance credit. A conflicting final header, missing
 hash or uncertain ledger requires reconciliation before any new work. Never
 resubmit on timeout or clear pending state to restore service.
-See [outage and spending checks](KEEPER_REHEARSALS.md#verify-receipt-recovery-after-an-outage).
+The [isolated Ubuntu check](../evidence/v12-keeper-faults-20261214/UBUNTU.json) matched
+the Windows result, including one paid revert and the first estimate above
+each spending limit. For a repeat, select the approved PoPL operations SSH
+identity explicitly and verify the host key. Keep all existing journals
+outside the test. See [outage and spending checks](KEEPER_REHEARSALS.md#verify-receipt-recovery-after-an-outage).
 Alert on a missed sample or repeated resets and record receipt delays, RPC
 latency, lost observation windows and paid reset costs separately. After a
 gap above 300 seconds, start fresh evidence. Never backdate a sample.

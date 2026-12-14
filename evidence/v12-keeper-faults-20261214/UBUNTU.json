@@ -1,0 +1,90 @@
+{
+  "base_commit": "8ff63d3edcb436451ffe8ea521afec9faf5a018f",
+  "date": "2026-12-14",
+  "deployment": false,
+  "entrypoint_sha256": "82da4231d0bd9df4d439ac012d1598aa7101ac7ec78aac18619f016112c4ff88",
+  "exit_stderr_bytes": 0,
+  "isolation": [
+    "DynamicUser=yes",
+    "PrivateNetwork=yes",
+    "PrivateTmp=yes",
+    "ProtectSystem=strict",
+    "ProtectHome=yes",
+    "NoNewPrivileges=yes",
+    "PrivateDevices=yes",
+    "MemoryMax=384M",
+    "TasksMax=24",
+    "RuntimeMaxSec=160s",
+    "CPUQuota=100%",
+    "LimitCORE=0"
+  ],
+  "limits": [
+    "No real provider, signer, chain transaction, live fee quote or wall-clock outage.",
+    "The test used temporary files and injected interruptions. It does not prove crash durability or cross-host recovery.",
+    "No operating configuration, original journal, signer, service or release adoption."
+  ],
+  "platform": "Ubuntu 24.04",
+  "production_approved": false,
+  "projection": {
+    "ambiguous": "operator_recovery_required",
+    "fault_run": {
+      "confirmed_receipts": 3,
+      "failed_delays": [
+        480,
+        960,
+        1920,
+        1920,
+        1920,
+        1920
+      ],
+      "final_header_rejected": true,
+      "healthy_waits": [
+        240,
+        240
+      ],
+      "included_gas": 28000000,
+      "outage_seconds": 9120,
+      "replay_after_interrupt": [
+        "pending_before_write",
+        "settled_after_replace"
+      ],
+      "spend_wei_by_inclusion_day": {
+        "2026-12-15": 840000000
+      },
+      "unsigned_budget": [
+        {
+          "estimate": 16000000,
+          "padded": 20000000,
+          "result": "fits"
+        },
+        {
+          "estimate": 16000001,
+          "padded": 20000002,
+          "result": "cost_cap"
+        },
+        {
+          "estimate": 19200001,
+          "padded": 24000002,
+          "result": "gas_limit_cap"
+        }
+      ]
+    },
+    "keeper_digest": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+  },
+  "projection_sha256": "b6ee6340e0fc92529872e370deec39aa00fd92055a539e02ff7ffa3e51e15768",
+  "python": "3.12.3",
+  "result_sha256": "ea2a18ddafa97a178b63c286c2d455a30f52999653c3e28b43069d50a4c7c342",
+  "schema": 1,
+  "scope": "Unsigned V12 outage model in a transient Ubuntu worker. Synthetic RPC, time, fee and journal inputs.",
+  "sealing": false,
+  "signer_used": false,
+  "source_index_sha256": "a37f80abb2373d8a692a6b765efd52e3258cf7adb8011e6094346503a9a40788",
+  "source_only_files": 40,
+  "status": 0,
+  "transactions_submitted": 0,
+  "transferred_bytes": 292572,
+  "transferred_sha256": "5f2437332c3fbbd0c67966b3c3265499c6fb2e301da1545274d3dccd0b08ba58",
+  "transport": "40 SHA-256 verified source files as RFC 4648 base64 strings in compact JSON, sorted by path, zlib level 9 on stdin. The isolated loader is a separate verified entrypoint.",
+  "uncompressed_bytes": 1011524,
+  "windows_projection_match": true
+}

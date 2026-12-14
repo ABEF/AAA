@@ -55,14 +55,31 @@ charges. At the synthetic price of 30 wei per gas, the three receipts use
 28 million gas **in aggregate**. The unchanged maintenance cap applies per
 transaction with 25% padding. The synthetic daily limit is a fixture input.
 
-The Windows result does not qualify Ubuntu. For a separately authorized
-Ubuntu repeat use the [isolated loader](../rehearsal/v12-keeper-faults/isolated.py),
-the same 38 verified sources, the exercise and only
-`tests_python/test_keeper_v12_writer.py`. Use the previous transient-unit
-isolation below, no signer, no network, fresh private storage and no operating
-journal. Verify the independently reviewed transfer digest and compare the
-result, including source identity. The previous Ubuntu result covers a
-different source release. Retain both on mismatch.
+The [Ubuntu 24.04 repeat](../evidence/v12-keeper-faults-20261214/UBUNTU.json) matched
+the entire Windows result with Python 3.12.3, including the 38-file identity,
+interrupted writes, unknown-hash refusal and daily spending boundaries.
+The injected failures do not measure real inclusion times or crash durability.
+
+For another authorized run, use the reviewed PoPL operations SSH identity
+explicitly (`-i "$approved_identity"`) with `IdentitiesOnly=yes`, public-key
+authentication, batch mode and strict host-key verification. Keep the key
+location in the private operations inventory. If the default identity fails,
+check the approved key selection before considering any credential change.
+Never send the SSH identity or a wallet signer to the worker.
+
+1. Match the exact 38 sources and the two additional files
+   `rehearsal/v12-keeper-faults/outages.py` and
+   `tests_python/test_keeper_v12_writer.py` against the Windows index.
+   Use base64 file contents in compact sorted path-keyed JSON compressed
+   with zlib level 9. Verify the independent transfer and loader hashes.
+2. Run the [isolated loader](../rehearsal/v12-keeper-faults/isolated.py)
+   as the separate entrypoint. Pass the transfer SHA-256 as its argument
+   and the compressed bytes on stdin. Require all recorded transient-unit
+   restrictions including a dynamic unprivileged user, private network,
+   private temporary files, read-only system, 384 MiB and 160 seconds.
+3. Require exit zero and compare the complete result with `local.result`
+   in the original index. Preserve both records on any mismatch. Leave live
+   services, signer, journals and heartbeat unchanged.
 
 ### Repeat adjustments and staggered activations
 
