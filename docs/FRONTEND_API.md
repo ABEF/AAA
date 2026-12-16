@@ -279,7 +279,7 @@ Live independent sources/routes remain unqualified. [Execution policy](LP_EXECUT
 
 ### V12 browser profile
 
-Use the [separate source](https://github.com/ABEF/AAA-website/tree/1cf2e3e52e286cedc4ae0ce52509b353e275f2cf/v12)
+Use the [separate source](https://github.com/ABEF/AAA-website/tree/843b72d620ca89da3696702cc0792a2f8a04a90c/v12)
 for an original fixed-artwork V12 deployment. See the [operator checklist](OPERATOR_MANUAL.md#review-the-v12-portfolio).
 The default release is null. A disconnected page is the expected result.
 The V12 source imports only the pure Keccak function from the earlier helper.
@@ -313,17 +313,49 @@ The source is intentionally limited to original history and a single epoch.
 
 The two POSTs support one funded claim or one contribution preview. Entry
 requests a 100-basis-point liquidity quote tolerance subject to all stronger
-limits. The review requires the same confirmed block as the displayed view,
-a maximum 60-second draft, exact calldata, policy schema 2, full 20% gas
-padding and the smaller of the confirmed block limit and 32M for Entry
-or 12M for claims. If the head advances, a new preview can be refused.
-Refresh the portfolio. A live test must measure this interaction before
-adoption. This is a display check. It cannot replace independent execution,
-approval, receipt, reorg and signing checks.
+limits. Keep the 60-second maximum draft life, exact calldata, policy
+schema 2, full 20% gas padding and the smaller of the confirmed block
+limit and 32M for Entry or 12M for claims.
+
+#### Verify unsigned previews across blocks
+
+A single POST can prepare against a newer confirmed block. The portfolio
+and its history stay at the original anchor. An identical anchor requires
+no extra read. For a strictly newer block with a distinct hash and a
+nondecreasing timestamp, validate the unsigned draft first. Then fetch
+`/v1/nfts/{id}/at/{block}/{hash}` for the same NFT at the original and new
+anchors, in that order. Both requests use the existing bounded transport.
+Neither may fall back to latest or synthesize a replacement draft.
+
+Check the original card again, then verify the owner, lifecycle, fixed
+traits, membership, share count, custody, LP identities and ranges. On a
+contribution, compare the current attached value with the new NFT proof.
+On growth also match the actual main ID, ticks and both physical legs.
+A price move alone can change the valuation. A claim requires an unchanged
+selected book, token and exact raw amount, even if a USD quote is missing.
+Both clocks still apply. Expiry, cancellation, a changed owner, an unknown
+anchor or any mismatch requires a fresh view. Never update portfolio
+balances from a simulation. The confirmation checks rely on the configured
+API and do not guarantee finality.
+
+For the [moving-block evidence](../evidence/v12-rights-20261216/PREVIEWS.json)
+use the new website revision above, the original private capture, pinned
+unsigned draft fixture and a new private output path. Use the same Node
+and Chrome setup as below.
+
+~~~powershell
+node rehearsal/v12-rights/moving.mjs "$website" "$originalCapture" "$pinnedDrafts" "$newPreviewReceipt"
+if ($LASTEXITCODE) { throw "Preview check refused" }
+~~~
+
+These are intercepted browser requests and modelled block changes. Measure
+actual fixed-block availability, confirmation depth, API lag and elapsed
+time before adoption. Signing, receipt recovery and reorg handling after
+submission require separate qualification.
 
 #### Reproduce the isolated browser check
 
-Use the exact original private capture and pins identified in
+Use the [original website revision](https://github.com/ABEF/AAA-website/tree/1cf2e3e52e286cedc4ae0ce52509b353e275f2cf/v12) with the exact original private capture and pins identified in
 [the browser evidence](../evidence/v12-delivery-20261216/WEB.json), with
 Node 24, Playwright and a disposable Chrome process. Set `NODE_PATH` to
 the parent of the Playwright package if needed and `POPL_CHROME` to the

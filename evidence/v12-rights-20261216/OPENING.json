@@ -1,0 +1,253 @@
+{
+  "checkpoints": [
+    {
+      "actions": 1320,
+      "active": 999,
+      "burn": [
+        "11709454855075858",
+        "32860120521567204"
+      ],
+      "components_sha256": "f52742501d9fb76ee7774f90edbc75bb30d3a3aa9ec072278c6e9b4bee8b0c98",
+      "compound": [
+        "0",
+        "0"
+      ],
+      "dust": [
+        4,
+        15
+      ],
+      "elapsed": 0,
+      "phase_sha256": "09b2461c6909367b3c5e1d1b35677e1e03bf11294d66b4d6ebe47711f30a9df8",
+      "positions": 1,
+      "stage": "start"
+    },
+    {
+      "actions": 1331,
+      "active": 1000,
+      "burn": [
+        "11709577723182105",
+        "32860120521567204"
+      ],
+      "components_sha256": "ca49c1599ef73f80ef9482de37cd47e026b257424a6b349b0fafe2c7d7e2bfe4",
+      "compound": [
+        "0",
+        "0"
+      ],
+      "dust": [
+        0,
+        0
+      ],
+      "elapsed": 3600,
+      "phase_sha256": "36d7138204d49902463085a605f23ac81a888084fa749bd585aa82c0322e6a2a",
+      "positions": 1,
+      "stage": "activated"
+    },
+    {
+      "actions": 1354,
+      "active": 1000,
+      "burn": [
+        "34126701732614917",
+        "11420365689329132484"
+      ],
+      "components_sha256": "e68b524c213921a6ea33d46c309ec373e59266b6e9ffe1532bd1fa08f4a30d7a",
+      "compound": [
+        "9587423595664534",
+        "11387505568807565280"
+      ],
+      "dust": [
+        10,
+        16
+      ],
+      "elapsed": 172800,
+      "phase_sha256": "a323bd2b00eb4e41e60a9e13eb4ae1721de883ae3120bf8fd533cd9b094ea34b",
+      "positions": 2,
+      "stage": "dual"
+    },
+    {
+      "actions": 1367,
+      "active": 1000,
+      "burn": [
+        "34126701732614917",
+        "11420365689329132484"
+      ],
+      "components_sha256": "8c40100019ef46cfcd7e501bef78befeeb5547f6e72cabb014f9616e8e7fafff",
+      "compound": [
+        "9587423595664534",
+        "11387505568807565280"
+      ],
+      "dust": [
+        10,
+        16
+      ],
+      "elapsed": 172800,
+      "phase_sha256": "a323bd2b00eb4e41e60a9e13eb4ae1721de883ae3120bf8fd533cd9b094ea34b",
+      "positions": 2,
+      "stage": "paid"
+    },
+    {
+      "actions": 1373,
+      "active": 1000,
+      "burn": [
+        "34126701732614917",
+        "11420411635571743993"
+      ],
+      "components_sha256": "135dde867e35e6bdd21774c4479cad3b833cafad83d78281c19d1448e7e5f23e",
+      "compound": [
+        "0",
+        "0"
+      ],
+      "dust": [
+        0,
+        0
+      ],
+      "elapsed": 259200,
+      "phase_sha256": "a8dff7ef8ead046e8b6d16340c2afbd291279c9eafbbd5018e560d2a1e92c5a9",
+      "positions": 2,
+      "stage": "growth"
+    },
+    {
+      "actions": 1380,
+      "active": 1000,
+      "burn": [
+        "34126701732614917",
+        "11420411635571743993"
+      ],
+      "components_sha256": "135dde867e35e6bdd21774c4479cad3b833cafad83d78281c19d1448e7e5f23e",
+      "compound": [
+        "0",
+        "0"
+      ],
+      "dust": [
+        0,
+        0
+      ],
+      "elapsed": 518400,
+      "phase_sha256": "a8dff7ef8ead046e8b6d16340c2afbd291279c9eafbbd5018e560d2a1e92c5a9",
+      "positions": 1,
+      "stage": "merged"
+    },
+    {
+      "actions": 1396,
+      "active": 1000,
+      "burn": [
+        "34126701732614917",
+        "11420411635571743993"
+      ],
+      "components_sha256": "816792b39585cc7052a0104bb249280bc9b69dcd02b68aecd6e35f8f61f824c2",
+      "compound": [
+        "0",
+        "0"
+      ],
+      "dust": [
+        0,
+        0
+      ],
+      "elapsed": 604800,
+      "phase_sha256": "a8dff7ef8ead046e8b6d16340c2afbd291279c9eafbbd5018e560d2a1e92c5a9",
+      "positions": 1,
+      "stage": "final"
+    },
+    {
+      "actions": 1420,
+      "active": 1000,
+      "burn": [
+        "42136245093301662",
+        "41493470730323609689"
+      ],
+      "components_sha256": "3e96fca2cfd1023363c7db73919b0567259c92b781d008c69b775bbec3106f6a",
+      "compound": [
+        "8009543360686745",
+        "10999274345078787907"
+      ],
+      "dust": [
+        11,
+        0
+      ],
+      "elapsed": 864000,
+      "phase_sha256": "d0d4c11ed85a5df80c9c179d6fc697daef232ca8be5f6ba96922365db11184ff",
+      "positions": 2,
+      "stage": "reopened"
+    }
+  ],
+  "continuation_actions": 100,
+  "continuation_snapshots": {
+    "activated": "012c4bf3c30a623763e976d21f0ede4074d9c6082fd92baea4f0febff5a192ee",
+    "dual": "86ad0351fbcd5acccaacc6be020ec25902ffa3cfceff779c2466cfc244ed614e",
+    "final": "51f5daea67ebb0013ef56c6a9265176fc3b79cab731fc3e0a2df2a5979b7246c",
+    "growth": "8f5b496cbb299bcbad7a71b86a63f51b576f5dd496a7e6078abab20b35d96a59",
+    "merged": "fd6599c5783725faeac4649023364bfa5f91a926b761a3ab53297a2dc2534dfb",
+    "paid": "329cac505043e70df3256782d71c9e9c9c1a09c272bfa41209ccbda3bb24a456",
+    "reopened": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+    "start": "12a4dcac6eb11b4c8654e3ab2c01d0c127439bf0f9162506a9ed5185a1501661"
+  },
+  "events": {
+    "Claimed": 4,
+    "CollectiveWeightSynchronized": 1000,
+    "FeesAllocated": 1009,
+    "FeesCollected": 2007,
+    "MembershipDustSettled": 964,
+    "PoolRewardsCredited": 1973,
+    "ShareWeightSynchronized": 1001,
+    "SharesAdded": 1001
+  },
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "gross_eth_zzz_raw": [
+    "234189097101522730",
+    "657202410431348074"
+  ],
+  "initial_credits": 0,
+  "limits": [
+    "One guarded bucket. Gross LP collections and issued shares are inputs.",
+    "The merge uses a pinned projected state. Later transitions use retained trace events.",
+    "No provider or market qualification. New conversions run on a separate continuation."
+  ],
+  "opening": {
+    "actions": 1320,
+    "active": 999,
+    "burn": [
+      "11709454855075858",
+      "32860120521567204"
+    ],
+    "components_sha256": "f52742501d9fb76ee7774f90edbc75bb30d3a3aa9ec072278c6e9b4bee8b0c98",
+    "compound": [
+      "1354848553251",
+      "135484855325108"
+    ],
+    "dust": [
+      4,
+      15
+    ],
+    "elapsed": 0,
+    "phase_sha256": "09b2461c6909367b3c5e1d1b35677e1e03bf11294d66b4d6ebe47711f30a9df8",
+    "positions": 2,
+    "stage": "before merge"
+  },
+  "opening_events": {
+    "CollectiveWeightSynchronized": 999,
+    "FeesAllocated": 1001,
+    "FeesCollected": 1998,
+    "MembershipDustSettled": 958,
+    "PoolRewardsCredited": 1959,
+    "ShareWeightSynchronized": 999,
+    "SharesAdded": 999
+  },
+  "paid": [
+    {
+      "collective": "68244084083739",
+      "currency": "ETH",
+      "individual": "546402952407728",
+      "ordinal": 1
+    },
+    {
+      "collective": "22775374271051955",
+      "currency": "ZZZ",
+      "individual": "182350393557065606",
+      "ordinal": 1
+    }
+  ],
+  "production_approved": false,
+  "receipt_count": 1320,
+  "receipts_sha256": "558f7e99a464a0878562bc67ba2e8528dd232917265c8917ee16a3adc5928fb3",
+  "submitted": 0,
+  "trail_sha256": "0213b07ab343537d28948e77ef8202d26ba3c7a289c1c59f20f21bc51781c7f1"
+}

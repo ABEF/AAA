@@ -1,0 +1,280 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "backed_currencies": 65,
+    "claims": [
+      {
+        "books": [
+          "royalty_mock60"
+        ],
+        "ordinal": 1000,
+        "units": [
+          "1"
+        ]
+      },
+      {
+        "books": [
+          "lp_ETH",
+          "royalty_mock60"
+        ],
+        "ordinal": 1,
+        "units": [
+          "210847012767179",
+          "6"
+        ]
+      },
+      {
+        "books": [
+          "royalty_mock63",
+          "royalty_mock61"
+        ],
+        "ordinal": 1000,
+        "units": [
+          "1",
+          "3"
+        ]
+      },
+      {
+        "books": [
+          "lp_ZZZ",
+          "royalty_mock62"
+        ],
+        "ordinal": 1,
+        "units": [
+          "3038987574711",
+          "2357367664814388698576781188449524370683767707639251445125558640817382"
+        ]
+      },
+      {
+        "books": [
+          "royalty_mock62"
+        ],
+        "ordinal": 1000,
+        "units": [
+          "2"
+        ]
+      }
+    ],
+    "lp_backing_sha256": "947197c3c21ed55e97e5cb07ce6df12879ec3b85475f617d57fae05670b82279",
+    "oracle": [
+      {
+        "accounts": 1000,
+        "currency": 60,
+        "cursor": 0,
+        "funded_raw": "4498",
+        "paid_raw": "7",
+        "rights_sha256": "ddf94c1bc6470b0b0e1ec91dfff41526031a19bb87a23c37b56730806c6d3a99",
+        "unpaid_raw": "4491"
+      },
+      {
+        "accounts": 1000,
+        "currency": 61,
+        "cursor": 2,
+        "funded_raw": "8999",
+        "paid_raw": "3",
+        "rights_sha256": "2ab12e386e8757183b1a80508d8ed5bfb1fb8592be07172432ac2a5a9ae4b8f5",
+        "unpaid_raw": "8996"
+      },
+      {
+        "accounts": 1000,
+        "currency": 62,
+        "cursor": 960,
+        "funded_raw": "1766847064778384329583297500742918515827483896875618958121606201292628771",
+        "paid_raw": "2357367664814388698576781188449524370683767707639251445125558640817384",
+        "rights_sha256": "6b31bb823ed46f835010fb07cee0a4c1009c2a78e19190f3b66d4b13a5ff687a",
+        "unpaid_raw": "1764489697113569940884720719554468991456800129167979706676480642651811387"
+      },
+      {
+        "accounts": 1000,
+        "currency": 63,
+        "cursor": 2,
+        "funded_raw": "8997",
+        "paid_raw": "1",
+        "rights_sha256": "2ab12e386e8757183b1a80508d8ed5bfb1fb8592be07172432ac2a5a9ae4b8f5",
+        "unpaid_raw": "8996"
+      }
+    ],
+    "receipts": [
+      [
+        61,
+        "1",
+        999
+      ],
+      [
+        62,
+        "1766847064778384329583297500742918515827483896875618958121606201292621274",
+        999
+      ],
+      [
+        63,
+        "2999",
+        999
+      ],
+      [
+        60,
+        "2",
+        999
+      ],
+      [
+        61,
+        "1501",
+        999
+      ],
+      [
+        62,
+        "1501",
+        999
+      ],
+      [
+        63,
+        "1501",
+        999
+      ],
+      [
+        60,
+        "1500",
+        1000
+      ],
+      [
+        61,
+        "1500",
+        1000
+      ],
+      [
+        61,
+        "3001",
+        1000
+      ],
+      [
+        63,
+        "1501",
+        1000
+      ],
+      [
+        62,
+        "3000",
+        1000
+      ]
+    ],
+    "recovery": [
+      {
+        "currency": 61,
+        "day": 8,
+        "newcomer_old_units": 0,
+        "raw_discovered": "1502"
+      },
+      {
+        "currency": 63,
+        "day": 45,
+        "newcomer_old_units": 0,
+        "raw_discovered": "4500"
+      },
+      {
+        "currency": 62,
+        "day": 180,
+        "newcomer_old_units": 0,
+        "raw_discovered": "1766847064778384329583297500742918515827483896875618958121606201292622775"
+      }
+    ],
+    "repayments": [
+      [
+        60,
+        999,
+        "1"
+      ],
+      [
+        60,
+        0,
+        "6"
+      ],
+      [
+        63,
+        999,
+        "1"
+      ],
+      [
+        61,
+        999,
+        "3"
+      ],
+      [
+        62,
+        0,
+        "2357367664814388698576781188449524370683767707639251445125558640817382"
+      ],
+      [
+        62,
+        999,
+        "2"
+      ]
+    ],
+    "scope": "Three overlapping read failures plus one healthy control. Same lab token code. Elapsed time is simulated.",
+    "snapshots": {
+      "deferred": "442fba43d249932931b77ef6fde7d2461f3f9e8e0ce226230bce17c60a5aec38",
+      "partial": "ac4ed75c2a5d329c9fbb3d731790c0d2742afd84ce0229d2c9f1b0d5dc24b4fe",
+      "recovered": "4dad60d1bf0d5175e04174e262391ebdf2522d47d86ec599cb9ba3fd0481757c"
+    }
+  },
+  "claim_cap": 12000000,
+  "continuation_sha256": "4dad60d1bf0d5175e04174e262391ebdf2522d47d86ec599cb9ba3fd0481757c",
+  "contributions": [
+    {
+      "asset": "ETH",
+      "elapsed": 172800,
+      "gas": {
+        "estimate": 22120473,
+        "margin": 5455432,
+        "padded": 26544568,
+        "trace_gas": 20882136
+      },
+      "growth": false,
+      "ordinal": 1000,
+      "positions": 2,
+      "usd": 125
+    },
+    {
+      "asset": "ZZZ",
+      "elapsed": 3888000,
+      "gas": {
+        "estimate": 10252657,
+        "margin": 19696811,
+        "padded": 12303189,
+        "trace_gas": 9617857
+      },
+      "growth": true,
+      "ordinal": 1000,
+      "positions": 2,
+      "usd": 57
+    }
+  ],
+  "deployment": false,
+  "entry_cap": 32000000,
+  "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "padded_claim_gas": [
+    325977,
+    244146,
+    941255,
+    429332,
+    503544,
+    341162,
+    1102084,
+    439421,
+    328550,
+    246718
+  ],
+  "production_approved": false,
+  "public_transactions": 0,
+  "refusals": [
+    [
+      "previous holder",
+      "Unauthorized"
+    ],
+    [
+      "ETH then broken royalty",
+      "Atomic rollback"
+    ]
+  ],
+  "result_sha256": "154b2f7e9facf1d5a9a77e536f0366314145bdd60e7542011677577b1186ff67",
+  "sealing": false,
+  "state_diff_sha256": "6f3e76a18e7079f446f0a84eab3ea8c9fb8101f075f815e35f4e5307b4cf3d19"
+}

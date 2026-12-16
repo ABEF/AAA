@@ -672,3 +672,5 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 
 /rehearsal/v12-delivery/** text eol=lf
 /evidence/v12-delivery-20261216/** text eol=lf
+/rehearsal/v12-rights/** text eol=lf
+/evidence/v12-rights-20261216/** text eol=lf

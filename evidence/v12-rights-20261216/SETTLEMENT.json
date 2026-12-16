@@ -1,0 +1,112 @@
+{
+  "approved": false,
+  "continuation_sha256": "4dad60d1bf0d5175e04174e262391ebdf2522d47d86ec599cb9ba3fd0481757c",
+  "costs": [
+    {
+      "action": "configure reviewed lab route",
+      "call_gas": 454752,
+      "cap": 24000000,
+      "estimate": 363801,
+      "padded": 454752,
+      "trace_gas": 358201
+    },
+    {
+      "action": "enable lab route",
+      "call_gas": 89159,
+      "cap": 24000000,
+      "estimate": 71327,
+      "padded": 89159,
+      "trace_gas": 68527
+    },
+    {
+      "action": "controlled price move",
+      "call_gas": 319140,
+      "cap": 24000000,
+      "estimate": 255312,
+      "padded": 319140,
+      "trace_gas": 202858
+    },
+    {
+      "action": "convert reviewed selection",
+      "call_gas": 21868398,
+      "cap": 24000000,
+      "estimate": 17494718,
+      "padded": 21868398,
+      "trace_gas": 15921718
+    },
+    {
+      "action": "transfer NFT",
+      "call_gas": 70594,
+      "cap": 24000000,
+      "estimate": 56475,
+      "padded": 70594,
+      "trace_gas": 56475
+    },
+    {
+      "action": "new owner claims converted and original ETH",
+      "call_gas": 774976,
+      "cap": 12000000,
+      "estimate": 645813,
+      "padded": 774976,
+      "trace_gas": 574226
+    },
+    {
+      "action": "empty repeat",
+      "call_gas": 243520,
+      "cap": 12000000,
+      "estimate": 202933,
+      "padded": 243520,
+      "trace_gas": 195501
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "opening_sha256": "84b9d56deb866d924a0de04d75a509f873cdb7a86092d8d3475355ec81d07573",
+  "recovered_lp": {
+    "actions": 60,
+    "active": 1000,
+    "burn": [
+      "11709487322672652",
+      "32893205791302674"
+    ],
+    "components_sha256": "1e32acecf8ae1565757c72ce8f4a1131796fcea2caaa5ed925c880eeea852f37",
+    "compound": [
+      "0",
+      "0"
+    ],
+    "dust": [
+      0,
+      0
+    ],
+    "elapsed": 15552000,
+    "phase_sha256": "a9ed7f411deaa39a342eceba434c4dbd33e2a51c2e06c1982e69d391a5ca852a",
+    "positions": 2,
+    "stage": "recovered"
+  },
+  "refused": [
+    [
+      "uneconomic aligned quote",
+      "Slippage"
+    ],
+    [
+      "previous owner after conversion",
+      "Unauthorized"
+    ]
+  ],
+  "scope": "Single synthetic bucket. Favorable price required. No live conversion qualification.",
+  "sealing": false,
+  "settlement": {
+    "claim_sha256": "0d41a3f703df01675b82886a4702ec1034695230295d393f340db037bae33a7e",
+    "components_checked_per_snapshot": 4000,
+    "conversions": 32,
+    "converted_sha256": "c86a64902708405d5d1acd590294e874a8345ad7dc8f61c0091554168773b66c",
+    "input_zzz_raw": "18367192239246499",
+    "minimum_wei": "13208440839618",
+    "oracle_wei": "13341859433957",
+    "ordinal": 64,
+    "output_wei": "13209130222452",
+    "paid_eth_wei": "210940153315215",
+    "repeat_wei": 0
+  },
+  "submitted": 0
+}

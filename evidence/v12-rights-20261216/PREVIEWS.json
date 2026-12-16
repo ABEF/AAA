@@ -1,0 +1,154 @@
+{
+  "browser": "158.0.8127.108",
+  "checks": [
+    [
+      "activation",
+      99,
+      99,
+      0,
+      "change"
+    ],
+    [
+      "activation",
+      98,
+      99,
+      2,
+      "change"
+    ],
+    [
+      "approval",
+      99,
+      99,
+      0,
+      "change"
+    ],
+    [
+      "approval",
+      98,
+      99,
+      2,
+      "change"
+    ],
+    [
+      "growth",
+      99,
+      99,
+      0,
+      "change"
+    ],
+    [
+      "growth",
+      98,
+      99,
+      2,
+      "change"
+    ],
+    [
+      "lp",
+      99,
+      99,
+      0,
+      "change"
+    ],
+    [
+      "lp",
+      98,
+      99,
+      2,
+      "change"
+    ],
+    [
+      "royalty",
+      99,
+      99,
+      0,
+      "change"
+    ],
+    [
+      "royalty",
+      98,
+      99,
+      2,
+      "change"
+    ],
+    [
+      "lp",
+      98,
+      99,
+      2,
+      "noQuote"
+    ],
+    [
+      "royalty",
+      98,
+      99,
+      2,
+      "noQuote"
+    ]
+  ],
+  "drafts_sha256": "cd5e08dac49b77383c61768343b76a4250c99f17fcbea6df16a85e24113f95db",
+  "fixture_sha256": "c4c849fd9bb77d0e69c97c994cef3051a7b139ed710117a09f9a08b69dc4f68f",
+  "pins_sha256": "ee1108b6281244c9e07b2a6c5feca02889531353b2ea313ed709d48ae42ce508",
+  "portfolio": {
+    "assets": 66,
+    "cards": 8,
+    "ids": 1000,
+    "window_seconds": 86400
+  },
+  "production_approved": false,
+  "profiles": [
+    "activation",
+    "approval",
+    "growth",
+    "lp",
+    "royalty",
+    "changed owner refused"
+  ],
+  "public_requests": 0,
+  "refused": [
+    "missingQuote",
+    "wrongBasis",
+    "changedMain",
+    "substitutedMain",
+    "prior",
+    "fork",
+    "malformed",
+    "olderTime",
+    "wrongFee",
+    "tooShallow",
+    "reorg",
+    "changedValue",
+    "wrongNetwork",
+    "changedDeployment",
+    "drift",
+    "sale",
+    "staleValue",
+    "shares",
+    "replaced",
+    "wrongPool",
+    "differentLeg",
+    "paid",
+    "lostRoyalty",
+    "pause",
+    "cancelled",
+    "expired",
+    "unavailable",
+    "elapsed"
+  ],
+  "schema": 1,
+  "scope": "Pinned synthetic preparations at block 99. Modelled GETs at 98 and 99. Isolated browser with intercepted requests.",
+  "signing": false,
+  "website_revision": "843b72d620ca89da3696702cc0792a2f8a04a90c",
+  "website_sha256": {
+    "deployment-source9.js": "2a5dda0a810f8fe8eb6b8493e3b597c8a5b633a5cddb9b39537f5d78171dea44",
+    "v12/app.js": "ef6b24abfcb1dadd67b437f757b62f64a554e6e437d4fd8b2ceb6b391f647ecc",
+    "v12/art.js": "4aedc43cbd20174a3ecb03b0241d3d2e886f5b96425d20b6be1320162893ad0f",
+    "v12/catalog.js": "d17c7edd089a270af76b7a4fb1b455b65f2b52239b95cdada6c4d0551621967e",
+    "v12/index.html": "44508c2deea6a30cbe0dc1ec44e5e5fd5018a8c2745101a062058caaf770093a",
+    "v12/portfolio.css": "893a116e3a55fbeabe850be81f97aa83da288886ec0e1497b0406bc90ec4a33b",
+    "v12/prepare.js": "bc4615126a14ff8b596e21e582847df4935bf477ca96771a7e515d27eaff4882",
+    "v12/reader.js": "d455ff6c8a9071a51a0dbc93135623f1e8c144393177089caca2758d5c6d9f72",
+    "v12/release.js": "efa7d07c349728d06b545fe817d3e6c61b8a1cbb17208251b5edf09ff3c167f4",
+    "v12/transport.js": "0d9ecabcf5b13079b31d3bebd55532c1a1c338a6b5dbd040311909c46014c30c"
+  }
+}

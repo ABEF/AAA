@@ -15,7 +15,7 @@ their own builds. No V12 request, callback, reveal or randomness setup exists.
 
 ## Review the V12 portfolio
 
-Use the [separate V12 source](https://github.com/ABEF/AAA-website/tree/1cf2e3e52e286cedc4ae0ce52509b353e275f2cf/v12)
+Use the [separate V12 source](https://github.com/ABEF/AAA-website/tree/843b72d620ca89da3696702cc0792a2f8a04a90c/v12)
 and [browser procedure](FRONTEND_API.md#v12-browser-profile). Leave the public
 release null and the shared signer Anvil-only. The existing demo and hosted
 integration have no dependency on this directory. No keeper job or contract
@@ -24,11 +24,18 @@ call is needed for this review.
 | Operator action | Inputs and checks | When to stop or retry |
 | --- | --- | --- |
 | Verify images | Match the [offline root and checksums](ARTWORK_PUBLICATION.md#reproduce-the-offline-v12-content-root), fixed order and selected website tree. | A missing or changed SVG stays unavailable. Restore the exact bytes before retrying. Never substitute a different ordinal. |
-| Inspect holdings | In the isolated review copy, enter a nonzero 20-byte wallet address. Check the chain, confirmed block and owner. Each page checks the entire summary and up to eight cards. | Refresh after the 120-second limit or a changed account, checkpoint, asset set or block. Clear removes the in-memory view. No wallet access is required. |
+| Inspect holdings | In the isolated review copy, enter a nonzero 20-byte wallet address. Check the chain, confirmed block and owner. Each page checks the entire summary and up to eight cards. | Refresh after the 120-second limit or a changed account, checkpoint, asset set or invalidated block. Clear removes the in-memory view. No wallet access is required. |
 | Review rewards | Compare ETH, ZZZ and each royalty token by exact address and decimals. ETH totals exclude tokens. Inspect 24-hour and all-time earnings separately from earlier payouts. | Missing prices leave raw amounts intact. Treat unverified balances as unknown. Do not count a conversion, payout or principal return as income. |
+| Check the two block labels | Compare **Portfolio block** with **Preview block**. A later confirmed preview rereads this NFT at both exact hashes. Ordinary price movement may change the new estimate. The page retains the earlier balances, earnings and artwork. | Stop if either block is unavailable, the owner, shares, LP identities, ranges or lifecycle change, or the selected claim no longer matches. Refresh the portfolio and review again. Never resend automatically. |
 | Review activation or growth | Choose native ETH or fixed ZZZ and enter the token quantity in decimal units. Check the Entry recipient, amount, limits, marginal LP and gas. Exact approval, if needed, is a separate preview. | Approval creates no LP. After any separate approval confirms, refresh and reprepare. An expired or mismatched preview cannot authorize a retry or a send. |
 | Review a reward claim | Select a funded LP or royalty balance for that NFT. Match ledger, asset, units, router, owner and simulation. Royalties retain their original currency and the one-hour opening rule. | No direct mint, signing or submission is available. If the balance changed, refresh. ZZZ already converted to ETH must not be claimed again as ZZZ. |
 | Check a lifecycle change | Inspect confirmed state after activation, growth, price changes, parking, recovery and collective exit. LP exited uses Activated art and retains royalty rights. Check pending, paid and zero principal separately. | A preview cannot change artwork. Public metadata retrieval and ERC-4906 refresh need separate marketplace observation. Never reopen exited principal. |
+
+A missing LP valuation blocks a contribution preview. A missing USD quote
+alone does not block review of a verified claim in raw units. Both the
+60-second draft and original 120-second portfolio limits apply, with any
+shorter configured limit. A new preview never extends the original view.
+[Reproduce the moving-block check](FRONTEND_API.md#verify-unsigned-previews-across-blocks).
 
 If the reviewed setup is unavailable, stop the isolated viewer, discard its
 in-memory session and keep the last reviewed sources and evidence. No service
@@ -681,6 +688,32 @@ Never split funds manually or grant historical units to a late activation.
    claim, verify the LP and royalty debits both rolled back before reviewing
    a healthy subset. A lost response requires receipt recovery first.
    Stop the affected operation on any mismatch and keep the original evidence.
+
+**Keep LP conversion and marketplace royalties separate.** In V12, read
+`NFT.royaltyRewards()` and `NFT.royaltyInfo(id, salePrice)` at the same
+confirmed block. The receivers must match the admitted contract. For a sale
+of 10,000 raw units the requested amount is 500 in that currency. Verify the
+actual recipient and payment separately. The mint proceeds wallet is a different
+setting. A personal wallet bypasses the royalty ledger. Forwarding ETH later
+cannot reproduce who qualified for the original payment.
+
+- For admitted currencies, confirm the opening time and each currency's
+  enrollment separately. A restored balance first settles unseen receipts
+  for the prior eligible group. Check enrollment before counting new revenue.
+  Never allocate an outage as a new discretionary receipt. In the
+  [180-day rehearsal](../evidence/v12-rights-20261216/OUTAGES.json), a
+  second read failure after enrollment preserved the new NFT's rights.
+- Holders can use `ClaimRouter.claimBatch` with 1–32 entries. Each specifies
+  the NFT ID, asset address and royalty flag. ETH uses the zero address.
+  Use true for original-currency royalties and false for funded LP rewards.
+  Simulate under the 12M limit with 20% padding. Keep failed currencies
+  separate and reselect from confirmed balances after each successful batch.
+  The unsigned V12 page previews one entry per request.
+- Convert only the LP ledger's ZZZ under the reviewed route and output floor.
+  If a quote fails, leave ZZZ backed. Refresh the quote and check both
+  individual and collective credits after any success. Recheck ownership
+  before payout. The [32-NFT rehearsal](../evidence/v12-rights-20261216/SETTLEMENT.json)
+  used a controlled price change and does not qualify a live venue.
 
 #### Check the populated graph and respond to refusals
 
