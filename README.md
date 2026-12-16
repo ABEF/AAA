@@ -34,6 +34,12 @@ checks fixed artwork and original NFT identity across portfolio reads,
 earnings and unsigned reviews. See the [operator setup](docs/OPERATOR_MANUAL.md#prepare-a-v12-backend).
 The public site and signing restrictions are unchanged.
 
+The [V12 portfolio](docs/FRONTEND_API.md#v12-browser-profile) checks holdings,
+rewards and unsigned previews separately from the demo. The [local artwork
+root](docs/ARTWORK_PUBLICATION.md#reproduce-the-offline-v12-content-root)
+covers all 4,000 scheduled image lookups. Public configuration remains null.
+Gateway delivery, marketplace refresh and live integration are pending.
+
 The [V12 wallet reader](TODO.md#wallet-qualification)
 groups NFT, LP and header checks. With added delay on isolated Ubuntu,
 the 1,000-NFT view used 5,076 HTTP POSTs. Four simultaneous 250-NFT

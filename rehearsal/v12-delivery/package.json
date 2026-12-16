@@ -1,0 +1,1 @@
+{"name":"popl-v12-offline-artwork","private":true,"type":"module","version":"1.0.0","dependencies":{"@ipld/car":"6.2.1","ipfs-unixfs-exporter":"16.2.7"}}

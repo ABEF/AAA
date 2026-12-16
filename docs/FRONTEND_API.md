@@ -277,6 +277,73 @@ loss is possible. It is not an automatic keeper fallback or API signing feature.
 Live independent sources/routes remain unqualified. [Execution policy](LP_EXECUTION_POLICY.md),
 [optional portfolio](OPERATOR_MANUAL.md#portfolio-management-controls), [emergency procedure](EMERGENCY_REBALANCE.md).
 
+### V12 browser profile
+
+Use the [separate source](https://github.com/ABEF/AAA-website/tree/1cf2e3e52e286cedc4ae0ce52509b353e275f2cf/v12)
+for an original fixed-artwork V12 deployment. See the [operator checklist](OPERATOR_MANUAL.md#review-the-v12-portfolio).
+The default release is null. A disconnected page is the expected result.
+The V12 source imports only the pure Keccak function from the earlier helper.
+It does not load a signer, obtain browser permissions or sign or send calldata.
+An entered address identifies the portfolio to inspect and conveys no authority.
+
+For a new isolated integration, independently review the chain and static
+module inputs below. Never take pins from the same API response being checked,
+a URL parameter or browser storage. Keep the site root structure and allow
+only same-origin, no-store JSON over a trusted host. Serve wallet reads
+through the reviewed V12 listener. Route the two preparation paths separately
+to their matching unsigned adapters, preserving origin and ingress checks.
+Never expose loopback listeners directly.
+
+| Static input in a private review copy | Meaning |
+| --- | --- |
+| `chain`, `nft`, `access`, `vault` | Numeric chain 31337 or 4663 and independently reviewed lowercase addresses. Original namespace only. |
+| `configuration`, `checkpoint`, `confirmations`, `maxAgeSeconds` | Deployment and checkpoint SHA-256 in lowercase hex without a prefix, actual positive depth, age at most 120 seconds. |
+| `assets`, `lpAssets`, `royaltyAssets` | Sorted unique address, symbol and decimals descriptors. ETH is the zero address. Supply the actual two LP addresses and exact admitted royalty set including ETH. |
+| Optional `review.entry` and `review.claim` | Each has a separate `target`, service configuration SHA-256 `identity` and reviewed `fees` containing `review_hash`, `max_gas_price_wei` and `max_network_fee_wei`. Keep integer amounts as decimal strings. Omitting a branch removes its form. |
+| Entry `review.pool`, `review.fingerprint`, `review.lossBps` | Reviewed pool ID, contribution policy fingerprint and current integer contribution cap in basis points. A changed policy needs fresh pins. |
+
+Each lookup checks wallet ownership and summary, four-currency history slices,
+then up to eight fixed-block NFT and earnings pairs. Pages refresh the whole
+snapshot. The browser checks the order, currency classes, individual and
+collective LP, original royalties, prior payouts and separate exit amounts.
+Coin quantities remain integers. A missing price blocks a USD total with a
+nonzero unpriced component. A mismatched proof invalidates the view.
+The 1 MiB JSON limit, request timeout and 120-second maximum still apply.
+The source is intentionally limited to original history and a single epoch.
+
+The two POSTs support one funded claim or one contribution preview. Entry
+requests a 100-basis-point liquidity quote tolerance subject to all stronger
+limits. The review requires the same confirmed block as the displayed view,
+a maximum 60-second draft, exact calldata, policy schema 2, full 20% gas
+padding and the smaller of the confirmed block limit and 32M for Entry
+or 12M for claims. If the head advances, a new preview can be refused.
+Refresh the portfolio. A live test must measure this interaction before
+adoption. This is a display check. It cannot replace independent execution,
+approval, receipt, reorg and signing checks.
+
+#### Reproduce the isolated browser check
+
+Use the exact original private capture and pins identified in
+[the browser evidence](../evidence/v12-delivery-20261216/WEB.json), with
+Node 24, Playwright and a disposable Chrome process. Set `NODE_PATH` to
+the parent of the Playwright package if needed and `POPL_CHROME` to the
+reviewed executable. Use new private output names. Run from the AAA root.
+
+~~~powershell
+python -I -B rehearsal/v12-delivery/drafts.py "$newDrafts"
+if ($LASTEXITCODE) { throw "Synthetic preparation failed" }
+node rehearsal/v12-delivery/check.mjs "$website" "$originalCapture" "$newDrafts" "$newBrowserReceipt"
+if ($LASTEXITCODE) { throw "Browser check refused" }
+~~~
+
+The 35 GET responses come from the earlier controlled Projection fixture.
+The browser intercepts requests, with a controlled wall clock. Separate
+lifecycle variants and one-card form models exercise display transitions.
+The current Python preparers produce five unsigned envelopes with injected
+chain state. The browser checks the typed POST inputs and returned calls.
+No public provider, live server, receipt, external delivery or signing
+was tested. A different capture needs a separate reviewed input pin.
+
 ### Isolated V12 wallet consumer
 
 The [read-only JS module](../rehearsal/v12-consumer/reader.mjs) validates the
@@ -305,9 +372,8 @@ if ($LASTEXITCODE -ne 0) { throw "Consumer refused" }
 in-process Projection capture under 120 seconds after fixture construction.
 The replay uses a controlled clock, 1,000 activated NFTs for one owner,
 66 descriptors, 17 earnings pages and eight NFT and earnings pairs. It includes
-32 rejection cases, unavailable data and cancellation. Browser integration,
-deployed providers, HTTP latency, lineage and other lifecycles require separate
-evidence. The public website and Anvil-only signer remain unchanged.
+32 rejection cases, unavailable data and cancellation. The [V12 browser check](#v12-browser-profile) adds isolated UI evidence.
+Provider latency, lineage and live adoption still require separate evidence. The public website and Anvil-only signer remain unchanged.
 
 ## Current deployment profile
 

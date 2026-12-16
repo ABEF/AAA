@@ -55,6 +55,53 @@ art with distinct labels. The 4,000 scheduled lookups use 2,168 distinct
 files. These checks cover path and metadata agreement. They do not measure
 served bytes or marketplace rendering. See the [rehearsal inputs](OPENSEA_MINT.md#rehearse-guarded-v12-sale-accounting).
 
+## Reproduce the offline V12 content root
+
+The local candidate for the original V12 order is
+
+`ipfs://bafybeih6opdesrpb6hvle5ccui6ojfyaxgwawgfwi6mft4t2hopji6cxwy/`
+
+Keep the trailing slash. This is the flat directory containing the SVGs, with
+no extra `content/` in image URLs. Do not configure this candidate for launch
+until an independent content review and retrieval checks pass. No upload,
+pin, marketplace request, contract write or base URI approval occurred.
+
+1. Match the private archive against the [bundle proof](../evidence/v12-sale-content-20261213/CONTENT.json).
+   Use [Kubo 0.39.0](https://github.com/ipfs/kubo/releases/tag/v0.39.0) on
+   Windows amd64. Verify the release archive and executable before use.
+   The script checks the exact executable digest in the
+   [offline receipt](../evidence/v12-delivery-20261216/CAR.json).
+2. In a private scratch area supply an unused output path, the reviewed
+   archive and executable, and the matching [website tree](https://github.com/ABEF/AAA-website/tree/1cf2e3e52e286cedc4ae0ce52509b353e275f2cf).
+   From the contract repository root use Python 3.11+ and Node 24.
+   Install the locked reader dependencies separately before offline verification.
+
+~~~powershell
+npm ci --prefix rehearsal/v12-delivery --ignore-scripts --no-audit --no-fund
+if ($LASTEXITCODE) { throw "Dependency installation failed" }
+python -I -B rehearsal/v12-delivery/package_car.py --archive "$archive" --kubo "$kubo" --output "$newFolder"
+if ($LASTEXITCODE) { throw "Import refused" }
+node rehearsal/v12-delivery/verify.mjs "$newFolder" "$newReceipt"
+if ($LASTEXITCODE) { throw "CAR refused" }
+python -I -B rehearsal/v12-delivery/catalog.py "$newFolder/content" "$website"
+if ($LASTEXITCODE) { throw "Website catalogue differs" }
+~~~
+
+3. Compare root, order, manifest and path digests with the receipt. The
+   [importer](../rehearsal/v12-delivery/package_car.py) creates a disposable
+   offline repository with CIDv1, SHA-256, 262,144-byte chunks, balanced
+   UnixFS and raw leaves. The [independent reader](../rehearsal/v12-delivery/verify.mjs)
+   verifies every referenced block, all 5,571 file bodies and the 4,000
+   ordinal paths. [Catalogue verification](../rehearsal/v12-delivery/catalog.py)
+   checks 2,168 distinct referenced SVGs and the generated website table.
+   The private CAR is `artwork.car` inside the new folder. Keep the node
+   directory private. Never ship it with the CAR.
+4. Any difference stops release. Preserve the failed output, investigate
+   and use a new directory. A deliberate artwork change requires a new
+   order and root review, updated pins and new evidence. Never overwrite
+   earlier receipts. Under separate authorization complete the
+   [publication procedure](#publication-procedure).
+
 <a id="remaining-publication-steps"></a>
 
 ## Current artwork revision

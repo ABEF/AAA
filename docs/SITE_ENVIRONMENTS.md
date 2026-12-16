@@ -1,5 +1,11 @@
 # Demo and contract-integration websites
 
+The [V12 browser source](FRONTEND_API.md#v12-browser-profile) has its own
+entry point and null release. It is an isolated source candidate with address
+lookup and unsigned previews. Keep it separate from deployed profiles, demo
+builds, wallet software and user sessions. The earlier HTTP count below
+applies to the previous reader.
+
 Default1,000-NFT HTTP admission is separately BLOCKED:190 minimum API reads
 need178s at unchanged1/s burst12, beyond the maximum120s snapshot age.
 Controlled DTO/per-request passes do not close it; reduce bounded request count
@@ -54,7 +60,7 @@ The source-side exit reader now refuses an impossible payment with both
 original amounts zero. Keep the two consumer checks and the corresponding
 API and inventory admission together on any future release. The current
 served profiles, wallet policy, signer, journals and services are unchanged.
-V12 still requires separate mint3 and Policy2 consumer qualification.
+The separate V12 browser still needs live mint3 and Policy2 qualification.
 
 ## Version and data boundaries
 

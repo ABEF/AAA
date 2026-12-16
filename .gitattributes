@@ -669,3 +669,6 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /evidence/v12-venues-20261214/** text eol=lf
 /rehearsal/v12-low-swap/** text eol=lf
 /evidence/v12-low-swap-20261214/** text eol=lf
+
+/rehearsal/v12-delivery/** text eol=lf
+/evidence/v12-delivery-20261216/** text eol=lf

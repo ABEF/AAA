@@ -1,0 +1,33 @@
+{
+  "approved": false,
+  "archive_sha256": "2e0eaa6b333b938042d82645c73f1a26abb041e34c6c74d804f15486238cd708",
+  "car_bytes": 361649051,
+  "car_sha256": "0583e9213304c14e7c2c1edc4516dcf9cd16acef8995a95beddc8f4eaf5aa2dc",
+  "cid": "bafybeih6opdesrpb6hvle5ccui6ojfyaxgwawgfwi6mft4t2hopji6cxwy",
+  "exe_sha256": "002422bb5665f94afe32cf1de17c473aed8020fa87c1e38dd6d7f2215395b2f6",
+  "flags": [
+    "--recursive",
+    "--quieter",
+    "--cid-version=1",
+    "--hash=sha2-256",
+    "--chunker=size-262144",
+    "--raw-leaves=true",
+    "--pin=false",
+    "--trickle=false",
+    "--preserve-mode=false",
+    "--preserve-mtime=false"
+  ],
+  "kubo": "0.39.0-windows-amd64",
+  "manifest_sha256": "86a01a5af3197e7009b961eb99e43e1f2ddcce8e4bd13da0fa35bff15a6adb70",
+  "pinned": false,
+  "schema": 1,
+  "uploaded": false,
+  "verified_blocks": 5587,
+  "verified_files": 5571,
+  "ordinal_lookups": 4000,
+  "distinct_ordinal_images": 2168,
+  "artwork_order_hash": "0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646",
+  "independent_reader": "@ipld/car 6.2.1 + ipfs-unixfs-exporter 16.2.7",
+  "gateway_checked": false,
+  "marketplace_checked": false
+}
