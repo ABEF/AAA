@@ -279,7 +279,7 @@ Live independent sources/routes remain unqualified. [Execution policy](LP_EXECUT
 
 ### V12 browser profile
 
-Use the [separate source](https://github.com/ABEF/AAA-website/tree/843b72d620ca89da3696702cc0792a2f8a04a90c/v12)
+Use the [separate source](https://github.com/ABEF/AAA-website/tree/86e3585089c4a564b373719d3313091236cbf686/v12)
 for an original fixed-artwork V12 deployment. See the [operator checklist](OPERATOR_MANUAL.md#review-the-v12-portfolio).
 The default release is null. A disconnected page is the expected result.
 The V12 source imports only the pure Keccak function from the earlier helper.
@@ -290,7 +290,7 @@ For a new isolated integration, independently review the chain and static
 module inputs below. Never take pins from the same API response being checked,
 a URL parameter or browser storage. Keep the site root structure and allow
 only same-origin, no-store JSON over a trusted host. Serve wallet reads
-through the reviewed V12 listener. Route the two preparation paths separately
+through the reviewed V12 listener. Route both preparation paths and `/v1/claims/plan` separately
 to their matching unsigned adapters, preserving origin and ingress checks.
 Never expose loopback listeners directly.
 
@@ -299,6 +299,7 @@ Never expose loopback listeners directly.
 | `chain`, `nft`, `access`, `vault` | Numeric chain 31337 or 4663 and independently reviewed lowercase addresses. Original namespace only. |
 | `configuration`, `checkpoint`, `confirmations`, `maxAgeSeconds` | Deployment and checkpoint SHA-256 in lowercase hex without a prefix, actual positive depth, age at most 120 seconds. |
 | `assets`, `lpAssets`, `royaltyAssets` | Sorted unique address, symbol and decimals descriptors. ETH is the zero address. Supply the actual two LP addresses and exact admitted royalty set including ETH. |
+| Optional `artworkCid` | Omit for local assets only. The [backup procedure](ARTWORK_PUBLICATION.md#verify-artwork-recovery) accepts just the reviewed CID on this origin. Images cannot override NFT state. |
 | Optional `review.entry` and `review.claim` | Each has a separate `target`, service configuration SHA-256 `identity` and reviewed `fees` containing `review_hash`, `max_gas_price_wei` and `max_network_fee_wei`. Keep integer amounts as decimal strings. Omitting a branch removes its form. |
 | Entry `review.pool`, `review.fingerprint`, `review.lossBps` | Reviewed pool ID, contribution policy fingerprint and current integer contribution cap in basis points. A changed policy needs fresh pins. |
 
@@ -311,7 +312,11 @@ nonzero unpriced component. A mismatched proof invalidates the view.
 The 1 MiB JSON limit, request timeout and 120-second maximum still apply.
 The source is intentionally limited to original history and a single epoch.
 
-The two POSTs support one funded claim or one contribution preview. Entry
+Use `/v1/transactions/prepare` for one funded claim and `/v1/activation/prepare`
+for a contribution. The optional [batch planner](CLAIM_PLANNING.md#review-a-v12-wallet)
+accepts up to 32 exact entries at `/v1/claims/plan`. Enable that route on the
+unsigned claim listener for **Preview claim all**. A planner failure stops
+that review. Single claims remain an independent user action. Entry
 requests a 100-basis-point liquidity quote tolerance subject to all stronger
 limits. Keep the 60-second maximum draft life, exact calldata, policy
 schema 2, full 20% gas padding and the smaller of the confirmed block
@@ -323,8 +328,8 @@ A single POST can prepare against a newer confirmed block. The portfolio
 and its history stay at the original anchor. An identical anchor requires
 no extra read. For a strictly newer block with a distinct hash and a
 nondecreasing timestamp, validate the unsigned draft first. Then fetch
-`/v1/nfts/{id}/at/{block}/{hash}` for the same NFT at the original and new
-anchors, in that order. Both requests use the existing bounded transport.
+`/v1/nfts/{id}/at/{block}/{hash}` for each distinct NFT in the draft at the original and new
+anchors, in that order. Each pair uses the existing bounded transport.
 Neither may fall back to latest or synthesize a replacement draft.
 
 Check the original card again, then verify the owner, lifecycle, fixed
@@ -339,7 +344,7 @@ balances from a simulation. The confirmation checks rely on the configured
 API and do not guarantee finality.
 
 For the [moving-block evidence](../evidence/v12-rights-20261216/PREVIEWS.json)
-use the new website revision above, the original private capture, pinned
+use [the original preview source](https://github.com/ABEF/AAA-website/tree/843b72d620ca89da3696702cc0792a2f8a04a90c/v12), the original private capture, pinned
 unsigned draft fixture and a new private output path. Use the same Node
 and Chrome setup as below.
 

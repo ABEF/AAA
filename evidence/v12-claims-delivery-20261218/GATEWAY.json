@@ -1,0 +1,62 @@
+{
+  "root": "bafybeih6opdesrpb6hvle5ccui6ojfyaxgwawgfwi6mft4t2hopji6cxwy",
+  "renderer_sha256": "ec2dd1d3f9dbb600f8068349a098123de0d0131ba38c8451f04a891bfbd5b59e",
+  "manifest_sha256": "86a01a5af3197e7009b961eb99e43e1f2ddcce8e4bd13da0fa35bff15a6adb70",
+  "website": {
+    "v12/art.js": "972216a502415d7113be30cab4b3cab86598fb8fba5ea2a932825872324089bc",
+    "v12/catalog.js": "d17c7edd089a270af76b7a4fb1b455b65f2b52239b95cdada6c4d0551621967e",
+    "v12/reader.js": "d455ff6c8a9071a51a0dbc93135623f1e8c144393177089caca2758d5c6d9f72",
+    "v12/transport.js": "07e91a223142029d2d7de5397103fd3d9a2a454f84f557707499451f26e9af45",
+    "deployment-source9.js": "2a5dda0a810f8fe8eb6b8493e3b597c8a5b633a5cddb9b39537f5d78171dea44"
+  },
+  "browser": "159.0.8154.59",
+  "matrix": {
+    "main": 5000,
+    "backup": 5000,
+    "metadata": 5000
+  },
+  "controls": [
+    [
+      "corrupt",
+      "loaded"
+    ],
+    [
+      "mime",
+      "loaded"
+    ],
+    [
+      "oversize",
+      "loaded"
+    ],
+    [
+      "redirect",
+      "loaded"
+    ],
+    [
+      "delay",
+      "loaded"
+    ],
+    [
+      "both",
+      "V12 read refused: image digest"
+    ],
+    [
+      "badJSON",
+      "Digest"
+    ],
+    [
+      "wrongRoot",
+      "V12 read refused: unreviewed artwork root"
+    ],
+    [
+      "restored",
+      "loaded"
+    ]
+  ],
+  "unique_images": 2168,
+  "evolution_pairs": 4000,
+  "exited_pairs": 1000,
+  "approved": false,
+  "public_requests": 0,
+  "scope": "Loopback HTTP, pinned extracted directory. Reference JSON is an example. Live delivery and marketplace refresh untested."
+}

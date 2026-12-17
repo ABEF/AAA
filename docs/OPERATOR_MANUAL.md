@@ -15,7 +15,7 @@ their own builds. No V12 request, callback, reveal or randomness setup exists.
 
 ## Review the V12 portfolio
 
-Use the [separate V12 source](https://github.com/ABEF/AAA-website/tree/843b72d620ca89da3696702cc0792a2f8a04a90c/v12)
+Use the [separate V12 source](https://github.com/ABEF/AAA-website/tree/86e3585089c4a564b373719d3313091236cbf686/v12)
 and [browser procedure](FRONTEND_API.md#v12-browser-profile). Leave the public
 release null and the shared signer Anvil-only. The existing demo and hosted
 integration have no dependency on this directory. No keeper job or contract
@@ -23,12 +23,14 @@ call is needed for this review.
 
 | Operator action | Inputs and checks | When to stop or retry |
 | --- | --- | --- |
-| Verify images | Match the [offline root and checksums](ARTWORK_PUBLICATION.md#reproduce-the-offline-v12-content-root), fixed order and selected website tree. | A missing or changed SVG stays unavailable. Restore the exact bytes before retrying. Never substitute a different ordinal. |
+| Verify images | Match the [offline root and checksums](ARTWORK_PUBLICATION.md#reproduce-the-offline-v12-content-root), fixed order and selected website tree. | With the reviewed backup enabled, a failed primary can use the same verified file under the pinned CID. If neither verifies, restore the original bytes and select **Retry image** on that NFT. Never change the ordinal or use a different picture. |
 | Inspect holdings | In the isolated review copy, enter a nonzero 20-byte wallet address. Check the chain, confirmed block and owner. Each page checks the entire summary and up to eight cards. | Refresh after the 120-second limit or a changed account, checkpoint, asset set or invalidated block. Clear removes the in-memory view. No wallet access is required. |
 | Review rewards | Compare ETH, ZZZ and each royalty token by exact address and decimals. ETH totals exclude tokens. Inspect 24-hour and all-time earnings separately from earlier payouts. | Missing prices leave raw amounts intact. Treat unverified balances as unknown. Do not count a conversion, payout or principal return as income. |
-| Check the two block labels | Compare **Portfolio block** with **Preview block**. A later confirmed preview rereads this NFT at both exact hashes. Ordinary price movement may change the new estimate. The page retains the earlier balances, earnings and artwork. | Stop if either block is unavailable, the owner, shares, LP identities, ranges or lifecycle change, or the selected claim no longer matches. Refresh the portfolio and review again. Never resend automatically. |
+| Check the two block labels | Compare **Portfolio block** with **Preview block**. A later confirmed preview rereads every distinct NFT included for payment at both exact hashes. Contributions check the selected NFT. Ordinary price movement may change the new estimate. The page retains the earlier balances, earnings and artwork. | Stop if either block is unavailable, the owner, shares, LP identities, ranges or lifecycle change, or the selected claim no longer matches. Refresh the portfolio and review again. Never resend automatically. |
 | Review activation or growth | Choose native ETH or fixed ZZZ and enter the token quantity in decimal units. Check the Entry recipient, amount, limits, marginal LP and gas. Exact approval, if needed, is a separate preview. | Approval creates no LP. After any separate approval confirms, refresh and reprepare. An expired or mismatched preview cannot authorize a retry or a send. |
 | Review a reward claim | Select a funded LP or royalty balance for that NFT. Match ledger, asset, units, router, owner and simulation. Royalties retain their original currency and the one-hour opening rule. | No direct mint, signing or submission is available. If the balance changed, refresh. ZZZ already converted to ETH must not be claimed again as ZZZ. |
+| Preview claim all | Enter the owner address and select **Preview claim all**. Start at the displayed page. Check each amount by NFT, LP or royalty ledger, token address and decimals. A group selects up to 32 funded entries. One NFT may have many entries. | Only **Next batch** passed final simulation. Compare the router, gas budget and exclusions. Unavailable balances stay unknown. A failed transfer reverts the entire submitted batch. Review the healthy entries separately. |
+| Review next group | Check the next currencies or NFTs at the same portfolio block. Each press reads at most eight additional off-page cards for discovery. The scan wraps once. | Each review replaces the previous one. No payout is queued. Refresh after any confirmed payout or a change of owner. If earlier entries were excluded, start a fresh review or select them individually when healthy. |
 | Check a lifecycle change | Inspect confirmed state after activation, growth, price changes, parking, recovery and collective exit. LP exited uses Activated art and retains royalty rights. Check pending, paid and zero principal separately. | A preview cannot change artwork. Public metadata retrieval and ERC-4906 refresh need separate marketplace observation. Never reopen exited principal. |
 
 A missing LP valuation blocks a contribution preview. A missing USD quote
@@ -708,7 +710,12 @@ cannot reproduce who qualified for the original payment.
   Use true for original-currency royalties and false for funded LP rewards.
   Simulate under the 12M limit with 20% padding. Keep failed currencies
   separate and reselect from confirmed balances after each successful batch.
-  The unsigned V12 page previews one entry per request.
+  The V12 page offers single claims and a [bounded batch preview](CLAIM_PLANNING.md#review-a-v12-wallet).
+  If an admitted token freezes or restricts transfers, keep its balance
+  backed in the original currency. A readable balance alone cannot prove
+  transferability. Check the receipt before retrying, verify the current
+  owner and simulate again after recovery. Never pay the former owner,
+  allocate the receipt again or move it through an operator wallet.
 - Convert only the LP ledger's ZZZ under the reviewed route and output floor.
   If a quote fails, leave ZZZ backed. Refresh the quote and check both
   individual and collective credits after any success. Recheck ownership

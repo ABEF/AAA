@@ -1,0 +1,98 @@
+{
+  "website": {
+    "v12/app.js": "60238c75f9bd4fe0d362ae3cd8f7a48a108b67688b98aad7c8bf28475557bee0",
+    "v12/portfolio.css": "e90da1f553accee5c14dc0344977c86c1e2fc931be9239e9a46987d8a024b35d",
+    "v12/reader.js": "d455ff6c8a9071a51a0dbc93135623f1e8c144393177089caca2758d5c6d9f72",
+    "v12/index.html": "44508c2deea6a30cbe0dc1ec44e5e5fd5018a8c2745101a062058caaf770093a",
+    "v12/release.js": "efa7d07c349728d06b545fe817d3e6c61b8a1cbb17208251b5edf09ff3c167f4",
+    "v12/catalog.js": "d17c7edd089a270af76b7a4fb1b455b65f2b52239b95cdada6c4d0551621967e",
+    "v12/prepare.js": "022a6f9f594e202462e038b4c37d10ad95a90f6356c442e493f5eb8b7f203b12",
+    "v12/art.js": "972216a502415d7113be30cab4b3cab86598fb8fba5ea2a932825872324089bc",
+    "v12/transport.js": "07e91a223142029d2d7de5397103fd3d9a2a454f84f557707499451f26e9af45",
+    "v12/claims.js": "8cddbb673a08d697c85453c2cb6d7902469b22784d7b64818e9bb8538649f005",
+    "deployment-source9.js": "2a5dda0a810f8fe8eb6b8493e3b597c8a5b633a5cddb9b39537f5d78171dea44"
+  },
+  "plans_sha256": "99e322418c06f5afc340a519ca7a0243f69283c6100114fb9e618b243ea2d305",
+  "fixture_sha256": "c4c849fd9bb77d0e69c97c994cef3051a7b139ed710117a09f9a08b69dc4f68f",
+  "checked": [
+    {
+      "label": "all",
+      "entries": 32,
+      "payable": 32,
+      "proof_gets": 32
+    },
+    {
+      "label": "high",
+      "entries": 4,
+      "payable": 2,
+      "proof_gets": 2
+    },
+    {
+      "label": "mixed",
+      "entries": 4,
+      "payable": 1,
+      "proof_gets": 2
+    },
+    {
+      "label": "firstBlocked",
+      "entries": 2,
+      "payable": 1,
+      "proof_gets": 2
+    },
+    {
+      "label": "unavailable",
+      "entries": 1,
+      "payable": 0,
+      "proof_gets": 0
+    },
+    {
+      "label": "page",
+      "entries": 4,
+      "payable": 4,
+      "proof_gets": 0
+    }
+  ],
+  "controls": [
+    "target",
+    "data",
+    "fee",
+    "activation",
+    "origin",
+    "wrongLedger",
+    "precision",
+    "simulated",
+    "extra",
+    "zeroValue",
+    "wrongPlan",
+    "rollout",
+    "hidden",
+    "duplicate",
+    "changed",
+    "remainder",
+    "expired",
+    "trials",
+    "reorg",
+    "transferred",
+    "paid",
+    "abort",
+    "unknown became zero and rows reversed between groups",
+    "32/32/2 independent entries",
+    "unreadable balance",
+    "dormant and locked"
+  ],
+  "events": [
+    "independent image retry",
+    "page",
+    "mixed",
+    "high",
+    "firstBlocked",
+    "unavailable",
+    "all",
+    "change account while waiting"
+  ],
+  "browser": "159.0.8154.59",
+  "signed": false,
+  "submitted": 0,
+  "approved": false,
+  "scope": "V12 planner with injected balances, refusal and gas conditions. Modelled ownership GETs and intercepted Chrome requests."
+}

@@ -1,5 +1,69 @@
 # Gas-aware unsigned claim planning
 
+## Review a V12 wallet
+
+Use the [V12 browser profile](FRONTEND_API.md#v12-browser-profile) with mint3,
+canonical V12, accounting7, royalty reporting5, policy2 and the reviewed
+`--transaction-config`. Use the deployment and transaction configuration
+hashes from independent review. This page cannot sign or send.
+
+1. Choose **Preview claim all** on the confirmed portfolio. One entry is a
+   token ID, an asset address and a choice of LP or royalty book. Start on
+   the current page and wrap once. Within a card use LP then royalties,
+   sorted by address. Keep zero and unreadable rows in the cursor, even
+   though only positive, open balances enter the selection. Dormant NFTs
+   never enter. One NFT can span groups.
+2. Discovery reads at most eight additional cards per press at the
+   original block hash. The planner considers up to 32 funded entries and
+   at most ten trials. A failure can shorten the next batch or leave no
+   batch. An unassessed entry needs another review. An opaque refusal
+   alone cannot identify a frozen currency. A readable balance can still
+   fail during payout.
+3. Compare the next batch and exclusions. Require the exact final
+   simulation, gas and fee policy, router, owner, raw amounts and encoded
+   calls in order. A newer preview adds two fixed reads per distinct
+   included NFT. The earlier of the portfolio and preview deadlines wins.
+   Totals combine only matching asset addresses. LP and royalty amounts
+   remain separate in the details. Nothing is swapped.
+4. **Review next group** replaces the displayed preview. It never schedules
+   the remainder. For a deferred item use a fresh preview or the individual
+   card. After a confirmed payment, refresh the wallet and replan from its
+   new balances. An account change cancels pending previews. A stale
+   owner, missing proof or new amount requires refresh. A reverted batch
+   settles no part of it.
+
+### Reproduce the isolated V12 checks
+
+Use a private working directory for new output paths. From the contract
+root use Python 3.11+, Node 24, Playwright, `POPL_CHROME` pointing to Chrome,
+the [reviewed website](https://github.com/ABEF/AAA-website/tree/86e3585089c4a564b373719d3313091236cbf686),
+the original private V12 browser capture directory and the prior
+[unsigned fixture](FRONTEND_API.md#reproduce-the-isolated-browser-check).
+The payment check requires the guarded population, Q03 cache, pinned
+Anvil 1.4.4 and the Windows solc 0.8.37 digest in `payments.py`. That
+compiler builds only the two external transfer models.
+
+~~~powershell
+python -I -B rehearsal/v12-claims-delivery/plans.py "$newPlans"
+if ($LASTEXITCODE) { throw "Plan generation refused" }
+node rehearsal/v12-claims-delivery/claim-ui.mjs "$website" "$originalCapture" "$newPlans" "$newResult"
+if ($LASTEXITCODE) { throw "Claim review refused" }
+node rehearsal/v12-claims-delivery/individual.mjs "$website" "$originalCapture" "$pinnedDrafts" "$newSingle"
+if ($LASTEXITCODE) { throw "Single review refused" }
+python -I -B rehearsal/v12-claims-delivery/payments.py --compiler "$labSolc" --anvil "$anvil" --population "$population" --cache "$cache" --output "$newPayments"
+if ($LASTEXITCODE) { throw "Payment rehearsal refused" }
+~~~
+
+The [planner check](../evidence/v12-claims-delivery-20261218/CLAIMS.json)
+models RPC outcomes against the actual planner and intercepts browser
+traffic. The [individual check](../evidence/v12-claims-delivery-20261218/INDIVIDUAL.json)
+covers the shared verifier and an earlier dormant-only paging run.
+The [payment check](../evidence/v12-claims-delivery-20261218/PAYMENTS.json)
+uses call overlays on the isolated graph. Keep real currency admission,
+live provider timing, wallet confirmation and settlement review separate.
+
+## Earlier accounting and gas evidence
+
 The current 1,000-active-NFT bitmap fixture qualified five requests through the
 normal local HTTP worker. A funded 32-entry selection of native LP and ETH/ERC20
 royalties fit at 6,494,308 gas with full 20% padding. After its confirmed payout,

@@ -1,0 +1,10 @@
+{
+  "cid": "bafybeih6opdesrpb6hvle5ccui6ojfyaxgwawgfwi6mft4t2hopji6cxwy",
+  "exited": 1000,
+  "production_approved": false,
+  "profile": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "rows_sha256": "ec2dd1d3f9dbb600f8068349a098123de0d0131ba38c8451f04a891bfbd5b59e",
+  "scope": "Pure renderer calls with a candidate root. No change to collection configuration or live tokenURIs.",
+  "stages": 4000,
+  "submitted": 0
+}

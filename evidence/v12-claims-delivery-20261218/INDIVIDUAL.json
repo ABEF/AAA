@@ -1,0 +1,22 @@
+{
+  "single_reviews": [
+    "activation",
+    "approval",
+    "growth",
+    "lp",
+    "royalty"
+  ],
+  "transfer_refusals": 5,
+  "inventory": 1000,
+  "extra_reads": 992,
+  "groups": 124,
+  "maximum_extra_reads": 8,
+  "missing_page_refused": true,
+  "submitted": 0,
+  "scope": "Synthetic paused-free wallet. 1,000 dormant cards in separate bounded calls with no elapsed time claim. Pre-cursor-fix discovery. Single-card review code unchanged. See CLAIMS.json for final funded paging.",
+  "source_sha256_at_check": {
+    "v12/reader.js": "d455ff6c8a9071a51a0dbc93135623f1e8c144393177089caca2758d5c6d9f72",
+    "v12/prepare.js": "022a6f9f594e202462e038b4c37d10ad95a90f6356c442e493f5eb8b7f203b12",
+    "v12/claims.js": "91ebde23f4f24f0ec10fbc598776a5c6094bf2a1e41af9ef9b891bc00ff846fe"
+  }
+}

@@ -102,6 +102,38 @@ if ($LASTEXITCODE) { throw "Website catalogue differs" }
    earlier receipts. Under separate authorization complete the
    [publication procedure](#publication-procedure).
 
+## Verify artwork recovery
+
+In an isolated [V12 review copy](FRONTEND_API.md#v12-browser-profile),
+leave `artworkCid` unset for primary files only. To test the backup, set it
+to the exact directory CID above without `ipfs://` or a trailing slash.
+The server must expose those verified bytes at `/ipfs/<cid>/<name>.svg`
+on the same origin. The normal route is `/assets/nfts/<name>.svg`.
+Both require HTTP 200, SVG content type, at most 1 MiB decoded, no
+redirect and the catalogue SHA-256. With the backup enabled, allow
+15 seconds for the primary within a shared 30-second limit. A wrong
+root stops image review. Neither route can change the confirmed stage.
+
+If both fail, correct delivery and choose **Retry image**. A refresh
+clears the session's verified image cache. LP exited retains Activated
+art with separate exit metadata. Never substitute Dormant. Remove the
+optional CID in the private review copy to restore primary-only operation.
+
+Use the [private lab prerequisites](CLAIM_PLANNING.md#reproduce-the-isolated-v12-checks),
+the verified extracted `content` directory and fresh output paths.
+
+~~~powershell
+python -I -B rehearsal/v12-claims-delivery/rendered.py --anvil "$anvil" --population "$population" --cache "$cache" --output "$newRenderer"
+if ($LASTEXITCODE) { throw "Renderer refused" }
+node rehearsal/v12-claims-delivery/gateway.mjs "$website" "$verifiedContent" "$newRenderer" "$newReceipt"
+if ($LASTEXITCODE) { throw "Gateway rehearsal refused" }
+~~~
+
+The [renderer](../evidence/v12-claims-delivery-20261218/RENDERED.json) uses the
+candidate root as an argument. The [browser rehearsal](../evidence/v12-claims-delivery-20261218/GATEWAY.json)
+uses a loopback server and reference JSON examples. Neither sets a live
+base URI, uploads content or establishes marketplace cache refresh.
+
 <a id="remaining-publication-steps"></a>
 
 ## Current artwork revision

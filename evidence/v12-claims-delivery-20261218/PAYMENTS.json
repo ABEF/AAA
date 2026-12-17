@@ -1,0 +1,83 @@
+{
+  "after_recovery_per_token": 2994,
+  "approved": false,
+  "failures": [
+    [
+      "Mixed claim mode 1",
+      "Frozen()"
+    ],
+    [
+      "Mixed claim mode 2",
+      "Restricted()"
+    ],
+    [
+      "Mixed claim mode 3",
+      "Restricted()"
+    ],
+    [
+      "Mixed claim mode 4",
+      "SafeERC20FailedOperation(address)"
+    ],
+    [
+      "Mixed claim mode 5",
+      "UnsupportedToken(address)"
+    ],
+    [
+      "Mixed claim mode 6",
+      "UnsupportedToken(address)"
+    ],
+    [
+      "previous holder",
+      "Unauthorized"
+    ],
+    [
+      "Freeze after transfer",
+      "Frozen()"
+    ]
+  ],
+  "fixture_compiler_sha256": "967743b2d12155f59a0ddf9410afe25c7deaa73f4fe3d33c4dc0739f627d9ec9",
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "initial_per_token": 2996,
+  "models": {
+    "FlagTransfer": "0x0e2880c6fcb4a7feb7140491f0763b0fdda08e80dc68158db7caf21e03f06a1c",
+    "LegacyTransfer": "0x3f8404023fe1d0c26beb6620bad48da89df8757dea49d1926d4cf5ac1a501469"
+  },
+  "per_holder_paid_per_token": 2,
+  "scope": "Two external test token runtimes over the populated local V12 graph. No token admission or live proof.",
+  "simulated_claims": [
+    {
+      "action": "Selected claim",
+      "call_gas": 249357,
+      "cap": 12000000,
+      "estimate": 207797,
+      "padded": 249357,
+      "trace_gas": 200365
+    },
+    {
+      "action": "Repeat",
+      "call_gas": 175432,
+      "cap": 12000000,
+      "estimate": 146193,
+      "padded": 175432,
+      "trace_gas": 138761
+    },
+    {
+      "action": "Selected claim",
+      "call_gas": 249248,
+      "cap": 12000000,
+      "estimate": 207706,
+      "padded": 249248,
+      "trace_gas": 200274
+    },
+    {
+      "action": "Repeat",
+      "call_gas": 175418,
+      "cap": 12000000,
+      "estimate": 146181,
+      "padded": 175418,
+      "trace_gas": 138749
+    }
+  ],
+  "submitted": 0,
+  "unchanged_after_revert": true
+}
