@@ -51,6 +51,78 @@ in-memory session and keep the last reviewed sources and evidence. No service
 restart, signer change, journal edit, site replacement or new transaction is
 part of this procedure.
 
+## Recheck a contribution after a change
+
+Use the [entry procedure](ACTIVATION_PREPARATION.md#v12-entry-review) with the
+[reviewed preview results](../evidence/popl-readiness-20261218/ENTRY.json).
+The website is unsigned. Keep the public configuration null and signing Anvil-only.
+
+1. Read the owner, active status, current LP, both physical IDs when present,
+   pool, admitted token, decimals, policy fingerprint and effective limits at
+   one confirmed block. Use the holder's amount in raw units. Both current
+   inputs use 18 decimals. For example, 0.05 ETH is 50000000000000000 wei.
+   Its USD value varies. Check the current minimum and the separate gas budget.
+2. With native ETH, send no approval. The reviewed native value must equal the
+   input. With ZZZ, verify the token contract and Entry spender. If approval is
+   needed, review only the exact amount, with zero native value. Confirm the
+   allowance and prepare again. Approval alone creates no LP or artwork change.
+3. After another deposit, a transfer, policy change, stale quote, moved market
+   or failed preview, refresh the exact NFT and re-simulate. An unrelated
+   deposit can change the number of shares. An old minimum that still passes
+   does not establish the old preview. A seller can still have an allowance
+   after a refused transaction. Check it before approving again or revoking it.
+4. Match the successful execution receipt with the current owner, Entry inputs,
+   marginal deployed LP, net added value, shares and actual on-chain position.
+   Only then use the confirmed stage for that NFT's image. Check residual
+   custody separately. A reverted contribution leaves a confirmed prior
+   approval intact and can cost gas. Resolve unknown transaction status by the
+   original hash before preparing another action.
+
+## Restore settings and check pending work
+
+Use the [operator calls](V12_CALLS.md) and [control coverage](../evidence/popl-readiness-20261218/CONTROLS.json).
+The examples below are isolated readbacks. Obtain fresh values and review hashes for the actual deployment.
+
+| Operator goal | What to write and verify | Follow-up |
+| --- | --- | --- |
+| Restore a minimum | Governance reads `ProtocolPolicy.entryPolicy()` and `entryFingerprint()`. Example previous settings for `setEntryPolicy` are 100000000000000000000 USD18, 5000000000000000000 USD18, 500 bps and a new reviewed bytes32 hash. | Read the new revision and fingerprint. Discard old contribution reviews even if the numeric values match. Never reuse an earlier signature. |
+| Restore a currency or feed | Revalidate token, decimals, runtime and both sources. Read `activePolicy(asset)` separately on ActivationAssets and Oracle after each write. Verify new IDs, bounds, enabled state and revision against the reviewed configuration. | Preserve old policy history. Refresh affected review pins and verify the service configuration before resuming. Do not edit an old checkpoint or pending intent. |
+| Restore LP controls | Read `PortfolioPolicy.configurationPending(bucket)`, `Strategy.rebalanceCondition(bucket)`, `RebalanceConfirmation.ready(bucket)`, the active geometry and both position IDs. | A mode or geometry change followed by restoration can still require an adjustment. A pending manual adjustment follows the guarded path after cooldown. Wait on compounding. Harvesting remains independent. After the adjustment verify old liquidity is zero, new IDs are Vault-owned, pending is clear and the cooldown restarted. |
+| Restore confirmation | Verify duration, maximum gap, reference requirement and active keeper range policies. With the selected policy use 600 seconds, 300 seconds maximum gap and the independent reference. | The reference requirement and automatic keeper range choice cannot both be enabled. Clear an incompatible automatic range choice before restoring the reference. Rebuild invalidated samples. Never relax the reference to force a normal trade. |
+| Cancel preparation before freeze | Governance reads `preparationActive()`, `preparationHash()` and canonical state. Call `Access.cancelPreparation(currentHash)` only for the matching active notice in operating state. | A later notice has a new hash. Recheck pause and role grants. A pause survives cancellation. Preparation locks keeper changes, so pause first if a key is compromised. After freeze follow the funded abort procedure. |
+| Check a closed sale | Compare accepted payment recipient, reviewed price, helper, stage counts, NFT-keyed SeaDrop settings, mint end and opening time. | A successful setting write cannot reopen a finished sale. A price change requires matching reviewed stage terms. Check the new root if paid leaf terms change. Verify the marketplace separately. |
+| Recover earlier royalties | Read `openingPool(asset)`, `liabilities(asset)`, `orphaned(asset)` and the actual balance. Synchronize and re-read at a confirmed anchor. Only reviewed orphaned units can be allocated by governance. | With a positive opening weight, synchronization can credit the entire opening balance and leave zero to allocate. With zero opening weight, later activation alone earns none of that earlier receipt. Review the current active cohort before any explicit partial or full allocation. |
+
+These on-chain changes need no contract restart. A changed policy identity can
+invalidate a service review. Check the current release and operational pins
+before any separately approved service adoption. The control file distinguishes
+successful projections, refusal cases, setup-only calls and missing dependencies.
+
+### Repeat the isolated release checks
+
+Use a fresh private output path for each case. The [harness](../rehearsal/popl-readiness/entry.py)
+requires the admitted PoPL assembly, a matching Node runtime and the
+pinned synthetic Anvil inputs on the Windows lab host. Run from the repository
+root. Keep the existing guarded gas and population inputs read-only. Never use
+a service journal, production configuration or a running node here.
+
+~~~powershell
+$dir = "rehearsal/popl-readiness"
+$lab = @("--cache", "cache-q03-fullgraph-20261203", "--population", "cache-guard-graph-population-004", "--anvil", $verifiedAnvil)
+python -I -B "$dir/entry.py" @lab --output "$newFolder/native" "$capsule" native
+~~~
+
+Set `$verifiedAnvil` to the approved executable, `$capsule` to the reviewed
+assembly and `$newFolder` to an existing empty private folder. Use `token` or
+`market` in both branch positions for the other scenarios. Keep each branch
+within the original request limit. For settings, sale boundaries, cancelled
+notices or the early royalty window, use `settings.py`, `boundaries.py`,
+`notice.py` or `early.py` with the same arguments through `"$capsule"` and
+its own unused output path. For synthetic multi-generation history, run
+`python -I -B "$dir/lineage.py" "$capsule" "$newFolder/history"` separately.
+A nonzero exit stops that review. Keep failed runs and private artifacts local.
+Never treat these synthetic receipts, fees or overlays as public execution.
+
 ## Transfer authority without leaving old grants
 
 Use the [current call sheet](V12_CALLS.md) and [authority record](GOVERNANCE.md).
@@ -121,6 +193,8 @@ separate fallback for a receiver that cannot accept payment. An already paid
 NFT stays paid across transfers. Old rewards and new royalty shares survive.
 
 ## Recover missing or inconsistent history
+
+For a contract replacement, [match each frozen attempt](EARNINGS_CHECKPOINTS.md#validate-each-replacement-attempt) before accepting an abort or successor.
 
 1. Stop promotion of affected history and suppress unverified earnings. Preserve
    the database, side files, logs, release, checkpoint and original backup.

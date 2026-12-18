@@ -623,7 +623,7 @@
     "frontend_api/earnings_checkpoint_v3.py": "cdf840a3a305356b242a4e2d8c151299fa2939a46f3014b183131dd26a10c545",
     "frontend_api/earnings_exact_lp.py": "d83520a04af1718df58f9ed53ba71ceb411de20f62bf8eadcef7f2120b7d087a",
     "frontend_api/earnings_prices.py": "32921e735f7989dbf83083b0737933584a08364f55ba2d1597b4e387bf51c827",
-    "frontend_api/earnings_replay.py": "b99c686156da907f48af5cdd1c667e355722136ff7683071695fe8aa7f0020f1",
+    "frontend_api/earnings_replay.py": "9b73ccf7410e5842972cdc5f3eda85a2eb30e5f2c3df948e4786b85d3b78d4fd",
     "frontend_api/fixed_artwork.py": "e07fd8be69d44a4221a0c23fb65f258a8c9c9cb3fd90e101affa5e1d72b7bf34",
     "frontend_api/history.py": "000af63258776ad42cc16c25b2638e1e0877a4217fb254f0d4fe52ba42a280cc",
     "frontend_api/history_recovery.py": "807582a3b4e905bece8f296852fc5ac5b1771290dafef67e888b49dc3f20fd03",

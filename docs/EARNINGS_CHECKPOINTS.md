@@ -74,6 +74,23 @@ configuration hash still changes after relocation. Rebind unsigned review inputs
 to the newly verified configuration. Missing catalogue, changed limits or
 unconfirmed anchor must stop admission. Never patch a manifest or old checkpoint.
 
+### Validate each replacement attempt
+
+Pair each source `Frozen` with its exact `Aborted` or `Retired` by handoff ID.
+Retirement must also name the frozen destination controller. An abort ends the
+attempt without starting an earnings epoch. A later attempt needs its own
+freeze. A missing terminal event, mismatched ID or destination, or missing
+retirement receipt blocks verified earnings. Do not present an unresolved
+freeze as a successful rollback or a zero balance.
+
+Preserve the previous database and receipt set. Verify lifecycle state at the
+same block, obtain missing logs and receipts from the canonical chain, and
+replay into a separate directory. Match the successor activation, roots,
+owners, claims and exact raw totals before promoting a new checkpoint. The
+new replay source requires a newly reviewed checkpoint. Retain the old one
+under its original release. See the [1,000-NFT history result](../evidence/popl-readiness-20261218/HISTORY.json)
+and the [separate contract funding proof](../evidence/v12-replacement-20261214/INDEX.json).
+
 ## Opt-in bounded canonical reads during construction
 
 With explicit `wallet_read_batch:1` and accounting7, the offline builder verifies

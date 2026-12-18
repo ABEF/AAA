@@ -171,6 +171,9 @@ class Replay:
                     self.ticket_offsets[i] = cursor
                     cursor += self.weights[i]
         self.frozen = self.retired = False
+        # A usable checkpoint cannot contain an in-flight transition.
+        # Keep the attempt identity local to this epoch's replay.
+        self.freeze_attempt = None
 
     def add(self, metric, asset, amount, timestamp):
         require(amount >= 0, 'Negative financial allocation')
@@ -227,12 +230,19 @@ class Replay:
         if role == 'handoff':
             if name == 'Frozen':
                 require(not self.frozen and not self.royalty_custody, 'Repeated freeze or external royalty custody')
+                destination = _topic_address(topics[2])
+                require(destination != ZERO, 'Missing frozen destination')
+                self.freeze_attempt = (t[0], destination)
                 self.frozen = True
             elif name == 'Aborted':
                 require(self.frozen and not self.pending_recovery, 'Invalid canonical abort chronology')
+                require(self.freeze_attempt[0] == t[0], 'Abort differs from frozen handoff')
+                self.freeze_attempt = None
                 self.frozen = False
             elif name == 'Retired':
                 require(self.frozen and not self.pending_recovery, 'Retirement lacks settled cutoff')
+                require(self.freeze_attempt == (t[0], _topic_address(topics[2])),
+                        'Retirement differs from frozen handoff')
                 self.retired = True
             else:
                 raise HistoryError('Unexpected successor activation in earnings epoch')
@@ -492,6 +502,7 @@ class Replay:
                 'Exact royalty credit differs from its allocation receipt')
 
     def finish(self):
+        require(not self.frozen or self.retired, 'Missing canonical abort or retirement')
         require(self.started and not self.deferred and not self.pending_recovery and not self.pending_lp_credit and not self.pending_exact_allocations,
                 'Incomplete earnings epoch')
         require(set(self.weights) == self.members == set(self.shares), 'Activation/share/membership events are incomplete')

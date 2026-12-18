@@ -34,7 +34,7 @@ Use **one PoPL release** for every fresh review. Its compiler identity is
 `guarded-fixed-artwork-20261214` with mint3, Policy2, accounting7, payload7 and
 canonical V12. Those identify different interfaces in a single release.
 Use the [source manifest](../release/popl.json) with SHA-256
-`ed870be39186ea48684318e8c515f4275acbd90cfe71983c759f6289823330e5`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
+`714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
 and the exact installed dependencies. In PowerShell set `$website` to that
 checkout's root. The following check writes nothing.
 
@@ -49,6 +49,11 @@ build controls, service and keeper membership, claim selector and limits,
 website modules, stage mapping and image bytes. The browser has its own
 Keccak helper. Demo assets used by the running site, old consumers, signer
 configuration and financial data stay in their original locations.
+This manifest includes the [handoff replay correction](EARNINGS_CHECKPOINTS.md#validate-each-replacement-attempt).
+Rebuild and independently review checkpoints against the new service sources.
+The contract output and website bytes are unchanged. Retain earlier evidence
+and runtime packages under their original identities.
+
 The current 166 supporting files include the indexer writer, `indexer/monitor.py`,
 alongside the event decoder. Use a fresh directory and check the
 [history restore and claim procedure](CLAIM_PLANNING.md#rehearse-claims-and-recovery-together).

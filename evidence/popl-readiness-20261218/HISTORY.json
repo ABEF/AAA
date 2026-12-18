@@ -1,0 +1,68 @@
+{
+  "backend": "9b73ccf7410e5842972cdc5f3eda85a2eb30e5f2c3df948e4786b85d3b78d4fd",
+  "deployment": false,
+  "limitations": [
+    "Synthetic transitions and receipts. No provider, escrow or live cutover claim.",
+    "Preliminary fixture setup rejected mixed source imports, incomplete paths and missing trait responses."
+  ],
+  "production_approved": false,
+  "public_transactions": 0,
+  "regressions": [
+    "missing destination",
+    "noncanonical indexed address",
+    "mismatched abort",
+    "mismatched retirement ID",
+    "mismatched retirement destination",
+    "missing terminal event",
+    "valid abort and retry"
+  ],
+  "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+  "replay": {
+    "aborted": 2,
+    "actions": {
+      "conversions": 2,
+      "fee_receipts": 18,
+      "growths": 3,
+      "lp_claims": 4,
+      "royalty_allocations": 14,
+      "royalty_claims": 4,
+      "transfers": 4
+    },
+    "active": 900,
+    "backup_sha256": "818ea2d45c87d33aeec5738012dc7c79d3a847138dd732943f6cb162540bd373",
+    "browser": 11,
+    "checkpoint_bytes": 2415652,
+    "checkpoint_sha256": "e49e900b4509594895ca1395bf2262f88794e44169fa7bcccf17beafb2dc0edb",
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "completed": 2,
+    "cutoff_exclusive": 227,
+    "epochs": 3,
+    "keeper": {
+      "approval": false,
+      "scope": "named source files only",
+      "source_count": 38,
+      "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+    },
+    "lifetime_and_day": true,
+    "logs": [
+      5536,
+      1052,
+      1016
+    ],
+    "missing_receipt_refused": true,
+    "nfts": 1000,
+    "owners": 64,
+    "pages": 65,
+    "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+    "restored": true,
+    "scope": "Synthetic V12 events and getters. Two LP assets, two royalty assets. No chain or funding simulation.",
+    "seconds": 86400,
+    "services": 166,
+    "wallet_totals_sha256": "d1cce6c3a6250faea528b8917b818022f488074be57bc3e88b2f9bca946ebd66"
+  },
+  "reuse": "evidence/v12-replacement-20261214/INDEX.json retains the separate EVM backing and funded abort scope.",
+  "sealing": false,
+  "test_source_sha256": {
+    "lineage.py": "2e55828e4c5ea051ed8992649c456e9ca9cac59b6bc59719d7d23f18e695c76c"
+  }
+}

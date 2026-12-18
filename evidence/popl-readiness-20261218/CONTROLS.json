@@ -1,0 +1,2191 @@
+{
+  "columns": [
+    "role class",
+    "selector",
+    "positive scripts or scope outside this campaign"
+  ],
+  "coverage": {
+    "access.acceptGovernance": [
+      "N",
+      "0x238efcbc",
+      [
+        "notice"
+      ]
+    ],
+    "access.bind": [
+      "B",
+      "0x1f5a71ab",
+      "bootstrap or import only"
+    ],
+    "access.bindProtocolPolicy": [
+      "B",
+      "0x9c59ab71",
+      "bootstrap or import only"
+    ],
+    "access.cancelPreparation": [
+      "G",
+      "0xf0d1cc26",
+      [
+        "notice"
+      ]
+    ],
+    "access.proposeGovernance": [
+      "G",
+      "0xc373a08e",
+      [
+        "notice"
+      ]
+    ],
+    "access.seal": [
+      "B",
+      "0x3fb27b85",
+      "bootstrap or import only"
+    ],
+    "access.setGuardian": [
+      "G",
+      "0x2b8a1c5a",
+      [
+        "boundaries"
+      ]
+    ],
+    "access.setKeeper": [
+      "G",
+      "0xd1b9e853",
+      [
+        "boundaries",
+        "notice"
+      ]
+    ],
+    "access.setPaused": [
+      "G",
+      "0x16c38b3c",
+      [
+        "boundaries",
+        "notice"
+      ]
+    ],
+    "access.startPreparation": [
+      "G",
+      "0x53f52e4c",
+      [
+        "notice"
+      ]
+    ],
+    "activation_assets.configureZZZ": [
+      "B",
+      "0x6f571c8a",
+      "bootstrap or import only"
+    ],
+    "activation_assets.setAsset": [
+      "G",
+      "0xd4b6e4c9",
+      [
+        "settings"
+      ]
+    ],
+    "balancing_router.configureExecutionPools": [
+      "G",
+      "0xd2666f1b",
+      [
+        "settings"
+      ]
+    ],
+    "balancing_router.configureSolver": [
+      "G",
+      "0x2300a7b7",
+      [
+        "settings"
+      ]
+    ],
+    "buyback.execute": [
+      "K",
+      "0xa8c162fb",
+      "keeper, outside settings count"
+    ],
+    "buyback.setMaximumTradeUSD": [
+      "G",
+      "0x2adb079d",
+      [
+        "settings"
+      ]
+    ],
+    "buyback.setOperatingTradeUSD": [
+      "G",
+      "0xe3ae0a2f",
+      [
+        "settings"
+      ]
+    ],
+    "canonical.abort": [
+      "G",
+      "0x35a063b4",
+      "separate lifecycle procedure"
+    ],
+    "canonical.commit": [
+      "G",
+      "0x3c7a3aff",
+      "separate lifecycle procedure"
+    ],
+    "canonical.finishAbort": [
+      "G",
+      "0xbec41192",
+      "separate lifecycle procedure"
+    ],
+    "canonical.freeze": [
+      "G",
+      "0x62a5af3b",
+      "separate lifecycle procedure"
+    ],
+    "canonical.prepareImport": [
+      "B",
+      "0xebf85929",
+      "bootstrap or import only"
+    ],
+    "canonical.recoverCancelledRoyalties": [
+      "G",
+      "0x65650e07",
+      "separate lifecycle procedure"
+    ],
+    "compounder.compound": [
+      "K",
+      "0xd65cdd98",
+      "keeper, outside settings count"
+    ],
+    "lp_converter.addRoute": [
+      "G",
+      "0x45b22448",
+      "unqualified external dependency"
+    ],
+    "lp_converter.addV4Route": [
+      "G",
+      "0xb0e22c52",
+      [
+        "boundaries"
+      ]
+    ],
+    "lp_converter.configureWrapper": [
+      "G",
+      "0xeffe93de",
+      "unqualified external dependency"
+    ],
+    "lp_converter.setConversionLossBps": [
+      "G",
+      "0xdcc361b6",
+      [
+        "settings"
+      ]
+    ],
+    "lp_converter.setEnabled": [
+      "G",
+      "0x328d8f72",
+      [
+        "settings"
+      ]
+    ],
+    "lp_converter.setRouteEnabled": [
+      "G",
+      "0xf15f48d4",
+      [
+        "boundaries"
+      ]
+    ],
+    "migration.allocatePrincipal": [
+      "G",
+      "0x5bf6d407",
+      "separate lifecycle procedure"
+    ],
+    "migration.beginCollectiveExit": [
+      "G",
+      "0x47b39f03",
+      "separate lifecycle procedure"
+    ],
+    "migration.closeBucket": [
+      "G",
+      "0xea959059",
+      "separate lifecycle procedure"
+    ],
+    "migration.closeResidual": [
+      "G",
+      "0x5bb46586",
+      "separate lifecycle procedure"
+    ],
+    "migration.configureZZZ": [
+      "B",
+      "0x6f571c8a",
+      "bootstrap or import only"
+    ],
+    "migration.consolidateResidual": [
+      "G",
+      "0x573f99e1",
+      "separate lifecycle procedure"
+    ],
+    "migration.distributePrincipal": [
+      "G",
+      "0x114d5f3c",
+      "separate lifecycle procedure"
+    ],
+    "migration.emergencyRebalance": [
+      "G",
+      "0x42ef002c",
+      "separate lifecycle procedure"
+    ],
+    "migration.invalidateParking": [
+      "G",
+      "0x54fcf38b",
+      "separate lifecycle procedure"
+    ],
+    "migration.moveFunds": [
+      "G",
+      "0x06779aa4",
+      "separate lifecycle procedure"
+    ],
+    "migration.park": [
+      "G",
+      "0xa4ff29f8",
+      "separate lifecycle procedure"
+    ],
+    "migration.resume": [
+      "G",
+      "0x87ff232e",
+      "separate lifecycle procedure"
+    ],
+    "migration_budget.setCompoundInterval": [
+      "G",
+      "0x8a7f4487",
+      [
+        "settings"
+      ]
+    ],
+    "migration_budget.setLossLimits": [
+      "G",
+      "0x5162a832",
+      [
+        "settings"
+      ]
+    ],
+    "nft.addRoyaltyAsset": [
+      "G",
+      "0x1de17b5a",
+      [
+        "early"
+      ]
+    ],
+    "nft.increaseRoyaltyAssetCapacity": [
+      "G",
+      "0xbab87a59",
+      [
+        "early"
+      ]
+    ],
+    "nft.setBaseURI": [
+      "B",
+      "0x55f804b3",
+      "bootstrap or import only"
+    ],
+    "nft.setMintEnd": [
+      "G",
+      "0xd45e41d8",
+      [
+        "early"
+      ]
+    ],
+    "nft.setMintPaused": [
+      "G",
+      "0xb6935501",
+      [
+        "settings"
+      ]
+    ],
+    "nft.setSeaDropMint": [
+      "B",
+      "0xd9ceb934",
+      "bootstrap or import only"
+    ],
+    "nft.updateAllowList": [
+      "G",
+      "0x3680620d",
+      [
+        "boundaries"
+      ]
+    ],
+    "nft.updateAllowedFeeRecipient": [
+      "G",
+      "0x48a4c101",
+      [
+        "boundaries"
+      ]
+    ],
+    "nft.updateCreatorPayoutAddress": [
+      "G",
+      "0x66251b69",
+      [
+        "boundaries"
+      ]
+    ],
+    "nft.updateDropURI": [
+      "G",
+      "0x7a05bc82",
+      [
+        "boundaries"
+      ]
+    ],
+    "nft.updatePayer": [
+      "G",
+      "0xcb743ba8",
+      [
+        "boundaries"
+      ]
+    ],
+    "nft.updatePublicDrop": [
+      "G",
+      "0x1b73593c",
+      [
+        "boundaries"
+      ]
+    ],
+    "oracle.setDualFeed": [
+      "G",
+      "0xfc92153a",
+      [
+        "settings"
+      ]
+    ],
+    "oracle.setExecutionSource": [
+      "G",
+      "0xf10b1fd3",
+      [
+        "notice"
+      ]
+    ],
+    "oracle.setSequencerFeed": [
+      "G",
+      "0xa30ad541",
+      "unqualified external dependency"
+    ],
+    "pools.configureNative": [
+      "G",
+      "0x7951f9fc",
+      [
+        "settings"
+      ]
+    ],
+    "pools.disablePool": [
+      "G",
+      "0x09b89487",
+      [
+        "settings"
+      ]
+    ],
+    "portfolio_policy.configureMainAllocation": [
+      "G",
+      "0x8df8e814",
+      [
+        "settings"
+      ]
+    ],
+    "portfolio_policy.configureResidualGap": [
+      "G",
+      "0xcb6ed01e",
+      [
+        "settings"
+      ]
+    ],
+    "portfolio_policy.configureResidualSide": [
+      "G",
+      "0xc53a05d0",
+      [
+        "settings"
+      ]
+    ],
+    "portfolio_policy.setMode": [
+      "G",
+      "0x1ffb48e0",
+      [
+        "settings"
+      ]
+    ],
+    "portfolio_policy.setTriggerBps": [
+      "G",
+      "0xc3a58571",
+      [
+        "settings"
+      ]
+    ],
+    "protocol_policy.acceptMintRecipient": [
+      "N",
+      "0xc194cd1d",
+      [
+        "boundaries"
+      ]
+    ],
+    "protocol_policy.proposeMintRecipient": [
+      "G",
+      "0xe76ecad4",
+      [
+        "settings",
+        "boundaries"
+      ]
+    ],
+    "protocol_policy.setEntryPolicy": [
+      "G",
+      "0x984a7bb6",
+      [
+        "settings"
+      ]
+    ],
+    "protocol_policy.setEvolutionThresholds": [
+      "G",
+      "0x1701969e",
+      [
+        "settings"
+      ]
+    ],
+    "protocol_policy.setGasPolicy": [
+      "G",
+      "0xf3b2df7e",
+      [
+        "settings"
+      ]
+    ],
+    "protocol_policy.setMaintenancePolicy": [
+      "G",
+      "0x6e2de80c",
+      [
+        "settings"
+      ]
+    ],
+    "protocol_policy.setMintPrice": [
+      "G",
+      "0x3a0b1c55",
+      [
+        "settings",
+        "boundaries"
+      ]
+    ],
+    "protocol_policy.setRoyaltyBalanceGas": [
+      "G",
+      "0xf487d824",
+      [
+        "settings"
+      ]
+    ],
+    "rebalance_confirmation.configure": [
+      "G",
+      "0x021b0ecd",
+      [
+        "settings"
+      ]
+    ],
+    "rebalance_confirmation.observe": [
+      "K",
+      "0x80020513",
+      "keeper, outside settings count"
+    ],
+    "rebalance_confirmation.resetObservation": [
+      "K",
+      "0x7cd5329f",
+      "keeper, outside settings count"
+    ],
+    "rebalance_confirmation.setRequireReferenceExit": [
+      "G",
+      "0xe794c51d",
+      [
+        "settings"
+      ]
+    ],
+    "rewards.addAsset": [
+      "B",
+      "0x298410e5",
+      "bootstrap or import only"
+    ],
+    "rewards.bindConverter": [
+      "B",
+      "0x05a612ec",
+      "bootstrap or import only"
+    ],
+    "rewards.convertBatch": [
+      "K",
+      "0x5fc5ee89",
+      "keeper, outside settings count"
+    ],
+    "royalty_rewards.allocateAllUnallocated": [
+      "G",
+      "0x228e3b64",
+      [
+        "notice",
+        "early"
+      ]
+    ],
+    "royalty_rewards.allocateUnallocated": [
+      "G",
+      "0xfd0d8faf",
+      [
+        "early"
+      ]
+    ],
+    "seadrop_mint.configure": [
+      "G",
+      "0x95907c01",
+      [
+        "boundaries"
+      ]
+    ],
+    "strategy.applyKeeperRange": [
+      "K",
+      "0xf822a61f",
+      "keeper, outside settings count"
+    ],
+    "strategy.setAdditionalLossBps": [
+      "G",
+      "0x38aef577",
+      [
+        "settings"
+      ]
+    ],
+    "strategy.setKeeperRangePolicy": [
+      "G",
+      "0x67d9fb43",
+      [
+        "settings"
+      ]
+    ],
+    "strategy.setRangeOrientation": [
+      "G",
+      "0xd89ee191",
+      [
+        "settings"
+      ]
+    ],
+    "vault.rebalance": [
+      "K",
+      "0x5b2a63ee",
+      "keeper, outside settings count"
+    ],
+    "vault.reservePool": [
+      "G",
+      "0xc47b98f7",
+      [
+        "boundaries"
+      ]
+    ]
+  },
+  "deployment": false,
+  "distinct_successful_methods": 54,
+  "notes": [
+    "Counts include nominee acceptances and constrained controls. Execution-source disable only. No configuration adoption.",
+    "Paired numeric arrays are raw getter values in call order. Pool arrays omit key and flags. Review identities and revisions advance.",
+    "The local sale uses a fixture. The URI call proves forwarding and revision only. No marketplace publication.",
+    "All commands are projections with eth_estimateGas, padded eth_call and trace comparisons. Positions may change only on a separate operation.",
+    "Initial fixture helper refusals: incorrect role alias, guardian getter and nonce-only nominee account. Corrected before acceptance.",
+    "The first allocation expectation omitted openingPool. Both pending initial allocation and explicit unallocated recovery are covered independently."
+  ],
+  "production_approved": false,
+  "public_transactions": 0,
+  "reference": "docs/V12_CALLS.md",
+  "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+  "scripts": {
+    "boundaries": {
+      "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+      "checks": {
+        "actions": [
+          "access.setGuardian",
+          "access.setKeeper",
+          "access.setPaused",
+          "lp_converter.addV4Route",
+          "lp_converter.setRouteEnabled",
+          "nft.updateAllowList",
+          "nft.updateAllowedFeeRecipient",
+          "nft.updateCreatorPayoutAddress",
+          "nft.updateDropURI",
+          "nft.updatePayer",
+          "nft.updatePublicDrop",
+          "protocol_policy.acceptMintRecipient",
+          "protocol_policy.proposeMintRecipient",
+          "protocol_policy.setMintPrice",
+          "seadrop_mint.configure",
+          "vault.reservePool"
+        ],
+        "proof": {
+          "browser": 11,
+          "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+          "keeper": {
+            "approval": false,
+            "scope": "named source files only",
+            "source_count": 38,
+            "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+          },
+          "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+          "services": 166
+        },
+        "rights": {
+          "active": 999,
+          "active_by_weight_1_2_3": [
+            599,
+            300,
+            100
+          ],
+          "allocation_nodes": 4094,
+          "deposit_usd": "109890000000000000000000",
+          "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+          "minted": 1000,
+          "owner_count": 2,
+          "rights_sha256": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+          "royalty_weight": 1499,
+          "shares": "109362385444902586035886"
+        },
+        "scope": "Local dependency fixture only. No live checkout or settlement. URI call has no getter."
+      },
+      "costs": [
+        {
+          "action": "lp_converter.addV4Route",
+          "call_gas": 454752,
+          "cap": 24000000,
+          "estimate": 363801,
+          "padded": 454752,
+          "trace_gas": 358201
+        },
+        {
+          "action": "lp_converter.setRouteEnabled",
+          "call_gas": 92413,
+          "cap": 24000000,
+          "estimate": 73930,
+          "padded": 92413,
+          "trace_gas": 63530
+        },
+        {
+          "action": "lp_converter.setRouteEnabled",
+          "call_gas": 186207,
+          "cap": 24000000,
+          "estimate": 148965,
+          "padded": 186207,
+          "trace_gas": 143365
+        },
+        {
+          "action": "lp_converter.setRouteEnabled",
+          "call_gas": 92413,
+          "cap": 24000000,
+          "estimate": 73930,
+          "padded": 92413,
+          "trace_gas": 63530
+        },
+        {
+          "action": "vault.reservePool",
+          "call_gas": 130513,
+          "cap": 24000000,
+          "estimate": 104410,
+          "padded": 130513,
+          "trace_gas": 104410
+        },
+        {
+          "action": "access.setGuardian",
+          "call_gas": 66989,
+          "cap": 24000000,
+          "estimate": 53591,
+          "padded": 66989,
+          "trace_gas": 53591
+        },
+        {
+          "action": "access.setGuardian",
+          "call_gas": 45599,
+          "cap": 24000000,
+          "estimate": 36479,
+          "padded": 45599,
+          "trace_gas": 31679
+        },
+        {
+          "action": "access.setKeeper",
+          "call_gas": 67594,
+          "cap": 24000000,
+          "estimate": 54075,
+          "padded": 67594,
+          "trace_gas": 54075
+        },
+        {
+          "action": "access.setKeeper",
+          "call_gas": 46204,
+          "cap": 24000000,
+          "estimate": 36963,
+          "padded": 46204,
+          "trace_gas": 32163
+        },
+        {
+          "action": "access.setPaused",
+          "call_gas": 37652,
+          "cap": 24000000,
+          "estimate": 30121,
+          "padded": 37652,
+          "trace_gas": 30121
+        },
+        {
+          "action": "access.setPaused",
+          "call_gas": 37637,
+          "cap": 24000000,
+          "estimate": 30109,
+          "padded": 37637,
+          "trace_gas": 30109
+        },
+        {
+          "action": "seadrop_mint.configure",
+          "call_gas": 148133,
+          "cap": 24000000,
+          "estimate": 118506,
+          "padded": 148133,
+          "trace_gas": 118506
+        },
+        {
+          "action": "seadrop_mint.configure",
+          "call_gas": 148133,
+          "cap": 24000000,
+          "estimate": 118506,
+          "padded": 148133,
+          "trace_gas": 118506
+        },
+        {
+          "action": "protocol_policy.setMintPrice",
+          "call_gas": 118254,
+          "cap": 24000000,
+          "estimate": 94603,
+          "padded": 118254,
+          "trace_gas": 91803
+        },
+        {
+          "action": "protocol_policy.setMintPrice",
+          "call_gas": 96864,
+          "cap": 24000000,
+          "estimate": 77491,
+          "padded": 96864,
+          "trace_gas": 74691
+        },
+        {
+          "action": "nft.updatePublicDrop",
+          "call_gas": 103052,
+          "cap": 24000000,
+          "estimate": 82441,
+          "padded": 103052,
+          "trace_gas": 82441
+        },
+        {
+          "action": "nft.updatePublicDrop",
+          "call_gas": 103037,
+          "cap": 24000000,
+          "estimate": 82429,
+          "padded": 103037,
+          "trace_gas": 82429
+        },
+        {
+          "action": "protocol_policy.proposeMintRecipient",
+          "call_gas": 129148,
+          "cap": 24000000,
+          "estimate": 103318,
+          "padded": 129148,
+          "trace_gas": 100518
+        },
+        {
+          "action": "protocol_policy.acceptMintRecipient",
+          "call_gas": 126880,
+          "cap": 24000000,
+          "estimate": 101504,
+          "padded": 126880,
+          "trace_gas": 98704
+        },
+        {
+          "action": "nft.updateCreatorPayoutAddress",
+          "call_gas": 116558,
+          "cap": 24000000,
+          "estimate": 93246,
+          "padded": 116558,
+          "trace_gas": 93246
+        },
+        {
+          "action": "protocol_policy.proposeMintRecipient",
+          "call_gas": 129148,
+          "cap": 24000000,
+          "estimate": 103318,
+          "padded": 129148,
+          "trace_gas": 100518
+        },
+        {
+          "action": "protocol_policy.acceptMintRecipient",
+          "call_gas": 126880,
+          "cap": 24000000,
+          "estimate": 101504,
+          "padded": 126880,
+          "trace_gas": 98704
+        },
+        {
+          "action": "nft.updateCreatorPayoutAddress",
+          "call_gas": 116543,
+          "cap": 24000000,
+          "estimate": 93234,
+          "padded": 116543,
+          "trace_gas": 93234
+        },
+        {
+          "action": "nft.updateAllowedFeeRecipient",
+          "call_gas": 154174,
+          "cap": 24000000,
+          "estimate": 123339,
+          "padded": 154174,
+          "trace_gas": 123339
+        },
+        {
+          "action": "nft.updateAllowedFeeRecipient",
+          "call_gas": 116117,
+          "cap": 24000000,
+          "estimate": 92893,
+          "padded": 116117,
+          "trace_gas": 83293
+        },
+        {
+          "action": "nft.updatePayer",
+          "call_gas": 176832,
+          "cap": 24000000,
+          "estimate": 141465,
+          "padded": 176832,
+          "trace_gas": 141465
+        },
+        {
+          "action": "nft.updatePayer",
+          "call_gas": 114444,
+          "cap": 24000000,
+          "estimate": 91555,
+          "padded": 114444,
+          "trace_gas": 77155
+        },
+        {
+          "action": "nft.updateAllowList",
+          "call_gas": 124123,
+          "cap": 24000000,
+          "estimate": 99298,
+          "padded": 124123,
+          "trace_gas": 99298
+        },
+        {
+          "action": "nft.updateAllowList",
+          "call_gas": 102268,
+          "cap": 24000000,
+          "estimate": 81814,
+          "padded": 102268,
+          "trace_gas": 77014
+        },
+        {
+          "action": "nft.updateDropURI",
+          "call_gas": 92747,
+          "cap": 24000000,
+          "estimate": 74197,
+          "padded": 92747,
+          "trace_gas": 74197
+        }
+      ],
+      "deployment": false,
+      "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+      "production_approved": false,
+      "public_transactions": 0,
+      "rejected": [
+        [
+          "route replay",
+          "InvalidConfiguration"
+        ],
+        [
+          "pool alias conflict",
+          "InvalidState"
+        ],
+        [
+          "reopen closed sale",
+          "InvalidState"
+        ],
+        [
+          "capacity 65",
+          "InvalidConfiguration"
+        ],
+        [
+          "extra royalty asset",
+          "InvalidConfiguration"
+        ],
+        [
+          "price changed without review",
+          "InvalidConfiguration"
+        ]
+      ],
+      "sealing": false
+    },
+    "early": {
+      "anchor": "0x1ef5f5462adf6a4dead3e627ad4b0d007115b55022a6e40d9cb5fe41981a582a",
+      "checks": {
+        "activation": {
+          "estimate": 10261460,
+          "margin": 19686248,
+          "padded": 12313752,
+          "trace_gas": 9949379
+        },
+        "active": 1,
+        "allocated": [
+          7,
+          10
+        ],
+        "genesis": "b27fa68cc969ec957d395f26143ed9c449eea94934ccd72a148341d746e7d37e",
+        "minted": 10,
+        "offsets": [
+          3599,
+          3600,
+          3601
+        ],
+        "paid": 17,
+        "proof": {
+          "browser": 11,
+          "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+          "keeper": {
+            "approval": false,
+            "scope": "named source files only",
+            "source_count": 38,
+            "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+          },
+          "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+          "services": 166
+        },
+        "receipt": 17,
+        "scope": "Isolated pre-mint runtime and local sale fixture, not OpenSea checkout."
+      },
+      "costs": [
+        {
+          "action": "ten existing fixture orders",
+          "call_gas": 4015780,
+          "cap": 24000000,
+          "estimate": 3212624,
+          "padded": 4015780,
+          "trace_gas": 3134265
+        },
+        {
+          "action": "future end",
+          "call_gas": 79798,
+          "cap": 24000000,
+          "estimate": 63838,
+          "padded": 79798,
+          "trace_gas": 61038
+        },
+        {
+          "action": "future end",
+          "call_gas": 79798,
+          "cap": 24000000,
+          "estimate": 63838,
+          "padded": 79798,
+          "trace_gas": 61038
+        },
+        {
+          "action": "extend capacity",
+          "call_gas": 76910,
+          "cap": 24000000,
+          "estimate": 61528,
+          "padded": 76910,
+          "trace_gas": 58728
+        },
+        {
+          "action": "admit original currency",
+          "call_gas": 165338,
+          "cap": 24000000,
+          "estimate": 132270,
+          "padded": 165338,
+          "trace_gas": 129159
+        },
+        {
+          "action": "early ETH receipt",
+          "call_gas": 26328,
+          "cap": 24000000,
+          "estimate": 21062,
+          "padded": 26328,
+          "trace_gas": 21062
+        },
+        {
+          "action": "synchronize",
+          "call_gas": 104373,
+          "cap": 24000000,
+          "estimate": 83498,
+          "padded": 104373,
+          "trace_gas": 78588
+        },
+        {
+          "action": "synchronize",
+          "call_gas": 156334,
+          "cap": 24000000,
+          "estimate": 125067,
+          "padded": 156334,
+          "trace_gas": 115357
+        },
+        {
+          "action": "simulated round",
+          "call_gas": 57480,
+          "cap": 24000000,
+          "estimate": 45984,
+          "padded": 57480,
+          "trace_gas": 45984
+        },
+        {
+          "action": "simulated round",
+          "call_gas": 57480,
+          "cap": 24000000,
+          "estimate": 45984,
+          "padded": 57480,
+          "trace_gas": 45984
+        },
+        {
+          "action": "simulated round",
+          "call_gas": 57465,
+          "cap": 24000000,
+          "estimate": 45972,
+          "padded": 57465,
+          "trace_gas": 45972
+        },
+        {
+          "action": "simulated round",
+          "call_gas": 57465,
+          "cap": 24000000,
+          "estimate": 45972,
+          "padded": 57465,
+          "trace_gas": 45972
+        },
+        {
+          "action": "explicit seven units",
+          "call_gas": 194514,
+          "cap": 24000000,
+          "estimate": 155611,
+          "padded": 194514,
+          "trace_gas": 150652
+        },
+        {
+          "action": "explicit remainder",
+          "call_gas": 150627,
+          "cap": 24000000,
+          "estimate": 120501,
+          "padded": 150627,
+          "trace_gas": 110794
+        },
+        {
+          "action": "exact holder payout",
+          "call_gas": 171284,
+          "cap": 12000000,
+          "estimate": 142736,
+          "padded": 171284,
+          "trace_gas": 133029
+        }
+      ],
+      "deployment": false,
+      "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+      "production_approved": false,
+      "public_transactions": 0,
+      "rejected": [
+        [
+          "cannot reduce admitted capacity",
+          "InvalidConfiguration"
+        ],
+        [
+          "duplicate admission",
+          "InvalidConfiguration"
+        ],
+        [
+          "no enrolled NFT",
+          "InvalidConfiguration"
+        ]
+      ],
+      "sealing": false
+    },
+    "notice": {
+      "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+      "checks": {
+        "actions": [
+          "access.acceptGovernance",
+          "access.cancelPreparation",
+          "access.proposeGovernance",
+          "access.setKeeper",
+          "access.setPaused",
+          "access.startPreparation",
+          "oracle.setExecutionSource",
+          "royalty_rewards.allocateAllUnallocated"
+        ],
+        "allocatable": "0",
+        "opening": "2996",
+        "proof": {
+          "browser": 11,
+          "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+          "keeper": {
+            "approval": false,
+            "scope": "named source files only",
+            "source_count": 38,
+            "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+          },
+          "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+          "services": 166
+        },
+        "scope": "Two notices cancelled before freeze. No importer. Execution-source disable only."
+      },
+      "costs": [
+        {
+          "action": "access.startPreparation",
+          "call_gas": 270289,
+          "cap": 24000000,
+          "estimate": 216231,
+          "padded": 270289,
+          "trace_gas": 216231
+        },
+        {
+          "action": "access.setPaused",
+          "call_gas": 37652,
+          "cap": 24000000,
+          "estimate": 30121,
+          "padded": 37652,
+          "trace_gas": 30121
+        },
+        {
+          "action": "access.cancelPreparation",
+          "call_gas": 56297,
+          "cap": 24000000,
+          "estimate": 45037,
+          "padded": 56297,
+          "trace_gas": 45037
+        },
+        {
+          "action": "access.startPreparation",
+          "call_gas": 110164,
+          "cap": 24000000,
+          "estimate": 88131,
+          "padded": 110164,
+          "trace_gas": 88131
+        },
+        {
+          "action": "access.cancelPreparation",
+          "call_gas": 56297,
+          "cap": 24000000,
+          "estimate": 45037,
+          "padded": 56297,
+          "trace_gas": 45037
+        },
+        {
+          "action": "access.setKeeper",
+          "call_gas": 46189,
+          "cap": 24000000,
+          "estimate": 36951,
+          "padded": 46189,
+          "trace_gas": 32151
+        },
+        {
+          "action": "access.setKeeper",
+          "call_gas": 67579,
+          "cap": 24000000,
+          "estimate": 54063,
+          "padded": 67579,
+          "trace_gas": 54063
+        },
+        {
+          "action": "access.proposeGovernance",
+          "call_gas": 67723,
+          "cap": 24000000,
+          "estimate": 54178,
+          "padded": 67723,
+          "trace_gas": 54178
+        },
+        {
+          "action": "access.acceptGovernance",
+          "call_gas": 49190,
+          "cap": 24000000,
+          "estimate": 39352,
+          "padded": 49190,
+          "trace_gas": 34552
+        },
+        {
+          "action": "access.proposeGovernance",
+          "call_gas": 67708,
+          "cap": 24000000,
+          "estimate": 54166,
+          "padded": 67708,
+          "trace_gas": 54166
+        },
+        {
+          "action": "access.acceptGovernance",
+          "call_gas": 49190,
+          "cap": 24000000,
+          "estimate": 39352,
+          "padded": 49190,
+          "trace_gas": 34552
+        },
+        {
+          "action": "access.setPaused",
+          "call_gas": 37637,
+          "cap": 24000000,
+          "estimate": 30109,
+          "padded": 37637,
+          "trace_gas": 30109
+        },
+        {
+          "action": "oracle.setExecutionSource",
+          "call_gas": 140573,
+          "cap": 24000000,
+          "estimate": 112458,
+          "padded": 140573,
+          "trace_gas": 112458
+        },
+        {
+          "action": "royalty_rewards.allocateAllUnallocated",
+          "call_gas": 282985,
+          "cap": 24000000,
+          "estimate": 226388,
+          "padded": 282985,
+          "trace_gas": 216681
+        }
+      ],
+      "deployment": false,
+      "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+      "production_approved": false,
+      "public_transactions": 0,
+      "rejected": [
+        [
+          "notice not a peer",
+          "InvalidState"
+        ],
+        [
+          "roles locked",
+          "Unauthorized"
+        ],
+        [
+          "nomination locked",
+          "Unauthorized"
+        ],
+        [
+          "obsolete cancellation",
+          "InvalidConfiguration"
+        ],
+        [
+          "wrong feed type",
+          "InvalidConfiguration"
+        ],
+        [
+          "exceeds unallocated",
+          "InvalidConfiguration"
+        ]
+      ],
+      "sealing": false
+    },
+    "settings": {
+      "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+      "checks": {
+        "actions": {
+          "activation_assets.setAsset": "both restored with new IDs",
+          "balancing_router.configureExecutionPools": "changed and restored",
+          "balancing_router.configureSolver": "changed and restored",
+          "buyback.setMaximumTradeUSD": "changed and restored",
+          "buyback.setOperatingTradeUSD": "changed and restored",
+          "lp_converter.setConversionLossBps": "changed and restored",
+          "lp_converter.setEnabled": "changed and restored",
+          "migration_budget.setCompoundInterval": "changed and restored",
+          "migration_budget.setLossLimits": "changed and restored",
+          "nft.setMintPaused": "changed and restored",
+          "oracle.setDualFeed": "both restored with new IDs",
+          "pools.configureNative": "stopped, changed and restored",
+          "pools.disablePool": "stopped, changed and restored",
+          "portfolio_policy.configureMainAllocation": "changed and restored",
+          "portfolio_policy.configureResidualGap": "changed and restored",
+          "portfolio_policy.configureResidualSide": "changed and restored",
+          "portfolio_policy.setMode": "changed and restored",
+          "portfolio_policy.setTriggerBps": "changed and restored",
+          "protocol_policy.proposeMintRecipient": "proposed and cancelled",
+          "protocol_policy.setEntryPolicy": "changed and restored",
+          "protocol_policy.setEvolutionThresholds": "changed and restored",
+          "protocol_policy.setGasPolicy": "changed and restored",
+          "protocol_policy.setMaintenancePolicy": "changed and restored",
+          "protocol_policy.setMintPrice": "changed and restored",
+          "protocol_policy.setRoyaltyBalanceGas": "changed and restored",
+          "rebalance_confirmation.configure": "changed and restored",
+          "rebalance_confirmation.setRequireReferenceExit": "interlock in both directions",
+          "strategy.setAdditionalLossBps": "changed and restored",
+          "strategy.setKeeperRangePolicy": "interlock in both directions",
+          "strategy.setRangeOrientation": "changed and restored"
+        },
+        "positions_after": 2,
+        "proof": {
+          "browser": 11,
+          "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+          "keeper": {
+            "approval": false,
+            "scope": "named source files only",
+            "source_count": 38,
+            "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+          },
+          "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+          "services": 166
+        },
+        "restored": {
+          "balancing_router.configureSolver": {
+            "before": [
+              8,
+              200000
+            ],
+            "changed": [
+              9,
+              199999
+            ],
+            "restored": [
+              8,
+              200000
+            ]
+          },
+          "buyback.setMaximumTradeUSD": {
+            "before": [
+              100000000000000000000
+            ],
+            "changed": [
+              101000000000000000000
+            ],
+            "restored": [
+              100000000000000000000
+            ]
+          },
+          "buyback.setOperatingTradeUSD": {
+            "before": [
+              100000000000000000000
+            ],
+            "changed": [
+              99999999999999999999
+            ],
+            "restored": [
+              100000000000000000000
+            ]
+          },
+          "lp_converter.setConversionLossBps": {
+            "before": [
+              100
+            ],
+            "changed": [
+              99
+            ],
+            "restored": [
+              100
+            ]
+          },
+          "lp_converter.setEnabled": {
+            "before": [
+              0
+            ],
+            "changed": [
+              1
+            ],
+            "restored": [
+              0
+            ]
+          },
+          "migration_budget.setCompoundInterval": {
+            "before": [
+              3600
+            ],
+            "changed": [
+              3660
+            ],
+            "restored": [
+              3600
+            ]
+          },
+          "migration_budget.setLossLimits": {
+            "before": [
+              300,
+              300
+            ],
+            "changed": [
+              299,
+              299
+            ],
+            "restored": [
+              300,
+              300
+            ]
+          },
+          "nft.setMintPaused": {
+            "before": [
+              0
+            ],
+            "changed": [
+              1
+            ],
+            "restored": [
+              0
+            ]
+          },
+          "pools.configureNative": {
+            "before": [
+              5000,
+              500,
+              100,
+              200,
+              43200,
+              5000000000000000000,
+              1000000000000000000000000
+            ],
+            "changed": [
+              2500,
+              501,
+              99,
+              199,
+              43201,
+              5000000000000000001,
+              999999999999999999999999
+            ],
+            "restored": [
+              5000,
+              500,
+              100,
+              200,
+              43200,
+              5000000000000000000,
+              1000000000000000000000000
+            ]
+          },
+          "portfolio_policy.configureMainAllocation": {
+            "before": [
+              6000
+            ],
+            "changed": [
+              6001
+            ],
+            "restored": [
+              6000
+            ]
+          },
+          "portfolio_policy.configureResidualGap": {
+            "before": [
+              1
+            ],
+            "changed": [
+              2
+            ],
+            "restored": [
+              1
+            ]
+          },
+          "portfolio_policy.configureResidualSide": {
+            "before": [
+              5000
+            ],
+            "changed": [
+              4999
+            ],
+            "restored": [
+              5000
+            ]
+          },
+          "portfolio_policy.setMode": {
+            "before": [
+              1
+            ],
+            "changed": [
+              0
+            ],
+            "restored": [
+              1
+            ]
+          },
+          "portfolio_policy.setTriggerBps": {
+            "before": [
+              8500
+            ],
+            "changed": [
+              8501
+            ],
+            "restored": [
+              8500
+            ]
+          },
+          "protocol_policy.setEntryPolicy": {
+            "before": [
+              100000000000000000000,
+              5000000000000000000,
+              500
+            ],
+            "changed": [
+              101000000000000000000,
+              6000000000000000000,
+              499
+            ],
+            "restored": [
+              100000000000000000000,
+              5000000000000000000,
+              500
+            ]
+          },
+          "protocol_policy.setEvolutionThresholds": {
+            "before": [
+              1000000000000000000000,
+              10000000000000000000000
+            ],
+            "changed": [
+              1001000000000000000000,
+              10001000000000000000000
+            ],
+            "restored": [
+              1000000000000000000000,
+              10000000000000000000000
+            ]
+          },
+          "protocol_policy.setGasPolicy": {
+            "before": [
+              180000,
+              500000,
+              1000000
+            ],
+            "changed": [
+              180001,
+              500001,
+              999999
+            ],
+            "restored": [
+              180000,
+              500000,
+              1000000
+            ]
+          },
+          "protocol_policy.setMaintenancePolicy": {
+            "before": [
+              500
+            ],
+            "changed": [
+              499
+            ],
+            "restored": [
+              500
+            ]
+          },
+          "protocol_policy.setMintPrice": {
+            "before": [
+              50000000000000000
+            ],
+            "changed": [
+              50000000000000001
+            ],
+            "restored": [
+              50000000000000000
+            ]
+          },
+          "protocol_policy.setRoyaltyBalanceGas": {
+            "before": [
+              50000
+            ],
+            "changed": [
+              50001
+            ],
+            "restored": [
+              50000
+            ]
+          },
+          "rebalance_confirmation.configure": {
+            "before": [
+              600,
+              300
+            ],
+            "changed": [
+              660,
+              300
+            ],
+            "restored": [
+              600,
+              300
+            ]
+          },
+          "strategy.setAdditionalLossBps": {
+            "before": [
+              100
+            ],
+            "changed": [
+              99
+            ],
+            "restored": [
+              100
+            ]
+          },
+          "strategy.setRangeOrientation": {
+            "before": [
+              1
+            ],
+            "changed": [
+              0
+            ],
+            "restored": [
+              1
+            ]
+          }
+        },
+        "rights": {
+          "active": 999,
+          "active_by_weight_1_2_3": [
+            599,
+            300,
+            100
+          ],
+          "allocation_nodes": 4094,
+          "deposit_usd": "109890000000000000000000",
+          "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+          "minted": 1000,
+          "owner_count": 2,
+          "rights_sha256": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+          "royalty_weight": 1499,
+          "shares": "109362385444902586035886"
+        },
+        "scope": "Private paired settings on sealed projection. No launch settings."
+      },
+      "costs": [
+        {
+          "action": "protocol_policy.setEntryPolicy",
+          "call_gas": 119889,
+          "cap": 24000000,
+          "estimate": 95911,
+          "padded": 119889,
+          "trace_gas": 93111
+        },
+        {
+          "action": "protocol_policy.setEntryPolicy",
+          "call_gas": 98514,
+          "cap": 24000000,
+          "estimate": 78811,
+          "padded": 98514,
+          "trace_gas": 76011
+        },
+        {
+          "action": "protocol_policy.setMaintenancePolicy",
+          "call_gas": 87665,
+          "cap": 24000000,
+          "estimate": 70132,
+          "padded": 87665,
+          "trace_gas": 67332
+        },
+        {
+          "action": "protocol_policy.setMaintenancePolicy",
+          "call_gas": 87665,
+          "cap": 24000000,
+          "estimate": 70132,
+          "padded": 87665,
+          "trace_gas": 67332
+        },
+        {
+          "action": "protocol_policy.setGasPolicy",
+          "call_gas": 92320,
+          "cap": 24000000,
+          "estimate": 73856,
+          "padded": 92320,
+          "trace_gas": 71056
+        },
+        {
+          "action": "protocol_policy.setGasPolicy",
+          "call_gas": 92335,
+          "cap": 24000000,
+          "estimate": 73868,
+          "padded": 92335,
+          "trace_gas": 71068
+        },
+        {
+          "action": "protocol_policy.setRoyaltyBalanceGas",
+          "call_gas": 92985,
+          "cap": 24000000,
+          "estimate": 74388,
+          "padded": 92985,
+          "trace_gas": 71588
+        },
+        {
+          "action": "protocol_policy.setRoyaltyBalanceGas",
+          "call_gas": 92985,
+          "cap": 24000000,
+          "estimate": 74388,
+          "padded": 92985,
+          "trace_gas": 71588
+        },
+        {
+          "action": "protocol_policy.setEvolutionThresholds",
+          "call_gas": 112243,
+          "cap": 24000000,
+          "estimate": 89794,
+          "padded": 112243,
+          "trace_gas": 86994
+        },
+        {
+          "action": "protocol_policy.setEvolutionThresholds",
+          "call_gas": 112243,
+          "cap": 24000000,
+          "estimate": 89794,
+          "padded": 112243,
+          "trace_gas": 86994
+        },
+        {
+          "action": "protocol_policy.setMintPrice",
+          "call_gas": 96879,
+          "cap": 24000000,
+          "estimate": 77503,
+          "padded": 96879,
+          "trace_gas": 74703
+        },
+        {
+          "action": "protocol_policy.setMintPrice",
+          "call_gas": 96864,
+          "cap": 24000000,
+          "estimate": 77491,
+          "padded": 96864,
+          "trace_gas": 74691
+        },
+        {
+          "action": "protocol_policy.proposeMintRecipient",
+          "call_gas": 129163,
+          "cap": 24000000,
+          "estimate": 103330,
+          "padded": 129163,
+          "trace_gas": 100530
+        },
+        {
+          "action": "protocol_policy.proposeMintRecipient",
+          "call_gas": 94454,
+          "cap": 24000000,
+          "estimate": 75563,
+          "padded": 94454,
+          "trace_gas": 72763
+        },
+        {
+          "action": "nft.setMintPaused",
+          "call_gas": 75873,
+          "cap": 24000000,
+          "estimate": 60698,
+          "padded": 75873,
+          "trace_gas": 60698
+        },
+        {
+          "action": "nft.setMintPaused",
+          "call_gas": 54483,
+          "cap": 24000000,
+          "estimate": 43586,
+          "padded": 54483,
+          "trace_gas": 38786
+        },
+        {
+          "action": "migration_budget.setCompoundInterval",
+          "call_gas": 130428,
+          "cap": 24000000,
+          "estimate": 104342,
+          "padded": 130428,
+          "trace_gas": 99383
+        },
+        {
+          "action": "migration_budget.setCompoundInterval",
+          "call_gas": 108903,
+          "cap": 24000000,
+          "estimate": 87122,
+          "padded": 108903,
+          "trace_gas": 82163
+        },
+        {
+          "action": "migration_budget.setLossLimits",
+          "call_gas": 70260,
+          "cap": 24000000,
+          "estimate": 56208,
+          "padded": 70260,
+          "trace_gas": 51249
+        },
+        {
+          "action": "migration_budget.setLossLimits",
+          "call_gas": 70260,
+          "cap": 24000000,
+          "estimate": 56208,
+          "padded": 70260,
+          "trace_gas": 51249
+        },
+        {
+          "action": "strategy.setAdditionalLossBps",
+          "call_gas": 64348,
+          "cap": 24000000,
+          "estimate": 51478,
+          "padded": 64348,
+          "trace_gas": 51478
+        },
+        {
+          "action": "strategy.setAdditionalLossBps",
+          "call_gas": 64363,
+          "cap": 24000000,
+          "estimate": 51490,
+          "padded": 64363,
+          "trace_gas": 51490
+        },
+        {
+          "action": "buyback.setMaximumTradeUSD",
+          "call_gas": 72293,
+          "cap": 24000000,
+          "estimate": 57834,
+          "padded": 72293,
+          "trace_gas": 55034
+        },
+        {
+          "action": "buyback.setMaximumTradeUSD",
+          "call_gas": 72293,
+          "cap": 24000000,
+          "estimate": 57834,
+          "padded": 72293,
+          "trace_gas": 55034
+        },
+        {
+          "action": "buyback.setOperatingTradeUSD",
+          "call_gas": 70687,
+          "cap": 24000000,
+          "estimate": 56549,
+          "padded": 70687,
+          "trace_gas": 53749
+        },
+        {
+          "action": "buyback.setOperatingTradeUSD",
+          "call_gas": 70657,
+          "cap": 24000000,
+          "estimate": 56525,
+          "padded": 70657,
+          "trace_gas": 53725
+        },
+        {
+          "action": "lp_converter.setConversionLossBps",
+          "call_gas": 68984,
+          "cap": 24000000,
+          "estimate": 55187,
+          "padded": 68984,
+          "trace_gas": 52387
+        },
+        {
+          "action": "lp_converter.setConversionLossBps",
+          "call_gas": 68984,
+          "cap": 24000000,
+          "estimate": 55187,
+          "padded": 68984,
+          "trace_gas": 52387
+        },
+        {
+          "action": "lp_converter.setEnabled",
+          "call_gas": 89159,
+          "cap": 24000000,
+          "estimate": 71327,
+          "padded": 89159,
+          "trace_gas": 68527
+        },
+        {
+          "action": "lp_converter.setEnabled",
+          "call_gas": 67769,
+          "cap": 24000000,
+          "estimate": 54215,
+          "padded": 67769,
+          "trace_gas": 46615
+        },
+        {
+          "action": "balancing_router.configureSolver",
+          "call_gas": 70754,
+          "cap": 24000000,
+          "estimate": 56603,
+          "padded": 70754,
+          "trace_gas": 56603
+        },
+        {
+          "action": "balancing_router.configureSolver",
+          "call_gas": 70754,
+          "cap": 24000000,
+          "estimate": 56603,
+          "padded": 70754,
+          "trace_gas": 56603
+        },
+        {
+          "action": "balancing_router.configureExecutionPools",
+          "call_gas": 83324,
+          "cap": 24000000,
+          "estimate": 66659,
+          "padded": 83324,
+          "trace_gas": 57059
+        },
+        {
+          "action": "balancing_router.configureExecutionPools",
+          "call_gas": 537780,
+          "cap": 24000000,
+          "estimate": 430224,
+          "padded": 537780,
+          "trace_gas": 430224
+        },
+        {
+          "action": "activation_assets.setAsset",
+          "call_gas": 190559,
+          "cap": 24000000,
+          "estimate": 152447,
+          "padded": 190559,
+          "trace_gas": 152447
+        },
+        {
+          "action": "activation_assets.setAsset",
+          "call_gas": 358610,
+          "cap": 24000000,
+          "estimate": 286888,
+          "padded": 358610,
+          "trace_gas": 286888
+        },
+        {
+          "action": "oracle.setDualFeed",
+          "call_gas": 477255,
+          "cap": 24000000,
+          "estimate": 381804,
+          "padded": 477255,
+          "trace_gas": 381804
+        },
+        {
+          "action": "oracle.setDualFeed",
+          "call_gas": 477255,
+          "cap": 24000000,
+          "estimate": 381804,
+          "padded": 477255,
+          "trace_gas": 381804
+        },
+        {
+          "action": "activation_assets.setAsset",
+          "call_gas": 215734,
+          "cap": 24000000,
+          "estimate": 172587,
+          "padded": 215734,
+          "trace_gas": 172587
+        },
+        {
+          "action": "activation_assets.setAsset",
+          "call_gas": 374318,
+          "cap": 24000000,
+          "estimate": 299454,
+          "padded": 374318,
+          "trace_gas": 299454
+        },
+        {
+          "action": "oracle.setDualFeed",
+          "call_gas": 512282,
+          "cap": 24000000,
+          "estimate": 409825,
+          "padded": 512282,
+          "trace_gas": 409825
+        },
+        {
+          "action": "oracle.setDualFeed",
+          "call_gas": 512282,
+          "cap": 24000000,
+          "estimate": 409825,
+          "padded": 512282,
+          "trace_gas": 409825
+        },
+        {
+          "action": "pools.disablePool",
+          "call_gas": 75177,
+          "cap": 24000000,
+          "estimate": 60141,
+          "padded": 75177,
+          "trace_gas": 55341
+        },
+        {
+          "action": "pools.configureNative",
+          "call_gas": 487639,
+          "cap": 24000000,
+          "estimate": 390111,
+          "padded": 487639,
+          "trace_gas": 390111
+        },
+        {
+          "action": "pools.configureNative",
+          "call_gas": 460583,
+          "cap": 24000000,
+          "estimate": 368466,
+          "padded": 460583,
+          "trace_gas": 368466
+        },
+        {
+          "action": "portfolio_policy.setTriggerBps",
+          "call_gas": 98827,
+          "cap": 24000000,
+          "estimate": 79061,
+          "padded": 98827,
+          "trace_gas": 79061
+        },
+        {
+          "action": "portfolio_policy.setTriggerBps",
+          "call_gas": 77452,
+          "cap": 24000000,
+          "estimate": 61961,
+          "padded": 77452,
+          "trace_gas": 61961
+        },
+        {
+          "action": "rebalance_confirmation.configure",
+          "call_gas": 84607,
+          "cap": 24000000,
+          "estimate": 67685,
+          "padded": 84607,
+          "trace_gas": 64885
+        },
+        {
+          "action": "rebalance_confirmation.configure",
+          "call_gas": 84607,
+          "cap": 24000000,
+          "estimate": 67685,
+          "padded": 84607,
+          "trace_gas": 64885
+        },
+        {
+          "action": "strategy.setRangeOrientation",
+          "call_gas": 485907,
+          "cap": 24000000,
+          "estimate": 388725,
+          "padded": 485907,
+          "trace_gas": 383925
+        },
+        {
+          "action": "strategy.setRangeOrientation",
+          "call_gas": 514984,
+          "cap": 24000000,
+          "estimate": 411987,
+          "padded": 514984,
+          "trace_gas": 411987
+        },
+        {
+          "action": "rebalance_confirmation.setRequireReferenceExit",
+          "call_gas": 110405,
+          "cap": 24000000,
+          "estimate": 88324,
+          "padded": 110405,
+          "trace_gas": 80724
+        },
+        {
+          "action": "strategy.setKeeperRangePolicy",
+          "call_gas": 591120,
+          "cap": 24000000,
+          "estimate": 472896,
+          "padded": 591120,
+          "trace_gas": 472896
+        },
+        {
+          "action": "strategy.setKeeperRangePolicy",
+          "call_gas": 77108,
+          "cap": 24000000,
+          "estimate": 61686,
+          "padded": 77108,
+          "trace_gas": 56886
+        },
+        {
+          "action": "rebalance_confirmation.setRequireReferenceExit",
+          "call_gas": 123845,
+          "cap": 24000000,
+          "estimate": 99076,
+          "padded": 123845,
+          "trace_gas": 96276
+        },
+        {
+          "action": "compound with restored settings",
+          "call_gas": 10957949,
+          "cap": 24000000,
+          "estimate": 8766359,
+          "padded": 10957949,
+          "trace_gas": 8041538
+        },
+        {
+          "action": "portfolio_policy.setMode",
+          "call_gas": 97844,
+          "cap": 24000000,
+          "estimate": 78275,
+          "padded": 97844,
+          "trace_gas": 73475
+        },
+        {
+          "action": "portfolio_policy.setMode",
+          "call_gas": 197888,
+          "cap": 24000000,
+          "estimate": 158310,
+          "padded": 197888,
+          "trace_gas": 158310
+        },
+        {
+          "action": "portfolio_policy.configureMainAllocation",
+          "call_gas": 193845,
+          "cap": 24000000,
+          "estimate": 155076,
+          "padded": 193845,
+          "trace_gas": 155076
+        },
+        {
+          "action": "portfolio_policy.configureMainAllocation",
+          "call_gas": 172470,
+          "cap": 24000000,
+          "estimate": 137976,
+          "padded": 172470,
+          "trace_gas": 137976
+        },
+        {
+          "action": "portfolio_policy.configureResidualGap",
+          "call_gas": 195284,
+          "cap": 24000000,
+          "estimate": 156227,
+          "padded": 195284,
+          "trace_gas": 156227
+        },
+        {
+          "action": "portfolio_policy.configureResidualGap",
+          "call_gas": 173909,
+          "cap": 24000000,
+          "estimate": 139127,
+          "padded": 173909,
+          "trace_gas": 139127
+        },
+        {
+          "action": "portfolio_policy.configureResidualSide",
+          "call_gas": 223815,
+          "cap": 24000000,
+          "estimate": 179052,
+          "padded": 223815,
+          "trace_gas": 179052
+        },
+        {
+          "action": "portfolio_policy.configureResidualSide",
+          "call_gas": 180915,
+          "cap": 24000000,
+          "estimate": 144732,
+          "padded": 180915,
+          "trace_gas": 144732
+        },
+        {
+          "action": "harvest with pending geometry",
+          "call_gas": 528137,
+          "cap": 24000000,
+          "estimate": 422509,
+          "padded": 528137,
+          "trace_gas": 372159
+        },
+        {
+          "action": "apply restored geometry",
+          "call_gas": 11116483,
+          "cap": 24000000,
+          "estimate": 8893186,
+          "padded": 11116483,
+          "trace_gas": 8243986
+        }
+      ],
+      "deployment": false,
+      "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+      "production_approved": false,
+      "public_transactions": 0,
+      "rejected": [
+        [
+          "incompatible range control",
+          "InvalidConfiguration"
+        ],
+        [
+          "incompatible reference",
+          "InvalidConfiguration"
+        ],
+        [
+          "previous contribution policy",
+          "InvalidState"
+        ],
+        [
+          "immediate repeat",
+          "InvalidState"
+        ]
+      ],
+      "sealing": false
+    }
+  },
+  "sealing": false,
+  "test_source_sha256": {
+    "boundaries.py": "3694ae59e74bb99a0d5264948701b3265d775bedea92dd0cbc954821e4354f31",
+    "early.py": "6bb799a94f40225c182b1928135d6aefa34e8d44717724f5dbeb1b334e91da97",
+    "notice.py": "3632772baee81ca9aa8dad94ad029ffece5504e31120a94e3f12d7d2bb18a7f2",
+    "settings.py": "1e6aed1596c1654ae99a02b8ab9547ede20ffd019be9fc35bb3780104033f8e6"
+  }
+}

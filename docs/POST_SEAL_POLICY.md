@@ -17,6 +17,14 @@ paused-governance manual rebalance with explicitly optional financial guards.
 This is a governance trust expansion, never a keeper fallback or a way to reopen
 terminal LP exit. [Complete procedure and risk](EMERGENCY_REBALANCE.md).
 
+See [restoring settings](OPERATOR_MANUAL.md#restore-settings-and-check-pending-work).
+Restoring the same values creates new revisions on versioned policies. The
+[isolated control results](../evidence/popl-readiness-20261218/CONTROLS.json) identify the
+successful calls and the remaining dependencies individually. Activation-asset
+and price policies have distinct IDs. LP geometry can remain pending after
+restoration. Minting, currency admission and capacity increases have independent
+lifecycle limits.
+
 ## Configuration boundary
 
 | Category | What remains configurable | Limit |

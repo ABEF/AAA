@@ -9,6 +9,13 @@ expanded-workload acceptance remains open; no default or live setting changes.
 
 ## V12 entry review
 
+Follow the [contribution recheck](OPERATOR_MANUAL.md#recheck-a-contribution-after-a-change)
+after an approval or intervening state change. The [unsigned integration check](../evidence/popl-readiness-20261218/ENTRY.json)
+used the website's decimal parser and calldata review, packaged API and the
+guarded graph. The largest of six projected Entry calls used a padded estimate
+of 27,648,878 gas. These branches used synthetic feeds and gas prices. Live
+fee estimates, finality, wallet submission and marketplace refresh remain open.
+
 Use the [mint3 read configuration](FRONTEND_API.md#fixed-artwork-v12) and include
 `projection_sha256` in the activation configuration as described in the
 [operator procedure](OPERATOR_MANUAL.md#prepare-a-v12-backend). Inherit

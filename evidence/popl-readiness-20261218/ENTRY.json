@@ -1,0 +1,208 @@
+{
+  "cases": [
+    "Two owners, interleaved reviews. Fresh ETH activation after a different owner added ZZZ, then ZZZ growth.",
+    "Exact ZZZ approval. Independent transfer refusal branch. ZZZ activation and ETH growth.",
+    "Divergent market refusal. Separate smaller pool move with refreshed feeds and a new native growth quote."
+  ],
+  "checks": [
+    "Website intent, real API output, website review, changed value and calldata refusals.",
+    "One exact approval before each ZZZ action, reprepare, zero remaining allowance. ETH needs no approval.",
+    "Projected LP, marginal USD, net NAV, minted shares, actual refreshed card and catalogue stage.",
+    "No transaction broadcast, wallet prompt, provider qualification, browser rendering or marketplace refresh."
+  ],
+  "deployment": false,
+  "limitations": [
+    "Early mixed import refusal. Combined trial stopped reading a portfolio. Bounded fresh branches only.",
+    "Each branch starts from the original guarded fixture. Local header does not authenticate the overlay trie."
+  ],
+  "production_approved": false,
+  "public_transactions": 0,
+  "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+  "runs": [
+    {
+      "assets": 66,
+      "branch": "native",
+      "browser": 11,
+      "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "keeper": {
+        "approval": false,
+        "scope": "named source files only",
+        "source_count": 38,
+        "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+      },
+      "observations": [
+        {
+          "action": "increase",
+          "amount": "3441649316042247207",
+          "asset": "ZZZ",
+          "deployed_usd_18": "4968870044239589536",
+          "gas": {
+            "estimate": 10612184,
+            "margin": 19265379,
+            "padded": 12734621,
+            "trace_gas": 9985584
+          },
+          "liquidity": "190444059462693807",
+          "net_usd_18": "4968871386093593538",
+          "new": "activated",
+          "old": "activated",
+          "shares": "4563544327266019157"
+        },
+        {
+          "action": "activate",
+          "amount": "50000000000000000",
+          "asset": "ETH",
+          "deployed_usd_18": "99615578220868283085",
+          "gas": {
+            "estimate": 22283701,
+            "margin": 5259558,
+            "padded": 26740442,
+            "trace_gas": 21008787
+          },
+          "liquidity": "3818009916375887746",
+          "net_usd_18": "99615786890732742115",
+          "new": "activated",
+          "old": "dormant",
+          "shares": "91489801938742107830"
+        },
+        {
+          "action": "increase",
+          "amount": "722746356368871913288",
+          "asset": "ZZZ",
+          "deployed_usd_18": "1043396216207649061121",
+          "gas": {
+            "estimate": 10256450,
+            "margin": 19692260,
+            "padded": 12307740,
+            "trace_gas": 9621650
+          },
+          "liquidity": "39990703967342449696",
+          "net_usd_18": "1043456211392422379121",
+          "new": "enhanced",
+          "old": "activated",
+          "shares": "958338074395323841276"
+        }
+      ],
+      "positions": 2,
+      "refusals": [],
+      "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+      "requests": 10675,
+      "scope": "Unsigned website modules and API. Private Anvil projected execution with synthetic feeds and gas price.",
+      "services": 166,
+      "submission": false
+    },
+    {
+      "assets": 66,
+      "branch": "token",
+      "browser": 11,
+      "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "keeper": {
+        "approval": false,
+        "scope": "named source files only",
+        "source_count": 38,
+        "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+      },
+      "observations": [
+        {
+          "action": "activate",
+          "amount": "68832986320844944123",
+          "asset": "ZZZ",
+          "deployed_usd_18": "99376825272362412693",
+          "gas": {
+            "estimate": 23040731,
+            "margin": 4351122,
+            "padded": 27648878,
+            "trace_gas": 21584268
+          },
+          "liquidity": "3808859127494145296",
+          "net_usd_18": "99377362010282772695",
+          "new": "activated",
+          "old": "dormant",
+          "shares": "91270826132599624473"
+        },
+        {
+          "action": "increase",
+          "amount": "500000000000000000",
+          "asset": "ETH",
+          "deployed_usd_18": "996134993605396236691",
+          "gas": {
+            "estimate": 9677274,
+            "margin": 20387271,
+            "padded": 11612729,
+            "trace_gas": 9226374
+          },
+          "liquidity": "38179302387216345984",
+          "net_usd_18": "996156287030554155998",
+          "new": "enhanced",
+          "old": "activated",
+          "shares": "914896562302656483012"
+        }
+      ],
+      "positions": 2,
+      "refusals": [
+        [
+          "previous owner",
+          "Unauthorized"
+        ]
+      ],
+      "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+      "requests": 5786,
+      "scope": "Unsigned website modules and API. Private Anvil projected execution with synthetic feeds and gas price.",
+      "services": 166,
+      "submission": false
+    },
+    {
+      "assets": 66,
+      "branch": "market",
+      "browser": 11,
+      "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "keeper": {
+        "approval": false,
+        "scope": "named source files only",
+        "source_count": 38,
+        "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+      },
+      "observations": [
+        {
+          "action": "increase",
+          "amount": "2500000000000000",
+          "asset": "ETH",
+          "deployed_usd_18": "4980797884632823271",
+          "gas": {
+            "estimate": 10317746,
+            "margin": 19618704,
+            "padded": 12381296,
+            "trace_gas": 9846746
+          },
+          "liquidity": "190886677465048647",
+          "net_usd_18": "4980798395266953679",
+          "new": "activated",
+          "old": "activated",
+          "shares": "4574288541432805847"
+        }
+      ],
+      "positions": 2,
+      "prices_x96": [
+        "2939631466311460808092743349901",
+        "2456667897991474276651621777046",
+        "2939337503164829662011934075566"
+      ],
+      "refusals": [
+        [
+          "market diverged",
+          "Slippage"
+        ]
+      ],
+      "release": "714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487",
+      "requests": 3727,
+      "scope": "Unsigned website modules and API. Private Anvil projected execution with synthetic feeds and gas price.",
+      "services": 166,
+      "submission": false
+    }
+  ],
+  "sealing": false,
+  "test_source_sha256": {
+    "entry.py": "8c03c4f0e3b9bac62236298e613a90ab883b3cf85149e10d9ce28e29cab2fcfa",
+    "review.mjs": "f36d7335eca3a01bd04f9d4c77c1e6f1723e3436bbe2eece0eca9d88a3c65077"
+  }
+}
