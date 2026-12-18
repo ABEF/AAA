@@ -51,6 +51,27 @@ in-memory session and keep the last reviewed sources and evidence. No service
 restart, signer change, journal edit, site replacement or new transaction is
 part of this procedure.
 
+## Verify the assembled release before adoption
+
+Work in a new private directory. Use [one assembly](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+for the indexer, API, website and keeper review. Check the exact manifest first.
+The earlier 165-file support set omitted `indexer/monitor.py`. The current
+166-file set includes it. A missing import, changed file or unverified runtime
+stops review. Never copy a missing component from a different release.
+
+| Check | What to compare | Stop and recover |
+| --- | --- | --- |
+| Claim all | Sum raw units separately for each NFT, asset address and LP or royalty ledger. Compare the selected owner, router, amount, fee budget, block hash and calldata with the revalidated preview. | A failed mixed simulation pays nothing. Review only the verified smaller batch. A skipped row may be healthy. Recheck it after confirmation and refresh. |
+| Small or unpriced amounts | Under $1 is a wallet-wide filter per currency. The separate unpriced switch includes verified raw units without an estimated USD total. Neither option changes entitlement. | Use a fresh view for late receipts, ownership changes or expired previews. Never treat missing amounts as zero or retry an unresolved send. |
+| History restore | Verify the backup manifest and receipt. Supply the reviewed external catalogue and exact matching checkpoint. Independently validate the new file locations, configuration hashes and original chain anchors. Compare every owner summary and all earnings pages at the same tip. | Mismatched totals, windows, asset sets or identities block adoption. Keep the original databases and restore to another empty directory. Never change old pins. |
+| Keeper | Read the main and residual IDs and verify their Vault ownership. Check the range decision separately from the harvest and compound clocks. | Absent or unverified clocks mean scheduling is unavailable. Recover the exact journal before resuming. Never infer a last run or reset an outbox. |
+
+The [isolated procedure](CLAIM_PLANNING.md#rehearse-claims-and-recovery-together)
+uses a simulated three-year portfolio and a **separate** four-wallet history.
+It needs no signer, running service, restart or live configuration. The simulated
+duplicate-call check is a lab assertion only. For a real unresolved transaction
+verify the existing hash before considering another action.
+
 ## Prepare a V12 backend
 
 Use this procedure for the **fixed-artwork backend source**. No live V12 configuration

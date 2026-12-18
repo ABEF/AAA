@@ -1,0 +1,537 @@
+{
+  "active": {
+    "active": 1000,
+    "active_by_weight_1_2_3": [
+      600,
+      300,
+      100
+    ],
+    "allocation_nodes": 4094,
+    "deposit_usd": "110191000000000000000001",
+    "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+    "minted": 1000,
+    "owner_count": 2,
+    "rights_sha256": "510f441d2cdf3c008d2634b6cd1d32ca0f138ff96b61f862e21ec7577ac410b9",
+    "royalty_weight": 1500,
+    "shares": "109640033356874805038370"
+  },
+  "claims": [
+    {
+      "books": [
+        "lp_ETH",
+        "royalty_mock61"
+      ],
+      "ordinal": 1,
+      "units": [
+        "787295238706496",
+        "3"
+      ]
+    },
+    {
+      "books": [
+        "royalty_mock63"
+      ],
+      "ordinal": 1,
+      "units": [
+        "6"
+      ]
+    },
+    {
+      "books": [
+        "royalty_mock61",
+        "royalty_mock62",
+        "royalty_mock63"
+      ],
+      "ordinal": 1000,
+      "units": [
+        "2",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "books": [
+        "lp_ZZZ",
+        "royalty_mock62"
+      ],
+      "ordinal": 1,
+      "units": [
+        "410187865497001951",
+        "10"
+      ]
+    }
+  ],
+  "contribution": [
+    {
+      "asset": "ETH",
+      "elapsed": 31536000,
+      "gas": {
+        "estimate": 22241880,
+        "margin": 5309744,
+        "padded": 26690256,
+        "trace_gas": 20978433
+      },
+      "growth": false,
+      "ordinal": 1000,
+      "positions": 2,
+      "rights": "d39a3731758e6406a10adf64762877d45fed01c004cf2a91356264ed0041c0ca",
+      "usd": 125
+    },
+    {
+      "asset": "ZZZ",
+      "elapsed": 34646400,
+      "gas": {
+        "estimate": 10609762,
+        "margin": 19268285,
+        "padded": 12731715,
+        "trace_gas": 9963262
+      },
+      "growth": true,
+      "ordinal": 1000,
+      "positions": 2,
+      "rights": "1f114788ac5e9931740f0e8ecac831e1c73c5d8f6e3ad0dc1a8fdb7434dabe6a",
+      "usd": 57
+    },
+    {
+      "asset": "ETH",
+      "elapsed": 38016000,
+      "gas": {
+        "estimate": 9420920,
+        "margin": 20694896,
+        "padded": 11305104,
+        "trace_gas": 9007020
+      },
+      "growth": true,
+      "ordinal": 1000,
+      "positions": 1,
+      "rights": "7abae5ccce17e975e86e3aad6e04e7fca1dfb9fb3ac8b1f3a818a3ba7a2809c0",
+      "usd": 37
+    },
+    {
+      "asset": "ZZZ",
+      "elapsed": 63331200,
+      "gas": {
+        "estimate": 10517107,
+        "margin": 19379471,
+        "padded": 12620529,
+        "trace_gas": 9890507
+      },
+      "growth": true,
+      "ordinal": 1000,
+      "positions": 2,
+      "rights": "974e7ee6ec64e84b21af9a3ac889ac4055805a41d6c167c0e278cd7b2d0506ff",
+      "usd": 27
+    },
+    {
+      "asset": "ETH",
+      "elapsed": 73440000,
+      "gas": {
+        "estimate": 9630029,
+        "margin": 20443965,
+        "padded": 11556035,
+        "trace_gas": 9211229
+      },
+      "growth": true,
+      "ordinal": 1000,
+      "positions": 1,
+      "rights": "bced07407b249475bac8efc0bae60008fcac8dbd2987402b30ffa4bbce2b2f84",
+      "usd": 24
+    },
+    {
+      "asset": "ZZZ",
+      "elapsed": 94608000,
+      "gas": {
+        "estimate": 10451593,
+        "margin": 19458088,
+        "padded": 12541912,
+        "trace_gas": 9824993
+      },
+      "growth": true,
+      "ordinal": 1000,
+      "positions": 2,
+      "rights": "510f441d2cdf3c008d2634b6cd1d32ca0f138ff96b61f862e21ec7577ac410b9",
+      "usd": 31
+    }
+  ],
+  "elapsed_seconds": 94608000,
+  "end": "538e0b56ae25a32ff792daced25aa198f7a3fe510dd83ccf669334437fbe884f",
+  "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "independent_royalty_ledger": {
+    "all_nonzero_words": 3666,
+    "backed_balances_sha256": "1fc08d78586328ee864f95a1189e60f08e41cc016094200313c76bbd3237d54c",
+    "checkpoint": "538e0b56ae25a32ff792daced25aa198f7a3fe510dd83ccf669334437fbe884f",
+    "compared": 65000,
+    "currencies": 65,
+    "holder_payments": 6,
+    "live_calls": 0,
+    "nft_per_currency": 1000,
+    "production_approved": false
+  },
+  "lp": {
+    "events": {
+      "Claimed": 4,
+      "CollectiveWeightSynchronized": 1,
+      "FeesAllocated": 21,
+      "FeesCollected": 25,
+      "MembershipDustSettled": 16,
+      "PoolRewardsCredited": 37,
+      "ShareWeightSynchronized": 6,
+      "SharesAdded": 6
+    },
+    "personal_and_collective_units_paid": [
+      {
+        "collective": "87410745504977",
+        "currency": "ETH",
+        "individual": "699884493201519",
+        "ordinal": 1
+      },
+      {
+        "collective": "45541731977194197",
+        "currency": "ZZZ",
+        "individual": "364646133519807754",
+        "ordinal": 1
+      }
+    ],
+    "records": 207,
+    "snapshots": [
+      {
+        "actions": 0,
+        "active": 999,
+        "burn": [
+          "11709454855075858",
+          "32860120521567204"
+        ],
+        "components_sha256": "f52742501d9fb76ee7774f90edbc75bb30d3a3aa9ec072278c6e9b4bee8b0c98",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          4,
+          15
+        ],
+        "elapsed": 0,
+        "phase_sha256": "09b2461c6909367b3c5e1d1b35677e1e03bf11294d66b4d6ebe47711f30a9df8",
+        "positions": 1,
+        "stage": "start"
+      },
+      {
+        "actions": 39,
+        "active": 999,
+        "burn": [
+          "34103247394725798",
+          "11408452054568847286"
+        ],
+        "components_sha256": "e502919b39d5eefc2eacad7e540d274ddfb6d8290104050f8eaff7bd35bd0c82",
+        "compound": [
+          "0",
+          "3962984480572"
+        ],
+        "dust": [
+          12,
+          18
+        ],
+        "elapsed": 8640000,
+        "phase_sha256": "dd4fb65e9c9039e4712d25bab344acac0da1643503dd9c4ba5ab6379cc981e93",
+        "positions": 2,
+        "stage": "incumbents"
+      },
+      {
+        "actions": 44,
+        "active": 1000,
+        "burn": [
+          "34103318552832475",
+          "11408452054568847286"
+        ],
+        "components_sha256": "3d920f308a998e00453378cb558e6b294ca3d2396a267d81f2da991f7f888641",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 31536000,
+        "phase_sha256": "bc1f45591f37e5e6f0f607b7ace991804610a3246ef2c71697c13b915087b5c1",
+        "positions": 2,
+        "stage": "activation"
+      },
+      {
+        "actions": 75,
+        "active": 1000,
+        "burn": [
+          "43687616286247373",
+          "22792203509729904991"
+        ],
+        "components_sha256": "de32a295ae6a977220ae78c0ac9ddf4d96c60a52099a8dab3059a801c3ed3a88",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 34646400,
+        "phase_sha256": "754a11cc3bdc93a28ac78cb6f6dfaa9f978ab27851b1902f18fae8a989328e4b",
+        "positions": 2,
+        "stage": "staggered"
+      },
+      {
+        "actions": 83,
+        "active": 1000,
+        "burn": [
+          "43687651008930921",
+          "22792203509729904991"
+        ],
+        "components_sha256": "cda88c0d99d41709e59e01122a85c1569f2614859ec1140c91f5e5a570432a4a",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 38016000,
+        "phase_sha256": "587ba0cb138afabc932a616a51e705ae5f0a580065ecfe1b1d1e893b056e54f4",
+        "positions": 1,
+        "stage": "single"
+      },
+      {
+        "actions": 99,
+        "active": 1000,
+        "burn": [
+          "43687651008930921",
+          "22792203509729904991"
+        ],
+        "components_sha256": "cb4b4d2fb1df9d673c58bed1e0b597b0fe31ad3ed9e75140d37fa16719ea5d3e",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 46656000,
+        "phase_sha256": "587ba0cb138afabc932a616a51e705ae5f0a580065ecfe1b1d1e893b056e54f4",
+        "positions": 1,
+        "stage": "recovered"
+      },
+      {
+        "actions": 129,
+        "active": 1000,
+        "burn": [
+          "51701694660533934",
+          "52882214767473567709"
+        ],
+        "components_sha256": "95fe88df0e034c8c371d97bc9c943ccfb5533fabdbe5a899bf5bee6254dbd287",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 63331200,
+        "phase_sha256": "7332dfa8845033361225a098f29dc21e63f58028dea4bc3b564846aa54a962eb",
+        "positions": 2,
+        "stage": "second"
+      },
+      {
+        "actions": 171,
+        "active": 1000,
+        "burn": [
+          "78626851531509480",
+          "63507114999449987226"
+        ],
+        "components_sha256": "c3d96a074f10388e7a5aa2322d62e1f993263ddb9a09d9b9bcf3b3f75aeab8d1",
+        "compound": [
+          "8593618447249608",
+          "10624900231976419517"
+        ],
+        "dust": [
+          3,
+          10
+        ],
+        "elapsed": 69552000,
+        "phase_sha256": "cd3a66600b12f9ef42273a95ab5f431c231878b5d57f61e81a55f35f247d30e5",
+        "positions": 2,
+        "stage": "reversal"
+      },
+      {
+        "actions": 178,
+        "active": 1000,
+        "burn": [
+          "78626872235872370",
+          "63507114999449987226"
+        ],
+        "components_sha256": "227f7eaf065dade22015187662a681b78c0ce89dd61a65daf2aaa9b1096f3b9e",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 73440000,
+        "phase_sha256": "7df69e4e4c848d2e2907f31a3a08ac09d8f20340d9238e671ea3a48b7e1d7237",
+        "positions": 1,
+        "stage": "third"
+      },
+      {
+        "actions": 208,
+        "active": 1000,
+        "burn": [
+          "85825490723371837",
+          "91597394678937746968"
+        ],
+        "components_sha256": "17cd4ab0cde50a4d00d0e1721affe673c466379c96141acbeaacdb9bbc51f082",
+        "compound": [
+          "0",
+          "0"
+        ],
+        "dust": [
+          0,
+          0
+        ],
+        "elapsed": 94608000,
+        "phase_sha256": "4c85f1b3459fe11e98a9f4fd6a99dd9526c6069d29a88ac67da4fafa0a88c6da",
+        "positions": 2,
+        "stage": "end"
+      }
+    ]
+  },
+  "maintenance": [
+    {
+      "action": "replace",
+      "backing_sha256": "3ad3cbd072383179778a15a6198130f08f7157e3b8af62d117458ad22d058041",
+      "elapsed": 1814400
+    },
+    {
+      "action": "harvest",
+      "backing_sha256": "d533ff64913448a86b76289c2fd20a53041f4bdb41f8d5a9155d1d39cae6d963",
+      "elapsed": 6393600
+    },
+    {
+      "action": "compound",
+      "backing_sha256": "8eaceff5bf021cb695fac4132f1160113fc5ee678851253aa1300cef3b13a79d",
+      "elapsed": 8640000
+    },
+    {
+      "action": "harvest",
+      "backing_sha256": "ce2eb5b59b55368f252da296b5576f355d1320d94e8c25d7690164d65a8ed914",
+      "elapsed": 31622400
+    },
+    {
+      "action": "replace",
+      "backing_sha256": "26c39ea066b34a5e7809ab46fb25d60e0128915f43e4709d84b36b0649be664e",
+      "elapsed": 38016000
+    },
+    {
+      "action": "replace",
+      "backing_sha256": "f92f89f9cfa17ddc79438c53e59f804b4391090ffe03f127b40716c612b16df8",
+      "elapsed": 63244800
+    },
+    {
+      "action": "harvest",
+      "backing_sha256": "b86bdf0d549fd4edf451543e1ec6d0d6830aab625800b225f2ef5e11b99a966e",
+      "elapsed": 63331200
+    },
+    {
+      "action": "replace",
+      "backing_sha256": "1e1f97793b5a442c8753a2f493a73191a192c5f00582a53ad22e7cf366b609b1",
+      "elapsed": 69120737
+    },
+    {
+      "action": "harvest",
+      "backing_sha256": "429f2c39b64a26240a07489135d7f17ace0f43d0ba620fe3f9b29542519236f2",
+      "elapsed": 69552000
+    },
+    {
+      "action": "replace",
+      "backing_sha256": "cf11ec3ec3522adffb7c6540d502d231da4119e362f3d744c422fa18c8345a7c",
+      "elapsed": 73440000
+    },
+    {
+      "action": "replace",
+      "backing_sha256": "875dbe62707a37f7ecb1dd27786525dad670b6a20d59338b68e3482ace677243",
+      "elapsed": 86572800
+    },
+    {
+      "action": "harvest",
+      "backing_sha256": "ca6211f9236ea0fb7d41e02af159262ec77ae3b4a3da54eedac91fc8aa2c7e86",
+      "elapsed": 94608000
+    }
+  ],
+  "max_maintenance_padded": 14928947,
+  "refusals": [
+    [
+      "previous holder",
+      "Unauthorized"
+    ],
+    [
+      "ETH then broken royalty",
+      "Atomic rollback"
+    ]
+  ],
+  "royalty_recovery": [
+    {
+      "currency": 63,
+      "day": 366,
+      "newcomer_old_units": 0,
+      "raw_discovered": "71"
+    },
+    {
+      "currency": 62,
+      "day": 540,
+      "newcomer_old_units": 0,
+      "raw_discovered": "2053"
+    }
+  ],
+  "scope": "1095 simulated days projected from the existing 999-active guarded state. Time jumps, no wall-clock endurance claim.",
+  "snapshot_pins": {
+    "activation": "fc7f7d2d6e30a19dc3f6e19a9dd21481c54d9b48e72970a004463da4360c823d",
+    "end": "538e0b56ae25a32ff792daced25aa198f7a3fe510dd83ccf669334437fbe884f",
+    "incumbents": "75dc8351a438d0a5d10d8261ead96eef8ed6a92dff88ff8b311a6e7c0da781d4",
+    "recovered": "918ec38299388d1619b2a8e0a4ecca447e14916708d211658466e4d255dbb687",
+    "reversal": "a036eaef5d7f3a6729189dd7d185b1ad74efbbf32c46dd5dc2f48b2080fbd68a",
+    "second": "b34eec74365800c6f05f13e775df543761eef30d2d9e493c6ac789d586cd4852",
+    "single": "cd4e00e05d5e5d02921ce5c61b4b79ade67353b0fcd6babe3428a77097eb6da4",
+    "staggered": "7db144c293035e2473f3328336a42e10303240de1d2c256dc93049c3c6b9bb36",
+    "start": "12a4dcac6eb11b4c8654e3ab2c01d0c127439bf0f9162506a9ed5185a1501661",
+    "third": "9b05cf1b14bc0dda12475b4354350c9893726a22f80ca4ea88d51cd6845a16f4"
+  },
+  "source_receipt": "64181a5b24a464832af9886583d23711d254e12b3e77d6a15973c88127f9f30a",
+  "start": "abe507eb1bb0a9fa3499533070411462591ab434235d59fa7d862b040140f492",
+  "transitions": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ]
+}

@@ -39,6 +39,52 @@ hashes from independent review. This page cannot sign or send.
    transfer, balance change or settlement. Use a fresh preview or the
    individual card for skipped claims. A reverting batch pays nobody.
 
+### Rehearse claims and recovery together
+
+Use the prerequisites below and the [complete assembly](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+Keep the original private guarded fixtures, including the reviewed
+`cache-lifecycle-timing-1/private-merged.json`. Set `$capsule` to the new
+assembled directory, `$lab` to a new empty private directory, `$anvil` and
+`$solc` to the pinned lab executables. Use the private Q03 and population
+paths in place of the examples. Stop after any nonzero exit. These checks
+use local calls only and write new files. Never point them at running services.
+
+~~~powershell
+$tools = "rehearsal/popl-integration"
+$seed = @("--cache", "cache-q03-fullgraph-20261203", "--population", "cache-guard-graph-population-004")
+$end = "$lab/years/private-end.json"
+python -I -B "$tools/years.py" @seed --anvil $anvil --output "$lab/years"
+python -I -B rehearsal/v12-cohorts/ledger.py @seed --year-three --reopened $end --output "$lab/ledger.json"
+python -I -B "$tools/joined.py" $capsule $end $solc @seed --anvil $anvil --output "$lab/priced"
+python -I -B "$tools/joined.py" $capsule $end $solc @seed --anvil $anvil --remaining "$lab/priced" --output "$lab/unpriced"
+node "$tools/chrome.cjs" $capsule "$lab/priced" "$lab/browser-priced.json"
+node "$tools/chrome.cjs" $capsule "$lab/unpriced" "$lab/browser-unpriced.json"
+python -I -B "$tools/restore.py" $capsule "$lab/history"
+~~~
+
+The [timeline](../evidence/popl-integration-20261218/YEARS.json) advances
+empty local blocks and carries forward exact simulated state changes. Delays
+between observations represent elapsed time. They do not prove continuous
+availability. The [claim check](../evidence/popl-integration-20261218/CLAIMS.json)
+uses two NFTs on this graph. The first mixed transfer refusal gives no
+diagnosis of an individual row. Three ETH entries survive revalidation.
+After the external currency recovers, eight entries clear with small balances
+enabled. The follow-up reconstructs only that exact private prefix and checks
+remaining rights before opting into 61 unpriced rows. A stricter **lab-only**
+fee budget of 0.0038 ETH splits those rows into 16, 16, 15 and 14. Do not copy
+this budget or the synthetic prices into production. Every fresh preview
+still requires the usual 20% padding inside 12M gas. Chrome replays the
+captured planner replies through the review modules with intercepted requests.
+
+The [recovery check](../evidence/popl-integration-20261218/RESTORE.json)
+creates a separate synthetic SQLite history, catalogue and checkpoint, then
+compares source and restored data through block 99. Only the independently
+verified path-bound identities differ. Compare the full 86,400-second and
+lifetime amounts. The optional `--retained` path is restricted to the original
+reviewed backup for reproducing the comparison. Fresh runs omit it. Keep
+private captures out of Git. These checks grant no approval for live chain
+data, RPC performance, wallet signing or operating a keeper.
+
 ### Reproduce the isolated V12 checks
 
 Use a private working directory for new output paths. From the contract

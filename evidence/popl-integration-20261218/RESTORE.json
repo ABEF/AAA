@@ -1,0 +1,44 @@
+{
+  "assets": 66,
+  "browser": 11,
+  "catalogue": "30ac6633225b5c53a6c7452c8d7325655cca62852a38313518946500cc9abb65",
+  "checkpoint": "ed77f688493ee423ab78a48b6eade09b988efaf87b55ae10e436797fe8262a87",
+  "checkpoint_bytes": 15459801,
+  "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "deployed": false,
+  "keeper": {
+    "approval": false,
+    "scope": "named source files only",
+    "source_count": 38,
+    "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+  },
+  "manifest": "66c5c201daead9138b039022fa15f0cb07d71107a0881d2b75340981b1a50c60",
+  "matched_sha256": "69ed5a8dadb34c90081d1b4a96ce8229f1b1c63b684e11458fb4f63b6a39a863",
+  "matched_slices": 68,
+  "matched_summaries": 4,
+  "nfts": 1000,
+  "owners": 4,
+  "prefix": 21,
+  "previous_release": "4db36a6eb0ae3ef246cf3a3f47738bf6a795d580",
+  "receipt": "7a50fb4b68dbcffe663e505810e8a3813df225e71c0933df76c68c9259922902",
+  "release": "b178d030cebbba3bd188f5e79e12e598614d88a85318374e3f5821864dbb544f",
+  "retained_diagnostics": [
+    "Original package missing indexer.monitor on import. Added it to the manifest and reassembled.",
+    "Initial equality checks included changed path fingerprints. Verified restored copies separately and checked both provenance layers before comparing everything else.",
+    "Earlier fixture selection expected seven before accounting for two newly quoted ZZZ rows. Correct starting selection is nine.",
+    "Initial private RPC adapter lacked the header-by-hash check. Now supplies the exact current header only."
+  ],
+  "retained_manifest_verified": true,
+  "runtime_pins": 93,
+  "scope": "Separate four-owner, two-position, synthetic SQLite/RPC history, offline comparison at the same tip. Honest path-based configuration IDs checked separately. No production timing claim.",
+  "sealed": false,
+  "services": 166,
+  "signed": false,
+  "source_count": 101,
+  "suffix_tip": 99,
+  "unchanged_web": "35974597c6acbc519caf82dc26c65621f907690f",
+  "updated_files": [
+    "indexer/monitor.py"
+  ],
+  "window_seconds": 86400
+}

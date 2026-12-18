@@ -19,7 +19,7 @@ from zzz_ops import deployment_plan as D, preseal_plan as P
 from zzz_ops.abi import keccak256
 
 MANIFEST = 'release/popl.json'
-PIN = '53ec6ebbcd1d09a469bcec653b221b3284fbc3ff4fd2cc7245c7073c5583c620'
+PIN = 'b178d030cebbba3bd188f5e79e12e598614d88a85318374e3f5821864dbb544f'
 BUILD = D.GUARDED_BUILD_PROFILE
 LIMIT = 2 << 20
 SETUP = 'config/preseal-preparation.fixed-artwork.example.json'
@@ -63,7 +63,8 @@ def modules():
                'scripts/prepare-preseal.py', 'scripts/check-guarded-v12-consumers.py',
                'scripts/observe-fixed-artwork-mint.py', 'rehearsal/v12-keeper/verify.py',
                'rehearsal/v12-guard-graph/graph.json', 'evidence/v12-keeper-faults-20261214/INDEX.json',
-               'frontend_api/activation_server.py', 'frontend_api/server.py', 'frontend_api/worker.py', 'indexer/events.py',
+               'frontend_api/activation_server.py', 'frontend_api/server.py', 'frontend_api/worker.py',
+               'indexer/events.py', 'indexer/monitor.py',
                *earnings_checkpoint.SOURCE_FILES, *earnings_checkpoint.EXACT_SOURCE_FILES,
                *v12_profile.SOURCE_FILES]
     files = {}

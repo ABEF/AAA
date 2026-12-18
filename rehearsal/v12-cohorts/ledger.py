@@ -13,6 +13,9 @@ from rights import _get, _key
 from audit import merge
 
 REOPENED = '2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060'
+# Same independently specified royalty inputs and recipients, different LP
+# actions, timing and interleaving. Each branch has its own immutable pin.
+YEAR_THREE = '538e0b56ae25a32ff792daced25aa198f7a3fe510dd83ccf669334437fbe884f'
 # Raw units before and after the late NFT joins each asset's book. The two
 # outage windows enclose different receipts despite the same LP enrollment.
 FUNDING = {61:(1,2999+1),62:(23+2029+1,3001),63:(71,1501+1499)}
@@ -20,7 +23,11 @@ FUNDING = {61:(1,2999+1),62:(23+2029+1,3001),63:(71,1501+1499)}
 
 def model(args):
     ctx,_,_,base=screen.state(args)
-    snap=screen.load(args.reopened,REOPENED)
+    pin=YEAR_THREE if getattr(args,'year_three',False) else REOPENED
+    snap=screen.load(args.reopened,pin)
+    if pin==YEAR_THREE:
+        need(snap['stamp']==screen.lab.FINAL_TIME+1095*86400 and len(snap['entries'])==6,
+             'Unexpected three-year projection')
     accounts=merge(base,snap['overlay'])
     roles=ctx['contracts']
     receiver=roles['royalties']
@@ -103,7 +110,7 @@ def model(args):
     # Full nonzero equality excludes absent-slot assumptions for every unpaid
     # debt as well as unknown alternate books, accruals or orphaned funds.
     need(_nonzero(slots)==expected,'Unexpected royalty storage')
-    return dict(checkpoint=REOPENED,currencies=len(assets),nft_per_currency=len(tickets),
+    return dict(checkpoint=pin,currencies=len(assets),nft_per_currency=len(tickets),
                 compared=len(assets)*len(tickets),holder_payments=len(paid),
                 all_nonzero_words=len(expected),backed_balances_sha256=hash_rows(summary),
                 live_calls=0,production_approved=False)
@@ -111,6 +118,7 @@ def model(args):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
+    cli.add_argument('--year-three',action='store_true')
     for name in ('cache','population','reopened','output'):
         cli.add_argument('--'+name,required=True,type=Path)
     opt=cli.parse_args()

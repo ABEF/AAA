@@ -34,7 +34,7 @@ Use **one PoPL release** for every fresh review. Its compiler identity is
 `guarded-fixed-artwork-20261214` with mint3, Policy2, accounting7, payload7 and
 canonical V12. Those identify different interfaces in a single release.
 Use the [source manifest](../release/popl.json) with SHA-256
-`53ec6ebbcd1d09a469bcec653b221b3284fbc3ff4fd2cc7245c7073c5583c620`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
+`b178d030cebbba3bd188f5e79e12e598614d88a85318374e3f5821864dbb544f`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
 and the exact installed dependencies. In PowerShell set `$website` to that
 checkout's root. The following check writes nothing.
 
@@ -49,6 +49,10 @@ build controls, service and keeper membership, claim selector and limits,
 website modules, stage mapping and image bytes. The browser has its own
 Keccak helper. Demo assets used by the running site, old consumers, signer
 configuration and financial data stay in their original locations.
+The current 166 supporting files include the indexer writer, `indexer/monitor.py`,
+alongside the event decoder. Use a fresh directory and check the
+[history restore and claim procedure](CLAIM_PLANNING.md#rehearse-claims-and-recovery-together).
+The earlier assembly receipt covers only its original files.
 Versioned storage descriptors in the output are required by the observer.
 They authorize no alternate deployment.
 

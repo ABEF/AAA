@@ -1,0 +1,207 @@
+{
+  "actions": [
+    {
+      "accepted": 3,
+      "estimate": 965743,
+      "outcomes": [
+        "unresolved",
+        "simulated"
+      ],
+      "padded": 1158892,
+      "paid_units": {
+        "ETH": "2352339371773743"
+      },
+      "positive_left": 69,
+      "repeated_nonzero": 0,
+      "selected": 9,
+      "tamper_refusals": 4,
+      "trials": 2
+    },
+    {
+      "accepted": 8,
+      "estimate": 1509728,
+      "outcomes": [
+        "simulated"
+      ],
+      "padded": 1811674,
+      "paid_units": {
+        "T61": "6000004",
+        "T62": "6",
+        "T63": "6000002",
+        "ZZZ": "3751234306846640656"
+      },
+      "positive_left": 61,
+      "repeated_nonzero": 0,
+      "selected": 8,
+      "tamper_refusals": 4,
+      "trials": 1
+    },
+    {
+      "accepted": 16,
+      "estimate": 2575884,
+      "outcomes": [
+        "over_budget",
+        "simulated"
+      ],
+      "padded": 3091061,
+      "paid_units": {
+        "T12": "2",
+        "T14": "2",
+        "T15": "2",
+        "T19": "2",
+        "T24": "2",
+        "T29": "2",
+        "T30": "2",
+        "T34": "2",
+        "T35": "2",
+        "T39": "2",
+        "T42": "2",
+        "T48": "2",
+        "T51": "2",
+        "T57": "2",
+        "T58": "2",
+        "T9": "2"
+      },
+      "positive_left": 45,
+      "repeated_nonzero": 0,
+      "selected": 32,
+      "tamper_refusals": 4,
+      "trials": 2
+    },
+    {
+      "accepted": 16,
+      "estimate": 2575908,
+      "outcomes": [
+        "over_budget",
+        "simulated"
+      ],
+      "padded": 3091090,
+      "paid_units": {
+        "T1": "2",
+        "T13": "2",
+        "T18": "2",
+        "T2": "2",
+        "T20": "2",
+        "T21": "2",
+        "T22": "2",
+        "T26": "2",
+        "T33": "2",
+        "T37": "2",
+        "T52": "2",
+        "T54": "2",
+        "T55": "2",
+        "T6": "2",
+        "T7": "2",
+        "T8": "2"
+      },
+      "positive_left": 29,
+      "repeated_nonzero": 0,
+      "selected": 32,
+      "tamper_refusals": 4,
+      "trials": 2
+    },
+    {
+      "accepted": 15,
+      "estimate": 2416925,
+      "outcomes": [
+        "over_budget",
+        "simulated"
+      ],
+      "padded": 2900310,
+      "paid_units": {
+        "T0": "2",
+        "T10": "2",
+        "T25": "2",
+        "T3": "2",
+        "T31": "2",
+        "T32": "2",
+        "T40": "2",
+        "T44": "2",
+        "T45": "2",
+        "T46": "2",
+        "T50": "2",
+        "T53": "2",
+        "T56": "2",
+        "T59": "2",
+        "T60": "2"
+      },
+      "positive_left": 14,
+      "repeated_nonzero": 0,
+      "selected": 29,
+      "tamper_refusals": 4,
+      "trials": 2
+    },
+    {
+      "accepted": 14,
+      "estimate": 2258760,
+      "outcomes": [
+        "simulated"
+      ],
+      "padded": 2710512,
+      "paid_units": {
+        "T11": "2",
+        "T16": "2",
+        "T17": "2",
+        "T23": "2",
+        "T27": "2",
+        "T28": "2",
+        "T36": "2",
+        "T38": "2",
+        "T4": "2",
+        "T41": "2",
+        "T43": "2",
+        "T47": "2",
+        "T49": "2",
+        "T5": "2"
+      },
+      "positive_left": 0,
+      "repeated_nonzero": 0,
+      "selected": 14,
+      "tamper_refusals": 4,
+      "trials": 1
+    }
+  ],
+  "browser_scope": "Captured plans via intercepted browser transport, exact selection and review modules only",
+  "chrome": "159.0.8154.59",
+  "duplicate_payments": 0,
+  "failed_mixed_atomic": true,
+  "fault_model": "Only synthetic 6-decimal token 63 changed transfer behavior. Original raw holdings copied. Readable balances, frozen transfers, then restored.",
+  "final": "eb2a918019a407dd3e8373b30a109ea4a852c5c4dbe1081068dc02370e1bb064",
+  "gas_limit": 12000000,
+  "gas_price_wei": "1000000000",
+  "initial_positive": 72,
+  "keeper_decisions": {
+    "compound": "unavailable",
+    "harvest": "unavailable",
+    "rebalance": "not_needed"
+  },
+  "lp": 4,
+  "nfts": 2,
+  "original_currency_royalties": 68,
+  "padding_percent": 20,
+  "paid_once": true,
+  "prefix": "538e0b56ae25a32ff792daced25aa198f7a3fe510dd83ccf669334437fbe884f",
+  "private_receipt_sha256": [
+    "aca62c48e2bcd30133b6a87a6cfd58fdd80fa01a035ecd7ff1e500d054bb72ac",
+    "334b909bc2d764531cccde82e82529ca678e678750e2924b50182beff314518d",
+    "754b13e814ba74f958ba0c715325096b1fbcc970a1d04563aaf5084eeb43466c",
+    "dd41a089726a03dde361af5006bdcb95b7806e45db92a1709cca5c0c79b3786f"
+  ],
+  "raw_balance_cells_each": 134,
+  "refused_per_action": [
+    "changed calldata",
+    "changed payout",
+    "other NFT owner",
+    "changed plan hash"
+  ],
+  "release": "b178d030cebbba3bd188f5e79e12e598614d88a85318374e3f5821864dbb544f",
+  "remaining": 0,
+  "scope": "Browser selection, Python Projection and Transactions over pinned guarded Anvil call projections. No real wallet, submission, confirmations or fee quotes.",
+  "size_limit": 32,
+  "snapshots_after_priced": "448d1dc3435639f4aa0c0adc1d7c81a4a062b8ce1f0a7039b760b67a7588992a",
+  "synthetic_prices": true,
+  "trial_limit": 10,
+  "unpriced_after_first_two_batches": 61,
+  "unpriced_control_fee_ceiling_wei": "3800000000000000",
+  "vault_owned_positions": 2
+}

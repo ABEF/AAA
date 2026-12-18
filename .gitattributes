@@ -679,5 +679,7 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /release/** text eol=lf
 /scripts/popl-release.py text eol=lf
 /evidence/popl-release-20261218/** text eol=lf
+/rehearsal/popl-integration/** text eol=lf
+/evidence/popl-integration-20261218/** text eol=lf
 /zzz_ops/operator_review.py -text whitespace=cr-at-eol
 /release/ZZZRewardsCanonical.sol -text whitespace=cr-at-eol
