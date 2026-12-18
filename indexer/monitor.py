@@ -166,7 +166,10 @@ class Indexer:
     def reconcile(self)->int:
         rows=self.db.execute('SELECT number,hash,parent,timestamp FROM blocks WHERE chain=? ORDER BY number DESC LIMIT ?',
             (self.chain,self.max_reorg+1)).fetchall()
-        if not rows:return 0
+        if not rows:
+            if self.next_block!=self.start:
+                raise IndexerSafetyError('database_boundary','Empty history and cursor disagree; preserve the database for operator review')
+            return 0
         tip=self.next_block-1
         if rows[0][0]!=tip:
             raise IndexerSafetyError('database_boundary','Stored blocks and cursor disagree; preserve the database for operator review')
@@ -213,6 +216,11 @@ class Indexer:
         if start>safe:return 0
         end=min(safe,start+self.chunk-1)
         while True:
+            # An empty result, or logs only from a shared prefix, cannot
+            # identify the chain on which the range was queried. Pin its
+            # end first, including each shorter retry. The final header
+            # check below must still match this pre-query observation.
+            pinned_end=self.header(end)
             try:
                 logs=self.rpc.call('eth_getLogs',[{'address':self.contracts,'fromBlock':hex(start),'toBlock':hex(end)}]);break
             except RpcError as error:
@@ -221,10 +229,12 @@ class Indexer:
         if not isinstance(logs,list):raise RpcError('Malformed eth_getLogs result')
         headers={}
         previous=self.db.execute('SELECT hash,parent,timestamp FROM blocks WHERE chain=? AND number=?',(self.chain,start-1)).fetchone()
+        if start>self.start and previous is None:
+            raise IndexerSafetyError('database_boundary','Missing indexed predecessor; preserve the database for operator review')
         parent=previous[0] if previous else self.start_parent_hash
         parent_timestamp=previous[2] if previous else None
         for number in range(start,end+1):
-            h=self.header(number)
+            h=pinned_end if number==end else self.header(number)
             if parent is not None and h['parentHash'].lower()!=parent.lower():raise RpcError('Non-contiguous block ancestry')
             timestamp=int(h['timestamp'],16)
             if parent_timestamp is not None and timestamp<parent_timestamp:

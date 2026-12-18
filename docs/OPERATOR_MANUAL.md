@@ -51,6 +51,94 @@ in-memory session and keep the last reviewed sources and evidence. No service
 restart, signer change, journal edit, site replacement or new transaction is
 part of this procedure.
 
+## Transfer authority without leaving old grants
+
+Use the [current call sheet](V12_CALLS.md) and [authority record](GOVERNANCE.md).
+At one confirmed block, verify the controller, network, canonical state and
+preparation flags. Stop on a reorg or an unresolved transaction. Pause affected
+automation, preserve pending work and reconcile receipts before replacing keys.
+A pause alone does not clear nominations or grants.
+
+1. Read `Access.governance()`, `pendingGovernance()` and `ProtocolPolicy.salePolicy()`.
+   Record the price in wei, accepted recipient, pending recipient and revision.
+   Reconstruct grants from constructor inputs and all grant and revocation events.
+   Confirm `keepers(who)` and `guardians(who)` for every candidate including the
+   outgoing wallet. Check the wallet's own signers, threshold and recovery path.
+2. Resolve a pending **mint recipient** before transferring control. For an
+   unwanted nomination, current governance calls
+   `ProtocolPolicy.proposeMintRecipient(address(0),reviewHash)` with a fresh
+   reviewed hash. Confirm zero pending recipient, unchanged accepted recipient
+   and price, and the new revision. If acceptance landed first, cancellation
+   cannot reverse it. Reconcile intervening sales, propose the intended recipient
+   and have that exact wallet call `acceptMintRecipient()`. Recheck SeaDrop payout
+   terms and prepare new reviews. A new governor inherits any unresolved nomination.
+3. Revoke obsolete grants with `Access.setKeeper(old,false)` and
+   `Access.setGuardian(old,false)`. Confirm each receipt and getter. A compromised
+   key needs immediate revocation. A routine rotation also needs tested replacement
+   coverage and one active worker. Never move a pending intent to a new sender.
+4. Current governance calls `Access.proposeGovernance(next)`. Verify the nominee.
+   The nominee calls `Access.acceptGovernance()` from the exact wallet. To cancel
+   before acceptance, current governance proposes the zero address instead.
+   Verify the event, cleared pending address, new authority, all grants and both
+   recipient fields again at a fresh confirmed block. After acceptance only the
+   new authority can initiate a return. There is no bootstrap rescue after sealing.
+
+### Check the controls that can strand an operation
+
+| Decision | Required evidence and response |
+| --- | --- |
+| Before sealing | Reconcile every bootstrap row in [V12 calls](V12_CALLS.md). Verify the 16 modules and policy, one ZZZ across entry, exit, buyback and Rewards, both reward assets, artwork root and order, exact NFT-bound SeaDrop helper and LP converter. A successful seal simulation alone does not prove the helper and converter were bound. A missing binding cannot be installed afterward. For an importing successor only, prepare the matching import before sealing. |
+| Changing a setting | Check the [configuration boundary](POST_SEAL_POLICY.md#configuration-boundary). Simulate the intended operation **and** the stop or reversal with the actual authority. Changes to sale terms, prices, range, mode, assets, routes or fees require new reads and reviews. Clearing the approved swap list stops swaps. A zero confirmation gap stops ordinary sampled adjustments. Neither grants a bypass. |
+| Emergency LP management | Prefer reversible stops and guarded recovery. For [full replacement](#full-emergency-replacement-and-exceptional-markets), mask 14 retains price, financial and venue checks. Record each omitted protection explicitly. Never reduce a mask automatically after a refusal. Recheck both physical positions, reserves and shares before a separate resume decision. |
+| Choosing an exit | Parking, full replacement, canonical migration and irreversible holder return have different outcomes. A terminal exit prevents reopening principal and later canonical replacement. No new governor or unpause can reverse it. |
+
+The [isolated permission review](../evidence/popl-continuity-20261218/ROLES.json)
+covers 80 ordinary review entries, the separate SeaDrop configuration, two nominee
+calls and seven keeper calls. SeaDrop uses its own commitment. The seal row was
+read only. Rejections with minimal inputs do not prove successful execution for
+each settings combination. Cancelled-import recovery first requires its specific
+phase, then checks the target controller's authority.
+
+## Resume an interrupted holder return
+
+Only after a separately authorized [collective exit](HOLDER_COLLECTIVE_EXIT.md),
+recover from chain state. Retain the original transaction records. Resolve each
+outstanding hash before preparing another batch. Read `exitPhase()`,
+`exitMintedCount()`, `remainingBuckets()` and `allocationCursor()` on Migration.
+
+| Phase | Governance action |
+| --- | --- |
+| Closing | Stay paused. Confirm each `bucketSettlement(bucket)` and both LP legs. Close only outstanding buckets with fresh raw ETH and ZZZ minima and a deadline. Verify the final harvest separately from principal. |
+| Allocating | Once every bucket closed, call `allocatePrincipal(32)` or use a smaller positive maximum. Follow the confirmed cursor, including zero-share ordinals, until Ready. |
+| Ready | Read `NFT.tokenAtOrdinal(n)` for 1 through the frozen minted count. For each full ID check `Migration.principalOf(id)`, `claimablePrincipal(id)` and `NFT.ownerOf(id)`. Reconcile unpaid raw totals to `remainingETH()` and `remainingZZZ()` and check backing. Distribute positive unpaid rows with `distributePrincipal([id1,id2])`, at most 32 distinct IDs per review. |
+
+A batch may stop for gas without emitting a deferral for every skipped ID.
+Check actual paid flags, `PrincipalPaid`, `PrincipalDeferred`, recipient changes,
+balances and counters after each receipt. A refused transfer leaves both amounts
+backed. Isolate that ID, continue healthy payments and retry against its current
+owner when payable. Never redirect a governance payout. The current owner has a
+separate fallback for a receiver that cannot accept payment. An already paid
+NFT stays paid across transfers. Old rewards and new royalty shares survive.
+
+## Recover missing or inconsistent history
+
+1. Stop promotion of affected history and suppress unverified earnings. Preserve
+   the database, side files, logs, release, checkpoint and original backup.
+   Never substitute zero or update a cursor by hand.
+2. A changed range-end hash invalidates even an empty log result. Recheck the
+   canonical chain and let the writer reconcile within its approved depth.
+   A depth refusal or missing predecessor requires independent review. An empty
+   block table with an advanced cursor is a database failure.
+3. Matching headers cannot prove every event was returned. If live ownership,
+   LP totals or royalty accounting differ, verify logs independently. Rescan
+   from the approved start into a new database with a verified provider. Use
+   a checkpoint only after verifying its complete prefix and release identity.
+4. Follow [checkpoint and restore](EARNINGS_CHECKPOINTS.md#v12-checkpoint-and-restore).
+   Compare source and restored anchors, owners, per-currency raw amounts,
+   lifetime earnings and the full 86,400-second window at one confirmed block.
+   Bind the new host paths separately. Keep the prior environment intact until
+   independent acceptance. A backup can preserve a missing event, too.
+
 ## Verify the assembled release before adoption
 
 Work in a new private directory. Use [one assembly](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
@@ -3924,7 +4012,9 @@ To change the governance wallet, the current wallet calls
 new getter and zero `pendingGovernance()`. Proposing zero cancels a pending
 handover; the current authority remains until acceptance. Both calls require
 operating canonical state and inactive preparation. Keeper/guardian grants and
-the separately governed future mint recipient do not change. See [governance semantics](GOVERNANCE.md)
+the separately governed future mint recipient do not change. A pending
+recipient can still accept. [Check independent grants and nominations](#transfer-authority-without-leaving-old-grants)
+before and after acceptance. See [governance semantics](GOVERNANCE.md)
 and [controller source](../src/ZZZAccessController.sol).
 
 ## Authorities

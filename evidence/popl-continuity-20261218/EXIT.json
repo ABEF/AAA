@@ -1,0 +1,113 @@
+{
+  "authority_signatures": false,
+  "checks": {
+    "allocation": {
+      "batches": 32,
+      "distinct_shares": 1000,
+      "dormant": 0,
+      "funded": 1000,
+      "ordered_units_sha256": "d68b93f67e136e9bb0574c76525f18003c74bde373ff91aa645ddd7a9543754f"
+    },
+    "close": {
+      "final_fees": [
+        "143995939051887513",
+        "205816204294773208088"
+      ],
+      "physical_positions_closed": 2,
+      "principal_wei_raw": [
+        "16096197459724042399",
+        "47177520143599002917728"
+      ],
+      "shares": "109640033356874805038370"
+    },
+    "payouts": {
+      "beneficiaries": 2,
+      "calls": 34,
+      "interrupted_at": 320,
+      "largest_push_trace_gas": 2076063,
+      "ordered_payments_sha256": "de6bc7b297902e9ed8e22e580b12420243f5fbd6800bb5d6d4dffae7fbfdabf2",
+      "paid": 1000,
+      "rejected": 1,
+      "reloaded": 1000,
+      "remaining": [
+        0,
+        0
+      ],
+      "restart_state_sha256": "8098197239203cf885320f9fe1b32d70fd14a1013f7fed34a59b4832800d0403",
+      "retry_paid_current_owner": true
+    },
+    "surviving_rewards": {
+      "lp_and_royalty_claim": [
+        "1675394468357261",
+        "1834051625699532568",
+        "7"
+      ],
+      "new_units": 3,
+      "prior_currency_units": 4,
+      "repeated": [
+        0,
+        0,
+        0
+      ],
+      "weight": 1
+    }
+  },
+  "deployment": false,
+  "distribution_limit": 24000000,
+  "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "prefix": "538e0b56ae25a32ff792daced25aa198f7a3fe510dd83ccf669334437fbe884f",
+  "production_approved": false,
+  "projected_actions": 83,
+  "public_transactions": 0,
+  "refused": [
+    [
+      "live start",
+      "InvalidState"
+    ],
+    [
+      "unauthorized start",
+      "Unauthorized"
+    ],
+    [
+      "repeat start",
+      "InvalidState"
+    ],
+    [
+      "insufficient return",
+      "Slippage"
+    ],
+    [
+      "unauthorized allocation",
+      "Unauthorized"
+    ],
+    [
+      "oversized allocation",
+      "InvalidState"
+    ],
+    [
+      "previous holder",
+      "Unauthorized"
+    ],
+    [
+      "paid NFT changed hands",
+      "InvalidState"
+    ],
+    [
+      "prior owner after failure",
+      "Unauthorized"
+    ],
+    [
+      "closed LP",
+      "LPExitLocked"
+    ],
+    [
+      "new harvest",
+      "LPExitLocked"
+    ],
+    [
+      "former owner reward",
+      "Unauthorized"
+    ]
+  ],
+  "sealing": false
+}

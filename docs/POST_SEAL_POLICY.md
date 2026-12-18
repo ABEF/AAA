@@ -2,7 +2,7 @@
 
 Sealing fixes core implementations, bindings and the one ZZZ identity. Immediate
 governance can change supported policy within guards, not rewrite NFT rights.
-The fresh source is [accounting7/custody5/portfolio2/canonical V10](POSITION_V7.md), undeployed
+The [guarded release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate) uses accounting 7, custody 5, portfolio 2, mint 3 and canonical V12. It is undeployed
 and **NOT APPROVED**. The [sole Todo](../TODO.md#task-post-seal-configuration)
 owns qualification; the [operator manual](OPERATOR_MANUAL.md) owns exact procedures.
 
@@ -21,18 +21,18 @@ terminal LP exit. [Complete procedure and risk](EMERGENCY_REBALANCE.md).
 
 | Category | What remains configurable | Limit |
 | --- | --- | --- |
-| Governance | Direct governance wallet and proposal/acceptance handover, without delay. | No generic executor/timelock; guardian/keeper and separately accepted future mint recipient do not rotate automatically. Lost governance has no hidden administrator rescue. |
+| Governance | Direct governance wallet and proposal/acceptance handover, without delay. | No generic executor/timelock; grants, current proceeds recipient and pending nomination persist. [Check each separately](OPERATOR_MANUAL.md#transfer-authority-without-leaving-old-grants). Lost governance has no hidden administrator rescue. |
 | Routine LP operation | Roles, pause, supported manual range/orientation, hard rebalance interval and operating ceilings. Policy3 uses the 85% physical/reference price-distance threshold or deliberate width/mode/active geometry change; the legacy movement field does not trigger replacement. | Applies only before `lpExitStarted`. Initial intended interval12 hours remains governable. Ordinary unpause cannot undo collective exit. |
 | Compound cadence | Budget4 `setCompoundInterval(poolId,seconds)`, default 3600 and governed600 seconds-7 days. | Independent interval; no clock/backing rewrite or compound postponement of due rebalance. |
 | Sampled confirmation | Fixed Strategy helper `configure(seconds,gap,reviewHash)`; selected600/300, duration60 seconds-7 days, gap 0(stopped) or at most half duration. | Source checks240 seconds; on-chain maximum gap 300 stays strict. Longer delays restart. Manual width/mode/active geometry exception keeps cooldown. No continuous-history proof. [Procedure](OPERATOR_MANUAL.md#configure-rebalance-confirmation). |
 | Portfolio policy | `PortfolioPolicy.setMode`, `setTriggerBps` and `configureResidualSide` with review hashes; default one main, optional at most one residual in the same pool. Residual side defaults5000 (half); reviewed10000 selects full-side width. | Mode/active geometry changes apply after hard cooldown; flip-and-restore remains pending. Trigger-only/unused residual changes invalidate reviews without forcing replacement. Pool-specific main floor6000–9999bps (default6000), complementary residual maximum, configured positive tick-spacing gap and separate captured maintenance idle cap0–4000bps (default500). Active main and stronger financial checks remain. |
 | Inputs | Enable/disable/re-enable native ETH and the fixed ZZZ with reviewed append-only source policies. | No third input or post-seal replacement ZZZ. Source, Buyback and settlement identities must match before seal. |
 | LP pools | Admit initialized pinned static hookless native ETH/fixedZZZ fee tiers; one contribution pool at a time. | No generic ERC20/WETH LP admission or arbitrary different-pair movement. Movement and deposit/route cutover are separate actions. |
-| LP swap selection | LP routing2 helper's complete reviewed list of 0-4 admitted ETH/ZZZ pools, solver4-12 iterations/100000-300000quote gas (defaults8/200000), and Registry venue slippage1-1000bps. | Empty list disables swaps with no target fallback. Tighter target/venue, caller and captured loss/price guards remain. Configuration is not LP movement or an automatic operating-limit increase. |
+| LP swap selection | LP routing 3 uses a complete reviewed list of 0-4 admitted ETH/ZZZ pools, solver4-12 iterations/100000-300000quote gas (defaults8/200000), and Registry venue slippage1-1000bps. | Empty list disables swaps with no target fallback. Tighter target/venue, caller and captured loss/price guards remain. Configuration is not LP movement or an automatic operating-limit increase. |
 | Conversion venues | Reviewed typed single-hop v3/v4 routes for already-earned LP balances; royalties remain in their original currencies and Entry3 inputs go directly to Vault balancing. | Conversion admission does not add an LP currency or input. Explicit wrapper-dependent routes still need wrapper qualification. |
-| Pricing | Reviewed two-source USD policies, source runtimes/independence, ages and 0-500bps agreement setting; selected tolerance300bps. Governed sequencer-source replacement. | Both feeds must pass; no peg/spot/missing-source fallback. Captured operation prices/policy cannot be replaced mid-call. |
+| Pricing | Reviewed two-source USD policies, source runtimes/independence, ages and 0-500bps agreement setting; selected tolerance300bps. Governed sequencer-source replacement. | Both feeds must pass. A reviewed independent spot source may be configured. Never substitute the LP spot for a missing independent price. Captured operation prices/policy cannot be replaced mid-call. |
 | Loss policy | Contribution 3%, conversion 1%, maintenance 3% defaults, each governance ceiling 10%; separate converter settings. | Stronger caller/venue minima and separate gas remain. Raw collective principal return uses raw minima, not a 3% USD guarantee. |
-| Randomness requests | Future confirmations3-200 and callback gas200,000-10,000,000 via `setRandomnessRequestSettings`. | ProtocolPolicy permits planned coordinator/lane/subscription/payment rotation only after all old draws finalize; no pending reroll/repair/retargeting. Actual provider bounds may be narrower. |
+| Artwork and sale | Review future price, recipient, final sale end while still editable, and the supported SeaDrop stages. Reconcile checkout and contract terms after every change. | The order and artwork root are fixed. No VRF, redraw or post-seal helper binding. Preserve minted phase counts and the one-hour royalty opening. [Procedure](OPERATOR_MANUAL.md#fixed-artwork-at-mint). |
 | Buyback | `setOperatingTradeUSD` from zero through reviewed `maxTradeUSD`, whose positive uint128 USD18 bound governance can change separately; zero stops buys before price/reserve reads. | Fixed ZZZ target; no administrator withdrawal of reserves or automatic keeper salary. |
 | Royalties | Admit reviewed marketplace currencies and allocate only reviewed unallocated original units; no royalty conversion. | Actual received receipts and original per-NFT rights remain; no external royalty-custody exit/drain. |
 | Services | Qualified RPC/hosting/API/keeper settings with preserved deployment and pending records. | A config edit does not change deployed code, safely migrate a journal or qualify a new source profile. |
@@ -40,7 +40,7 @@ terminal LP exit. [Complete procedure and risk](EMERGENCY_REBALANCE.md).
 Adding/changing a route or feed is security-sensitive despite immediate governance.
 Review actual caller, bounds, events, dependency powers, pending transactions and
 stop/restart behavior. Source-code configuration does not qualify live feeds,
-routes, VRF, authorities or services. Historical
+routes, checkout, authorities or services. Historical
 [post-seal-control evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/post-seal-controls/VERIFICATION.md) retains
 its own source scope.
 
@@ -60,7 +60,7 @@ remain classified separately; future NFT royalties continue.
 There is no chosen custody recipient, all-ZZZ exit, full-balance royalty drain,
 external return/completion ingress, bridge or generic sweep. Failed recipient
 payouts remain backed and can use current-owner fallback. Same-chain canonical
-replacement is available only before LP exit starts; the current V10 importer
+replacement is available only before LP exit starts; the V12 importer
 cannot carry terminal holder-principal accounting or reopen an exited deployment.
 
 ## Native implementation and profile qualification
@@ -68,10 +68,10 @@ cannot carry terminal holder-principal accounting or reopen an exited deployment
 Native ETH remains the actual zero currency through LP, fees, principal and
 payouts. Only explicit conversion routes may use WETH. Current services/inventory
 must select accounting7, custody5, portfolio2, maintenance3, confirmation3,
-compound4, LP routing2, fee1, governance2, pricing2, Entry routing3/review-policy2
-and the exact principal V6-format wire. [V12](FRONTEND_API.md#fixed-artwork-v12) requires explicit mint3 and ProtocolPolicy2. Earlier V10 runtime/parent pins are
+compound4, LP routing3, fee1, governance2, pricing2, Entry routing3/review-policy2
+and the exact principal V6-format wire. [V12](FRONTEND_API.md#fixed-artwork-v12) requires explicit `mint_integration_version:3` and ProtocolPolicy2. Earlier V10 runtime/parent pins are
 accounting7/LP1/mint2/canonicalV10; inventory17 includes20callable helpers plus2
-inert Factory children. The backend opts into these mint bindings with
+inert Factory children. The historical V10 backend opts into those mint bindings with
 `mint_integration_version:2`; source9/default1 keeps its V9 identity. Position length alone
 does not identify a profile. Historical accounting1/2/3 deployments and journals
 keep their own meanings. The served accounting3 poplint artifact is not a
@@ -120,7 +120,6 @@ remain [release requirements](RELEASE_CHECKLIST.md).
 ## Unallocated royalty recovery after sealing
 
 Recovery2 governance may allocate admitted orphaned royalty units in their ORIGINAL
-currency at active rarity weights at execution. Earned/deferred balances, fractions
-and LP principal are excluded; no recipient, converter, swap or oracle is involved.
+currency at active rarity weights at execution. Earned and deferred balances and LP principal are excluded. No recipient, converter, swap or oracle is involved.
 Unsupported currencies require review/admission within operating capacity, initially16 and governance-expandable to64ERC20 plus ETH after gas/service review. See the [exact
 procedure and inputs](ROYALTY_SETTLEMENT.md#unexpected-currencies-and-unallocated-recovery).

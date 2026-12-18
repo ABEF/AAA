@@ -1,0 +1,1158 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "release": "ed870be39186ea48684318e8c515f4275acbd90cfe71983c759f6289823330e5",
+    "rotation": {
+      "governance_changed": true,
+      "grants_removed": true,
+      "independent_accept_and_cancel_branches": true,
+      "keeper_and_guardian_survive": true,
+      "payee_nomination_survives": true
+    },
+    "selectors": {
+      "classes": {
+        "B": 10,
+        "G": 71,
+        "K": 7,
+        "N": 2
+      },
+      "count": 90,
+      "coverage": "Minimal ABI arguments. seal static only. Cancelled royalty recovery stops at phase check.",
+      "matrix_sha256": "6337c2ff8001258b3760fd3120dffe184f8d13f28c0cabdb438ce1017ffabe0e",
+      "negative_cases": 259
+    }
+  },
+  "costs": [
+    {
+      "action": "setKeeper",
+      "call_gas": 67594,
+      "cap": 24000000,
+      "estimate": 54075,
+      "padded": 67594,
+      "trace_gas": 54075
+    },
+    {
+      "action": "setGuardian",
+      "call_gas": 66989,
+      "cap": 24000000,
+      "estimate": 53591,
+      "padded": 66989,
+      "trace_gas": 53591
+    },
+    {
+      "action": "propose future proceeds",
+      "call_gas": 150073,
+      "cap": 24000000,
+      "estimate": 120058,
+      "padded": 150073,
+      "trace_gas": 117258
+    },
+    {
+      "action": "propose governance during nomination",
+      "call_gas": 67723,
+      "cap": 24000000,
+      "estimate": 54178,
+      "padded": 67723,
+      "trace_gas": 54178
+    },
+    {
+      "action": "accept governance during nomination",
+      "call_gas": 49190,
+      "cap": 24000000,
+      "estimate": 39352,
+      "padded": 49190,
+      "trace_gas": 34552
+    },
+    {
+      "action": "remaining nominee can accept",
+      "call_gas": 126880,
+      "cap": 24000000,
+      "estimate": 101504,
+      "padded": 126880,
+      "trace_gas": 98704
+    },
+    {
+      "action": "successor cancels proceeds",
+      "call_gas": 93989,
+      "cap": 24000000,
+      "estimate": 75191,
+      "padded": 93989,
+      "trace_gas": 72391
+    },
+    {
+      "action": "successor revoke setKeeper",
+      "call_gas": 46189,
+      "cap": 24000000,
+      "estimate": 36951,
+      "padded": 46189,
+      "trace_gas": 32151
+    },
+    {
+      "action": "successor revoke setKeeper",
+      "call_gas": 46204,
+      "cap": 24000000,
+      "estimate": 36963,
+      "padded": 46204,
+      "trace_gas": 32163
+    },
+    {
+      "action": "successor revoke setGuardian",
+      "call_gas": 45599,
+      "cap": 24000000,
+      "estimate": 36479,
+      "padded": 45599,
+      "trace_gas": 31679
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "holder access.acceptGovernance()",
+      "Unauthorized"
+    ],
+    [
+      "guardian access.acceptGovernance()",
+      "Unauthorized"
+    ],
+    [
+      "keeper access.acceptGovernance()",
+      "Unauthorized"
+    ],
+    [
+      "holder access.bind(bytes32,address)",
+      "Unauthorized"
+    ],
+    [
+      "guardian access.bind(bytes32,address)",
+      "Unauthorized"
+    ],
+    [
+      "keeper access.bind(bytes32,address)",
+      "Unauthorized"
+    ],
+    [
+      "holder access.bindProtocolPolicy(address)",
+      "Unauthorized"
+    ],
+    [
+      "guardian access.bindProtocolPolicy(address)",
+      "Unauthorized"
+    ],
+    [
+      "keeper access.bindProtocolPolicy(address)",
+      "Unauthorized"
+    ],
+    [
+      "holder access.cancelPreparation(bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian access.cancelPreparation(bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper access.cancelPreparation(bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder access.proposeGovernance(address)",
+      "Unauthorized"
+    ],
+    [
+      "guardian access.proposeGovernance(address)",
+      "Unauthorized"
+    ],
+    [
+      "keeper access.proposeGovernance(address)",
+      "Unauthorized"
+    ],
+    [
+      "holder access.setGuardian(address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "guardian access.setGuardian(address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper access.setGuardian(address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder access.setKeeper(address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "guardian access.setKeeper(address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper access.setKeeper(address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder access.setPaused(bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper access.setPaused(bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder access.startPreparation((uint256,address,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "guardian access.startPreparation((uint256,address,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "keeper access.startPreparation((uint256,address,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "holder activation_assets.configureZZZ(address,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian activation_assets.configureZZZ(address,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper activation_assets.configureZZZ(address,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder activation_assets.setAsset(address,bool,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian activation_assets.setAsset(address,bool,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper activation_assets.setAsset(address,bool,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder buyback.execute(address,uint256,bytes32,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian buyback.execute(address,uint256,bytes32,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder buyback.setMaximumTradeUSD(uint256,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian buyback.setMaximumTradeUSD(uint256,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper buyback.setMaximumTradeUSD(uint256,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder buyback.setOperatingTradeUSD(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian buyback.setOperatingTradeUSD(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "keeper buyback.setOperatingTradeUSD(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder canonical.abort()",
+      "Unauthorized"
+    ],
+    [
+      "guardian canonical.abort()",
+      "Unauthorized"
+    ],
+    [
+      "keeper canonical.abort()",
+      "Unauthorized"
+    ],
+    [
+      "holder canonical.commit()",
+      "Unauthorized"
+    ],
+    [
+      "guardian canonical.commit()",
+      "Unauthorized"
+    ],
+    [
+      "keeper canonical.commit()",
+      "Unauthorized"
+    ],
+    [
+      "holder canonical.finishAbort()",
+      "Unauthorized"
+    ],
+    [
+      "guardian canonical.finishAbort()",
+      "Unauthorized"
+    ],
+    [
+      "keeper canonical.finishAbort()",
+      "Unauthorized"
+    ],
+    [
+      "holder canonical.freeze()",
+      "Unauthorized"
+    ],
+    [
+      "guardian canonical.freeze()",
+      "Unauthorized"
+    ],
+    [
+      "keeper canonical.freeze()",
+      "Unauthorized"
+    ],
+    [
+      "holder canonical.prepareImport(address)",
+      "Unauthorized"
+    ],
+    [
+      "guardian canonical.prepareImport(address)",
+      "Unauthorized"
+    ],
+    [
+      "keeper canonical.prepareImport(address)",
+      "Unauthorized"
+    ],
+    [
+      "holder canonical.recoverCancelledRoyalties(address,bytes32)",
+      "InvalidState"
+    ],
+    [
+      "guardian canonical.recoverCancelledRoyalties(address,bytes32)",
+      "InvalidState"
+    ],
+    [
+      "keeper canonical.recoverCancelledRoyalties(address,bytes32)",
+      "InvalidState"
+    ],
+    [
+      "holder compounder.compound(uint256,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian compounder.compound(uint256,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder balancing_router.configureExecutionPools(bytes32[],bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian balancing_router.configureExecutionPools(bytes32[],bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper balancing_router.configureExecutionPools(bytes32[],bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder balancing_router.configureSolver(uint8,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian balancing_router.configureSolver(uint8,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper balancing_router.configureSolver(uint8,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder lp_converter.addRoute((address,address,address,address,uint24,bytes32,bytes32,bytes32,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "guardian lp_converter.addRoute((address,address,address,address,uint24,bytes32,bytes32,bytes32,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "keeper lp_converter.addRoute((address,address,address,address,uint24,bytes32,bytes32,bytes32,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "holder lp_converter.addV4Route((address,address,(address,address,uint24,int24,address),address,address,bytes32,bytes32,bytes32,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "guardian lp_converter.addV4Route((address,address,(address,address,uint24,int24,address),address,address,bytes32,bytes32,bytes32,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "keeper lp_converter.addV4Route((address,address,(address,address,uint24,int24,address),address,address,bytes32,bytes32,bytes32,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "holder lp_converter.configureWrapper((bytes32,address,address,address,bytes32,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "guardian lp_converter.configureWrapper((bytes32,address,address,address,bytes32,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "keeper lp_converter.configureWrapper((bytes32,address,address,address,bytes32,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "holder lp_converter.setConversionLossBps(uint16)",
+      "Unauthorized"
+    ],
+    [
+      "guardian lp_converter.setConversionLossBps(uint16)",
+      "Unauthorized"
+    ],
+    [
+      "keeper lp_converter.setConversionLossBps(uint16)",
+      "Unauthorized"
+    ],
+    [
+      "holder lp_converter.setEnabled(bool)",
+      "Unauthorized"
+    ],
+    [
+      "guardian lp_converter.setEnabled(bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper lp_converter.setEnabled(bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder lp_converter.setRouteEnabled(bytes32,bool)",
+      "Unauthorized"
+    ],
+    [
+      "guardian lp_converter.setRouteEnabled(bytes32,bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper lp_converter.setRouteEnabled(bytes32,bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.allocatePrincipal(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.allocatePrincipal(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.allocatePrincipal(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.beginCollectiveExit(bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.beginCollectiveExit(bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.beginCollectiveExit(bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.closeBucket(uint256,uint256,uint256,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.closeBucket(uint256,uint256,uint256,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.closeBucket(uint256,uint256,uint256,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.closeResidual((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.closeResidual((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.closeResidual((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.configureZZZ(address,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.configureZZZ(address,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.configureZZZ(address,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.consolidateResidual((uint256,bytes32,uint8,int24,int24,bytes32,bool,uint128,uint128,uint128,uint256,bytes32),bool)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.consolidateResidual((uint256,bytes32,uint8,int24,int24,bytes32,bool,uint128,uint128,uint128,uint256,bytes32),bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.consolidateResidual((uint256,bytes32,uint8,int24,int24,bytes32,bool,uint128,uint128,uint128,uint256,bytes32),bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.distributePrincipal(uint256[])",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.distributePrincipal(uint256[])",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.distributePrincipal(uint256[])",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.emergencyRebalance((uint256,bytes32,uint8,int24,int24,bytes32,bool,uint128,uint128,uint128,uint256,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.emergencyRebalance((uint256,bytes32,uint8,int24,int24,bytes32,bool,uint128,uint128,uint128,uint256,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.emergencyRebalance((uint256,bytes32,uint8,int24,int24,bytes32,bool,uint128,uint128,uint128,uint256,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.invalidateParking(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.invalidateParking(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.invalidateParking(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.moveFunds(uint256,bytes32,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.moveFunds(uint256,bytes32,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.moveFunds(uint256,bytes32,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.park((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.park((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.park((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+      "Unauthorized"
+    ],
+    [
+      "holder migration.resume(uint256,bytes32,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration.resume(uint256,bytes32,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration.resume(uint256,bytes32,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration_budget.setCompoundInterval(bytes32,uint32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration_budget.setCompoundInterval(bytes32,uint32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration_budget.setCompoundInterval(bytes32,uint32)",
+      "Unauthorized"
+    ],
+    [
+      "holder migration_budget.setLossLimits(uint16,uint16)",
+      "Unauthorized"
+    ],
+    [
+      "guardian migration_budget.setLossLimits(uint16,uint16)",
+      "Unauthorized"
+    ],
+    [
+      "keeper migration_budget.setLossLimits(uint16,uint16)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.addRoyaltyAsset(address)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.addRoyaltyAsset(address)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.addRoyaltyAsset(address)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.increaseRoyaltyAssetCapacity(uint8,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.increaseRoyaltyAssetCapacity(uint8,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.increaseRoyaltyAssetCapacity(uint8,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.setBaseURI(string)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.setBaseURI(string)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.setBaseURI(string)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.setMintEnd(uint64)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.setMintEnd(uint64)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.setMintEnd(uint64)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.setMintPaused(bool)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.setMintPaused(bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.setMintPaused(bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.setSeaDropMint(address)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.setSeaDropMint(address)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.setSeaDropMint(address)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.updateAllowList(address,(bytes32,string[],string))",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.updateAllowList(address,(bytes32,string[],string))",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.updateAllowList(address,(bytes32,string[],string))",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.updateAllowedFeeRecipient(address,address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.updateAllowedFeeRecipient(address,address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.updateAllowedFeeRecipient(address,address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.updateCreatorPayoutAddress(address,address)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.updateCreatorPayoutAddress(address,address)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.updateCreatorPayoutAddress(address,address)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.updateDropURI(address,string)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.updateDropURI(address,string)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.updateDropURI(address,string)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.updatePayer(address,address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.updatePayer(address,address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.updatePayer(address,address,bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder nft.updatePublicDrop(address,(uint80,uint48,uint48,uint16,uint16,bool))",
+      "Unauthorized"
+    ],
+    [
+      "guardian nft.updatePublicDrop(address,(uint80,uint48,uint48,uint16,uint16,bool))",
+      "Unauthorized"
+    ],
+    [
+      "keeper nft.updatePublicDrop(address,(uint80,uint48,uint48,uint16,uint16,bool))",
+      "Unauthorized"
+    ],
+    [
+      "holder oracle.setDualFeed(address,(address,bytes32,bytes32,uint32,uint8),(address,bytes32,bytes32,uint32,uint8),uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian oracle.setDualFeed(address,(address,bytes32,bytes32,uint32,uint8),(address,bytes32,bytes32,uint32,uint8),uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper oracle.setDualFeed(address,(address,bytes32,bytes32,uint32,uint8),(address,bytes32,bytes32,uint32,uint8),uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder oracle.setExecutionSource(address,bool,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian oracle.setExecutionSource(address,bool,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper oracle.setExecutionSource(address,bool,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder oracle.setSequencerFeed(address,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian oracle.setSequencerFeed(address,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper oracle.setSequencerFeed(address,bytes32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder pools.configureNative(((address,address,uint24,int24,address),bool,bool,uint16,uint16,uint16,uint16,uint32,uint256,uint256))",
+      "Unauthorized"
+    ],
+    [
+      "guardian pools.configureNative(((address,address,uint24,int24,address),bool,bool,uint16,uint16,uint16,uint16,uint32,uint256,uint256))",
+      "Unauthorized"
+    ],
+    [
+      "keeper pools.configureNative(((address,address,uint24,int24,address),bool,bool,uint16,uint16,uint16,uint16,uint32,uint256,uint256))",
+      "Unauthorized"
+    ],
+    [
+      "holder pools.disablePool(bytes32,bool,bool)",
+      "Unauthorized"
+    ],
+    [
+      "guardian pools.disablePool(bytes32,bool,bool)",
+      "Unauthorized"
+    ],
+    [
+      "keeper pools.disablePool(bytes32,bool,bool)",
+      "Unauthorized"
+    ],
+    [
+      "holder portfolio_policy.configureMainAllocation(bytes32,uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian portfolio_policy.configureMainAllocation(bytes32,uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper portfolio_policy.configureMainAllocation(bytes32,uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder portfolio_policy.configureResidualGap(bytes32,uint24,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian portfolio_policy.configureResidualGap(bytes32,uint24,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper portfolio_policy.configureResidualGap(bytes32,uint24,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder portfolio_policy.configureResidualSide(bytes32,uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian portfolio_policy.configureResidualSide(bytes32,uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper portfolio_policy.configureResidualSide(bytes32,uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder portfolio_policy.setMode(bytes32,bool,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian portfolio_policy.setMode(bytes32,bool,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper portfolio_policy.setMode(bytes32,bool,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder portfolio_policy.setTriggerBps(uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian portfolio_policy.setTriggerBps(uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper portfolio_policy.setTriggerBps(uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder protocol_policy.acceptMintRecipient()",
+      "Unauthorized"
+    ],
+    [
+      "guardian protocol_policy.acceptMintRecipient()",
+      "Unauthorized"
+    ],
+    [
+      "keeper protocol_policy.acceptMintRecipient()",
+      "Unauthorized"
+    ],
+    [
+      "holder protocol_policy.proposeMintRecipient(address,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian protocol_policy.proposeMintRecipient(address,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper protocol_policy.proposeMintRecipient(address,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder protocol_policy.setEntryPolicy(uint128,uint128,uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian protocol_policy.setEntryPolicy(uint128,uint128,uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper protocol_policy.setEntryPolicy(uint128,uint128,uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder protocol_policy.setEvolutionThresholds(uint128,uint128,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian protocol_policy.setEvolutionThresholds(uint128,uint128,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper protocol_policy.setEvolutionThresholds(uint128,uint128,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder protocol_policy.setGasPolicy(uint32,uint32,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian protocol_policy.setGasPolicy(uint32,uint32,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper protocol_policy.setGasPolicy(uint32,uint32,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder protocol_policy.setMaintenancePolicy(uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian protocol_policy.setMaintenancePolicy(uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper protocol_policy.setMaintenancePolicy(uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder protocol_policy.setMintPrice(uint128,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian protocol_policy.setMintPrice(uint128,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper protocol_policy.setMintPrice(uint128,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder protocol_policy.setRoyaltyBalanceGas(uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian protocol_policy.setRoyaltyBalanceGas(uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper protocol_policy.setRoyaltyBalanceGas(uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder rebalance_confirmation.configure(uint32,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian rebalance_confirmation.configure(uint32,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper rebalance_confirmation.configure(uint32,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder rebalance_confirmation.observe(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian rebalance_confirmation.observe(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder rebalance_confirmation.resetObservation(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian rebalance_confirmation.resetObservation(uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder rebalance_confirmation.setRequireReferenceExit(bool,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian rebalance_confirmation.setRequireReferenceExit(bool,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper rebalance_confirmation.setRequireReferenceExit(bool,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder rewards.addAsset(address)",
+      "Unauthorized"
+    ],
+    [
+      "guardian rewards.addAsset(address)",
+      "Unauthorized"
+    ],
+    [
+      "keeper rewards.addAsset(address)",
+      "Unauthorized"
+    ],
+    [
+      "holder rewards.bindConverter(address)",
+      "Unauthorized"
+    ],
+    [
+      "guardian rewards.bindConverter(address)",
+      "Unauthorized"
+    ],
+    [
+      "keeper rewards.bindConverter(address)",
+      "Unauthorized"
+    ],
+    [
+      "holder rewards.convertBatch(address,uint256[],bytes32,uint256,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian rewards.convertBatch(address,uint256[],bytes32,uint256,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder royalty_rewards.allocateAllUnallocated(address,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian royalty_rewards.allocateAllUnallocated(address,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper royalty_rewards.allocateAllUnallocated(address,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder royalty_rewards.allocateUnallocated(address,uint256,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian royalty_rewards.allocateUnallocated(address,uint256,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper royalty_rewards.allocateUnallocated(address,uint256,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder seadrop_mint.configure((uint16,uint16,uint16,uint16,uint8,uint48,uint48,uint48,uint48,uint48,uint48,bool,bytes32,address,bytes32),uint128,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian seadrop_mint.configure((uint16,uint16,uint16,uint16,uint8,uint48,uint48,uint48,uint48,uint48,uint48,bool,bytes32,address,bytes32),uint128,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper seadrop_mint.configure((uint16,uint16,uint16,uint16,uint8,uint48,uint48,uint48,uint48,uint48,uint48,bool,bytes32,address,bytes32),uint128,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder strategy.applyKeeperRange(bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian strategy.applyKeeperRange(bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder strategy.setAdditionalLossBps(uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian strategy.setAdditionalLossBps(uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper strategy.setAdditionalLossBps(uint16,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder strategy.setKeeperRangePolicy(bytes32,bool,uint16,uint16,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "guardian strategy.setKeeperRangePolicy(bytes32,bool,uint16,uint16,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "keeper strategy.setKeeperRangePolicy(bytes32,bool,uint16,uint16,uint32,bytes32)",
+      "Unauthorized"
+    ],
+    [
+      "holder strategy.setRangeOrientation(bytes32,uint8)",
+      "Unauthorized"
+    ],
+    [
+      "guardian strategy.setRangeOrientation(bytes32,uint8)",
+      "Unauthorized"
+    ],
+    [
+      "keeper strategy.setRangeOrientation(bytes32,uint8)",
+      "Unauthorized"
+    ],
+    [
+      "holder vault.rebalance(uint256,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian vault.rebalance(uint256,uint128,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "holder vault.reservePool(bytes32,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "guardian vault.reservePool(bytes32,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "keeper vault.reservePool(bytes32,uint256)",
+      "Unauthorized"
+    ],
+    [
+      "previous governor cannot cancel proceeds",
+      "Unauthorized"
+    ],
+    [
+      "withdrawn nominee cannot accept",
+      "Unauthorized"
+    ]
+  ],
+  "sealing": false
+}

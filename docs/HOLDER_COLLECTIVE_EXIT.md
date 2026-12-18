@@ -33,6 +33,12 @@ with exact cumulative reconstruction when all assigned shares are present.
 It uses one same-block settlement read per distinct allocated funded bucket,
 up to four per request. A refusal is unavailable data. Never present it as zero.
 
+For a lost progress list or partial batch, use the [restart procedure](OPERATOR_MANUAL.md#resume-an-interrupted-holder-return).
+The [continuous rehearsal](../evidence/popl-continuity-20261218/EXIT.json)
+reconstructed all 1,000 records after 320 payouts. A receiver rejected payment,
+then transferred the NFT. The next owner received both principal assets once.
+A permanently incompatible owner can still require the owner fallback.
+
 ## Rights and authority
 
 Governance may irreversibly end LP activity. Holders cannot redeem principal

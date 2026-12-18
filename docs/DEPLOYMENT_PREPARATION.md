@@ -34,7 +34,7 @@ Use **one PoPL release** for every fresh review. Its compiler identity is
 `guarded-fixed-artwork-20261214` with mint3, Policy2, accounting7, payload7 and
 canonical V12. Those identify different interfaces in a single release.
 Use the [source manifest](../release/popl.json) with SHA-256
-`b178d030cebbba3bd188f5e79e12e598614d88a85318374e3f5821864dbb544f`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
+`ed870be39186ea48684318e8c515f4275acbd90cfe71983c759f6289823330e5`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
 and the exact installed dependencies. In PowerShell set `$website` to that
 checkout's root. The following check writes nothing.
 

@@ -6,7 +6,7 @@ There is one human project operator: the user. That operator controls governance
 and runs the services. There is no separate operator role, committee or additional
 human approval. Keep the automated keeper's limited service key separate from the
 governance key; this does not imply another person. Production authorities remain
-unset. The current candidate is accounting7/custody5/portfolio2/mint2/canonicalV10, **NOT APPROVED**.
+unset. The current candidate uses accounting 7, custody 5, portfolio 2, mint 3 and canonical V12. Production is **NOT APPROVED**.
 
 The selected governance wallet calls target modules directly. Access authenticates
 it through `canConfigure(caller)`; Access does not schedule or forward calls.
@@ -34,12 +34,12 @@ separate effects. Keeper executes authorized bounded maintenance and pays gas.
 Governance alone does not imply a keeper grant for ordinary `Vault.rebalance`.
 Bootstrap disappears at seal. The current accepted mint recipient gains no management
 authority from receiving payments. Historical unbound direct mint forwards the governed price (default0.05ETH).
-Current mint2 binds the SeaDrop helper, disables direct paid mint and keeps the
+The selected mint 3 checkout requires the SeaDrop helper, disables direct paid mint and keeps the
 governed buyer price gross (default0.05ETH), with recipient proceeds net of actual
 platform fees and network gas separate. The [source integration](OPENSEA_MINT.md)
 is implemented; actual correct-chain onboarding/fees/payers and operation remain
 unqualified.
-VRF subscription ownership/funding depends on the unqualified provider.
+The immutable artwork order assigns each slot at mint. This release has no VRF operator.
 
 Read the [address inventory](DEPLOYMENT_ADDRESSES.md),
 [holder-return procedure](HOLDER_COLLECTIVE_EXIT.md) and
@@ -72,7 +72,11 @@ capabilities remain separately granted and revocable within their actual control
    new governance and cleared pending proposal. Proposal alone preserves the old
    wallet's authority. Preparation/frozen/terminal handoff states block rotation.
 
-This does not rotate keepers, guardians or the current accepted mint recipient. Lost
+A pending mint-payment nominee can still accept after a governance transfer.
+Cancel unwanted nominations before handover. Review current grants, including
+those held by the outgoing wallet, and explicitly remove obsolete ones.
+Follow the [handover checks](OPERATOR_MANUAL.md#transfer-authority-without-leaving-old-grants).
+Lost
 governance keys have no controller-admin rescue. One-person governance remains
 supported; no new wallet or mandatory multi-person approval is imposed.
 
