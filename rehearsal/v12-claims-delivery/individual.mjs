@@ -75,7 +75,7 @@ do{
     return item(path.split('/')[3],false,98);
   },signal,cursor);
   assert(extra<=8 && !part.items.length);
-  visited.push(...part.cards.map(c=>c.id));
+  visited.push(...part.visited);
   counts.push(extra);
   cursor=part.next;
 }while(cursor);

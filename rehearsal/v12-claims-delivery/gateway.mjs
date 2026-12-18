@@ -38,7 +38,7 @@ const list=raw.toString().trimEnd().split('\n').map((line,i)=>{
   return {ordinal,stage:state,image,metadata,pin:files[metadata].sha256,weight:Number(weight)};
 });
 assert.deepEqual([list.length,ids.size,names.size],[5000,1000,2168]);
-const modules=['v12/art.js','v12/catalog.js','v12/reader.js','v12/transport.js','deployment-source9.js'];
+const modules=['v12/art.js','v12/catalog.js','v12/reader.js','v12/transport.js','v12/keccak.js'];
 const buffers=new Map(modules.map(f=>{
   const data=readFileSync(join(site,f));
   hashes[f]=sha(data);

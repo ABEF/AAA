@@ -559,7 +559,7 @@ def publish(path, raw):
             temporary.unlink(missing_ok=True)
 
 
-def main(argv=None, *, root=ROOT):
+def main(argv=None, *, root=ROOT, guarded_only=False):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     profile = sub.add_parser('profile')
@@ -572,6 +572,11 @@ def main(argv=None, *, root=ROOT):
         selected.add_argument('--source-capsule', type=Path, help='Exact assembled fixed-artwork Solidity sources only.')
     args = parser.parse_args(argv)
     try:
+        if guarded_only:
+            from zzz_ops import deployment_plan as deployment
+            if (not args.source_capsule or
+                    deployment.capsule_profile(args.source_capsule) != deployment.GUARDED_BUILD_PROFILE):
+                raise ValueError('Require PoPL source release')
         if args.command == 'profile':
             result = dict(schema=SCHEMA, source_sha256=source_identity(root, source_capsule=args.source_capsule),
                           allocation_defaults=dict(team_allocation='20', allowlist_allocation='500'),

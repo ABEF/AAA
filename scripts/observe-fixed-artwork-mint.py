@@ -579,6 +579,8 @@ def main(argv=None):
     parser.add_argument('--rpc-env')
     try:
         args = parser.parse_args(argv)
+        if args.source_capsule is not None:
+            require(D.capsule_profile(args.source_capsule)==D.GUARDED_BUILD_PROFILE,'release')
         inputs = (args.input, args.manifest, args.source_capsule, args.rpc_env)
         if args.history_filters:
             require(not args.template and all(inputs[:3]) and args.rpc_env is None, 'offline filters only')
@@ -591,6 +593,8 @@ def main(argv=None):
             require(not any(inputs), 'unexpected template options')
             output = (preseal_template() if args.preseal else
                       bindings_template() if args.bindings_only else template(with_policy=args.with_policy))
+            graph = output['bindings_plan'] if args.preseal else output
+            graph.get('policy_plan', graph)['build'] = D.GUARDED_BUILD_PROFILE
         else:
             require(all(inputs) and re.fullmatch(r'[A-Z][A-Z0-9_]{0,63}', args.rpc_env)
                     and not re.search(r'PRIVATE|SECRET|PASSWORD|MNEMONIC|SIGNER|KEY', args.rpc_env), 'missing inputs')

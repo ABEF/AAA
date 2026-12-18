@@ -33,9 +33,7 @@ def main(argv=None):
     parser.add_argument('--deployer', required=True)
     parser.add_argument('--starting-nonce', required=True)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--build-profile', default=D.DEFAULT_BUILD_PROFILE,
-                        help='Exact trusted build identifier; no automatic fallback.')
-    parser.add_argument('--source-capsule', type=Path, help='Exact assembled fixed-artwork Solidity sources only.')
+    D.release_arguments(parser)
     stage = 'input'; publishing = False
     try:
         args = parser.parse_args(argv)
@@ -48,6 +46,12 @@ def main(argv=None):
         result = S.prepare(value, args.deployer, args.starting_nonce,
                            build_profile=args.build_profile, source_capsule=args.source_capsule)
         plan = result['constructor_plan']
+        for part in (result, plan):
+            if (part.get('build_profile') != args.build_profile or
+                    part.get('profile') != D.FIXED_ARTWORK_PROFILE or
+                    part.get('ready_for_submission') is not False or
+                    part.get('transaction_submitted') is not False):
+                D.fail('inconsistent_plan_identity')
         complete = plan['input_assignments_complete'] and plan['top_level_constructor_payloads_complete']
         stage = 'rendering'; raw = D.render(result)
         stage = 'publication'; publishing = True

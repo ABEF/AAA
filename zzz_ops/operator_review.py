@@ -249,7 +249,43 @@ class FixedArtworkCatalog(Catalog):
     profile='fixed-artwork-20261212/mint3/Policy2/canonicalV12/management1'
     domain=b'ZZZ_POPL_OPERATOR_FIXED_ARTWORK_V12_REVIEW_V1\n'
 
-    def __init__(self, capsule):
+    def _guarded(self, capsule):
+        # Reconstruct the reviewed governance surface from this build's ABI.
+        # Binding both digests prevents reuse of an old review for a new build.
+        from zzz_ops import deployment_plan as deploy
+        build=deploy.Artifacts(build_profile=deploy.GUARDED_BUILD_PROFILE,source_capsule=capsule)
+        with (ROOT/'release/management.json').open('rb') as f:
+            rules=decode(f.read(MAX_CATALOG+1),MAX_CATALOG)
+        contracts=[]
+        for name,calls in sorted(rules.items()):
+            [abi]=[group[name]['abi'] for path,group in build.output['contracts'].items()
+                   if path.startswith('src/') and name in group]
+            current={reference.signature(item):item for item in abi if item['type']=='function'}
+            functions=[]
+            for sig,access in calls:
+                row=current.get(sig)
+                if row is None or row['stateMutability']!='nonpayable':
+                    raise ValueError('Selected management ABI differs')
+                functions.append(dict(kind='function',name=row['name'],signature=sig,
+                    state_mutability=row['stateMutability'],access=access,
+                    inputs=reference._parameters(row['inputs'],'inputs',{})))
+            contracts.append(dict(name=name,functions=functions))
+        data=dict(contracts=contracts)
+        if digest(canonical(data))!='15aed7cf2e988f176b247176bcbb1f50956c12c35ee7f3d4662ef4c2ff676d62':
+            raise ValueError('Selected management catalogue differs')
+        return data,build.file_pins['BUILD.json']
+
+    def __init__(self, capsule, *, guarded_only=False):
+        from zzz_ops import deployment_plan as deploy
+        if deploy.capsule_profile(capsule)==deploy.GUARDED_BUILD_PROFILE:
+            self.capsule=Path(capsule).resolve(strict=True)
+            self.profile=deploy.GUARDED_BUILD_PROFILE+'/mint3/Policy2/canonicalV12/management1'
+            self.data,self.source_snapshot_sha256=self._guarded(self.capsule)
+            self.reference_sha256=digest(canonical(self.data))
+            self.verify_capsule=self._guarded
+            return
+        if guarded_only:
+            raise ValueError('Selected PoPL release required')
         import runpy
         # Only the trusted local generator is executed. The supplied capsule
         # is treated as pinned data, never an import or executable path.
@@ -292,10 +328,10 @@ class FixedArtworkCatalog(Catalog):
         return artifact
 
 
-def main(argv=None):
+def main(argv=None, *, guarded_only=False):
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('--fixed-artwork-source',type=Path,
-        help='Use only the assembled V12 management profile. Omit for legacy reviews.')
+        required=guarded_only,help='Use the assembled PoPL source directory.')
     sub=parser.add_subparsers(dest='command',required=True)
     profile=sub.add_parser('profile',help='Print current local source/catalog pins; no deployment inspection')
     profile.add_argument('--output',type=Path,help='Create a NEW UTF-8 file; never overwrite')
@@ -304,7 +340,7 @@ def main(argv=None):
         command.add_argument('--output',type=Path,help='Create a NEW UTF-8 file; never overwrite')
     args=parser.parse_args(argv)
     try:
-        catalog=Catalog() if args.fixed_artwork_source is None else FixedArtworkCatalog(args.fixed_artwork_source)
+        catalog=Catalog() if args.fixed_artwork_source is None else FixedArtworkCatalog(args.fixed_artwork_source,guarded_only=guarded_only)
         result=(catalog.identity() if args.command=='profile' else
             catalog.prepare(load(args.input)) if args.command=='prepare' else catalog.check(load(args.input,MAX_ARTIFACT)))
         raw=render(result)
@@ -318,4 +354,4 @@ def main(argv=None):
         return 1
 
 
-if __name__=='__main__':sys.exit(main())
+if __name__=='__main__':sys.exit(main(guarded_only=True))

@@ -63,8 +63,8 @@ private lists out of Git and logs.
   historical revisions. Compare actual implementations, manifests, consumers
   and dependency sources. Separate observed facts, approved requirements,
   proposals, unresolved choices, assumptions and contradictory evidence.
-- Assemble [fixed-artwork-20261212](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
-  from its pinned V10 ancestor and reviewed overlay. Verify manifest, dependency
+- Assemble the [single PoPL release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+  Check the guarded build, service and website hashes, manifest, dependency
   commits, compiler input/output, build switches, optimizer, EVM, libraries,
   generated sources, factory children, creation/runtime sizes, immutables, storage,
   ABI and exact code identities. Preserve legacy V9, mint2 V10, compact V11,

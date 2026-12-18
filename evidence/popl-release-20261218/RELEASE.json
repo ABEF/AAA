@@ -1,0 +1,74 @@
+{
+  "build": "guarded-fixed-artwork-20261214",
+  "manifest_sha256": "53ec6ebbcd1d09a469bcec653b221b3284fbc3ff4fd2cc7245c7073c5583c620",
+  "name": "PoPL",
+  "offline_only": true,
+  "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "production_approved": false,
+  "sources": 101,
+  "website_revision": "35974597c6acbc519caf82dc26c65621f907690f",
+  "reviewed_website_and_artwork_git_blobs": 2179,
+  "source_files": {
+    "project_solidity": 62,
+    "dependency_solidity": 39,
+    "substitutions": 12,
+    "service_and_support": 165,
+    "keeper_subset": 38,
+    "website": 11,
+    "distinct_images": 2168
+  },
+  "compiler_input_sha256": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+  "compiler_reuse": "Exact guarded compiler output and 49 existing size records revalidated. No compilation or new gas evidence.",
+  "acceptance": {
+    "full_offline_copy": true,
+    "python_import_closure": true,
+    "release_drift_tests": 3,
+    "management": {
+      "layouts": 80,
+      "operation": "ZZZPortfolioPolicy.setMode",
+      "steps": [
+        "profile",
+        "prepare",
+        "check"
+      ],
+      "synthetic_only": true
+    },
+    "guarded_checkout_synthetic_gross_wei": {
+      "team": "0",
+      "allowlist": "50000000000000011",
+      "public": "150000000000000033"
+    },
+    "refused_older_capsule": [
+      "operator review",
+      "drop profile",
+      "deployment profile",
+      "checkout"
+    ],
+    "observed_templates": [
+      "sale",
+      "policy",
+      "bindings",
+      "preseal"
+    ],
+    "incomplete_examples_exit_2": [
+      "constructor",
+      "sequence",
+      "preseal"
+    ],
+    "cli_checks": "39 affected planning methods and two checkout selections including the distinct baseline replay. No unchanged suites.",
+    "startup": "Separate CLI help and template checks only. No live API, keeper or journal access.",
+    "reuse": "Missing-input and drop profile checks predate the final checkout CLI split and addition of observer static JSON dependencies. Observer templates and CLI startup checks predate the final checkout split. Same exact consumer sources and inputs for those checks. Final folder verified separately for import closure, operator review, negative controls and synthetic three-stage checkout."
+  },
+  "initial_failures": [
+    "Early browser fixture lacked ZERO import. Corrected before the recorded checks.",
+    "First operator catalogue comparison lacked package-lock.json. Reconstructed the prior reference from its complete verified tree.",
+    "Observer startup failed without static factory layouts. Included its six pinned data dependencies and checked all four template modes."
+  ],
+  "limitations": [
+    "No live settlement, platform-origin verification, deployment, sealing or service adoption.",
+    "Real provider costs, marketplace acceptance, checkpoint and full-wallet timing, production signing decision and independent approval stay open."
+  ],
+  "signed": false,
+  "submitted": false,
+  "deployed": false
+}

@@ -8,6 +8,12 @@ activity and return the actual ETH+ZZZ to NFT owners.
 
 **Undeployed production candidate. Production is NOT APPROVED.**
 
+**One PoPL source release.** Use the [verified assembly](docs/DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+and its [source manifest](release/popl.json) for the contracts, backend, keeper,
+operator tools and unsigned website. Compiling the repository root directly
+can select older code. [Claim all](docs/CLAIM_PLANNING.md#review-a-v12-wallet)
+groups small balances by currency and preserves individual claims.
+
 Start with the **[project Todo](TODO.md)**. It combines the current findings,
 release order, qualification results and acceptance checks for all 83 tasks.
 
@@ -112,7 +118,7 @@ never automatically resends an uncertain transaction. Use the
 ## Release and operating boundaries
 
 The selected [fixed-artwork V12 build](docs/DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
-uses a pinned V10 base and an explicit overlay. Minting assigns the next
+combines the pinned sources and guarded LP executor in one tree. Minting assigns the next
 public artwork immediately, with no VRF. Buyers can see upcoming rarities.
 The same Merkle eligibility, exact payments and activation-based royalty
 weights apply. [Local construction and recovery](TODO.md#evidence-by-release)

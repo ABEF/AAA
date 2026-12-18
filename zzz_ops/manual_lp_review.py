@@ -681,11 +681,11 @@ def diagnostic(exc,stage,*,publishing=False):
         'output_may_exist':publishing or existing,'stage':stage,'reason':reason,'message':message,**extra}
 
 
-def main(argv=None):
+def main(argv=None, *, guarded_only=False):
     class Parser(argparse.ArgumentParser):
         def error(self,message):raise ManualInputBlocked('invalid_cli_arguments','Invalid typed manual-preparation arguments')
     parser=Parser(description=__doc__,allow_abbrev=False)
-    parser.add_argument('--fixed-artwork-source',type=Path,help='Required assembled source capsule for V12')
+    parser.add_argument('--fixed-artwork-source',type=Path,required=guarded_only,help='Required assembled PoPL source directory')
     for name in ('read-config','policy','selection','output'):parser.add_argument('--'+name,required=True,type=Path)
     stage='input_validation';publishing=False
     try:
@@ -693,7 +693,9 @@ def main(argv=None):
         if os.path.lexists(args.output):raise ManualInputBlocked('existing_output_preserved','Output must be a new file')
         config=offline.load(args.read_config);policy=offline.load(args.policy);chosen=offline.load(args.selection)
         stage='preparation'
-        options={} if args.fixed_artwork_source is None else {'catalog':offline.FixedArtworkCatalog(args.fixed_artwork_source)}
+        options={}
+        if args.fixed_artwork_source is not None:
+            options['catalog']=offline.FixedArtworkCatalog(args.fixed_artwork_source,guarded_only=guarded_only)
         result=prepare(config,policy,chosen,**options)
         stage='artifact_rendering';raw=offline.render(result)
         stage='artifact_publication';publishing=True

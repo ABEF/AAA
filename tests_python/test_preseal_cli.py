@@ -31,8 +31,10 @@ class PresealCliTests(unittest.TestCase):
         self.value = {'operator_note': 'Préparer, vérifier, puis examiner'}
         self.original = (json.dumps(self.value, ensure_ascii=False)+'\n').encode('utf-8')
         self.source.write_bytes(self.original)
-        self.result = dict(schema=1, status='complete_unsigned_preseal_review_pending_live_verification',
-            configuration_inputs_complete=True, build_profile=D.DEFAULT_BUILD_PROFILE,
+        self.result = dict(schema=1, profile=D.FIXED_ARTWORK_PROFILE,
+            onchain_snapshot_verified=False,binding_addresses_verified=False,target_runtime_verified=False,
+            signing_performed=False,seal_prepared=False,nonce_reserved=False, status='complete_unsigned_preseal_review_pending_live_verification',
+            configuration_inputs_complete=True, build_profile=D.GUARDED_BUILD_PROFILE,
             manifest_sha256='a'*64, offline_only=True, ready_for_submission=False,
             production_approved=False, transaction_submitted=False, rpc_performed=False,
             simulation_performed=False, authority_verified=False,
@@ -40,7 +42,7 @@ class PresealCliTests(unittest.TestCase):
                         conditional_calldata='0x12345678', live_authority_verified=False)])
 
     def argv(self, **changes):
-        fields = {'--input': str(self.source), '--output': str(self.output)}
+        fields = {'--source-capsule':str(self.root), '--input': str(self.source), '--output': str(self.output)}
         fields.update(changes)
         return [item for pair in fields.items() for item in pair]
 
@@ -64,7 +66,7 @@ class PresealCliTests(unittest.TestCase):
         return report
 
     def test_both_input_and_new_output_are_required_before_any_read(self):
-        for flag in ('--input', '--output'):
+        for flag in ('--source-capsule', '--input', '--output'):
             args = self.argv(); i = args.index(flag)
             with self.subTest(flag=flag):
                 self.denied_before_read(args[:i]+args[i+2:], 'invalid_cli_arguments')
@@ -76,7 +78,7 @@ class PresealCliTests(unittest.TestCase):
                 self.denied_before_read(self.argv()+[flag, 'FAKE_ONLY_VALUE'], 'invalid_cli_arguments')
 
     def test_unknown_build_is_rejected_before_input_or_caller_selected_artifact_reads(self):
-        for value in ('', 'unknown', '../caller-artifacts', D.DEFAULT_BUILD_PROFILE+'-fallback'):
+        for value in (D.LEGACY_BUILD_PROFILE, D.FIXED_ARTWORK_BUILD_PROFILE, '', 'unknown', '../caller-artifacts', D.GUARDED_BUILD_PROFILE+'-fallback'):
             with self.subTest(value=value):
                 self.denied_before_read(self.argv(**{'--build-profile': value}), 'unsupported_build_profile')
 
@@ -127,7 +129,7 @@ class PresealCliTests(unittest.TestCase):
         with patch.object(CLI.P, 'prepare', return_value=self.result) as prepare:
             code, out, err = self.invoke(self.argv())
         self.assertEqual((0, ''), (code, err))
-        prepare.assert_called_once_with(self.value, build_profile=D.DEFAULT_BUILD_PROFILE)
+        prepare.assert_called_once_with(self.value, build_profile=D.GUARDED_BUILD_PROFILE, source_capsule=self.root)
         self.assertEqual(D.render(self.result), self.output.read_bytes())
         report = json.loads(out)
         self.assertTrue(report['artifact_created']); self.assertTrue(report['configuration_inputs_complete'])
@@ -148,9 +150,9 @@ class PresealCliTests(unittest.TestCase):
 
     def test_utf8_and_explicit_trusted_build_are_forwarded_without_relabeling(self):
         with patch.object(CLI.P, 'prepare', return_value=self.result) as prepare:
-            code, _out, err = self.invoke(self.argv(**{'--build-profile': D.DEFAULT_BUILD_PROFILE}))
+            code, _out, err = self.invoke(self.argv(**{'--build-profile': D.GUARDED_BUILD_PROFILE}))
         self.assertEqual((0, ''), (code, err))
-        prepare.assert_called_once_with(self.value, build_profile=D.DEFAULT_BUILD_PROFILE)
+        prepare.assert_called_once_with(self.value, build_profile=D.GUARDED_BUILD_PROFILE, source_capsule=self.root)
         self.assertEqual('Préparer, vérifier, puis examiner', json.loads(self.source.read_bytes())['operator_note'])
 
     def test_malformed_or_inconsistent_internal_result_is_not_published(self):

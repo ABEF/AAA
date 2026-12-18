@@ -1,10 +1,11 @@
 # Unsigned fresh pre-seal configuration planner
 
 Use the [fixed-artwork example](../config/preseal-preparation.fixed-artwork.example.json)
-for **fixed-artwork-20261212**, `schema17/mint3/V12/execution1/LP3`.
+for **guarded-fixed-artwork-20261214**, `schema17/mint3/V12/execution1/LP3`.
 Assemble [the exact V12 source capsule](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
-Use both `--build-profile` and `--source-capsule` for V12. The planner
-default and `randomness` family belong to mint2.
+Pass `--source-capsule` for the PoPL release. The optional
+`--build-profile` may only confirm its exact identity. Older randomness
+instructions apply to archived profiles.
 
 After any separately approved construction, compare the original deployment
 and configuration records with the [V12 pre-seal checks](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions).
@@ -13,7 +14,7 @@ planner cannot observe a chain or admit the separate [LP fee correction](ECONOMI
 under the frozen V12 identity.
 
 ```text
-python scripts/prepare-preseal.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-preseal.json --output /review/NEW-fixed-artwork-review.json
+python scripts/prepare-preseal.py --build-profile guarded-fixed-artwork-20261214 --source-capsule /review/NEW-PoPL --input /review/fixed-artwork-preseal.json --output /review/NEW-fixed-artwork-review.json
 ```
 
 The planner orders twelve conditional configuration families using the

@@ -1,9 +1,8 @@
 # Current production inventory and read-only preflight
 
 **V12 is undeployed and production remains NOT APPROVED.** Use the
-[fixed-artwork baseline](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
-or the separately pinned [guarded candidate](DEPLOYMENT_PREPARATION.md#prepare-the-guarded-v12-candidate)
-for its own scope.
+[assembled PoPL release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+All new sale and binding templates specify its guarded build.
 The full inventory observer and validator only admit the earlier mint2
 graph in their schema17 path. Keep V12 full-graph admission blocked.
 Never rewrite the V10 inventory, runtime pins or history to request a pass.
@@ -33,7 +32,7 @@ After an independently authorized deployment, review the following inputs.
 Use the same source capsule and the name of a read-only RPC environment variable.
 
 ```bash
-python scripts/observe-fixed-artwork-mint.py --input /review/mint-plan.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_READ_RPC --output /review/NEW-mint-read.json
+python scripts/observe-fixed-artwork-mint.py --input /review/mint-plan.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-PoPL --rpc-env POPL_READ_RPC --output /review/NEW-mint-read.json
 ```
 
 The observer checks nine runtimes and canonical hash-pinned getters including

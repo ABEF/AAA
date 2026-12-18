@@ -15,13 +15,13 @@ read configuration supplies `projection_sha256`. Independently verify all three.
 Use one of the last two commands per operation, with a different unused output.
 
 ~~~bash
-python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-fixed-artwork-source profile --output NEW_PROFILE.json
-python scripts/prepare-manual-lp.py --fixed-artwork-source /review/NEW-fixed-artwork-source --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection MANUAL_SELECTION.json --output NEW_LP_REVIEW.json
-python scripts/prepare-operator-management.py --fixed-artwork-source /review/NEW-fixed-artwork-source --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTED_ACTION.json --output NEW_MANAGEMENT_REVIEW.json
+python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-PoPL profile --output NEW_PROFILE.json
+python scripts/prepare-manual-lp.py --fixed-artwork-source /review/NEW-PoPL --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection MANUAL_SELECTION.json --output NEW_LP_REVIEW.json
+python scripts/prepare-operator-management.py --fixed-artwork-source /review/NEW-PoPL --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTED_ACTION.json --output NEW_MANAGEMENT_REVIEW.json
 ~~~
 
-Include `--fixed-artwork-source` on every V12 invocation even where older
-examples omit it. The legacy catalogue cannot review a V12 projection.
+The [PoPL directory](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+is required for all three commands. Earlier build reviews are incompatible.
 Read the exact scope, verified floors, bypass choices and validity at both
 anchors. Stop and regenerate on mismatched identity or owner, stale expiry or
 failed simulation. Output stays unsigned and unapproved.
@@ -129,7 +129,7 @@ your original reviewed values; never copy these numbers into a real operation.
 ```
 
 ```text
-python scripts/prepare-operator-management.py --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTED_ACTION.json --output NEW_REVIEW.json
+python scripts/prepare-operator-management.py --fixed-artwork-source /review/NEW-PoPL --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTED_ACTION.json --output NEW_REVIEW.json
 ```
 
 1. Reconcile existing pending work separately. Select one exact action and meet
@@ -432,7 +432,7 @@ The manual policy has exactly these fields:
 | --- | --- |
 | `schema` | Integer1. |
 | `projection_sha256` | Exact configuration identity used by the matching Projection. |
-| `reference_sha256`, `source_snapshot_sha256` | Exact current hashes from `scripts/prepare-operator-review.py profile`. |
+| `reference_sha256`, `source_snapshot_sha256` | Exact current hashes from `scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-PoPL profile`. |
 | `governance` | Expected actual governance address, authenticated against Access; this field grants no permission. |
 | `extra_contracts` | Exactly `oracle`, `fees`, `activation_assets`, `custody_validation`, `contribution_pricing`; each contains only lowercase `address` and nonzero `code_hash`. These addresses must be distinct from the read configuration's module/helper addresses. |
 | `fee_policy` | Exactly `max_gas_limit`, `max_gas_price_wei`, `max_network_fee_wei`, `estimate_includes_all_fees`, `review_hash`. The three limits are positive decimal strings; complete-fee review must explicitly be true and review hash nonzero. |
@@ -555,7 +555,7 @@ separate. No signer, service restart, deployment or setting change is performed.
 3. Run with a **new** output path:
 
    ```text
-   python scripts/prepare-manual-lp.py --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTED_ACTION.json --output NEW_REVIEW.json
+   python scripts/prepare-manual-lp.py --fixed-artwork-source /review/NEW-PoPL --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTED_ACTION.json --output NEW_REVIEW.json
    ```
 
    These filenames are unresolved operator inputs, not a qualified configuration.

@@ -555,12 +555,30 @@ def write_exclusive(path,raw):
     finally:
         if temporary is not None:temporary.unlink(missing_ok=True)
 
+def release_arguments(parser, profile=GUARDED_BUILD_PROFILE):
+    # The optional flag only confirms the expected identity. It cannot
+    # select another build. Reject a conflicting flag even if repeated.
+    class ExactBuild(argparse.Action):
+        def __call__(self, parser, namespace, values, option_string=None):
+            if values != profile:
+                fail('unsupported_build_profile')
+            setattr(namespace, self.dest, values)
+
+    parser.add_argument('--build-profile', default=profile, action=ExactBuild,
+                        help='Optional confirmation of the single PoPL build.')
+    parser.add_argument('--source-capsule', type=Path, required=profile==GUARDED_BUILD_PROFILE,
+                        help='Verified offline PoPL source directory.')
+
+
 def main(argv=None):
+    return _plan_cli(argv, GUARDED_BUILD_PROFILE)
+
+
+def _plan_cli(argv, profile):
     class Parser(argparse.ArgumentParser):
         def error(self,message):fail('invalid_cli_arguments')
-    parser=Parser(description=__doc__);parser.add_argument('--input',required=True,type=Path);parser.add_argument('--output',required=True,type=Path)
-    parser.add_argument('--build-profile',default=DEFAULT_BUILD_PROFILE,help='Exact trusted build identifier; no automatic fallback.')
-    parser.add_argument('--source-capsule',type=Path,help='Exact assembled fixed-artwork Solidity sources only.')
+    parser=Parser(description=__doc__,allow_abbrev=False);parser.add_argument('--input',required=True,type=Path);parser.add_argument('--output',required=True,type=Path)
+    release_arguments(parser, profile)
     stage='input';publishing=False
     try:
         args=parser.parse_args(argv)

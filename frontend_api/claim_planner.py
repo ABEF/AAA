@@ -281,9 +281,13 @@ class ClaimPlanner:
             eligible.append(index)
 
         attempts, best = [], []
-        low, high, size = 1, len(eligible), len(eligible)
-        while eligible and low <= high and len(attempts) < MAX_TRIALS:
-            selected = eligible[:size]
+        size = len(eligible)
+        # Keep caller indices and calldata order even when probing a subset.
+        # A refusal does not establish that the token or every NFT is broken.
+        candidates = eligible.copy()
+        mixed = p.mint_integration_version == 3 and len({entries[i]['asset'] for i in eligible}) > 1
+        while candidates and len(attempts) < MAX_TRIALS:
+            selected = sorted(candidates[:size])
             reads.trial = {}
             request = dict(action='claim', wallet=owner,
                 claims=[dict(token_id=entries[i]['token_id'], asset=entries[i]['asset'], royalty=entries[i]['royalty']) for i in selected])
@@ -300,20 +304,36 @@ class ClaimPlanner:
                     raise
                 reason = 'execution_refused_unclassified' if opaque else 'reviewed_execution_budget_exceeded'
                 attempts.append(dict(selection_indices=selected, outcome='unresolved' if opaque else 'over_budget', reason=reason))
-                high = size-1
                 if size == 1:
-                    entries[selected[0]].update(status='unavailable' if opaque else 'blocked', reason=reason)
-                    eligible = eligible[1:]
-                    low, high, best = 1, len(eligible), []
+                    index = selected[0]
+                    entries[index].update(status='unavailable' if opaque else 'blocked', reason=reason)
+                    eligible.remove(index)
+                    candidates.remove(index)
+                    if mixed and opaque:
+                        # Give other currencies priority after an individual
+                        # refusal. Keep other claims in that asset reviewable.
+                        candidates.sort(key=lambda i: entries[i]['asset'] == entries[index]['asset'])
+                    size = (len(candidates)+2)//2
+                else:
+                    size = (size+1)//2
+                    if mixed and opaque:
+                        # Prefer an exact native-only or same-token probe to
+                        # another interleaved prefix. Do not spend extra trials
+                        # searching for a larger batch after a successful probe.
+                        subset = set(selected)
+                        native = '0x' + '0'*40
+                        first = next((entries[i]['asset'] for i in selected if entries[i]['asset'] == native),
+                                     entries[selected[0]]['asset'])
+                        candidates.sort(key=lambda i: (i not in subset, entries[i]['asset'] != first))
+                        size = min(size, sum(entries[i]['asset'] == first for i in selected))
             else:
                 reads.assert_available()
                 attempts.append(dict(selection_indices=selected, outcome='simulated'))
-                best, low = selected, size+1
-                # Publish a conservatively sized proven prefix. Searching for
+                best = selected
+                # Publish a conservatively sized proven subset. Searching for
                 # a larger batch can exhaust the shared request allowance even
                 # after a usable prefix; final preparation still runs below.
                 break
-            size = (low+high+1)//2
 
         draft = None
         if best:

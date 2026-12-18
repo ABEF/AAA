@@ -60,7 +60,15 @@ def make():
         rows[label]=dict(response=plan,request=request)
     emit('all',claims,'normal',32)
     emit('high',claims[:4],'high',2)
-    emit('mixed',claims[:4],'freeze',1)
+    emit('mixed',claims[:4],'freeze',2)
+    emit('frozen16',claims,'freeze',16)
+    for label in ('mixed','frozen16'):
+        plan=rows[label]['response']
+        indices=plan['planning']['attempts'][-1]['selection_indices']
+        if (indices!=list(range(0,len(plan['entries']),2)) or
+                [r['selection_index'] for r in plan['remaining_claims']]!=[i+1 for i in indices] or
+                any(r['status']!='unassessed' for r in plan['remaining_claims'])):
+            raise ValueError('Unchecked currency was misclassified')
     emit('firstBlocked',[claims[1],claims[2]],'freeze',1)
     emit('unavailable',[claims[1]],'freeze',0)
     emit('page',claims[:4],'normal',4)

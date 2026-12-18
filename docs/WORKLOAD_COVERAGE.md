@@ -18,8 +18,10 @@ checker. The V11 candidate requires a separate project-wide source admission.
 
 ## Fixed artwork V12
 
-Use the [V12 capsule](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate) and
-the Git checkout with its reviewed ancestor available. Run from the repository root.
+Use the [PoPL directory](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+for new reviews. The workload and call-sheet commands below reproduce the
+earlier baseline only. Use its [historical source procedure](https://github.com/ABEF/AAA/blob/1ea9cff0c03407b56df678453625e1b88b1c3615/docs/DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+and matching Git revision for those commands. Preserve that evidence separately.
 
 ~~~bash
 python scripts/check-fixed-artwork-workload.py --source-capsule /review/NEW-fixed-artwork-source --check evidence/v12-preseal-20261213/INVENTORY.json

@@ -279,10 +279,11 @@ Live independent sources/routes remain unqualified. [Execution policy](LP_EXECUT
 
 ### V12 browser profile
 
-Use the [separate source](https://github.com/ABEF/AAA-website/tree/86e3585089c4a564b373719d3313091236cbf686/v12)
+Use the [separate source](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f/v12)
 for an original fixed-artwork V12 deployment. See the [operator checklist](OPERATOR_MANUAL.md#review-the-v12-portfolio).
 The default release is null. A disconnected page is the expected result.
-The V12 source imports only the pure Keccak function from the earlier helper.
+Use the [assembled PoPL release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+The website includes its own pure Keccak helper in `v12/keccak.js`.
 It does not load a signer, obtain browser permissions or sign or send calldata.
 An entered address identifies the portfolio to inspect and conveys no authority.
 
@@ -316,7 +317,9 @@ Use `/v1/transactions/prepare` for one funded claim and `/v1/activation/prepare`
 for a contribution. The optional [batch planner](CLAIM_PLANNING.md#review-a-v12-wallet)
 accepts up to 32 exact entries at `/v1/claims/plan`. Enable that route on the
 unsigned claim listener for **Preview claim all**. A planner failure stops
-that review. Single claims remain an independent user action. Entry
+that review. The $1 per-currency filter and the separate unpriced-token option
+run in memory against the confirmed snapshot. Neither is sent to the server.
+Single claims remain an independent user action. Entry
 requests a 100-basis-point liquidity quote tolerance subject to all stronger
 limits. Keep the 60-second maximum draft life, exact calldata, policy
 schema 2, full 20% gas padding and the smaller of the confirmed block

@@ -1,6 +1,6 @@
 # Offline deployment preparation
 
-The selected **fixed-artwork V12** local rehearsal reconciled 44 receipts,
+The earlier **fixed-artwork V12** local rehearsal reconciled 44 receipts,
 39 instances and 124 binding/state checks on isolated Anvil. The construction-only graph stayed
 unsealed. [Rehearsal and evidence checks](#isolated-local-construction-rehearsal).
 
@@ -30,31 +30,33 @@ are refused; the planner does not install packages or fetch replacement evidence
 
 ### Fixed artwork release candidate
 
-The frozen source baseline is **`fixed-artwork-20261212`** with
-`schema17/mint3/V12/execution1/LP3`. It applies a reviewed source overlay
-to the pinned V10 base. V12 identifies the fixed-artwork canonical records.
-Use [the guarded procedure](#prepare-the-guarded-v12-candidate) for the LP
-correction. The commands below reproduce the earlier baseline.
-Use the explicit build and capsule flags throughout. Omitting them selects
-the mint2 default. Assemble the capsule into a new directory. The middle
-command is optional for independent build reproduction only.
+Use **one PoPL release** for every fresh review. Its compiler identity is
+`guarded-fixed-artwork-20261214` with mint3, Policy2, accounting7, payload7 and
+canonical V12. Those identify different interfaces in a single release.
+Use the [source manifest](../release/popl.json) with SHA-256
+`53ec6ebbcd1d09a469bcec653b221b3284fbc3ff4fd2cc7245c7073c5583c620`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
+and the exact installed dependencies. In PowerShell set `$website` to that
+checkout's root. The following check writes nothing.
 
-```text
-python scripts/prepare-fixed-artwork-source.py --output /review/NEW-fixed-artwork-source
-python scripts/build-fixed-artwork.py --capsule /review/NEW-fixed-artwork-source --solc REVIEWED_WINDOWS_SOLC --output /review/NEW-fixed-artwork-build
-python scripts/prepare-deployment.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-input.json --output /review/NEW-constructor-plan.json
-```
+~~~powershell
+python -I -B scripts/popl-release.py --website "$website"
+if ($LASTEXITCODE) { throw "Release check refused" }
+~~~
 
-Start from the [fixed-artwork input example](../config/deployment-preparation.fixed-artwork.example.json).
-Keep unknown values null. The unsigned planner authenticates the published
-compiler artifacts against the assembled source capsule.
+The assembler resolves each of 101 compiler sources once, including 12
+different from the ordinary root view. It checks the complete compiler input,
+build controls, service and keeper membership, claim selector and limits,
+website modules, stage mapping and image bytes. The browser has its own
+Keccak helper. Demo assets used by the running site, old consumers, signer
+configuration and financial data stay in their original locations.
+Versioned storage descriptors in the output are required by the observer.
+They authorize no alternate deployment.
 
-The builder reuses the normal compiler settings and checks the exact source
-and dependency closure and normal bytecode limits. A build does not verify
-actual deployment arguments or provide authority to act. Verify the matching
-artwork order and content review alongside the sale terms before configuration.
-See the [operator checks](OPERATOR_MANUAL.md#fixed-artwork-at-mint) and
-[qualification scope](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#fixed-artwork-at-mint-candidate).
+For an offline copy follow [the assembly procedure](#prepare-the-guarded-v12-candidate).
+Do not compile the root tree, mix files from different builds or change
+a pin to force acceptance. A fresh source release still requires new reviewed
+configuration, code pins, checkpoint and consumer checks. Keep every older
+journal, checkpoint, review and result on its original revision.
 
 ### Review the guarded V12 build offline
 
@@ -120,18 +122,19 @@ independent code review and separate release approval mandatory.
 
 ### Prepare the guarded V12 candidate
 
-Use this for the new **offline** review. The family remains mint3, Policy2,
-canonical V12. Both the Liquidity Manager and the LP Position Executor change
-even though the constructor types and public methods stay the same. The
-reviewed input and output streams, source inventory and 49 size records have
-separate exact hashes. Start from the verified `input.json.gz` and
-`output.json.gz` produced by the [guard reproduction](#review-the-guarded-v12-build-offline).
-Choose an unused directory for `$capsule`. No compilation or node is needed
-when the reviewed streams are available.
+For the offline review use the [guard reproduction](#review-the-guarded-v12-build-offline)
+or the byte-identical verified build directory containing `output.json.gz`.
+Set `$newBuild` to that directory, `$website` as above and `$capsule` to an
+unused private directory in an existing parent. Use the same folder for
+all source flags. `--build-profile` may confirm only the selected build.
+The source check alone does not verify output bytecode. Full assembly
+checks compiler output, 49 size records and written files before creating
+`POPL.json`. A partial directory or mismatched digest must be set aside.
+Use a fresh destination after correcting the inputs. No node is required.
 
 ~~~powershell
 $build = "guarded-fixed-artwork-20261214"
-python -I -B rehearsal/v12-guard-release/capsule.py --build $newBuild --output $capsule
+python -I -B scripts/popl-release.py --website "$website" --build "$newBuild" --output "$capsule"
 if ($LASTEXITCODE -ne 0) { throw "Stop on capsule mismatch" }
 python -I -B scripts/prepare-deployment.py --build-profile $build --source-capsule $capsule --input $constructors --output $newPlan
 if ($LASTEXITCODE -ne 0) { throw "Stop on constructor refusal" }
@@ -168,45 +171,13 @@ get independent review of the final code and configuration.
 
 ### Frozen mint2 preparation profiles
 
-Use **`activation-bitmap-20261202`** with
-`schema17/mint2/V10/execution1/LP3` only for the frozen reference. The
-stock unsigned planner admits all 61 project sources from the [pinned V10
-revision](https://github.com/ABEF/AAA/tree/7b55c8900f657e29416c887f8223673b128081e9),
-39 exact installed dependencies and four build evidence files. Use that
-complete reviewed source view with its own tools. The current compact
-checkout differs in four canonical sources and fails V10 byte admission as
-intended. [Verified source identity](../evidence/canonical-v11-maximum-screen-20261212/V10_SOURCE_ADMISSION.json).
-
-```powershell
-python scripts/prepare-deployment.py --build-profile activation-bitmap-20261202 --input path/to/reviewed-input.json --output path/to/new-plan.json
-```
-
-The compact candidate uses **`canonical-compact-20261212`** with
-`schema17/mint2/V11/execution1/LP3` and its own exact source view. Review it
-only as a separate unsigned candidate. Select the intended handoff schema
-before sealing. Both peers must match. See the
-[compatibility boundary](CANONICAL_HANDOFF.md#supported-boundary).
-
-The closed registry also retains **`activation-final-six-20261118`**,
-**`activation-gas-20261118`** (Factory5), **`royalty-rounds-20261118`**, **`q03-allocation-20261117`**, **`operator-seal-20261117`**, **`metadata2-20261116`** and
-**`manual-reference-20261115`** with their original pins. Historical planning
-requires the corresponding exact old source checkout; selecting an older family
-in the current checkout correctly refuses source drift. Old local evidence can
-still be checked offline against its authenticated historical artifacts without
-relabeling it current. A build profile, content SHA or plan manifest is not an
-on-chain `reviewHash`, permission, runtime attestation or release approval.
-
-After a future contract change, review a new exact closed compiler/source family
-and extend the trusted registry deliberately. Never rewrite existing family pins,
-copy local addresses into production inventories or install evidence-supplied
-hashes as the trust root. V12 passes 49 normal size gates. NFT runtime is
-21,463 bytes and Access full initcode uses 48,562 of 49,152 bytes. The older
-48-gate, 48,580-byte Access result retains its original source scope.
-[Earlier size evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/test-seal-deep-review-20261117/REVIEW.md).
+For historical evidence and recovery use the
+[original instructions and tools](https://github.com/ABEF/AAA/blob/1ea9cff0c03407b56df678453625e1b88b1c3615/docs/DEPLOYMENT_PREPARATION.md#frozen-mint2-preparation-profiles)
+at their recorded revisions. Current preparation commands refuse those builds.
 
 ### V12 reproduction and address checks
 
-`scripts/build-fixed-artwork.py` now requires exact pinned compiler input and
+The historical baseline reproducer `scripts/build-fixed-artwork.py` requires exact pinned compiler input and
 output bytes, build controls, source membership and all 49 recorded object
 rows. Use absolute reviewed capsule and compiler paths and a fresh output
 directory. Equal sizes alone cannot establish identity. Preserve failure
@@ -257,7 +228,7 @@ currencies or silently admit a WETH principal route.
 From the repository root, after making a reviewed input copy:
 
 ```powershell
-python scripts/prepare-deployment.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-input.json --output /review/NEW-constructor-plan.json
+python scripts/prepare-deployment.py --source-capsule /review/NEW-PoPL --input /review/fixed-artwork-input.json --output /review/NEW-constructor-plan.json
 ```
 
 The output directory must already exist and the output file must be new.
@@ -358,7 +329,7 @@ zero-value setup and matched instance identities. It cannot attach to a
 running service. No sale key, public RPC or actual list is required.
 
 ~~~text
-python rehearsal/fixed-artwork-v12/sale.py --anvil /tools/anvil.exe --source-capsule /review/NEW-fixed-artwork-source --evidence /review/ORIGINAL-construction --output /review/NEW-sale-lab
+python rehearsal/fixed-artwork-v12/sale.py --anvil /tools/anvil.exe --source-capsule /review/NEW-PoPL --evidence /review/ORIGINAL-construction --output /review/NEW-sale-lab
 ~~~
 
 This [fixture](../rehearsal/fixed-artwork-v12/sale.py) starts its own node,
@@ -468,7 +439,7 @@ it does not silently skip that check on another operating system. Example from
 the repository root, with your reviewed binary and a new evidence directory:
 
 ```powershell
-python scripts/rehearse-local-deployment.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --anvil "C:/reviewed-tools/anvil.exe" --output /review/NEW-v12-rehearsal
+python scripts/rehearse-local-deployment.py --source-capsule /review/NEW-PoPL --anvil "C:/reviewed-tools/anvil.exe" --output /review/NEW-v12-rehearsal
 ```
 
 The example selects V12 for a separately authorized fresh rehearsal.

@@ -1,0 +1,111 @@
+{
+  "website": {
+    "v12/app.js": "8702d74987e2674cc41dcb436db29e6368b742ed0772569766fbe69c4ee55208",
+    "v12/portfolio.css": "3226bf1b480976cd929b5404e9c4cbe65b0884a772b06f3283b5401b523c3bed",
+    "v12/reader.js": "027eeb4e274b9be90aeaeeb177fdab801aaf68f6a12577769c9298b80d607334",
+    "v12/index.html": "bbc3f54e3470b7a6a5208f3beb780f5b291804c77da90d07a21c185688140bb5",
+    "v12/release.js": "efa7d07c349728d06b545fe817d3e6c61b8a1cbb17208251b5edf09ff3c167f4",
+    "v12/catalog.js": "d17c7edd089a270af76b7a4fb1b455b65f2b52239b95cdada6c4d0551621967e",
+    "v12/prepare.js": "e85272ab89c6211c843e05d83d8a7d7ac751a703d1c8739304a7fe1a48f40d20",
+    "v12/art.js": "7e38d139084a6ab05af7b9f58925369e795dd0e21436530e02c8807ce64872b5",
+    "v12/transport.js": "07e91a223142029d2d7de5397103fd3d9a2a454f84f557707499451f26e9af45",
+    "v12/claims.js": "579c1214848be764692ca7838c3007441c0b781afb9709782d302adaae25fd4a",
+    "v12/keccak.js": "9ce5adfab857ebd229c6c5d5db2adb9fc44a28c938d73ee22419cf6cf64424b9"
+  },
+  "plans_sha256": "69bdace738f5379f3103af21821696c4188ccf207a3cf0666caee74f12732d1d",
+  "fixture_sha256": "c4c849fd9bb77d0e69c97c994cef3051a7b139ed710117a09f9a08b69dc4f68f",
+  "checked": [
+    {
+      "label": "all",
+      "entries": 32,
+      "payable": 32,
+      "proof_gets": 32
+    },
+    {
+      "label": "high",
+      "entries": 4,
+      "payable": 2,
+      "proof_gets": 2
+    },
+    {
+      "label": "mixed",
+      "entries": 4,
+      "payable": 2,
+      "proof_gets": 4
+    },
+    {
+      "label": "frozen16",
+      "entries": 32,
+      "payable": 16,
+      "proof_gets": 32
+    },
+    {
+      "label": "firstBlocked",
+      "entries": 2,
+      "payable": 1,
+      "proof_gets": 2
+    },
+    {
+      "label": "unavailable",
+      "entries": 1,
+      "payable": 0,
+      "proof_gets": 0
+    },
+    {
+      "label": "page",
+      "entries": 4,
+      "payable": 4,
+      "proof_gets": 0
+    }
+  ],
+  "controls": [
+    "target",
+    "data",
+    "fee",
+    "activation",
+    "origin",
+    "wrongLedger",
+    "precision",
+    "simulated",
+    "extra",
+    "zeroValue",
+    "wrongPlan",
+    "rollout",
+    "hidden",
+    "duplicate",
+    "changed",
+    "remainder",
+    "expired",
+    "trials",
+    "reorg",
+    "transferred",
+    "paid",
+    "abort",
+    "unknown became zero and rows reversed between groups",
+    "32/32/2 independent entries",
+    "unreadable balance",
+    "dormant and locked",
+    "6 decimals at 999999 and 1000000",
+    "18 decimals across both books",
+    "unreadable vs unpriced",
+    "net vs fee ceiling",
+    "twenty five-cent rewards across pages",
+    "stale wallet and option cursors"
+  ],
+  "events": [
+    "independent image retry",
+    "priced dust excluded then restored",
+    "page",
+    "mixed",
+    "high",
+    "firstBlocked",
+    "unavailable",
+    "all",
+    "change account while waiting"
+  ],
+  "browser": "159.0.8154.59",
+  "signed": false,
+  "submitted": 0,
+  "approved": false,
+  "scope": "V12 planner with injected balances, refusal and gas conditions. Modelled ownership GETs and intercepted Chrome requests."
+}

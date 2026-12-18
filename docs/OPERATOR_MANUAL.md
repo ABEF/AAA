@@ -5,17 +5,21 @@ Start with the [release order](../TODO.md#release-order) before irreversible
 work. This manual covers exact inputs, guards and recovery. No example
 authorizes a live action.
 
-**Selected fresh release: fixed-artwork V12.** Use the [mint3 procedure](#fixed-artwork-at-mint)
-and [V12 function changes](../profiles/fixed-artwork/FUNCTIONS.md) with the
-matching sources. The [guarded V12 review](#match-guarded-v12-consumers)
-has its own build and runtime pins. Use `fixed-artwork-20261212` only for
-the original fixed-artwork baseline. The older mint2/V10 and V11
-examples, VRF calls, proof records and generated ABI tables remain tied to
-their own builds. No V12 request, callback, reveal or randomness setup exists.
+**One selected PoPL release.** Start with [offline assembly](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+Use the same completed directory for all `--source-capsule` and
+`--fixed-artwork-source` arguments. Examples call it `/review/NEW-PoPL`.
+Check `POPL.json` against the reviewed manifest and match the
+[guarded consumers](#match-guarded-v12-consumers) before any adoption.
+Use the [mint3 procedure](#fixed-artwork-at-mint) and [function changes](../profiles/fixed-artwork/FUNCTIONS.md).
+V12 identifies the canonical accounting interface. No randomness service is
+required. Earlier examples and evidence apply only to their original builds.
+Stop on disagreement. Preserve the existing service and journal, prepare a
+fresh directory and repeat the affected review. No installation or restart
+is required for offline checks.
 
 ## Review the V12 portfolio
 
-Use the [separate V12 source](https://github.com/ABEF/AAA-website/tree/86e3585089c4a564b373719d3313091236cbf686/v12)
+Use the [separate V12 source](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f/v12)
 and [browser procedure](FRONTEND_API.md#v12-browser-profile). Leave the public
 release null and the shared signer Anvil-only. The existing demo and hosted
 integration have no dependency on this directory. No keeper job or contract
@@ -30,6 +34,9 @@ call is needed for this review.
 | Review activation or growth | Choose native ETH or fixed ZZZ and enter the token quantity in decimal units. Check the Entry recipient, amount, limits, marginal LP and gas. Exact approval, if needed, is a separate preview. | Approval creates no LP. After any separate approval confirms, refresh and reprepare. An expired or mismatched preview cannot authorize a retry or a send. |
 | Review a reward claim | Select a funded LP or royalty balance for that NFT. Match ledger, asset, units, router, owner and simulation. Royalties retain their original currency and the one-hour opening rule. | No direct mint, signing or submission is available. If the balance changed, refresh. ZZZ already converted to ETH must not be claimed again as ZZZ. |
 | Preview claim all | Enter the owner address and select **Preview claim all**. Start at the displayed page. Check each amount by NFT, LP or royalty ledger, token address and decimals. A group selects up to 32 funded entries. One NFT may have many entries. | Only **Next batch** passed final simulation. Compare the router, gas budget and exclusions. Unavailable balances stay unknown. A failed transfer reverts the entire submitted batch. Review the healthy entries separately. |
+| Filter small balances | Default on. Combine open LP and royalty claims by token address across the wallet. $0.35 and $0.65 of ETH qualify together. Different currencies never add up toward $1. | The exact threshold is inclusive. Continue discovery for partial subtotals. Compare the actual batch with the fee ceiling even if the combined currency reached $1. |
+| Include excluded amounts | Select **Include balances under $1** or **Include tokens without a USD price** independently. Either change restarts discovery. | No contract change or keeper action. Unreadable balances stay unknown. Use an individual claim for a skipped item. No entitlement expires. |
+| Isolate a refusal | Review the [simulated subset](CLAIM_PLANNING.md#review-a-v12-wallet). Check each NFT, asset and ledger. | Oversized batches shrink. If execution fails, the planner can test one currency separately. Ambiguous failures remain unresolved. Never send an earlier batch after the owner or balance changes. |
 | Review next group | Check the next currencies or NFTs at the same portfolio block. Each press reads at most eight additional off-page cards for discovery. The scan wraps once. | Each review replaces the previous one. No payout is queued. Refresh after any confirmed payout or a change of owner. If earlier entries were excluded, start a fresh review or select them individually when healthy. |
 | Check a lifecycle change | Inspect confirmed state after activation, growth, price changes, parking, recovery and collective exit. LP exited uses Activated art and retains royalty rights. Check pending, paid and zero principal separately. | A preview cannot change artwork. Public metadata retrieval and ERC-4906 refresh need separate marketplace observation. Never reopen exited principal. |
 
@@ -470,7 +477,7 @@ unchanged. This check needs no wallet, network connection or gas.
 | Private input | What to provide |
 | --- | --- |
 | `--source-capsule` | Fresh guarded directory, including `guarded-v12` and 101 sources. |
-| `--bindings` | [Schema 3](#check-v12-contract-links) JSON. Set `policy_plan.build` to `guarded-fixed-artwork-20261214` explicitly. For schema 4 set the same value inside `bindings_plan.policy_plan`. The template starts on the frozen baseline. |
+| `--bindings` | [Schema 3](#check-v12-contract-links) JSON. Set `policy_plan.build` to `guarded-fixed-artwork-20261214` explicitly. For schema 4 set the same value inside `bindings_plan.policy_plan`. Verify the guarded build supplied by the template. |
 | `--manifest` | Fresh source-bound SeaDrop manifest for this capsule, NFT and sale. Use the reviewed Merkle stages and amounts in wei. Do not copy previous hashes. |
 | `--backend` | Original-chain V12 projection draft, accounting 7, mint 3, royalty reporting schema 5, all 26 contract pins, ETH and fixed ZZZ descriptors. Omit history, predecessor, earnings and runtime catalogue attachments for this check only. |
 | `--keeper` | [Unsigned V12 draft](#run-the-unsigned-v12-keeper). Use the enrolled sender, 22 required roles, idle budget and explicit integer confirmation depth. Never supply a key or signer configuration. |
@@ -510,7 +517,7 @@ from bootstrap, guardian and governance. Use a new output file for every run.
 
 ~~~sh
 python scripts/observe-fixed-artwork-mint.py --template --bindings-only --output /review/NEW-bindings-template.json
-python scripts/observe-fixed-artwork-mint.py --bindings-only --input /review/reviewed-bindings.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_READ_RPC --output /review/NEW-bindings.json
+python scripts/observe-fixed-artwork-mint.py --bindings-only --input /review/reviewed-bindings.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-PoPL --rpc-env POPL_READ_RPC --output /review/NEW-bindings.json
 ~~~
 
 Use the second command only against a separately authorized deployment. Require
@@ -543,7 +550,7 @@ and sealing blocked pending independent acceptance.
 
 ~~~sh
 python scripts/observe-fixed-artwork-mint.py --template --preseal --output /review/NEW-preseal-template.json
-python scripts/observe-fixed-artwork-mint.py --history-filters --input /review/reviewed-bindings.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-fixed-artwork-source --output /review/NEW-filters.json
+python scripts/observe-fixed-artwork-mint.py --history-filters --input /review/reviewed-bindings.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-PoPL --output /review/NEW-filters.json
 ~~~
 
 3. Use a separate reviewed archive and the deployment receipts. Start at
@@ -575,7 +582,7 @@ up to 1,024 logs. The plan stays within 512 KiB. Keep private records off Git.
    witness and reviewed read-only RPC. Keep the actual endpoint private.
 
 ~~~sh
-python scripts/observe-fixed-artwork-mint.py --preseal --input /review/reviewed-preseal.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_READ_RPC --output /review/NEW-preseal.json
+python scripts/observe-fixed-artwork-mint.py --preseal --input /review/reviewed-preseal.json --manifest /review/mint-manifest.json --source-capsule /review/NEW-PoPL --rpc-env POPL_READ_RPC --output /review/NEW-preseal.json
 ~~~
 
 5. Require all four passes to finish before TEAM at one confirmed anchor.
@@ -1976,13 +1983,11 @@ dry-run/restart process; no running service was changed. See the
 Use the existing preparation tool's new current-profile reviewer:
 
 ```text
-python scripts/prepare-opensea-drop.py review-mint REVIEW_INPUT.json --output NEW_REVIEW.json
+python scripts/prepare-opensea-drop.py review-mint REVIEW_INPUT.json --source-capsule /review/NEW-PoPL --output NEW_REVIEW.json
 ```
 
-For `fixed-artwork-20261212`, add `--source-capsule` with the exact source
-directory produced by the [fixed-artwork assembler](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
-Embed the matching proof artifact in the request. The default command above
-uses the source profile of the repository tree.
+Use the [same assembled source](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+for the source profile, embedded proof and checkout review.
 
 `REVIEW_INPUT.json` is a strict normalized offline object, not an assumed OpenSea
 API/SDK response. Retain the original platform response separately. Extract the
@@ -2289,7 +2294,7 @@ custody5 direct empty-code governance wallets only; contract/delegated-wallet
 envelopes remain manual Explorer/Safe work. It changes no contract authority.
 
 ```text
-python scripts/prepare-operator-management.py --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTED_ACTION.json --output NEW_REVIEW.json
+python scripts/prepare-operator-management.py --fixed-artwork-source /review/NEW-PoPL --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTED_ACTION.json --output NEW_REVIEW.json
 ```
 
 The complete [input table and JSON example](MANUAL_LP_PREPARATION.md#prepare-one-management-action)
@@ -2637,7 +2642,7 @@ restart. Keep the original journal and pending review intact. Manual preparation
 uses the new complete policy through the runnable wrapper:
 
 ```text
-python scripts/prepare-manual-lp.py --read-config READ_CONFIG --policy REVIEWED_POLICY --selection SELECTION --output NEW_OUTPUT
+python scripts/prepare-manual-lp.py --fixed-artwork-source /review/NEW-PoPL --read-config READ_CONFIG --policy REVIEWED_POLICY --selection SELECTION --output NEW_OUTPUT
 ```
 
 It never signs. Contract sealing requires no change and no on-chain governance
@@ -2922,10 +2927,10 @@ part of this reconciliation. Preserve existing chains, journals and websites.
 
 | Tool | Inputs | Example | Purpose |
 | --- | --- | --- | --- |
-| `prepare-deployment.py` | Reviewed fixed-artwork input, assembled source and new output | `python scripts/prepare-deployment.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-input.json --output /review/NEW-plan.json` | Review unsigned constructor plan |
+| `prepare-deployment.py` | Reviewed fixed-artwork input, assembled source and new output | `python scripts/prepare-deployment.py --source-capsule /review/NEW-PoPL --input /review/fixed-artwork-input.json --output /review/NEW-plan.json` | Review unsigned constructor plan |
 | `check-local-deployment-evidence.py` | Captured local rehearsal directory and fresh output | `python scripts/check-local-deployment-evidence.py --evidence C:/local-reviews/new-run --output C:/local-reviews/NEW-result.json` | Reconcile captured local construction |
 | `check-market-evidence.py` | Exact dated16November market ZIP | `python scripts/check-market-evidence.py --evidence reports/real-market-refresh-20261116/evidence.zip` | Recompute dated market summaries |
-| `rehearse-local-deployment.py` | Reviewed Windows Anvil, assembled V12 sources and new directory | `python scripts/rehearse-local-deployment.py --build-profile fixed-artwork-20261212 --source-capsule C:/local-reviews/NEW-fixed-artwork-source --anvil C:/reviewed-tools/anvil.exe --output C:/local-reviews/new-run` | Measure isolated constructor execution |
+| `rehearse-local-deployment.py` | Historical construction only. Use the original unguarded source and its own tools. | `python scripts/rehearse-local-deployment.py --build-profile fixed-artwork-20261212 --source-capsule C:/local-reviews/NEW-fixed-artwork-source --anvil C:/reviewed-tools/anvil.exe --output C:/local-reviews/new-run` | Measure isolated constructor execution |
 
 Explicitly pass the V12 profile and capsule. The historical
 `activation-gas-20261118` (Factory5),
@@ -2976,7 +2981,7 @@ exact44-call phase and feeds them to the unchanged strict constructor reviewer.
 
 | Tool/action | Required inputs | Example | Effect |
 | --- | --- | --- | --- |
-| Prepare conditional sequence | V12 constructor JSON, public direct-EOA sender, canonical decimal starting nonce, new output file | `python scripts/prepare-deployment-sequence.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-input.json --deployer REVIEWED_PUBLIC_EOA --starting-nonce REVIEWED_DECIMAL_NONCE --output /review/new-sequence.json` | Review conditional deployment sequence |
+| Prepare conditional sequence | V12 constructor JSON, public direct-EOA sender, canonical decimal starting nonce, new output file | `python scripts/prepare-deployment-sequence.py --source-capsule /review/NEW-PoPL --input /review/fixed-artwork-input.json --deployer REVIEWED_PUBLIC_EOA --starting-nonce REVIEWED_DECIMAL_NONCE --output /review/new-sequence.json` | Review conditional deployment sequence |
 
 Replace placeholders; no private key/RPC is used. All44 calls must be ordinary
 successful transactions from the actual same bootstrap EOA, with no unexpected
@@ -3004,7 +3009,7 @@ as the conditional pre-seal caller and missing inputs explicitly blocked.
 
 | Tool/action | Required inputs | Example | Effect |
 | --- | --- | --- | --- |
-| Prepare setup review | Reviewed [V12 example](../config/preseal-preparation.fixed-artwork.example.json), assembled capsule and new output | `python scripts/prepare-preseal.py --build-profile fixed-artwork-20261212 --source-capsule /review/NEW-fixed-artwork-source --input /review/fixed-artwork-preseal.json --output /review/NEW-review.json` | Review conditional setup calls |
+| Prepare setup review | Reviewed [V12 example](../config/preseal-preparation.fixed-artwork.example.json), assembled capsule and new output | `python scripts/prepare-preseal.py --source-capsule /review/NEW-PoPL --input /review/fixed-artwork-preseal.json --output /review/NEW-review.json` | Review conditional setup calls |
 | Inspect missing values | Output `missing_inputs` and each step's fields | Review `steps[].missing_inputs` | Resolve explicit setup blockers |
 | Inspect deliberate stops | Output `explicit_operating_stops` | Empty venues, converterOFF, maximumGap0, per-pool operationsOFF | Identify intentionally stopped operations |
 
@@ -5902,11 +5907,9 @@ faults even when the separate healthy-currency balance view still works.
 
 ### Fixed artwork at mint
 
-For the original baseline use `fixed-artwork-20261212`. For the guarded LP
-review use [the separate build](#match-guarded-v12-consumers). Both use mint artwork
-profile 3, ProtocolPolicy 2 and the fixed-artwork canonical schema. Assemble
-the exact source into a new directory. Prior mint2 builds still use their
-original policy and procedures below. [Fresh build procedure](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+Use the [selected guarded build](#match-guarded-v12-consumers) with mint artwork
+profile 3, ProtocolPolicy 2 and the fixed-artwork canonical schema.
+[Fresh build procedure](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
 
 | Call or check | Inputs and example | Purpose |
 | --- | --- | --- |
@@ -5985,7 +5988,7 @@ wallet intent and reviewed inclusive public window. For one default mint the
 builder request has integer quantity 1 and `max_mint_price` string `"50000000000000000"`.
 
 ~~~text
-python scripts/review-opensea-checkout.py /review/PUBLIC.json --public-only --manifest /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source --captures /review/private-bodies --output /review/NEW-public.json
+python scripts/review-opensea-checkout.py /review/PUBLIC.json --public-only --manifest /review/NEW-proof.json --source-capsule /review/NEW-PoPL --captures /review/private-bodies --output /review/NEW-public.json
 ~~~
 
 Expect `popl_v12_public_checkout_only` with two missing phases and a separate
@@ -6045,7 +6048,7 @@ while the production LP pool is undecided.
 Run the three-stage check **offline**. Use fresh output filenames throughout.
 
 ```text
-python scripts/review-opensea-checkout.py /review/PLAN.json --manifest /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source --captures /review/private-bodies --output /review/NEW-result.json
+python scripts/review-opensea-checkout.py /review/PLAN.json --manifest /review/NEW-proof.json --source-capsule /review/NEW-PoPL --captures /review/private-bodies --output /review/NEW-result.json
 ```
 
 Preserve the original bytes with the plan, source, manifest, reviewer, request,
@@ -6081,7 +6084,7 @@ snapshot before acting. A matched block establishes only that block's state.
 
 ```text
 python scripts/observe-fixed-artwork-mint.py --template --output /review/NEW-sale-template.json
-python scripts/observe-fixed-artwork-mint.py --input /review/reviewed-sale.json --manifest /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_REVIEW_RPC --output /review/NEW-observation.json
+python scripts/observe-fixed-artwork-mint.py --input /review/reviewed-sale.json --manifest /review/NEW-proof.json --source-capsule /review/NEW-PoPL --rpc-env POPL_REVIEW_RPC --output /review/NEW-observation.json
 ```
 
 Use the endpoint's **environment variable name** only. Supply the same V12
@@ -6090,7 +6093,7 @@ integers for the numeric fields here and actual Booleans for both pause flags.
 
 | Template fields | What to supply and verify |
 | --- | --- |
-| `schema`, `build`, `chain_id`, `genesis_hash` | `1`, the matching `fixed-artwork-20261212` or `guarded-fixed-artwork-20261214`, `4663` and the independently verified genesis hash. Hashes use `0x` and 64 hex digits. |
+| `schema`, `build`, `chain_id`, `genesis_hash` | `1`, `guarded-fixed-artwork-20261214`, `4663` and the independently verified genesis hash. Hashes use `0x` and 64 hex digits. |
 | `observed_block`, `minimum_confirmations` | Confirmed canonical header with positive uint64 `number`, `timestamp` in Unix seconds and exact `hash`. Use the reviewed depth from 1 to 1,024. Anchor and both observed heads must precede `teamStart`. |
 | `bootstrap`, `governance` | Access bootstrap and governance addresses. Require `pendingGovernance()` zero and active bootstrap configuration rights. |
 | `mint_paused`, `protocol_paused` | Independently intended `NFT.mintPaused()` and `Access.paused()`. A snapshot match does not require either flag to be true. Verify intended closure separately. |
@@ -6123,7 +6126,7 @@ environment variable. No signing, setter, approval or service restart is involve
 
 ~~~text
 python scripts/observe-fixed-artwork-mint.py --template --with-policy --output /review/NEW-v12-policy.json
-python scripts/observe-fixed-artwork-mint.py --with-policy --input /review/reviewed-policy.json --manifest /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source --rpc-env POPL_REVIEW_RPC --output /review/NEW-policy-observation.json
+python scripts/observe-fixed-artwork-mint.py --with-policy --input /review/reviewed-policy.json --manifest /review/NEW-proof.json --source-capsule /review/NEW-PoPL --rpc-env POPL_REVIEW_RPC --output /review/NEW-policy-observation.json
 ~~~
 
 Use integer schema 2 with all the preceding core fields and types. Obtain intended
@@ -7152,7 +7155,7 @@ this utility. The contracts retain their existing governance permissions.
 | C | `Migration.consolidateResidual(request,true)` | Added main liquidity | Forced existing-main reinvestment |
 | D | `Migration.emergencyRebalance(request)` | New position liquidity | Forced full LP replacement |
 
-Run `scripts/prepare-manual-lp.py` with reviewed `--read-config`, `--policy`,
+Run `scripts/prepare-manual-lp.py --fixed-artwork-source /review/NEW-PoPL` with reviewed `--read-config`, `--policy`,
 `--selection` and a NEW `--output`. The read-only tool supplies the exact custody
 and review hashes, ordered inputs and unsigned calldata after authenticated
 snapshots, complete simulations and separate gas review. You explicitly choose
@@ -7189,15 +7192,15 @@ private key. `ready_for_submission` and all live qualification flags stayfalse.
 **V12.** Use the exact assembled capsule and put the profile option before
 each subcommand. Obtain fresh `profile`, `reference_sha256` and
 `source_snapshot_sha256` values. Use the request fields below. The profile is
-`fixed-artwork-20261212/mint3/Policy2/canonicalV12/management1`. Supply
+`guarded-fixed-artwork-20261214/mint3/Policy2/canonicalV12/management1`. Supply
 `chain.id` as `"4663"` and the real distinct governance and controller.
 Only an AccessController call targets the controller itself. Fixed external
 dependencies cannot substitute for these identities.
 
 ~~~sh
-python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-fixed-artwork-source profile --output /review/NEW-v12-profile.json
-python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-fixed-artwork-source prepare /review/v12-request.json --output /review/NEW-v12-review.json
-python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-fixed-artwork-source check /review/NEW-v12-review.json --output /review/NEW-v12-check.json
+python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-PoPL profile --output /review/NEW-v12-profile.json
+python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-PoPL prepare /review/v12-request.json --output /review/NEW-v12-review.json
+python scripts/prepare-operator-review.py --fixed-artwork-source /review/NEW-PoPL check /review/NEW-v12-review.json --output /review/NEW-v12-check.json
 ~~~
 
 For `ZZZPortfolioPolicy` and `setMode(bytes32,bool,bytes32)` the named
@@ -7208,8 +7211,11 @@ only produce an audit record. `ZZZSeaDropMint.configure` requires the
 [separate Merkle commitment](OPENSEA_MINT.md#prepare-the-plan-and-proofs-offline).
 A valid record alone proves neither live authority nor executable inputs.
 
-**Earlier profile only.** Omitting `--fixed-artwork-source` selects the legacy
-catalogue. Never copy a legacy review hash into V12.
+The profile flag is required. All 80 management and bootstrap layouts
+are reconstructed from the guarded ABI and checked against the reviewed
+catalogue. Copy all three profile fields anew, including the profile string
+in older illustrative templates. Regenerate the operation hash for the
+confirmed chain snapshot. Never reuse an earlier review.
 
 Start from a deliberately non-submittable example: [mode off](../config/operator-review.mode.example.json),
 [close residual](../config/operator-review.residual-close.example.json) or
@@ -7219,14 +7225,6 @@ Replace every placeholder using the actual reviewed deployment and current
 execution minimums; they are rejected until completed. Runtime hashes and
 contract custody/portfolio fingerprints use their documented Ethereum hashing,
 not this helper's SHA256 review convention.
-
-From the repository root, with the supported Python environment:
-
-```sh
-python scripts/prepare-operator-review.py profile --output operator-profile.json
-python scripts/prepare-operator-review.py prepare reviewed-request.json --output operator-review.json
-python scripts/prepare-operator-review.py check operator-review.json --output operator-check.json
-```
 
 Each output path must be **new**. Files are written as UTF-8; existing files are
 never overwritten. Avoid a shell redirection whose encoding may vary. On failed

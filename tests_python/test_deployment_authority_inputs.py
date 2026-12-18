@@ -126,13 +126,14 @@ class DeploymentAuthorityInputTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='popl-authority-input-') as folder:
             root = Path(folder)
             source, output = root / 'input.json', root / 'never-created.json'
-            value = reviewed_input()
+            value = D.template(profile=D.FIXED_ARTWORK_PROFILE)
+            value['planned_addresses'] = reviewed_input()['planned_addresses']
             value['inputs']['governance'] = value['planned_addresses']['nft']
             source.write_text(json.dumps(value), encoding='utf-8')
             captured = io.StringIO()
             with patch.object(D, 'Artifacts', side_effect=AssertionError('Build must not be read')), \
                     contextlib.redirect_stderr(captured):
-                code = D.main(['--input', str(source), '--output', str(output)])
+                code = D.main(['--input', str(source), '--output', str(output), '--source-capsule', str(root)])
             report = json.loads(captured.getvalue())
             self.assertEqual(code, 1)
             self.assertEqual(report['reason'], 'governance_is_protocol_address')

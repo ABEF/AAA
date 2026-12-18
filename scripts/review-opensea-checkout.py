@@ -129,6 +129,10 @@ def review_stage(phase, expected, manifest, captures, source_capsule):
 
 
 def main(argv=None):
+    return _review(argv, deployment.GUARDED_BUILD_PROFILE)
+
+
+def _review(argv, expected_build):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('plan', type=Path)
     parser.add_argument('--public-only', action='store_true',
@@ -142,6 +146,8 @@ def main(argv=None):
         manifest, proof_hash = read_body(args.manifest, drop.MAX_OUTPUT)
         check_plan(plan, manifest, public_only=args.public_only)
         build = deployment.capsule_profile(args.source_capsule)
+        if build != expected_build:
+            raise ValueError('Require PoPL source release')
         rows = {}
         for phase in (('public',) if args.public_only else PHASES):
             step = phase + ' request, response and source-bound intent'

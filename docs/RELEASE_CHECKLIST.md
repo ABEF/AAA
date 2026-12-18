@@ -1,5 +1,9 @@
 # PoPL release decision record
 
+Record the [PoPL manifest](../release/popl.json) digest, assembled build,
+exact website revision and matching service hashes together. Reject a mixed
+selection. Keep previous receipts and journals on their original release.
+
 **No deployment, sealing or public opening authorized.** Use this form
 only to record the accountable decision and its exact evidence. The
 [project Todo](../TODO.md#release-order) owns all open work, findings,

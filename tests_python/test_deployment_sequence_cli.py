@@ -34,14 +34,15 @@ class DeploymentSequenceCliTests(unittest.TestCase):
         self.original = (json.dumps(self.value, ensure_ascii=False)+'\n').encode('utf-8')
         self.source.write_bytes(self.original)
         self.output = self.root/'new-sequence.json'
-        self.result = dict(schema=1, status='offline_sequence_and_top_level_payloads_complete_pending_live_verification',
-            build_profile=D.DEFAULT_BUILD_PROFILE, manifest_sha256='a'*64,
+        self.result = dict(schema=1, profile=D.FIXED_ARTWORK_PROFILE, status='offline_sequence_and_top_level_payloads_complete_pending_live_verification',
+            build_profile=D.GUARDED_BUILD_PROFILE, manifest_sha256='a'*64,
             offline_only=True, ready_for_submission=False, production_approved=False,
             transaction_submitted=False, nonce_reserved=False,
-            constructor_plan=dict(input_assignments_complete=True, top_level_constructor_payloads_complete=True))
+            constructor_plan=dict(build_profile=D.GUARDED_BUILD_PROFILE,profile=D.FIXED_ARTWORK_PROFILE,
+                ready_for_submission=False,transaction_submitted=False,input_assignments_complete=True, top_level_constructor_payloads_complete=True))
 
     def argv(self, **changes):
-        fields = {'--input': str(self.source), '--deployer': DEPLOYER,
+        fields = {'--source-capsule':str(self.root), '--input': str(self.source), '--deployer': DEPLOYER,
                   '--starting-nonce': '0', '--output': str(self.output)}
         fields.update(changes)
         return [item for pair in fields.items() for item in pair]
@@ -67,7 +68,7 @@ class DeploymentSequenceCliTests(unittest.TestCase):
         return report
 
     def test_each_required_public_input_is_explicit_before_any_read(self):
-        for flag in ('--input', '--deployer', '--starting-nonce', '--output'):
+        for flag in ('--source-capsule', '--input', '--deployer', '--starting-nonce', '--output'):
             args = self.argv(); index = args.index(flag)
             with self.subTest(flag=flag):
                 self.denied_before_read(args[:index]+args[index+2:], 'invalid_cli_arguments')
@@ -87,7 +88,7 @@ class DeploymentSequenceCliTests(unittest.TestCase):
             with self.subTest(value=value): self.denied_before_read(self.argv(**{'--starting-nonce': value}))
 
     def test_unknown_build_never_opens_caller_selected_paths_or_falls_back(self):
-        for value in ('unknown', '../arbitrary', '', D.DEFAULT_BUILD_PROFILE+'-fallback'):
+        for value in (D.LEGACY_BUILD_PROFILE, D.FIXED_ARTWORK_BUILD_PROFILE, 'unknown', '../arbitrary', '', D.GUARDED_BUILD_PROFILE+'-fallback'):
             with self.subTest(value=value):
                 self.denied_before_read(self.argv(**{'--build-profile': value}), 'unsupported_build_profile')
 
@@ -144,7 +145,7 @@ class DeploymentSequenceCliTests(unittest.TestCase):
         with patch.object(CLI.S, 'prepare', return_value=self.result) as prepare:
             code, out, err = self.invoke(self.argv())
         self.assertEqual((0, ''), (code, err))
-        prepare.assert_called_once_with(self.value, DEPLOYER, '0', build_profile=D.DEFAULT_BUILD_PROFILE)
+        prepare.assert_called_once_with(self.value, DEPLOYER, '0', build_profile=D.GUARDED_BUILD_PROFILE, source_capsule=self.root)
         self.assertEqual(D.render(self.result), self.output.read_bytes())
         summary = json.loads(out)
         self.assertTrue(summary['artifact_created']); self.assertTrue(summary['offline_only'])
@@ -154,13 +155,13 @@ class DeploymentSequenceCliTests(unittest.TestCase):
         self.assertEqual(self.original, self.source.read_bytes())
 
     def test_utf8_and_explicit_closed_build_are_forwarded_without_silent_relabeling(self):
-        result = copy.deepcopy(self.result); result['build_profile'] = D.LEGACY_BUILD_PROFILE
+        result = copy.deepcopy(self.result)
         sender = '0x'+'AB'*20
         with patch.object(CLI.S, 'prepare', return_value=result) as prepare:
             code, _out, err = self.invoke(self.argv(**{'--deployer': sender, '--starting-nonce': '127',
-                                                       '--build-profile': D.LEGACY_BUILD_PROFILE}))
+                                                       '--build-profile': D.GUARDED_BUILD_PROFILE}))
         self.assertEqual((0, ''), (code, err))
-        prepare.assert_called_once_with(self.value, sender, '127', build_profile=D.LEGACY_BUILD_PROFILE)
+        prepare.assert_called_once_with(self.value, sender, '127', build_profile=D.GUARDED_BUILD_PROFILE, source_capsule=self.root)
         self.assertEqual('Revue étudiée', json.loads(self.source.read_bytes())['greeting'])
 
     def test_missing_constructor_or_assignment_inputs_publish_only_a_blocked_preview(self):

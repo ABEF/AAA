@@ -80,14 +80,22 @@ class OpenSeaCheckoutTests(unittest.TestCase):
     def write(self, name, data):
         (self.directory / (name + '.json')).write_bytes(drop.render(data))
 
-    def run_review(self, *, capsule=None, public_only=False):
+    def run_review(self, *, capsule=None, public_only=False, current=False):
         self.write('plan', self.plan)
         self.error = io.StringIO()
         with redirect_stderr(self.error), patch('socket.create_connection', side_effect=AssertionError):
-            return checkout['main']([
+            args = [
                 str(self.directory / 'plan.json'), '--manifest', str(self.directory / 'manifest.json'),
                 '--source-capsule', str(capsule or self.capsule), '--captures', str(self.directory),
-                '--output', str(self.output)] + (['--public-only'] if public_only else []))
+                '--output', str(self.output)] + (['--public-only'] if public_only else [])
+            if current:
+                return checkout['main'](args)
+            # Retain this fixture's original compiler and payment proofs.
+            return checkout['_review'](args, deployment.FIXED_ARTWORK_BUILD_PROFILE)
+
+    def test_selected_cli_refuses_the_prior_capsule(self):
+        self.assertEqual(self.run_review(current=True), 1)
+        self.assertFalse(self.output.exists())
 
     def test_scoped_public_uses_only_original_pair_and_never_qualifies_presales(self):
         for phase in ('team', 'allowlist'):

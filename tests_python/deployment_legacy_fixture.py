@@ -23,8 +23,8 @@ for _name in ('zzz_ops/deployment_plan.py','config/deployment-preparation.exampl
     _target=_root/_name;_target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(current.ROOT/_name,_target)
 _loader=importlib.util.spec_from_file_location('explicit_legacy_deployment_plan',_root/'zzz_ops/deployment_plan.py')
 deployment_plan=importlib.util.module_from_spec(_loader);_loader.loader.exec_module(deployment_plan)
-_prepare=deployment_plan.prepare;_main=deployment_plan.main
+_prepare=deployment_plan.prepare;_main=deployment_plan._plan_cli
 deployment_plan.prepare=functools.partial(_prepare,build_profile=current.LEGACY_BUILD_PROFILE)
 def _legacy_main(argv):
-    return _main([*argv,'--build-profile',current.LEGACY_BUILD_PROFILE])
+    return _main(argv,current.LEGACY_BUILD_PROFILE)
 deployment_plan.main=_legacy_main

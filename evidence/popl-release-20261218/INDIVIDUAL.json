@@ -1,0 +1,17 @@
+{
+  "single_reviews": [
+    "activation",
+    "approval",
+    "growth",
+    "lp",
+    "royalty"
+  ],
+  "transfer_refusals": 5,
+  "inventory": 1000,
+  "extra_reads": 992,
+  "groups": 124,
+  "maximum_extra_reads": 8,
+  "missing_page_refused": true,
+  "submitted": 0,
+  "scope": "Synthetic paused-free wallet. 1,000 dormant cards in separate bounded calls with no elapsed time claim."
+}

@@ -25,9 +25,9 @@ repository root. Use the emitted source profile in the request and a fresh
 output path.
 
 ```text
-python scripts/prepare-opensea-drop.py profile --source-capsule /review/NEW-fixed-artwork-source --output /review/NEW-proof-profile.json
-python scripts/prepare-opensea-drop.py prepare /review/reviewed-drop-request.json --source-capsule /review/NEW-fixed-artwork-source --output /review/NEW-proof.json
-python scripts/prepare-opensea-drop.py check /review/NEW-proof.json --source-capsule /review/NEW-fixed-artwork-source
+python scripts/prepare-opensea-drop.py profile --source-capsule /review/NEW-PoPL --output /review/NEW-proof-profile.json
+python scripts/prepare-opensea-drop.py prepare /review/reviewed-drop-request.json --source-capsule /review/NEW-PoPL --output /review/NEW-proof.json
+python scripts/prepare-opensea-drop.py check /review/NEW-proof.json --source-capsule /review/NEW-PoPL
 ```
 
 Retain this exact manifest and source capsule for two distinct reviews.
@@ -292,14 +292,9 @@ Source9 website, live services, configs and signer are unchanged.
 ## Prepare the plan and proofs offline
 
 Use the [V12 source-capsule commands](#opensea-primary-mint-fresh-source-profile)
-for the selected sale. The following commands without an explicit capsule
-target the historical repository source profile only.
-
-```text
-python scripts/prepare-opensea-drop.py profile
-python scripts/prepare-opensea-drop.py prepare REQUEST.json --output NEW_MANIFEST.json
-python scripts/prepare-opensea-drop.py check NEW_MANIFEST.json --output NEW_CHECK.json
-```
+for the selected sale, always with the same [PoPL directory](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+Generate new source pins and proofs for that build. A missing capsule or an
+earlier build stops the review.
 
 Use exact decimal strings for ABI integers and fresh output names. Supply the
 actual NFT/SeaDrop/payee, explicit fee recipient/BPS, cumulative public wallet

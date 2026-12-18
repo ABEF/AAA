@@ -1,0 +1,358 @@
+{
+  "ZZZAccessController": [
+    [
+      "bind(bytes32,address)",
+      "Bootstrap only, before seal."
+    ],
+    [
+      "bindProtocolPolicy(address)",
+      "Bootstrap only, once before sealing. The implementation must have code, access() equal to this controller and PROTOCOL_POLICY_VERSION() equal to 2."
+    ],
+    [
+      "cancelPreparation(bytes32)",
+      "Current governance directly while the exact preparation is active and canonical state is operating."
+    ],
+    [
+      "proposeGovernance(address)",
+      "Current governance only, canonical operating state and no preparation. Controller-self/current-wallet candidates reject."
+    ],
+    [
+      "seal()",
+      "Bootstrap only, once."
+    ],
+    [
+      "setGuardian(address,bool)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration."
+    ],
+    [
+      "setKeeper(address,bool)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration."
+    ],
+    [
+      "setPaused(bool)",
+      "Current governance, bootstrap before seal, or an enabled guardian for state=true only. Canonical lifecycle guards remain independent."
+    ],
+    [
+      "startPreparation((uint256,address,bytes32,bytes32))",
+      "Current governance directly, sealed canonical operating state."
+    ]
+  ],
+  "ZZZActivationAssets": [
+    [
+      "configureZZZ(address,bytes32,bytes32)",
+      "Only the current bootstrap before sealing; unavailable after sealing. A distinct governance wallet is not the bootstrap. Additional guards: unset fixed ZZZ identity and valid current code/decimals/dual pricing."
+    ],
+    [
+      "setAsset(address,bool,bytes32,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration."
+    ]
+  ],
+  "ZZZBuyback": [
+    [
+      "setMaximumTradeUSD(uint256,bytes32)",
+      "Before sealing: current bootstrap only. After sealing: current governance only. Canonical operating state and no preparation are required before/after work; ordinary pause does not block configuration. No timelock; nonReentrant."
+    ],
+    [
+      "setOperatingTradeUSD(uint256)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, nonReentrant."
+    ]
+  ],
+  "ZZZCanonicalHandoff": [
+    [
+      "abort()",
+      "Selected source governance wallet directly, with the function's exact sealed/canonical phase and backing guards."
+    ],
+    [
+      "commit()",
+      "Selected source governance wallet directly, with the function's exact sealed/canonical phase and backing guards."
+    ],
+    [
+      "finishAbort()",
+      "Selected source governance wallet directly, with the function's exact sealed/canonical phase and backing guards."
+    ],
+    [
+      "freeze()",
+      "Selected source governance wallet directly, with the function's exact sealed/canonical phase and backing guards."
+    ],
+    [
+      "prepareImport(address)",
+      "That deployment\u2019s bootstrap before sealing."
+    ],
+    [
+      "recoverCancelledRoyalties(address,bytes32)",
+      "Current governance of the verified active target only; sealed, unpaused, operating; cancelled source fully restored."
+    ]
+  ],
+  "ZZZLPBalancer": [
+    [
+      "configureExecutionPools(bytes32[],bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, no terminal LP exit."
+    ],
+    [
+      "configureSolver(uint8,uint32,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, no terminal LP exit."
+    ]
+  ],
+  "ZZZLPRewardConverter": [
+    [
+      "addRoute((address,address,address,address,uint24,bytes32,bytes32,bytes32,bytes32,bytes32))",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, nonReentrant."
+    ],
+    [
+      "addV4Route((address,address,(address,address,uint24,int24,address),address,address,bytes32,bytes32,bytes32,bytes32,bytes32))",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, nonReentrant."
+    ],
+    [
+      "configureWrapper((bytes32,address,address,address,bytes32,bytes32,bytes32))",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, nonReentrant."
+    ],
+    [
+      "setConversionLossBps(uint16)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, nonReentrant."
+    ],
+    [
+      "setEnabled(bool)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, nonReentrant."
+    ],
+    [
+      "setRouteEnabled(bytes32,bool)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, nonReentrant."
+    ]
+  ],
+  "ZZZMigration": [
+    [
+      "allocatePrincipal(uint256)",
+      "Governance only; after seal current governance via canConfigure, canonical operating/no preparation. Requires Allocating phase; ordinary pause does not block this governed terminal step."
+    ],
+    [
+      "beginCollectiveExit(bytes32)",
+      "Current governance through controller; sealed, paused, canonical operating and not preparing."
+    ],
+    [
+      "closeBucket(uint256,uint256,uint256,uint256)",
+      "Current governance; terminal exit in Closing, paused and canonical operating."
+    ],
+    [
+      "closeResidual((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+      "Selected governance only; sealed/globally paused, operating canonical lifecycle without preparation or terminal LP exit; nonreentrant."
+    ],
+    [
+      "configureZZZ(address,bytes32,bytes32)",
+      "Only the current bootstrap before sealing; unavailable after sealing. A distinct governance wallet is not the bootstrap. Additional guards: nonReentrant, unset fixed ZZZ identity matching source admission, Rewards and immutable Buyback."
+    ],
+    [
+      "consolidateResidual((uint256,bytes32,uint8,int24,int24,bytes32,bool,uint128,uint128,uint128,uint256,bytes32),bool)",
+      "Current governance only; sealed/paused, operating, no preparation/canonical/terminal lock; nonreentrant and rechecked after callbacks."
+    ],
+    [
+      "distributePrincipal(uint256[])",
+      "Governance only; current governance rechecked after callbacks, canonical operating/no preparation. Requires Ready phase; ordinary pause does not block these owner payouts."
+    ],
+    [
+      "emergencyRebalance((uint256,bytes32,uint8,int24,int24,bytes32,bool,uint128,uint128,uint128,uint256,bytes32))",
+      "Current governance only; sealed/paused, operating, no canonical preparation/import/retirement or terminal LP exit. Nonreentrant; not a keeper fallback."
+    ],
+    [
+      "invalidateParking(uint256)",
+      "Drain-authorized governance before irreversible LP exit."
+    ],
+    [
+      "moveFunds(uint256,bytes32,uint128,uint256)",
+      "Current governance; live and before irreversible LP exit."
+    ],
+    [
+      "park((uint256,bytes32,uint256,uint256,uint256,uint64,uint64,address,address,uint128,uint128,uint256,bytes32,bytes32))",
+      "Drain-authorized governance while globally paused,before terminal exit; nonreentrant."
+    ],
+    [
+      "resume(uint256,bytes32,uint128,uint256)",
+      "Current governance; live and before irreversible LP exit."
+    ]
+  ],
+  "ZZZMigrationBudget": [
+    [
+      "setCompoundInterval(bytes32,uint32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: nonReentrant, no preparation/canonical lock or active captured snapshot."
+    ],
+    [
+      "setLossLimits(uint16,uint16)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: nonReentrant, no preparation/canonical lock or active captured snapshot."
+    ]
+  ],
+  "ZZZNFT": [
+    [
+      "addRoyaltyAsset(address)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration."
+    ],
+    [
+      "increaseRoyaltyAssetCapacity(uint8,bytes32)",
+      "Before sealing: bootstrap. After sealing: current governance; pre/post canConfigure checks."
+    ],
+    [
+      "setBaseURI(string)",
+      "Only the current bootstrap before sealing; unavailable after sealing. A distinct governance wallet is not the bootstrap. Additional guards: empty/unconfigured base and valid nonempty IPFS/Arweave root."
+    ],
+    [
+      "setMintEnd(uint64)",
+      "Before sealing: bootstrap. After sealing: current governance; pre/post canConfigure checks."
+    ],
+    [
+      "setMintPaused(bool)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration."
+    ],
+    [
+      "setSeaDropMint(address)",
+      "Bootstrap only before sealing; empty NFT/helper required. The governance address alone is not the bootstrap."
+    ],
+    [
+      "updateAllowList(address,(bytes32,string[],string))",
+      "Governance only after seal; bootstrap before seal. Operating/canonical/terminal-exit guards apply."
+    ],
+    [
+      "updateAllowedFeeRecipient(address,address,bool)",
+      "Governance only after seal; bootstrap before seal. Operating/canonical/terminal-exit guards apply."
+    ],
+    [
+      "updateCreatorPayoutAddress(address,address)",
+      "Governance only after seal; bootstrap before seal. Operating/canonical/terminal-exit guards apply."
+    ],
+    [
+      "updateDropURI(address,string)",
+      "Governance only after seal; bootstrap before seal. Operating/canonical/terminal-exit guards apply."
+    ],
+    [
+      "updatePayer(address,address,bool)",
+      "Governance only after seal; bootstrap before seal. Operating/canonical/terminal-exit guards apply."
+    ],
+    [
+      "updatePublicDrop(address,(uint80,uint48,uint48,uint16,uint16,bool))",
+      "Governance only after seal; bootstrap before seal. Operating/canonical/terminal-exit guards apply."
+    ]
+  ],
+  "ZZZOracle": [
+    [
+      "setDualFeed(address,(address,bytes32,bytes32,uint32,uint8),(address,bytes32,bytes32,uint32,uint8),uint16,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration."
+    ],
+    [
+      "setExecutionSource(address,bool,bytes32,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration."
+    ],
+    [
+      "setSequencerFeed(address,bytes32,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration."
+    ]
+  ],
+  "ZZZPoolRegistry": [
+    [
+      "configureNative(((address,address,uint24,int24,address),bool,bool,uint16,uint16,uint16,uint16,uint32,uint256,uint256))",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: exact nativeConfiguration admission/terminal-exit guards and full venue validation."
+    ],
+    [
+      "disablePool(bytes32,bool,bool)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration."
+    ]
+  ],
+  "ZZZPortfolioPolicy": [
+    [
+      "configureMainAllocation(bytes32,uint16,bytes32)",
+      "Before sealing: current bootstrap only. After sealing: current governance only. Canonical operating state and no preparation are required before/after work; ordinary pause does not block configuration. No timelock; nonReentrant. No terminal principal exit."
+    ],
+    [
+      "configureResidualGap(bytes32,uint24,bytes32)",
+      "Before sealing: current bootstrap only. After sealing: current governance only. Canonical operating state and no preparation are required before/after work; ordinary pause does not block configuration. No timelock; nonReentrant. No terminal principal exit."
+    ],
+    [
+      "configureResidualSide(bytes32,uint16,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, no terminal LP exit."
+    ],
+    [
+      "setMode(bytes32,bool,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, no terminal LP exit."
+    ],
+    [
+      "setTriggerBps(uint16,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, no terminal LP exit."
+    ]
+  ],
+  "ZZZProtocolPolicy": [
+    [
+      "proposeMintRecipient(address,bytes32)",
+      "Before sealing: current bootstrap only. After sealing: current governance only. Canonical operating state and no preparation required before/after work; ordinary pause does not block configuration. No timelock; nonReentrant."
+    ],
+    [
+      "setEntryPolicy(uint128,uint128,uint16,bytes32)",
+      "Before sealing: current bootstrap only. After sealing: current governance only. Canonical operating state and no preparation required before/after work; ordinary pause does not block configuration. No timelock; nonReentrant."
+    ],
+    [
+      "setEvolutionThresholds(uint128,uint128,bytes32)",
+      "Before sealing: current bootstrap only. After sealing: current governance only. Canonical operating state and no preparation required before/after work; ordinary pause does not block configuration. No timelock; nonReentrant."
+    ],
+    [
+      "setGasPolicy(uint32,uint32,uint32,bytes32)",
+      "Before sealing: current bootstrap only. After sealing: current governance only. Canonical operating state and no preparation required before/after work; ordinary pause does not block configuration. No timelock; nonReentrant."
+    ],
+    [
+      "setMaintenancePolicy(uint16,bytes32)",
+      "Before sealing: current bootstrap only. After sealing: current governance only. Canonical operating state and no preparation required before/after work; ordinary pause does not block configuration. No timelock; nonReentrant."
+    ],
+    [
+      "setMintPrice(uint128,bytes32)",
+      "Before sealing: current bootstrap only. After sealing: current governance only. Canonical operating state and no preparation required before/after work; ordinary pause does not block configuration. No timelock; nonReentrant."
+    ],
+    [
+      "setRoyaltyBalanceGas(uint32,bytes32)",
+      "Current governance/bootstrap through canConfigure; operating canonical state, no preparation; nonreentrant. No holder authority or token approval is granted."
+    ]
+  ],
+  "ZZZRebalanceConfirmation": [
+    [
+      "configure(uint32,uint32,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, no terminal LP exit, nonReentrant."
+    ],
+    [
+      "setRequireReferenceExit(bool,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation, no terminal LP exit, nonReentrant."
+    ]
+  ],
+  "ZZZRewards": [
+    [
+      "addAsset(address)",
+      "Bootstrap configuration only, before sealing and while operating state0."
+    ],
+    [
+      "bindConverter(address)",
+      "Only the current bootstrap before sealing; unavailable after sealing. A distinct governance wallet is not the bootstrap. Additional guards: economic canonical state0, nonReentrant, one-time unused converter slot and exact ledger/controller bindings."
+    ]
+  ],
+  "ZZZRoyaltyRewards": [
+    [
+      "allocateAllUnallocated(address,bytes32)",
+      "Current governance; sealed current canonical NFT, unpaused/no preparation; royalty window open."
+    ],
+    [
+      "allocateUnallocated(address,uint256,bytes32)",
+      "Current governance only; sealed current canonical NFT, unpaused/no preparation. Authority checked before and after."
+    ]
+  ],
+  "ZZZStrategy": [
+    [
+      "setAdditionalLossBps(uint16,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation."
+    ],
+    [
+      "setKeeperRangePolicy(bytes32,bool,uint16,uint16,uint32,bytes32)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation."
+    ],
+    [
+      "setRangeOrientation(bytes32,uint8)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: operating canonical lifecycle and no preparation."
+    ]
+  ],
+  "ZZZVault": [
+    [
+      "reservePool(bytes32,uint256)",
+      "Before sealing: only the current bootstrap address, not a distinct governance wallet. After sealing: only current governance with canonicalState=0 and no preparation. No waiting period; ordinary pause alone does not block configuration. Additional guards: no terminal LP exit."
+    ]
+  ]
+}

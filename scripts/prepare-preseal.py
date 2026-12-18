@@ -48,9 +48,7 @@ def main(argv=None):
     parser = Parser(prog='prepare-preseal', description=__doc__, allow_abbrev=False)
     parser.add_argument('--input', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--build-profile', default=D.DEFAULT_BUILD_PROFILE,
-                        help='Exact trusted build identifier; no automatic fallback.')
-    parser.add_argument('--source-capsule', type=Path, help='Exact assembled fixed-artwork Solidity sources only.')
+    D.release_arguments(parser)
     stage = 'input'; publishing = False
     try:
         args = parser.parse_args(argv)
