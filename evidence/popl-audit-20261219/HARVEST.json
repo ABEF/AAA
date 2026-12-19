@@ -1,0 +1,163 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "checks": {
+    "active": 999,
+    "cohort_weight": 1499,
+    "failed_batch_rolled_back": true,
+    "new_royalty_units": [
+      2,
+      1,
+      0
+    ],
+    "paid_lp_raw": [
+      "380080738945361",
+      "256000860133759143"
+    ],
+    "paid_royalty_raw": "4",
+    "population": 1000,
+    "positions": 2,
+    "principal_sha256": "b7e077e1c42980667a6717c6a00b502f802ec0c7a09e10a9ccf64c3a85e75761",
+    "release": {
+      "browser": 11,
+      "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "keeper": {
+        "approval": false,
+        "scope": "named source files only",
+        "source_count": 38,
+        "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+      },
+      "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+      "services": 166
+    },
+    "repeat_harvest": [
+      0,
+      0
+    ],
+    "scope": "Isolated call and trace projections, synthetic depth and currency.",
+    "split_eth_zzz": [
+      {
+        "buyback": "9385371636315551",
+        "collective": "18770743272631102",
+        "compound": "9385371636315551",
+        "dust": 9,
+        "gross": "187707432726311025",
+        "individual": "150165946181048816",
+        "prior_dust": 4
+      },
+      {
+        "buyback": "14197122674604955843",
+        "collective": "28394245349209911686",
+        "compound": "14197122674604955843",
+        "dust": 17,
+        "gross": "283942453492099116862",
+        "individual": "227153962793679293488",
+        "prior_dust": 15
+      }
+    ]
+  },
+  "costs": [
+    {
+      "action": "lab trader approval",
+      "call_gas": 57467,
+      "cap": 24000000,
+      "estimate": 45973,
+      "padded": 57467,
+      "trace_gas": 45973
+    },
+    {
+      "action": "trade into residual",
+      "call_gas": 421883,
+      "cap": 24000000,
+      "estimate": 337506,
+      "padded": 421883,
+      "trace_gas": 270005
+    },
+    {
+      "action": "trade back",
+      "call_gas": 359867,
+      "cap": 24000000,
+      "estimate": 287893,
+      "padded": 359867,
+      "trace_gas": 230315
+    },
+    {
+      "action": "mock outage",
+      "call_gas": 55360,
+      "cap": 24000000,
+      "estimate": 44288,
+      "padded": 55360,
+      "trace_gas": 44288
+    },
+    {
+      "action": "royalty receipt while unreadable",
+      "call_gas": 45535,
+      "cap": 24000000,
+      "estimate": 36428,
+      "padded": 45535,
+      "trace_gas": 36428
+    },
+    {
+      "action": "public harvest",
+      "call_gas": 1343043,
+      "cap": 24000000,
+      "estimate": 1074434,
+      "padded": 1343043,
+      "trace_gas": 890684
+    },
+    {
+      "action": "keeper follow-up",
+      "call_gas": 528137,
+      "cap": 24000000,
+      "estimate": 422509,
+      "padded": 528137,
+      "trace_gas": 372159
+    },
+    {
+      "action": "ownership change",
+      "call_gas": 70609,
+      "cap": 24000000,
+      "estimate": 56487,
+      "padded": 70609,
+      "trace_gas": 56487
+    },
+    {
+      "action": "new owner healthy LP claims",
+      "call_gas": 1411173,
+      "cap": 12000000,
+      "estimate": 1175977,
+      "padded": 1411173,
+      "trace_gas": 1140454
+    },
+    {
+      "action": "mock recovery",
+      "call_gas": 33685,
+      "cap": 24000000,
+      "estimate": 26948,
+      "padded": 33685,
+      "trace_gas": 22148
+    },
+    {
+      "action": "royalty after recovery",
+      "call_gas": 465879,
+      "cap": 12000000,
+      "estimate": 388232,
+      "padded": 465879,
+      "trace_gas": 321957
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "previous owner stale selection",
+      "Unauthorized"
+    ],
+    [
+      "buyer mixed with retained NFT",
+      "Unauthorized"
+    ]
+  ],
+  "sealing": false
+}

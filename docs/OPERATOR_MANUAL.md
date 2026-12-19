@@ -196,6 +196,14 @@ NFT stays paid across transfers. Old rewards and new royalty shares survive.
 
 For a contract replacement, [match each frozen attempt](EARNINGS_CHECKPOINTS.md#validate-each-replacement-attempt) before accepting an abort or successor.
 
+Compare the source retirement and successor activation in **one successful
+receipt**. Match the exact block number, hash, timestamp, transaction hash,
+handoff ID, state root, both controller addresses and each log index. The
+successor activates **before** the source retires in that receipt. The history
+reader processes the source stream first. If either database disagrees, stop
+even when the displayed balances look plausible. A different transaction with
+the same root cannot complete the pair.
+
 1. Stop promotion of affected history and suppress unverified earnings. Preserve
    the database, side files, logs, release, checkpoint and original backup.
    Never substitute zero or update a cursor by hand.
@@ -217,6 +225,9 @@ For a contract replacement, [match each frozen attempt](EARNINGS_CHECKPOINTS.md#
 
 Work in a new private directory. Use [one assembly](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
 for the indexer, API, website and keeper review. Check the exact manifest first.
+Use the [compiled interface check](DEPLOYMENT_PREPARATION.md#check-the-compiled-interface)
+to compare the operator table with this build. After a reader update, create
+and review a new matching checkpoint before changing any service.
 The earlier 165-file support set omitted `indexer/monitor.py`. The current
 166-file set includes it. A missing import, changed file or unverified runtime
 stops review. Never copy a missing component from a different release.
@@ -227,6 +238,17 @@ stops review. Never copy a missing component from a different release.
 | Small or unpriced amounts | Under $1 is a wallet-wide filter per currency. The separate unpriced switch includes verified raw units without an estimated USD total. Neither option changes entitlement. | Use a fresh view for late receipts, ownership changes or expired previews. Never treat missing amounts as zero or retry an unresolved send. |
 | History restore | Verify the backup manifest and receipt. Supply the reviewed external catalogue and exact matching checkpoint. Independently validate the new file locations, configuration hashes and original chain anchors. Compare every owner summary and all earnings pages at the same tip. | Mismatched totals, windows, asset sets or identities block adoption. Keep the original databases and restore to another empty directory. Never change old pins. |
 | Keeper | Read the main and residual IDs and verify their Vault ownership. Check the range decision separately from the harvest and compound clocks. | Absent or unverified clocks mean scheduling is unavailable. Recover the exact journal before resuming. Never infer a last run or reset an outbox. |
+
+If an unrelated caller harvests first, read the fee event and the actual
+balances of both legs. A second successful call may collect zero. Never book
+the first receipts a second time or move the keeper clock by hand. Recheck
+individual and collective credits separately from compound, buyback and
+carried dust for **each** asset. A mixed claim that reverts pays nothing,
+even if its trace shows earlier successful subcalls. Check the original
+receipt, refresh ownership and plan only the healthy entries. Retry a failed
+currency after its balance and payout checks recover. A sale transfers
+remaining rights. The former owner must discard any stale preview.
+[Isolated two-position case](../evidence/popl-audit-20261219/HARVEST.json)
 
 The [isolated procedure](CLAIM_PLANNING.md#rehearse-claims-and-recovery-together)
 uses a simulated three-year portfolio and a **separate** four-wallet history.
@@ -720,6 +742,25 @@ use the [guarded build and matching inputs](#match-guarded-v12-consumers).
 Require `guarded_runtime_projection_verified=true` on successful guarded schema
 3 and 4 readbacks. Schema 1 and 2 cannot establish that match. Keep deployment
 and sealing blocked pending independent acceptance.
+
+**Use fresh sale files.** Recreate the offline manifest from the reviewed
+source set and compare its root, stage terms and new review hash independently.
+Keep the previous manifest and receipts. The collection cannot accept its
+own safe mint or a platform ETH payment. Exclude its address from TEAM,
+ALLOWLIST and PUBLIC recipients and from any positive-rate fee recipient.
+Check every other contract recipient separately.
+
+At the last local `MintConfigurationReviewed` event, verify the helper's
+configuration hash against the approved settings **at the revision in that
+event**. For example, if governance configures at revision 1 then performs
+six upstream updates, the event commits revision 1 and the live helper
+reports revision 7. Check both. Keep all intermediate events, including
+superseded public drops and the full encoded allowlist and drop URIs.
+A bad length, offset or nonzero padding blocks verification. This checks
+encoding only. Verify content and availability separately. On any mismatch
+stop, fetch the original receipts and logs from a second reviewed provider,
+and rebuild the witness in a new directory. Never substitute a final getter
+for missing history. This read-only check requires no restart.
 
 1. Prepare the [schema 3 input](#check-v12-contract-links) and reviewed
    manifest. Use actual independently verified runtime pins, including the
@@ -2109,9 +2150,9 @@ harvest and12M/full20% claims/defaults are unchanged. The new state-file restore
 is disposable rehearsal tooling, not a production recovery instruction. Actual
 routes, consumer/keeper operation, broader workloads and complete fees stay open.
 
-[Current F6 construction/readback](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/f6-construction-20261120/REVIEW.md)
+[Historical F6 construction/readback](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/f6-construction-20261120/REVIEW.md)
 passes39instances/112bindings plus172defaults and35separate unsealed permission
-probes. Use the [exact local procedure](DEPLOYMENT_PREPARATION.md#current-f6-evidence-and-supplementary-checks).
+probes. Use the [exact local procedure](DEPLOYMENT_PREPARATION.md#historical-f6-evidence-and-supplementary-checks).
 Before sealing, bootstrap configures; distinct governance has pause/nomination
 powers but cannot perform those ordinary configuration writes yet. No sealing or
 production approval follows; the controlled graph must not be adopted.

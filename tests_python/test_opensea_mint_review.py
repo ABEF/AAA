@@ -86,6 +86,28 @@ class OpenSeaMintReviewTests(unittest.TestCase):
     def review(self, request):
         return O.review_mint(request, self.root)
 
+    def test_collection_cannot_receive_its_own_tokens_or_platform_fee(self):
+        for slot in ('team','allowlist','fee_recipient'):
+            with self.subTest(slot=slot):
+                r = self.fixture.request()
+                nft = r['nft_contract']
+                if slot == 'team':
+                    r['team'][0]['address'] = nft
+                elif slot == 'allowlist':
+                    r['allowlist'][0] = nft
+                else:
+                    r[slot] = nft
+                with self.assertRaisesRegex(ValueError,'collection cannot receive'):
+                    self.fixture.prepare(r)
+        r = self.request(gifted=True)
+        cfg = r['manifest']['request']
+        r['intent']['minter'] = cfg['nft_contract']
+        r['unsigned_transaction']['data'] = public_data(cfg['nft_contract'],cfg['fee_recipient'],cfg['nft_contract'],1)
+        with self.assertRaisesRegex(ValueError,'collection cannot receive'):
+            self.review(r)
+        for phase in ('team','allowlist','public'):
+            self.assertTrue(self.review(self.request(phase))['transaction_matches_reviewed_intent'])
+
     def test_public_exact_payload_is_retained_and_review_is_never_live_approval(self):
         request = self.request()
         original = copy.deepcopy(request)

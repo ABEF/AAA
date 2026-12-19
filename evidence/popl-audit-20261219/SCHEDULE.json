@@ -1,0 +1,23 @@
+{
+  "delay_values": 241,
+  "earliest": 43260,
+  "keeper": {
+    "approval": false,
+    "scope": "named source files only",
+    "source_count": 38,
+    "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+  },
+  "latest": 43500,
+  "previous_delay_pairs": 57840,
+  "refusals": [
+    "gap301",
+    "opposite",
+    "inside"
+  ],
+  "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+  "scope": "Service scheduler only. Synthetic condition snapshots, immediate observations and no inclusion delays.",
+  "synthetic_observations": [
+    6,
+    7
+  ]
+}

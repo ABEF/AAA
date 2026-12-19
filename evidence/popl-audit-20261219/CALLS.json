@@ -1,0 +1,101 @@
+{
+  "abi_contracts": 40,
+  "abi_rows": {
+    "constructor": 40,
+    "function": 948,
+    "receive": 13
+  },
+  "argument_and_output_shapes_verified": true,
+  "ast": {
+    "counts": {
+      "FunctionDefinition": 1841,
+      "ModifierDefinition": 30,
+      "StructDefinition": 72,
+      "require": 4
+    },
+    "direct_reference_cycles": [],
+    "sites": {
+      "tstore": [
+        "src/ZZZContributionPricing.sol:_appendAsset@13443",
+        "src/ZZZContributionPricing.sol:_basisSet@11494",
+        "src/ZZZContributionPricing.sol:_clearAssets@13756",
+        "src/ZZZContributionPricing.sol:_clearBasis@11664",
+        "src/ZZZContributionPricing.sol:_writeMark@12676",
+        "src/ZZZOracle.sol:_clearExecution@23109",
+        "src/ZZZOracle.sol:_saveExecution@22491"
+      ]
+    },
+    "struct_cycles": []
+  },
+  "calls_sha256": "738c1139c8d3c62dd1f0aa8362e6092b8ffea57b1972040646c3ff83c0147cf8",
+  "compiler_input": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+  "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "documented_roles": {
+    "B": 10,
+    "C": 4,
+    "D": 40,
+    "G": 71,
+    "H": 12,
+    "K": 7,
+    "M": 158,
+    "N": 2,
+    "P": 18,
+    "R": 679
+  },
+  "graph_instances": 39,
+  "manifest_sha256": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+  "production_approved": false,
+  "runtime_template_bytes": {
+    "ZZZAccessController": 10916,
+    "ZZZActivationAssets": 6034,
+    "ZZZActivationAssetsFactory": 7672,
+    "ZZZActivationEntry": 9809,
+    "ZZZBuyback": 7877,
+    "ZZZCanonicalHandoff": 24400,
+    "ZZZClaimRouter": 2885,
+    "ZZZCompounder": 2206,
+    "ZZZContributionPricing": 20432,
+    "ZZZCustodyValidation": 18868,
+    "ZZZFeeController": 9702,
+    "ZZZFeesCanonical": 10223,
+    "ZZZLPBalanceMath": 21923,
+    "ZZZLPBalancer": 22479,
+    "ZZZLPPositionExecutor": 20598,
+    "ZZZLPRewardConverter": 17178,
+    "ZZZLiquidityManager": 24459,
+    "ZZZMembership": 6565,
+    "ZZZMigration": 24005,
+    "ZZZMigrationBudget": 24507,
+    "ZZZNFT": 21463,
+    "ZZZNFTCanonical": 19049,
+    "ZZZNFTMetadata": 24119,
+    "ZZZOracle": 23406,
+    "ZZZPoolRegistry": 10719,
+    "ZZZPortfolioPolicy": 19315,
+    "ZZZProtocolPolicy": 11133,
+    "ZZZPythPriceFeed": 2193,
+    "ZZZRebalanceConfirmation": 14517,
+    "ZZZRewards": 23983,
+    "ZZZRewardsCanonical": 18609,
+    "ZZZRoyaltyCodeData": 62,
+    "ZZZRoyaltyFactory": 1893,
+    "ZZZRoyaltyRewards": 24482,
+    "ZZZSeaDropMint": 20835,
+    "ZZZStrategy": 23923,
+    "ZZZV4RouteExecutor": 11164,
+    "ZZZV4SpotPriceFeed": 10031,
+    "ZZZVault": 24544,
+    "ZZZVaultCanonical": 24312
+  },
+  "scope": "Exact candidate inputs and templates. Direct references only. No live state, executed permissions, constructor arguments or compiler safety claim.",
+  "service_files": 166,
+  "sources": 101,
+  "warnings": {
+    "2018": 11,
+    "2394": 1,
+    "2519": 8,
+    "5667": 2,
+    "8760": 3
+  },
+  "web_files": 11
+}

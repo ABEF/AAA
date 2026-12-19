@@ -116,7 +116,7 @@ class ExactSyncBoundaryTests(unittest.TestCase):
         f.tx += 1
         f.emit('handoff', 'Retired(bytes32,address,bytes32)', [99, OWNER], [75])
         f.model.finish()
-        lower = (1, *('0x'+format(n, '064x') for n in (f.tx, 99, 75)))
+        lower = f.boundary(OWNER,OWNER,99,75,imports=1)
         f.roles = {role: '0x'+format(n, '040x') for n, role in enumerate(f.roles, 501)}
         f.model.begin(f.roles, [ZERO, ZZZ], [ZERO], lower=lower, fee_intake_version=1,
                       royalty_settlement_version=4)

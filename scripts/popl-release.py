@@ -19,7 +19,7 @@ from zzz_ops import deployment_plan as D, preseal_plan as P
 from zzz_ops.abi import keccak256
 
 MANIFEST = 'release/popl.json'
-PIN = '714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487'
+PIN = 'bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff'
 BUILD = D.GUARDED_BUILD_PROFILE
 LIMIT = 2 << 20
 SETUP = 'config/preseal-preparation.fixed-artwork.example.json'

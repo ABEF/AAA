@@ -8,6 +8,7 @@ from collections import defaultdict
 from zzz_ops import deployment_plan as deploy, opensea_drop as drop, production_observer as chain
 from zzz_ops import v12_authority as authority, v12_policy_history as policy
 from zzz_ops.abi import address, decode_words, keccak256
+from zzz_ops.production_v15 import configuration_hashes
 from zzz_ops.preseal_plan import _canonical_type
 from zzz_ops.work_budget import Budget, request_scope
 
@@ -92,6 +93,48 @@ def module_queries(build, addresses, instances):
             dict(address=deploy.SEADROP, topics=[None, _word(addresses['nft'])])]
 
 
+def mint_commitments(a, manifest, revision):
+    """The last configure event and current getter can have distinct revisions."""
+    return configuration_hashes(
+        {'helpers': {'seadrop_mint': {'address': a['seadrop_mint']}},
+         'modules': {r: {'address': a[r]} for r in ('access', 'nft')}},
+        dict(mint_config=manifest['mint_config'],
+             expected_mint_price_wei=int(manifest['request']['mint_price_wei']),
+             sea_drop=deploy.SEADROP, sea_drop_runtime_hash=deploy.SEADROP_HASH, revision=revision,
+             configuration_review_hash=manifest['review_hash']))
+
+
+def _uri_data(row, *, allowlist):
+    """Canonical ABI for (string) or (string[],string). Never fetch URI contents."""
+    # The event has already passed authority.normalize's 8192-byte bound.
+    data = bytes.fromhex(row['data'][2:])
+
+    def number(pos):
+        _require(pos + 32 <= len(data), 'truncated URI event')
+        return int.from_bytes(data[pos:pos+32], 'big')
+
+    def after_string(pos):
+        size = number(pos)
+        start = pos + 32
+        end = start + ((size + 31) // 32) * 32
+        _require(end <= len(data) and not any(data[start+size:end]), 'invalid URI length or padding')
+        return end
+
+    if allowlist:
+        _require(number(0) == 64, 'URI array offset')
+        count = number(64)
+        cursor = 96 + 32 * count
+        _require(cursor <= len(data), 'URI array length')
+        for i in range(count):
+            _require(number(96 + 32*i) == cursor - 96, 'URI element offset')
+            cursor = after_string(cursor)
+        _require(number(32) == cursor, 'allowlist URI offset')
+    else:
+        _require(number(0) == 32, 'drop URI offset')
+        cursor = 32
+    _require(after_string(cursor) == len(data), 'trailing URI data')
+
+
 def _market_events(events, a, manifest):
     """Rebuild the NFT-keyed SeaDrop permissions, including later removals."""
     fees, payers = set(), set()
@@ -116,11 +159,15 @@ def _market_events(events, a, manifest):
             recipient = _account(args[0])
         elif sig == allow:
             _require(len(args) == 2 and args[0] == root, 'allowlist predecessor')
+            _uri_data(row, allowlist=True)
             root = args[1]
         elif sig == public:
             sale = _values(row, 6, 1)
+            _require(all(v < 1 << bits for v, bits in zip(sale, (80, 48, 48, 16, 16, 1))),
+                     'noncanonical public sale event')
         else:
             _require(sig == uri and not args, 'unsupported SeaDrop authority or issuance')
+            _uri_data(row, allowlist=False)
     request, config = manifest['request'], manifest['mint_config']
     terms = tuple(int(v) for v in (request['mint_price_wei'], config['publicStart'], config['publicEnd'],
                                    config['publicWalletLimit'], config['feeBps'], 1))
@@ -136,7 +183,7 @@ def _mint_events(rows, a, base, manifest):
     change = _topic('SeaDropConfigurationChanging(uint64)')
     end = _topic('MintEndConfigured(uint64,uint256)')
     bound = paused = False
-    last_review = pending = None
+    last_review = pending = last_config = None
     revision = ends = deadline = 0
     upstream = []
     for row in rows:
@@ -162,6 +209,7 @@ def _mint_events(rows, a, base, manifest):
                 index, commitment, review = _values(row, 3)
                 _require(commitment and review, 'empty mint configuration')
                 last_review = _word(review)
+                last_config = (index, _word(commitment))
             else:
                 _require(sig == change, 'unexpected helper event')
                 index, = _values(row, 1)
@@ -174,6 +222,10 @@ def _mint_events(rows, a, base, manifest):
     _require(bound and paused and pending is None and revision == base['helper_revision']
              and last_review == manifest['review_hash'] and ends == base['mint_end_revision']
              and deadline == int(manifest['mint_config']['publicEnd']), 'sale history')
+    # Upstream changes increment the same revision without changing the
+    # manifest. Verify the last local configure at its own event revision.
+    _require(last_config is not None and
+             last_config[1] == mint_commitments(a, manifest, last_config[0])[0], 'mint event commitment')
     _market_events(upstream, a, manifest)
     return len(upstream)
 

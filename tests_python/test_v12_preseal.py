@@ -98,8 +98,17 @@ class Composition(unittest.TestCase):
         emit(23, 'nft', 'SeaDropMintBound(address)', a['seadrop_mint'])
         emit(24, 'nft', 'MintPauseChanged(bool)', data=word(1))
         emit(25, 'royalty_rewards', 'MintEndConfigured(uint64,uint256)', data=words(399,3999))
+        # Independently encode the 15 static MintConfig fields. Six subsequent
+        # upstream updates advance the live helper to revision seven.
+        cfg = self.manifest['mint_config']
+        fields = [int(cfg[k]) for k in ('teamAllocation','allowlistAllocation','publicWalletLimit',
+                  'feeBps','maxBatch','teamStart','teamEnd','allowlistStart','allowlistEnd','publicStart','publicEnd')]
+        encoded = words(a['seadrop_mint'],a['access'],a['nft'],deploy.SEADROP,deploy.SEADROP_HASH,
+                        *fields,int(cfg['releaseUnusedTeamToPublic']),cfg['merkleRoot'],cfg['feeRecipient'],
+                        cfg['allowedPayersHash'],5*10**16,1,self.manifest['review_hash'])
+        commitment = '0x'+keccak256(bytes.fromhex(encoded[2:])).hex()
         emit(26, 'seadrop_mint', 'MintConfigurationReviewed(uint64,bytes32,bytes32)',
-             data=words(1,word(90),self.manifest['review_hash']))
+             data=words(1,commitment,self.manifest['review_hash']))
         for i in range(6):
             emit(27+i, 'seadrop_mint', 'SeaDropConfigurationChanging(uint64)', data=word(i+2))
             if i == 0:
@@ -225,6 +234,43 @@ class Composition(unittest.TestCase):
         section['initial_mint_recipient'] = fixtures.addr(109)
         with self.assertRaisesRegex(ValueError,'sale state|commitment'):
             check()
+
+    def test_mint_commitment_uses_local_revision_even_when_upstream_changes_later(self):
+        rows = self.plan['module_history']['events']
+        row = next(r for r in rows if r['blockNumber'] == hex(26))
+        self.assertEqual(review._mint_events(rows,self.a,self.base,self.manifest),6)
+        for invalid in (word(90), review.mint_commitments(self.a, self.manifest, 7)[0]):
+            with self.subTest(commitment=invalid):
+                row['data'] = words(1,invalid,self.manifest['review_hash'])
+                with self.assertRaisesRegex(ValueError, 'mint event commitment'):
+                    review._mint_events(rows,self.a,self.base,self.manifest)
+
+    def test_canonical_uri_event_offsets_lengths_and_padding(self):
+        # ABI ([b'a', b'bc'], b'd') using offsets relative to the array tail.
+        a, bc, d = (int.from_bytes(x.ljust(32,b'\0'),'big') for x in (b'a',b'bc',b'd'))
+        good = [64,288,2,64,128,1,a,2,bc,1,d]
+        review._uri_data({'data':words(*good)},allowlist=True)
+        review._uri_data({'data':words(32,0)},allowlist=False)
+        for i,bad in ((0,32),(1,256),(2,2**256-1),(3,96),(4,64),(5,1000),(6,a+1),(9,33)):
+            with self.subTest(word=i):
+                wrong = good.copy()
+                wrong[i] = bad
+                with self.assertRaisesRegex(ValueError,'URI'):
+                    review._uri_data({'data':words(*wrong)},allowlist=True)
+        for data in ('0x',words(0,0),words(32,0,0),words(32,1,a+1)):
+            with self.assertRaisesRegex(ValueError,'URI'):
+                review._uri_data({'data':data},allowlist=False)
+
+    def test_superseded_public_terms_and_malformed_proof_metadata_are_checked(self):
+        rows = self.plan['module_history']['events']
+        events = [r for r in rows if r['address'] == self.a['seadrop']]
+        extra = deepcopy(events[0])
+        extra['data'] = words(1,1,1,1,1,2)
+        with self.assertRaisesRegex(ValueError, 'noncanonical public sale'):
+            review._market_events([extra]+events,self.a,self.manifest)
+        events[1]['data'] = words(64,96,0,0,0)
+        with self.assertRaisesRegex(ValueError, 'trailing URI'):
+            review._mint_events(rows,self.a,self.base,self.manifest)
 
     def test_control_history_refuses_wrong_debt_asset_limits_and_control_revisions(self):
         events = self.plan['module_history']['events']

@@ -8,6 +8,7 @@ import threading
 import unittest
 from unittest.mock import patch
 
+from frontend_api.lineage import HandoffBoundary
 from frontend_api.earnings_replay import Replay, SPECS, SCALE
 from frontend_api.earnings_prices import Prices, value_report
 from frontend_api.history import HistoryError, ZERO
@@ -129,7 +130,7 @@ class EarningsReplayTests(unittest.TestCase):
         m=self.model();consume(m,event('rewards','PoolRewardsCredited',(5,addr(20)),(80,10),20))
         consume(m,event('handoff','Frozen',(h(1),addr(101)),(),21))
         consume(m,event('handoff','Retired',(h(1),addr(101)),(h(2),),30,5));m.finish()
-        m.begin(ROLES,[addr(20),addr(21)],[ZERO,addr(21)],(30,h(1030),h(1),h(2)))
+        m.begin(ROLES,[addr(20),addr(21)],[ZERO,addr(21)],HandoffBoundary(30,h(1030),h(1),h(2),h(30),921,addr(1),addr(101),4,5))
         consume(m,event('nft','Transfer',(ZERO,addr(30),11),(),25))
         consume(m,event('handoff','Activated',(h(1),addr(1)),(h(2),),30,4))
         consume(m,event('rewards','PoolRewardsCredited',(5,addr(20)),(80,10),31))

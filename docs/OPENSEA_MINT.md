@@ -8,10 +8,10 @@ sources. The VRF procedures and mint2 compatibility requirements below
 apply to the frozen earlier source profiles.
 
 The [checkout qualification](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#fixed-artwork-opensea-checkout-qualification)
-confirms that the documented Studio publishing path is incompatible with the
-selected sale. SeaDrop V1 accepts Merkle mints, while Studio's editor refuses
-Merkle stages and its standard publish workflow assumes `multiConfigure`
-and an on-chain contract owner. Ask OpenSea to confirm a supported custom
+recorded a Studio restriction on Merkle stages and an owner-based
+`multiConfigure` flow. SeaDrop V1 supports Merkle calls. The current public
+[edit reference](https://docs.opensea.io/reference/save_drop_edits) does
+not establish which stages OpenSea accepts for this collection. Ask OpenSea to confirm a supported custom
 path and supply unsigned examples for TEAM, ALLOWLIST and PUBLIC. Production
 pool selection is independent. [Operator procedure](OPERATOR_MANUAL.md#resume-unsigned-opensea-checkout-qualification).
 
@@ -75,8 +75,8 @@ wallet signer and journals retain their original profiles.
 
 ## Current platform decision and safe preparation
 
-OpenSea's [standard Creator Studio edit API](https://docs.opensea.io/reference/save_drop_edits)
-explicitly rejects `merkle_presale`; the current PoPL source intentionally uses
+The archived Studio review recorded a `merkle_presale` refusal. Keep
+publication blocked until verified for this chain and collection. PoPL uses
 Merkle stages and rejects signed-stage configuration. A standard adaptation is
 now a [reviewable PLAN](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/readiness-advance-20261120/OPENSEA_ADAPTATION_PLAN.md),
 not implemented or approved. Exact free-team/price enforcement, signer trust and
@@ -366,7 +366,7 @@ replacement decision. No new signer or ownership change has been approved.
 
 | Question | Evidence and decision |
 | --- | --- |
-| Can the standard editor publish our proofs? | [Studio stage rules](https://docs.opensea.io/reference/save_drop_edits) reject `merkle_presale`. SeaDrop itself accepts Merkle mints. Check any newly documented support against the real Robinhood drop. |
+| Can the standard editor publish our proofs? | The prior [Studio stage review](https://docs.opensea.io/reference/save_drop_edits) recorded a `merkle_presale` refusal. SeaDrop itself accepts Merkle mints. Check any newly documented support against the real Robinhood drop. |
 | Can Studio publish through the current permissions? | Compare [publish calldata](https://docs.opensea.io/reference/build_drop_publish_transaction) and [custom contract requirements](https://docs.opensea.io/docs/customize-a-seadrop-contract) with [typed token configuration](../src/base/ZZZSeaDropToken.sol) and [the helper](../src/ZZZSeaDropMint.sol). Studio expects owner-based `multiConfigure`. V12 keeps Access control and excludes signed stages. |
 | Would a signed list preserve prices? | [SeaDrop V1](../reports/opensea-integration-20261109/official-seadrop/verified-sources/src/SeaDrop.sol) checks the exact payment for the signed ticket. Signer validation sets a minimum mint price. A free minimum permits a positive price and a paid minimum permits a higher price. The NFT callback receives only minter and quantity. A [buyer's request ceiling](https://docs.opensea.io/reference/build_drop_mint_transaction) alone cannot enforce the sale-wide rule. |
 | Can the supply and timing rules be represented? | Check cumulative caps, lifetime counts after transfer, inclusive on-chain endpoints and Studio's contiguous stages. At each transition check the second before, at and after it. With 13 TEAM and 400 ALLOWLIST mints, 7 team slots remain reserved and 580 paid public slots are available. A total supply cap alone cannot express this. |
@@ -378,6 +378,13 @@ would change, document the smallest necessary change and obtain a decision
 before switching. Keep the three original V12 captures and their reviewer
 separate. Never transform signed calldata into Merkle evidence.
 
+The [operator checks](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions)
+reject self-recipients and recompute the final local configuration event at
+its historical revision. Review the [upstream event shapes](https://github.com/ProjectOpenSea/seadrop/blob/main/src/lib/SeaDropErrorsAndEvents.sol)
+against the pinned implementation. Public sale fields must fit their ABI
+types at every update. Dynamic URI fields must have canonical offsets, sizes
+and padding. Matching bytes do not establish platform support or URI content.
+
 ## V12 checkout decision
 
 **13 December 2026. Reuse PUBLIC where proven. Keep the existing Merkle
@@ -387,7 +394,7 @@ proposal and an original unsigned public checkout. Neither is in hand.
 
 | Gate | Finding and smallest discriminating check |
 | --- | --- |
-| Eligibility | [Studio](https://docs.opensea.io/reference/save_drop_edits) documents signed presales and public sale, lists public first and runs it last. V12 disables signing and uses two Merkle stages with one root. Require actual support for this NFT, stage encoding, price and recipient proof. A successful public mint cannot certify either list. |
+| Eligibility | Reconfirm stage types and ordering with [Studio](https://docs.opensea.io/reference/save_drop_edits). V12 disables signing and uses two Merkle stages with one root. Require actual support for this NFT, stage encoding, price and recipient proof. A successful public mint cannot certify either list. |
 | Authority | [Publication](https://docs.opensea.io/reference/build_drop_publish_transaction) expects an owner and `multiConfigure`. Decode the actual unsigned target, caller, fee recipients, signers, payers and every update against typed Access and the helper. Reject unsupported calls. No compatibility shim, key or change of custody is approved. |
 | Price and availability | [SeaDrop V1](../reports/opensea-integration-20261109/official-seadrop/verified-sources/src/SeaDrop.sol) can enforce the ticket amount while the signer's floor still allows 1 wei for TEAM or 50,000,000,000,000,001 wei for a 0.05 ETH paid mint. A buyer [checkout ceiling](https://docs.opensea.io/reference/build_drop_mint_transaction) protects that request only. Require exact on-chain free and paid terms even with other callers, inclusive fees and separate gas. Signed service availability, refusal, replay and revocation also need review. |
 | Supply | The [offline enumeration](../evidence/v12-audit-20261213/CHECKS.json) covers all 10,521 pairs of TEAM and ALLOWLIST fill counts at defaults. A bare overall cap exposes team reserves in 10,020. After 13 TEAM and 400 ALLOWLIST, public must stop at 580 even with 7 unminted. Check actual stage caps, lifetime counts after transfer, payer vs recipient and public rollover independently. This is a counterexample to a cap-only design, not an observed platform sale. |

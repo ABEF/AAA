@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import re
-from typing import Any
+from typing import Any, NamedTuple
 
 from frontend_api.fixed_artwork import provenance as artwork_provenance
 from frontend_api.history import HistoryError, merge_conversions, conversion_report
@@ -21,6 +21,20 @@ MAX_RECEIPT_LOGS = 4096
 SHARED_DEPENDENCY_ROLES = frozenset(('pool_manager', 'state_view', 'position_manager', 'permit2', 'seadrop'))
 RETIRED = '0x' + keccak256(b'Retired(bytes32,address,bytes32)').hex()
 ACTIVATED = '0x' + keccak256(b'Activated(bytes32,address,bytes32)').hex()
+
+
+class HandoffBoundary(NamedTuple):
+    """Receipt identity passed privately to both sides of earnings replay."""
+    number: int
+    transaction: str
+    handoff: str
+    root: str
+    block_hash: str
+    timestamp: int
+    source: str
+    destination: str
+    activated_index: int
+    retired_index: int
 
 
 @dataclass(frozen=True)
@@ -159,7 +173,10 @@ class Lineage:
                 raise ValueError('Retirement and activation do not commit the same ordered handoff')
         except (KeyError, TypeError, ValueError, OverflowError) as exc:
             raise HistoryError('Retirement receipt or handoff events failed verification') from exc
-        return cutoff, (number, tx_index, retired[2]), retired[0], retired[1]
+        boundary = HandoffBoundary(number, entry.transaction, retired[0], retired[1],
+                                   digest, cutoff['timestamp'], source.contracts['access'].address,
+                                   destination.contracts['access'].address, activated[2], retired[2])
+        return cutoff, (number, tx_index, retired[2]), boundary
 
     def claimed(self, current, header, block, lifecycle, local_history, nft_id, ordinal):
         return self.financial(current, header, block, lifecycle, local_history, nft_id, ordinal)['previously_claimed']
@@ -196,9 +213,10 @@ class Lineage:
             if (lives[index]['successor_controller'] != destination.contracts['access'].address or
                     lives[index + 1]['predecessor_controller'] != source.contracts['access'].address):
                 raise HistoryError('Predecessor order does not match both sealed handoff directions')
-            cutoff, order, handoff_id, state_root = self._receipt(current, entry, destination, header)
+            cutoff, order, boundary = self._receipt(current, entry, destination, header)
             epochs.append((source, cutoff, lower))
-            lower = (cutoff['number'], entry.transaction, handoff_id, state_root)
+            lower = boundary
+            handoff_id, state_root = boundary.handoff, boundary.root
             if previous_order is not None and order <= previous_order:
                 raise HistoryError('Retirement chronology is reversed or duplicated')
             previous_order = order

@@ -83,6 +83,16 @@ freeze. A missing terminal event, mismatched ID or destination, or missing
 retirement receipt blocks verified earnings. Do not present an unresolved
 freeze as a successful rollback or a zero balance.
 
+On each replayed boundary, match the indexed source retirement and
+destination activation independently to the verified RPC receipt. Require
+the same block number and hash, header timestamp, transaction, handoff ID
+and state root, with the expected opposite controller on each side.
+Activation must have the earlier log index. Importing NFTs into the successor
+does not generate income. A matching ownership total cannot repair a missing
+or different boundary. [Three-epoch restore](../evidence/popl-audit-20261219/HISTORY.json)
+uses synthetic history under the exact reader sources recorded in the
+[audit index](../evidence/popl-audit-20261219/INDEX.json).
+
 Preserve the previous database and receipt set. Verify lifecycle state at the
 same block, obtain missing logs and receipts from the canonical chain, and
 replay into a separate directory. Match the successor activation, roots,

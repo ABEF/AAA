@@ -15,6 +15,7 @@ import unittest
 from unittest.mock import patch
 from concurrent.futures import ThreadPoolExecutor
 
+from frontend_api.lineage import HandoffBoundary
 from frontend_api.earnings_checkpoint import decode, encode
 from frontend_api.earnings_checkpoint_build import build, publish_candidate
 from frontend_api.earnings_exact_lp import ExactReplay
@@ -200,7 +201,15 @@ class EpochFixture:
                     n=int(r['blockNumber'],16)
                     if n<=cutoff:m(r['address'],r['topics'],r['data'],n,r['blockHash'],self.timestamp(n),r['transactionHash'],int(r['logIndex'],16))
                 m.finish()
-                if e<len(self.edges):lower=(self.edges[e],self.transition_tx(e),self.handoff(e),self.state_root(e))
+                if e < epoch:
+                    tx = self.transition_tx(e)
+                    indices = [int(next(row['logIndex'] for row in self.rows[n]
+                                        if row['transactionHash'] == tx and row['address'] == self.roles[n]['handoff']),16)
+                               for n in (e+1,e)]
+                    lower = HandoffBoundary(self.edges[e],tx,self.handoff(e),self.state_root(e),
+                                            digest(self.edges[e]),self.timestamp(self.edges[e]),
+                                            self.configs[e]['contracts']['access']['address'],
+                                            self.configs[e+1]['contracts']['access']['address'],*indices)
             self.model_cache[key]=m
         return self.model_cache[key]
 

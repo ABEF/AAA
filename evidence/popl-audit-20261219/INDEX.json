@@ -1,0 +1,72 @@
+{
+  "artifacts": {
+    "CALLS.json": "242f8eb886f42930015f252eed83ca6b18be1ae27c7b369ecaf45f7574ca4cc6",
+    "HARVEST.json": "ea7e3e64b164072d8bd2a519284e9fc9d81181fee8f8354d59c741ffead8ea03",
+    "HISTORY.json": "7dd55f76846d46411b0d2394e28d318ce302f8082c09e1eb476a272d2516754d",
+    "SCHEDULE.json": "2d13a70c9ec07ead930c065f1dd4184bad4a187498bd495ad803f5a0bfaae536"
+  },
+  "base": "2e1f13006129ca43f42bc20a4143feacb1f4bda7",
+  "date": "2026-12-19",
+  "historical_run": {
+    "later_differences": [
+      "scripts/observe-fixed-artwork-mint.py",
+      "zzz_ops/opensea_drop.py",
+      "zzz_ops/v12_preseal.py"
+    ],
+    "old_file_sha256": {
+      "scripts/observe-fixed-artwork-mint.py": "3d45cb3d004233e0e9c0ddc3c6f7f3274943dbf1f5d2016c14e9dc3fe3d1b8a3",
+      "zzz_ops/opensea_drop.py": "fc821b48b5d2659038b480abed5aa46ad063a9fc13e5974e53b29aa7e52638cb",
+      "zzz_ops/v12_preseal.py": "bae6ca619164b91f20fb2d0a7672405b3d6abab1fccac2bf3c45bf7d32ddf939"
+    },
+    "reuse": "HISTORY.json is the intermediate run. All reader, checkpoint, indexer and backup bytes identical. Do not relabel.",
+    "sha256": "8f445894928f26498793e9c878f6ad1507b20f091438a7ce8ab58ac3095115ba"
+  },
+  "inputs_sha256": {
+    "rehearsal/popl-audit/harvest.py": "8658a643299853bd39ec83d90a005199f9ef70fb39491a7a3932366458c51632",
+    "rehearsal/popl-audit/review.py": "4e763fa56f17641b16efdfe41bfcb98725f63b6e0fef853c22df5b4ee684484b",
+    "rehearsal/popl-audit/schedule.py": "e64c734d6c281d3aea67957c5556f30603a07bdcd9c671e73a1031350e74806d",
+    "rehearsal/popl-integration/bundle.py": "47b610bf25c9625afc5a90ea9625007db7fc7dc4f20032f3fe601daca48ceed9",
+    "rehearsal/popl-readiness/lineage.py": "2e55828e4c5ea051ed8992649c456e9ca9cac59b6bc59719d7d23f18e695c76c",
+    "rehearsal/v12-lifecycle/closing_fees.py": "d78fcf9681d59fe5ee55b203f2159a23d965f829376a7fb17aeea56cb04ba84c",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "tests_python/test_earnings.py": "44351e1864cbad5dc0656947ef4bbb5213309658b16d87d90fd5ac42f1c1fb3f",
+    "tests_python/test_earnings_checkpoint_lineage.py": "309b1343c4b6ff935c49206a671830769c6a1be6ac6aad4832915dd277d2d52b",
+    "tests_python/test_exact_lp_backend.py": "611c637735bc9d94ab69539fe0c69db9d0fcd208aeefc71797bff7a49bdd9b4a",
+    "tests_python/test_exact_lp_sync_boundary.py": "9f1bd2128db90034948fa08a6812977b4f46962c99aa5596cd2a595c363ecfd5",
+    "tests_python/test_exact_royalty_backend.py": "1ab8ef950b2953d53a9dc8df127d64f2f589c6c010449dcc35b2a50758d5c586",
+    "tests_python/test_handoff_identity.py": "471824032bc7b4f7e4f12bfe82339aca6c27c4d6171626bfd21746ffc34f2fda",
+    "tests_python/test_lp_fee_conservation.py": "cab615b7af4b50f774e742bbd2d65c32a8a896f94fce42bc392ffd6e8f84d526",
+    "tests_python/test_opensea_mint_review.py": "0d4dee9fb646f861e1aa344c173a919ae30a9f634a2b77bf0c00da4bba30d1c5",
+    "tests_python/test_v12_preseal.py": "6c46ae24c5530a555d08baa1b19ee1420dcc4068817d6b8b8c8f1ff5e23fd764"
+  },
+  "manifest_sha256": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+  "observations": [
+    "Original synthetic source retirement 7/root 11 accepted successor 9/root 13 in a different transaction.",
+    "Prior pre-seal fixture used a nonzero placeholder in place of the configuration commitment. Earlier public terms and dynamic URI data were incompletely checked.",
+    "The original sale planner omitted the self-recipient check. The NFT has neither an ETH receiver nor an ERC721 receiver."
+  ],
+  "production_approved": false,
+  "refusals": [
+    "Missing new assembly parent. Created the private parent before exclusive assembly.",
+    "Earlier test fixture requested a transition before producing its logs. Limited receipt lookup to actual boundaries.",
+    "First projected harvest refused source provenance. Import service packages from verified assembly before helpers. Retained refusal."
+  ],
+  "scope": "Offline release inspection, directed tests and read-only scenario projections. No public operations. No production authorization.",
+  "verified_methods": [
+    "tests_python.test_handoff_identity.HandoffIdentity.test_retirement_must_match_each_verified_receipt_field",
+    "tests_python.test_handoff_identity.HandoffIdentity.test_successor_cannot_substitute_an_activation",
+    "tests_python.test_handoff_identity.HandoffIdentity.test_independent_retry_preserves_original_credits",
+    "tests_python.test_exact_lp_sync_boundary.ExactSyncBoundaryTests.test_canonical_import_keeps_old_rights_without_a_new_contribution",
+    "tests_python.test_earnings.EarningsReplayTests.test_same_chain_epoch_carries_rights_and_skips_import_transfers",
+    "tests_python.test_earnings.EarningsLineageTests.test_real_receipt_and_two_databases_preserve_both_epochs_without_import_income",
+    "tests_python.test_earnings_checkpoint_lineage.EarningsCheckpointLineageTests.test_three_epochs_and_a_middle_epoch_cursor_keep_all_lifetime_income",
+    "tests_python.test_exact_lp_backend.ExactLPBackendTests.test_same_v9_epoch_preserves_phase_and_does_not_recredit_imports",
+    "tests_python.test_exact_royalty_backend.ExactReplayTests.test_v8_replacement_preserves_non_mint_activation_order_and_rotation",
+    "tests_python.test_lp_fee_conservation.StrictFeeReplayTests.test_strict_canonical_epoch_skips_imports_and_resets_only_observed_fee_keys",
+    "tests_python.test_opensea_mint_review.OpenSeaMintReviewTests.test_collection_cannot_receive_its_own_tokens_or_platform_fee",
+    "tests_python.test_v12_preseal.Composition.test_mint_commitment_uses_local_revision_even_when_upstream_changes_later",
+    "tests_python.test_v12_preseal.Composition.test_canonical_uri_event_offsets_lengths_and_padding",
+    "tests_python.test_v12_preseal.Composition.test_superseded_public_terms_and_malformed_proof_metadata_are_checked",
+    "tests_python.test_v12_preseal.Composition.test_graph_policy_and_both_creation_histories_compose"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "aborted": 2,
+  "actions": {
+    "conversions": 2,
+    "fee_receipts": 18,
+    "growths": 3,
+    "lp_claims": 4,
+    "royalty_allocations": 14,
+    "royalty_claims": 4,
+    "transfers": 4
+  },
+  "active": 900,
+  "backup_sha256": "46f23549effb556067b4bcbb778e3ef8241f8557805bcf2604dc66bcd23e1061",
+  "browser": 11,
+  "checkpoint_bytes": 2415652,
+  "checkpoint_sha256": "a8a08aaa7ace2abec63633d8e4e4c687c995655f9b5773f5de85ec31deb3cacb",
+  "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "completed": 2,
+  "cutoff_exclusive": 227,
+  "epochs": 3,
+  "keeper": {
+    "approval": false,
+    "scope": "named source files only",
+    "source_count": 38,
+    "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+  },
+  "lifetime_and_day": true,
+  "logs": [
+    5536,
+    1052,
+    1016
+  ],
+  "missing_receipt_refused": true,
+  "nfts": 1000,
+  "owners": 64,
+  "pages": 65,
+  "release": "8f445894928f26498793e9c878f6ad1507b20f091438a7ce8ab58ac3095115ba",
+  "restored": true,
+  "scope": "Synthetic V12 events and getters. Two LP assets, two royalty assets. No chain or funding simulation.",
+  "seconds": 86400,
+  "services": 166,
+  "wallet_totals_sha256": "d1cce6c3a6250faea528b8917b818022f488074be57bc3e88b2f9bca946ebd66"
+}

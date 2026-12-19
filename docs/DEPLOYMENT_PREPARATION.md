@@ -34,7 +34,7 @@ Use **one PoPL release** for every fresh review. Its compiler identity is
 `guarded-fixed-artwork-20261214` with mint3, Policy2, accounting7, payload7 and
 canonical V12. Those identify different interfaces in a single release.
 Use the [source manifest](../release/popl.json) with SHA-256
-`714ec0d9d347b5074c56a916ac7072173c5668ce4f937684efee649d98ab4487`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
+`bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
 and the exact installed dependencies. In PowerShell set `$website` to that
 checkout's root. The following check writes nothing.
 
@@ -201,6 +201,44 @@ Keep unused TEAM supply reserved. A successful plan cannot prove control,
 receiver acceptance, future implementation or trust independence. After setup
 use the [extended readback](OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings)
 and retain a separate full-graph launch gate.
+
+### Check the compiled interface
+
+After [offline assembly](#fixed-artwork-release-candidate), run the read-only
+comparison from the repository root with the new complete directory. Use
+the exact dependency tree and source checkout for the reviewed manifest.
+
+~~~powershell
+python -I -B rehearsal/popl-audit/review.py /review/NEW-PoPL
+if ($LASTEXITCODE) { throw "Compiled interface review refused" }
+~~~
+
+Compare the [recorded result](../evidence/popl-audit-20261219/CALLS.json).
+The screen matches 39 instance templates and 40 documented types including
+two external price adapters and the shared type for two royalty code parts.
+It checks constructor, receive and function rows, argument and output names
+and types, selectors and mutability. Check examples, authority and semantics
+separately. A mismatch stops adoption. Regenerate from independently verified
+inputs and preserve the failed attempt. Never edit a stored result to match.
+
+The pinned Solidity 0.8.26 output contains 25 warnings. The transient-storage
+warning concerns transaction-wide lifetime. Review the clearing in
+`ZZZContributionPricing._clear`, `ZZZOracle.endExecution` and
+`endManagerExecution`, including a borrowed scope returning to its owner.
+The tightest runtime margins are 32 bytes for Vault, 69 for MigrationBudget
+and 94 for RoyaltyRewards. Check actual deployment arguments and constructor
+output for every instance, especially dynamic strings and royalty data parts.
+
+Recheck the [compiler advisory list](https://docs.soliditylang.org/en/latest/bugs.html)
+at every freeze. The 19 December screen used via-IR and disabled the Yul
+optimizer. SOL-2026-10 and -7 list a Yul optimizer condition, -9 and -5
+require the legacy pipeline, and -3 and -1 were introduced after this version.
+The AST contained no recursive struct declarations or named arguments in
+`require` error calls for -8 and -6. No cycles appeared in direct declaration
+references for -4 and -2. This does not resolve indirect calls, virtual
+dispatch or generated Yul. Independently review spill behavior and the
+storage-boundary conditions for SOL-2025-1. Retain the independent compiler
+and bytecode review gate before release.
 
 ## Inputs and outputs
 

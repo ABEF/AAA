@@ -8,6 +8,7 @@ import json
 import unittest
 
 import tests_python.test_earnings as fixtures
+from frontend_api.lineage import HandoffBoundary
 from frontend_api.earnings_replay import Replay, SCALE
 from frontend_api.history import HistoryError, ZERO
 from frontend_api.service import Projection
@@ -185,7 +186,8 @@ class StrictFeeReplayTests(unittest.TestCase):
         model.finish()
         self.assertEqual(model.fee_keys, {(5, ZERO)})
         model.begin(fixtures.ROLES, [ZERO, addr(20)], [ZERO],
-                    (22, fixtures.h(1022), fixtures.h(1), fixtures.h(2)), fee_intake_version=1)
+                    HandoffBoundary(22, fixtures.h(1022), fixtures.h(1), fixtures.h(2),
+                                    fixtures.h(22), 99990, addr(1), addr(101), 2, 3), fee_intake_version=1)
         self.assertEqual(model.fee_keys, set())
         # Constructor/admission prefunds and imported ownership are not income,
         # new activations or a second mint of the same economic position.

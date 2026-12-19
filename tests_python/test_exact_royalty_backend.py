@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from frontend_api.lineage import HandoffBoundary
 from frontend_api.earnings import Earnings
 from frontend_api.earnings_checkpoint import decode, encode, SHARED
 from frontend_api.earnings_replay import Replay, SCALE, ticket_amount
@@ -196,12 +197,13 @@ class ExactReplayTests(unittest.TestCase):
         m=self.model();self.open(m,7)
         consume(m,event('royalties','InitialRoyaltiesAllocated',(addr(21),),(0,3,6),31),timestamp=5001)
         consume(m,event('handoff','Frozen',(1,addr(1)),(),40),timestamp=6000)
-        consume(m,event('handoff','Retired',(1,addr(1)),(2,),41),timestamp=6001)
+        consume(m,event('handoff','Retired',(1,addr(1)),(2,),41,1),timestamp=6001)
         starts=dict(m.ticket_offsets);cursor=m.royalty_cursors[ZERO]
-        activation=event('handoff','Activated',(1,addr(1)),(2,),50)
-        lower=(50,activation['transactionHash'],activation['topics'][1],'0x'+activation['data'][2:])
+        activation=event('handoff','Activated',(1,addr(2)),(2,),41)
+        lower=HandoffBoundary(41,activation['transactionHash'],activation['topics'][1],'0x'+activation['data'][2:],
+                              activation['blockHash'],6001,addr(2),addr(1),0,1)
         m.begin(ROLES,[addr(20)],[ZERO,addr(21)],lower,royalty_settlement_version=4)
-        consume(m,activation,timestamp=7000)
+        consume(m,activation,timestamp=6001)
         self.assertEqual(m.activation_order,[22,11,33])
         self.assertEqual(m.ticket_offsets,starts)
         self.assertEqual(m.royalty_cursors[ZERO],cursor)

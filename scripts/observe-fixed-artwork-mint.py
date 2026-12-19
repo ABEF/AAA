@@ -14,7 +14,8 @@ from zzz_ops import deployment_plan as D, opensea_drop as drop
 from zzz_ops import production_observer as chain
 from zzz_ops.abi import address, calldata, keccak256, word
 from zzz_ops.protocol_policy import DOMAINS
-from zzz_ops.production_v15 import CONFIG_TYPES, configuration_hashes
+from zzz_ops.production_v15 import CONFIG_TYPES
+from zzz_ops.v12_preseal import mint_commitments
 from zzz_ops.rpc import Rpc
 from zzz_ops.work_budget import Budget, request_scope
 
@@ -201,12 +202,7 @@ def expected(plan, manifest, a):
     end = int(config['publicEnd']) if plan['mint_end_revision'] else 0
     sale = (price, recipient, 0, plan['sale_revision'])
     mint = keccak256(bytes.fromhex(''.join(chain._word(x) for x in (a['protocol_policy'], *sale))))
-    commits = configuration_hashes(
-        {'helpers': {'seadrop_mint': {'address': a['seadrop_mint']}},
-         'modules': {r: {'address': a[r]} for r in ('access', 'nft')}},
-        dict(mint_config=config, expected_mint_price_wei=price, sea_drop=D.SEADROP,
-             sea_drop_runtime_hash=D.SEADROP_HASH, revision=plan['helper_revision'],
-             configuration_review_hash=manifest['review_hash']))
+    commits = mint_commitments(a, manifest, plan['helper_revision'])
     calls = []
 
     def add(role, signature, values, *args):

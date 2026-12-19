@@ -4,6 +4,7 @@ from fractions import Fraction
 import random
 import unittest
 from types import SimpleNamespace
+from frontend_api.lineage import HandoffBoundary
 from frontend_api.earnings import Earnings
 from frontend_api.earnings_exact_lp import ExactReplay
 from frontend_api.history import HistoryError,ZERO
@@ -33,6 +34,15 @@ class Feed:
         raw='0x'+''.join(word(v) for v in data)
         self.model(self.roles[role],topics,raw,1,'0x'+'aa'*32,100,'0x'+f'{self.tx:064x}',self.index)
         return {'topics':topics,'data':raw}
+
+    def boundary(self, source, destination, handoff, root, imports=0):
+        # Both event streams are replayed separately. Activated is earlier
+        # in the same receipt, although its stream is consumed second.
+        retired = self.index
+        self.index -= imports + 2
+        return HandoffBoundary(1, *('0x'+format(int(n, 16) if isinstance(n, str) else n, '064x')
+                                     for n in (self.tx, handoff, root)),
+                               '0x'+'aa'*32, 100, source, destination, retired-1, retired)
 
     def mint(self,identifier):self.emit('nft','Transfer(address,address,uint256)',[ZERO,OWNER,identifier],[])
 
@@ -195,7 +205,7 @@ class ExactLPBackendTests(unittest.TestCase):
         f.emit('handoff','Retired(bytes32,address,bytes32)',[handoff,destination],[root])
         f.model.finish();before=copy.deepcopy(f.model.account_totals)
         f.roles={r:'0x'+f'{i:040x}' for i,r in enumerate(ROLES,501)}
-        f.model.begin(f.roles,[ZERO,ZZZ],[ZERO],(1,'0x'+f'{f.tx:064x}',handoff,root),fee_intake_version=1,royalty_settlement_version=4)
+        f.model.begin(f.roles,[ZERO,ZZZ],[ZERO],f.boundary(OTHER,destination,handoff,root,imports=1),fee_intake_version=1,royalty_settlement_version=4)
         f.emit('nft','Transfer(address,address,uint256)',[ZERO,OWNER,IDS[0]],[])
         f.emit('handoff','Activated(bytes32,address,bytes32)',[handoff,OTHER],[root])
         self.assertEqual(before,f.model.account_totals);self.assertEqual((16,2),f.model.components(IDS[0],ZERO))

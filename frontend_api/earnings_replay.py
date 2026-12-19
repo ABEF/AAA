@@ -2,6 +2,7 @@
 from collections import defaultdict
 from math import gcd
 
+from frontend_api.lineage import HandoffBoundary
 from frontend_api.history import HistoryError, _topic_address
 from zzz_ops.abi import decode_words, keccak256
 from zzz_ops.work_budget import checkpoint
@@ -160,6 +161,11 @@ class Replay:
         self.lower, self.started = lower, lower is None
         if lower is not None:
             require(self.retired, 'Previous earnings epoch was not retired')
+            require(isinstance(lower, HandoffBoundary) and
+                    0 <= lower.activated_index < lower.retired_index and
+                    self.retirement == (lower.number, lower.transaction, lower.handoff, lower.root,
+                                        lower.block_hash, lower.timestamp, lower.destination, lower.retired_index),
+                    'Indexed retirement differs from verified receipt')
             require(all(cohort == set(self.weights) for cohort in self.cohorts.values()),
                     'Canonical royalty cutoff left deferred eligibility')
             if self.royalty_settlement_version != 4:
@@ -171,6 +177,7 @@ class Replay:
                     self.ticket_offsets[i] = cursor
                     cursor += self.weights[i]
         self.frozen = self.retired = False
+        self.retirement = None
         # A usable checkpoint cannot contain an in-flight transition.
         # Keep the attempt identity local to this epoch's replay.
         self.freeze_attempt = None
@@ -214,8 +221,11 @@ class Replay:
         d = [int(x, 16) for x in values]
         if not self.started:
             if role == 'handoff' and name == 'Activated':
-                number, tx, handoff, root = self.lower
-                require((block, transaction, topics[1].lower(), '0x'+values[0]) == (number, tx, handoff, root),
+                boundary = self.lower
+                require((block, transaction, topics[1].lower(), '0x'+values[0], block_hash, timestamp,
+                         _topic_address(topics[2]), log_index) ==
+                        (boundary.number, boundary.transaction, boundary.handoff, boundary.root,
+                         boundary.block_hash, boundary.timestamp, boundary.source, boundary.activated_index),
                         'Earnings epoch activation differs from verified retirement')
                 self.started = True
             # Import Transfers/backing/constructor prefunds are not new earnings.
@@ -243,6 +253,8 @@ class Replay:
                 require(self.frozen and not self.pending_recovery, 'Retirement lacks settled cutoff')
                 require(self.freeze_attempt == (t[0], _topic_address(topics[2])),
                         'Retirement differs from frozen handoff')
+                self.retirement = (block, transaction, topics[1].lower(), '0x'+values[0],
+                                   block_hash, timestamp, self.freeze_attempt[1], log_index)
                 self.retired = True
             else:
                 raise HistoryError('Unexpected successor activation in earnings epoch')

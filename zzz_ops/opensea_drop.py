@@ -278,6 +278,9 @@ def prepare(request, root=ROOT, *, source_capsule=None):
     if normalized['creator_payout_address'] in (normalized['nft_contract'], normalized['seadrop']):
         raise ValueError('Creator payout cannot be the minting contracts')
     _hex(request['seadrop_runtime_keccak256'], prefix=True)
+    # The ERC-721 has neither an ETH receiver nor onERC721Received.
+    if fee and normalized['fee_recipient'] == normalized['nft_contract']:
+        raise ValueError('The collection cannot receive the ETH platform fee')
     _hex(request['review_notes_sha256'])
     windows = [ _window(request[name + '_window']) for name in ('team', 'allowlist', 'public') ]
     if any(int(windows[i]['end']) >= int(windows[i + 1]['start']) for i in range(2)):
@@ -298,6 +301,8 @@ def prepare(request, root=ROOT, *, source_capsule=None):
     if (len(set(team_addresses)) != len(team_addresses) or len(set(allowlist)) != len(allowlist) or
             set(team_addresses) & set(allowlist)):
         raise ValueError('Team and allowlist must contain unique, distinct addresses')
+    if normalized['nft_contract'] in team_addresses or normalized['nft_contract'] in allowlist:
+        raise ValueError('The collection cannot receive its own safe mint')
     listed_team = sum(int(item['quantity']) for item in team)
     if listed_team > team_quota or len(allowlist) > allow_quota:
         raise ValueError('Proof entitlements exceed their explicit phase allocation')
@@ -438,6 +443,8 @@ def review_mint(request, root=ROOT, *, source_capsule=None):
             recipient != minter or words[3] != quantity or
             quantity > int(declared['max_batch'])):
         raise ValueError('Mint calldata differs from intended NFT, recipient or quantity')
+    if recipient == nft:
+        raise ValueError('The collection cannot receive its own safe mint')
     if recipient != caller and caller not in declared['allowed_payers']:
         raise ValueError('Delegated mint payer was not reviewed')
     window = declared[phase + '_window']
