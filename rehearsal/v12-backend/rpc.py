@@ -246,7 +246,7 @@ def _unique(rows):
     return result
 
 
-def _requests(payload):
+def _requests(payload, safe=99):
     batch = type(payload) is list
     requests = payload if batch else [payload]
     if not 1 <= len(requests) <= 16:
@@ -266,7 +266,7 @@ def _requests(payload):
         elif requests[0]['method'] == 'eth_getBlockByNumber':
             if len(requests) != 2 or any(
                     r['method'] != 'eth_getBlockByNumber' or len(r['params']) != 2 or
-                    r['params'][1] is not False or r['params'][0] not in ('0xa','0x63')
+                    r['params'][1] is not False or r['params'][0] not in ('0xa',*(hex(i) for i in range(99,min(110,safe)+1)))
                     for r in requests):
                 raise ValueError('Unexpected live anchor pair')
         elif (requests[0]['method'] == 'eth_call' and type(requests[0]['params'][0]) is dict
@@ -316,7 +316,7 @@ class _ReadOnly(BaseHTTPRequestHandler):
                 raise ValueError('Invalid fixture RPC transport')
             payload = json.loads(self.rfile.read(size), object_pairs_hook=_unique)
             batch = type(payload) is list
-            requests = _requests(payload)
+            requests = _requests(payload,lab.rpc.safe)
             chain = requests[0]['method'] == 'eth_chainId'
             shape = (batch, len(requests))
             if not chain and self.preflight != shape:

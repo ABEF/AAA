@@ -1,0 +1,42 @@
+{
+  "capture": "31e48d57af210573f3e9623ef7a5bbf6fa8f85527c991dad554bc157ce0df6f8",
+  "cases": [
+    "due_at_300_cancelled_at_301",
+    "cold_start_requires_reset",
+    {
+      "case": "after",
+      "charged_wei": 544824,
+      "healthy_poll_seconds": 60,
+      "new_nonce": 0,
+      "new_simulations": 4,
+      "old_journal_preserved": true,
+      "old_nonce": 1,
+      "old_schedule_discarded": true,
+      "successful_harvest": false
+    },
+    {
+      "case": "public_harvest",
+      "charged_wei": 6300000,
+      "healthy_poll_seconds": 60,
+      "new_nonce": 0,
+      "new_simulations": 4,
+      "old_journal_preserved": true,
+      "old_nonce": 1,
+      "old_schedule_discarded": true,
+      "successful_harvest": true
+    }
+  ],
+  "release": {
+    "browser": 11,
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "keeper": {
+      "approval": false,
+      "scope": "named source files only",
+      "source_count": 38,
+      "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+    },
+    "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+    "services": 166
+  },
+  "scope": "Real unsigned keeper and new journals. Modeled RPC, clocks, roles and receipts."
+}

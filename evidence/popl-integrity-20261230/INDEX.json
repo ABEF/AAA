@@ -1,0 +1,85 @@
+{
+  "budget": "Existing local gas envelopes only. No provider, posting fee, actual inclusion or maximum workload qualification.",
+  "controls": [
+    "Initial reset harness lacked process visibility, then did not account for two fresh nonce-only senders and their absent storage. Final verification requires exact 4/7 actor nonces and checks all contract storage.",
+    "History harness initially hashed a mutable Access buffer, modifying the fixture. The corrected fixture hashes an immutable copy and verifies its original code.",
+    "The wrong-call model initially expected transaction verification before confirmation depth. The final model checks an early sender mismatch and a confirmed calldata mismatch independently."
+  ],
+  "evidence": {
+    "BUCKETS.json": "4cc524abfcb6bebbe45f21f6b4b0b4ab978e06a0489bc8e65acabd60d23f8da3",
+    "HANDOVER.json": "547bf54e8ab4103ae67837ff34a092b632392bfaf209ac360d43efc6fbe42b33",
+    "RESET.json": "c28fe6169c8c4ce0c1284b6b109cfae70e340b08d96135ef24689d22f36e757a"
+  },
+  "preseal": {
+    "before": "A synthetic 28th module event adding ETH again passed the former history checker. The token contract rejects duplicate admission.",
+    "result": "Four new methods passed. Original fixed-artwork fixture, 39 instances, injected RPC. Full capacity 1 native + 64 ERC20 after reviewed expansion. Four passes, 60s / 256 calls / 512 HTTP attempts per pass. No approval or live permissions inferred.",
+    "verified_methods": [
+      "tests_python.test_v12_preseal.Composition.test_full_royalty_capacity_split_across_original_four_passes",
+      "tests_python.test_v12_preseal.Composition.test_duplicate_native_and_premature_expansion_are_rejected",
+      "tests_python.test_v12_preseal.Composition.test_inconsistent_last_erc20_and_count_are_not_accepted",
+      "tests_python.test_v12_preseal.Composition.test_authority_and_module_histories_must_agree_on_shared_block"
+    ]
+  },
+  "production_approved": false,
+  "release": {
+    "current": {
+      "build": "guarded-fixed-artwork-20261214",
+      "manifest_sha256": "eeeec723faae1cdf73d8738ea13a9a16b37f29bedd3416f48e1029373d897641",
+      "name": "PoPL",
+      "offline_only": true,
+      "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "production_approved": false,
+      "sources": 101
+    },
+    "earlier_fixture": "LP and on-chain reset projected using previous assembly. Guarded history uses its unchanged compiler and current observer source. No earlier pre-seal evidence applies to changed checks.",
+    "prior": {
+      "build": "guarded-fixed-artwork-20261214",
+      "manifest_sha256": "53b8f46cd5fc6ca67da6029e6b7aff33676a9bf319baff278b54c0c6b5f52a9a",
+      "name": "PoPL",
+      "offline_only": true,
+      "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "production_approved": false,
+      "sources": 101
+    },
+    "prior_assembly_scripts": {
+      "bundle.py": "b1aea4665f177a056833463bcf986f7925aeca6cf715247067e9805b5326c275",
+      "popl-release.py": "4738e1a369c132a71eda99fe2c55afbc1f6f241fd87f170c0cb33ef3ac33cdbb"
+    },
+    "service_changes": {
+      "scripts/observe-fixed-artwork-mint.py": {
+        "current": "ca4a0cef611bc726f9e712415a490a12cf5273bd3872c26c5358385bbfdea6e1",
+        "previous": "702040a86d1de4cbe3f62faffdb643bd2a0e47ca59889ffa9ad812d2b50333f0"
+      },
+      "zzz_ops/v12_preseal.py": {
+        "current": "7dbec3c567906121de7be7882035a7f80e2654fa1840eb7b77ae1e79cf27ebac",
+        "previous": "2659b38b648ac2313b07bcb1c0973e21fed052dda0ef1fc1ff8e0faef973388f"
+      }
+    },
+    "unchanged": "101 compiler sources, compiler output, 38 keeper files, 11 website files, 2168 distinct image files. Reassembled current release and separately checked capsule admission with 166 supporting files."
+  },
+  "scope": "Offline and projected only. Synthetic markets, two owners, injected RPC and temporary journals. No rollout, deployment, sealing or signing. No earlier release proof is upgraded.",
+  "sources": {
+    "rehearsal/popl-integration/bundle.py": "e096dc9762b429b23d9f3a545c892d151be5165f9a3e45f5d586f7ef965a8f76",
+    "rehearsal/popl-integrity/ack.py": "1d10a7bac09c5ace9aa68f82e53ac5924152d4fc09e019237c7e97cd7e0027aa",
+    "rehearsal/popl-integrity/buckets.py": "efe2a43f209de2e10aa81f4c35bcc86ca7f0d2c5ea5ae61e5bc50e93a2314e5b",
+    "rehearsal/popl-integrity/exercise.py": "9a827d7b19c18154545966d756b4bbac4726c4d39c1336412aea956432b601cb",
+    "rehearsal/popl-integrity/handover.py": "1ef6aa82b964f7c68f21128cf25f903c4a77f4484c1583c66e53c3eea8dba7f5",
+    "rehearsal/popl-integrity/reset.py": "9b6f09ca373b950ceeddd014619bb627c17abc5eca6dec4708f00c1706ef7830",
+    "rehearsal/popl-integrity/reverse.py": "8b3413b844dce8e5950622425c883a656790b23228c0666df63a7befc312e2da",
+    "rehearsal/popl-next/competition.py": "67781a2f34bd9c5d79cf094a2845767d72ef7b651c82827dd1599559d987704e",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-guard-graph/graph.json": "0b88797cfbee0bf255f3172a24696235ddeac97f205456e44685f164f060fafd",
+    "rehearsal/v12-keeper/replay.py": "927a570e3a69f2874bc2fd76aff72214335e91c7324070b3b2f83f4c7d5178e2",
+    "rehearsal/v12-rotation/rotation.py": "da8a8887d9952a4388f9d454077eb729db5fd78680f44eba0b544df02dad4e07",
+    "release/popl.json": "eeeec723faae1cdf73d8738ea13a9a16b37f29bedd3416f48e1029373d897641",
+    "scripts/observe-fixed-artwork-mint.py": "ca4a0cef611bc726f9e712415a490a12cf5273bd3872c26c5358385bbfdea6e1",
+    "scripts/popl-release.py": "d00dd832ebb8eb4b30a798a03fe982eea703e695fcba88d72852ca4c2ca60172",
+    "tests_python/test_fixed_mint_observation.py": "32344d6d3329bf084b0d5610f7d2efa255fc0c70af3f30f691c809da672042f5",
+    "tests_python/test_v12_authority.py": "bd51dfd65c08f701fae79d01a8186277cf1b7fa7ff3d52b80a8b6cfaecde5752",
+    "tests_python/test_v12_preseal.py": "f2af0761b637831855d79d44a9ee0fc9b75a1350c076a9220e408a275d563a9d",
+    "zzz_ops/guarded_v12.py": "50ad1b4cf898529e6b4e2c0d3d5df3f8ff9933672afc39a42c1c8ec5ed254b22",
+    "zzz_ops/v12_authority.py": "9b71b8056031d08ed3d1dffeeaf6c5fbe46c716af239cbd227d0ea60205263a1",
+    "zzz_ops/v12_policy_history.py": "55a21db492bd7319adedc2b84570f44b9f8fcb7291e79bf8a96cc2e691e7c823",
+    "zzz_ops/v12_preseal.py": "7dbec3c567906121de7be7882035a7f80e2654fa1840eb7b77ae1e79cf27ebac"
+  }
+}

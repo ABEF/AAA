@@ -19,11 +19,23 @@ is required for offline checks.
 
 ## Review the V12 portfolio
 
-Use the [separate V12 source](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f/v12)
+Use the [manifest-matched V12 source](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
 and [browser procedure](FRONTEND_API.md#v12-browser-profile). Leave the public
 release null and the shared signer Anvil-only. The existing demo and hosted
-integration have no dependency on this directory. No keeper job or contract
-call is needed for this review.
+integration have no dependency on this directory. Portfolio review uses
+read-only calls and requires no keeper transaction. For a mixed wallet, follow the
+[exit and balance checks](#resume-a-four-bucket-exit-and-check-the-wallet) and the
+[unsigned payout inventory](#reconcile-a-ready-exit-before-another-payment).
+
+For the [updated read-only listener](FRONTEND_API.md#public-inputs-for-aggregate-wallet-reads),
+build and review a fresh checkpoint from the matched package. Never reuse
+a checkpoint under a new source hash. Stop if startup admission fails.
+On expiry discard every partial page and start again at a new confirmed
+block. A stale snapshot cannot be made valid by increasing a timeout.
+For the [paired reader](#check-paired-wallet-reads), record the first successful
+protocol response, click-to-result time and final block age separately.
+[Resume Claim all](CLAIM_PLANNING.md#resume-after-an-interruption) from
+confirmed ownership and amounts. A preview never marks a claim paid.
 
 | Operator action | Inputs and checks | When to stop or retry |
 | --- | --- | --- |
@@ -155,6 +167,32 @@ A pause alone does not clear nominations or grants.
    recipient fields again at a fresh confirmed block. After acceptance only the
    new authority can initiate a return. There is no bootstrap rescue after sealing.
 
+#### Check both outcomes after a wallet change
+
+A pause leaves the mint-payment nominee able to accept. Even a confirmed
+cancellation with an empty pending field can follow a successful acceptance.
+Check the full `salePolicy()` tuple, revision, accepted recipient and receipt
+order. In the [two orderings](../evidence/popl-integrity-20261230/TURNOVER.json),
+cancelling first kept the intended recipient at revision 3. Accepting first
+and then cancelling cleared the pending field at revision 4 but left the
+other recipient active. Restoring the intended wallet required a new
+nomination and its acceptance. Use actual revisions for the real review.
+Reconcile every intervening mint before resuming checkout.
+
+If `preparationActive()` is true, keeper revocation and governance acceptance
+can both fail. Stop the affected worker and secure its signer. Check
+`canonicalState()` and the current notice. Only if abandoning a still-active
+preparation in state 0 is separately approved may current governance call
+`Access.cancelPreparation(Access.preparationHash())` using the confirmed
+bytes32 notice. Recheck the notice, pause and grants. Cancelling leaves
+the pause intact. A frozen replacement requires its own recovery procedure.
+
+For a contract wallet, inspect the inner call result, nonce, threshold,
+events and final getters even when the outer receipt succeeded. In the
+two-of-three test wallet a failed inner acceptance consumed a nonce.
+Discard stale approvals and have the available quorum review the fresh
+transaction. Test your actual wallet separately.
+
 ### Check the controls that can strand an operation
 
 | Decision | Required evidence and response |
@@ -228,9 +266,29 @@ for the indexer, API, website and keeper review. Check the exact manifest first.
 Use the [compiled interface check](DEPLOYMENT_PREPARATION.md#check-the-compiled-interface)
 to compare the operator table with this build. After a reader update, create
 and review a new matching checkpoint before changing any service.
-The earlier 165-file support set omitted `indexer/monitor.py`. The current
-166-file set includes it. A missing import, changed file or unverified runtime
-stops review. Never copy a missing component from a different release.
+The 165-file support set omitted `indexer/monitor.py`. The 166-file revision
+restored it. The current manifest pins **175 support files**, including the
+unsigned payout tools and batch reader. [Reconstruct the staged release](DEPLOYMENT_PREPARATION.md#reproduce-the-staged-release)
+from both source indexes and verify every file against the reviewed assembly.
+Stop on missing imports, changed files or unverified runtimes. After publication,
+repeat in clean checkouts of both approved commits before considering adoption.
+
+Run `python -I -B rehearsal/popl-complete/clean.py --check-index --reference REVIEWED_ASSEMBLY --website ../../aaa-website`
+before building. A nonzero exit blocks release. Exit 2 lists missing and
+differing inputs in each index. Check the owning repository and review both
+staged and unstaged diffs. Keep unrelated staging intact. A successful static
+import check, `--inspect` or `--worktree` alone cannot clear this block.
+Require the full [staged build receipt](DEPLOYMENT_PREPARATION.md#reproduce-the-staged-release)
+for the selected commit pair. This needs no service restart.
+
+For [this release](../evidence/popl-offline-20261231/STAGED.json), expect
+243 AAA and 2,179 website inputs, 39 local dependencies, zero missing or
+differing inputs and 2,464 matching output files. Check the full digest and
+`equal=true`. After staging, run `python scripts/check-python-publication.py --index`.
+Check the actual proposed commits separately. Even a matching assembly omits
+files outside the release selection. Review unrelated staging before committing.
+Use the [checkout procedure](DEPLOYMENT_PREPARATION.md#check-a-published-release-pair)
+when Git changes line endings. Never resolve a mismatch by repinning the build.
 
 | Check | What to compare | Stop and recover |
 | --- | --- | --- |
@@ -255,6 +313,942 @@ uses a simulated three-year portfolio and a **separate** four-wallet history.
 It needs no signer, running service, restart or live configuration. The simulated
 duplicate-call check is a lab assertion only. For a real unresolved transaction
 verify the existing hash before considering another action.
+
+### Check accounting across contribution targets
+
+Changing `PoolRegistry.contributionPool()` changes where new contributions
+are allowed. An older bucket can still hold principal and earn fees. Keep it
+in monitoring, valuation, harvest and recovery until its balances are resolved.
+Never resubmit a draft for a previous pool. Re-read the NFT's bucket and the
+current target before preparing a new review. A change of target alone does
+not move a holder's existing shares.
+
+1. For each funded `bucket` (uint256), capture `Vault.group(bucket)` and
+   `Vault.bucketTotalShares(bucket)` at one confirmed hash. Match the latter
+   against the sum of `Vault.sharesOf(nftId)` for that bucket and the weight
+   of `Rewards.allocationTree(bucket)`. Tree 0 counts all eligible NFTs once.
+2. Follow the main ID and `Liquidity.secondaryId(mainId)` if nonzero. Verify
+   both position owners and ranges. Calculate [gross fees](ECONOMICS.md#fees-during-an-lp-increase)
+   separately by leg and currency. Use pre-call state and ordered events or
+   a reviewed replay to include fees from a swap inside the same call.
+   A latest-block quote cannot reconstruct the order.
+3. Reconcile `FeesCollected`, per-bucket dust and compound, buyback, individual
+   and collective liabilities in raw ETH and ZZZ units. New deposits must
+   settle incumbents before `SharesAdded`. On a partial claim match the
+   actual payout, decrease in that liability and the unclaimed currency
+   independently. A holder in another bucket can receive collective credit
+   without receiving any personal fees from this bucket. Check the
+   19-to-20 raw-unit carry for each currency independently. Do not
+   re-count yesterday's dust as new fees when today's harvest completes
+   the split. Before membership changes, check the old dust in every
+   bucket and confirm the new member has no earlier credit.
+4. On disagreement stop affected automation, retain both snapshots, receipts
+   and pending journals, and reproduce from the last verified block. Resolve
+   first, then prepare a new simulation. Never repair balances by sweeping
+   idle assets or rounding away small claims.
+
+For changed fee or payout code, the [offline controls](../TODO.md#offline-replacement-and-accounting-checks)
+use a matching guarded capsule and synthetic inputs. Run only the affected
+check from the repository root. These commands do not connect to a node.
+
+~~~sh
+python3 -I -B rehearsal/popl-integrity/test_asymmetric.py /review/NEW-PoPL
+python3 -I -B rehearsal/popl-dense/test_payout_review.py /review/NEW-PoPL
+~~~
+
+[Two-bucket evidence](../evidence/popl-integrity-20261230/BUCKETS.json)
+covers synthetic markets. No service restart is needed for these reads.
+
+### Resume a four-bucket exit and check the wallet
+
+Use [collective exit](HOLDER_COLLECTIVE_EXIT.md) only after an explicit
+governance decision. Beginning exit permanently ends the option to reopen LP.
+To keep operating with one main position, use the separate residual
+consolidation procedure. Do not start exit to troubleshoot a read problem.
+
+| Confirmed state | What to check before proceeding |
+| --- | --- |
+| Closing (1) | At one block, match `Migration.settlementBucketCount()` and `settlementBucketAt(i)` to each `bucketSettlement(bucketId)`. Skip closed buckets. Verify both legs, attributed idle and pending compound. Recompute raw ETH and ZZZ floors and deadline for each remaining `closeBucket`. An NFT in a closed bucket can already say **LP exited** while another still has live LP. |
+| Allocating (2) | Read `allocationCursor()`. Resume `allocatePrincipal(32)` from the contract cursor. It walks mint ordinals, including dormant ones. Allocation can exist before payout is enabled. Preserve each bucket's running share count across batches. |
+| Ready (3) | Resolve each ordinal with `NFT.tokenAtOrdinal(n)`. Check the full token ID, `ownerOf(id)`, `principalOf(id)` and `claimablePrincipal(id)`. Retry only positive, unpaid IDs through governance `distributePrincipal(ids)`. A transferred unpaid NFT follows its current owner. A paid one stays paid. An allocated zero is complete. |
+
+For a bucket with total shares `S`, each returned asset amount `A`,
+preceding shares `p` in that bucket and NFT shares `q`, the allocation is
+`floor((p+q)×A/S) − floor(p×A/S)`. Use full-precision integers and count only
+that bucket's shares. NFT rarity and number of wallets do not enter this calculation.
+After interruption check the saved transaction and receipts first. Use the
+reviewed distribution gas budget. A low estimate can pay nobody. In the
+four-bucket run even the padded estimate fell below measured usage in all
+34 distribution calls. Simulate the intended IDs at the exact reviewed gas
+limit and check payment count, recipients, both amounts and deferrals. Reduce
+the batch and review again if the budget cannot cover the work. Reconcile
+both remaining totals against every unpaid row and actual backing before retry.
+A recipient failure leaves both legs backed. See the [owner fallback](HOLDER_COLLECTIVE_EXIT.md).
+
+When comparing the wallet, use the same confirmed block and current owner.
+**Allocated**, **claimable** and **paid** are distinct. Principal never adds
+to rewards or generated fees. After a reward claim the balance falls while
+all-time earnings remain. Missing token prices can make USD unavailable even
+when raw units are claimable. If the reader rejects a mismatch, discard the
+view, record the block and release identity, and compare the raw responses
+with [the wallet rules](FRONTEND_API.md#v12-browser-profile). A refresh
+reads again. It does not retry payments. No service restart is needed for
+these checks. [Isolated exercise](../evidence/popl-four-20261230/INDEX.json).
+
+#### Reconcile a Ready exit before another payment
+
+Run the [read-only reconciler](../scripts/reconcile-principal.py) from a
+matching checkout or the new PoPL assembly. Use a private, access-controlled
+directory. Keep the actual operator wallet disconnected. The command needs
+the same reviewed source, read configuration and manual policy as the
+[management preparer](MANUAL_LP_PREPARATION.md#custody-and-terminal-management-selections).
+Use the **current** governance wallet in the policy, including when a
+previous governor made the payment. Schema 2 supports historical direct
+payments and direct holder fallback receipts. Keep schema 1 with its
+original release. Contract-wallet execution requires a separate review.
+
+~~~sh
+python -I -B scripts/reconcile-principal.py --fixed-artwork-source /review/NEW-PoPL --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --batch "$CONFIRMED_DISTRIBUTION_HASH" --output NEW_PRINCIPAL_CHECK.json
+~~~
+
+| Input | Meaning |
+| --- | --- |
+| `--fixed-artwork-source` | Verified PoPL directory with guarded compiler output and management catalogue. |
+| `--read-config` | Exact reviewed chain, deployment hash, RPCs, confirmations, contract and currency identities. |
+| `--policy` | Matching manual policy with current governance, reviewed source, extra runtime pins and fee policy. No signer material. |
+| `--batch-reads` | Optional. Read up to 32 NFTs per pinned simulation. The default uses separate calls. This flag never sends a batch or supplies a transaction hash. |
+| `--batch` | One direct governance `distributePrincipal` transaction hash, including a previous governor. |
+| `--owner-claim` | One direct owner `claimPrincipal(id,recipient)` transaction hash. The specified recipient may differ from the owner. |
+| `--inventory-only` | Inspect Ready balances even with contract or delegated governance. No batch suggestions, transaction construction or wallet approval. |
+| `--output` | A new private filename. The tool refuses overwrite. Preserve the result with your receipt evidence. |
+
+Repeat the two receipt flags for up to **32 distinct hashes combined**,
+each `0x` and 64 hex digits. Omit both for current ledger reads only. For
+example, after a handover use the same command with
+`--batch "$OLD_TX" --owner-claim "$HOLDER_TX" --batch "$NEW_TX"` and a
+fresh output. Never substitute the outer hash of a multisig operation or
+an internal call. Use `--inventory-only` without those hashes for the
+ledger and validate the wallet execution independently.
+
+For each historical direct batch the provider must supply pinned code,
+authority state and canonical logs at the receipt block. If governance
+changed in that block, the reader follows ordered `GovernanceAccepted`
+events from the parent through the final state. A change inside the payment
+transaction, missing history or contradictory evidence stops review.
+Archive failures never justify substituting today's authority. Confirm the
+[direct receipt checks](../evidence/popl-integrity-20261230/RECEIPT_TURNOVER.json)
+against your own provider before use.
+
+1. Resolve any pending transaction using the existing journal and wallet.
+   Stop on an unknown, missing, reverted or reorganized receipt. The tool
+   checks supplied hashes only. It cannot discover omitted or pending sends.
+2. Require Ready (3). The reader checks every full token ID in mint order
+   at one confirmed block, including dormant NFTs. It verifies each bucket's
+   cumulative rounding and both remaining totals against unpaid units and
+   actual ETH/ZZZ backing. Extra deposits do not increase allocations.
+   Each page covers up to 32 NFTs under the existing management read limits.
+   All pages share the original expiry, at most 120 seconds. Discard a failed
+   run. Use a fresh file and a provider with adequate confirmed history.
+3. Read `columns` for the row order in `positions`. Amounts are integer wei
+   and raw ZZZ units. `bucket_index` is zero-based in
+   `terminal.settlement_buckets`, null for dormant NFTs. `paid` and `zero`
+   need no payment. `unpaid` follows the current owner. Receipt outcomes
+   identify the recipient at payment. A fallback receipt also identifies the
+   owner who called it in `sender`. Neither field proves current ownership.
+4. `deferred` means a push failed. `no_event` can mean an already settled ID,
+   zero value or a stop before payment. A known unpaid ID skipped before a
+   later event in the same selection is inconsistent. Stop and compare
+   canonical history, including later payments and claims. Only the ledger
+   determines what remains payable. In `principal_inventory` stop here.
+   Direct `principal_reconciliation` lists deferred unpaid IDs individually
+   in `for_fresh_review.previously_deferred`.
+5. For each `for_fresh_review.standard` group, copy its decimal-string ID
+   array to `parameters.nft_ids` in a **fresh** `distribute_principal` selection.
+   Use [the exact input template](MANUAL_LP_PREPARATION.md#prepare-one-management-action).
+   Never send the inventory as calldata. Simulate the intended group at the
+   actual reviewed gas limit, check recipients and paid count, and reduce
+   the group if necessary. After each confirmed batch, rerun against the
+   new state. Recheck every transfer, pending hash or change of authority.
+   The report cannot approve, sign, send or restart anything.
+
+##### Check for omitted direct payouts
+
+Use this additional offline check after an interruption or if the receipt
+list may be incomplete. First preserve the opening and closing confirmed
+Ready reports. The closing report must include every successful direct
+batch and holder fallback in the interval, even a batch that paid nobody.
+
+~~~sh
+python -I -B scripts/check-principal-interval.py --before START.json --after END.json --history PRIVATE_DIR
+~~~
+
+Run from the matching trusted checkout. Follow [the capture table](HOLDER_COLLECTIVE_EXIT.md#check-a-confirmed-payout-interval)
+for each block after START through END. Supply full transactions, independent
+headers, filtered Migration logs and each direct receipt. Include a confirmed
+failed call separately with `--reverted 0xHASH` only after reviewing its cause.
+The checker accepts at most 128 blocks, 4,096 transactions and 32 direct
+hashes, including failures. Keep files within 512 KiB each and 16 MiB total.
+Use consecutive confirmed intervals without gaps if needed.
+
+Stop on any missing call, changed allocation, unexpected log, conflicting
+anchor or unexplained balance. Preserve both reports and the history digest.
+Reconcile the original wallet, recheck confirmations and rebuild the affected
+capture before preparing another payment. This review cannot discover pending
+sends or prove internal wallet calls, provider completeness or chain finality.
+A successful review leaves unpaid NFTs owed and authorizes no transaction.
+
+**If one contract owner keeps failing**, distinguish a short batch budget
+from a recipient that needs more than `ProtocolPolicy.payoutGas()`. Try an
+unsigned single-ID simulation with the same limits and inspect the inner
+call. Splitting the batch does not raise its per-owner allowance. Check the
+receiver's ETH handling and the ZZZ transfer separately. In the [wrapper
+exercise](../evidence/popl-integrity-20261230/WRAPPER.json) two attempts
+to the same contract deferred at 180,000 gas. Both assets stayed backed.
+Keep those IDs isolated and let healthy payouts proceed. Only the current
+owner may call `Migration.claimPrincipal(id,recipient)` with the full
+uint256 NFT ID and a compatible nonzero recipient other than Migration.
+A transfer moves an unpaid right to the new owner. Confirm the two amounts
+and paid flag before preparing another batch. Never raise gas automatically.
+
+**Faster inventory.** Add `--batch-reads` to the same command for a reviewed
+provider that supports a contract creation simulation at an exact canonical
+block hash. The helper exists only inside `eth_call`. Never deploy or sign it.
+Each page reads eight getters per ordinal with 50,000 gas per getter and a
+24M outer read allowance. Check `principal_read_profile=static_page_1`.
+A changed helper, failed getter, malformed page or expired anchor stops the
+entire review. There is no automatic fallback. If the provider cannot simulate
+the helper, start a separate review without the flag. Never splice pages.
+
+**Prepare one smaller payout.** After resolving pending transactions and
+checking the inventory, select 1–32 distinct, full on-chain IDs from the
+same review. Use decimal strings, never mint ordinals, wallet addresses
+or a hand-entered ETH/ZZZ amount. Keep deferred receivers separate. Use
+the management selection file below with the original expiry in Unix
+seconds, within 600 seconds of the snapshot, and the SHA-256 digests
+of the reviewed notes and evidence. Replace
+every placeholder. No field grants approval.
+
+~~~json
+{
+  "schema": 1,
+  "action": "distribute_principal",
+  "parameters": {"nft_ids": ["FULL_ID_1", "FULL_ID_2"]},
+  "expires_at": "UNIX_SECONDS",
+  "review_notes_sha256": "64_LOWERCASE_HEX_DIGITS_WITHOUT_PREFIX",
+  "evidence_sha256": ["64_LOWERCASE_HEX_DIGITS_WITHOUT_PREFIX"]
+}
+~~~
+
+~~~sh
+python -I -B scripts/plan-principal.py --fixed-artwork-source /review/NEW-PoPL --read-config READ_CONFIG.json --policy MANUAL_POLICY.json --selection SELECTION.json --output NEW_PLAN.json
+~~~
+
+Use a new private output. The [planner](../scripts/plan-principal.py) reads
+the ledger again. It probes the eligible IDs at the lower of the approved
+gas limit and the block limit. If fewer than the selected count would be
+paid it splits in order and simulates each subgroup independently. No count
+identifies particular recipients. Up to 63 probes share the ordinary 30s,
+1,536-call and 3,072-POST budget with the full management review.
+
+| Result | Operator response |
+| --- | --- |
+| `skipped` | Check already paid or zero entries against the inventory. No retry. An entirely ineligible selection stops. |
+| `isolated_no_progress` | Single NFT simulated zero payments. Check original gas budget, owner and receiver compatibility. Keep both assets owed. If no group succeeds, there is no unsigned review. |
+| `next_unsigned_review` | Only this group has both confirmed and latest review, full-count simulations, the 25% estimate padding check, original fee caps and governance gas balance check. Match the precise IDs, current owners, sender, target and calldata. Respect the earlier `valid_until`. |
+| `later_groups_for_fresh_review` | Candidate IDs only. Never queue these as transactions. After each confirmed receipt, reconcile again and prepare the next selection from fresh state. |
+| Changed recipient, control, inconsistent result, RPC, budget or expiry error | Stop. Preserve prior evidence, resolve any pending send, then refresh. Never raise a limit to clear an error. |
+
+**Never lower the transaction limit to the padded estimate for distribution.**
+A simulation can succeed by stopping before the next payout. In the
+[offline example](../TODO.md#offline-replacement-and-accounting-checks),
+the 125,000 padded estimate did not replace the reviewed 1,000,000 limit.
+These are fixture values only. Retain the reviewed transaction gas and
+maximum cost. A partial count at the final simulation, a changed owner or
+a lower block limit that cannot fit the reviewed gas invalidates the plan.
+Reconcile from a fresh block, including each ID owned by the same wallet.
+
+The tool cannot see unsupplied pending transactions. Its result always has
+`ready_for_submission=false`. Distribution pays the owner at inclusion.
+A receiver or remaining gas can still change the result. The contract
+does not enforce this off-chain expiry. Never use a preview to mark a debt paid.
+
+Finish when no positive unpaid ID remains and **both** counters are zero.
+Reward claims and future royalties continue independently.
+[Dense exit and interrupted payout evidence](../evidence/popl-dense-20261230/INDEX.json).
+
+#### Resume an interrupted distribution
+
+1. Stop the sender, keep the original journal and recover any pending hash
+   with the original governance wallet and provider history. Resolve uncertain
+   inclusion or replacement before creating another request. A paid count or
+   saved cursor alone cannot identify the unpaid NFTs.
+2. Run the Ready inventory above with confirmed receipt hashes. Check all
+   current owners and both outstanding amounts at one canonical block.
+   Reconcile the original ETH and ZZZ assignments against paid and unpaid
+   amounts in each bucket. Keep the two units separate.
+3. Review only still-unpaid IDs. An ETH rejection can leave one pair unpaid
+   even when the transaction succeeds. Isolate that ID, continue with healthy
+   recipients and recheck both balances after each receipt. Never substitute
+   a beneficiary or send an extra direct payment.
+4. After a transfer, read `ownerOf(id)` and `principalOf(id)` again. An
+   unpaid pair follows the NFT. A paid pair remains paid. Rebuild the preview
+   after a receiver change and verify the fresh owner can receive both assets.
+   Finish only with no positive unpaid rights and zero outstanding ETH and ZZZ.
+
+In the [isolated continuation](../evidence/popl-complete-20261230/INDEX.json),
+ordinal 416 rejected ETH after a successful review. The other 31 recipients
+were paid. The planner isolated the refusal and skipped already-paid ordinal
+385. After transfer, the new owner of 416 received both assets. These are
+**mint ordinals**. Supply the actual NFT IDs for payout.
+
+#### Recover a replaced payout block
+
+Stop the governance queue on `receipt_unavailable` or
+`distribution_not_canonical`. Retain the old receipt, hash, sender, nonce
+and journal. Check the original transaction and any replacement at the
+provider. Do not send again while inclusion is uncertain. Check the
+receipt's block hash against confirmed canonical history even if the height
+and success status look correct.
+
+After resolving the sender history, rebuild the Ready inventory from a
+single new confirmed block. Compare each NFT ID, its current owner, both
+principal amounts and paid flags with both remaining backing totals. If
+an unpaid NFT moved, confirm the new owner before preparing a new batch.
+Skip any IDs already paid on that branch. Review a new governance request
+and recheck both counters after settlement. Stop on any discrepancy.
+
+The [isolated replacement](../TODO.md#browser-and-payment-recovery) left
+eight NFTs unpaid. The new owner of ordinal 993 received the outstanding
+pair. The old branch's receipt never counted toward the new total.
+
+#### Recover a wallet after the chain replaces recent blocks
+
+1. Stop using every page and unsigned preview from the disputed block. Compare
+   hashes even when the height is unchanged. Check any submitted transaction
+   separately before considering a new review.
+2. Keep the database and matching checkpoint. If ancestry reads fail, restore
+   the provider first. The indexer retains the old cursor until it proves a
+   common block. If the replacement logs then fail, it may already be back
+   at that block. Resume the same single writer. Stop for manual review on
+   excessive depth, a changed checkpoint anchor or inconsistent history.
+3. Confirm the new canonical suffix and reload the entire wallet. Verify
+   current owners, ETH/ZZZ return status, each reward currency, earlier
+   claims and both earnings windows at the same hash. A missing reply
+   cannot establish a zero balance. Clear a stalled lookup to release its
+   browser read slot. Other tabs need a fresh lookup too.
+   [Local competing branches and limits](../evidence/popl-return-20261230/INDEX.json).
+
+### Pair the reader and unsigned previews
+
+The infrastructure operator prepares this offline. No key or contract call is
+needed. The [startup and routing procedure](API_INGRESS.md#split-the-paired-reader-and-previews)
+uses a private GET service and two private unsigned preparation services.
+
+| Path after any prefix is stripped | Port | Configuration and checks |
+| --- | ---: | --- |
+| All allowed GET paths, including both NFT anchors | 8787 | Reviewed `read.json` with `--reuse-checkpoint-admission`, no transaction policies. Keep the 86,400-second history and 120-second limit. |
+| `POST /v1/claims/plan` and `POST /v1/transactions/prepare` | 8789 | Scalar `preview.json` plus `--transaction-config`. V12 accepts claims. Use OpenSea for minting. |
+| `POST /v1/activation/prepare` | 8788 | Same `preview.json` plus `--activation-config` for exact approval, activation and growth. [Optional grouped reads](#group-activation-and-growth-reads) belong only in the activation policy. |
+
+1. Review the current release and build the reader's own checkpoint. Keep
+   `wallet_read_batch`, `wallet_summary_batch`, `wallet_rpc_batch`,
+   `wallet_proof_batch`, `wallet_royalty_batch`, `wallet_binding_batch` and
+   `wallet_transport_batch` at integer `1` on the reader. Use original V12
+   only. For the private preview file omit those seven fields, the optional
+   `runtime_catalogue` and only the `checkpoint` field inside `earnings_history`.
+   The catalogue belongs to the wallet reader. Both preparation modes verify live code directly.
+   Keep every other field identical, including providers, contracts, start
+   block, history, feeds, limits and confirmations. Never edit the original.
+2. Run `python3 -I -B rehearsal/popl-ingress/listeners.py --pair /etc/popl/read.json /etc/popl/preview.json`
+   from the project root. Supply the two private paths in order. The tool
+   compares the parsed inputs including private endpoint lists, prints only
+   `reader` and `projection` digests and writes nothing. It checks differences.
+   Each service must still validate its own full configuration and live dependencies.
+3. Independently compare both outputs with the corresponding `Projection.identity`
+   (64 lowercase hex characters, no prefix). Bind the reader digest to
+   `configuration`. Copy the full pair into the private site's `review.preparation`.
+   Use the projection digest for `projection_sha256` in both unsigned policies.
+   Recompute and review their distinct `review.claim.identity` and
+   `review.entry.identity`, destinations and fee ceilings. A scalar-only
+   single-identity site omits the pair. Never accept either digest interchangeably
+   or copy a pin out of an untrusted response.
+4. Render `--routes prefixed` for `/api` or `--routes root` for `/v1` using
+   the same tool. Review the result before any separately approved installation.
+   Verify each Host, exact method, expiry, ownership, amounts, both canonical
+   anchors and 12M/32M caps with full padding. Test a changed pin on the plan
+   and again on its nested draft. Each must fail. Confirm approval alone
+   cannot change LP and every new action starts from confirmed state.
+5. On 405 check the exact POST location and port. On 403 check the origin
+   and proxy identity. On a configuration or snapshot error discard the
+   unsigned review and check the pair, policies and confirmed block. Leave
+   healthy reads available. Never retry a submission. For a separately
+   authorized change, drain the affected services, restart with the reviewed
+   files and revalidate the proxy and site together. Roll back as a matched
+   set or withdraw the POST locations and keep read-only mode. Leave existing
+   journals, checkpoints, public-null configuration and Anvil-only signer intact.
+
+#### Group activation and growth reads
+
+Use this only for the fixed-artwork V12 activation listener on port 8788.
+It prepares unsigned ETH and ZZZ contributions. Enabling it requires no on-chain
+change, governance transaction or new wallet permission.
+
+1. Verify [the current assembly](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+   Use the paired private projection above. Keep wallet batch flags, the
+   catalogue and checkpoint admission off the preparation listeners.
+2. In a **new private copy** of the reviewed schema 2 `activation.json` add
+   the top-level field `"entry_rpc_batch": 1`. Omission keeps scalar reads.
+   Values such as `true`, `"1"` and `0` are invalid. Do not put this field
+   in `preview.json`, the claim policy, a browser request or an RPC URL.
+   Keep the same `projection_sha256`, contract pins, gas policy, feeds,
+   caller limits and fee ceilings.
+3. Recompute `review.entry.identity` from the complete new activation policy
+   using SHA-256 of UTF-8 compact JSON with sorted keys, ASCII escaping and
+   no trailing newline. Independently compare with `ActivationConfig.identity`
+   in the reviewed release. Update only that policy pin in the new site
+   configuration. Keep the paired projection and claim identities separate.
+   A mismatch must refuse the draft.
+4. Before adoption check each provider's limit for batches up to 16, including
+   one chain check per row before the data batch. Confirm pinned block-hash
+   calls, code reads, both direct-entry traces, estimate, live fees, balance
+   and final block checks. Verify exact approval when needed. After confirmed
+   approval always prepare the contribution afresh. No approval changes LP.
+5. On rejection check chain, canonical block, missing or malformed rows,
+   rate limits, batch sizes and elapsed time. Discard the failed draft.
+   There is no automatic scalar retry of a refused group, fallback to latest
+   or reuse across requests. Keep 25 seconds, 1,024 logical reads, 2,048
+   physical POSTs, 30-second supervision and the 120-second wallet limit.
+   Transport interruptions can retry within those limits with fresh checks.
+6. Only with separate adoption approval, drain and restart the activation
+   listener with its reviewed file and change the matching site pin together.
+   For rollback restore the prior file, matching runtime and site pin
+   together. Keep the POST path closed if identities do not match. Leave
+   GETs, claims, existing journals and the Anvil-only signer unchanged.
+
+The [timed workers](../TODO.md#grouped-contribution-previews) use one active
+main LP. Separate ABI fixtures cover both legs and first-bucket approval.
+The optional residual still requires its own live ID, ownership, ticks,
+liquidity and amounts. A fresh bucket has no existing LP to verify.
+Measure first opening, residuals and simultaneous wallets with the intended
+provider before adoption.
+Use the [offline planner](#size-wallet-reads-and-unsigned-previews) for
+provider comparisons.
+
+#### Verify the reduced Entry request count
+
+Release `6f571e6d…` can reduce the RPC methods behind each preview.
+The option is off by default. Only the original V12 unsigned Entry
+listener and its CLI read it. Leave claims, the GET reader and the
+browser request unchanged.
+
+1. Add these three integer fields to a **new private schema 2 activation
+   policy**. Retain all other values including `projection_sha256`.
+
+   ~~~json
+   {
+     "entry_rpc_batch": 1,
+     "entry_http_reuse": 1,
+     "entry_binding_batch": 1
+   }
+   ~~~
+
+   Never use the fragment alone. Recompute and verify `review.entry.identity`
+   from the whole policy [as above](#group-activation-and-growth-reads).
+   Match the [source manifest](../release/popl.json), helper files, site
+   pin and listener. Do not mix the policy with an older runtime.
+
+   The verifier uses the existing 105-read sealed-link program only after
+   checking the seal. A second program checks 125 configuration getters
+   and, for an existing main, 71 portfolio bindings separately. These
+   are constructor-only `eth_call` requests without a destination. They
+   install no code, need no signer and transfer no funds. Both programs
+   require a 24M call ceiling, 50k per static read and exact return lengths.
+   All underlying checks still count toward 1,024 logical reads. Verify
+   that each provider supports this form at a canonical hash, the complete
+   result, 16-row groups and ordinary direct traces. Provider billing may
+   weight these calls differently. The separate transaction budget stays
+   32M with full 20% padding.
+
+   Check the new reader with the reviewed compiler and isolated Anvil.
+   To compare with the prior grouped worker use the private `0d640103…`
+   mixed browser ZIP with SHA-256
+   `ef23e38e835b2127fb0b7c5677b3813e86fe05288ab98330a80a38f1494ab323`.
+   Use an empty output path in a private folder.
+
+   ~~~sh
+   python -I -B scripts/build-principal-page.py --entry --solc /reviewed/solc.exe
+   python -I -B rehearsal/v12-backend/verify_entry_helper.py --anvil /reviewed/anvil.exe
+   python -I -B rehearsal/popl-browser/entry_compare.py /private/prior/browser.zip /private/new/pairs.jsonl --compare-bindings
+   ~~~
+
+   Require six passing pairs. Verify the policy and time bounds for each
+   worker, then compare the drafts, calldata, expanded getter results
+   including repeats, estimates, fees, traces and closing checks.
+2. On Windows with Git OpenSSL installed under `C:/Program Files/Git`,
+   run the two commands separately from the repository root. They use
+   disposable loopback HTTPS with recorded provider delays. The test
+   certificate is private to the lab process tree.
+
+   ~~~powershell
+   python -I -B rehearsal/popl-browser/entry_windows.py direct
+   python -I -B rehearsal/popl-browser/entry_windows.py approval
+   ~~~
+
+   Compare [the Windows results](../TODO.md#entry-binding-reads).
+   The single-main fixture needs 80 POSTs for direct activation or growth
+   and 78 for ZZZ approval. An approval authorizes the exact amount and
+   spender only. After confirmation prepare the contribution afresh.
+   Verify both leg IDs and custody when a residual exists. Opening has
+   no previous LP. Balance, allowance, prices, terms, simulations and fees
+   still use the normal verifiers.
+
+3. For Ubuntu verify the [public reader controls](#check-the-entry-readers-on-robinhood)
+   separately from the `timed` [isolated workload](#qualify-grouped-entry-traffic).
+   Compare the [current Ubuntu results](../TODO.md#ubuntu-entry-binding-checks)
+   with the [earlier worker](../TODO.md#ubuntu-entry-capacity). Check complete
+   runtime pins, real provider support, elapsed time, burst and sustained
+   demand before adoption. Keep the 25 s deadline and 120 s snapshot limit.
+
+4. Missing files, invalid proof, changed identity, provider refusal or
+   deadline failure invalidate the preview. Never substitute zero, reuse
+   the last result or retry rejected proofs as ordinary getters. Keep the
+   route closed while diagnosing. On separately authorized adoption,
+   drain and restart the Entry listener with the matching site pin. For
+   rollback restore the prior reviewed runtime, activation policy and
+   site identity together. Omitting `entry_binding_batch` selects the
+   previous grouping in the new runtime and requires its own policy review.
+   Neither process requires moving LP or changing NFT state.
+
+#### Reuse one connection per Entry preview
+
+Only the original, grouped V12 activation listener on 8788 and its
+unsigned CLI use this setting. [Ubuntu evidence](../TODO.md#request-local-entry-connections)
+covers a private test provider. Separate [Robinhood checks](#check-entry-tls-against-robinhood)
+use live market and tracing controls. Live provider approval is still required.
+
+1. Assemble the [matching release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
+   Verify direct HTTPS to each reviewed RPC endpoint, trusted issuer,
+   certificate hostname, HTTP/1.1 persistence, batch width 16 and both
+   simulation traces. The client connects directly. It does not use a
+   system proxy. Reject URL user information, fragments, redirects,
+   ambiguous framing, compressed responses and trailers. HTTP is allowed
+   only on loopback. Keep endpoint paths and credentials private.
+2. In a **fresh private** schema 2 `activation.json` set these two
+   top-level fields together. This is a fragment of the reviewed policy.
+
+   ~~~json
+   {
+     "entry_rpc_batch": 1,
+     "entry_http_reuse": 1
+   }
+   ~~~
+
+   Both values must be integer `1`. Omit `entry_http_reuse` to keep grouping
+   with the prior transport. Never add it to the request, reader projection,
+   claim policy or site manifest. The same projection and website policy
+   pairing rules apply. Predecessor lineage and wallet batching are excluded.
+3. Recompute `review.entry.identity` using the complete activation policy
+   as [above](#group-activation-and-growth-reads). Compare it with the
+   builder identity. Keep `projection_sha256`, owner, allowance, gas,
+   contribution floors and contract checks intact. After separate approval
+   drain and restart only the Entry listener with the matching site pin.
+   No on-chain call or new signing permission is required.
+4. Each preview opens its own connection and closes it on success or
+   refusal. The provider may close earlier. A disconnect can rotate to a
+   reviewed endpoint only through the existing retry budget. Every attempt
+   repeats chain verification before data. A close after preflight may
+   consume an attempted POST even when no data reaches the network.
+   Certificate failure, invalid HTTP framing and HTTP 429 stop the review.
+   Check the endpoint, quota, certificate and time remaining. Discard
+   incomplete drafts. Do not retry by dropping grouping or switching to
+   the latest block. A confirmed approval always needs a new contribution
+   review. Check allowance before preparing another approval.
+5. The 25 s budget includes setup, all traffic, retries and final checks.
+   Keep the 1,024 logical reads, 2,048 POSTs, 30 s supervisor and 120 s
+   snapshot limit. Connection reuse saves handshakes. Budget every RPC
+   method, including duplicates. A passing lab median cannot authorize a
+   provider. Confirm exact block, ownership, LP and share results under
+   real load.
+6. To roll back, close the preview route, drain requests, restore the
+   previously reviewed runtime, activation policy and site identity as
+   a set. Verify a fresh unsigned review before reopening under separate
+   authority. No edits to pending state, claims, keeper or reader settings.
+
+#### Qualify grouped entry traffic
+
+Use the [current Ubuntu receipt](../evidence/popl-ingress-20261230/ENTRY_BINDINGS_UBUNTU.json)
+for the binding reader. The [earlier receipt](../evidence/popl-ingress-20261230/ENTRY_UBUNTU.json)
+covers the previous release. Neither authorizes a listener change.
+This procedure uses no signer. Only the private job receives synthetic
+wallet data. Use a fresh directory per build and run.
+
+1. From the reviewed repository root use the matching `--mixed` browser
+   archive and the separately [verified provider folder](#prepare-a-current-provider-screen).
+   Keep the private output parent outside the served tree. Example paths
+   below assume those inputs already exist.
+
+   ~~~sh
+   python3 -I -B rehearsal/popl-browser/entry_package.py concurrent /private/mixed/browser.zip /private/entry-lab
+   python3 -I -B rehearsal/popl-browser/entry_package.py provider /private/screen /private/entry-probe
+   ~~~
+
+   Check every `inventory.json` input, release, byte count, SHA-256 and
+   loader hash independently. Repack from reviewed source after any change.
+   Keep the historical hashes for each run. The two archives are distinct.
+2. On an authorized isolated Ubuntu host pass only the selected ZIP as
+   standard input to `python3 -I -B -u entry_lab.py MODE SHA256 BYTES UNIT`.
+   Use the reviewed loader and replace the last four fields with the mode,
+   archive digest, decimal byte count and a fresh `poplv12-` plus ten
+   lowercase hex characters, without `.service`. Match the temporary
+   unit name. Use a dynamic unprivileged user, private temporary directory,
+   read-only host filesystem, no home access, no swap, 145 s outer watchdog
+   and collection on exit. Never use an existing service or journal.
+3. For `concurrent`, `delayed`, `tls` and `timed` require loopback-only networking and a
+   1 GiB delegated unit. The loader caps the worker group at 512 MiB.
+   Expect four overlapping unsigned reviews and two reads per wave.
+   The 5 ZZZ case requires an exact 100 ZZZ approval for activation and
+   allows direct 5 ZZZ growth. Delayed waves use separate snapshots with
+   100 or zero allowance. Check both direct traces, actual LP and share
+   amounts in the simulated response, estimate, fees, canonical anchor,
+   current owner and all gas floors. An approval must display the exact
+   amount and spender and require another review after confirmation.
+
+   Use `tls` for the fixed-delay control or `timed` for the measured
+   [provider model](#check-entry-tls-against-robinhood). Both require
+   `/usr/bin/openssl` and create a disposable loopback certificate.
+   Trust stays inside that process tree. Verify four preview connections
+   per wave. Both modes select `entry_binding_batch: 1`. The [expected workload](../TODO.md#entry-binding-reads)
+   is 320 direct or 316 mixed-approval POSTs excluding wallet reads.
+   [Earlier TLS receipts](../evidence/popl-ingress-20261230/ENTRY_TLS.json)
+   with 696 and 692 POSTs belong to the previous runtime.
+   Keep the stock `delayed` results separate. Neither run establishes
+   public throughput.
+4. For `pinax`, `robinhood` or `pinax-session` use only the provider bundle
+   in a separate 512 MiB unit with HTTPS access. These are small, paced
+   public checks. No traffic replay or public load test. Inspect
+   `controls_passed` and the failed phase even on exit code zero.
+   The stock controls include a discarded zero-allowance simulation.
+   Its approval event and estimate cannot qualify Entry execution.
+   The session experiment uses the wallet reader's TLS client in one
+   25 s control. Enabling `entry_rpc_batch` does **not** enable TLS reuse.
+5. Reject missing cleanup, any memory event, stale identity, partial result,
+   timeout or incorrect reply. Discard the draft, stop only the owned unit,
+   confirm it is inactive and collected, then investigate before retrying.
+   Keep the original refusal. Never resend an approval, relax a floor or
+   substitute a different block. Require the exact live provider and
+   authorization for any subsequent rollout.
+
+#### Check the Entry readers on Robinhood
+
+This is a read-only provider check. Run it separately from the private
+preview workload. Review [the exact results](../TODO.md#ubuntu-entry-binding-checks)
+and verify the [provider source folder](#prepare-a-current-provider-screen).
+Use a new private output path.
+
+~~~sh
+python3 -I -B rehearsal/popl-browser/entry_package.py entry-bindings /private/screen /private/reader-probe
+~~~
+
+1. Compare the 33 inventory members, loader hash and release digest to
+   the reviewed build. Use only its `input.zip` with mode `pinax-bindings`
+   and the [isolated loader](#qualify-grouped-entry-traffic). Allow HTTPS
+   inside a separate 512 MiB temporary unit with no swap and a 135 s
+   watchdog. Never include wallet data, configuration or signer material.
+2. Expect one connection, 16 POSTs spaced at least 1.5 s apart and no
+   retries. Require chain 4663 and matching genesis, the height 11 blocks
+   behind the sampled head, canonical hash reads and the same closing hash.
+   Keep the 5 s attempt, 25 s request and 120 s anchor limits. Inspect
+   `controls_passed` and `stage` even on exit zero. Refuse missing proofs,
+   changed hashes, expired samples, size errors or incomplete cleanup.
+3. [The probe](../rehearsal/v12-provider/entry_bindings.py) runs two
+   pinned read programs via three `eth_call` requests. It substitutes
+   public digest precompiles for real targets only in this test. Require
+   all 105, 125 and 71 words in order, matching chain, argument hash,
+   independent outputs and exact lengths. Never use these targets as
+   contract settings or submit the reader code as a transaction.
+4. For `timed` use only the separate private `concurrent` archive.
+   Verify `BINDING_US` against the three public durations in microseconds.
+   Each preview must show `proof_rows` of `[105,125,71]` and charge
+   at least the scalar delay for each. Check the [other timing classes](#check-entry-tls-against-robinhood)
+   separately. Discard failed previews and inspect the failed stage before
+   a fresh capture. Keep historical receipts intact. A successful public
+   control establishes reader compatibility only. Actual PoPL targets,
+   provider quotas, fees and full execution still need independent checks.
+
+#### Check Entry TLS against Robinhood
+
+Review [the earlier transport measurements](../TODO.md#ubuntu-entry-capacity) and the
+[Pinax connection listed by Robinhood](https://docs.robinhood.com/chain/connecting/).
+Use the following only for an authorized read-only check. No production
+URLs, private configuration, holder information, signer or state override
+is required. The test market and discarded simulations cannot qualify
+the production pool, a holder's allowance or a contribution.
+
+1. With the verified provider sources and a new private output directory,
+   prepare the [bounded probe](../rehearsal/v12-provider/entry_live.py).
+
+   ~~~sh
+   python3 -I -B rehearsal/popl-browser/entry_package.py entry-live /private/screen /private/entry-live
+   ~~~
+
+   Confirm 26 Python files against the reviewed assembly and probe hashes.
+   Follow [temporary-unit isolation](#qualify-grouped-entry-traffic) using
+   `pinax-entry` with this ZIP only, 512 MiB, HTTPS access and 135 s outer
+   timeout. Keep the synthetic ledger out of this networked process.
+2. Check `controls_passed` and both stage receipts even after exit zero.
+   Expect one fresh connection and 15 reuses per stage. Across both stages
+   allow at most 32 POSTs spaced at least 1.5 s apart. Retain the five-second
+   attempt limit, one attempt, 25 s per stage and 120 s total and anchor
+   limits. Require chain 4663, original genesis, common confirmed hash,
+   seven code pins, batch and scalar agreement, pool trace, discarded
+   zero-approval event, estimate, price, balance and canonical closing checks.
+   Stop on any refusal, drift or timeout. Retain the failed stage and
+   investigate without bypassing a quota or retrying against latest.
+3. For an isolated timing replay, use `timed` with the separate `concurrent`
+   bundle and loopback-only Ubuntu settings above. Compare `WIRE_US` in
+   [the TLS driver](../rehearsal/popl-browser/entry_tls.py) to the reviewed
+   replay profile before use. Values are microseconds. The first POST uses the
+   slower observed cold connection. Later POSTs use the largest measured
+   duration for the method and width class. Partial groups use the 16-row
+   sample. The companion reader's two-header group costs two scalar reads.
+   The local TLS handshake and worker processing are additional. Rebuild
+   and review a new profile if the provider or measurements change.
+4. To approve a provider later, use actual closed-deployment state and
+   separately authorized provider capacity. Check the full unsigned ETH
+   and ZZZ activation, growth and approval paths with simultaneous wallet
+   reads, first LP, existing main and residual, both exact Entry traces,
+   real fee ceilings, failover and the closing head. Capture billing units,
+   response sizes, quota refusals and end-to-end times. Never join two
+   stage budgets for one preview. Reject at 25 s or snapshot expiry,
+   whichever comes first. Do not send a transaction to verify a preview.
+
+#### Verify HTTPS preview routing in isolation
+
+The [Ubuntu routing receipt](../evidence/popl-ingress-20261230/PREVIEWS.json)
+covers the rendered root and `/api` includes, real HTTP handlers and controlled
+callbacks. Compare the reviewed bundle and location digests before reuse.
+Use only a separately authorized private loopback lab. Each layout must
+verify its server certificate, run `nginx -t` and use the exact Host
+for each upstream. No operator key, wallet or public chain is needed.
+
+| Probe | Required result |
+| --- | --- |
+| One protocol GET and one valid test POST for each of the three routes above | Four 200s per layout, exact payload, port and one callback each |
+| GET on a POST path | 405 at the proxy, no upstream |
+| POST with a foreign Origin | 403 from the handler before preparation |
+| POST with a duplicate JSON key | 400 from the handler before preparation |
+| Separate malformed POST burst in the private lab only | Stop on the first 429. Check the sanitized edge log for a rejected rate check and empty upstream. Expect one `Retry-After: 10`. |
+
+Keep routing checks below the shared eight-request-per-second limit. The
+[driver](../rehearsal/popl-ingress/split.py) waits 550 ms per group of four.
+For each POST require exactly one `Cache-Control: no-store` and one
+`X-Content-Type-Options: nosniff`. Inspect status and content type before
+decoding. An edge rejection can contain HTML. Never automatically repeat a
+POST. On unexpected results preserve the sanitized status log, stop the lab
+and verify the temporary unit is inactive and collected. Do not relax limits.
+
+#### Rehearse unsigned previews with concurrent reads
+
+Use the [browser receipt](../evidence/popl-ingress-20261230/BROWSER.json)
+and [qualification record](../TODO.md#https-wallet-qualification). This
+checks the packaged application against the actual unsigned handlers.
+The earlier routing checks alone exercise forwarding and rejection.
+
+**Scope.** The server must be a separately authorized private Ubuntu lab.
+The recorded browser was sandboxed Chrome on Windows. The lab serves the
+site and three handlers through root `/v1` on private Nginx. Use the SSH
+stream with a verified host identity, a per-run loopback certificate and
+its pinned public key. No public listener, system trust change, browser
+profile reuse, wallet extension, signer or operational database is needed.
+
+1. Prepare the [matching release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+   and the exact reviewed split-routing archive identified in the receipt.
+   Use [pack.py](../rehearsal/popl-browser/pack.py) with the assembly root,
+   routing ZIP and a **new** private output directory. Review the manifest,
+   synthetic inputs, loader, client and archive independently before transfer.
+   Stop on a changed digest. Never substitute a live configuration. Only the
+   lab serves its own temporary `release.js` with matching test identities.
+2. On the authorized Windows client, provide `POPL_CHROME` for Chrome,
+   Playwright via the local Node installation and `LAB_IDENTITY` as the
+   approved SSH identity **path** privately. These examples show argument
+   order. Use the approved host and reviewed SHA-256 values. The client
+   refuses a different host, a busy port or an existing receipt.
+
+   ~~~powershell
+   python -I -B rehearsal/popl-browser/pack.py $Assembly $RoutingZip $FreshOutput
+   python -I -B rehearsal/popl-browser/client.py $FreshOutput $ApprovedHost $ReviewedZipSHA256 $ReviewedBootstrapSHA256
+   ~~~
+
+3. Check one active and one dormant card at the same confirmed hash. Two
+   additional readers must reconcile both wallets, raw LP, individual and
+   collective fees, original-currency royalties and exact 24-hour and
+   all-time history. Require measured overlap between a preview and a
+   financial read. Concurrent browser sessions alone do not prove overlap.
+4. Require the following five unsigned results. Compare the wallet, target,
+   chain and policy bindings, units, gas budget and expiry to the review.
+   Keep the 120-second snapshot and 20% gas headroom. The fixture uses
+   synthetic prices. Never copy its amounts into an actual transaction.
+
+   | Action | Required result |
+   | --- | --- |
+   | Activate #3 with ETH | Preview the deposit, loss limit and added LP. No change to dormant artwork. |
+   | Grow #2 with ETH | Verify the exact input and added LP estimate. Keep the existing confirmed position. |
+   | Claim ETH LP fees | One claim with the exact displayed and simulated units. |
+   | Claim all with both optional filters enabled | Four distinct rights across three currencies. Count ETH LP and ETH royalty separately before summing by asset. |
+   | Activate #3 with ZZZ | Approve only the requested units to the reviewed spender. Zero native value and no deposit transaction yet. |
+
+5. Let the final review expire on the real clock. Check balances, images,
+   clear and request counts. Stop on any failure. Preserve the sanitized
+   receipt without repeating a POST. Verify the named temporary unit is
+   inactive and collected and the temporary browser input is gone. For a
+   justified new run use a fresh directory, certificate and checkpoint.
+   Never restart existing services or change the demo for this exercise.
+
+#### Check concurrent wallets and worker recovery
+
+The [supervised run](../evidence/popl-ingress-20261230/SUPERVISED.json)
+adds the production worker code to the preceding small synthetic exercise.
+Use `--mixed` on both the pack and client commands, with a **fresh** output,
+its own reviewed ZIP and loader digests. The two archives are distinct.
+The private lab starts a local read-only synthetic RPC, builds a new
+checkpoint and serves all three pools under one parent. No host configuration,
+service installation, operator wallet or real endpoint is required.
+
+1. Check the original `rehearsal/v12-backend/rpc.py` directory depth inside
+   the ZIP. Keep the 12-channel private TLS limit. Allow the static documents
+   to load sequentially before measuring concurrent API traffic. The one-second
+   idle timeout applies to the private static file locations only.
+2. Require two Chrome contexts with different confirmed owners on one
+   client IP, plus two independent loopback readers. Cancel the second lookup
+   after the protocol reply, before the next paced GET. Check the cleared
+   view, two subsequent complete reads and the exact balances for each owner.
+   Cancellation here does not exercise a broken socket or a submitted payment.
+3. Match every unsigned action as above. Editing the approval amount must
+   remove the existing preview immediately. Require a fresh review. Count
+   successful GET/POST overlap on the server and separately between the two
+   browser contexts. Neither network overlap nor simultaneous tabs by itself
+   proves concurrent financial work. The previous run covers real-clock expiry.
+4. Reconcile browser GETs **including** the second context, browser POSTs
+   and background checks against HTTP statuses and successful worker outcomes.
+   Require all 12 slots back, no unreaped child, no quarantine and zero memory
+   events. Inspect `supervision.rpc` for the physical POST count, batch sizes
+   and rolling one-second demand. Never use the small lab peak to size
+   maximum mixed workloads without a separate measurement.
+5. On failure retain the refusal and the relevant phase. Stop the transient
+   unit and verify cleanup before any corrected run. Keep the 25-second
+   request budget, 30-second supervision, 512 MiB group and 120-second
+   snapshot. A host-level restart, site rollout or public wallet use
+   requires separate authorization.
+
+The [qualification record](../TODO.md#shared-ip-previews-and-provider-sizing)
+keeps the direct and supervised runs distinct. Independently hosted services,
+live archive and fee data, sustained maximum load and moving heads remain open.
+
+### Check paired wallet reads
+
+**Read-only operator.** Use the [reviewed assembly](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+and its own new checkpoint. Check `fixed_block_card_profile` on `GET /v1/protocol`.
+A numeric `1` selects the combined route. Omission retains separate reads
+on the prior listener. Any other value stops the review.
+
+1. Copy the confirmed block number and hash from the same portfolio. For
+   token ID 5 and block 99 the path is `/v1/nfts/5/card/at/99/{hash}`.
+   Replace `{hash}` with the actual lowercase 32-byte `0x` hash. Use the
+   full decimal token ID, never the displayed artwork number.
+2. Require the NFT and `card_earnings` to match each other and the portfolio
+   on owner, ID, block, configuration and lifecycle. Check raw units,
+   decimals, previously paid amounts, 24-hour and lifetime credits, both
+   LP legs where present and original royalty currencies. A missing quote
+   affects a period's USD total only when that period earned the currency.
+   Check the [price replay](EARNINGS_HISTORY.md#check-a-missing-price).
+3. For 66 currencies and eight cards expect **27 successful GETs** per
+   wallet, including one protocol, one summary, 17 earnings pages and
+   eight combined cards. Count refusals separately. Four clients sharing
+   an IP have two active slots and a 96-second theoretical minimum for
+   108 admissions with a full burst. The [measured result](../TODO.md#shared-wallet-reads-and-prices)
+   left less than a second of click-to-result margin for the last browser.
+   Do not promise this time on public infrastructure.
+4. On `Network busy` let the page wait or use **Clear** to cancel. A refused
+   first GET can retry twice before receiving a snapshot. Later retries
+   consume the same deadline. A 503, bad hash, incomplete pair or expiry
+   requires discarding the view. Check upstream health, both [ingress
+   templates](API_INGRESS.md#combined-v12-cards) and fresh checkpoint identity
+   before another lookup. Never replay a payment or switch to latest.
+5. The [isolated check](FRONTEND_API.md#shared-reader-check) needs no signer.
+   A future authorized change requires matched reader, website and proxy
+   assets, a new checkpoint and fresh workers. To roll back, restore the
+   previous matched set with its own checkpoint. Do not mix generations.
+
+### Verify shared reads and recovery
+
+Use the [matching release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+and [paired reader results](../evidence/popl-shared-20261230/INDEX.json).
+The [earlier tab replay](../evidence/popl-next-20261230/INDEX.json) retains its own source. No production
+configuration, signer, deployment or service change is required.
+
+| Operation | Procedure | Stop and recover |
+| --- | --- | --- |
+| Read several portfolios | Record time waiting and time reading separately. Same-origin tabs sharing Web Locks queue for up to 360 seconds before the first GET. A fresh view must still finish within 120 seconds and pass block-age checks. | **Clear**, an address edit or leaving the page cancels that view. Another device may use the same client capacity. If [bounded GET retries](FRONTEND_API.md#v12-browser-profile) run out, stagger starts and open a fresh view. Never reuse expired proofs or replay preparations. |
+| Replace a keeper during an outage | Fence the old signer. Reconcile its exact pending intent, hash, sender, nonce, receipt, depth and spend before other work. Recheck permission on-chain. A successful public harvest can settle after revocation. A reverted rebalance advances no harvest or rebalance clock. | On missing or conflicting evidence preserve the journal and stop. Reopen after an interrupted write and charge a settled receipt once. The old reset flag survives. Authorize the replacement for [reset and verification](#clear-observations-after-replacing-a-keeper) before resuming ordinary work. A clean dry run cannot clear another sender’s reset. Use a separate reviewed journal for the new sender. Never resend automatically. |
+| Resume a paused handoff | Verify source and target, handoff ID, phase, confirmed roots and cursors. Reconcile the funding and return flags, balances and receipt for every attempted leg with the [direct plan](CANONICAL_HANDOFF.md#plan-direct-v12-calls-and-interruptions). | Stop on a mismatch. Only resume from the confirmed next row or outstanding leg. Never assume a timed-out call failed. Verify all returns before finishing an abort. Keep the restored source paused for review. |
+
+For changes to the earlier cases below, use their matched harness and [isolated inputs](#repeat-the-isolated-release-checks).
+Use a new private output directory and the original synthetic files. Never
+use a live journal. For browser replay supply the original browser fixture
+directory as `$browserFixture` and set `POPL_CHROME` to the verified Chrome
+binary. Use Node 24 with Playwright, Python 3.11+ and the verified toolchain
+for the [owner layouts](CANONICAL_HANDOFF.md#owner-layouts-and-interruptions).
+
+~~~powershell
+node rehearsal/popl-next/limits.mjs "$website"
+node rehearsal/popl-next/tabs.cjs "$website" "$browserFixture" "$newFolder/tabs.json"
+python -I -B rehearsal/popl-next/competition.py "$capture"
+python -I -B rehearsal/popl-next/pack.py "$capsule" "$capture" "$newFolder/competition.bin"
+~~~
+
+The last command packages the 38 approved keeper files, three drivers and
+the pinned synthetic capture. Verify the bundle and runner hashes against
+[the Ubuntu record](../evidence/popl-next-20261230/KEEPER.json) before any
+separately approved transfer. Use a disposable user with private network and
+temporary storage, the recorded resource limits and no signing material.
+Compare the canonical six-case digest. Real provider behavior, clean-host
+takeover and off-host monitoring still need separate evidence.
+
+### Recheck the current release under interruption
+
+Use the [isolated release inputs](#repeat-the-isolated-release-checks), a new empty
+private parent directory, the pinned Solidity 0.8.37 compiler as `$verifiedSolc`
+and the original synthetic timing capture as `$capture`. Check its SHA-256 against
+[the rotation record](../evidence/popl-follow-20261219/RECOVERY.json). These are
+independent cases. Each command needs its own unused output. Stop on any failure.
+Never point these tools at an existing node, journal, signer or live configuration.
+
+~~~powershell
+$follow = "rehearsal/popl-follow"
+python -I -B "$follow/window.py" @lab --output "$newFolder/window" "$capsule"
+python -I -B "$follow/recovery.py" "$capsule" "$capture" "$newFolder/rotation.json"
+python -I -B "$follow/pending.py" "$capsule" "$newFolder/pending.json"
+python -I -B "$follow/claims.py" @lab --compiler "$verifiedSolc" --output "$newFolder/claims" "$capsule"
+python -I -B "$follow/claims.py" @lab --prolonged --compiler "$verifiedSolc" --output "$newFolder/long" "$capsule"
+python -I -B "$follow/sale.py" @lab --output "$newFolder/sale" "$capsule"
+python -I -B "$follow/wallet.py" "$capsule" "$newFolder/four" 4
+python -I -B -X "pycache_prefix=$newShortCache" "$follow/wallet.py" "$capsule" "$newFolder/one" 1
+~~~
+
+For the single-wallet timing case, set `$newShortCache` to an unused short
+absolute path inside private scratch space. On Windows a long bytecode path
+can fail before the timed read. The simulated provider precomputes static
+argument digests for that case. No balances or RPC replies are precomputed.
+Require successful process exit as well as a result file. The final transport
+and cleanup checks matter. Keep all private checkpoints local.
+
+| Situation | Operator check and safe next step |
+| --- | --- |
+| Observation late or restart during the delay | Use confirmed block timestamps. With the reviewed settings, 300 seconds between observations is valid and 301 breaks continuity. A 300-second draw can require renewal before execution. Preserve pending work first. On cold start verify the required reset, its confirmed receipt and a healthy read. Collect a fresh 600-second window where required. Never restore an expired delay by editing the clock. |
+| Key revoked while a transaction is unresolved | Fence the previous signer. Keep its exact sender, nonce, hash and journal for read-only recovery. Revocation does not cancel a pending transaction. Public harvesting may still succeed. Reconcile one actual cost on the inclusion day even on revert. Verify the fee event before crediting harvest. Use the [authority procedure](#transfer-authority-without-leaving-old-grants) before enabling a separately reviewed replacement. |
+| Unreadable currency followed by a blocked payout | Compare the affected currency’s eligible count and weight, liabilities, accounted balance and claimable units after recovery. Keep earlier receipts with the earlier eligible cohort. Transfer checks can still fail after balance reads recover. Recheck the current NFT owner, discard stale previews and replan after each confirmed batch. Deferred can include healthy entries. If only blocked entries remain, stop and wait for recovery. Never mark them paid or redirect payment. |
+| Sale review changes | Rebuild both the stage plan and unsigned checkout review from the same assembly. Compare minter, payer, quantity, fee recipient, exact gross wei, calldata and stage clock. Verify the official sale end and royalty opening at end + 3,600 seconds. Local simulations leave [real checkout](#resume-unsigned-opensea-checkout-qualification) open. |
+| Rebuilt history | Verify the new source, catalogue and checkpoint identities. Compare totals, all 17 currency pages, eight NFT and earnings pairs and final independent reads at one confirmed anchor. Preserve all 86,400 seconds. Discard a partial or expired view and start fresh. Never splice in a newer block to fit 120 seconds. [Local timings](../evidence/popl-follow-20261219/WALLETS.json) do not qualify an external provider. |
 
 ## Prepare a V12 backend
 
@@ -285,14 +1279,15 @@ requirement to preview an unsealed deployment.
    Include rewards before transfer, claims, conversion, LP growth and principal
    return. Paid principal and prior claims must never appear as new earnings.
    Missing prices mean USD is unavailable. A failed currency cannot become zero.
-4. For unsigned reviews, obtain `projection_sha256` from `Projection.identity`
-   of this exact private read file. Independently compare the confirmed API
-   configuration digest. This is 64 lowercase hex characters without `0x`,
-   SHA-256 of compact key-sorted Python JSON excluding only top-level `rpc_urls`.
-   Check the provider separately. Pin this digest in activation, transaction
-   and manual policies. Keep token quantities in raw integer units, ETH in wei,
-   USD values in USD18, deadlines in Unix seconds and losses in basis points.
-   Rebuild the review after any identity or selection change.
+4. For each policy obtain `projection_sha256` from `Projection.identity`
+   of the exact private configuration loaded by that preparer. Use the
+   [separate preparation digest](#pair-the-reader-and-unsigned-previews)
+   for the paired website. Keep manual tools bound to their own reviewed
+   projections. Compute SHA-256 of compact key-sorted Python JSON excluding
+   only top-level `rpc_urls` and verify providers separately. Use 64 lowercase
+   hex characters without `0x`. Keep token quantities in raw integer units, ETH
+   in wei, USD values in USD18, deadlines in Unix seconds and losses in basis
+   points. Rebuild the review after any identity or selection change.
 5. [ETH or fixed ZZZ](ACTIVATION_PREPARATION.md#v12-entry-review) must match
    the entrant, selected action and exact policy. Approve only the required
    ZZZ amount. Prepare again at confirmed allowance. Review new LP, idle,
@@ -326,45 +1321,293 @@ public three-item batch cap](https://drpc.org/docs/howitworks/ratelimiting)
 is smaller than the required 16-item capability. Do not probe a service
 beyond its published or agreed limits.
 
-**Check capacity offline first.** From the repository root run the
+**Check capacity offline first.** From the repository root use the
 [calculator](../rehearsal/v12-provider/capacity.py) with the pinned
-[A2 and A1 workload receipt](../evidence/v12-integrity-20261213/RUNS.json).
-Use `--windows` for W2/W1 or `--previous` for K2/K1. Count three opening
-reads and three chain checks per wallet above W2/W1. These six methods
-fit inside existing POSTs. Include every method in quota estimates.
-The first command prints optimistic requirements. The second illustrates
-[NodeFlare's keyless daily allowance](https://nodeflare.app/docs/rate-limits)
-and should return exit 1 for both workloads.
+[paired HTTPS receipts](../evidence/popl-ingress-20261230/RUNS.json).
+By default it totals one single-wallet run and one four-wallet wave in
+the same quota day. Use `--single-runs` and `--four-runs` to change
+counts. Zero skips a workload. A wave represents four distinct client IPs.
 
 ~~~bash
 python3 -I -B rehearsal/v12-provider/capacity.py
-python3 -I -B rehearsal/v12-provider/capacity.py --daily-calls 20000
+python3 -I -B rehearsal/v12-provider/capacity.py --single-runs 2 --four-runs 0 --age-ms 7000 --reserve-ms 13000 --daily-calls 50000
 ~~~
 
-Supply comparable integers only. Use `--posts-s` for HTTP requests/s,
-`--methods-s` for methods/s counting every batch item, `--batch-limit` for
-items per request and `--daily-calls` for methods left today. Subtract
-initial snapshot age with `--age-ms` and allow for other work with
-`--reserve-ms`. Both default to zero. A missing limit stays unknown.
-Exit 1 identifies an insufficient input and exit 2 rejects invalid inputs
-or changed evidence. Exit 0 means no supplied limit failed this comparison.
-No exit code grants provider approval.
+The second example has 100 seconds left and fails its daily quota.
+Two single runs require 55,080 methods. One of each workload uses
+16,813 POSTs and 101,701 attempted methods, including one interrupted
+preflight. Compare HTTP POST/s with `--posts-s`, methods/s including batch
+items with `--methods-s`, request width with `--batch-limit` and methods
+remaining with `--daily-calls`. Allow for snapshot age and other work in
+milliseconds. With at most 26 seconds left even pacing 27 GETs fails.
 
-Each row sizes one run. Both on the same day need at least 122,301
-attempted methods including the recorded interruption. Check rolling
-limits, spikes, billing units, startup, retries and all other traffic
-separately. `equal_post_budget_us` assumes all requests take equal time and
-all eligible pairs overlap perfectly. The [grouped wallet trials](../TODO.md#wallet-qualification)
-use smaller HTTP request counts than the [prior regional model](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v12-regional-archive-checks).
-Leave margin below 120 s. Real network and processing times vary by method.
+| Isolated workload | Minimum POST/s and methods/s using all 120 s | Highest observed POSTs and methods in a rolling second |
+| --- | ---: | ---: |
+| 1 × 1,000 NFTs | 39 / 230 | 116 / 894 |
+| 4 × 250 NFTs | 103 / 619 | 372 / 2,658 |
 
-1. Use a fresh isolated Ubuntu process, Python 3.11+ with RIPEMD-160
-   and the [current screen manifest](../evidence/v12-integrity-20261213/PROVIDER.json).
-   Verify all 20 file hashes, including the three helper artifacts and
-   `wallet_http.py`. The earlier [18/19-file profiles](../evidence/v12-rpc-benchmark-20261213/MANIFEST.json)
-   retain their own source pins. No fixture, signer, production data or
-   wallet details are needed. Choose **one** compatible endpoint. Use new
-   output files for every run.
+Use `--peak-posts` and `--peak-methods` for comparable burst limits.
+The minima assume no overlapping waves. Peaks depend on actual execution.
+Allow extra room for retries, other users, prices, provider billing weights,
+host load and traffic outside these trials. Exit 1 means insufficient
+capacity, exit 2 invalid inputs or changed evidence, and exit 0 only that
+no supplied constraint failed. Missing limits remain unknown. No result
+approves a provider. Historical comparisons require `--integrity` for A2/A1,
+`--windows` for W2/W1 or `--previous` for K2/K1.
+
+### Size wallet reads and unsigned previews
+
+The [combined calculator](../rehearsal/v12-provider/preview_capacity.py)
+defaults to one [supervised mixed session](../evidence/popl-ingress-20261230/SUPERVISED.json).
+It contains both wallets, background reads and all five unsigned requests
+using the earlier scalar preparation policy.
+Use `--single-runs` and `--four-runs` for **additional** maximum read waves
+in the same quota day. Set `--mixed-runs 0` to omit the mixed sample.
+Compare the same provider plan and region. No URL or key is needed.
+
+~~~bash
+python3 -I -B rehearsal/v12-provider/preview_capacity.py --single-runs 1 --four-runs 1
+python3 -I -B rehearsal/v12-provider/preview_capacity.py --age-ms 22000 --average-post-us 24000
+python3 -I -B rehearsal/v12-provider/preview_capacity.py --mixed-runs 0 --extra-increase-eth 1 --reserve-ms 3000 --average-post-us 22000
+~~~
+
+The first example totals 24,688 HTTP POSTs and 117,660 method attempts.
+The second deliberately fails the full sequence even though each preview
+fits alone. A 22-second-old snapshot leaves 98 seconds. At 24 ms per
+serial RPC, the illustrative sequence requires at least 99.512 seconds
+with browser pacing. The two claims can use the wait between Entry calls.
+The third example fails a 22-second preview budget after reserving three
+seconds. The sample growth alone needs 22.616 seconds for RPC.
+
+| Additional action flag | Serial POST sample |
+| --- | ---: |
+| `--extra-activate-eth` | 1,026 |
+| `--extra-increase-eth` | 1,028 |
+| `--extra-claim-lp-eth` | 340 |
+| `--extra-plan-four-lp-and-royalty-claims` | 468 |
+| `--extra-activate-zzz-approval` | 1,026 |
+
+Supply extra counts only for separate requests. An allowance review does
+not include a later ZZZ contribution. Samples use the Windows scalar worker
+checks. Actual amounts, traces, policy, account size and retries can change
+demand. `--average-post-us` is an assumed average **in microseconds** for
+one serial provider POST. Leave time for CPU and other work with
+`--reserve-ms`. The strict limit is the earlier of the 25-second worker
+budget and the remaining 120-second snapshot, minus that reserve.
+
+Compare `--daily-posts`, `--daily-calls`, `--batch-limit`, `--peak-posts`
+and `--peak-methods` with the respective plan units. Peaks are maxima of
+separate measured waves. Extra preview bursts and overlapping waves remain
+unknown. Exit 1 flags a shortfall. Exit 2 indicates invalid inputs or
+unusable evidence. Exit 0 never qualifies a provider. Check `unspecified`,
+trace support, billing weights and archive behavior separately.
+
+#### Check Pinax quotas and billing
+
+Use [the current results](../TODO.md#entry-rpc-quotas-and-billing) for unsigned
+activation and growth previews. Before comparing an offer, check the
+[Robinhood chain price](https://pinax.network/chain/robinhood), [RPC limits](https://pinax.network/pricing/rpc)
+and [team plans](https://pinax.network/pricing). A different provider or
+contract price requires a separate rate review. The anonymous endpoint has
+no verified allowance. The published team API limit covers another product.
+Only RPC method limits apply in these estimates. No transactions are sent.
+
+1. **Count one busy minute.** Run the [offline model](../rehearsal/v12-provider/entry_billing.py)
+   from the repository root. No key, network or wallet is needed.
+
+   ~~~sh
+   python3 -I -B rehearsal/v12-provider/entry_billing.py --plan free --extra-activate-eth 1
+   python3 -I -B rehearsal/v12-provider/entry_billing.py --plan pro --direct-waves 1 --approval-waves 1 --windows-per-day 100 --days 30
+   python3 -I -B rehearsal/v12-provider/entry_billing.py --plan pro --direct-waves 1 --approval-waves 1 --minute-cap 4413 --peak-cap 471
+   ~~~
+
+   Expect exit 1, 0 and 1 respectively. The first needs 430 calls against
+   120. The second forecasts 4,414 methods per selected minute and $49
+   for the example cycle. The last rejects both sample ceilings. Exit
+   zero only means the supplied numbers show no shortfall. No result
+   grants production approval.
+
+2. **Select the workload.** Count every direct group as four contributions
+   and two cards. Each approval group includes two ETH reviews, two ZZZ
+   approvals and two summaries. Both groups together use 946 POSTs.
+   Do not add these reads twice. Use `--extra-activate-eth`, `--extra-increase-eth`,
+   `--extra-activate-zzz`, `--extra-increase-zzz`, `--extra-activate-zzz-approval`
+   and `--extra-increase-zzz-approval` with integer counts for additional
+   standalone previews. An approval does not place LP. Count the new direct
+   review after approval in the minute it runs. If both ZZZ reviews follow
+   an approval group in the same minute, add 432 and 434 calls.
+
+   Use `--additional-calls` for other RPC methods in each modeled minute,
+   including retries, keeper traffic and other networks on the team.
+   Check the busiest consecutive 60 seconds, including adjacent bursts.
+   `--minute-cap` can tighten a published limit. `--peak-cap` compares
+   methods per second against measured individual waves only. Neither
+   absent limits nor a separate 472 methods/s peak proves that overlapping
+   waves fit. Confirm concurrency, full 16-row batches, response sizes,
+   trace and gas limits and any method-specific quotas separately.
+
+3. **Project one billing cycle.** Set `--windows-per-day` from 1 to 1,440
+   and `--days` from 1 to 31 within the same cycle. Defaults are 1 and 30.
+   Model realistic traffic separately from a worst-minute check. Include
+   remaining team usage once via `--other-usage-microusd` in millionths of a
+   dollar before credits. Exclude usage already counted. The model applies
+   team credits once, assumes six micro-USD per method and excludes chain
+   gas, tax and discounts. Free service stops at exhausted credits. Pro
+   overage is additional to its base subscription. Unknown plan or trace
+   terms require confirmation before selection.
+
+4. **Reconcile the meter.** In an approved isolated account window obtain
+   team usage before and after the provider finishes posting charges.
+   Use unrounded method counts and gross RPC usage before credits. Exclude
+   unrelated traffic and match exactly the selected window, including
+   preflights and any retries. Pass both `--meter-calls` and
+   `--meter-microusd` to the same command. For example, a hypothetical
+   two-wave match uses `--meter-calls 4414 --meter-microusd 26484`.
+   Missing both leaves `meter_comparison` null. One missing value refuses
+   input. Any mismatch blocks the estimate. Check billing delay, failed
+   calls, trace weights, batching and other team traffic before retrying.
+   Never store account keys, raw exports or private endpoints in Git.
+
+5. **Observe safely.** Only for a separately authorized public header
+   check, run `python3 -I -B rehearsal/v12-provider/entry_quota.py` on
+   isolated Ubuntu with a 25 s outer watchdog. It samples three paced
+   POSTs with four public reads and stops on refusal. Missing headers
+   give no quota. Never induce throttling. On HTTP 429 or RPC -32002,
+   invalidate the preview, respect retry guidance and investigate shared
+   traffic. Start a fresh review after recovery. Keep the 25 s deadline,
+   120 s snapshot limit and all gas and accounting checks. Confirm the
+   actual plan and [live execution requirements](#check-entry-tls-against-robinhood)
+   before any adoption. No restart or on-chain call is needed for sizing.
+
+#### Size grouped entry requests separately
+
+**Binding reader.** Use `--ubuntu-binding-entry --mixed-runs 0` with the
+three reviewed flags above. The calculator checks the [current Ubuntu receipt](../evidence/popl-ingress-20261230/ENTRY_BINDINGS_UBUNTU.json)
+and release identity. Use `--binding-entry` only for the separate
+[Windows baseline](../evidence/popl-ingress-20261230/ENTRY_BINDINGS.json).
+Select exactly one profile.
+
+| Standalone preview | POSTs | RPC methods including chain checks |
+| --- | ---: | ---: |
+| ETH activation / growth | 80 / 80 | 430 / 432 |
+| ZZZ direct activation / growth | 80 / 80 | 432 / 434 |
+| ZZZ approval for activation / growth | 78 / 78 | 430 / 432 |
+
+~~~bash
+python3 -I -B rehearsal/v12-provider/preview_capacity.py --ubuntu-binding-entry --mixed-runs 0 --extra-increase-eth 1 --extra-activate-zzz-approval 1 --extra-activate-zzz 1 --reserve-ms 3000 --average-post-us 25000
+python3 -I -B rehearsal/v12-provider/preview_capacity.py --ubuntu-binding-entry --mixed-runs 0 --direct-waves 1 --approval-waves 1 --reserve-ms 3000 --rolling-minute-calls 120
+~~~
+
+Expect 238 POSTs and 1,294 calls for the first example. The second includes
+two wallet reads per wave. It counts 946 POSTs and 4,414 calls in total
+and exits 1 because the larger wave alone needs 2,334 calls. Combined
+Ubuntu peaks were 55 POSTs and 472 methods in one second. If both waves
+fit within one rolling minute, budget all 4,414 methods for that minute.
+This screen reports only a single-wave minimum. Use the [billing model](#check-pinax-quotas-and-billing) for a combined minute. Add overlapping
+requests, other consumers and retries separately. Ask the provider how
+it bills batched methods and constructor reads. With 22 seconds available
+after the reserve, average POST time must be strictly below 275,000
+microseconds for a direct preview. The model includes measured reader
+delays on synthetic targets. It cannot certify live PoPL performance or
+billing. A zero exit code cannot approve the endpoint.
+
+**Earlier grouped worker.** The next examples are for grouping and TLS
+without binding reads. Never combine profile flags in one command.
+
+Use `--grouped-entry --mixed-runs 0` and at least one separate preview
+or wave count. This offline calculation verifies the [earlier Ubuntu
+receipt](../evidence/popl-ingress-20261230/ENTRY_UBUNTU.json) against the
+matching service manifest. A digest or source mismatch requires a new
+review. Preserve older receipts unchanged.
+
+| Additional action | Sequential POSTs | RPC calls including chain checks |
+| --- | ---: | ---: |
+| `--extra-activate-eth` | 112 | 1,026 |
+| `--extra-increase-eth` | 112 | 1,028 |
+| `--extra-activate-zzz-approval` | 110 | 1,026 |
+| `--extra-increase-zzz-approval` | 110 | 1,028 |
+| `--extra-activate-zzz` | 112 | 1,028 |
+| `--extra-increase-zzz` | 112 | 1,030 |
+
+Example for one ETH growth and a ZZZ approval followed by fresh activation
+under the same provider plan and a three-second reserve.
+
+~~~bash
+python3 -I -B rehearsal/v12-provider/preview_capacity.py --grouped-entry --mixed-runs 0 --extra-increase-eth 1 --extra-activate-zzz-approval 1 --extra-activate-zzz 1 --reserve-ms 3000 --average-post-us 25000
+~~~
+
+Expect 334 POSTs and 3,082 RPC calls. Allow 16-row batches.
+After confirmation, always prepare the ZZZ contribution afresh. Count
+that second preview separately. Include any further user refreshes.
+
+For overlapping requests inside one measured Ubuntu wave use these
+counts. Add `--extra-...` only for actions outside those waves.
+
+| Daily count | Includes four previews and two reads | POSTs / calls | Peak POSTs / calls in 1 s |
+| --- | --- | ---: | ---: |
+| `--direct-waves` | ETH and ZZZ activation and growth, two cards | 654 / 4,718 | 55 / 650 |
+| `--approval-waves` | ETH activation and growth, two ZZZ approvals, two summaries | 548 / 4,464 | 55 / 628 |
+
+~~~bash
+python3 -I -B rehearsal/v12-provider/preview_capacity.py --grouped-entry --mixed-runs 0 --direct-waves 1 --approval-waves 1 --reserve-ms 3000 --rolling-minute-calls 120
+~~~
+
+Expect exit 1 for `rolling_minute_calls`, 1,202 POSTs and 9,182 calls.
+The example uses [Pinax Free plan terms](https://pinax.network/pricing/rpc).
+Check the intended provider's actual time windows, per-method costs,
+other team usage and trace support. Do not assign this quota to an
+anonymous endpoint. A screen with no shortfall still reports
+`provider_qualified: false`.
+
+`entry_rolling_minute_minimum` is a necessary lower bound for a rolling
+60-second quota. It takes the largest single selected Entry wave or
+standalone preview. For back-to-back waves within a minute include both,
+plus retries, other wallet traffic and other services. Daily counts add.
+Peaks are the maximum across separate measured waves. Standalone bursts,
+full wallet waves in the minute check and overlapping waves need separate
+review. Check `unspecified`. Keep scalar mixed sessions separate.
+
+Without `--average-post-us`, the grouped screen estimates transport using
+the [fresh RPC sample](../TODO.md#ubuntu-entry-capacity). Compare
+`modeled_rpc_us` and `modeled_margin_us` with the remaining time.
+An explicit average overrides this estimate for pass/fail and leaves the
+sample visible. Reserve time for processing, queues, trace size and retries.
+With a fresh anchor and `--reserve-ms 3000` the maximum whole-microsecond
+averages are 196,428 for 112 POSTs and 199,999 for 110. A response at
+the deadline is late. For example, check the older stock sample mean.
+
+~~~sh
+python3 -I -B rehearsal/v12-provider/preview_capacity.py --grouped-entry --mixed-runs 0 --extra-increase-zzz 1 --reserve-ms 3000 --average-post-us 324118
+~~~
+
+Expect `latency.increase_zzz` and exit 1. Keep the 25 s worker limit and
+the remaining 120 s snapshot lifetime. If capacity falls short, keep the
+preview route closed, obtain reviewed provider capacity and recheck it.
+Never disable chain verification, drop fee checks or send a transaction
+to validate a preview.
+
+### Prepare a current provider screen
+
+1. Use a trusted checkout and Python 3.11+ with RIPEMD-160. The earlier
+   [20-file manifest](../evidence/v12-integrity-20261213/PROVIDER.json)
+   pins an older `read_batch.py`. Keep it with its own source. The
+   [package tool](../rehearsal/v12-provider/screen_package.py) verifies the
+   current reviewed release, retains the original two screen drivers and
+   includes the seven imports required for typed helper errors. Create
+   a new private directory under an existing trusted parent.
+
+   ~~~bash
+   python3 -I -B rehearsal/v12-provider/screen_package.py --build /private/new-screen
+   python3 -I -B rehearsal/v12-provider/screen_package.py --verify /private/new-screen
+   ~~~
+
+   Expect 27 files, three helper artifact checks and three decoder refusals.
+   Both commands must give the same inventory digest. On a mismatch stop.
+   Keep the failed directory for inspection and rebuild in a different path.
+   Never store endpoints, output, keys or extra modules inside the package.
+   The offline checks need no network. Use only a separately authorized
+   isolated Ubuntu process and one approved endpoint for the next step.
+   Run the following network command from the verified package root.
 
    For a provisioned archive service, put its verified URL in a separate
    process-owned regular file, mode 0600 or 0400. Use one HTTPS URL on
@@ -382,7 +1625,7 @@ Leave margin below 120 s. Real network and processing times vary by method.
    A provider route or its advertised region cannot certify the location
    of every upstream. Confirm allowed logs, archive depth, compute limits,
    quotas and two simultaneous groups per worker before further testing.
-   The 20-file screen tests only a subset. Previous public samples retain
+   The 27-file screen tests only a subset. Previous public samples retain
    their [original pins](../evidence/v12-regional-20261213/MANIFEST.json).
    Before adoption, also verify paired numbered headers, multiword LP
    replies and concurrent six-call helper groups on the same approved
@@ -445,7 +1688,8 @@ Leave margin below 120 s. Real network and processing times vary by method.
    Do not rotate around a quota, retry at latest or treat a failed read as zero.
    Stop only the temporary process. No service restart or rollback is needed.
 4. Compare the [current workload](../TODO.md#wallet-qualification)
-   with the offline results. Budget at least 264 methods/s and 43 POSTs/s for
+   with the offline results. For the earlier 35-GET profile budget at least
+   264 methods/s and 43 POSTs/s for
    one maximum wallet, or 756 methods/s and 119 POSTs/s for four distinct
    250-NFT wallets, rounded up from a zero-age start. Allow for bursts,
    billing, batch limits, logs, 24M per helper, royalty initcode up to
@@ -453,7 +1697,10 @@ Leave margin below 120 s. Real network and processing times vary by method.
    processing from 120 s. Check each request deadline too. The 16 checks
    above cover only summary, earnings and royalty programs. The fourth
    binding program needs its own real contract comparison. Stop if the
-   plan cannot fit the workload. Never send full wallet traffic to a
+   plan cannot fit the workload. For the new [paired reader](#check-paired-wallet-reads)
+   measure the actual request mix again. Each four-wallet Ubuntu wave
+   used 12,240 POSTs before an interrupted preflight. Include preflights, bursts,
+   logging and any proxy refusals in the real plan. Never send full wallet traffic to a
    public endpoint.
 5. On a separately authorized matching V12 deployment, follow steps 3–5
    of the [Ubuntu procedure](#qualify-v12-wallet-reads-on-ubuntu) with
@@ -473,14 +1720,46 @@ Leave margin below 120 s. Real network and processing times vary by method.
    discrepancy in chain, argument hash, length, order or decoded links.
    A missing graph or unsupported historical call leaves this gate open.
 
+## Check repeated Ubuntu wallet reads
+
+Use the [matching evidence](../evidence/popl-shared-20261230/INDEX.json),
+a new local directory and an independently authorized, temporary, private
+Ubuntu unit. The loader accepts only the reviewed synthetic archive on stdin.
+Never send a key, database, RPC endpoint, journal or previous service state.
+
+1. Build `python -I -B rehearsal/popl-shared/pack.py NEW_DIRECTORY`
+   from the reviewed checkout. Check each `manifest.json` entry, the
+   `lab.zip` digest and `rehearsal/popl-shared/bootstrap.py` against the
+   trusted evidence before use. Some fixture dependencies come from Git
+   HEAD. Stop on any mismatch and review a new package separately.
+2. For a separately authorized run use the transient invocation in the
+   [Ubuntu procedure](#qualify-v12-wallet-reads-on-ubuntu) with this
+   evidence file, its unit properties, `mode=endurance`, loader path
+   `rehearsal/popl-shared/bootstrap.py` and `lab.zip`. Use a fresh unit,
+   never a running service. Require loopback only, an unprivileged user,
+   zero swap and a 512 MiB API cgroup inside the 1 GiB lab.
+3. Require a completed disconnected read, then three successive waves
+   of four 250-NFT wallets at advancing confirmed heights. For every
+   wallet require 27 successes, 602 independent comparisons, all 66
+   descriptors, 17 pages, eight cards and 86,400 seconds of raw history
+   within 120 seconds. Check all 325 outcomes, zero memory events, clean
+   shutdown, no descendants and collected unit. Preserve any refusal.
+   This finite check does not qualify extended service, host replacement,
+   ingress TLS, a real RPC or failover.
+
 ## Qualify V12 wallet reads on Ubuntu
+
+The `single` and `distinct` modes and exact counts below apply to the
+archived 35-GET build. For the new listener follow [repeated Ubuntu
+reads](#check-repeated-ubuntu-wallet-reads) and [paired wallet reads](#check-paired-wallet-reads).
+Keep the provider and safety requirements below for both profiles.
 
 **Read-only operator.** Use an isolated Ubuntu host or temporary unit with
 a private loopback network. No signer, RPC credentials or existing database
 are needed for the synthetic check. See the [package and measurements](../evidence/v12-integrity-20261213/INDEX.json)
 and [transport rules](FRONTEND_API.md#grouped-v12-wallet-reads).
 
-**Before enabling connection reuse**, qualify direct TLS access. Use
+**Before enabling wallet-reader connection reuse**, qualify direct TLS access. Use
 a reviewed HTTPS URL, a trusted issuer and a matching certificate name.
 A proxy-only route, URL user information, redirects, compressed responses,
 chunk extensions or trailers are incompatible. Keep private paths and
@@ -606,8 +1885,9 @@ a fifth activation. Never use these overrides against a live provider.
 
 - Set `max_block_age_seconds` to 120 or less for the transport profile.
   Include initial age, request cleanup and log flush time. A slow sink
-  can exhaust the deadline. Compare the actual HTTP responses with 35
-  readable worker outcomes per wallet. Check for merged, missing or
+  can exhaust the deadline. Compare the actual successful HTTP responses
+  with 27 readable worker outcomes per full paired wallet or 35 for the
+  archived reader. Check for merged, missing or
   duplicate lines and quarantine events. A worker log alone cannot prove
   the client received a fresh result.
 - If an ID, cursor or snapshot is rejected, check the exact decimal input,
@@ -733,6 +2013,19 @@ payloads, grants and links separately from sale state. If either pass fails,
 stop and review the mismatch. On drift repeat both with a new common anchor.
 A match cannot authorize sealing. Complete the [history review](#verify-v12-pre-seal-permissions).
 
+### Check who set up the contracts
+
+After the [pre-seal read](#verify-v12-pre-seal-permissions), run the offline
+[44-record comparison](DEPLOYMENT_PREPARATION.md#compare-all-construction-records-with-the-reviewed-inputs).
+Use the original constructor **input**, bootstrap's first nonce in decimal,
+the reviewed schema 4 plan and result, and complete receipts, blocks and traces
+from the same history. No wallet action or restart is required. Compare all
+25 direct calls creating contracts, 14 internal creations and 19 bindings.
+A different initial governor can produce identical runtime code. Preserve the
+stop if a constructor, nonce, child address, event or returned runtime differs.
+Independently verify the chain records and the subsequent role history before
+any separate decision on sealing. No live construction has been verified.
+
 ### Verify V12 pre-seal permissions
 
 Use this **unsigned** procedure for the original unsealed V12 collection.
@@ -802,6 +2095,18 @@ Reject gaps, duplicate indices and unknown changes. Each list must contain
 1–256 events. Each log can have up to 8,192 data bytes. A receipt can contain
 up to 1,024 logs. The plan stays within 512 KiB. Keep private records off Git.
 
+Reconcile both histories together. A shared block must have the same
+hash, a transaction must occupy one position and global log indices must
+increase in transaction order. Two events in one transaction can share
+its index but cannot share the same log index.
+
+For the royalty ledger require one initial `AssetAdded` for native ETH.
+Capacity starts at 16 ERC-20s. Each `AssetCapacityIncreased` must precede
+the admissions that need it, increase capacity to at most 64 and include
+a nonzero review hash. Retain the actual reviews. Compare each ERC-20
+address against the approved list independently. A prefund in raw token
+units is possible and requires separate entitlement review.
+
 4. Only after separately authorized construction, use the independent
    witness and reviewed read-only RPC. Keep the actual endpoint private.
 
@@ -812,7 +2117,14 @@ python scripts/observe-fixed-artwork-mint.py --preseal --input /review/reviewed-
 5. Require all four passes to finish before TEAM at one confirmed anchor.
    Each retains 60 seconds, 256 calls and 512 HTTP attempts. Check 39
    instances, 16 modules, 45 runtimes (46 with sequencer), both state matches,
-   both history digests, counts and all four history matches. Verify the
+   both history digests, counts and all four history matches. Compare
+   `royalty_inventory_count` with `RoyaltyRewards.assetCount()` including
+   ETH. Check `assetCapacity()` separately. For example, 16 admitted
+   ERC-20s plus ETH gives count 17 and capacity at least 16. Verify
+   `assets(0)` is the zero address, `isAsset(address(0))` is true and
+   `assets(i)` matches each registration in order through count minus one.
+   The observer divides the ERC-20 slots between the first two passes.
+   The final history pass checks the count, capacity and ETH getters. Verify the
    Policy2 revision chain, sole final keeper and guardian, no pending
    governance, fixed ZZZ, fee recipient and payers. Confirm 600 seconds
    with a 300-second maximum gap, independent corroboration on and
@@ -1061,8 +2373,12 @@ It writes a private journal and heartbeat. It refuses live mode and signer
 configuration. Keep the desktop monitor paused and existing services stopped
 or running exactly as found. Never point this candidate at their files.
 
-For a new [outage rehearsal](../evidence/v12-keeper-faults-20261214/INDEX.json)
-use the 38-file digest `e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437`.
+For the [current scheduler](../evidence/v12-keeper-wakeup-20261231/INDEX.json)
+use the 38-file digest `56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71`.
+The previous [automatic observation guard](../evidence/v12-keeper-maturity-20261231/INDEX.json)
+used `5214f1719e1cb9a5a566f8d1ecdc2de3cb4401ac3a0adb32ce5834f4fad3fc08`.
+The [earlier outage rehearsal](../evidence/v12-keeper-faults-20261214/INDEX.json)
+used `e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437`.
 Keep the [previous timing evidence](../evidence/v12-continuity-20261214/INDEX.json)
 under `5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c`.
 The 13 December journal and recovery proof belong to an earlier source.
@@ -1085,7 +2401,7 @@ block, canonical receipt and spend on the inclusion day. A paid revert still
 uses gas and earns no maintenance credit. A conflicting final header, missing
 hash or uncertain ledger requires reconciliation before any new work. Never
 resubmit on timeout or clear pending state to restore service.
-The [isolated Ubuntu check](../evidence/v12-keeper-faults-20261214/UBUNTU.json) matched
+The [prior Ubuntu check](../evidence/v12-keeper-faults-20261214/UBUNTU.json) matched
 the Windows result, including one paid revert and the first estimate above
 each spending limit. For a repeat, select the approved PoPL operations SSH
 identity explicitly and verify the host key. Keep all existing journals
@@ -2844,7 +4160,9 @@ objects and accidentally discard existing financial or value limits.
 Do not blindly copy false/null placeholders over reviewed operating values.
 
 Activation `ActivationConfig` and mint/claim `TransactionConfig` are separate
-policies, served by separate listeners. The existing command templates are:
+policies, served by separate listeners. The examples below use scalar
+configuration. For paired reads use the [three-listener setup](#pair-the-reader-and-unsigned-previews)
+and rebind both policies before review.
 
 ```text
 python -m frontend_api.activation_server --config READ_CONFIG --activation-config ACTIVATION32_CONFIG --port 8788
@@ -3784,6 +5102,99 @@ The report exposes validated main/per-leg ticks and its ProtocolPolicy version.
 Keep the journal and current profiles intact; a report is not a transaction or an
 instruction to alter geometry. [Exact diagnostic scope](KEEPER_COORDINATION.md#read-only-operation-review).
 
+### Check observation gas across a timing boundary
+
+**Automatic behavior in the new unsigned keeper.** No new input or manual
+transaction is required. The keeper keeps reading prices every 240 seconds
+and wakes earlier for known deadlines. It skips an unnecessary paid renewal
+when the last matching sample can carry the window to a more expensive check.
+
+| Observed state | Keeper action |
+| --- | --- |
+| Maturity falls **after** the last valid second | Renew on schedule. Waiting could lose the window. |
+| Maturity falls **on or before** the last valid second | Wait for maturity and read the actual state again. |
+| Already mature, but cooldown unlock is still ahead and reachable | Wait for unlock. The strategy can then perform additional market checks. |
+| Condition changes or the sample expires | Discard an obsolete quote. Apply the existing reset or restart rules. Never extend the gap or reuse elapsed evidence. |
+
+The last valid second is `lastSeen + maxObservationGap`. For samples at
+0, 240 and 480, it is 780. An early wake at 599 waits for maturity at 600.
+With a sample at 300, the last valid second is exactly 600. A later
+confirmation can restart the window. The keeper does not backdate evidence.
+The 12-hour minimum, both market checks and saved 60–300 second delay remain.
+
+For this call the keeper simulates at the canonical block hash and estimates
+at its explicit height. It checks the original block and fresh condition,
+timers, policy and observed sample before accepting the estimate. A provider
+that refuses pinned requests must be investigated. There is no fallback to
+an unpinned estimate. Retain the full 25% margin and all configured fee and
+spend limits.
+
+| Signal | Operator response |
+| --- | --- |
+| `observation_waiting_for_gas_boundary` | Normal scheduling. Compare `check_at` with chain time. Let the next check run. |
+| `observation_estimate_stale` | The keeper discarded the estimate. Check current evidence, any pending transaction and reset status. Never submit the discarded amount. |
+| `observation_recheck_unavailable` | Check RPC health, canonical history and the current policy. Resolve any pending hash and required reset before resuming. |
+
+**If a harvest review or another job crosses a deadline**, the unsigned
+scheduler wakes once in one second for a fresh read of a previously future
+check. This includes a saved jitter deadline. No settings change or restart
+is needed. A frozen head or an already attempted job does not receive
+repeated one-second retries. Pending recovery and outage backoff still win.
+If the sample has expired, rebuild the window. Never reuse old evidence.
+
+Inspect `observation_failure` in the public health summary and
+`gas_review.observation_failure` in the private heartbeat. They retain the
+first stale or unavailable observation recheck in the current cycle even
+when a later harvest estimate succeeds. The latest gas figures can belong
+to that harvest. Check the private action and block before interpreting them.
+An unreviewed cycle omits prior estimates from the public summary. A
+missing field alone does not establish health.
+
+The [isolated guard rehearsal](../evidence/v12-keeper-maturity-20261231/RESULT.json)
+used a fresh estimate of 1,121,849 at 600. The separate local driver used
+1,119,049 of 1,402,312 at 601. No live writer or service was enabled.
+For any later adoption, use the [new source identity](#run-the-unsigned-v12-keeper),
+fence the old writer and resolve pending work under the **original** source.
+Never rebind or edit a journal into the new release. No current service needs
+a restart for this source-only change.
+
+**Optional offline diagnosis.** Only the authorized keeper calls `observe(bucket)`. Anyone with the reviewed
+read configuration can check an **existing matching ordinary observation**.
+Use the actual shared bucket ID. Run the V12 review in the verified assembly
+with no service journal and no `--simulate`. Save its JSON privately to a new
+file. From the trusted checkout run the offline timing check.
+
+~~~bash
+python3 -m keeper.ops --config /review/V12-read.json review --bucket 7
+python3 -I -B scripts/check-observation-window.py --review /review/NEW-review.json --bucket 7 --through 1800000601
+~~~
+
+Replace `1800000601` with the latest Unix second modeled for inclusion,
+including preparation, queue and network delay **from that review block**.
+A gas estimate from another hash requires its own review. The example uses
+a first sample at 1800000000, last sample at +480 and a review at +599.
+
+| Exit | Operator action |
+| --- | --- |
+| 2 | A maturity, cooldown or sample restart boundary lies in the interval. Discard the estimate. Recheck on the new canonical head and estimate the current branch with the full 25% margin and 24M ceiling. |
+| 1 | Timing unavailable. Check the bucket, profile, reference agreement, evidence freshness and ordinary versus manual mode. Never manufacture a sample. |
+| 0 | Only the timing interval matched. Recheck prices, identity, authorizations, pending work, funding, actual estimate, simulation and expiry independently. |
+
+At +600 the contract can make an additional strategy call. In the
+[isolated replay](../evidence/popl-integrity-20261230/MARKET_COST.json),
+the +599 estimate exhausted **1,056,627** gas on inclusion at +600. The prior
++480 sample remained visible and `ready` was true despite the failed receipt.
+Treat a paid failure as spent gas. Resolve the saved hash and check status,
+events, identity, side and `lastSeen`. Apply the keeper's retry and reset
+rules before collecting a new window. Never resend from this diagnostic.
+The separate successful +601 control used a new estimate. It is not a retry policy.
+
+Do not simply wait for maturity if that would exceed the last valid second.
+At a 300-second gap the sample still counts. At 301 seconds the window restarts.
+Continue the normal 240-second checks. The offline check changes no daemon,
+clock, journal or permissions. Separately qualify the exact release with the
+chosen provider, actual scheduler and independently approved writer.
+
 ### Configure rebalance confirmation
 
 For repeated adjustments, follow the [holder cost comparison](LP_EXECUTION_POLICY.md#compare-repeated-adjustments).
@@ -4214,6 +5625,8 @@ Verify old-key rejection on a genuinely keeper-only function, new-key authority,
 matching deployment/source pins and a fresh dry run before the reviewed restart.
 NFT ownership, shares, earned rewards and on-chain timing do not reset.
 
+### Clear observations after replacing a keeper
+
 **Check the observation window during cutover.** At the same confirmed block
 check both `keepers(address)` and `keeperAuthorized(address)` on Access for
 both keys. A lifecycle restriction can hide a grant. Require the revoked key's
@@ -4228,6 +5641,35 @@ uncertain, keep automatic submissions stopped.
 [Five settlement scenarios](../evidence/v12-rotation-20261214/INDEX.json)
 and [projected role changes](../evidence/v12-market-risk-20261214/INDEX.json)
 exercise separate parts of this procedure.
+
+For a suspected compromise on an operating deployment, contain access
+immediately. Governance can call `Access.setPaused(true)` and
+`Access.setKeeper(old,false)`. A guardian can pause. Stop automatic work
+and isolate the old signer. Preserve pending transactions for read-only
+reconciliation. Never postpone revocation while waiting for a receipt.
+
+1. After verifying the replacement identity and authorization review,
+   governance calls `Access.setKeeper(new,true)`. Check both keys as above.
+   Keep the replacement's ordinary scheduling stopped.
+2. The authorized replacement keeper can call
+   `RebalanceConfirmation.resetObservation(bucket)` even during an ordinary
+   pause. Use the actual bucket ID (uint256), once per outstanding bucket.
+   This does not bypass canonical or terminal restrictions. The governance
+   wallet does not inherit keeper authority by changing the grant.
+3. Verify success, chain, sender, target, exact call, confirmations and
+   `ObservationReset(bucket,5)`. Read `observations(bucket)` again and
+   require all fields zero. If the RPC fails after confirmation, wait for
+   that read. Do not send a second reset solely because the read failed.
+   A revert still costs gas and leaves the reset due. If another nonempty
+   sample appears, stop and investigate all authorized writers before
+   clearing again. Never edit the journal to manufacture an acknowledgment.
+4. After the other recovery checks, governance may call
+   `Access.setPaused(false)` if appropriate. Recheck all permissions and
+   resume only the reviewed worker. For ordinary adjustment collect fresh
+   same-side samples over 600 seconds with gaps at most 300 seconds, then
+   apply the fresh 60–300 second delay and recheck all guards. Respect the
+   existing cooldown. The [780-second example](../evidence/popl-integrity-20261230/RESET.json)
+   used a fixed 180-second delay for the rehearsal only.
 
 The [isolated Ubuntu record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/ubuntu-key-rotation-20261124/REVIEW.md)
 verifies the revocation-before-execution branch and separate replacement journal.
@@ -5199,6 +6641,17 @@ Use `scripts/verify-hookless-pool.py --block <confirmed-number> --expected-hash 
 
 ## Activation assets and routes
 
+**Overlapping ZZZ reviews.** A preview does not reserve the owner's allowance.
+Resolve pending approvals and contributions first. At a fresh confirmed block,
+check `ownerOf(id)`, ZZZ balance, `allowance(owner, Entry)` and
+`ProtocolPolicy.entryFingerprint()`. Refresh the website review pin after a
+policy revision even if the old minimum was restored. If another NFT or tab
+used the allowance, discard the stale preview. A needed replacement approval
+sets the full raw amount for this contribution. Adding the shortfall would
+overwrite the allowance. Verify confirmation and prepare the exact call again.
+After a transfer the former owner's approval stays with that wallet.
+[Examples and revocation](ACTIVATION_PREPARATION.md#recheck-zzz-spending-between-reviews).
+
 Fresh Entry3 accepts only native ETH or fixed ZZZ and forwards the exact input to
 Vault balancing; it has **no input conversion route, route toggle or executor
 child**. Three separate controls must not be confused:
@@ -5573,6 +7026,15 @@ adopted into the keeper's own harvest clock.
 
 Small receipts carry to20raw-unit baskets. The existing share/membership barrier assigns remaining<=19raw units to incumbent individual rewards; this is a split-dust exception, not a second harvest. Fresh7 allocated LP units are wholly assigned and claimable, including the final unit. Old6 fractional receipts keep their historical semantics. [Current LP rule](EXACT_LP_ALLOCATION.md) and [integration review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/exact-lp-integration-20261106/REVIEW.md) distinguish allocated books, unallocated receipts and upstream collection rounding.
 
+### Verify claims from a contract wallet
+
+Match the wallet's inner execution result, router logs, exact per-NFT balances
+and current owners before marking a batch paid. A consumed wallet nonce can
+coexist with a failed router call. Recover the old attempt first. Then isolate
+a failing currency, simulate the healthy entries and rebuild the remainder
+for the actual owners after any transfer. No keeper or operator may redirect
+the rewards. See [contract wallet outcomes](CLAIM_PLANNING.md#check-contract-wallet-outcomes).
+
 ### LP fee conversion and claim gas operations
 
 LP fees arrive as native ETH+the SAME fixed ZZZ used by the LP. ETH is already
@@ -5796,6 +7258,17 @@ precision. Reduce the raw task amount if disagreement makes it exceed the ceilin
 never switch to the lower mark just to make a batch pass.
 Zero also stops direct ZZZ burns; it leaves the 5% buyback reserve backed in Fees.
 
+The authorized keeper calls `Buyback.execute(token,amount,poolId,deadline)`
+with the reserve asset, positive raw units, reviewed bytes32 pool ID and
+Unix expiry in seconds. Use the native asset address for ETH and the bound
+ZZZ address for direct burning. Check `Fees.buybackBalance(token)` first.
+On confirmation, [reconcile the actual burn](ECONOMICS.md) against the bound
+`BoughtAndBurned` event. Verify transaction-specific supply reduction,
+selected reserve and `Fees.accounted(token)` debits and unchanged ending
+Buyback balances. An ETH input burns the ZZZ acquired. On a confirmed
+revert, verify rollback and refresh the reserve, limit and route before
+simulation. On missing proof, stop and recover the original receipt.
+
 Remove or resize the keeper's fixed `buybacks[].amount` tasks after lowering or
 stopping the ceiling. The keeper still simulates exact execution; an oversized
 task intentionally reverts and can cause error/backoff until its configuration is
@@ -5889,7 +7362,12 @@ OpenSea calldata. Check the actual helper and platform terms separately.
 
 Only on the original sale, set `NFT.setMintEnd(end)` to the final OpenSea stage Unix end BEFORE minting. Match
 all mint paths. Governance can revise it while the previous sale remains open.
-After closing it is fixed. Royalty claims open1hour later, independent of LP
+For [a sale extension](ROYALTY_SETTLEMENT.md#changing-the-final-sale-end),
+pause minting and execute by the old end, with a future timestamp fitting
+the public stage. Compare `mintConfig().publicEnd`, `getPublicDrop(NFT).endTime`,
+the published checkout and on-chain end before resuming. Confirm
+`royaltiesOpenAt() == mintEnd() + 3600`. A pause alone cannot extend the sale.
+Once the sale has closed, its end is fixed. Royalties open one hour later, independently of LP
 claims. An activation at the deadline is late. Source's initial allocation is
 lazy and automatic on healthy sync/claim/activation; no keeper opening job.
 Zero initial participants and constructor/preadmission prefunds retain explicit
@@ -6412,6 +7890,52 @@ the Vault receives no proceeds. Rejected payments or receivers revert the
 mint. Check receipts before retrying. The website mint remains demonstrative.
 
 
+### Recover a direct metadata refresh
+
+If the observer loses its connection after a direct `refreshMetadataRange`,
+keep the saved request and transaction hash. Do not send another refresh.
+From the trusted checkout use the matching assembly, private V12 **read**
+configuration and original direct sender. The example uses inclusive mint
+ordinals 385 to 434, not token IDs. Use one to 50 minted ordinals per call.
+
+~~~powershell
+python -I -B rehearsal/popl-integrity/watcher_receipt.py --capsule $capsule --read-config $readConfig --sender $originalSender --tx $savedHash --first 385 --last 434
+~~~
+
+Verify the confirmed transaction, receipt, block, independently filtered
+logs and both ordinal mappings at inclusion. On missing history, reordered
+events, account delegation or a changed canonical hash, stop and retain the
+request. Resolve the original transaction with a reliable provider. Rebuild
+stale fingerprints at a fresh confirmed anchor before advancing the checkpoint.
+Check actual content and OpenSea indexing separately. This read-only tool
+does not edit a journal, submit a transaction or require a restart.
+
+#### Preserve and recover an interrupted refresh
+
+From the trusted checkout use the original matching assembly. Export only
+the pending lifecycle2 `metadata_observation` as private JSON. Retain the
+sender, hash and original watcher files. Choose new private filenames.
+
+~~~powershell
+$tool = 'rehearsal/popl-integrity/watcher_restart.py'
+$digest = python -I -B $tool save --capsule $capsule --read-config $readConfig --observation $metadataObservation --sender $originalSender --tx $savedHash --output $newArchive
+if ($LASTEXITCODE -ne 0) { throw 'Preserve the original request' }
+~~~
+
+Store the returned SHA-256 separately. After interruption restore `$digest`
+from that independent record and reuse `$newArchive`. Do not run `save` again.
+
+~~~powershell
+python -I -B $tool recover --capsule $capsule --read-config $readConfig --saved $newArchive --saved-sha256 $digest --output $newReview
+~~~
+
+Verify [the original request and receipt](ARTWORK_PUBLICATION.md#save-and-reconcile-a-direct-refresh)
+and inspect `changed_by_event` separately from `changed_after_event`.
+Read `rescan_ordinals` again at a fresh confirmed anchor. If the observation
+expired, rescan the entire original range. On mismatch, preserve the original
+records and stop. Recovery cannot resend, advance the checkpoint or prove
+marketplace delivery.
+
 ## Metadata lifecycle and marketplace recovery
 
 Use [metadata2 rules](NFT_METADATA.md) and the [80-case matrix](METADATA_LIFECYCLE.md).
@@ -6461,10 +7985,24 @@ does not authorize new work or discard pending records. Configuration publicatio
 does not restart any service. See [operations](OPERATIONS.md).
 
 The fingerprint excludes numeric NAV, owner and read block/time. JSON snapshot
-block/time describe the read, not feed freshness. Watcher receipts prove mined
-notifications, not marketplace acknowledgement; at1000NFTs/50per scan at least20
-passes plus receipt/budget/priority delays remain. Qualify actual host/collection,
-read gas, content and eventual OpenSea JSON/media before promising latency.
+block/time describe the read and do not establish feed freshness.
+
+**Recover the metadata scan.** Verify the exact `nft` and renderer bindings,
+the reviewed `enabled` flag, and the original journal identity. With
+`maximum_count=1000`, `max_per_cycle=50` and `max_refresh_batch=50`,
+a fully changed population requires at least 20 passes plus confirmations,
+priority and budget delays. Respect `maximum_observation_age_blocks`.
+After an RPC outage, restore the original state and resolve pending work
+first. Keep the last confirmed fingerprint until confirmation succeeds.
+Never clear the cursor to force another notification.
+
+For example, the [isolated scan](../evidence/popl-complete-20261230/INDEX.json)
+resumed at 51, covered 51 through 1,000 and wrapped through 1 to 50. Track
+coverage across the wrap. A payment can change the fingerprint while keeping
+the LP exited label and the same art. Compare confirmed `tokenURI(id)`,
+lifecycle and actual event ID, then check marketplace JSON and image separately.
+A mined event cannot confirm marketplace pickup. Qualify the live collection,
+host, read gas and delivery before promising latency.
 [OpenSea updates](https://docs.opensea.io/docs/updating-metadata).
 No API key/client, public transaction, site rollout or automatic market-adoption
 procedure is added. Old profiles/reviews/journals remain source-scoped.
@@ -6529,8 +8067,13 @@ import or transport rotation is supported. Confirm no outstanding custody plans.
 
 1. Review the successor's code, deployment commitment and economic compatibility.
    Run the [holder inventory and escrow cutover procedure](HOLDER_PREFLIGHT.md)
-   before preparation and again after freeze. Confirm each contract owner can
-   release and claim for the new collection. Never rewrite an owner.
+   before preparation and again after freeze. Use fresh schema 2 pages.
+   Frozen scans require both peers. Verify every ordinal, holder and reverse
+   token mapping at the same block. Resolve contracts and delegated accounts
+   individually. Rehearse actual signer thresholds, NFT release and claims
+   on the new collection. Withdraw from unsupported escrows before freeze.
+   If a blocker remains after freeze, stop before commit and follow the
+   funded-abort procedure. Never rewrite an owner.
 2. Require `Access.lpExitStarted()==false`, matching `CanonicalHandoff.SCHEMA()`,
    `NFT.MINT_ARTWORK_PROFILE()==3`, `artworkOrderHash()`, `artworkBaseURI()`,
    evolution thresholds, helper `configurationValuesHash()` and SeaDrop address
@@ -6575,8 +8118,9 @@ Export and import at most eight rows from one domain per call. Check every
 actual gas estimate and use a smaller batch as necessary. Preserve original
 `RecordExported` order and bytes. The [three-NFT test](CANONICAL_HANDOFF.md#isolated-v12-verification)
 and [1,000-NFT rehearsal](CANONICAL_HANDOFF.md#guarded-v12-replacement-rehearsal)
-exercise different states. Keep the direct-call budget. The grouped relay
-exists only inside a test.
+exercise different states. Keep the direct-call budget until the
+[optional relay](#review-grouped-v12-calls) passes independent review and
+actual wallet, provider, gas, fee and recovery checks for both peers.
 
 **If a relay fails or its receipt is missing**, stop and recover its hash
 first. Anyone can advance a valid page. Re-read both handoff IDs, phases,
@@ -6595,6 +8139,209 @@ Check both backing deltas for each leg, including any external receipts
 separately. After abort repeat on the restored source, which can remain
 paused with parked principal. No holder payout should be sent as a test
 on a live system.
+
+### Size a paused V12 replacement
+
+This is an offline operator check for a same-chain replacement before
+collective LP exit. Keep the two recovery procedures separate. No key,
+provider or service restart is needed. The [remaining-work calculator](../rehearsal/v12-replacement/remaining.py)
+does not sign, release funds, select a recipient or grant permission.
+
+**Before freeze**, use the [five confirmed dimensions](CANONICAL_HANDOFF.md#plan-direct-v12-calls-and-interruptions).
+Include dormant NFTs, empty buckets, lifetime aliases and ETH in the
+royalty currency count. Use the actual UTF-8 base URI byte length.
+Run from the repository root with a matching V12 build. The first example
+compares paths without prices. The second uses illustrative assumptions
+of 10¹² wei per complete outer call, five seconds per serial confirmation
+and room for one failed attempt.
+
+~~~sh
+python3 -I -B rehearsal/v12-replacement/remaining.py --minted 1000 --buckets 1 --aliases 1 --royalty-currencies 17 --base-bytes 40
+python3 -I -B rehearsal/v12-replacement/remaining.py --minted 1000 --buckets 1 --aliases 1 --royalty-currencies 65 --base-bytes 40 --fee-wei 1000000000000 --seconds-per-call 5 --retry-calls 1
+~~~
+
+**After interruption**, stop automation and resolve pending receipts first.
+Use `--progress /private/progress.json` with the same five inputs.
+Without that file the calculation always begins before freeze. A smaller
+page can start at any confirmed cursor. For example, `--import-page 8,8,8,1,4,8`
+uses one LP reward row and four royalty rows per import. Both page flags
+are six integers from 1 to 8. Re-estimate each actual operation.
+
+Prepare a new private UTF-8 JSON object containing exactly `source` and
+`destination` objects, maximum 64 KiB. Read **both at one confirmed block
+hash**. Compare peer code, deployment commitments, chain, grants, receipts,
+exports, imports and balances independently first. Numbers are JSON
+integers in decimal, addresses are lowercase 20-byte hex, and hashes are
+lowercase 32-byte hex, each hex value starting with `0x`. For six-slot
+arrays use NFT, Vault, membership, LP rewards, royalties and fees, in order.
+
+| Key on each object | Source read | Destination read |
+| --- | --- | --- |
+| `chain_id`, `block_hash` | Confirmed chain ID and block hash | Same chain and hash |
+| `controller`, `peer` | Coordinator `access()` and `destinationController()` | `access()` and `incomingSource()` |
+| `handoff_id`, `phase` | `handoffId()` and `phase()` | Same ID and destination phase |
+| `record_count`, `asset_count` | Six `recordCount(i)` and `assetCount(i)` | Same reads and counts |
+| `cursor`, `roots` | Six `exportCursor(i)` and `exportRoot(i)` | Six `importCursor(i)` and `importRoot(i)` |
+| `state_root` | `stateRoot()`, zero until exports finish | `stateRoot()`, zero until `completeImport()` |
+| Additional keys | `settlement_cursor` from `settlementCursor()`, `funded` and `returned` lists | `import_complete` from `importComplete()` as a Boolean and `incoming_funded` list |
+
+For each flag list read **every** valid `(slot,index)` from the corresponding
+`funded`, `returned` or `incomingFunded` mapping. Include exactly the true
+pairs, for example `[[1,0],[4,2]]`. Both indices start at zero. Use `[]`
+when empty. A returned leg remains funded on the source and disappears
+from incoming funding. Include zero-balance legs. Never infer false from
+an unavailable read. Source and destination can have prior history. Use
+only the outgoing source and incoming destination fields specified here.
+
+| Observed state | How to read the output |
+| --- | --- |
+| Source 8, destination 4 | Complete settlement in order or review an immediate abort. Export cannot begin yet. |
+| Source 1, destination 4 | Check each remaining page. Import requires all exports. Full import cursors still require `completeImport()`. |
+| Source 1, destination 2 | Compare `commit`, `abort_now` and `fully_fund_then_abort`. Reserve enough to return **every** funded leg if continuing. |
+| Source 6, destination 7 | Only `abort_in_progress` remains. Reconcile returns and verify full backing before governance finishes the abort. |
+| Other phase, stale record, unresolved transaction or mismatch | Stop. Confirm any terminal outcome directly. Rebuild a fresh snapshot after resolving any discrepancy. |
+
+The tool verifies internal consistency, including completed slot roots
+and the combined root. It cannot authenticate inputs or replay the
+prefix of a partly imported slot. Verify each prefix against ordered
+`RecordExported` bytes and transaction receipts. Anyone may advance a
+valid relay page. Invalidate the plan on any change and preserve the
+earlier records. Never use estimated calls as a payment list.
+
+`scenario_reserve` uses the longest remaining branch plus `--retry-calls`,
+which defaults to zero. No retry is performed. Size both fee and time
+inputs for the most expensive complete operation, including wrapper,
+posting, confirmation and finality. Omitted fee or time yields null.
+Preparation, parking, reconciliation, incident response, later LP
+restoration and other downtime need separate allowances. Verify current
+access and costs before taking any action. Governance alone authorizes
+freeze, commit, abort and final abort completion. After commitment there
+is no abort. After cancellation verify the source is restored and check
+pause and parking before resuming.
+
+### Review grouped V12 calls
+
+This optional [relay candidate](../rehearsal/v12-replacement/V12Relay.sol)
+runs outside the two coordinators. **No relay has been adopted or approved
+for use.** Every original direct call remains available. The [comparison](CANONICAL_HANDOFF.md#bounded-v12-relay-candidate)
+counts outer submissions. It does not shorten confirmation requirements.
+
+Use the same [dimensions and confirmed progress](#size-a-paused-v12-replacement)
+with the offline planner. The second example reduces group sizes after
+reviewing a gas constraint. No RPC, signature or service restart is needed.
+
+~~~sh
+python3 -I -B rehearsal/v12-replacement/grouped.py --minted 1000 --buckets 1 --aliases 1 --royalty-currencies 65 --base-bytes 40 --seconds-per-call 5
+python3 -I -B rehearsal/v12-replacement/grouped.py --minted 1000 --buckets 1 --aliases 1 --royalty-currencies 65 --base-bytes 40 --max-rows 16 --max-legs 4 --progress /private/progress.json
+~~~
+
+`--max-rows` accepts 1–64 and `--max-legs` accepts 1–8. Smaller slot caps
+still apply. The direct comparison always uses eight rows per call where
+possible. Very small limits may increase call counts. `stage` names the
+next step. `next_group` contains at most one candidate and stays empty at
+control steps. The snapshot digest identifies the supplied file's parsed
+contents. It cannot prove the block or authorize any transaction.
+
+**Review boundary.** Verify the chain, exact code including immutables,
+source and destination controller bindings, both coordinator addresses,
+attempt ID and balances independently. Require a reviewed relay bound to
+that exact pair. Never grant it roles, approvals, token balances or ETH.
+The two relay writes are permissionless and take zero ETH. Governance
+alone decides whether to freeze, commit, begin abort or finish abort.
+Keep six ordered settlements and `completeImport()` separate too.
+
+| Candidate call | Inputs from the same confirmed block | Example input | Purpose |
+| --- | --- | --- | --- |
+| `constructor(from,to)` | Source and destination coordinator addresses from each Access `canonicalHandoff()` | `(oldCoordinator,newCoordinator)` | Bind one reviewed pair |
+| `source()` and `destination()` | None | `source()` | Check immutable coordinators |
+| `pages(id,importing,slot,cursor,stop,expectedPrefix)` | Both `handoffId()` values must match. Use source export cursor/root for false and destination import cursor/root for true. Zero-based row, exclusive stop. | `(id,true,4,32064,32128,importRoot4)` | Copy consecutive frozen records |
+| `backing(id,returning,slot,indices,expectedStateRoot)` | Same ID, matched nonzero state root, strictly increasing unfinished indices for one slot. False funds. True returns after confirmed abort. | `(id,true,4,[6,30,52],root)` | Return exact funded legs |
+
+The examples use symbolic addresses and `bytes32` hashes. Read fresh values.
+All original record, token, holder and delta checks still apply. Before
+each candidate simulate the complete outer call with the actual sender,
+confirmation policy, limits, padding and fee allowance. Reject a group if
+any check fails. For 65 currencies, from fully funded state a governance
+abort, twelve return groups and governance completion take **14 calls**
+under maximum grouping. If only some assets were funded, use `abort_now`
+to size their return. After abort starts use `abort_in_progress`. Never
+finish funding just to cancel.
+
+After each receipt reconcile all inner logs, cursors, roots, flags and
+both sides of every transfer. On a missing receipt stop and locate it.
+A reverted group rolls back only its own work. Other relayers may have
+advanced independently. Rebuild the snapshot before continuing. For a
+confirmed gas-only failure, reduce the group or simulate the original
+direct operation. Resolve any single-row, token, backing or root failure
+before proceeding. Preserve the full direct fallback budget. Never replay
+a completed leg or bypass checks to save time.
+
+#### Size the next relay group
+
+The [budget tool](../rehearsal/v12-replacement/relay_budget.py) reviews
+one direct, zero-value relay call offline. Its result has no signing or
+submission authority. Use the same reviewed snapshot as `grouped.py`.
+Resolve any pending transaction first. Preserve every review separately.
+
+~~~sh
+python3 -I -B rehearsal/v12-replacement/relay_budget.py --progress /private/progress.json --review /private/review.json
+~~~
+
+Supply one private UTF-8 JSON object, at most 64 KiB, with exactly these
+fields. Use lowercase `0x` hex for addresses and hashes and decimal JSON
+integers for counts, gas and wei.
+
+| Fields | Source |
+| --- | --- |
+| `dimensions`, `snapshot_sha256`, `max_rows`, `max_legs` | Copy the four fields from the grouped plan. Retain the original starting caps through the quote sequence. |
+| `chain_id`, `block_hash`, `relay`, `relay_code_hash`, `sender` | Confirm the chain, block, reviewed relay address and Ethereum runtime hash including immutables, and the actual sending address. |
+| `block_gas_limit`, `provider_gas_limit`, `operator_gas_limit` | Independently verified ceilings in gas units. The tool also caps the result at 24,000,000. |
+| `max_fee_per_gas_wei`, `fee_cap_wei` | Reviewed maximum wei per gas and available fee allowance for this call. Budget all other steps and recovery separately. |
+| `quotes` | Begin with `[]`. Append one object per exact request with `request_sha256` from the tool, `inclusive_gas` from the full provider estimate including posting and `simulation_ok` set to true only after successful simulation. |
+
+A `needs_estimate` result gives the next prefix for review. Independently
+check exact calldata, sender, runtime, peers and snapshot. Never use VM
+gas deltas or guessed posting costs as estimates. If a valid estimate
+exceeds the tightest cap with full 25% padding, the tool halves the
+number of consecutive rows or selected indices and requests a fresh
+estimate at the same anchor. Missing evidence, a revert or a mismatched
+quote cannot authorize a split. Rebuild on any state or policy change.
+If one item cannot fit or the fee budget fails, stop. The tool returns
+0 for `fits_reviewed_limits`, 2 for another estimate or a budget stop,
+and 1 for unresolved input. Even a fit requires separate review and
+a fresh complete simulation at the padded limit before any authorized use.
+
+#### Recover one interrupted relay submission
+
+Use the [read-only receipt checker](../rehearsal/v12-replacement/relay_recovery.py)
+for one direct relay call. Wallet wrappers and governance steps need their
+own evidence. Preserve the actual saved hash, pending nonce, original
+review, submitted calldata and receipts. No tool here writes a journal,
+retries a transaction or chooses the next branch.
+
+~~~sh
+python3 -I -B rehearsal/v12-replacement/relay_recovery.py --before /private/before.json --intent /private/intent.json --after /private/after.json --evidence /private/evidence.json --tx-hash "$REVIEWED_TX_HASH"
+~~~
+
+* Before submission preserve the original progress snapshot and an
+  immutable intent. Use the [exact private JSON fields](../rehearsal/v12-replacement/relay_recovery.py)
+  including the **final reduced** `max_rows` and `max_legs`, sender,
+  nonce, relay, both coordinators and before-block number. Record every
+  selected frozen record in order, or each backing leg's asset, raw
+  amount, original and replacement holders and balances. Use parent
+  ledger balances where companions forward funds. Keep each file ≤64 KiB.
+* After a crash obtain the transaction hash from independent submission
+  records. Without it, or if the receipt is missing, **stop and reconcile
+  the sender and nonce**. A later cursor alone cannot confirm this call.
+  Verify ancestry and finality independently. Save a new progress file
+  at the receipt block and a separate evidence file ≤256 KiB with the
+  transaction, full receipt and logs, canonical anchors and post-balances.
+* Exit 0 means matching success. Recheck latest confirmed progress before
+  preparing more work. Exit 2 means a matched revert. Investigate before
+  rebuilding a fresh review. Exit 1 means unresolved. Preserve everything
+  and reconcile competing calls, additional receipts, reorganizations
+  or balance differences individually. Never treat a token donation
+  or a second relayer's advance as proof of this call. No automatic resend.
 
 ### Historical mint2 handoff comparisons
 
@@ -6634,6 +8381,31 @@ For offline V11 constructor review, select the explicit build
 The unsigned constructor plan checks exact build and arguments. Complete reviewed
 V11 pre-seal configuration, provider checks and matching runtime consumers are
 separate release steps. Keep the V10 plan and journals bound to their original source.
+
+### Reconcile royalty payments during replacement
+
+Keep a separate log per chain, attempt, receiver and currency. Use raw
+units, zero address for ETH and each exact admitted token address. Read
+`accounted(asset)`, `liabilities(asset)`, `orphaned(asset)` and actual
+balances at the same confirmed block. Use transaction and log order
+within a block. Count no receipt twice. Reconcile transfer events with
+actual deltas and investigate missing or unexpected units.
+
+| Where and when the receipt arrived | What to verify and do |
+| --- | --- |
+| Source before `freeze()` | The captured excess belongs to settlement. Verify royalty slot 4 settlement, frozen rows and backing. Do not separately allocate it again. |
+| Source after freeze, commit succeeds | Keep it outside the exported amount. Anyone may call `forwardLate(asset)` on the retired royalty ledger. Verify the actual amount at its fixed immediate successor and repeat per retired hop. On the operating ledger check admission and call `sync(asset)`. Later receipts at the old address need another pass. |
+| Source after freeze, abort finishes | The restored source retains its own late balance. Reconcile after `finishAbort()`, then synchronize admitted currencies there. Do not forward to the cancelled peer. |
+| Destination before activation, commit succeeds | Even after full funding, a donation before commit can be separate from imported claims. Reconcile `orphaned(asset)` against imported amounts and the receipt log. Governance alone can call `allocateUnallocated(asset,amount,reviewHash)` on the live ledger after eligibility and lifecycle checks. Use only separately reviewed raw units. `allocateAllUnallocated` can include older unrelated balances. |
+| Destination before or after cancellation | Restore every funded leg first. Then use [cancelled-address recovery](#receipts-at-a-cancelled-replacement-royalty-address). A remaining balance is never permission to bypass restoration. |
+| Live receiver after activation | Check admission, eligibility, synchronization and holder claims in the original currency. Follow the normal outage or unknown-token procedure for unsupported transfers. |
+
+Examples assume healthy admitted assets and verified balances. A late
+payment can change the observed balance during funding or a return.
+Stop automatic reconciliation on any mismatch. Identify the independent
+receipt and verify the exact classified movement on both sides before
+resuming. Never increase a transfer, rewrite a snapshot or credit a fee
+twice to make totals agree. A failed transfer can still delay recovery.
 
 ### Receipts at a cancelled replacement royalty address
 
@@ -6680,7 +8452,7 @@ slots do not bound lifetime aliases. Recover exact next cursors/roots after an
 interruption; never skip rows or relax backing to fit a transaction budget.
 This sizing review needs no service restart or on-chain configuration change.
 
-A successful same-chain handoff does not qualify cross-chain finality, transport or post-halt recovery. Do not promise these are solved by external principal custody. The retired v3 principal bridge stack is not bound in new deployments. Collective exit must not have started; canonical V10 rejects terminal principal settlement. Imported local buckets retain their reviewed shares/backing. Track the remaining design in the [canonical recovery task](../TODO.md#task-security-chain-recovery).
+A successful same-chain handoff does not qualify cross-chain finality, transport or post-halt recovery. Do not promise these are solved by external principal custody. The retired v3 principal bridge stack is not bound in new deployments. Collective exit must not have started; the selected V12 coordinator rejects terminal principal settlement. Imported local buckets retain their reviewed shares/backing. Track the remaining design in the [canonical recovery task](../TODO.md#task-security-chain-recovery).
 
 ## Stop controls
 
@@ -7086,7 +8858,9 @@ release inventory separately observes20 callable helpers plus2 inert Factory dat
 `Projection.identity`; document full network-fee semantics, gas-price ceiling
 and maximum suggested-limit cost. Placeholder reviews are not qualification.
 
-Run `python -m frontend_api.server --config /operator/path/frontend-read.json
+For [paired V12 reads](#pair-the-reader-and-unsigned-previews), use the
+separate 8789 listener. Only for a compatible scalar setup run
+`python -m frontend_api.server --config /operator/path/frontend-read.json
 --transaction-config /operator/path/wallet-policy.json --port 8787` as one command.
 The [configuration and response guide](FRONTEND_TRANSACTIONS.md) defines every
 field. The flag enables typed `POST /v1/transactions/prepare` and

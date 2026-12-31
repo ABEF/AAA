@@ -19,7 +19,7 @@ from zzz_ops import deployment_plan as D, preseal_plan as P
 from zzz_ops.abi import keccak256
 
 MANIFEST = 'release/popl.json'
-PIN = 'bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff'
+PIN = '31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1'
 BUILD = D.GUARDED_BUILD_PROFILE
 LIMIT = 2 << 20
 SETUP = 'config/preseal-preparation.fixed-artwork.example.json'
@@ -58,11 +58,14 @@ def modules():
                'scripts/history-recovery.py', 'scripts/import-earnings-checkpoint.py',
                'scripts/build-earnings-checkpoint.py', 'scripts/prepare-manual-lp.py',
                'scripts/prepare-operator-management.py', 'scripts/prepare-operator-review.py',
+               'scripts/reconcile-principal.py', 'scripts/plan-principal.py',
+               'frontend_api/read_batch/WalletEntryBatch.sol', 'frontend_api/read_batch/WalletEntryBatch.json',
+               'frontend_api/read_batch/WalletPrincipalBatch.sol', 'frontend_api/read_batch/WalletPrincipalBatch.json',
                'scripts/prepare-opensea-drop.py', 'scripts/review-opensea-checkout.py',
                'scripts/prepare-deployment.py', 'scripts/prepare-deployment-sequence.py',
                'scripts/prepare-preseal.py', 'scripts/check-guarded-v12-consumers.py',
                'scripts/observe-fixed-artwork-mint.py', 'rehearsal/v12-keeper/verify.py',
-               'rehearsal/v12-guard-graph/graph.json', 'evidence/v12-keeper-faults-20261214/INDEX.json',
+               'rehearsal/v12-guard-graph/graph.json', 'evidence/v12-keeper-wakeup-20261231/INDEX.json',
                'frontend_api/activation_server.py', 'frontend_api/server.py', 'frontend_api/worker.py',
                'indexer/events.py', 'indexer/monitor.py',
                *earnings_checkpoint.SOURCE_FILES, *earnings_checkpoint.EXACT_SOURCE_FILES,
@@ -148,7 +151,7 @@ def agreement(manifest, files):
             'keeper domain')
     keeper = {n:D.sha(files[n]) for n in v12_profile.SOURCE_FILES}
     require(len(keeper)==38 and D.sha(D.canonical(keeper))==manifest['keeper_sha256'] and
-            keeper==json.loads(files['evidence/v12-keeper-faults-20261214/INDEX.json'])['keeper_sources'],
+            keeper==json.loads(files['evidence/v12-keeper-wakeup-20261231/INDEX.json'])['keeper_sources'],
             'keeper identity')
     D.validate(json.loads(files[CONSTRUCTORS]),profile=D.FIXED_ARTWORK_PROFILE)
     P.validate(json.loads(files[SETUP]),profile=D.FIXED_ARTWORK_PROFILE)

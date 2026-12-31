@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "scope": "P10 / P20, Q06. Local V12 run_cycle and poll_delay with controlled timing, temporary journals, synthetic chain replies and no signer.",
+  "release_sha256": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "keeper_sha256": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+  "source_sha256": {
+    "tests_python/test_keeper_deadline_recovery.py": "eebd6eabc5b9de93b7fdf781b7083e36d40a2e52b01e9005da6381b0fc692966",
+    "keeper/health.py": "4af0feb426662c0eaeb7d5c00c1517aab021a3a2bd4be86dc890b832e1281791",
+    "keeper/monitor.py": "14e3c3d7e613b0fbeea0d9c96b38b51d59db44bbd39d762aeeaf1a474f23e0f3",
+    "tests_python/test_keeper_v12_review.py": "f8f152c19135670d054f1d698a14461675f9e265b2e953bdbd2e7b65b8436597",
+    "tests_python/test_keeper_v12_writer.py": "b2bc1fa7ae5a71e5c1d80ae4510c483ff485e0362380c32d35dd18fec9ed2377",
+    "tests_python/test_keeper_execution_price.py": "b6a1c637a0c9828aa4056633d946e84870c9a563778de40a7fc1b18a369f14bd",
+    "tests_python/test_keeper_portfolio_policy.py": "1120202af36e676fe623af5ca4df7e137b9982891b70b0fc38adfb1dfa1ed0da",
+    "rehearsal/v12-keeper/verify.py": "bb1b3bc6d222b9606081574b10f2e7ca41c8dc7b06afffaef937ce20ad50c3b9",
+    "scripts/popl-release.py": "a7940021e0c4e1182996f20bfef24b33b9737572d62984ce7342f65e8ad8a0f5",
+    "scripts/check-guarded-v12-consumers.py": "b8bd1fc052d57483befce181947c1fd3976be3e420bca178759f07aa2d1371db",
+    "scripts/check-v12-construction.py": "862701ef9abb3f4d7b9f26069b3729ddf8496af8d265b93260b824b6d1f53ab4",
+    "rehearsal/popl-integration/bundle.py": "743bb4006b3ca664f5993475958a9748e64ae37aa92db15666d0a8e3d1ce2400",
+    "rehearsal/popl-browser/pack.py": "866048645b5adea10939f95b85635dae2dc535e17d343e8775b97ee74ce721dc",
+    "rehearsal/popl-browser/entry_package.py": "c743b57cb6a586e5b48fb20d958e3878d6ecca8af73686a94f537d3c75977244",
+    "rehearsal/v12-provider/capacity.py": "35dfeedba208fc89c3f6be4ab1abc4298f5c38498395f4bad6b51fdb8aee900f",
+    "rehearsal/v12-provider/screen_package.py": "d884ce7753f567e22bd05fb40b442a89ecac57cb8b83652cbe619e19764971fe",
+    "release/popl.json": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+    "evidence/v12-keeper-wakeup-20261231/INDEX.json": "1599f8cc30f9ed1bdaa6c49b95406f653dc36464acca8a5db4967f948549d9ed"
+  },
+  "sample": {
+    "first": 0,
+    "latest": 310,
+    "expires": 610,
+    "confirmation_seconds": 600,
+    "maximum_gap": 300,
+    "normal_check": 240,
+    "harvest_review_start": 599,
+    "elapsed": 2
+  },
+  "prior_control": {
+    "keeper_sha256": "5214f1719e1cb9a5a566f8d1ecdc2de3cb4401ac3a0adb32ce5834f4fad3fc08",
+    "release_sha256": "bc1a9b27f58be1994c012d43322277f1ba0ceef16f380623c0cf31f4cd4648e4",
+    "review_delay": 60,
+    "wake": 661,
+    "sample_expired": true,
+    "jitter_draws": 0
+  },
+  "updated": {
+    "review_delay": 1,
+    "wake": 602,
+    "sample_expired": false,
+    "ordered_simulated_estimates": [
+      "observe",
+      "harvest"
+    ],
+    "fresh_delay_seconds": 180,
+    "adjustment_at": 782,
+    "repeated_frozen_head_retry": 60
+  },
+  "methods_passed": [
+    "test_harvest_crosses_600_then_reprices_before_expiry",
+    "test_frozen_head_gets_only_one_fast_wake_then_expiry_resets_window",
+    "test_harvest_crosses_jitter_then_attempted_deadline_does_not_spin",
+    "test_observation_failure_survives_harvest_but_not_next_cycle",
+    "test_unavailable_recheck_survives_harvest_and_restart_preserves_reset",
+    "test_pending_hash_preempts_the_crossed_deadline",
+    "test_cold_restart_before_execute_requires_a_new_sample",
+    "test_no_private_or_outdated_observation_failure_in_summary"
+  ],
+  "checks": [
+    "Prior control imported the previous inactive keeper with its original 38-file digest for the new boundary scenario. Current tests drove full unsigned cycles with synthetic observations, not real inclusions.",
+    "The initial fixture omitted the confirmed header 11 blocks behind latest. Supplied that exact header without changing depth. Five affected cases then passed, with one standalone summary check and two added recovery cases.",
+    "Pending receipt first after restart, unchanged temporary journal on absent receipt. Cold restart requires clearing foreign evidence. No unauthorized execution, simulated spend booking or signer invocation.",
+    "Observation failures persisted through a successful harvest estimate. Next cycle without review did not expose a stale estimate. Frozen head and previously attempted jitter deadline did not cause a tight retry loop.",
+    "New clean assembly and construction/guarded consumer admission matched. Old keeper pin refused. Prior capacity identities reconstructed for one and four wallets. Browser and provider packaging checked offline only."
+  ],
+  "limitations": [
+    "Synthetic gas inputs and elapsed times, with earlier paid Anvil measurements separately pinned to the original source. No claim of live inclusion before expiry.",
+    "Verify provider, Ubuntu scheduler, latency, alerts, off-host recovery and approval independently."
+  ],
+  "production_approved": false,
+  "service_adopted": false,
+  "public_transactions": 0,
+  "deployment_performed": false,
+  "sealing_authorized": false
+}

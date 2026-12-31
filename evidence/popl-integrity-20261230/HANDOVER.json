@@ -1,0 +1,37 @@
+{
+  "access": {
+    "access_event_count": 29,
+    "access_event_history_sha256": "d4e2e9ff27b9b6029dd6048d4d6d962b8a0ee90439c7d5287bf2a16ca8b9ee6b",
+    "access_history_end": 50,
+    "access_history_start": 1,
+    "access_receipt_count": 28,
+    "governance_acceptances": 2,
+    "guardian_accounts_seen": 2,
+    "keeper_accounts_seen": 2
+  },
+  "modules": {
+    "module_event_count": 29,
+    "module_history_sha256": "c3916e1017c5789f4fe2610815ffb9be8b468092609fa54be796d961d73eb75e",
+    "module_receipt_count": 22,
+    "policy_event_count": 2,
+    "sampling_revision": 4,
+    "upstream_updates": 6
+  },
+  "production_approved": false,
+  "profile": "guarded-fixed-artwork-20261214",
+  "projected_instances": 39,
+  "refused": [
+    "forgotten keeper",
+    "forgotten guardian",
+    "pending governance",
+    "superseded nominee",
+    "stale keepers on revoked account",
+    "stale guardians on revoked account",
+    "stale keepers on former governor",
+    "stale guardians on former governor",
+    "governance constructor drift",
+    "uncancelled proceeds nomination",
+    "premature seal"
+  ],
+  "scope": "Guarded ABI, runtime projections, synthetic constructor, grants and receipt history. Independent history passes only. No live runtime, wallet, external dependency or seal qualification."
+}

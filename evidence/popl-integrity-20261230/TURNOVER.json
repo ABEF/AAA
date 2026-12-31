@@ -1,0 +1,46 @@
+{
+  "checks": [
+    "Duplicate votes and approval for different calldata did not authorize execution. Preparation blocked governance acceptance, keeper removal and mint recipient acceptance. The model consumed a nonce on failed inner governance acceptance.",
+    "The original governor cancelled preparation with its exact notice hash. Pause remained. Fresh quorum accepted governance. Previous governor retained separate keeper and guardian powers until explicit revocations. Replacement keeper readback passed.",
+    "Starting revision 1. Nomination 2. Cancellation first ended at 3 and blocked later acceptance. Acceptance first reached 3 despite pause. Stale cancellation succeeded at 4 with pending zero and the changed recipient still active. Reproposal and acceptance restored the intended recipient at 6.",
+    "Positive storage recording controls on both Access and ProtocolPolicy. No writes on the other 155 seeded code accounts. All 157 seeded code balances in native ETH matched after turnover and each recovery branch."
+  ],
+  "deployment": false,
+  "limits": "No real wallet, signatures, fee estimates, checkout, pending transaction inclusion, new production grants or live history. The vote and nonce behavior belongs to this harness only. A successful cancellation cannot reverse payments already made.",
+  "observed": {
+    "accept first revision": 6,
+    "cancel first revision": 3,
+    "protected storage accounts": 155
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "result": "PASS",
+  "scope": "Q04/P11 guarded V12 synthetic allocation, 1,000 minted, 65 royalty assets, main 8 and residual 9. One isolated VM method, two orderings from one paused snapshot. A test-only wallet runtime models two votes out of three with one signer absent and consumes its nonce on inner refusal.",
+  "sealing": false,
+  "setup": "First invocation stopped before creating the lab due to a missing parent directory. The preliminary run passed. The final run added positive write controls, calldata substitution refusal and parent creation.",
+  "source_sha256": {
+    "profiles/fixed-artwork/src/ZZZAccessController.sol": "e7c410c69094e4016d82c3809730f6a571f1e7c0ba0934c4b68fc768e669b49d",
+    "profiles/fixed-artwork/src/ZZZNFT.sol": "52fd583638a42d7314bd31a340f80a1102833ce27f889614e77f2834673650c5",
+    "profiles/fixed-artwork/src/ZZZProtocolPolicy.sol": "7db2035133252c6dbcadfa5ec7b4dafc26741019455e4de145edf6b264067388",
+    "rehearsal/popl-integrity/turnover.py": "94b984c88f50671b372fa9658aaa5523edfab9cab40d0655dc6d31f76aea2190",
+    "rehearsal/popl-integrity/turnover.sol.inc": "425fc05ae3426c5ecc19b99e8ef84cd02b0100dc9b63d069ccddfefe685570a4",
+    "rehearsal/v12-guard-graph/graph.json": "0b88797cfbee0bf255f3172a24696235ddeac97f205456e44685f164f060fafd",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-replacement/Maximum.t.sol": "36b31173aef17f7df413df2477707cf411ebeda3290f22f00f4e6e4d90cf9e0d",
+    "rehearsal/v12-replacement/maximum.py": "2e012d1c74c51ecec289494e7c15ab1f186bd73bc07038ea8f892130a4629546",
+    "rehearsal/v12-replacement/peer.py": "5ca5093e9e104a1433224b5e6e29136e40be772cba1a7fec03fd3f5770b64477",
+    "rehearsal/v12-replacement/plan.py": "c3854eeab203790edb98ed3ed5c1482a906b43aed7c14caa4e05e2553e85afa1",
+    "src/base/ZZZModule.sol": "6371819083a2af0b715c3892390223f9376ffea5b1d196d4f4e494b047255295"
+  },
+  "tools": {
+    "forge_sha256": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "settings": "0.8.26, optimizer 200, via IR, Cancun, Forge --offline --isolate",
+    "solc_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  },
+  "vm_inputs": {
+    "allocation_sha256": "74237375134d2630c8e53d691cf60f5401490f229e18956b8ee866fd85ab681d",
+    "checkpoint_sha256": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+    "log_sha256": "c4f9e7ab7e6284769d5e8777c94a1eaf0188a50d7195cc9b18dbbf2159e25192",
+    "test_sha256": "a0c8feb0b8292e44061a8bb27b4066aaeb24a1998d94de30696461c11dd97b32"
+  }
+}

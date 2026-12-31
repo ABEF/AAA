@@ -1,0 +1,63 @@
+{
+  "scope": "P16 and P20. One actual direct range-refresh receipt on an isolated synthetic loopback chain. No production authorization.",
+  "production_approved": false,
+  "source_sha256": {
+    "rehearsal/popl-integrity/watcher_receipt.py": "b6f77eddec9efa57795e6b6a9f865bc050be6d8ff9cae8a9a2b8d813bd062dc6",
+    "rehearsal/popl-integrity/watcher_recovery.py": "8b41772b0cf9edc2103b8cba30e902f70bf972171a7adb17b6ae27acad8c7470",
+    "rehearsal/popl-complete/watch.py": "8f587b220b9a4240bc27e8a5b1d323cd8d49f27dcd22b7d9c488f18afff2c99b",
+    "rehearsal/popl-complete/settle.py": "e27d8ac9f909b57fa345ec2042843b8bab6bda74a1054562ea5cdbbf890dcde7",
+    "rehearsal/popl-dense/receipts.py": "db03da4d2c87114586672ad039ee0f291474156b99d60496436e90a32253c69b",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/popl-integration/bundle.py": "3e104e13d5390d2fc060daaac5fee220748b29dd3e7d365b4ff5087b384e3f96",
+    "rehearsal/popl-integration/joined.py": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+    "profiles/fixed-artwork/src/ZZZNFT.sol": "52fd583638a42d7314bd31a340f80a1102833ce27f889614e77f2834673650c5",
+    "keeper/monitor.py": "eaf195c27fa428aaec48e60e78e6d8cb3e282a982f2f8d52ee790bb8a321557c",
+    "frontend_api/service.py": "e3277a2d482813ab11ce921ab926dbdfc650b621e387c17a6432039695f73b73",
+    "frontend_api/fixed_artwork.py": "2fd2e2b985f663d6e3c3ca6e29f7824bcc673194aa1c966b2847bd1421dc018d",
+    "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b",
+    "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f"
+  },
+  "capsule_sha256": "f4d577c233e31456e2df301f13d8ba75a4527376751c77f005e85ddb28ed8c38",
+  "input_sha256": {
+    "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "dense_384_paid": "925487fb1a79c73e9a092ff069b4442cab9dffe6b4d9d101946b50dd99c146d1"
+  },
+  "private_capture_sha256": [
+    "515a8461be881f244231768eea817d2df3244d184862379050437c2b8bcea962",
+    "6d7c897176083f9f869598f8149b413bdb6640067962c03acd31b887a2a5069b"
+  ],
+  "selected": {
+    "first": 385,
+    "last": 434,
+    "minted": 1000,
+    "stage": "LP exited",
+    "events": 50,
+    "changed_fingerprints": [
+      385
+    ],
+    "successful_refresh_calls": 1,
+    "receipt_gas_used": 338717,
+    "lab_estimate": 338717,
+    "padded_125_percent": 423397
+  },
+  "checks": [
+    "Observed all 50 IDs at block 1. Governance paid ordinal 385 at block 2. One permissionless direct refresh at block 3 emitted exactly the inclusive ordered NFT IDs. Remaining ETH and ZZZ matched the payment and stayed unchanged by the refresh.",
+    "Stopped on injected RPC loss at confirmation. Rebuilt observer at block 4 from the saved synthetic request. No second submission. Only ordinal 385 changed fingerprint. All 50 execution snapshots and block anchors matched.",
+    "Separate injected over-age observation invalidated its proposed checkpoint. Read-only receipt verifier matched transaction, receipt, canonical inclusion, pinned V12 identity and independent log filter against the historical mappings. Missing read-config CLI refused without exposing paths."
+  ],
+  "injected_rejections": {
+    "missing": "receipt_unavailable",
+    "short": "event_inventory",
+    "removed": "event_identity",
+    "ordinal": "event_sources",
+    "filter": "event_sources",
+    "swapped": "NFT ID differs from the original V12 Vault mint identity",
+    "reorg": "block_membership"
+  },
+  "limits": [
+    "Original sandbox refused TCP ownership lookup before any check. The second run verified its isolated child PID and preserved the first attempt.",
+    "Simulated observer state, time and confirmation restart. No live journal, signing, production fees or scheduling acceptance. Original service and journal pins unchanged.",
+    "The read-only checker runs separately. A verified receipt is not a marketplace refresh. Both reads used one local provider. Actual publishing, independent gateways, live provider, confirmation settings and OpenSea refresh remain open."
+  ]
+}

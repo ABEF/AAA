@@ -1,0 +1,306 @@
+{
+  "concurrent": {
+    "calls": {
+      "eth_blockNumber": 280,
+      "eth_call": 30372,
+      "eth_chainId": 45460,
+      "eth_getBlockByNumber": 1576,
+      "eth_getCode": 12952
+    },
+    "catalogue": "30ac6633225b5c53a6c7452c8d7325655cca62852a38313518946500cc9abb65",
+    "checkpoint": "80b44f8a46eb2ac9332db188df49ad6377d657d4e5788a1302626473a645db28",
+    "descriptors": 66,
+    "errors": [],
+    "head": 99,
+    "interrupted": 1,
+    "owners": 4,
+    "posts": 14257,
+    "prefix": 21,
+    "prefix_build": {
+      "catalogue_sha256": "30ac6633225b5c53a6c7452c8d7325655cca62852a38313518946500cc9abb65",
+      "height": 21,
+      "in_process_logical": 17674,
+      "normalized_sources_sha256": "cb489aa9e1925f6e1db3369991b08240d55803ed889a3c52cdd970f00c692cea",
+      "runtime_pins": 93,
+      "seconds": 58.016,
+      "sha256": "80b44f8a46eb2ac9332db188df49ad6377d657d4e5788a1302626473a645db28",
+      "size": 15459801,
+      "stage": "prefix"
+    },
+    "raw_journey_sha256": "768247626cb8c549f5be8bf6b47ef89b6f1650e20c7cd85a6e9a2d65a475da28",
+    "release": {
+      "browser": 11,
+      "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "keeper": {
+        "approval": false,
+        "scope": "named source files only",
+        "source_count": 38,
+        "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+      },
+      "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+      "services": 166
+    },
+    "result": {
+      "clients": [
+        {
+          "age_seconds": 77.700836,
+          "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "block_number": 99,
+          "cards": 8,
+          "client": 0,
+          "configuration_sha256": "f5ad28f8113f2e1f5e40852fd27b1a459574224a69e3fc4e452927142fecef28",
+          "count": 250,
+          "descriptors": 66,
+          "duration_seconds": 77.468,
+          "final_head": 110,
+          "history_seconds": 86400,
+          "http_log_sha256": "7a9c6a76931de99f772661b372a8b315f3ae737555ff4de2a52d068deaa8dcfe",
+          "inventory_sha256": "abcafc3c889fe2da7f0051a88b1e575d7a1b84d6940c23624dbf49a409595ba8",
+          "ok": true,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "427f07376dfd0b02eaba73acd42dc9c1ed41a36ac83b3a042c61686ce05c1ee8",
+          "stage": "finished",
+          "successes": 35,
+          "summary": {
+            "claimable_eth_wei": "23920",
+            "lp_usd_18": "625000000000000000000000"
+          }
+        },
+        {
+          "age_seconds": 80.014206,
+          "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "block_number": 99,
+          "cards": 8,
+          "client": 1,
+          "configuration_sha256": "f5ad28f8113f2e1f5e40852fd27b1a459574224a69e3fc4e452927142fecef28",
+          "count": 250,
+          "descriptors": 66,
+          "duration_seconds": 79.781,
+          "final_head": 110,
+          "history_seconds": 86400,
+          "http_log_sha256": "6992cb4372ab5d70be933eaa60384b9fd5132d0d145a1df4409d41449bac380f",
+          "inventory_sha256": "95197ace36825acbd38db80934c0ffc0eac2bfdc901c08cae022c0928da19adc",
+          "ok": true,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "fbf01a87918fcfcb199e66859b1574de688849626fe5bf87852f8bbfeeb91cae",
+          "stage": "finished",
+          "successes": 35,
+          "summary": {
+            "claimable_eth_wei": "24176",
+            "lp_usd_18": "625000000000000000000000"
+          }
+        },
+        {
+          "age_seconds": 78.964671,
+          "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "block_number": 99,
+          "cards": 8,
+          "client": 2,
+          "configuration_sha256": "f5ad28f8113f2e1f5e40852fd27b1a459574224a69e3fc4e452927142fecef28",
+          "count": 250,
+          "descriptors": 66,
+          "duration_seconds": 78.734,
+          "final_head": 110,
+          "history_seconds": 86400,
+          "http_log_sha256": "2b6a5677c4d9181ce0e20609f0fc7f54220a35d61f00748034f3702eb91ffa11",
+          "inventory_sha256": "29afbab73a5fa75a68e742f125fa5fe3d43d61508592df7f871c413bc6a139ae",
+          "ok": true,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "25ada0b5a75ce657c93ec5a5dead292c2ec3f7f75729f92ccffe3ab55ecb1820",
+          "stage": "finished",
+          "successes": 35,
+          "summary": {
+            "claimable_eth_wei": "24096",
+            "lp_usd_18": "625000000000000000000000"
+          }
+        },
+        {
+          "age_seconds": 78.938008,
+          "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "block_number": 99,
+          "cards": 8,
+          "client": 3,
+          "configuration_sha256": "f5ad28f8113f2e1f5e40852fd27b1a459574224a69e3fc4e452927142fecef28",
+          "count": 250,
+          "descriptors": 66,
+          "duration_seconds": 78.718,
+          "final_head": 110,
+          "history_seconds": 86400,
+          "http_log_sha256": "df480d9741dfcaa722021c26fe5d379d81ea5df4920acc92ab76062e034bd789",
+          "inventory_sha256": "4ea23f21c77b7e4c124082ec07d3d5cd0129bb4f97fc8b8301d7d42f73e50ed8",
+          "ok": true,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "3acf77cc7a062bf3b01e18e97de18c9e75640c9d0584dac636a3335b262ea5a1",
+          "stage": "finished",
+          "successes": 35,
+          "summary": {
+            "claimable_eth_wei": "23808",
+            "lp_usd_18": "625000000000000000000000"
+          }
+        }
+      ],
+      "duration_seconds": 79.781,
+      "ok": true,
+      "owners": 4
+    },
+    "scope": "Isolated loopback, synthetic RPC and events. No provider or deployment.",
+    "seconds_window": 86400,
+    "snapshot_age_seconds": 80.014206
+  },
+  "scope": "Windows isolated loopback. Each journey starts with a new prefix. No public chain or external provider. The first two runs precede the optional private bytecode and mock header optimization. Single uses 5679 immutable input digests at the synthetic provider and a private checked bytecode cache. No change to HTTP, RPC, shared service, limits or raw checks. Total posts include one dropped connection for concurrent. Timeout is a retained failure.",
+  "single": {
+    "calls": {
+      "eth_blockNumber": 70,
+      "eth_call": 12093,
+      "eth_chainId": 15865,
+      "eth_getBlockByNumber": 394,
+      "eth_getCode": 3238
+    },
+    "catalogue": "30ac6633225b5c53a6c7452c8d7325655cca62852a38313518946500cc9abb65",
+    "checked_bytecode": true,
+    "checkpoint": "1d3b0eb26a57fc2956c1b1f9d4e848b9d006e84c255454c819e7d58ade6aeb6c",
+    "descriptors": 66,
+    "errors": [],
+    "head": 99,
+    "interrupted": 0,
+    "owners": 1,
+    "posts": 5076,
+    "prefix": 21,
+    "prefix_build": {
+      "catalogue_sha256": "30ac6633225b5c53a6c7452c8d7325655cca62852a38313518946500cc9abb65",
+      "height": 21,
+      "in_process_logical": 17674,
+      "normalized_sources_sha256": "cb489aa9e1925f6e1db3369991b08240d55803ed889a3c52cdd970f00c692cea",
+      "runtime_pins": 93,
+      "seconds": 58.844,
+      "sha256": "1d3b0eb26a57fc2956c1b1f9d4e848b9d006e84c255454c819e7d58ade6aeb6c",
+      "size": 15459801,
+      "stage": "prefix"
+    },
+    "raw_journey_sha256": "8913322c218296e131dec3b749c35e323144ca6ae5da94372223540210a3c101",
+    "release": {
+      "browser": 11,
+      "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "keeper": {
+        "approval": false,
+        "scope": "named source files only",
+        "source_count": 38,
+        "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+      },
+      "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+      "services": 166
+    },
+    "result": {
+      "clients": [
+        {
+          "age_seconds": 107.019223,
+          "block_hash": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "block_number": 99,
+          "cards": 8,
+          "client": 0,
+          "configuration_sha256": "5fccf34289666ff046a5c6f9d1c6115555e75a1904efb5e22dc2e611fa0b7da8",
+          "count": 1000,
+          "descriptors": 66,
+          "duration_seconds": 106.796,
+          "final_head": 110,
+          "history_seconds": 86400,
+          "http_log_sha256": "b02df74f98b572ead5436819099335d1d578fd929776f64ee0d685bf92df41a5",
+          "inventory_sha256": "f9b4488df53893fbab03ec8cdb2637a9f245214b0e70ca73104a2a6d1abb2734",
+          "ok": true,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "c3e98456340b74ad5c67fc563cdf452479ac712e5dc1ea941b8e1cc64e642263",
+          "stage": "finished",
+          "successes": 35,
+          "summary": {
+            "claimable_eth_wei": "96000",
+            "lp_usd_18": "2500000000000000000000000"
+          }
+        }
+      ],
+      "duration_seconds": 106.796,
+      "ok": true,
+      "owners": 1
+    },
+    "scope": "Isolated loopback, synthetic RPC and events. No provider or deployment.",
+    "seconds_window": 86400,
+    "snapshot_age_seconds": 107.019223,
+    "static_mock_headers": true
+  },
+  "timeout": {
+    "calls": {
+      "eth_blockNumber": 51,
+      "eth_call": 9518,
+      "eth_chainId": 12241,
+      "eth_getBlockByNumber": 297,
+      "eth_getCode": 2324
+    },
+    "catalogue": "30ac6633225b5c53a6c7452c8d7325655cca62852a38313518946500cc9abb65",
+    "checkpoint": "f3d937bc22beb1cafbd184179d3424464ac4168388e4e769667d31ddf4b3745c",
+    "descriptors": 66,
+    "errors": [],
+    "head": 99,
+    "interrupted": 0,
+    "owners": 1,
+    "posts": 4057,
+    "prefix": 21,
+    "prefix_build": {
+      "catalogue_sha256": "30ac6633225b5c53a6c7452c8d7325655cca62852a38313518946500cc9abb65",
+      "height": 21,
+      "in_process_logical": 17674,
+      "normalized_sources_sha256": "cb489aa9e1925f6e1db3369991b08240d55803ed889a3c52cdd970f00c692cea",
+      "runtime_pins": 93,
+      "seconds": 59.688,
+      "sha256": "f3d937bc22beb1cafbd184179d3424464ac4168388e4e769667d31ddf4b3745c",
+      "size": 15459801,
+      "stage": "prefix"
+    },
+    "raw_journey_sha256": "5b5c079e0a662cea4777cd7dabcb9977fd148c0e6361b6e3291dc37c44358130",
+    "release": {
+      "browser": 11,
+      "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "keeper": {
+        "approval": false,
+        "scope": "named source files only",
+        "source_count": 38,
+        "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+      },
+      "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+      "services": 166
+    },
+    "result": {
+      "clients": [
+        {
+          "client": 0,
+          "count": 1000,
+          "descriptors": 66,
+          "duration_seconds": 119.172,
+          "error": "TimeoutError",
+          "history_seconds": 86400,
+          "http_log_sha256": "9d713bfe9c92db8182f7311e0da3f5581692303c5a95794d209a657dec36d8ac",
+          "inventory_sha256": "f9b4488df53893fbab03ec8cdb2637a9f245214b0e70ca73104a2a6d1abb2734",
+          "ok": false,
+          "pages": 17,
+          "raw_getters": 0,
+          "responses_sha256": "640aa7ff6e368197dbb9bf02a34631568b0e1ee8967b508e149d5f9ee695ea5a",
+          "stage": "card_3",
+          "successes": 25,
+          "summary": {
+            "claimable_eth_wei": "96000",
+            "lp_usd_18": "2500000000000000000000000"
+          }
+        }
+      ],
+      "duration_seconds": 119.172,
+      "ok": false,
+      "owners": 1
+    },
+    "scope": "Isolated loopback, synthetic RPC and events. No provider or deployment.",
+    "seconds_window": 86400,
+    "snapshot_age_seconds": 120.00672
+  }
+}

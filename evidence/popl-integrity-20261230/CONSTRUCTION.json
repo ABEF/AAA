@@ -1,0 +1,45 @@
+{
+  "access_events": 19,
+  "accounts_sha256": "54c191dc558962327ac8eedb418a4a948b822782ac4c4acfbbd0072f5ff827a8",
+  "compiler_output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "deployment_performed": false,
+  "fixture": "Prior Q03 ABI slots and topology, guarded runtime snapshot, synthetic transactions, blocks, observer fields and code substitutions. No CREATE execution or authentic receipts.",
+  "matched": {
+    "bindings": 19,
+    "nested_creations": 14,
+    "top_level_creations": 25
+  },
+  "prior_stop": "The sandbox refused hard-link publication after the first in-memory pass.",
+  "production_approved": false,
+  "refused": [
+    "extra record",
+    "different initial governance with identical runtime",
+    "prior creation object",
+    "nonce gap",
+    "delegated sender",
+    "wrong network",
+    "binding substitution",
+    "wrong getter-linked child",
+    "wrong constructor return",
+    "extra child",
+    "missing child",
+    "missing original grants",
+    "failed receipt",
+    "block slot disagreement",
+    "repeated transaction in block",
+    "conflicting receipt type",
+    "wrong observation",
+    "missing permission verification"
+  ],
+  "release_sha256": "f4d577c233e31456e2df301f13d8ba75a4527376751c77f005e85ddb28ed8c38",
+  "rpc_performed": false,
+  "schema": 1,
+  "scope": "offline synthetic guarded V12 construction comparison",
+  "sealing_authorized": false,
+  "source_sha256": {
+    "rehearsal/popl-integrity/construction_review.py": "78a73cd2d2564b41370d052b709e7b65263de9262d5e3433b89b9f83e3a8a19c",
+    "release/popl.json": "f4d577c233e31456e2df301f13d8ba75a4527376751c77f005e85ddb28ed8c38",
+    "scripts/check-v12-construction.py": "48552f0bb2a74b8b5cefe316a1f221d7896797dc961c6c4fcbc821315f4833d6"
+  },
+  "unique_runtime_outputs": 39
+}

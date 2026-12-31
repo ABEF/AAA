@@ -1,0 +1,59 @@
+{
+  "artwork_order_hash": "971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646",
+  "branches": [
+    {
+      "allowlist": 500,
+      "creator_wei": "47775000000000000000",
+      "fee_wei": "1225000000000000000",
+      "gross_wei": "49000000000000000000",
+      "public": 480,
+      "reserved_team": 0,
+      "team": 20,
+      "total": 1000
+    },
+    {
+      "allowlist": 400,
+      "creator_wei": "47775000000000000000",
+      "fee_wei": "1225000000000000000",
+      "gross_wei": "49000000000000000000",
+      "public": 580,
+      "reserved_team": 7,
+      "team": 13,
+      "total": 993
+    }
+  ],
+  "capsule_sha256": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5",
+  "checks": "Exact sender, fee and creator deltas per batch. All four fixed traits, original recipient, stage and zero activation shares/weight per ordinal. Both branches start from fresh genesis.",
+  "controls_per_branch": [
+    "transfer then reused ALLOWLIST proof",
+    "lifetime public limit after transfer",
+    "two requests competing for the final slot",
+    "reverting creator on final payment",
+    "second buyer after last permitted mint"
+  ],
+  "deployment": false,
+  "exact_sale_wei": "50000000000000000",
+  "fee_bps": 250,
+  "genesis_sha256": "b27fa68cc969ec957d395f26143ed9c449eea94934ccd72a148341d746e7d37e",
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "guarded_compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "max_batch": 4,
+  "plan_sha256": "454ae5fdc6a687cf12a4dadd7ba17a76ba1f42afaada7b86abadb518ce6e0282",
+  "production_approved": false,
+  "proof_count": 501,
+  "public_lifetime": 4,
+  "scope": "Offline VM. Synthetic governance, recipients, fees and proof inputs. No platform response, live configuration, gas or production qualification.",
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-integrity/sale_capacity.py": "b25b763f150a2e05da079cc2bc9e205139f3cca5c8783631ca7fd44e306dfa98",
+    "rehearsal/popl-integrity/sale_capacity.t.sol": "54ebef5a6c21fd5007b0fafb98fb46ed737a51f8f27640dc1aed92c66d6c1fe5",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-sale-content/checkout.py": "e34440eb0c9d26b933076c2b8b28d6dcbde5f468797bcf4e6f8d20ef095d81d3"
+  },
+  "submitted": 0,
+  "tools": {
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  }
+}

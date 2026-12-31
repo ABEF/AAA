@@ -34,7 +34,58 @@ Use **one PoPL release** for every fresh review. Its compiler identity is
 `guarded-fixed-artwork-20261214` with mint3, Policy2, accounting7, payload7 and
 canonical V12. Those identify different interfaces in a single release.
 Use the [source manifest](../release/popl.json) with SHA-256
-`bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff`. Start with the [matching website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f)
+`31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1`.
+This release adds [deadline recovery](OPERATOR_MANUAL.md#check-observation-gas-across-a-timing-boundary)
+and keeps observation failures visible during an independent harvest review.
+Verify the [38-file keeper](../evidence/v12-keeper-wakeup-20261231/INDEX.json)
+and all 175 support files. The guarded compiler inputs, website and gas
+limits are unchanged. The payout interval and refresh recovery companions
+run from the trusted checkout. They are separate from the service bundle.
+
+The previous `bc1a9b27…` added automatic observation timing relative to
+`f4d577c2…`. Keep its [original identity](../evidence/v12-keeper-maturity-20261231/INDEX.json)
+with its receipts and tools.
+
+The preceding `f4d577c2…` changed only `scripts/reconcile-principal.py` and
+`zzz_ops/management_base.py` relative to `6f571e6d…`.
+Use the [schema 2 receipt review](OPERATOR_MANUAL.md#reconcile-a-ready-exit-before-another-payment)
+and refresh the management source identity. Retain all earlier reports
+with their original releases.
+
+In `6f571e6d…` compared with `0d640103…`, three Entry modules changed and
+`frontend_api/entry_binding_batch.py` plus the `WalletEntryBatch.sol`
+and `WalletEntryBatch.json` read-only files were added. The
+[optional binding reads](OPERATOR_MANUAL.md#verify-the-reduced-entry-request-count)
+need a new activation policy identity. No deployable contract was added.
+The previous `0d640103…` build grouped more getters under the same policy.
+The earlier `abf01080…` build introduced
+[optional Entry TLS reuse](OPERATOR_MANUAL.md#reuse-one-connection-per-entry-preview).
+Relative to `e7095a92…`,
+the `abf01080…` release changed only `frontend_api/activation.py`, `activation_config.py` and the new
+`entry_rpc_batch.py` in the support set. Review the [Entry policy](OPERATOR_MANUAL.md#group-activation-and-growth-reads)
+and bind its exact identity before using grouped previews. The current local
+website requires every module in that manifest. Relative to reader `525216f9…`,
+`v12/prepare.js` and `v12/claims.js` bind unsigned preparation to the
+[reviewed configuration pair](OPERATOR_MANUAL.md#pair-the-reader-and-unsigned-previews).
+The [earlier website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f) predates
+the queue and retry changes. It cannot satisfy this check by itself. Compared
+with `d835f0b0…`, app.js, transport.js, reader.js and the service, server and
+worker pins changed for [paired cards](FRONTEND_API.md#fixed-block-nft-detail-and-earnings).
+Compiler inputs and keeper pins are unchanged. Review both ingress templates
+separately. They are outside the packaged service files.
+Build a fresh source-bound checkpoint before reviewing this listener. The
+older clean-index proof and payout fork belong to their original source. Use the matched
+`scripts/observe-fixed-artwork-mint.py` and `zzz_ops/v12_preseal.py` together
+for [permission and currency verification](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions).
+Relative to `80c566ea…` the reconciler now accepts optional batched
+reads. The four added support files are the [unsigned payout planner](../scripts/plan-principal.py),
+the page decoder and the helper source and artifact. The helper is exclusively
+for read simulation. It adds no contract to the deployment sequence. Check
+its exact bytes from the matching source checkout with
+`python -I -B scripts/build-principal-page.py --solc PATH_TO_REVIEWED_SOLC`.
+Use [the updated operator procedure](OPERATOR_MANUAL.md#reconcile-a-ready-exit-before-another-payment).
+Preserve prior receipts under their original manifest. Start with the matching
+sibling website checkout (`../../aaa-website`)
 and the exact installed dependencies. In PowerShell set `$website` to that
 checkout's root. The following check writes nothing.
 
@@ -54,7 +105,7 @@ Rebuild and independently review checkpoints against the new service sources.
 The contract output and website bytes are unchanged. Retain earlier evidence
 and runtime packages under their original identities.
 
-The current 166 supporting files include the indexer writer, `indexer/monitor.py`,
+The current 175 supporting files include the indexer writer, `indexer/monitor.py`,
 alongside the event decoder. Use a fresh directory and check the
 [history restore and claim procedure](CLAIM_PLANNING.md#rehearse-claims-and-recovery-together).
 The earlier assembly receipt covers only its original files.
@@ -66,6 +117,78 @@ Do not compile the root tree, mix files from different builds or change
 a pin to force acceptance. A fresh source release still requires new reviewed
 configuration, code pins, checkpoint and consumer checks. Keep every older
 journal, checkpoint, review and result on its original revision.
+
+### Reproduce the staged release
+
+Run these offline from the AAA root with a reviewed copy of
+[clean.py](../rehearsal/popl-complete/clean.py). Use a private, immutable
+`REVIEWED_ASSEMBLY` outside both source trees, including the original receipts.
+Do not start any service there. Supply the matching guarded compiler directory
+containing `output.json.gz`. Each build needs a new, empty location whose parent
+exists. The final directory itself must not exist.
+
+```text
+python -I -B rehearsal/popl-complete/clean.py --inspect --reference REVIEWED_ASSEMBLY
+python -I -B rehearsal/popl-complete/clean.py --check-index --reference REVIEWED_ASSEMBLY --website ../../aaa-website
+python -I -B rehearsal/popl-complete/clean.py --reference REVIEWED_ASSEMBLY --website ../../aaa-website --build GUARDED_BUILD_DIR --output NEW_DIRECTORY
+```
+
+1. Inspect the reference. The gate checks the pinned manifest, catalogue and
+   every expected byte, rejecting extra paths including cache directories.
+   This step reads no Git index and executes no code from the assembly.
+2. Check both indexes without writing a build. Exit 2 lists missing and
+   differing required paths per repository. Exit 1 means verification failed.
+   Stop on any nonzero exit. Review each path with `git diff` and
+   `git diff --cached` in the owning checkout. Preserve existing staged
+   choices. A changed release requires separate pin review.
+3. On a match, rebuild from the two indexes. The gate reads 243 AAA inputs
+   including the pinned assembler, 2,179 website inputs and 39 verified local
+   Solidity dependencies. It checks the full output and the selected indexes
+   again. Require exit 0, `checkout.json`, `index_matches=true`, `equal=true`
+   and the [reviewed output digest](../evidence/popl-offline-20261231/RELEASE.json).
+   Preserve any failed output and select a fresh path before retrying.
+
+[The real index receipt](../evidence/popl-offline-20261231/STAGED.json)
+records both input digests and the exact changes since the earlier refusal.
+For a new mismatch, review each named path in the owning checkout. Compare
+`git check-attr text eol -- PATH` with `git check-attr --cached text eol -- PATH`.
+Preserve partial staging before any authorized update. Stage only independently
+verified bytes. Inspect both indexes again after either one changes.
+
+### Check a published release pair
+
+The [website revision](https://github.com/ABEF/AAA-website/commit/2a2c672c01c304c2a4302edf031c43863b210584)
+is paired with the `31cc730d…` release manifest. Check the exact full IDs
+against the reviewed pair. In each clean checkout verify `git rev-parse HEAD`
+and an empty `git status --porcelain --untracked-files=all`. Verify all 39
+locally supplied compiler dependencies against `compiler.compiler_content_sha256`
+in the manifest. Copy only those paths into the isolated, ignored dependency
+directory. Supply the previously reviewed compiler output separately.
+Never reuse the application's working directory for the clean build.
+
+Seven AAA inputs initially had different working and staged attribute rules.
+Use the committed attributes and command-scoped `-c core.autocrlf=false -c core.eol=lf`
+for deterministic checkouts. Preserve CRLF in `frontend_api/activation_config.py`
+and the two original `PENDING.json` and `RECOVERY.json` receipts in
+`evidence/popl-follow-20261219`. Verify the receipts against their original
+`INDEX.json`. Do not normalize the tree or change global Git settings.
+
+Run `python scripts/check-python-publication.py --revision AAA_COMMIT` on
+the selected AAA revision. Repeat the [two-index procedure](#reproduce-the-staged-release)
+using the verifier from that revision and a separate, reviewed reference
+directory. Check both worktrees are still clean. Keep the two commit IDs,
+manifest digest, both input digests and complete output digest together.
+If either branch advances, compare the affected paths and rerun the gates
+whose inputs changed. A documentation change alone cannot alter the recorded
+identity of an earlier build.
+
+To diagnose unpublished work separately, add `--worktree` to the last command
+with a different destination. Only `worktree.json` is produced as the comparison
+receipt. It cannot satisfy the index check. The earlier [2,460-file proof](../evidence/popl-complete-20261230/INDEX.json)
+belongs to its original release. The current build has 175 support files and
+2,464 total output files. This comparison reuses compiler output. Verify the
+compiler independently and reproduce both approved revisions in clean checkouts
+before adoption. No check authorizes publication or service changes.
 
 ### Review the guarded V12 build offline
 
@@ -177,6 +300,50 @@ with `python -I -B rehearsal/v12-guard-static/review.py --check`. Add
 `--export $newPrivateFile` for the individual dispositions. Prior matches
 cover directly referenced bytes only. Recheck transitive dependencies and
 get independent review of the final code and configuration.
+
+### Compare all construction records with the reviewed inputs
+
+Use [check-v12-construction.py](../scripts/check-v12-construction.py) from a trusted checkout
+with the clean private assembly built above. This offline companion pins release
+`31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1`.
+Keep the original constructor input, starting nonce and the independently
+reviewed schema 4 [pre-seal observation](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions).
+A later governance transfer cannot establish who controlled the original setup.
+
+~~~powershell
+python -I -B scripts/check-v12-construction.py --source-capsule $capsule --input $constructors --starting-nonce $nonce --preseal-plan $historyPlan --preseal-result $historyResult --captures $captureDir --output $newComparison
+if ($LASTEXITCODE -ne 0) { throw "Stop on construction mismatch or unavailable evidence" }
+~~~
+
+Use only with separately authorized historical records. `$historyPlan` is
+the original `--preseal` input and `$historyResult` its successful, separately
+authenticated observation for the same closed, unsealed graph. `$constructors`
+is the **input** to prepare-deployment-sequence, with all original constructor
+values supplied. Keep the original decimal nonce even if other transactions
+have since landed. Choose a new private output file outside the capture directory.
+
+Store exactly `01.json` through `44.json` in reviewed sequence order. Each file
+is a UTF-8 JSON object with the following keys, containing RPC **results**.
+Keep unmodified originals privately. Allow at most 2 MiB per file, 16 MiB total.
+
+| Key | Required record |
+| --- | --- |
+| `transaction` | Full transaction by hash, including type, network, nonce, input and inclusion slot. Only ordinary types 0, 1 or 2 from the same direct bootstrap EOA, with zero native value. |
+| `receipt` | Matching successful typed receipt with logs, slot and exact contractAddress or null. |
+| `block` | Canonical block by number with the transaction hash array. |
+| `sender_code` | Independently observed bootstrap code at that block. Must be `0x`. Check delegation and prior account history separately. |
+| `trace` | Full successful callTracer root and descendants, with value on root and CREATE frames, exact inputs and returned code. CALL, STATICCALL and CREATE only, at most 512 frames and depth 32. |
+
+The checker compares 25 direct creations, 19 exact binding calls, all 14 child
+creations and the initial Access grant and binding logs against the reviewed
+history. Activation Entry and Claim Router use the two observed factory-child
+addresses. It compares every returned runtime to the guarded immutable projection.
+Read the 44 digests in sequence order. A match only establishes consistency
+of supplied records. Independently confirm provider integrity, finality, chain
+ancestry, transaction authenticity, control of the sender and all subsequent
+configuration. Never manufacture missing traces, infer children from factory
+nonces or edit a receipt to fit a provider format. Preserve refusals, obtain
+independent evidence and repeat to a fresh output. No automatic retry or seal.
 
 ### Frozen mint2 preparation profiles
 

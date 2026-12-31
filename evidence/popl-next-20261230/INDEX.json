@@ -1,0 +1,52 @@
+{
+  "assembly": {
+    "build": "guarded-fixed-artwork-20261214",
+    "manifest_sha256": "53b8f46cd5fc6ca67da6029e6b7aff33676a9bf319baff278b54c0c6b5f52a9a",
+    "name": "PoPL",
+    "offline_only": true,
+    "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "production_approved": false,
+    "sources": 101
+  },
+  "evidence": {
+    "HOLDERS.json": "a62c2482efc67169fcac411d14ffcd9359ca1452dbcb94ff0689671aa72d2ab8",
+    "KEEPER.json": "9b0a297d86055dc1d8cde7f724400aad8afbf6ffb79f3bfd271f9edf51b244b8",
+    "TABS.json": "89036ec8b8504715882ac6e7bd73ea1e3b358552ff303e2db5bd89405e56d85f"
+  },
+  "scope": [
+    "Offline release assembly using previously matched compiler output. Only browser source pins changed in the release manifest.",
+    "Two distinct-owner harness drafts hit compiler stack depth. Final funding probe isolated per leg under the existing gas bound. No production contract changes.",
+    "Interrupted cursor checks are harness gates. Duplicate funding and return were refused by contract. No host crash or production relay.",
+    "All cases are isolated. No public transaction, service adoption, deployment, sealing or operating approval."
+  ],
+  "sources": {
+    "rehearsal/popl-integration/bundle.py": "b1aea4665f177a056833463bcf986f7925aeca6cf715247067e9805b5326c275",
+    "rehearsal/popl-next/Holders.sol": "8df253902d131dec003c09f0ad566e3213cb188986ea1a39b2fd5abc16555617",
+    "rehearsal/popl-next/competition.py": "67781a2f34bd9c5d79cf094a2845767d72ef7b651c82827dd1599559d987704e",
+    "rehearsal/popl-next/costs.py": "0e7974e62f1bec8167eef9cac3b4dc94b9914e30e77dcf5c46eb0592faa72e56",
+    "rehearsal/popl-next/limits.mjs": "cacb5355c5766da7aa62a273cc80fdbb667bff3e365fd4e129241b4b06be5179",
+    "rehearsal/popl-next/owners.py": "a614454b769f091b31fa55d9d56ea90a78f2565183d2b613f5d8a64f4361ea16",
+    "rehearsal/popl-next/pack.py": "91acf268b02214d5f23ef94dcdf7e246bbd01aa101d295cf8d9bed1bc3c38cec",
+    "rehearsal/popl-next/tabs.cjs": "3935b1c94be546c2499b8eb7981c454d268bf86cbe4e8c145f455b26f33c5138",
+    "rehearsal/popl-next/ubuntu.py": "190f2c2c51a8255e91827e93ac99bc146264adbccd885f052c282e82e63aef84",
+    "rehearsal/v12-keeper/replay.py": "927a570e3a69f2874bc2fd76aff72214335e91c7324070b3b2f83f4c7d5178e2",
+    "rehearsal/v12-replacement/maximum.py": "2e012d1c74c51ecec289494e7c15ab1f186bd73bc07038ea8f892130a4629546",
+    "rehearsal/v12-replacement/plan.py": "c3854eeab203790edb98ed3ed5c1482a906b43aed7c14caa4e05e2553e85afa1",
+    "rehearsal/v12-rotation/rotation.py": "da8a8887d9952a4388f9d454077eb729db5fd78680f44eba0b544df02dad4e07",
+    "release/popl.json": "53b8f46cd5fc6ca67da6029e6b7aff33676a9bf319baff278b54c0c6b5f52a9a",
+    "scripts/popl-release.py": "4738e1a369c132a71eda99fe2c55afbc1f6f241fd87f170c0cb33ef3ac33cdbb"
+  },
+  "website_sha256": {
+    "app.js": "f3c4de21b0d1044635520d7adcb7f249b6e8b2b4eac6333fbaf74ae4f4ceaeb5",
+    "art.js": "7e38d139084a6ab05af7b9f58925369e795dd0e21436530e02c8807ce64872b5",
+    "catalog.js": "d17c7edd089a270af76b7a4fb1b455b65f2b52239b95cdada6c4d0551621967e",
+    "claims.js": "579c1214848be764692ca7838c3007441c0b781afb9709782d302adaae25fd4a",
+    "index.html": "bbc3f54e3470b7a6a5208f3beb780f5b291804c77da90d07a21c185688140bb5",
+    "keccak.js": "9ce5adfab857ebd229c6c5d5db2adb9fc44a28c938d73ee22419cf6cf64424b9",
+    "portfolio.css": "3226bf1b480976cd929b5404e9c4cbe65b0884a772b06f3283b5401b523c3bed",
+    "prepare.js": "e85272ab89c6211c843e05d83d8a7d7ac751a703d1c8739304a7fe1a48f40d20",
+    "reader.js": "027eeb4e274b9be90aeaeeb177fdab801aaf68f6a12577769c9298b80d607334",
+    "release.js": "efa7d07c349728d06b545fe817d3e6c61b8a1cbb17208251b5edf09ff3c167f4",
+    "transport.js": "0fd53200316400651745610b29c62cd8348fb26a592ede3e78d4f01060b8a3a2"
+  }
+}

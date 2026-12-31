@@ -49,6 +49,20 @@ class ActivationTransactions:
     def __init__(self, projection, config):
         self.p = projection
         self.config = ActivationConfig(config, projection)
+        if self.config.entry_http_reuse:
+            from frontend_api.wallet_http import _target
+            for url in self._dedicated_rpc().urls:
+                _target(url)  # Reject incompatible direct endpoints before listener startup.
+
+    def _dedicated_rpc(self):
+        from zzz_ops.rpc import Rpc
+        from zzz_ops.work_budget import BudgetedRPC
+        rpc = self.p.rpc
+        if (type(rpc) is not BudgetedRPC or type(rpc.inner) is not Rpc or
+                rpc.inner.chain_id != self.p.chain or rpc.inner.transport_attempt_complete is not None or
+                '_read_http' in vars(rpc.inner) or '_wallet_session' in vars(rpc.inner)):
+            raise ValueError('Expected a dedicated entry RPC client')
+        return rpc.inner
 
     def _fresh(self, header):
         now = int(self.p.clock())
@@ -87,8 +101,8 @@ class ActivationTransactions:
                     'confirmed_block_gas_limit':str(review.block_limit), 'effective_gas_limit':str(cap),
                     'full_twenty_percent_headroom':True} if self.config.schema == 2 else {})}
 
-    def _route(self, req, source, pins, block):
-        p=self.p; cfg=self.config
+    def _route(self, p, req, source, pins, block):
+        cfg=self.config
         route,policy_id=cfg.sources[(req['pool'],req['source'])]
         req['route']=route
         req['route_kind']=cfg.route_kinds[(req['pool'],req['source'])]
@@ -148,7 +162,31 @@ class ActivationTransactions:
 
     @bounded_request
     def prepare(self, payload):
-        req=parse(payload); p=self.p; cfg=self.config
+        req = parse(payload)
+        if not self.config.entry_http_reuse:
+            return self._prepare(payload, req)
+
+        # A caller may reuse the same builder concurrently. Keep sockets,
+        # provider cursor and RPC IDs private even on interruption or expiry.
+        from copy import copy
+        from frontend_api.wallet_http import WalletHTTP
+        from zzz_ops.rpc import Rpc
+        from zzz_ops.work_budget import BudgetedRPC
+        source = self._dedicated_rpc()
+        client = Rpc(list(source.urls), source.chain_id, timeout=source.timeout, retries=source.retries)
+        client.active = source.active
+        local = copy(self)
+        local.p = copy(self.p)
+        local.p.rpc = BudgetedRPC(client)
+        session = WalletHTTP(client, require_chain_on_open=True)
+        try:
+            client._read_http = session.read
+            return local._prepare(payload, req)
+        finally:
+            session.close()
+
+    def _prepare(self, payload, req):
+        p=self.p; cfg=self.config
         req['accounting_version'] = p.accounting_version
         req['mint_integration_version'] = getattr(p, 'mint_integration_version', 1)
         req['routing_version'] = cfg.routing_version
@@ -165,7 +203,11 @@ class ActivationTransactions:
         header,head,block=p._snapshot(); now=self._fresh(header)
         req['pricing_timestamp']=header['timestamp']
         expire_at(min(now+DRAFT_SECONDS,header['timestamp']+SNAPSHOT_AGE),p.clock)
-        life=p._verify_deployment(block)
+        if cfg.entry_rpc_batch:
+            from frontend_api import entry_rpc_batch as grouped
+            life=grouped.verify_deployment(p,block,bindings=cfg.entry_binding_batch)
+        else:
+            life=p._verify_deployment(block)
         gas_review=self._gas_review(header)
         if not life['new_economic_work_available_by_lifecycle']:
             raise ActivationInputError('New contributions are unavailable during pause, preparation or collective exit')
@@ -175,6 +217,8 @@ class ActivationTransactions:
             raise ProjectionError('NFT identity does not match its canonical ordinal')
         if p._addr('nft','ownerOf(uint256)',req['id'],block=block)!=req['owner']:
             raise ActivationInputError('Only the current NFT owner can contribute')
+        if cfg.entry_rpc_batch:
+            p = grouped.eligibility(p, cfg, block, req, ordinal)
         if req['mint_integration_version'] == 3:
             from frontend_api.fixed_artwork import verify_id, verify_traits
             verify_id(life, req['id'], ordinal, p._uint('nft', 'mintedCount()', block=block))
@@ -213,9 +257,14 @@ class ActivationTransactions:
                 raise ActivationInputError('Native input is unsupported for this pool')
             if req['source']!=ZERO and actual[0]!=account[0] and int(actual[0],16)!=0:
                 raise ProjectionError('Unexpected accounting token substitution')
+        if cfg.entry_rpc_batch:
+            p.rpc.finish()
+            p = self.p
         req['lp_execution']={}
         pins,prices,price_bounds=cfg.verify(p,block,(source,req['token0'],req['token1']),include_bounds=True,timestamp=header['timestamp'],execution_observation=req['lp_execution'])
         req['reviewed_price_bounds']=price_bounds
+        if cfg.entry_rpc_batch:
+            p = grouped.contribution(p, cfg, block, req, pins)
         req['execution_loss_bps'] = 100
         if cfg.routing_version in (2,3):
             maximum=int(p._call(pins['budget'],'MAX_LOSS_BPS()',block=block)[0],16)
@@ -227,7 +276,7 @@ class ActivationTransactions:
             # Bind the review's current policy in the wallet calldata. Governance
             # may tighten before inclusion; widening beyond this value reverts.
             req['maximum_loss_bps']=req['execution_loss_bps']
-        req['output']=self._route(req,source,pins,block)
+        req['output']=self._route(p,req,source,pins,block)
         gross=req['amount']*prices[source]//10**cfg.tokens[source]['decimals']
         req['upper_input_usd'] = ((req['amount']*price_bounds[source]['upper']+10**cfg.tokens[source]['decimals']-1)//10**cfg.tokens[source]['decimals'] if cfg.pricing_version == 2 else gross)
         measured=int(p._call(pins['activation_assets'],'value(address,uint256)',source,req['amount'],block=block)[0],16)
@@ -250,6 +299,9 @@ class ActivationTransactions:
         bucket=p._uint('vault','poolBucket(bytes32)',req['pool'],block=block)
         if req['increase'] and p._uint('vault','nftBucket(uint256)',req['id'],block=block)!=bucket:
             raise ActivationInputError('Top-up must use the NFT existing pool')
+        if cfg.entry_rpc_batch:
+            p.rpc.finish()
+            p = self.p
         req['old_lp_id']=0
         position=None
         if bucket:
@@ -262,13 +314,24 @@ class ActivationTransactions:
             if req['increase']: raise ProjectionError('Active NFT has no shared bucket')
             bucket=int(p._call(pins['vault_canonical'],'bucketIdentity(bytes32)',req['pool'],block=block)[0],16)
         req['bucket']=bucket
-        liquidity_context=contribution_context(p,pins,req['pool'],bucket,position,account,header,block,
+        view = p
+        if cfg.entry_rpc_batch:
+            if position is not None and int(position[7],16) == 1:
+                view = grouped.portfolio(p, pins, block, req['pool'], bucket, req['old_lp_id'],
+                                         bindings=cfg.entry_binding_batch)
+            else:
+                view = grouped.opening(p, pins, block, req['pool'])
+        liquidity_context=contribution_context(view,pins,req['pool'],bucket,position,account,header,block,
             range_policy_version=cfg.range_policy_version,
             range_policy=cfg.range_policies.get(req['pool']),
             maintenance_policy_version=cfg.maintenance_policy_version,
             rebalance_confirmation_version=cfg.rebalance_confirmation_version)
+        if view is not p:
+            view.rpc.finish()
         if req['mint_integration_version'] == 3:
             req['_ticks'] = (liquidity_context['lower_tick'], liquidity_context['upper_tick'])
+        if cfg.entry_rpc_batch and source != ZERO:
+            p = grouped.funding(p, pins, block, req)
         current=p._call(pins['nft'],'currentLPValue(uint256)',req['id'],block=block,words=2)
         available=_bool(current[0]);current_value=int(current[1],16)
         if not available and current_value: raise ProjectionError('Unavailable current NFT valuation contains a value')
@@ -281,6 +344,9 @@ class ActivationTransactions:
             balance=int(p._call(source,'balanceOf(address)',req['owner'],block=block)[0],16)
             if balance<req['amount']: raise ActivationInputError('Source balance is insufficient')
             allowance=int(p._call(source,'allowance(address,address)',req['owner'],pins['entry'],block=block)[0],16)
+            if cfg.entry_rpc_batch:
+                p.rpc.finish()
+                p = self.p
             if allowance<req['amount']:
                 # Exact replacement only: approval + Entry is at most two sends.
                 # Reset-only tokens fail simulation; do not silently add a third

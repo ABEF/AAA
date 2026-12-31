@@ -46,13 +46,17 @@ It cannot configure a deployment by itself.
 
 The [RPC screen](OPERATOR_MANUAL.md#screen-a-robinhood-wallet-provider)
 checks selected wire behavior before a full trial. The [measured V12
-requests](../TODO.md#wallet-qualification)
+requests](../TODO.md#https-wallet-qualification)
 use six static helpers per full POST and two private lanes. Verify provider
 support for the paired headers and simultaneous helper groups plus the
 actual getter costs. Include confirmed block age, client admission, CPU,
 ingress, RPC burst limits and final proofs in the actual
-120-second limit. Four clients sharing one IP cannot fit 140 GETs in
-that window with the current burst of 12 and one read per second.
+120-second limit. Eight paired cards reduce four 66-currency views from
+140 to 108 successful GETs. With burst 12 and one read per second that
+means at least 96 seconds to admit the last successful GET, even before
+extra traffic or service time. Two active requests per client still apply.
+A queue can push total elapsed time past 120 seconds. Record time before
+the first admitted read separately from each snapshot's own deadline.
 Preserve existing admission limits and start each view with its own
 confirmed anchor. Never carry partial data into another snapshot.
 
@@ -64,6 +68,14 @@ An invalid ID, wallet, fixed snapshot or misaligned page now has a distinct
 HTTP 400 reason. Correct the input before retrying. On chain disagreement,
 interruption beyond the retry budget or expiry, discard the view and
 reconcile ownership at a new confirmed anchor.
+
+[Two local branches](../evidence/popl-return-20261230/INDEX.json) shared
+block 51. A failed ancestry read retained the old index through 55. After
+proof, a log outage left 52 as the next block. Reopening the writer recovered
+the replacement through 55. A request at the orphaned hash failed. Browser
+refresh discarded inconsistent and unavailable replies. This check uses
+intercepted GETs and local captures. Already rendered tabs need a refresh
+or expiry to retire a view. [Recovery procedure](OPERATOR_MANUAL.md#recover-a-wallet-after-the-chain-replaces-recent-blocks).
 
 V12 summaries read the royalty opening policy at the same hash. A locked
 royalty ledger can coexist with claimable LP fees. A positive locked
@@ -88,7 +100,10 @@ integer `wallet_read_batch`, `wallet_summary_batch` and `wallet_rpc_batch`
 all set to `1`. Omission of the last flag preserves scalar transport. The
 grouped worker requires `--reuse-checkpoint-admission` and a new reviewed
 checkpoint2. Builders and injected fixtures stay scalar. Preparation belongs
-on a separate listener without this opt-in.
+on a separate listener without this opt-in. The [Entry-only policy](OPERATOR_MANUAL.md#group-activation-and-growth-reads)
+can group fixed-block reads for unsigned activation and growth independently.
+It changes the activation configuration digest, retains the separate preview
+projection and never enables checkpoint admission or a public batch endpoint.
 
 Within one canonical request, groups of 1–16 static reads cover asset
 enumeration, code and verified decimals, royalty cohort counters, cursors,
@@ -277,15 +292,122 @@ loss is possible. It is not an automatic keeper fallback or API signing feature.
 Live independent sources/routes remain unqualified. [Execution policy](LP_EXECUTION_POLICY.md),
 [optional portfolio](OPERATOR_MANUAL.md#portfolio-management-controls), [emergency procedure](EMERGENCY_REBALANCE.md).
 
+### Public inputs for aggregate wallet reads
+
+On the original V12 read-only listener with `--reuse-checkpoint-admission`
+and `wallet_transport_batch: 1` the parent derives public inputs after
+admitting the full checkpoint. It hashes the 1,000 possible chain, vault and
+mint-ordinal encodings once. It also generates likely three-NFT helper
+arguments from the prefix using the exact module addresses and currencies.
+The maximum is 17 pages of 333 complete triples. This costs startup time and
+parent memory. It does not prefetch responses.
+
+Only an aggregate request receives the identity rows and at most one page
+over the existing private worker pipe. The child looks up the complete encoded
+bytes. A transfer, new currency, partial group or different origin that changes
+those inputs uses normal Keccak on a miss. A match supplies only the expected
+digest. The child still authenticates the current source, checkpoint, canonical
+block, owner, ID, getter results and amounts. No table is accepted from HTTP
+or configuration. The request scope ends on success or error.
+
+Use a new checkpoint after changing these sources. On startup failure retain
+the prior release and its own checkpoint separately. Do not mix pins or
+reuse financial responses. Keep the 25-second calculation, 30-second worker
+and 120-second snapshot limits. Measure startup separately from request latency.
+See the [linked browser check](../TODO.md#browser-and-payment-recovery).
+
+#### Check the packaged reader in isolation
+
+Use the [assembled candidate](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+and a Windows lab with Python, Node, Playwright and a reviewed Chrome executable.
+Set `POPL_CHROME` to that executable. Keep the two result directories and two
+short bytecode paths fresh, private and separate from any service data.
+Run each workload separately. No RPC credentials or wallet permissions are needed.
+For the current package use the [shared reader check](#shared-reader-check).
+These older commands and their 35-response assertions apply only to the
+original `d835f0b0…` package and its own matched harness and pins.
+
+~~~text
+python -I -B -u -X pycache_prefix=FRESH_CACHE_A rehearsal/popl-linked/http_view.py PACKAGE NEW_SINGLE 1
+python -I -B -u -X pycache_prefix=FRESH_CACHE_B rehearsal/popl-linked/http_view.py PACKAGE NEW_FOUR 4
+~~~
+
+The harness serves local fixture pins in memory, forwards browser GETs to
+the four-worker API and simulates the upstream chain. The second case uses
+four independent contexts and client addresses. Only accept `verified.json`
+after a successful exit. Compare all 35 responses per client with the raw
+checks, including final age. A browser screenshot or `browser.json` alone
+cannot establish that result. Keep private captures local and retain any
+failure with its original source. Shared ingress, different owner histories,
+real RPC and longer traffic runs need separate evidence.
+
+#### Shared reader check
+
+Use the new, matched release for both layouts. The second uses four Chrome
+contexts with distinct synthetic wallets and a common client IP. The lab
+forwards to actual Python admission and mirrors the example ingress delay.
+It does not run Nginx or use the public chain. Set `POPL_CHROME` as above.
+
+~~~text
+python -I -B -u -X pycache_prefix=FRESH_CACHE_A rehearsal/popl-shared/shared.py PACKAGE NEW_SINGLE 1
+python -I -B -u -X pycache_prefix=FRESH_CACHE_B rehearsal/popl-shared/shared.py PACKAGE NEW_SHARED 4
+node rehearsal/popl-shared/limits.mjs PACKAGE
+~~~
+
+Require `verified.json` and exit zero. For each wallet compare the 27
+successes with 602 independent getters, all 17 currency pages, all eight
+cards and both time windows while the synthetic chain advances. Reject
+unexpected requests, participant failures and stale or mixed answers.
+Count all 429s and report queue, click-to-result time and final block age
+separately. The Node check uses a simulated wait clock only. Keep the
+captures private. The [results](../TODO.md#shared-wallet-reads-and-prices)
+do not certify an upstream plan or the production edge.
+
 ### V12 browser profile
 
-Use the [separate source](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f/v12)
+Use the [manifest-matched website modules](../release/popl.json)
 for an original fixed-artwork V12 deployment. See the [operator checklist](OPERATOR_MANUAL.md#review-the-v12-portfolio).
 The default release is null. A disconnected page is the expected result.
 Use the [assembled PoPL release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
 The website includes its own pure Keccak helper in `v12/keccak.js`.
 It does not load a signer, obtain browser permissions or sign or send calldata.
 An entered address identifies the portfolio to inspect and conveys no authority.
+
+The [wallet reconciliation](../evidence/popl-four-20261230/INDEX.json)
+checks the displayed cards against the summary at the same block. It compares
+attached LP in USD at 18 decimals, claimable ETH in wei from both reward
+books, and each original currency's personal LP, collective LP and royalty
+earnings separately for 24 hours and all time. Complete, fully known card
+sets must match the corresponding totals exactly. With a partial page or a
+missing component, the visible known amounts are lower bounds. Null totals
+remain unavailable. This check uses existing responses only. It cannot
+detect overstatement hidden on an unseen page. Never sum two pages from
+different anchors to infer agreement. An exited NFT retains positive shares
+even after payment. Principal and reward balances are separate.
+
+[Receipt-based recovery](../evidence/popl-dense-20261230/INDEX.json) adds
+two complete wallets. The indexer rolled back an interrupted write after
+block 38 and recovered through block 51. A block 25 checkpoint allowed
+the entire preceding 86,400 seconds to be replayed. A checkpoint at the
+wallet block cannot substitute for that window. Both wallets' raw lifetime
+credits matched claims plus outstanding balances in this no-conversion
+case. The lab modeled the creation boundary and initial ETH registration.
+Browser GETs were intercepted locally. Hosted transport and live provider
+finality still need separate checks.
+
+The full reader serializes same-origin tabs within a browser storage partition
+using Web Locks where available. It shares no addresses or results. The wait
+expires after 360 seconds. A new snapshot starts only on admission. The
+120-second wall, elapsed and confirmed-block age checks remain independent.
+Portfolio GET starts are paced at least one second apart. Only HTTP 429
+with `Retry-After` equal to 1, 2, 3 or the example edge's 10 seconds permits
+a retry. Before any protocol data arrives, a rejected first GET may wait
+10–12 seconds and then 60–62 seconds, subject to the 360-second admission
+deadline including the lock wait. Each admitted read gets the original
+120-second limit. Later retries add 0–249 ms to the header delay and use
+the same anchor and remaining time. Count earlier refusals toward two retries
+per GET and six per view. HTTP 503 stops the read. No POST retries automatically. Other browsers, devices or storage partitions
+may share the server limit without sharing the lock. See the [recovery steps](OPERATOR_MANUAL.md#verify-shared-reads-and-recovery).
 
 For a new isolated integration, independently review the chain and static
 module inputs below. Never take pins from the same API response being checked,
@@ -301,6 +423,7 @@ Never expose loopback listeners directly.
 | `configuration`, `checkpoint`, `confirmations`, `maxAgeSeconds` | Deployment and checkpoint SHA-256 in lowercase hex without a prefix, actual positive depth, age at most 120 seconds. |
 | `assets`, `lpAssets`, `royaltyAssets` | Sorted unique address, symbol and decimals descriptors. ETH is the zero address. Supply the actual two LP addresses and exact admitted royalty set including ETH. |
 | Optional `artworkCid` | Omit for local assets only. The [backup procedure](ARTWORK_PUBLICATION.md#verify-artwork-recovery) accepts just the reviewed CID on this origin. Images cannot override NFT state. |
+| `review.preparation` for separate listeners | Static `{reader,projection}` from [offline comparison](OPERATOR_MANUAL.md#pair-the-reader-and-unsigned-previews). `reader` must equal `configuration`. `projection` binds previews only. With no pair, drafts must use the same digest as the reader. |
 | Optional `review.entry` and `review.claim` | Each has a separate `target`, service configuration SHA-256 `identity` and reviewed `fees` containing `review_hash`, `max_gas_price_wei` and `max_network_fee_wei`. Keep integer amounts as decimal strings. Omitting a branch removes its form. |
 | Entry `review.pool`, `review.fingerprint`, `review.lossBps` | Reviewed pool ID, contribution policy fingerprint and current integer contribution cap in basis points. A changed policy needs fresh pins. |
 
@@ -790,19 +913,25 @@ Errors do not disclose RPC URLs, upstream error messages or credentials.
 Responses use `Cache-Control: no-store` and no cross-origin grants. The server
 does not log request paths/query strings.
 
-With `--transaction-config /operator/path/wallet-policy.json`, only `POST /v1/transactions/prepare` is additionally
-enabled. It uses strict 16 KiB JSON input and returns unsigned, expiring simulated
-mint/claim drafts with separate reviewed gas estimates. See its [separate request and wallet rules](FRONTEND_TRANSACTIONS.md);
-this does not turn on any signing or broadcast capability.
+For V12, `--transaction-config` allows unsigned `POST /v1/transactions/prepare`
+and `POST /v1/claims/plan` for claims. Minting stays on OpenSea. Each POST
+uses strict bounded JSON (16 KiB maximum). Preparation never signs.
+[Review the transaction rules](FRONTEND_TRANSACTIONS.md) and
+[paired configuration checks](OPERATOR_MANUAL.md#pair-the-reader-and-unsigned-previews).
 
 ## Local operation and verification
 
-From this repository root, using a reviewed deployment configuration:
-
-```sh
-python -m frontend_api.server --config /path/to/frontend-read.json --port 8787
-python -m unittest tests_python.test_frontend_api -v
-```
+Follow the [three-listener example](API_INGRESS.md#split-the-paired-reader-and-previews)
+for grouped V12. Keep GETs on 8787, claim reviews on 8789 and contribution
+reviews on 8788. The [optional connection setting for 8788](OPERATOR_MANUAL.md#reuse-one-connection-per-entry-preview)
+belongs only in the reviewed activation policy. It never shares a socket
+with the wallet reader. The [browser rehearsal](OPERATOR_MANUAL.md#rehearse-unsigned-previews-with-concurrent-reads)
+checks these listeners together using synthetic chain responses. The
+[supervised variant](OPERATOR_MANUAL.md#check-concurrent-wallets-and-worker-recovery)
+adds fresh worker processes and independent wallet contexts on one client IP.
+Start only the reader for a read-only review. Without the
+grouped flags a scalar read-only listener can still use
+`python -m frontend_api.server --config /path/to/frontend-read.json --port 8787`.
 
 The server binds **127.0.0.1 only**. It now defaults to four independent spawned
 request workers and eight bounded HTTP connections, with no expensive-work waiting
@@ -813,7 +942,7 @@ results are not cached across users. See [concurrent operation](CONCURRENT_SERVI
 for exact ingress/header/deadline limits, logs, sizing and stop/restart procedures.
 
 Do not expose Python's standard-library server directly to the internet. A reviewed
-HTTPS proxy must set `Host: 127.0.0.1:8787`, strip incoming proxy headers, bound
+HTTPS proxy must set the exact loopback Host for each upstream port, strip incoming proxy headers, bound
 request/header/connection/response sizes and time, rate-limit expensive requests,
 cap queue/concurrency, and enforce same-origin access. No proxy or public service
 is installed by this change. Actual provider capacity, monitoring, archive coverage
@@ -1129,6 +1258,19 @@ read. Keep that pair for all cards and their history:
 | --- | --- |
 | NFT detail | `/v1/nfts/{id}/at/{block}/{hash}` |
 | NFT earnings | `/v1/nfts/{id}/earnings/at/{block}/{hash}` |
+| Combined card | `/v1/nfts/{id}/card/at/{block}/{hash}` |
+
+The V12 original-history listener advertises integer `fixed_block_card_profile:1`
+with the reviewed complete summary and grouped transport enabled. One GET
+returns the same detail plus `card_earnings` containing the full NFT earnings
+reply. There is one fixed snapshot and one shared canonical cache and work
+budget. Both finality checks still run. Both halves must match the NFT ID,
+owner, lifecycle, chain, hash, height, timestamp and configuration. Apply
+all normal per-reply and valuation checks. Missing earnings, changed ownership,
+an error or a mismatched anchor invalidates the combined read. No retries on a
+different endpoint or latest state. Only omission of the capability selects the
+historical pair. Reject unknown values. Existing single-detail paths remain
+available for explicit unsigned review.
 
 `id` is a canonical decimal uint256. `block` is canonical decimal,1 through
 2^63-1, at or after deployment and no later than the currently confirmed block.

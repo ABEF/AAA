@@ -1,0 +1,422 @@
+{
+  "scope": "Isolated guarded PoPL. Read-only projections, separate mined local Anvil receipts and intercepted Chrome GETs. No production approval.",
+  "capture": {
+    "browser": 11,
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "keeper": {
+      "approval": false,
+      "scope": "named source files only",
+      "source_count": 38,
+      "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+    },
+    "release": "bb6ecce4865cca98b0e7bf1b7c722f7806a4b11c6ffbe2224f486af419bb023b",
+    "services": 166
+  },
+  "assembly": {
+    "receipt": {
+      "build": "guarded-fixed-artwork-20261214",
+      "manifest_sha256": "80c566ead38be491a7a0e6ab6ac140cb5f9654f7922890cb90813f94d81ce027",
+      "name": "PoPL",
+      "offline_only": true,
+      "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "production_approved": false,
+      "sources": 101
+    },
+    "supporting_files": 167,
+    "website_files": 11,
+    "keeper_files": 38,
+    "svg": 2168,
+    "change": "Only scripts/reconcile-principal.py added to the 166 prior supporting files. Exact older compiler output reused. No adoption.",
+    "provenance": "Execution used the original pinned lab assembly and the same new tool from the checkout. After packaging, checked admission, guarded catalogue, all previous pins, 16-NFT seed, receipt provenance and interrupted input compatibility. No relabelling or duplicate workloads."
+  },
+  "delivered_sources": {
+    "rehearsal/popl-dense/deferred.py": "e16421810543c48d40091f0fa5a1f9c4c559af9f3e5becc601646940c89665a0",
+    "rehearsal/popl-dense/dense.py": "a033d06d9f8fa5a8093aa8339e3e2be5b42bb1f6f721dfbde86aff8960394d79",
+    "rehearsal/popl-dense/finalize.py": "ce928846b5df435074338ae1e2c4e1a3a8c0085f46721a21d44e5583c11355da",
+    "rehearsal/popl-dense/prefix.py": "fb3fea451eaf058390d5f8237d328d75d882c1eee1fe909fa25c1cdb8b8cbf8f",
+    "rehearsal/popl-dense/progress.py": "fb6d32e26ca29e799e756c18aaf6495aa65a3345c15c8c7a7208442dbf3150eb",
+    "rehearsal/popl-dense/receipts.py": "db03da4d2c87114586672ad039ee0f291474156b99d60496436e90a32253c69b",
+    "rehearsal/popl-dense/review.py": "71c07d9cc0a7c99ed2bc5e537532a7dfad3638a7773a4fdc312d3a5e1b58da5d",
+    "rehearsal/popl-dense/tape.py": "f5598725cfb6f225f37f32986453e713f9510cf79de6aac41ecc75d6dddd0e7d",
+    "rehearsal/popl-dense/terminal_all.py": "3955d5b1d2d1d96d0fa2a2d43766e859895bbd63c367f39cdc3478713e5af3fb",
+    "rehearsal/popl-dense/wallet.py": "fc9be9d08640b0d6bb8f4f8c3616c6663bf49f0f72bf23b920aef541a6b2bac1",
+    "rehearsal/popl-dense/web.cjs": "fbd46cecb37240c8fa3e0062934e97033cd59f9347977d999c9553187c3fd9b6",
+    "scripts/reconcile-principal.py": "45ea6f8ed2ad6ac0e517e9cf655067662a418dd2d084c11ab3de6ecfe086957c",
+    "scripts/popl-release.py": "d06bdd9571f6465f7bb8cb51817fa95ef5802896ba51be8f5105478782136256",
+    "tests_python/test_principal_reconciliation.py": "1b75bb87fadfa18370d2e72e768f0de6ab65e8cde1d9b59fb25dd77568ef83d9",
+    "rehearsal/popl-integration/bundle.py": "54e83495234469d42a20e3645f9f38de791e260ee3a8ae1daddac73376061c7e"
+  },
+  "population": {
+    "reuse": "Original 16-active four-bucket projection, inventory pinned in dense.py. Reused the initial 7 growth, 4 harvest, 1 compound and replacement records. Added 984 activations, two top-ups, two harvests and one compound. Counts below include the prefix.",
+    "input_sha256": "eae20c750856f5eccd59c9392c3481c5a1bc09c4b1102a5d93c9ee06fbbe532a",
+    "activated_by_input": {
+      "ETH": 503,
+      "ZZZ": 497
+    },
+    "funded_per_bucket": [
+      250,
+      250,
+      250,
+      250
+    ],
+    "owners": 2,
+    "physical_positions_at_full_population": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "accounting": {
+      "population": {
+        "actions": {
+          "activate": 1000,
+          "claim": 4,
+          "compound": 2,
+          "grow": 9,
+          "harvest": 6,
+          "replace": 1
+        },
+        "distinct_shares": 1000,
+        "legs": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "payments": [
+          [
+            1,
+            0,
+            [
+              707389884160609,
+              66173158634522
+            ]
+          ],
+          [
+            3,
+            1,
+            [
+              1408361595241637,
+              3656371562428199
+            ]
+          ],
+          [
+            4,
+            0,
+            [
+              1688901177502,
+              2413081073273
+            ]
+          ],
+          [
+            6,
+            1,
+            [
+              5636930103128449,
+              3600554574017097
+            ]
+          ]
+        ],
+        "per_bucket": [
+          25914654430857499802268,
+          33108403993558902798813,
+          33110401619489361466870,
+          33145226489058385381580
+        ],
+        "position_digest": "25b256e75d050d853b8900cb7fb3f320032fb3fdbeb5d605b9758f0bb03b2cde",
+        "units_credited": 71433
+      },
+      "rights": {
+        "before transfers": {
+          "active": 1000,
+          "burn": [
+            1275096887662886,
+            1870436284737993480
+          ],
+          "components_sha256": "6c9ca008fe98917e0e2e9e16dc3c8a7046198503e43e7f9d5c52dc4750d09f1d",
+          "earnings_sha256": "76fe0ab1db1f86ee2fe67e6029d15aa02eebc144c43f781a0444e39f083e89f5",
+          "unpaid": [
+            22951743977933228,
+            33667853125283883813
+          ]
+        },
+        "post claims": {
+          "active": 1000,
+          "burn": [
+            1275096887662886,
+            1870436284737993480
+          ],
+          "components_sha256": "d4a7ab64fd28fa2288f725f9bdbee0b55c5b292a9baa9e2cdc12f5a17228a053",
+          "earnings_sha256": "76fe0ab1db1f86ee2fe67e6029d15aa02eebc144c43f781a0444e39f083e89f5",
+          "unpaid": [
+            22174078952887322,
+            33653550907449068431
+          ]
+        }
+      }
+    },
+    "rights_scope": "Replayed every recorded fee, share change and payout against a separate eager ledger. Checked ETH and fixed ZZZ individual and collective components, reserves, dust and backing. For 976 internal entries used actual event units and shares. The first and last new entrant in each bucket and the two new top-ups additionally used the independent liquidity and NAV model.",
+    "exit": {
+      "active": 1000,
+      "counts": {
+        "allocate": 32,
+        "close bucket": 4,
+        "push": 32
+      },
+      "final": [
+        0,
+        0
+      ],
+      "gross": {
+        "0": [
+          8730332564267638294,
+          7429579889007088138239
+        ],
+        "1": [
+          10213213217703725786,
+          8749254758676592888590
+        ],
+        "2": [
+          10214762022162520936,
+          8747877788718043461545
+        ],
+        "3": [
+          10226441821443412074,
+          8755169664023611126676
+        ]
+      },
+      "paid_sha256": "be9ceef85864fa04299d0f8aa6945c727093b891374dc6417278345ccf0250ea",
+      "rights": {
+        "active": 1000,
+        "burn": [
+          1275096887662886,
+          1870436284737993480
+        ],
+        "components_sha256": "e4c93c0e2ddade453af12b377ab12cd8b8c9d2802eebdd1c552ae4ca0f356e65",
+        "earnings_sha256": "174f410f338006e334b9b98c8cefb5669e0829d1b91ddeb84da568607acb5cdd",
+        "unpaid": [
+          22174078952887336,
+          33653550907449068432
+        ]
+      }
+    },
+    "gas": {
+      "all activations": {
+        "calls": 1000,
+        "max_padded_estimate": 13937432,
+        "max_trace": 10981726,
+        "padded_below_trace": 0
+      },
+      "grow": {
+        "calls": 9,
+        "max_padded_estimate": 12721122,
+        "max_trace": 9966435,
+        "padded_below_trace": 0
+      },
+      "harvest": {
+        "calls": 6,
+        "max_padded_estimate": 1471293,
+        "max_trace": 993284,
+        "padded_below_trace": 0
+      },
+      "compound": {
+        "calls": 2,
+        "max_padded_estimate": 12096444,
+        "max_trace": 8707202,
+        "padded_below_trace": 0
+      },
+      "claim after transfer": {
+        "calls": 4,
+        "max_padded_estimate": 1092582,
+        "max_trace": 843178,
+        "padded_below_trace": 0
+      },
+      "close bucket": {
+        "calls": 4,
+        "max_padded_estimate": 2417382,
+        "max_trace": 1616305,
+        "padded_below_trace": 0
+      },
+      "allocate": {
+        "calls": 32,
+        "max_padded_estimate": 4180565,
+        "max_trace": 3341652,
+        "padded_below_trace": 0
+      },
+      "push": {
+        "calls": 32,
+        "max_padded_estimate": 94333,
+        "max_trace": 2040531,
+        "padded_below_trace": 32
+      }
+    },
+    "gas_limit": "32M +20% padding inside limit for contributions. 24M maintenance, +25% inside limit. Distribution used the reviewed 24M gas budget. All 32 padded estimates understated the work. No target-chain quotes."
+  },
+  "operator": {
+    "tool": "scripts/reconcile-principal.py",
+    "tests": "12 focused methods in tests_python/test_principal_reconciliation.py passed",
+    "interrupted_projection": {
+      "status": {
+        "paid": 384,
+        "unpaid": 616
+      },
+      "receipts": [],
+      "ordinary_groups": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        8
+      ],
+      "singletons": 0,
+      "calls_including_setup": 8447,
+      "seconds_local": 9.12,
+      "bytes": 260267
+    },
+    "captured_first_batch": {
+      "status": {
+        "paid": 3,
+        "unpaid": 4,
+        "zero": 3
+      },
+      "receipts": [
+        [
+          "paid",
+          "paid",
+          "no_event",
+          "paid"
+        ]
+      ],
+      "ordinary_groups": [
+        4
+      ],
+      "singletons": 0,
+      "note": "Supplied batch included an allocated zero. Ordinal 1 transferred after payment. Transaction request and receipt reconstructed the RPC transaction envelope."
+    },
+    "isolated_followup": {
+      "status": {
+        "paid": 4,
+        "unpaid": 3,
+        "zero": 3
+      },
+      "receipts": [
+        [
+          "deferred",
+          "paid",
+          "no_event",
+          "no_event"
+        ],
+        [
+          "no_event",
+          "no_event"
+        ]
+      ],
+      "ordinary_groups": [
+        2
+      ],
+      "singletons": 1,
+      "gas_stop": {
+        "estimate": 60106,
+        "gas_limit": 100000,
+        "gas_used": 57306,
+        "status": 1
+      },
+      "mixed": {
+        "estimate": 61130,
+        "gas_limit": 24000000,
+        "gas_used": 258899,
+        "status": 1
+      },
+      "note": "Fresh Anvil branch from the captured accounts. Read actual transaction bodies, logs and receipts over loopback. Used one synthetic nonpayable owner. The low-gas negative control is not an operating setting."
+    },
+    "restrictions": "Current direct EOA governance, Ready, maximum 32 supplied distinct direct batches, no journal discovery or automatic actions. Pending or missing receipt is a stop. A blocked receiver can remain unpaid."
+  },
+  "history": {
+    "blocks": 52,
+    "transactions": 48,
+    "receipt_logs": 408,
+    "interrupted_after": 38,
+    "restored_tip": 51,
+    "checkpoint": 25,
+    "checkpoint_age_seconds": 86419,
+    "evidence": "TEMP trigger injected SQLite abort at cursor write. Confirmed no suffix committed. Restarted same fresh DB. Captured state root, receipts root and transactions root matched replay of blocks 1 through 25. One-asset genesis never substituted for final descriptors.",
+    "source": "Imported lab genesis. NFT creation boundary and initial ETH AssetAdded record modeled. Remaining indexer logs are mined. Real Projection on final synthetic account state. Intercepted browser GETs, no live ingress. No conversions in this branch. Missing prices remain unavailable.",
+    "browser": [
+      {
+        "size": 4,
+        "paths": 11,
+        "chrome": {
+          "pages": 1,
+          "images": 4
+        }
+      },
+      {
+        "size": 6,
+        "paths": 15,
+        "chrome": {
+          "pages": 1,
+          "images": 6
+        }
+      }
+    ],
+    "exited": 7,
+    "dormant": 3,
+    "royalties_paid_plus_due_raw": {
+      "currency_order": [
+        "ETH",
+        "T0"
+      ],
+      "all_time": [
+        100441,
+        301323
+      ],
+      "last_86400_seconds": [
+        438,
+        1314
+      ]
+    },
+    "limits": "Only two wallets and one main in this mined receipt fixture. Separate from the 1000-holder-rights projection. No latency SLA, live archive, real creation or reorg qualification."
+  },
+  "nonpasses": [
+    "Initial harness import, chain type and synthetic creation boundary corrected before checkpoint checks. Early receipt capture retained.",
+    "Checkpoint at block 51 refused for the full rolling day. Block 1 has different registered currencies. Used exact reconstructed block 25 instead. No shortening or admission overrides.",
+    "Initial operator fixture omitted history but kept the batching capability. Removed that unused fixture flag. Production configuration and limits unchanged."
+  ],
+  "private_artifact_sha256": {
+    "mass1/private-b3-246.gz": "4b0bb1c03ce7fb0a2d2e1fa27edf29b7e6d7c28536a5a7078bc14863bca0cb80",
+    "fin1/private-confirmed.gz": "5ee3bf6b3436bc395d1728e80576be4d8bf1a2808c2f062f88005430c5f9cfce",
+    "term1/private-paid384.gz": "925487fb1a79c73e9a092ff069b4442cab9dffe6b4d9d101946b50dd99c146d1",
+    "term1/private-paid1000.gz": "35ec9285ed62bdb89e04da42d9bb5ab26b78f4f8efa43d63f84f946eca4f6803",
+    "term1/settled.json": "de9bcbba1adcf75c187acb905ebf317686c4fb4189cb9a3f8173a4272e6c6e02",
+    "rev1/private-review.json": "2299fd85064a9090018077e686accc966d103fcd26c20468e4c087f20bb93ef5",
+    "chain1/private-history.json": "a0cac5c3a8c1ac49c03a0819c763f6ddce86cd1ea960425601b253c364070910",
+    "chain1/private-accounts.json": "fb7c73f7b0c140ac38aee18ab258727d0694d5da95f7ad61727a1a228fb9dc4a",
+    "op2/private-review.json": "5484f2fab8e35ae9197c84eeb0bfc56ba15ca8f9f63b31c1bab1894a0f6bf3c6",
+    "index2/indexed.sqlite": "74303f3199ef6f6bf777831e40971a2f346af28f333bd5338ff092aff107facf",
+    "prefix1/private-accounts.json": "d8e23ac3bdb800a1cd207408c0220fa0cf5fb66e0f2db1ada4812c26d6ecada2",
+    "early2/indexed.sqlite": "e61be4a470b0ae79f8efe669f951257d8539d44e388ffee8a2c3045e460a9dda",
+    "early2/checkpoint.json": "2aa70e5061cce606239fe9e5b106d429d95b5b9ed3c1d2b2b2c905d8c77c6e8c",
+    "read2/private-4.json": "9e39d2fa99bf411880b2d94abd27955642c39909733abb8fd73584b6ad0eac3b",
+    "read2/private-6.json": "dc289bd1cfc7d276f1abcbecf51ef94c738318f754e25823e58c4f6fc1eb3e1e",
+    "reject1/private-block-003.json": "06ed564daba89affa02c1a3868de94e4b6707e2059919130687fd9e9aebf7c60",
+    "reject1/private-block-004.json": "d57400f1b6f267439203497a9e85d09a3d1c13fc9ad5f205157583569dcdb19e",
+    "reject1/private-review.json": "3a2282fa9615ea0044c0d07c6398661e13f84ab90b9a07819ccbb1e00c5bacd3",
+    "proof1.json": "8cb34ac01dc6d8715bad43a7189296c516d103aac9eef4023f75bc883f9975d1"
+  },
+  "limitations": "Synthetic feeds, markets, two beneficiaries, local fees. No public transactions, new deployment, sealing, signer or service adoption. No unrelated test suites."
+}

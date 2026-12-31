@@ -1,0 +1,4230 @@
+{
+  "adopt": false,
+  "comparison": [
+    {
+      "action": "activate",
+      "approval": false,
+      "asset": "ETH",
+      "current": {
+        "checks": {
+          "other_calls": "4f616349fae5082adb0c7add146b18890ad79ea42c14098f6b0ed2bb5df977db",
+          "response": "b69030de0891fd3fd35d507c98cc1924479e82c3ed0ed59eb60fb7eda88f428c",
+          "static_reads": "fa4f4a86dd8d81d483b921d978970631294fc3c67e46f3249d3ef420b1b86202"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 891,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            12
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            13
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            12
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 435,
+          "eth_chainId": 514,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 15064704,
+        "policy_sha256": "f17a23176616d60e1798ce193698e8778c43bf8d9caab00c5e1726873c0e8f2c",
+        "posts": 112
+      },
+      "passed": true,
+      "prior": {
+        "checks": {
+          "other_calls": "4f616349fae5082adb0c7add146b18890ad79ea42c14098f6b0ed2bb5df977db",
+          "response": "b69030de0891fd3fd35d507c98cc1924479e82c3ed0ed59eb60fb7eda88f428c",
+          "static_reads": "fa4f4a86dd8d81d483b921d978970631294fc3c67e46f3249d3ef420b1b86202"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 1046,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            7
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 435,
+          "eth_chainId": 514,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 21616590,
+        "policy_sha256": "f17a23176616d60e1798ce193698e8778c43bf8d9caab00c5e1726873c0e8f2c",
+        "posts": 172
+      }
+    },
+    {
+      "action": "increase",
+      "approval": false,
+      "asset": "ETH",
+      "current": {
+        "checks": {
+          "other_calls": "55ffc1d9bbb8733873464b6061b88372bb5464cb3b8572ab789b5b2bf4005d28",
+          "response": "e09060d6b977d2450f5c19612ec88c8ab0dae182a9a3dffe06c4a41db0996e05",
+          "static_reads": "b9542cd9c5e85147290f5df0f38cca6578bb97f41fb55f9c75301b8aa43d21f3"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 875,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            12
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            13
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            13
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 436,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 15064704,
+        "policy_sha256": "f17a23176616d60e1798ce193698e8778c43bf8d9caab00c5e1726873c0e8f2c",
+        "posts": 112
+      },
+      "passed": true,
+      "prior": {
+        "checks": {
+          "other_calls": "55ffc1d9bbb8733873464b6061b88372bb5464cb3b8572ab789b5b2bf4005d28",
+          "response": "e09060d6b977d2450f5c19612ec88c8ab0dae182a9a3dffe06c4a41db0996e05",
+          "static_reads": "b9542cd9c5e85147290f5df0f38cca6578bb97f41fb55f9c75301b8aa43d21f3"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 938,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            7
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 436,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 21834993,
+        "policy_sha256": "f17a23176616d60e1798ce193698e8778c43bf8d9caab00c5e1726873c0e8f2c",
+        "posts": 174
+      }
+    },
+    {
+      "action": "activate",
+      "approval": true,
+      "asset": "ZZZ",
+      "current": {
+        "checks": {
+          "other_calls": "7b3e28594211efb11b5289b3728a5a1742d18bc323d2149a7d1b2eab221f417e",
+          "response": "62356904682d1edc298c42803abf4bfff6805c0fa79c28d7b4fee9595024efe1",
+          "static_reads": "a311a71628bc476c7bcfcc150b5cb87cc608bf3c54eba790c5a0fe22762638cd"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 764,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            11
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            13
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            12
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "eth_blockNumber": 2,
+          "eth_call": 437,
+          "eth_chainId": 514,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 14851197,
+        "policy_sha256": "fd1442de39a9431daae4008305ca1c68fd0577828fda351abe59cfa3cd0d0fa3",
+        "posts": 110
+      },
+      "passed": true,
+      "prior": {
+        "checks": {
+          "other_calls": "7b3e28594211efb11b5289b3728a5a1742d18bc323d2149a7d1b2eab221f417e",
+          "response": "62356904682d1edc298c42803abf4bfff6805c0fa79c28d7b4fee9595024efe1",
+          "static_reads": "a311a71628bc476c7bcfcc150b5cb87cc608bf3c54eba790c5a0fe22762638cd"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 781,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            7
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "eth_blockNumber": 2,
+          "eth_call": 437,
+          "eth_chainId": 514,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 21621418,
+        "policy_sha256": "fd1442de39a9431daae4008305ca1c68fd0577828fda351abe59cfa3cd0d0fa3",
+        "posts": 172
+      }
+    },
+    {
+      "action": "increase",
+      "approval": true,
+      "asset": "ZZZ",
+      "current": {
+        "checks": {
+          "other_calls": "b21b5e1f5296b63ab5f39612a206285b4f71ed2e1f6620ce3bfc579f05d74df8",
+          "response": "f1a38b112b6ee878a5d75209a946c638b71c5a7f37c7352ffa016e234edbbee5",
+          "static_reads": "ad7397a59a578864d6637ebdd1aeabca99177589ac96de1981b075f12ea5101e"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 703,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            11
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            13
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            13
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "eth_blockNumber": 2,
+          "eth_call": 438,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 14851197,
+        "policy_sha256": "fd1442de39a9431daae4008305ca1c68fd0577828fda351abe59cfa3cd0d0fa3",
+        "posts": 110
+      },
+      "passed": true,
+      "prior": {
+        "checks": {
+          "other_calls": "b21b5e1f5296b63ab5f39612a206285b4f71ed2e1f6620ce3bfc579f05d74df8",
+          "response": "f1a38b112b6ee878a5d75209a946c638b71c5a7f37c7352ffa016e234edbbee5",
+          "static_reads": "ad7397a59a578864d6637ebdd1aeabca99177589ac96de1981b075f12ea5101e"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 827,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            7
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "eth_blockNumber": 2,
+          "eth_call": 438,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 21839821,
+        "policy_sha256": "fd1442de39a9431daae4008305ca1c68fd0577828fda351abe59cfa3cd0d0fa3",
+        "posts": 174
+      }
+    },
+    {
+      "action": "activate",
+      "approval": false,
+      "asset": "ZZZ",
+      "current": {
+        "checks": {
+          "other_calls": "12a111396dedec99a86f0e1dbbb3926c7904efb66797c7b88647416882070360",
+          "response": "9156250727b69645574f81bf8a5ed1815e1739884c6467a390a7a724fd5044c6",
+          "static_reads": "3227a597364d52985e937cda0848667f1f4189354d2237043a2ae88f2c6df1a6"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 1000,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            11
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            13
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            12
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 436,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 15064772,
+        "policy_sha256": "e7f3a40aca0df24ec09364cd2cb665e733fc5a8ccbe2afeaef159c46fcee1790",
+        "posts": 112
+      },
+      "passed": true,
+      "prior": {
+        "checks": {
+          "other_calls": "12a111396dedec99a86f0e1dbbb3926c7904efb66797c7b88647416882070360",
+          "response": "9156250727b69645574f81bf8a5ed1815e1739884c6467a390a7a724fd5044c6",
+          "static_reads": "3227a597364d52985e937cda0848667f1f4189354d2237043a2ae88f2c6df1a6"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 967,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            7
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 436,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 21834993,
+        "policy_sha256": "e7f3a40aca0df24ec09364cd2cb665e733fc5a8ccbe2afeaef159c46fcee1790",
+        "posts": 174
+      }
+    },
+    {
+      "action": "increase",
+      "approval": false,
+      "asset": "ZZZ",
+      "current": {
+        "checks": {
+          "other_calls": "f840bba3f726eff269631626d7afeefb731e4bc2d164eff0ae00c62579809b9e",
+          "response": "904413f6b172142c5982ead706121848d9b4b4da1d14e65b93ea4d2c1689e089",
+          "static_reads": "df4f566620e03c649884c41727673a01010f787abb0dc75bc0ad634acc3fdd96"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 875,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            11
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            13
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            13
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            3
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 437,
+          "eth_chainId": 516,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 15064772,
+        "policy_sha256": "e7f3a40aca0df24ec09364cd2cb665e733fc5a8ccbe2afeaef159c46fcee1790",
+        "posts": 112
+      },
+      "passed": true,
+      "prior": {
+        "checks": {
+          "other_calls": "f840bba3f726eff269631626d7afeefb731e4bc2d164eff0ae00c62579809b9e",
+          "response": "904413f6b172142c5982ead706121848d9b4b4da1d14e65b93ea4d2c1689e089",
+          "static_reads": "df4f566620e03c649884c41727673a01010f787abb0dc75bc0ad634acc3fdd96"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 952,
+        "groups": [
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            10
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getBlockByHash",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            16
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            7
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            5
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            5
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_getCode",
+            12
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            16
+          ],
+          [
+            "eth_call",
+            15
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "eth_call",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "debug_traceCall",
+            1
+          ],
+          [
+            "eth_estimateGas",
+            1
+          ],
+          [
+            "eth_gasPrice",
+            1
+          ],
+          [
+            "eth_getBalance",
+            1
+          ],
+          [
+            "eth_blockNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ],
+          [
+            "eth_getBlockByNumber",
+            1
+          ]
+        ],
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 437,
+          "eth_chainId": 516,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "modeled_wire_us": 22053396,
+        "policy_sha256": "e7f3a40aca0df24ec09364cd2cb665e733fc5a8ccbe2afeaef159c46fcee1790",
+        "posts": 176
+      }
+    }
+  ],
+  "current_browser_zip": "ef23e38e835b2127fb0b7c5677b3813e86fe05288ab98330a80a38f1494ab323",
+  "deployment": false,
+  "environment": {
+    "platform": "Windows",
+    "python": "3.12.14"
+  },
+  "full_live_preview_qualified": false,
+  "limits": {
+    "calls": 1024,
+    "entry_seconds": 25,
+    "gas": 32000000,
+    "max_batch": 16,
+    "padding_percent": 20,
+    "posts": 2048,
+    "snapshot_seconds": 120,
+    "supervision_seconds": 30
+  },
+  "previous_browser_zip": "746778009c082532e1825a4b0d905c27c96e450f85c859b08591a3342413dbb0",
+  "previous_evidence_sha256": "0aac4b9e5252e2f018b3cd13c4f72361af2a0013e2d2f72365691154ae239a88",
+  "prior": "abf010800a5da1ce1095565e44e03efa19a38aa97bfdf275672638bdf4eadebc",
+  "private_bundle": "0927f8a771c53c39aace40cbe5fd22dee0aabcdb0ca06e0d9db5413f669dee43",
+  "production_approved": false,
+  "provider_probe_bundle_offline_only": "8ff40b4c3426109b7841b56f48b6c2226487ac8bb4f559bc29455fe4fbd3fdea",
+  "provider_requests": 0,
+  "public_transactions": 0,
+  "release": "0d640103d4208cd288b7c0173d95b5f8adbe2a30362b8cd678e00ae7f3544f05",
+  "scope": [
+    "Synthetic V12 one-main ledger. Six same-fixture pairs using the previous pinned worker as reference and persistent loopback HTTP. Check policy identities and expiry first. Normalize only validated clock differences. Compare full draft, repeated static observations within each phase, and ordered simulation, fee and canonical checks.",
+    "Two Windows loopback HTTPS waves inject the recorded Pinax sample costs per POST, without public traffic. Four simultaneous unsigned previews per wave share traffic with two wallet reads for two owners. The direct wave uses 100 ZZZ allowance and cards. The zero-allowance wave uses summaries and returns exact ZZZ approval previews only.",
+    "The paired HTTP fixture initially stopped before comparison on Windows temporary hard links, then on a missing lab import. An initial comparator omitted the two standalone boundary chain checks and was corrected. A first successful candidate used 118-120 POSTs before four more independent execution-price getters joined the configuration group.",
+    "Focused ABI checks covered two positions, initial range, owner, policy, fund limits, malformed monetary rows, native amount encoding and exact versus one-unit-short ZZZ allowance. An initial fault assertion counted two Strategy checks. There are three, including deployment. The corrected test independently corrupts the final binding.",
+    "Separate ABI proofs for first opening and residuals carry no timing claim. No new Ubuntu run, external provider load, live trace, fees, production capacity, browser or installation proof. Prior Ubuntu evidence retains its own source and clocks."
+  ],
+  "service_delta": [
+    "frontend_api/activation.py",
+    "frontend_api/entry_rpc_batch.py"
+  ],
+  "source_sha256": {
+    "frontend_api/activation.py": "9acaa1155c0e0d4de237ae2cb6e75653cddf4fa6cf659915ec774d00fc484be3",
+    "frontend_api/entry_rpc_batch.py": "04bfe915c97569a83242f1dfe457072ee20a1cd0fe71c045e7df8c10db00d4e9",
+    "rehearsal/popl-browser/entry_compare.py": "74e90475877824f67a4e83b6fab23323644a0de4a633d868403ccf809cf94b47",
+    "rehearsal/popl-browser/entry_concurrent.py": "ad9a6d7a391585e0d27374d569dede610fd15a0d01c0ec7eac36e954eb76b9ca",
+    "rehearsal/popl-browser/entry_lab.py": "50488ed60ae258a49ad70ef940247112f67de7bf50e0f67ceb4004ab4d66856b",
+    "rehearsal/popl-browser/entry_package.py": "6ddf6961e3dc30fe22778e89fe6f6d65fd8c9bf015f2f9d4b23b117d85e7bf23",
+    "rehearsal/popl-browser/entry_tls.py": "0f58a23dea1bc662540d406c859b4967b3eca7493c0a4f1e996c3d15576f1122",
+    "rehearsal/popl-browser/entry_windows.py": "3fe3d4dda436303d6ed45266d10f412aafc345e4b029fff23762a320100444d1",
+    "rehearsal/popl-browser/pack.py": "e25c984ae8547ac124c9554cd058285ab25b6c7eba5454ead239aec55615e194",
+    "rehearsal/popl-integration/bundle.py": "2e4dcace04960b65b51dbc7e1b0279f5f42eeb2d82964d177ec0a237872bd927",
+    "rehearsal/v12-provider/capacity.py": "a8f181d0da0dd2e0222682ab0f1be4b3353ce4695caf66c961f648ef5dacc9e6",
+    "rehearsal/v12-provider/screen_package.py": "fd27b10ce0a714515cb0b94b34b6baffbdf38599b38a4fde7fbf0b9bc11bba85",
+    "scripts/popl-release.py": "88f86c4546436f5027ce23479bd17cdbb5673a658c3266668539cf00815d572d",
+    "tests_python/test_entry_portfolio_rpc.py": "10ea8ca746d992fd05b4e6d4f4813646685210c7c5e3f1d3263151ffe971370d"
+  },
+  "timing_us": {
+    "cold": 438441,
+    "debug_traceCall": 106597,
+    "eth_blockNumber": 104547,
+    "eth_call": 109011,
+    "eth_call_batch": 112254,
+    "eth_chainId": 109392,
+    "eth_chainId_batch": 106217,
+    "eth_estimateGas": 107614,
+    "eth_gasPrice": 104470,
+    "eth_getBalance": 107342,
+    "eth_getBlockByHash": 105368,
+    "eth_getBlockByNumber": 106459,
+    "eth_getCode": 108071,
+    "eth_getCode_batch": 535334
+  },
+  "waves": [
+    {
+      "result": {
+        "elapsed_ms": {
+          "activate_eth": 16329,
+          "activate_zzz": 16297,
+          "increase_eth": 16375,
+          "increase_zzz": 16344,
+          "primary": 14297,
+          "secondary": 14282
+        },
+        "full_code_batches": 10,
+        "overlap_ms": 14282,
+        "owners": 2,
+        "read": "card",
+        "rpc": {
+          "calls": {
+            "debug_traceCall": 8,
+            "eth_blockNumber": 14,
+            "eth_call": 1940,
+            "eth_chainId": 2366,
+            "eth_estimateGas": 4,
+            "eth_gasPrice": 4,
+            "eth_getBalance": 4,
+            "eth_getBlockByHash": 4,
+            "eth_getBlockByNumber": 50,
+            "eth_getCode": 324
+          },
+          "max_batch": 16,
+          "methods": 4718,
+          "peak_methods": 666,
+          "peak_posts": 56,
+          "posts": 654
+        },
+        "simultaneous_entry_leases": 4,
+        "verified": {
+          "activate_eth": {
+            "draft": "328a60dacd6c706e3e5fb06e80ad099ea4f77f4f7044c9df61165f5fcd68ed97",
+            "execution": "fa0999a4f6ee324666ce79ce1248f8f1763c7138205486f222f408df92eff88b"
+          },
+          "activate_zzz": {
+            "draft": "34c5bdbb322f40bfecdb1b9a44f33e199b5e7a2e84c6233fb2c91e48648800d1",
+            "execution": "7676a3667bdb258ab4dd48d126c4dc7ddc7b2bd90fed6799c47774ce1e124640"
+          },
+          "increase_eth": {
+            "draft": "1525e7c7afd809a573079ae5d7bee7dd535642758493d6229590aa01bcf39e2c",
+            "execution": "e83301e31d76033e51b2c91ebf1128c66a0b19cd0c3e504d6b1964b6e2c53434"
+          },
+          "increase_zzz": {
+            "draft": "d44c473e220fc958bf48946bc8ad3871758435c8cf776b964d47b2439b5d7bc2",
+            "execution": "2dd84f35b6dde674673b130495f2db777e76c01bedf75888455579137db265e7"
+          }
+        }
+      },
+      "tls": {
+        "connections_including_reads": 8,
+        "entries": [
+          {
+            "code_widths": [
+              16,
+              10,
+              1,
+              16,
+              5,
+              5,
+              12
+            ],
+            "delay_us": 15064772,
+            "groups": {
+              "debug_traceCall": 2,
+              "eth_blockNumber": 2,
+              "eth_call": 6,
+              "eth_call_batch": 30,
+              "eth_chainId": 21,
+              "eth_chainId_batch": 36,
+              "eth_estimateGas": 1,
+              "eth_gasPrice": 1,
+              "eth_getBalance": 1,
+              "eth_getBlockByHash": 1,
+              "eth_getBlockByNumber": 4,
+              "eth_getCode": 1,
+              "eth_getCode_batch": 6
+            },
+            "methods": 1030,
+            "posts": 112,
+            "traces": 2
+          },
+          {
+            "code_widths": [
+              16,
+              10,
+              1,
+              16,
+              5,
+              5,
+              12
+            ],
+            "delay_us": 15064772,
+            "groups": {
+              "debug_traceCall": 2,
+              "eth_blockNumber": 2,
+              "eth_call": 6,
+              "eth_call_batch": 30,
+              "eth_chainId": 21,
+              "eth_chainId_batch": 36,
+              "eth_estimateGas": 1,
+              "eth_gasPrice": 1,
+              "eth_getBalance": 1,
+              "eth_getBlockByHash": 1,
+              "eth_getBlockByNumber": 4,
+              "eth_getCode": 1,
+              "eth_getCode_batch": 6
+            },
+            "methods": 1028,
+            "posts": 112,
+            "traces": 2
+          },
+          {
+            "code_widths": [
+              16,
+              10,
+              1,
+              16,
+              5,
+              5,
+              12
+            ],
+            "delay_us": 15064704,
+            "groups": {
+              "debug_traceCall": 2,
+              "eth_blockNumber": 2,
+              "eth_call": 7,
+              "eth_call_batch": 29,
+              "eth_chainId": 22,
+              "eth_chainId_batch": 35,
+              "eth_estimateGas": 1,
+              "eth_gasPrice": 1,
+              "eth_getBalance": 1,
+              "eth_getBlockByHash": 1,
+              "eth_getBlockByNumber": 4,
+              "eth_getCode": 1,
+              "eth_getCode_batch": 6
+            },
+            "methods": 1028,
+            "posts": 112,
+            "traces": 2
+          },
+          {
+            "code_widths": [
+              16,
+              10,
+              1,
+              16,
+              5,
+              5,
+              12
+            ],
+            "delay_us": 15064704,
+            "groups": {
+              "debug_traceCall": 2,
+              "eth_blockNumber": 2,
+              "eth_call": 7,
+              "eth_call_batch": 29,
+              "eth_chainId": 22,
+              "eth_chainId_batch": 35,
+              "eth_estimateGas": 1,
+              "eth_gasPrice": 1,
+              "eth_getBalance": 1,
+              "eth_getBlockByHash": 1,
+              "eth_getBlockByNumber": 4,
+              "eth_getCode": 1,
+              "eth_getCode_batch": 6
+            },
+            "methods": 1026,
+            "posts": 112,
+            "traces": 2
+          }
+        ],
+        "preview_connections": 4,
+        "preview_methods": 4112,
+        "preview_posts": 448,
+        "wallet_header_pairs": 6
+      },
+      "wave": "direct"
+    },
+    {
+      "result": {
+        "elapsed_ms": {
+          "activate_eth": 16420,
+          "activate_zzz": 16015,
+          "increase_eth": 16406,
+          "increase_zzz": 16061,
+          "primary": 8202,
+          "secondary": 8186
+        },
+        "full_code_batches": 10,
+        "overlap_ms": 8187,
+        "owners": 2,
+        "read": "summary",
+        "rpc": {
+          "calls": {
+            "debug_traceCall": 4,
+            "eth_blockNumber": 12,
+            "eth_call": 1840,
+            "eth_chainId": 2238,
+            "eth_estimateGas": 4,
+            "eth_gasPrice": 4,
+            "eth_getBalance": 4,
+            "eth_getBlockByHash": 4,
+            "eth_getBlockByNumber": 34,
+            "eth_getCode": 320
+          },
+          "max_batch": 16,
+          "methods": 4464,
+          "peak_methods": 656,
+          "peak_posts": 55,
+          "posts": 548
+        },
+        "simultaneous_entry_leases": 4,
+        "verified": {
+          "activate_eth": {
+            "draft": "6e91f5e5c3bd1e98db9275564cea77d213993ec685c4187a839aa5814d6a54fa",
+            "execution": "f2589ed5253bdddc967e11bd45ab6e55d9e01bf762f551a8443a18829b8005f6"
+          },
+          "activate_zzz": {
+            "draft": "85ef5cab691cdab9bbc7806990f7896b852353138ddc3c23a691dc13184a6ad3",
+            "execution": "b9acbe5421a9d6f8bfd1a0bd8e7de875fe9a701b47776e672d8834a54d3f633c"
+          },
+          "increase_eth": {
+            "draft": "4fa408c93a5ee30d3d0a1e63d8ec36dd0c870624044ba838e2522f6a11af6582",
+            "execution": "620b111e9ef66aeda30ad7779d06d847279ec83411bec3b9a4f48913a1a8f6c6"
+          },
+          "increase_zzz": {
+            "draft": "586d8c4c67543db35fa489ab1558c031c58e8cb57448e20eb56eea82eab26210",
+            "execution": "ef944b39a975e3cf0ab92ca78a0adbb3bad20620bbc6bc2a39fb053a0959784a"
+          }
+        }
+      },
+      "tls": {
+        "connections_including_reads": 8,
+        "entries": [
+          {
+            "code_widths": [
+              16,
+              10,
+              1,
+              16,
+              5,
+              5,
+              12
+            ],
+            "delay_us": 14851197,
+            "groups": {
+              "eth_blockNumber": 2,
+              "eth_call": 7,
+              "eth_call_batch": 30,
+              "eth_chainId": 20,
+              "eth_chainId_batch": 36,
+              "eth_estimateGas": 1,
+              "eth_gasPrice": 1,
+              "eth_getBalance": 1,
+              "eth_getBlockByHash": 1,
+              "eth_getBlockByNumber": 4,
+              "eth_getCode": 1,
+              "eth_getCode_batch": 6
+            },
+            "methods": 1026,
+            "posts": 110,
+            "traces": 0
+          },
+          {
+            "code_widths": [
+              16,
+              10,
+              1,
+              16,
+              5,
+              5,
+              12
+            ],
+            "delay_us": 14851197,
+            "groups": {
+              "eth_blockNumber": 2,
+              "eth_call": 7,
+              "eth_call_batch": 30,
+              "eth_chainId": 20,
+              "eth_chainId_batch": 36,
+              "eth_estimateGas": 1,
+              "eth_gasPrice": 1,
+              "eth_getBalance": 1,
+              "eth_getBlockByHash": 1,
+              "eth_getBlockByNumber": 4,
+              "eth_getCode": 1,
+              "eth_getCode_batch": 6
+            },
+            "methods": 1028,
+            "posts": 110,
+            "traces": 0
+          },
+          {
+            "code_widths": [
+              16,
+              10,
+              1,
+              16,
+              5,
+              5,
+              12
+            ],
+            "delay_us": 15064704,
+            "groups": {
+              "debug_traceCall": 2,
+              "eth_blockNumber": 2,
+              "eth_call": 7,
+              "eth_call_batch": 29,
+              "eth_chainId": 22,
+              "eth_chainId_batch": 35,
+              "eth_estimateGas": 1,
+              "eth_gasPrice": 1,
+              "eth_getBalance": 1,
+              "eth_getBlockByHash": 1,
+              "eth_getBlockByNumber": 4,
+              "eth_getCode": 1,
+              "eth_getCode_batch": 6
+            },
+            "methods": 1028,
+            "posts": 112,
+            "traces": 2
+          },
+          {
+            "code_widths": [
+              16,
+              10,
+              1,
+              16,
+              5,
+              5,
+              12
+            ],
+            "delay_us": 15064704,
+            "groups": {
+              "debug_traceCall": 2,
+              "eth_blockNumber": 2,
+              "eth_call": 7,
+              "eth_call_batch": 29,
+              "eth_chainId": 22,
+              "eth_chainId_batch": 35,
+              "eth_estimateGas": 1,
+              "eth_gasPrice": 1,
+              "eth_getBalance": 1,
+              "eth_getBlockByHash": 1,
+              "eth_getBlockByNumber": 4,
+              "eth_getCode": 1,
+              "eth_getCode_batch": 6
+            },
+            "methods": 1026,
+            "posts": 112,
+            "traces": 2
+          }
+        ],
+        "preview_connections": 4,
+        "preview_methods": 4108,
+        "preview_posts": 444,
+        "wallet_header_pairs": 4
+      },
+      "wave": "approval"
+    }
+  ]
+}

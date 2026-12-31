@@ -68,6 +68,7 @@ class Composition(unittest.TestCase):
         for role, _, data, result in observer['expected'](base, self.manifest, a):
             rpc.rows[a[role], data] = result
         for role, getter, value in (
+                ('royalty_rewards', 'assetCount', 1), ('royalty_rewards', 'assetCapacity', 16),
                 ('vault', 'bucketCount', 0), ('liquidity', 'activeSecondaryCount', 0),
                 ('buyback', 'maxTradeUSD', 50*10**18), ('buyback', 'operatingTradeUSD', 20*10**18),
                 ('rebalance_confirmation', 'duration', 600), ('rebalance_confirmation', 'maxObservationGap', 300),
@@ -75,6 +76,8 @@ class Composition(unittest.TestCase):
                 ('rebalance_confirmation', 'policyRevision', 4), ('rebalance_confirmation', 'reviewHash', 7),
                 ('rebalance_confirmation', 'referenceReviewHash', 9)):
             rpc.rows[a[role], calldata(getter+'()')] = word(value)
+        rpc.rows[a['royalty_rewards'], calldata('assets(uint256)',0)] = word(0)
+        rpc.rows[a['royalty_rewards'], signature('isAsset(address)')[:10]+word(0)[2:]] = word(1)
         del rpc.headers['0xa']  # Old sale-only anchor. Block ten now contains a real grant fixture.
         rpc.headers['0x32'] = (50, base['observed_block']['hash'], 50)
         rpc.headers['latest'] = (52, word(52), 60)
@@ -145,6 +148,61 @@ class Composition(unittest.TestCase):
 
     def execute(self):
         return observer['observe_preseal'](self.plan, self.manifest, self.source, self)
+
+    def royalty_log(self, index, topic, *args, data):
+        row = dict(self.logs.extra_events[-1], address=self.a['royalty_rewards'],
+                   topics=[signature(topic), *map(word,args)], logIndex=hex(index), data=data)
+        self.logs.extra_events.append(row)
+        self.plan['module_history']['events'].append(deepcopy(row))
+
+    def test_full_royalty_capacity_split_across_original_four_passes(self):
+        ledger = self.a['royalty_rewards']
+        self.royalty_log(1,'AssetCapacityIncreased(uint8,bytes32)',data=words(64,7))
+        for i in range(1,65):
+            self.royalty_log(1+i,'AssetAdded(address,uint256)',8000+i,data=word(17*i))
+            self.rpc.rows[ledger,calldata('assets(uint256)',i)] = word(8000+i)
+        self.rpc.rows[ledger,calldata('assetCount()')] = word(65)
+        self.rpc.rows[ledger,calldata('assetCapacity()')] = word(64)
+        result = self.execute()
+        self.assertEqual((result['passes'],result['royalty_inventory_count'],result['instance_count']),(4,65,39))
+        self.assertFalse(result['sealing_authorized'])
+        self.assertLessEqual(max(result['sale_and_control_getters'], result['binding_getters'])+
+                             result['runtime_count']+8,256)
+
+    def test_duplicate_native_and_premature_expansion_are_rejected(self):
+        self.royalty_log(1,'AssetAdded(address,uint256)',0,data=word(123))
+        with self.assertRaises(ValueError):
+            self.execute()
+        self.assertFalse(self.wire)
+        events = self.plan['module_history']['events']
+        row = events.pop()
+        for i in range(1,18):
+            events.append(dict(row,topics=[row['topics'][0],word(i)],logIndex=hex(i)))
+        events.append(dict(row,topics=[signature('AssetCapacityIncreased(uint8,bytes32)')],
+                           logIndex='0x12',data=words(64,7)))
+        with self.assertRaisesRegex(ValueError,'royalty asset history'):
+            review.royalty_inventory(events, self.a['royalty_rewards'])
+
+    def test_inconsistent_last_erc20_and_count_are_not_accepted(self):
+        ledger = self.a['royalty_rewards']
+        self.royalty_log(1,'AssetAdded(address,uint256)',8001,data=word(123))
+        key = ledger,calldata('assets(uint256)',1)
+        self.rpc.rows[key] = word(8002)
+        with self.assertRaisesRegex(ValueError,'assets'):
+            self.execute()
+        self.rpc.rows[key] = word(8001)
+        with self.assertRaisesRegex(ValueError,'royalty assetCount'):
+            self.execute()
+
+    def test_authority_and_module_histories_must_agree_on_shared_block(self):
+        access = self.plan['authority_history']['events']
+        modules = self.plan['module_history']['events']
+        row = dict(modules[-1],logIndex='0x1',address=self.a['access'])
+        review.consistent_history(access+[row],modules)
+        for delta in [dict(logIndex='0x0'),dict(blockHash=word(77)),dict(transactionHash=word(88)),
+                      dict(transactionIndex='0x1'),dict(transactionHash=access[0]['transactionHash'])]:
+            with self.subTest(delta=delta),self.assertRaisesRegex(ValueError,'conflicting history'):
+                review.consistent_history(access+[dict(row,**delta)],modules)
 
     def test_graph_policy_and_both_creation_histories_compose(self):
         proof = self.execute()

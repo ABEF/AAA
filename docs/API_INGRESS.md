@@ -5,8 +5,8 @@ This is implemented locally; public API hosting, real provider quotas and Linux
 operating qualification remain under [host services](../TODO.md#task-host-services).
 No transaction signer, wallet session or RPC credential is exposed by this feature.
 The manifests must identify the exact deployment/profile explicitly. The current
-backend supports explicit accounting7/ProtocolPolicy1/custody5 and mint2/V10
-profiles; historical accounting6/V6 remains separately decoded. Served poplint
+candidate uses accounting7, custody5, Policy2, mint3 and canonical V12. Earlier
+listeners include Policy1 and mint2/V10 profiles. Accounting6/V6 retains its original decoding. Served poplint
 current3 and historical Anvil installations are not upgraded by source support. Admission does not qualify contracts,
 prices or routes, and preparation never broadcasts a transaction.
 
@@ -86,15 +86,57 @@ RPC work. Repair the reviewed private file; do not normalize ambiguous input or
 change a deployment/profile merely to make startup succeed. This does not change
 the separate bounded HTTP-body parser or its limits.
 
-```sh
-python3 -m frontend_api.server --config /etc/popl/read.json --transaction-config /etc/popl/transactions.json --port 8787 --workers 4 --max-connections 8 --per-client-active 2 --proxy-origin https://popl.example.test
-python3 -m frontend_api.activation_server --config /etc/popl/read.json --activation-config /etc/popl/activation.json --port 8788 --workers 4 --max-connections 8 --per-client-active 2 --proxy-origin https://popl.example.test
-```
+### Split the paired reader and previews
 
-Omit `--transaction-config` when mint/claim preparation is not qualified; POST
-remains disabled. Remove its proxy location as well. The activation listener is
-also opt-in. Omit `--proxy-origin` only for direct local operation, not as a
-workaround for failed public identity/origin checks. Restart to change policy.
+Use three private loopback listeners for the paired V12 site. Grouped wallet
+RPC requires checkpoint admission. A listener using this admission rejects
+both preparation policies at startup. The read-only listener would answer a
+forwarded POST with 405. Both preparation listeners use the same private
+preview projection and verify live contracts directly. Claims stay scalar.
+Port 8788 supports [grouped contribution checks](OPERATOR_MANUAL.md#group-activation-and-growth-reads)
+by separate activation policy. It defaults to scalar. Keep the two policies
+separate. [Grouped Entry measurements](../TODO.md#grouped-entry-checks)
+reduce POST demand while keeping all RPC methods. Check burst capacity
+and billing for both. [Entry TLS reuse](OPERATOR_MANUAL.md#reuse-one-connection-per-entry-preview)
+is an additional opt-in on 8788 only. It affects the connection from
+worker to RPC, independently of inbound HTTPS and wallet reads.
+The [previous Ubuntu checks](../TODO.md#ubuntu-entry-capacity) used
+isolated HTTPS workers. Use [the capacity procedure](OPERATOR_MANUAL.md#size-grouped-entry-requests-separately)
+to count whole waves once. Live controls remain separate from full
+preview qualification. The newer optional [binding reader](../TODO.md#entry-binding-reads)
+requires grouping and TLS reuse on 8788 plus `entry_binding_batch: 1`.
+Use `--ubuntu-binding-entry` for the [isolated Ubuntu measurements](../TODO.md#ubuntu-entry-binding-checks).
+The public [reader controls](OPERATOR_MANUAL.md#check-the-entry-readers-on-robinhood)
+use synthetic targets. [Check team quotas and billing](OPERATOR_MANUAL.md#check-pinax-quotas-and-billing)
+for complete minutes, including preflights, approval follow-up and retries.
+Verify live PoPL execution, actual metering and sustained traffic separately.
+Use `--binding-entry` for Windows only.
+The following startup example is for an authorized lab only.
+
+~~~sh
+python3 -I -B rehearsal/popl-ingress/listeners.py --pair /etc/popl/read.json /etc/popl/preview.json
+python3 -I -B rehearsal/popl-ingress/listeners.py --routes prefixed
+python3 -m frontend_api.server --config /etc/popl/read.json --reuse-checkpoint-admission --port 8787 --workers 4 --max-connections 8 --per-client-active 2 --proxy-origin https://popl.example.test
+python3 -m frontend_api.server --config /etc/popl/preview.json --transaction-config /etc/popl/transactions.json --port 8789 --workers 4 --max-connections 8 --per-client-active 2 --proxy-origin https://popl.example.test
+python3 -m frontend_api.activation_server --config /etc/popl/preview.json --activation-config /etc/popl/activation.json --port 8788 --workers 4 --max-connections 8 --per-client-active 2 --proxy-origin https://popl.example.test
+~~~
+
+Compare [both projections and review pins](OPERATOR_MANUAL.md#pair-the-reader-and-unsigned-previews)
+offline before starting anything. Each service needs its own worker, memory and
+RPC budget. The measured 512 MiB envelope covers the reader only. Size and
+test concurrent GETs and reviews before hosting. Keep the common proxy limits
+across all services. Client admission inside each process is independent.
+
+For the split topology use the **rendered** locations include in the next
+steps. `--routes prefixed` emits the complete `/api` include on stdout.
+`--routes root` emits the root version. Review the output against the pinned
+original. Only the Host and upstream for the two claim paths change to 8789.
+Store the result separately from the original template. The original two-port
+templates still serve compatible ungrouped listeners. They cannot route
+claims to the grouped reader. For read-only operation omit the unused
+listeners and remove their entire POST locations. A failed preview must never
+be retried on another backend. Keep the proxy origin set for every exposed
+listener. Changing policy requires restart.
 
 Candidate Nginx includes are under [config/nginx](../config/nginx):
 
@@ -105,7 +147,7 @@ Candidate Nginx includes are under [config/nginx](../config/nginx):
    `popl-api-prefixed-locations.conf` inside exactly one reviewed TLS website
    `server {}`. It accepts only the enumerated `/api/v1` GET paths and three exact
    preparation POST paths, strips only the fixed `/api` prefix and forwards to
-   the original fixed loopback ports. Common limits/headers remain unchanged.
+   the selected fixed loopback ports. Common limits/headers remain unchanged.
    Preserve website routing. The original `popl-api-locations.conf` exposes root
    `/v1` for independently reviewed root clients or an already-stripped topology;
    it does not directly serve the browser's required nonempty prefix. Another
@@ -114,7 +156,7 @@ Candidate Nginx includes are under [config/nginx](../config/nginx):
 3. Verify certificate renewal, exact host/default-host rejection, same-origin
    frontend configuration, firewall and localhost-only services. Keep header
    timeout at 5 seconds, header buffers bounded, keepalive/worker-connection limits
-   finite, and both backend ports unreachable remotely. The snippets do not
+   finite, and all backend ports unreachable remotely. The snippets do not
    install certificates, alter a running website or authorize public hosting.
 4. This profile assumes **direct TLS termination**. Do not enable inherited
    `real_ip_header`/`set_real_ip_from`, CDN/proxy-chain forwarding or PROXY protocol
@@ -134,13 +176,43 @@ The new source include adopts no running website or service.
 
 The edge permits two concurrent requests per IP, six total, and eight requests
 per second with an eight-request immediate burst; it does not queue excess work.
-These shared Nginx limits cover both listeners. They are example ceilings, **not a
+These shared Nginx limits cover all selected listeners. They are example ceilings, **not a
 qualified RPC throughput budget**: each admitted request can make many RPC calls.
 Backend limits remain per process; several hosts/restarts do not share persistent
 quotas. Coordinate provider budgets, distributed ingress and actual peak load
 before hosting. Nginx connection limits count complete headers; header/body
 timeouts are inactivity limits, not the backend's absolute ingress deadline.
 Keep edge connections bounded and qualify slow-client/network attacks separately.
+
+## Combined V12 cards
+
+Match the root or prefixed [read allowlist](../config/nginx/popl-api-locations.conf)
+to the reviewed listener. Both examples allow `nfts/{id}/card/at/{block}/{hash}`
+only with the fixed suffix. Keep the same proxy identity, method, no-store
+and rate controls. With a separate authorization validate the intended Nginx
+configuration and the selected prefix in isolation before rollout. Test an
+actual edge refusal and an upstream refusal, checking that the browser sees
+one `Retry-After: 10`. Only a rate-limited GET can retry under the
+bounded read policy. Never automatically replay a POST. A 503 stops the view.
+The [Ubuntu TLS checks](../TODO.md#https-wallet-qualification) exercised both
+prefixes, rejected origins, admission limits and the full paired read load.
+[Split preview routing](../evidence/popl-ingress-20261230/PREVIEWS.json)
+passed both rendered layouts with real Nginx and HTTP handlers. Controlled
+callbacks confirmed exact forwarding. Invalid origins and malformed JSON
+never reached them. A separate POST burst reached the edge limit with
+no upstream for the 429. Read the status before parsing any error body.
+See the [isolated procedure](OPERATOR_MANUAL.md#verify-https-preview-routing-in-isolation).
+The [combined browser run](../evidence/popl-ingress-20261230/BROWSER.json)
+then exercised root `/v1` through private Ubuntu Nginx with real unsigned
+builders, two concurrent read clients and synthetic RPC. Follow the
+[combined procedure](OPERATOR_MANUAL.md#rehearse-unsigned-previews-with-concurrent-reads).
+The [supervised run](../evidence/popl-ingress-20261230/SUPERVISED.json)
+then verified three four-slot pools under one parent with two Chrome
+contexts sharing an IP and two separate read clients. Check
+[worker recovery](OPERATOR_MANUAL.md#check-concurrent-wallets-and-worker-recovery)
+and [combined provider demand](OPERATOR_MANUAL.md#size-wallet-reads-and-unsigned-previews).
+Independent service processes, production proxy identity, provider latency
+and sustained maximum traffic remain separate checks.
 
 ## Responses, logs and recovery
 

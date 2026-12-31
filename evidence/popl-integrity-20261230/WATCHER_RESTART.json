@@ -1,0 +1,42 @@
+{
+  "scope": "31 December. P16 and P20, Q05. One saved direct metadata refresh and a separate offline compatibility check.",
+  "production_approved": false,
+  "source_sha256": {
+    "rehearsal/popl-integrity/watcher_restart.py": "c9ddfc3ed79121d0c4ba1d6216e7bbe2334315d07a7064bfd9b61044f37c35b5",
+    "rehearsal/popl-integrity/watcher_restart_lab.py": "bf5184983fe7e47e3e69d67b925950066a0deaf8525adaacbb1e1c0902b1334f",
+    "rehearsal/popl-integrity/watcher_recovery.py": "8b41772b0cf9edc2103b8cba30e902f70bf972171a7adb17b6ae27acad8c7470",
+    "rehearsal/popl-integrity/watcher_receipt.py": "b6f77eddec9efa57795e6b6a9f865bc050be6d8ff9cae8a9a2b8d813bd062dc6",
+    "rehearsal/popl-integrity/test_watcher_restart.py": "25b3fd5c7da6048fb9aac31efb6ec24a056d66ce2454284d7219e21e4f0ab3b8"
+  },
+  "isolated_lab": {
+    "manifest_sha256": "bc1a9b27f58be1994c012d43322277f1ba0ceef16f380623c0cf31f4cd4648e4",
+    "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "fixture_384_paid_sha256": "925487fb1a79c73e9a092ff069b4442cab9dffe6b4d9d101946b50dd99c146d1",
+    "prior_refusal": "The sandbox denied TCP ownership lookup before any transaction. A new fully isolated child passed the required PID check.",
+    "observation_block": 1,
+    "refresh_block": 3,
+    "review_block": 4,
+    "first_ordinal": 435,
+    "last_ordinal": 484,
+    "verified_ids": 50,
+    "direct_refreshes": 1,
+    "changed_between_observation_and_refresh": [435],
+    "changed_after_refresh": [484],
+    "rescan_ordinals": [484],
+    "saved_sha256": "dfa989f1ce8794bacf5f3b7e0c727263cbc2c92b9fd8aec5e691da01c7a2d22b",
+    "review_sha256": "4dab21e48aa5e22c914d1e87e0ca4bd9c1a190a80a64685d8e7cabef3c04de3f",
+    "checks": [
+      "A synthetic owner payment preceded the direct notification. A separate child saved the exact lifecycle2 request. Another process exited immediately with code 47 after reading the log filter. No review appeared.",
+      "A second synthetic payment occurred during interruption. A fresh process read the identical archive and reconciled original event and current fingerprints. The single notification and both payments were the only transactions. Recovery left chain head and backing unchanged."
+    ]
+  },
+  "offline_controls": {
+    "manifest_sha256": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+    "methods_passed": 7,
+    "scope": "Admitted the fresh assembly and used its schema, validation and storage helpers. Synthetic reads and stubbed receipt for injected conditions. Refused mixed controller, changed IDs or fingerprints, bad renderer code or binding, reorgs, malformed rows, changed digest or config and existing output. Tested the observation-age boundary and forced full rescan on expiry."
+  },
+  "limits": [
+    "Process loss only. No live journal, signer, automatic adoption, host-loss or power-loss proof. No delivery, provider, gateway or OpenSea acceptance.",
+    "The process rehearsal belongs to its original manifest. The new release has separate offline checks only. Recover with the original matching tools and assembly."
+  ]
+}

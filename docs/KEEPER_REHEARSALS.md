@@ -14,11 +14,14 @@ them. For a fresh rehearsal follow [operations](OPERATIONS.md) and
 
 ## Unsigned V12 recovery rehearsal
 
-Use [the current 38-file release](../evidence/v12-keeper-faults-20261214/INDEX.json)
+Use [the current 38-file release](../evidence/v12-keeper-wakeup-20261231/INDEX.json)
 and the [operator steps](OPERATOR_MANUAL.md#run-the-unsigned-v12-keeper).
 From a trusted checkout obtain the reviewed digest independently of the
 candidate being inspected. Set `inactive` to the clean release root.
-For the new known-hash recovery check use
+Use `56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71`
+for the deadline-aware scheduler. The preceding gas guard used
+`5214f1719e1cb9a5a566f8d1ecdc2de3cb4401ac3a0adb32ce5834f4fad3fc08`.
+The earlier known-hash recovery check used
 `e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437`.
 For the previous cadence and its Ubuntu capture use
 `5ba6e332f54d8b8a6abb2f4e730a81e67fbd4f3955cacd9151d036c7b2fc929c`.
@@ -36,9 +39,45 @@ configuration or the host. Refuse mismatches and preserve the original.
 Keep the lab captures, backups, logs, synthetic responses and all private
 configuration outside Git.
 
+### Check a deadline during other keeper work
+
+The [eight focused checks](../tests_python/test_keeper_deadline_recovery.py)
+use temporary state, simulated canonical headers, a controlled monotonic
+clock and the real unsigned V12 cycle. From the current checkout run
+`python -B -m unittest -v tests_python.test_keeper_deadline_recovery`
+when changing the scheduler or heartbeat. No RPC, wallet or host is required.
+
+Compare the [timing control](../evidence/v12-keeper-wakeup-20261231/RESULT.json).
+With a sample expiring at second 610, a harvest review spanning 599–601
+must leave a one-second wait and a new review at 602. A frozen head
+must not repeatedly request the short retry. Also check a crossed jitter
+deadline, restart with an untrusted sample, pending receipt priority and
+a stale or unavailable quote followed by a successful harvest. A dry run
+never records the simulated harvest as paid. Measure real latency separately.
+
+### Check an observation at confirmation maturity
+
+Use a fresh private directory and the original source-pinned, synthetic Q03
+and guarded population fixtures. The cohort checkpoint is the original
+two-position day-ten cut. The [receipt](../evidence/v12-keeper-maturity-20261231/RESULT.json)
+records input digests, affected methods and the exact source identity.
+This is a Windows loopback rehearsal using the PID-checked Anvil binary.
+
+~~~powershell
+python -I -B rehearsal/popl-integrity/maturity.py --cache $q03 --population $guarded --checkpoint $dayTen --anvil $anvil --output $newLab
+~~~
+
+Require 1,000 active NFTs, no estimate at +599, one fresh pinned estimate at
++600, full 25% padding within 24M, then a successful isolated receipt and
+`lastSeen` at +601 with the same first sample and identity. The unsigned
+keeper only reviews. The local fixture drives inclusion. No nonce import,
+signer, service adoption or existing chain is required. On failure retain
+the private output and use a new directory. Do not copy fixture credentials
+or journals into an operating environment.
+
 ### Verify receipt recovery after an outage
 
-Run the [new offline exercise](../rehearsal/v12-keeper-faults/outages.py)
+Run the [offline exercise](../rehearsal/v12-keeper-faults/outages.py)
 in a clean tree with the matching 38-file digest, its test fixture and a
 private temporary directory. It uses synthetic responses and disposable
 journals. No node, real intent, signing secret or service is required.
@@ -47,7 +86,7 @@ journals. No node, real intent, signing secret or service is required.
 python3 -I -S -B rehearsal/v12-keeper-faults/outages.py
 ~~~
 
-Compare the [recorded result](../evidence/v12-keeper-faults-20261214/INDEX.json).
+For the earlier source compare the [recorded result](../evidence/v12-keeper-faults-20261214/INDEX.json).
 The 9,120 seconds are simulated. Six provider failures retain backoff, then
 two healthy pending checks use 240 seconds each. Confirm three receipts,
 one paid revert, cold reload, a rejected conflicting block and no repeated

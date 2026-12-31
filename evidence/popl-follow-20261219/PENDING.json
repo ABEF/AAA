@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "action": "rebalance",
+      "booked": 1,
+      "clocks": [
+        "harvest:7",
+        "rebalance:7"
+      ],
+      "interrupted_after_replace": false,
+      "reset": true,
+      "reverted": false,
+      "spent": {
+        "2026-12-15": 240000000
+      }
+    },
+    {
+      "action": "rebalance",
+      "booked": 1,
+      "clocks": [
+        "harvest:7",
+        "rebalance:7"
+      ],
+      "interrupted_after_replace": true,
+      "reset": true,
+      "reverted": false,
+      "spent": {
+        "2026-12-15": 240000000
+      }
+    },
+    {
+      "action": "rebalance",
+      "booked": 1,
+      "clocks": [],
+      "interrupted_after_replace": false,
+      "reset": true,
+      "reverted": true,
+      "spent": {
+        "2026-12-15": 240000000
+      }
+    },
+    {
+      "action": "rebalance",
+      "booked": 1,
+      "clocks": [],
+      "interrupted_after_replace": true,
+      "reset": true,
+      "reverted": true,
+      "spent": {
+        "2026-12-15": 240000000
+      }
+    },
+    {
+      "action": "rebalance_observation",
+      "booked": 1,
+      "clocks": [
+        "rebalance_observation:7"
+      ],
+      "interrupted_after_replace": false,
+      "reset": true,
+      "reverted": false,
+      "spent": {
+        "2026-12-15": 3000000
+      }
+    },
+    {
+      "action": "rebalance_observation",
+      "booked": 1,
+      "clocks": [
+        "rebalance_observation:7"
+      ],
+      "interrupted_after_replace": true,
+      "reset": true,
+      "reverted": false,
+      "spent": {
+        "2026-12-15": 3000000
+      }
+    },
+    {
+      "action": "rebalance_observation",
+      "booked": 1,
+      "clocks": [],
+      "interrupted_after_replace": false,
+      "reset": true,
+      "reverted": true,
+      "spent": {
+        "2026-12-15": 3000000
+      }
+    },
+    {
+      "action": "rebalance_observation",
+      "booked": 1,
+      "clocks": [],
+      "interrupted_after_replace": true,
+      "reset": true,
+      "reverted": true,
+      "spent": {
+        "2026-12-15": 3000000
+      }
+    }
+  ],
+  "release": {
+    "browser": 11,
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "keeper": {
+      "approval": false,
+      "scope": "named source files only",
+      "source_count": 38,
+      "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+    },
+    "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+    "services": 166
+  },
+  "scope": "Unsigned synthetic receipts. Temporary journals only. No process or power loss."
+}

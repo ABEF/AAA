@@ -25,3 +25,5 @@ deployments/
 /cache-keeper-cadence-capture-*/
 /cache-v12-claims-*/
 /cache-popl-release-*/
+/cache-popl-shared-*/
+/cache-popl-ingress-*/

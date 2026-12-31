@@ -21,19 +21,46 @@ class FakeRPC:
         self.cfg = {'chain_id': 42, 'block_number': 100, 'block_hash': self.header['hash'],
                     'minimum_confirmations': 12, 'source': self.binding(1, 2), 'destination': None}
         self.codes = {addr(1): '0x6001', addr(2): '0x6002', addr(3): '0x6001', addr(4): '0x6002',
+                      addr(5): '0x6005', addr(6): '0x6006',
                       addr(10): '0x', addr(11): '0x60806040', addr(12): '0xef0100' + addr(77)[2:]}
         self.values = {}
-        for c, n, state in ((1, 2, 0), (3, 4, 2)):
+        self.schema = int.from_bytes(keccak256(b'ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_FIXED_ART_V12'), 'big')
+        for c, n, state, h in ((1, 2, 0, 5), (3, 4, 2, 6)):
             for sig, value, args in (
                 ('module(bytes32)', n, ('0x' + keccak256(b'ZZZNFT').hex(),)),
                 ('isSealed()', 1, ()), ('canonicalState()', state, ()),
                 ('preparationActive()', 0, ()), ('preparationHash()', 0, ())):
                 self.set(addr(c), sig, value, *args)
             self.set(addr(n), 'access()', c)
+            self.set(addr(c), 'lpExitStarted()', 0)
+            self.set(addr(c), 'canonicalHandoff()', h)
+            self.set(addr(n), 'MINT_ARTWORK_PROFILE()', 3)
+            self.set(addr(n), 'artworkOrderHash()', 1234)
+            self.set(addr(h), 'access()', c)
+            self.set(addr(h), 'SCHEMA()', self.schema)
+            self.set(addr(h), 'phase()', 4 if state == 2 else 0)
+            self.set(addr(h), 'handoffId()', 0)
+            self.set(addr(h), 'deploymentCommitment()', 100+h)
+        self.set(addr(6), 'incomingSource()', 1)
         self.set(addr(2), 'mintedCount()', count)
         for ordinal in range(1, count + 1):
             self.set(addr(2), 'tokenAtOrdinal(uint256)', ordinal * 100, ordinal)
+            self.set(addr(2), 'mintOrdinalOf(uint256)', ordinal, ordinal * 100)
             self.set(addr(2), 'ownerOf(uint256)', 10 + (ordinal - 1) % 3, ordinal * 100)
+
+    def freeze(self):
+        self.cfg['destination'] = self.binding(3, 4)
+        self.set(addr(1), 'canonicalState()', 1)
+        self.set(addr(1), 'preparationActive()', 1)
+        self.set(addr(1), 'preparationReadyDestination()', 1)
+        self.set(addr(1), 'preparationHash()', 777)
+        self.values[addr(1), calldata('preparationNotice()')] = '0x'+''.join(
+            encoded(v)[2:] for v in (self.chain, 3, 106, 888))
+        self.set(addr(5), 'phase()', 1)
+        self.set(addr(5), 'destinationController()', 3)
+        data = ''.join(encoded(i)[2:] for i in (self.schema, self.chain, 1, 5, 3, 6, 777, 106))
+        for h in (5, 6):
+            self.set(addr(h), 'handoffId()', int.from_bytes(keccak256(bytes.fromhex(data)), 'big'))
 
     @staticmethod
     def binding(c, n):
@@ -84,11 +111,92 @@ class HolderPreflightTest(unittest.TestCase):
         self.assertEqual(summarize(pages[:-1])['missing_ordinals'], list(range(951, 1001)))
 
     def test_frozen_source_and_explicit_inert_replacement_still_require_review(self):
-        rpc = FakeRPC(); rpc.cfg['destination'] = rpc.binding(3, 4)
-        rpc.set(addr(1), 'canonicalState()', 1)
+        rpc = FakeRPC(); rpc.freeze()
         report = summarize([self.scan(rpc)])
+        self.assertEqual(report['schema'], 2)
+        self.assertEqual(report['snapshot']['source']['coordinator'], addr(5))
+        self.assertEqual(report['snapshot']['destination']['incoming_source'], addr(1))
         self.assertFalse(report['requires_frozen_rescan']); self.assertFalse(report['replacement_not_supplied'])
         self.assertFalse(report['release_approved']); self.assertEqual(len(report['unresolved_contract_holders']), 2)
+
+    def test_v12_attempt_and_peer_mismatches_refuse_before_inventoring(self):
+        for target, signature, value in (
+            (1, 'lpExitStarted()', 1), (2, 'MINT_ARTWORK_PROFILE()', 2),
+            (4, 'artworkOrderHash()', 1235), (5, 'SCHEMA()', 99), (6, 'access()', 1),
+            (5, 'destinationController()', 8), (6, 'incomingSource()', 7),
+            (1, 'preparationReadyDestination()', 0), (1, 'preparationActive()', 0),
+            (1, 'preparationHash()', 778), (6, 'deploymentCommitment()', 107),
+            (5, 'handoffId()', 11), (6, 'handoffId()', 11), (6, 'phase()', 7), (5, 'phase()', 6)
+        ):
+            with self.subTest(signature=signature):
+                rpc = FakeRPC(); rpc.freeze(); rpc.set(addr(target), signature, value)
+                with self.assertRaises(RpcError):
+                    self.scan(rpc)
+                self.assertFalse(any(m=='eth_getCode' and a[0]==addr(10) for m,a in rpc.calls))
+        rpc = FakeRPC(); rpc.freeze(); rpc.cfg['destination'] = None
+        with self.assertRaises(RpcError): self.scan(rpc)
+        rpc = FakeRPC(); rpc.freeze()
+        for h in (5, 6):
+            rpc.set(addr(h), 'handoffId()', 11)
+        with self.assertRaises(RpcError): self.scan(rpc)
+
+    def test_v12_preparation_settling_and_imported_phases(self):
+        rpc = FakeRPC(); rpc.cfg['destination'] = rpc.binding(3, 4)
+        # A previously imported source may retain the prior ID.
+        rpc.set(addr(5), 'phase()', 5); rpc.set(addr(5), 'handoffId()', 101)
+        self.assertTrue(summarize([self.scan(rpc)])['requires_frozen_rescan'])
+        rpc.set(addr(6), 'handoffId()', 101)
+        with self.assertRaises(RpcError): self.scan(rpc)
+        rpc.freeze(); rpc.set(addr(5), 'phase()', 8)
+        self.assertFalse(summarize([self.scan(rpc)])['release_approved'])
+        rpc.set(addr(6), 'phase()', 2)
+        with self.assertRaises(RpcError): self.scan(rpc)
+        rpc.set(addr(5), 'phase()', 1)
+        self.assertTrue(summarize([self.scan(rpc)])['complete'])
+
+    def test_v12_owner_review_keeps_every_id_across_out_of_order_pages(self):
+        rpc = FakeRPC(53); rpc.freeze()
+        for i in range(1,54):
+            owner = 1000+i
+            rpc.codes[addr(owner)] = '0x'
+            rpc.set(addr(2), 'ownerOf(uint256)', owner, i*100)
+        # Wallet, multisig, incompatible escrow and delegated account must
+        # remain flagged even when a later page arrives first.
+        for owner in (1002,1003,1004):
+            rpc.codes[addr(owner)] = '0x60806040' + addr(owner)[2:]
+        rpc.codes[addr(1005)] = '0xef0100'+addr(77)[2:]
+        for i in (51,52,53):
+            rpc.set(addr(2), 'ownerOf(uint256)', 1004 if i != 52 else 1005, i*100)
+        p = self.scan(rpc, limit=50)
+        self.assertLessEqual(len(rpc.calls),256)
+        q = self.scan(rpc, first=51)
+        report = summarize([q,p])
+        self.assertTrue(report['complete']); self.assertFalse(report['release_approved'])
+        self.assertEqual([x['token_ids'] for x in report['unresolved_contract_holders']],
+                         [['200'],['300'],['400','5100','5300'],['500','5200']])
+        self.assertEqual(report['unresolved_contract_holders'][-1]['delegation_target'], addr(77))
+
+    def test_v12_invalid_ordinal_and_zero_token_fail_closed(self):
+        for sig, value, arg in [('tokenAtOrdinal(uint256)', 0, 1),
+                                ('mintOrdinalOf(uint256)', 2, 100)]:
+            rpc = FakeRPC(); rpc.set(addr(2), sig, value, arg)
+            with self.assertRaises(RpcError): self.scan(rpc)
+
+    def test_v12_rechecks_received_pages_even_with_valid_checksums(self):
+        rpc = FakeRPC(); rpc.freeze()
+        page = self.scan(rpc)
+        for change in (
+            lambda p: p.update(schema=1),
+            lambda p: p['snapshot']['source'].update(handoff_id=encoded(123)),
+            lambda p: p['rows'][0].update(token_id='0'),
+            lambda p: p['rows'][1].update(owner=addr(11).replace('b', 'B')),
+            lambda p: p['owners'][addr(12)].update(delegation_target=addr(78)),
+            lambda p: p['owners'][addr(11)].update(kind='no_code_at_snapshot',code_size=0),
+            lambda p: p['owners'][addr(10)].update(code_hash=encoded(5)),
+        ):
+            other = copy.deepcopy(page); change(other)
+            other['sha256'] = digest({k:v for k,v in other.items() if k != 'sha256'})
+            with self.assertRaises(ValueError): summarize([other])
 
     def test_wrong_chain_runtime_binding_unsealed_or_retired_rejected(self):
         mutations = [lambda r: setattr(r, 'chain', 43),

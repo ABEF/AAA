@@ -15,17 +15,87 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from bundle import HERE, admit, sources, need, sha
 
 
+def snapshot(s):
+    """Pin the local header and the exact simulation overlay for one review."""
+    from zzz_ops.errors import RemoteRPCError
+    from fixture import RPCError, number
+    node = s.node
+    class Snapshot:
+        def __init__(self):
+            self.head = node.head()
+            self.state = s.state
+
+        def call(self, method, params=None):
+            need(self.state is s.state,'Mixed fixture snapshots')
+            if method=='eth_chainId':
+                return number(node.call(method))
+            if method=='eth_blockNumber':
+                return self.head['number']
+            if method=='eth_getBlockByNumber':
+                need(params[0] in ('latest',self.head['number'],s.head['number']) and
+                     params[1] is False,'Unexpected anchor')
+                return node.call(method,*params)
+            if method=='eth_getBlockByHash':
+                need(params==[self.head['hash'],False] and node.head()==self.head,'Gas anchor mismatch')
+                return self.head.copy()
+            if method=='eth_gasPrice':
+                return hex(1_000_000_000)  # synthetic network cost only
+            arg, block = params
+            need(block==dict(blockHash=self.head['hash'],requireCanonical=True),'Unpinned read')
+            if method=='eth_getCode':
+                return self.state.get(arg,{}).get('code') or node.call(method,arg,'latest')
+            if method=='eth_getBalance':
+                return hex(s.cash(arg,0))
+            need(method in ('eth_call','eth_estimateGas'),'Unexpected method')
+            try:
+                return s.call(method,arg)
+            except RPCError as err:
+                raise RemoteRPCError(method,err.args[1]) from None
+
+    return Snapshot()
+
+
+def claim_config(s):
+    from measure import digest
+    accounts = s.accounts
+    zero = '0x'+'0'*40
+    roles = ('access nft vault rewards royalties claim_router handoff vault_canonical principal_exit '
+             'pools liquidity strategy budget portfolio_policy rebalance_confirmation balancing_router '
+             'lp_balance_math lp_position_executor pool_manager state_view position_manager permit2 '
+             'protocol_policy rewards_canonical seadrop_mint seadrop').split()
+    def binding(role):
+        addr = s.a[role]
+        raw = s.state.get(addr,{}).get('code') or accounts[addr]['code']
+        return dict(address=addr,code_hash=digest(bytes.fromhex(raw[2:])))
+    assets = [dict(address=zero,code_hash=None,decimals=18,symbol='ETH'),
+              dict(**binding('zzz'),decimals=18,symbol='ZZZ')]
+    for i in range(64):
+        assets.append(dict(**binding('currency_'+str(i)),decimals=6,symbol='T'+str(i)))
+    cfg = dict(schema=2,chain_id=4663,confirmations=1,deployment_block=1,
+               deployment_block_hash=s.head['hash'],rpc_urls=['http://127.0.0.1:1'],
+               max_block_age_seconds=120,contracts={k:binding(k) for k in roles},assets=assets,
+               accounting_version=7,fee_intake_version=1,protocol_policy_version=2,custody_version=5,
+               royalty_reporting=dict(schema=5,converter=None),mint_integration_version=3,
+               mint_artwork_profile=3,canonical_schema=12,execution_price_version=1)
+    policy = dict(max_gas_limit='12000000',estimate_includes_all_fees=True,review_hash='0x'+'ab'*32,
+                  max_gas_price_wei='2000000000',max_network_fee_wei='24000000000000000')
+    return cfg, policy
+
+
+def browser(root, payload):
+    res = subprocess.run(['node','--disable-warning=MODULE_TYPELESS_PACKAGE_JSON',str(HERE/'browser.mjs'),str(root)],timeout=15,check=True,
+                         input=json.dumps(payload).encode(),stdout=subprocess.PIPE)
+    return json.loads(res.stdout)
+
 def run(root, state, compiler):
     result = admit(root)
     from frontend_api.service import Projection
     from frontend_api.transactions import Transactions
     from keeper import monitor, rebalance_confirmation
     from keeper.operation_review import review
-    from zzz_ops.errors import RemoteRPCError
     sys.path[:0] = [str(HERE.parent/p) for p in ('v12-cohorts','v12-ops-review','v12-claims-delivery')]
     from cohorts import Books, screen, STAMP, number, trade_owner, record, hash_rows
     from ledger import YEAR_THREE
-    from fixture import RPCError
     from measure import digest
     from graph import configuration
     cli = screen.parser()
@@ -44,43 +114,11 @@ def run(root, state, compiler):
         need(s.full_rights()==snap['rights'] and s.current==tuple(snap['positions'][-1]['ids']),
              'Restored rights or positions differ')
         result.update(prefix=YEAR_THREE)
-        class Snapshot:
-            def __init__(self):
-                self.head = node.head()
-                self.state = s.state
-
-            def call(self, method, params=None):
-                need(self.state is s.state,'Mixed fixture snapshots')
-                if method=='eth_chainId':
-                    return number(node.call(method))
-                if method=='eth_blockNumber':
-                    return self.head['number']
-                if method=='eth_getBlockByNumber':
-                    need(params[0] in ('latest',self.head['number'],s.head['number']) and
-                         params[1] is False,'Unexpected anchor')
-                    return node.call(method,*params)
-                if method=='eth_getBlockByHash':
-                    need(params==[self.head['hash'],False] and node.head()==self.head,'Gas anchor mismatch')
-                    return self.head.copy()
-                if method=='eth_gasPrice':
-                    return hex(1_000_000_000)  # synthetic network cost only
-                arg, block = params
-                need(block==dict(blockHash=self.head['hash'],requireCanonical=True),'Unpinned read')
-                if method=='eth_getCode':
-                    return self.state.get(arg,{}).get('code') or node.call(method,arg,'latest')
-                if method=='eth_getBalance':
-                    return hex(s.cash(arg,0))
-                need(method in ('eth_call','eth_estimateGas'),'Unexpected method')
-                try:
-                    return s.call(method,arg)
-                except RPCError as err:
-                    raise RemoteRPCError(method,err.args[1]) from None
-
         # No daemon startup. The ordinary decision must respect missing journal clocks.
         clock = SimpleNamespace(time=lambda:s.stamp, monotonic=time.monotonic)
         operator = configuration(ctx,info,s.gov,args.output)
         with patch.object(monitor,'time',clock), patch.object(rebalance_confirmation,'time',clock):
-            view = review(operator,[s.bucket],rpc=Snapshot(),now=clock.time)
+            view = review(operator,[s.bucket],rpc=snapshot(s),now=clock.time)
         checks = {x['operation']:x for x in view['operations']}
         print('review',view['ok'],[(k,v['state'],v['reasons']) for k,v in checks.items()])
         need(view['ok'] and view['scope']=='v12_read_only_no_journal' and
@@ -124,29 +162,11 @@ def run(root, state, compiler):
             s.step('external transfer switch',s.tx(s.gov,'currency_63','fixtureMode(uint256,address)',flag,0))
         freeze(1)
         s.advance(s.stamp-STAMP+1,False)
-        zero = '0x'+'0'*40
-        roles = ('access nft vault rewards royalties claim_router handoff vault_canonical principal_exit '
-                 'pools liquidity strategy budget portfolio_policy rebalance_confirmation balancing_router '
-                 'lp_balance_math lp_position_executor pool_manager state_view position_manager permit2 '
-                 'protocol_policy rewards_canonical seadrop_mint seadrop').split()
-        def binding(role):
-            addr = s.a[role]
-            raw = s.state.get(addr,{}).get('code') or accounts[addr]['code']
-            return dict(address=addr,code_hash=digest(bytes.fromhex(raw[2:])))
-        assets = [dict(address=zero,code_hash=None,decimals=18,symbol='ETH'),
-                  dict(**binding('zzz'),decimals=18,symbol='ZZZ')]
-        for i in range(64):
-            assets.append(dict(**binding('currency_'+str(i)),decimals=6,symbol='T'+str(i)))
-        cfg = dict(schema=2,chain_id=4663,confirmations=1,deployment_block=1,
-                   deployment_block_hash=s.head['hash'],rpc_urls=['http://127.0.0.1:1'],
-                   max_block_age_seconds=120,contracts={k:binding(k) for k in roles},assets=assets,
-                   accounting_version=7,fee_intake_version=1,protocol_policy_version=2,custody_version=5,
-                   royalty_reporting=dict(schema=5,converter=None),mint_integration_version=3,
-                   mint_artwork_profile=3,canonical_schema=12,execution_price_version=1)
-        policy = dict(max_gas_limit='12000000',estimate_includes_all_fees=True,review_hash='0x'+'ab'*32,
-                      max_gas_price_wei='2000000000',max_network_fee_wei='24000000000000000')
+        cfg, policy = claim_config(s)
+        assets = cfg['assets']
+        zero = assets[0]['address']
         def read_view(name):
-            rpc = Snapshot()
+            rpc = snapshot(s)
             p = Projection(cfg,rpc,clock=clock.time)
             planner = Transactions(p,dict(schema=2,chain_id=p.chain,projection_sha256=p.identity,fee_policy=policy))
             items = [p.nft(i) for i in ids]
@@ -180,11 +200,6 @@ def run(root, state, compiler):
             result.update(prefix_drafts=pins, fee_cap_wei=policy['max_network_fee_wei'])
         planner,view=read_view('before')
         sources(root)
-        def browser(payload):
-            res = subprocess.run(['node','--disable-warning=MODULE_TYPELESS_PACKAGE_JSON',str(HERE/'browser.mjs'),str(root)],timeout=15,check=True,
-                                 input=json.dumps(payload).encode(),stdout=subprocess.PIPE)
-            return json.loads(res.stdout)
-
         def rights(view):
             return {(item['token_id'],row['asset'],kind=='royalties'):int(row['raw'])
                     for item in view['items'] for kind in ('lp','royalties')
@@ -200,16 +215,16 @@ def run(root, state, compiler):
         if args.remaining:
             need(hash_rows(sorted(opening.items()))=='448d1dc3435639f4aa0c0adc1d7c81a4a062b8ce1f0a7039b760b67a7588992a' and
                  sum(v>0 for v in opening.values())==61,'Remaining balances differ')
-            need(not browser(view)['body']['claims'],'Missing prices must stay optional')
-            wide=browser(dict(view,options=dict(unpriced=True)))
+            need(not browser(root, view)['body']['claims'],'Missing prices must stay optional')
+            wide=browser(root, dict(view,options=dict(unpriced=True)))
             need(wide['more'] and len(wide['body']['claims'])==32,'Selection bound')
         else:
-            first = browser(view)
+            first = browser(root, view)
             need(first['missing']==0 and first['scanned']==2 and
                  ('T62','small','6') in map(tuple,first['held']) and
                  sum(x[1]=='unpriced' for x in first['held'])>0,'Missing dust or unknown price')
             both = dict(small=True,unpriced=True)
-            wide = browser(dict(view,options=both))
+            wide = browser(root, dict(view,options=both))
             need(wide['more'] and len(wide['body']['claims'])==32,'Selection bound')
             need(len(first['body']['claims'])==9,'Mixed starting claims')
             cells = lambda rows: [v for row in rows for v in (int(row['token_id']),number(row['asset']),int(row['royalty']))]
@@ -219,7 +234,7 @@ def run(root, state, compiler):
         for step in range(5):
             name = 'batch'+str(step)
             payload = dict(view,options=dict(unpriced=True) if args.remaining else dict(small=step>0))
-            group = browser(payload)
+            group = browser(root, payload)
             body = group['body']
             if not body['claims']:
                 need(step>1,'Expected a recovery pass')
@@ -227,7 +242,7 @@ def run(root, state, compiler):
             plan = planner.plan_claims(body)
             payload['plan'] = plan
             record(args.output/('private-'+name+'.json'),payload)
-            checked = browser(payload)
+            checked = browser(root, payload)
             pay = checked['accepted']
             print('planned',step,len(body['claims']),len(pay),node.calls,flush=True)
             need(pay and checked['body']==body and not group['missing'] and

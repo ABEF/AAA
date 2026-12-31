@@ -1,4 +1,4 @@
-"""Read-only, pinned NFT-holder inventory. Never authorizes a handoff."""
+"""Read-only, pinned fixed-artwork V12 holder inventory. Never authorizes a handoff."""
 from __future__ import annotations
 
 import hashlib
@@ -12,6 +12,10 @@ from zzz_ops.work_budget import Budget, BudgetedRPC, request_scope
 
 MAX_PAGE = 50
 MAX_SUPPLY = 1000
+PAGE_SCHEMA = 2
+CANONICAL = keccak256(b'ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_FIXED_ART_V12')
+EMPTY_HASH = '0x' + keccak256(b'').hex()
+ZERO = '0x' + '00' * 32
 
 
 def integer(value, minimum=0, maximum=2**256-1):
@@ -37,6 +41,75 @@ def code_bytes(value):
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def _check_snapshot(snapshot):
+    """Revalidate the V12 profile/attempt when reading previously stored pages."""
+    chain = integer(snapshot['chain_id'], 1)
+    integer(snapshot['block_number'])
+    integer(snapshot['timestamp'])
+    integer(snapshot['minimum_confirmations'], 1, 100000)
+    integer(snapshot['minted_count'], 0, MAX_SUPPLY)
+    if hash32(snapshot['block_hash']) == ZERO:
+        raise ValueError('Missing inventory anchor')
+    source, target = snapshot['source'], snapshot['destination']
+    parties = set()
+    for peer in ([source] if target is None else [source, target]):
+        for field in ('controller', 'nft', 'coordinator'):
+            who = address(peer[field])
+            if who in parties or who != peer[field] or hash32(peer['runtime_hashes'][field]) in (ZERO, EMPTY_HASH):
+                raise ValueError('Invalid or overlapping inventory identity')
+            parties.add(who)
+        integer(peer['phase'], 0, 8)
+        integer(peer['canonical_state'], 0, 2)
+        if (hash32(peer['schema']) != '0x'+CANONICAL.hex() or integer(peer['artwork_profile']) != 3
+                or hash32(peer['artwork_order']) == ZERO or hash32(peer['deployment']) == ZERO):
+            raise ValueError('Expected fixed-artwork V12')
+        hash32(peer['handoff_id'])
+    frozen = source['canonical_state'] == 1
+    active = source['preparation_active']
+    notice = hash32(source['preparation_hash'])
+    if (source['canonical_state'] not in (0, 1)
+            or source['phase'] not in ((1, 8) if frozen else (0, 5))
+            or type(active) is not bool or (active and notice == ZERO)
+            or (frozen and (not active or target is None))):
+        raise ValueError('Unexpected source or missing frozen peer')
+    if target is None:
+        return
+    if (target['canonical_state'] != 2 or target['incoming_source'] != source['controller']
+            or target['artwork_order'] != source['artwork_order']
+            or target['phase'] not in ((2, 4) if source['phase'] == 1 else (4,))):
+        raise ValueError('Unexpected V12 destination')
+    if not frozen:
+        # A previous abort or a prior successful import can leave an old
+        # handoff ID on the operating source. The unused target must be fresh.
+        if target['handoff_id'] != ZERO:
+            raise ValueError('Replacement already bound')
+        return
+    # Mirror freeze()'s eight fixed-width ABI words. Never bind a new
+    # attempt to a previous peer just because it has the same schema.
+    words = (int.from_bytes(CANONICAL, 'big'), chain, int(source['controller'], 16),
+             int(source['coordinator'], 16), int(target['controller'], 16),
+             int(target['coordinator'], 16), int(notice, 16), int(target['deployment'], 16))
+    expected = '0x' + keccak256(b''.join(n.to_bytes(32, 'big') for n in words)).hex()
+    if (source['destination_controller'] != target['controller']
+            or source['handoff_id'] != expected or target['handoff_id'] != expected):
+        raise ValueError('Mismatched V12 handoff attempt')
+
+
+def _check_owner(info, owner):
+    kind = info['kind']
+    if info['owner'] != owner or kind not in ('contract', 'delegated_account', 'no_code_at_snapshot'):
+        raise ValueError('Malformed owner inventory')
+    size = integer(info['code_size'], 0, 49152)
+    code = hash32(info['code_hash'])
+    if ((size == 0) != (kind == 'no_code_at_snapshot') or (size == 0) != (code == EMPTY_HASH)
+            or code == ZERO or ('delegation_target' in info) != (kind == 'delegated_account')):
+        raise ValueError('Inconsistent owner code classification')
+    if kind == 'delegated_account':
+        target = address(info['delegation_target'])
+        if size != 23 or code != '0x'+keccak256(bytes.fromhex('ef0100'+target[2:])).hex():
+            raise ValueError('Invalid delegation designation')
 
 
 def scan_page(rpc, config, *, first=1, limit=MAX_PAGE, now=None):
@@ -69,32 +142,45 @@ def scan_page(rpc, config, *, first=1, limit=MAX_PAGE, now=None):
             raise RpcError('Invalid inventory anchor')
         selector = {'blockHash': block_hash, 'requireCanonical': True}
 
-        def get(target, signature, *args):
+        def words(target, signature, *args):
             values = decode_words(rpc.call('eth_call', [
                 {'to': target, 'data': calldata(signature, *args)}, selector]))
+            return [int(word, 16) for word in values]
+
+        def get(target, signature, *args):
+            values = words(target, signature, *args)
             if len(values) != 1:
                 raise RpcError('Unexpected inventory getter ABI')
-            return int(values[0], 16)
+            return values[0]
 
-        def pinned(target, expected):
+        def runtime(target):
             raw = code_bytes(rpc.call('eth_getCode', [target, selector]))
-            actual = '0x' + keccak256(raw).hex()
-            if not raw or actual != hash32(expected):
-                raise RpcError('Inventory runtime pin mismatch')
-            return actual
+            if not raw:
+                raise RpcError('Missing inventory runtime')
+            return '0x' + keccak256(raw).hex()
 
         def binding(cfg):
             c, n = address(cfg['controller']), address(cfg['nft'])
             if c == n:
                 raise ValueError('Distinct controller and NFT required')
-            pins = {key: pinned(target, cfg[key + '_code_hash'])
-                    for key, target in (('controller', c), ('nft', n))}
+            pins = {'controller': runtime(c), 'nft': runtime(n)}
+            if any(value != hash32(cfg[k+'_code_hash']) for k, value in pins.items()):
+                raise RpcError('Inventory runtime pin mismatch')
             module = '0x' + keccak256(b'ZZZNFT').hex()
             if (get(c, 'module(bytes32)', module) != int(n, 16)
                     or get(n, 'access()') != int(c, 16)
-                    or get(c, 'isSealed()') != 1):
+                    or get(c, 'isSealed()') != 1 or get(c, 'lpExitStarted()') != 0):
                 raise RpcError('Inventory deployment binding mismatch')
-            return {'controller': c, 'nft': n, 'runtime_hashes': pins,
+            coord = address(f"0x{get(c, 'canonicalHandoff()'):040x}")
+            pins['coordinator'] = runtime(coord)
+            if get(coord, 'access()') != int(c, 16):
+                raise RpcError('Wrong handoff controller')
+            return {'controller': c, 'nft': n, 'coordinator': coord, 'runtime_hashes': pins,
+                    'phase': get(coord, 'phase()'), 'schema': f"0x{get(coord, 'SCHEMA()'):064x}",
+                    'handoff_id': f"0x{get(coord, 'handoffId()'):064x}",
+                    'deployment': f"0x{get(coord, 'deploymentCommitment()'):064x}",
+                    'artwork_profile': get(n, 'MINT_ARTWORK_PROFILE()'),
+                    'artwork_order': f"0x{get(n, 'artworkOrderHash()'):064x}",
                     'canonical_state': get(c, 'canonicalState()')}
 
         observed_source = binding(source)
@@ -105,6 +191,9 @@ def scan_page(rpc, config, *, first=1, limit=MAX_PAGE, now=None):
             raise RpcError('Invalid preparation boolean')
         observed_source['preparation_active'] = bool(preparation)
         observed_source['preparation_hash'] = '0x' + format(get(controller, 'preparationHash()'), '064x')
+        if observed_source['canonical_state'] == 1:
+            peer = get(observed_source['coordinator'], 'destinationController()')
+            observed_source['destination_controller'] = address(f'0x{peer:040x}')
         destination = None
         if config.get('destination') is not None:
             destination = binding(config['destination'])
@@ -112,12 +201,29 @@ def scan_page(rpc, config, *, first=1, limit=MAX_PAGE, now=None):
                     or destination['controller'] == controller
                     or destination['nft'] == nft):
                 raise RpcError('Replacement must be a distinct inert importer')
+            incoming = get(destination['coordinator'], 'incomingSource()')
+            destination['incoming_source'] = address(f'0x{incoming:040x}')
+            if preparation:
+                notice = words(controller, 'preparationNotice()')
+                if (len(notice) != 4 or notice[3] == 0
+                        or notice[:3] != [chain, int(destination['controller'], 16), int(destination['deployment'], 16)]
+                        or get(controller, 'preparationReadyDestination()') != 1):
+                    raise RpcError('Different preparation notice or unready destination')
         count = integer(get(nft, 'mintedCount()'), 0, MAX_SUPPLY)
+        snapshot = {'chain_id': chain, 'block_number': block, 'block_hash': block_hash,
+                    'timestamp': int(header['timestamp'], 16), 'minimum_confirmations': confirmations,
+                    'source': observed_source, 'destination': destination, 'minted_count': count}
+        try:
+            _check_snapshot(snapshot)
+        except ValueError as exc:
+            raise RpcError('Invalid V12 inventory snapshot') from exc
         if first > max(count, 1):
             raise ValueError('Inventory page starts beyond minted supply')
         rows, owners = [], {}
         for ordinal in range(first, min(count, first + limit - 1) + 1):
             token = get(nft, 'tokenAtOrdinal(uint256)', ordinal)
+            if not token or get(nft, 'mintOrdinalOf(uint256)', token) != ordinal:
+                raise RpcError('Invalid V12 mint ordinal')
             owner_word = get(nft, 'ownerOf(uint256)', token)
             if not 0 < owner_word < 2**160:
                 raise RpcError('Malformed or zero NFT owner')
@@ -131,6 +237,7 @@ def scan_page(rpc, config, *, first=1, limit=MAX_PAGE, now=None):
                     'code_hash': '0x' + keccak256(raw).hex(), 'code_size': len(raw)}
                 if kind == 'delegated_account':
                     owners[owner]['delegation_target'] = '0x' + raw[3:].hex()
+                _check_owner(owners[owner], owner)
             rows.append({'ordinal': ordinal, 'token_id': str(token), 'owner': owner})
         if len({r['token_id'] for r in rows}) != len(rows):
             raise RpcError('Duplicate NFT inventory')
@@ -141,10 +248,7 @@ def scan_page(rpc, config, *, first=1, limit=MAX_PAGE, now=None):
         if (not isinstance(head, dict) or not re.fullmatch(r'0x[0-9a-fA-F]+', head.get('number', ''))
                 or int(head['number'], 16) < block + confirmations):
             raise RpcError('Insufficient inventory confirmations')
-        page = {'schema': 1, 'snapshot': {'chain_id': chain, 'block_number': block,
-            'block_hash': block_hash, 'timestamp': int(header['timestamp'], 16),
-            'minimum_confirmations': confirmations, 'source': observed_source,
-            'destination': destination, 'minted_count': count},
+        page = {'schema': PAGE_SCHEMA, 'snapshot': snapshot,
             'first': first, 'rows': rows, 'owners': owners}
         page['sha256'] = digest(page)
         return page
@@ -159,17 +263,20 @@ def summarize(pages):
     if not isinstance(pages, list) or not 1 <= len(pages) <= MAX_SUPPLY:
         raise ValueError('Invalid inventory pages')
     snapshot, rows, owners = None, {}, {}
-    token_ids = set()
+    token_ids, held = set(), {}
     for page in pages:
-        if page.get('schema') != 1 or page.get('sha256') != digest({k: v for k, v in page.items() if k != 'sha256'}):
+        if (not isinstance(page, dict) or type(page.get('schema')) is not int
+                or page['schema'] != PAGE_SCHEMA or not isinstance(page.get('owners'), dict)
+                or page.get('sha256') != digest({k: v for k, v in page.items() if k != 'sha256'})):
             raise ValueError('Inventory page checksum mismatch')
+        _check_snapshot(page['snapshot'])
         if snapshot is None:
             snapshot = page['snapshot']
         if snapshot != page['snapshot']:
             raise ValueError('Mixed inventory snapshots')
-        integer(snapshot['minted_count'], 0, MAX_SUPPLY)
-        first = integer(page['first'], 1, MAX_SUPPLY)
-        if not isinstance(page['rows'], list) or len(page['rows']) > MAX_PAGE:
+        first = integer(page['first'], 1, max(snapshot['minted_count'], 1))
+        if (not isinstance(page['rows'], list) or len(page['rows']) > MAX_PAGE
+                or (not page['rows'] and (snapshot['minted_count'] or len(pages) != 1))):
             raise ValueError('Invalid inventory page size')
         used = set()
         for offset, row in enumerate(page['rows']):
@@ -177,24 +284,23 @@ def summarize(pages):
             if ordinal != first + offset or ordinal in rows:
                 raise ValueError('Duplicate or unordered inventory ordinal')
             token = row['token_id']
-            if not isinstance(token, str) or not re.fullmatch(r'0|[1-9][0-9]{0,77}', token) or int(token) >= 2**256 or token in token_ids:
+            if not isinstance(token, str) or not re.fullmatch(r'[1-9][0-9]{0,77}', token) or int(token) >= 2**256 or token in token_ids:
                 raise ValueError('Duplicate or invalid inventory token')
             owner = address(row['owner']); info = page['owners'][owner]
-            if info['owner'] != owner or info['kind'] not in ('contract', 'delegated_account', 'no_code_at_snapshot'):
-                raise ValueError('Malformed owner inventory')
-            size = integer(info['code_size'], 0, 49152)
-            if (size == 0) != (info['kind'] == 'no_code_at_snapshot'):
-                raise ValueError('Inconsistent owner code classification')
-            hash32(info['code_hash'])
+            if row['owner'] != owner:
+                raise ValueError('Noncanonical owner address')
             if owner in owners and owners[owner] != info:
                 raise ValueError('Conflicting owner observations')
+            if owner not in owners:
+                _check_owner(info, owner)
             owners[owner] = info; used.add(owner); rows[ordinal] = row; token_ids.add(token)
+            held.setdefault(owner, []).append((ordinal, token))
         if used != set(page['owners']):
             raise ValueError('Unreferenced owner observations')
     missing = sorted(set(range(1, snapshot['minted_count'] + 1)) - set(rows))
-    unresolved = [dict(info, token_ids=[row['token_id'] for _, row in sorted(rows.items()) if row['owner'] == owner])
+    unresolved = [dict(info, token_ids=[token for _, token in sorted(held[owner])])
                   for owner, info in sorted(owners.items()) if info['kind'] != 'no_code_at_snapshot']
-    return {'schema': 1, 'snapshot': snapshot, 'complete': not missing,
+    return {'schema': PAGE_SCHEMA, 'snapshot': snapshot, 'complete': not missing,
             'inventoried_nfts': len(rows), 'missing_ordinals': missing,
             'unresolved_contract_holders': unresolved, 'release_approved': False,
             'requires_frozen_rescan': snapshot['source']['canonical_state'] != 1,

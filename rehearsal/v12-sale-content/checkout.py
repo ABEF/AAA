@@ -74,7 +74,7 @@ def trace(node, tx, state, expect, refused=None, late=None):
     return project(node, state, diff), calls
 
 
-def run(o):
+def run(o, *, review=None):
     ctx, info, _, _ = screen.state(o)
     a = ctx["contracts"]
     def view(state, role, sig, *values):
@@ -86,7 +86,7 @@ def run(o):
         node.call("evm_mine")
         need(number(node.head()["timestamp"]) == stamp and
              view(state,"seadrop_mint","currentPhase()")==phase,"Stage clock")
-    art = d.Artifacts(build_profile=d.FIXED_ARTWORK_BUILD_PROFILE,source_capsule=o.source_capsule)
+    art = d.Artifacts(build_profile=d.capsule_profile(o.source_capsule),source_capsule=o.source_capsule)
     abi = preseal_plan._ABI(art)
     names = {role:name for role,name,_ in d.TOP}
     def setup(m):
@@ -109,6 +109,8 @@ def run(o):
         return number(node.call("eth_getBalance", who, "latest"))
     def issue(m, state, phase, buyer, qty, first, payer=None):
         tx = mint(m, phase, buyer, qty, payer)
+        if review is not None:
+            review(m, phase, buyer, qty, tx, number(node.head()["timestamp"]))
         result, calls = trace(node, tx, state, "stage " + str(phase))
         gross = 0 if phase==TEAM else qty*PRICE
         fee = 0 if phase==TEAM else qty*UNIT_FEE

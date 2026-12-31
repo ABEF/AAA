@@ -39,6 +39,21 @@ hashes from independent review. This page cannot sign or send.
    transfer, balance change or settlement. Use a fresh preview or the
    individual card for skipped claims. A reverting batch pays nobody.
 
+### Resume after an interruption
+
+Keep a separate row for each NFT ID, contract address and ledger. Re-read
+the current owner and both balances before resuming. A price change can
+move a currency across the display threshold. Use fresh quotes for the
+whole selection. The underlying units owed do not change with the quote.
+After a refresh or a change to either inclusion option, begin a new scan.
+Never carry a prior cursor or subtract amounts merely previewed. Unknown
+balances still need a working read. Missing USD prices cannot support a
+net USD estimate. If a separate wallet sent a claim, reconcile its hash
+and confirmed balances before another review.
+
+The [six-plan replay](../TODO.md#browser-and-payment-recovery) compared
+72 separate rights on retained responses. Its final preview is unsigned.
+
 ### Rehearse claims and recovery together
 
 Use the prerequisites below and the [complete assembly](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
@@ -85,11 +100,30 @@ reviewed backup for reproducing the comparison. Fresh runs omit it. Keep
 private captures out of Git. These checks grant no approval for live chain
 data, RPC performance, wallet signing or operating a keeper.
 
+### Check contract wallet outcomes
+
+For a contract owner, simulate through the exact wallet and inspect its execution
+result and inner router logs. A wallet can consume a nonce and emit a successful
+outer receipt after the router reverts. Resolve that wallet operation before
+rebuilding the selection. Match every paid NFT, ledger, currency, amount and
+recipient, then reread balances and ownership on a confirmed block. A repeated
+zero payout does not prove which transaction settled the original review.
+
+The [32-entry rehearsal](../evidence/popl-integrity-20261230/WALLET_CLAIM.json)
+used eight NFTs, two positions and 1,000 active NFTs overall. A rejecting ETH
+receiver, ownership change during callback and failing token each preserved
+the selected rights. With the token still failing, 24 other entries could settle.
+After transferring one NFT, the stale eight-entry selection failed. On recovery
+the remaining currency paid seven entries to the old wallet and one to the new
+owner. This proves neither a specific wallet implementation nor its outer gas
+budget. Keep the normal limits, isolate failing entries and review again after
+each confirmed outcome. Never redirect a payout to a signer of the wallet.
+
 ### Reproduce the isolated V12 checks
 
 Use a private working directory for new output paths. From the contract
 root use Python 3.11+, Node 24, Playwright, `POPL_CHROME` pointing to Chrome,
-the [reviewed website](https://github.com/ABEF/AAA-website/tree/35974597c6acbc519caf82dc26c65621f907690f),
+the [matching website checkout](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate),
 the original private V12 browser capture directory and the prior
 [unsigned fixture](FRONTEND_API.md#reproduce-the-isolated-browser-check).
 The payment check requires the guarded population, Q03 cache, pinned

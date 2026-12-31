@@ -624,6 +624,8 @@ class Projection:
             from frontend_api.portfolio import complete_engine
             if complete_engine(self) is not None:
                 result['complete_wallet_summary_profile']=1
+                if self._paired_cards():
+                    result['fixed_block_card_profile'] = 1
         return result
 
     def _admitted(self, block: dict[str, Any], *, asset_health=None,
@@ -824,6 +826,30 @@ class Projection:
             with scope(self):
                 return self._nft(identifier)
         return self._nft(identifier)
+
+    @bounded_request
+    def card_at(self, identifier, block_number, block_hash):
+        """One canonical scope and budget. Keep both closing checks and all history proofs."""
+        self._require_fixed_nft_view()
+        if not self._paired_cards():
+            raise ProjectionError('Combined card profile is unavailable')
+        from frontend_api.canonical_cache import scope
+        nft_id = token_id(identifier)
+        with scope(self):
+            snapshot = self._snapshot_at(block_number, block_hash)
+            item = self._nft(nft_id, snapshot=snapshot)
+            earned = self.earnings_history._read(nft_id, snapshot=snapshot)
+            if (item['token_id'] != earned['token_id'] or item['owner'] != earned['owner'] or
+                    item['lifecycle'] != earned['lifecycle'] or
+                    any(item['provenance'][k] != earned['provenance'][k] for k in (
+                        'block_number', 'block_hash', 'block_timestamp', 'configuration_sha256'))):
+                raise ProjectionError('Combined card identity differs')
+            return dict(item, card_earnings=earned)
+
+    def _paired_cards(self):
+        return (self.mint_integration_version == 3 and self.wallet_transport_batch == 1
+                and self.lineage is None and self.earnings_history is not None
+                and self.history is not None)
 
     @bounded_request
     def nft_at(self, identifier, block_number, block_hash):

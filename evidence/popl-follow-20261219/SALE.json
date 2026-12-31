@@ -1,0 +1,195 @@
+{
+  "release": {
+    "browser": 11,
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "keeper": {
+      "approval": false,
+      "scope": "named source files only",
+      "source_count": 38,
+      "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+    },
+    "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+    "services": 166
+  },
+  "sale": {
+    "authenticated_checkout": false,
+    "deployment": false,
+    "fee_bps": 250,
+    "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+    "opening_checked_offsets_s": [
+      3599,
+      3600,
+      3601
+    ],
+    "plan_sha256": "454ae5fdc6a687cf12a4dadd7ba17a76ba1f42afaada7b86abadb518ce6e0282",
+    "platform_quote": false,
+    "positive_branches": [
+      {
+        "creator_wei": "0",
+        "delegated": false,
+        "fee_wei": "0",
+        "first": 1,
+        "gross_wei": "0",
+        "quantity": 2,
+        "stage": 1
+      },
+      {
+        "creator_wei": "0",
+        "delegated": false,
+        "fee_wei": "0",
+        "first": 1,
+        "gross_wei": "0",
+        "quantity": 1,
+        "stage": 1
+      },
+      {
+        "creator_wei": "48750000000000000",
+        "delegated": true,
+        "fee_wei": "1250000000000000",
+        "first": 3,
+        "gross_wei": "50000000000000000",
+        "quantity": 1,
+        "stage": 2
+      },
+      {
+        "creator_wei": "48750000000000000",
+        "delegated": false,
+        "fee_wei": "1250000000000000",
+        "first": 3,
+        "gross_wei": "50000000000000000",
+        "quantity": 1,
+        "stage": 2
+      },
+      {
+        "creator_wei": "48750000000000000",
+        "delegated": false,
+        "fee_wei": "1250000000000000",
+        "first": 1,
+        "gross_wei": "50000000000000000",
+        "quantity": 1,
+        "stage": 2
+      },
+      {
+        "creator_wei": "97500000000000000",
+        "delegated": false,
+        "fee_wei": "2500000000000000",
+        "first": 4,
+        "gross_wei": "100000000000000000",
+        "quantity": 2,
+        "stage": 3
+      },
+      {
+        "creator_wei": "48750000000000000",
+        "delegated": false,
+        "fee_wei": "1250000000000000",
+        "first": 2,
+        "gross_wei": "50000000000000000",
+        "quantity": 1,
+        "stage": 3
+      },
+      {
+        "creator_wei": "195000000000000000",
+        "delegated": false,
+        "fee_wei": "5000000000000000",
+        "first": 4,
+        "gross_wei": "200000000000000000",
+        "quantity": 4,
+        "stage": 3
+      }
+    ],
+    "production_approved": false,
+    "reduced_capacity_plan_sha256": "2b9c80c66241afb7cdd1fe6861b120d57e35dbc97ae1ac1e18f254c8f0365e2f",
+    "rollback_checks": {
+      "allow-price-1": "0x0d35e921",
+      "allow-price1": "0x0d35e921",
+      "creator-rejects": "0x08c379a0",
+      "cumulative-limit": "0xedc01273",
+      "early-allow": "0x13da22f2",
+      "early-public": "0x13da22f2",
+      "early-team": "0x13da22f2",
+      "expired-allow": "0x13da22f2",
+      "expired-public": "0x13da22f2",
+      "expired-team": "0x13da22f2",
+      "fee-rejects": "0x08c379a0",
+      "invalid-proof": "0x09bde339",
+      "nonreceiver": "0x64a0ae92",
+      "paid-team": "0x0d35e921",
+      "public-price-1": "0x0d35e921",
+      "public-price1": "0x0d35e921",
+      "reserved-team": "0xbaf3f0f7",
+      "second-allow": "0xedc01273",
+      "unapproved-payer": "0x1fe7da08",
+      "wrong-recipient": "0xf477d26f"
+    },
+    "scope": "Synthetic preconfigured genesis. Independent call branches, never sum ordinal or payment counts.",
+    "seadrop_runtime": "0x53e4b9339cf624803c9a7d0195576cca5b917920813508d86b3eb93dcbabeb5c",
+    "sealing": false,
+    "submitted_calls": 0
+  },
+  "synthetic_reviews": [
+    {
+      "calldata": "b1e3facc9ccd5775aac9b33544efa2815061bea743536d69fb3ef8d920d97ef4",
+      "gross": "0",
+      "plan": "454ae5fdc6a687cf12a4dadd7ba17a76ba1f42afaada7b86abadb518ce6e0282",
+      "quantity": 2,
+      "review": "0x50ca9da3719b15d91937c5ccb5a3c9ddc7e35e990d2917aa425fdcabd2a51b82",
+      "stage": "team"
+    },
+    {
+      "calldata": "db24c8136032bb4b14416b89193a8e5097266f8b158802873d62bc3f943b802b",
+      "gross": "0",
+      "plan": "454ae5fdc6a687cf12a4dadd7ba17a76ba1f42afaada7b86abadb518ce6e0282",
+      "quantity": 1,
+      "review": "0x803e49922bc9106a477e9c29531e2ce4c114130c1beceeb1ca0be295e1543214",
+      "stage": "team"
+    },
+    {
+      "calldata": "2392138eee768f0137a6c847637349a70160f01646cd909d885d4d2bc70053e0",
+      "gross": "50000000000000000",
+      "plan": "454ae5fdc6a687cf12a4dadd7ba17a76ba1f42afaada7b86abadb518ce6e0282",
+      "quantity": 1,
+      "review": "0x2051f8535b74b8a71b7cd9a3686cc4bc70decefbe06453016584251d3addd32c",
+      "stage": "allowlist"
+    },
+    {
+      "calldata": "7822825fab993351b64760762e2d3497ba09f62096de9c4c300efa518a67f1c2",
+      "gross": "50000000000000000",
+      "plan": "454ae5fdc6a687cf12a4dadd7ba17a76ba1f42afaada7b86abadb518ce6e0282",
+      "quantity": 1,
+      "review": "0x9b379cd2d2f084b194b8c56e894406e4d3c1918e823dd666f1cb311a7b9981fe",
+      "stage": "allowlist"
+    },
+    {
+      "calldata": "517e804f4377c5df2507c799e99fb847f0a17e4583450fbad2b7750fe56663d0",
+      "gross": "50000000000000000",
+      "plan": "2b9c80c66241afb7cdd1fe6861b120d57e35dbc97ae1ac1e18f254c8f0365e2f",
+      "quantity": 1,
+      "review": "0x4df990236b1919a839cec2af263dab88329eb75c78777e93c8a332188f1c29d5",
+      "stage": "allowlist"
+    },
+    {
+      "calldata": "8ee832ab278f7fcea122de4b0268d0ae3332c08c3982b266cfa5f1da9b7b93af",
+      "gross": "100000000000000000",
+      "plan": "454ae5fdc6a687cf12a4dadd7ba17a76ba1f42afaada7b86abadb518ce6e0282",
+      "quantity": 2,
+      "review": "0x8f5c46097602e25fb7e5309688ef7364d33998b47291437a79da325939411d07",
+      "stage": "public"
+    },
+    {
+      "calldata": "f5cf0fdbb5fb1756f2daee7c05b586acbbcaa39d0b97f9de0601580bf0607969",
+      "gross": "50000000000000000",
+      "plan": "2b9c80c66241afb7cdd1fe6861b120d57e35dbc97ae1ac1e18f254c8f0365e2f",
+      "quantity": 1,
+      "review": "0x2664b74f2fb35e46f17355673123cabbfc09059150b66656cd2166df81d75137",
+      "stage": "public"
+    },
+    {
+      "calldata": "548798075cc61b5eddbcbf2a04f2ae9d7453505057c131158a58b333d6287177",
+      "gross": "200000000000000000",
+      "plan": "454ae5fdc6a687cf12a4dadd7ba17a76ba1f42afaada7b86abadb518ce6e0282",
+      "quantity": 4,
+      "review": "0xa1ef6547667961461a380f83c69e954948c93cdcf755c999ee79771b6b26d896",
+      "stage": "public"
+    }
+  ]
+}

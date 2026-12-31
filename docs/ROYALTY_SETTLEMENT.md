@@ -1,7 +1,7 @@
 # Marketplace royalty settlement: original currencies
 
-The source-current `activation-bitmap-20261202` build uses explicit factory
-payload7/allocation2: constant-size receipt credit, a four-word enrollment bitmap,
+The fixed-artwork V12 candidate retains the `activation-bitmap-20261202`
+factory payload7/allocation2 with constant-size receipt credit, a four-word enrollment bitmap,
 full uint256 birth coefficients and exact original-currency rights. Private round
 books compact223 coefficient bits with a full256-bit spill;16-bit count/weight/
 cursor fields remain bounded by1,000 NFTs/3,000 tickets. Checked monetary
@@ -24,8 +24,9 @@ four real-control bitmap cases cover64 ERC20s plus ETH and two LPs under their
 separate32M/full20% profile. Neither scope qualifies every state/currency, real
 tokens/markets/providers/fees, operating adoption or independent release approval.
 
-Fresh **royalty settlement4/recovery2**, accounting7/LP-allocation1/custody5/Entry3,
-canonicalV10 and schema17. Historical accounting6/V8/schema15 remains separately pinned.
+The [fixed-artwork candidate](POSITION_V7.md) uses **royalty settlement4/recovery2**,
+accounting7/LP-allocation1/custody5/Entry3, mint3, canonical V12 and schema17.
+The mint2/V10 and accounting6/V8/schema15 profiles retain their separate identities.
 User decision5November2026: holders claim each royalty currency as received.
 **No royalty swap, unwrap, converter binding, price-feed dependency or keeper
 conversion job remains in this fresh ledger.** LP reward conversion is separate.
@@ -40,6 +41,33 @@ then become allocatable to NFTs activated strictly before the deadline. The next
 Late activations earn future receipts only. Zero initial participants leaves
 funds unallocated for explicit governance allocation. LP claims are independent.
 Unconfigured mint end rejects minting/royalty claims. No keeper is required.
+
+### Changing the final sale end
+
+Pause minting before an approved extension. Submit it early enough for
+`NFT.setMintEnd(newEnd)` to execute by the **old** final second, inclusive.
+The new end must still be in the future. Use Unix seconds that fit the
+public stage's uint48. Recheck `mintEndRevision()` and `royaltiesOpenAt()`
+on the royalty ledger. Follow the [sale procedure](ROYALTY_LAUNCH_WINDOW.md)
+to update the mint helper and actual SeaDrop stage. Before resuming, compare
+`mintConfig().publicEnd`, SeaDrop's `getPublicDrop(NFT).endTime`, the
+ledger's `mintEnd()` and the published checkout. They must agree. Refresh
+outstanding reviews. An old deadline or a pause never extends a sale by itself.
+
+The replacement cutoff is the revised final second plus 3,600 seconds.
+An activation exactly at cutoff earns only subsequent income. The first
+successful synchronization of an admitted opening currency uses the timely
+cohort, even if a read fault delayed that currency beyond cutoff. Review
+`InitialRoyaltiesAllocated` for its amount, cohort count and weight. Do not
+reclassify that opening balance as unallocated during an outage.
+
+In the [isolated partial sale](../evidence/popl-offline-20261231/OPENING.json),
+20 NFTs sold. Three timely activations had weights 2, 1 and 3. A fourth at
+cutoff received no opening units. The first three shared 13 wei and 17 token
+units. After seven more units of each currency and a transfer, nine claims
+settled all 20 wei and 24 token units to the respective current owners.
+This exercised local call projections with a simulated token fault. Live
+checkout, actual token behavior and confirmation timing remain open.
 
 `allocateAllUnallocated(asset,reviewHash)` distributes every eligible unallocated
 whole unit of one admitted currency at current active weights. It cannot spend
@@ -158,7 +186,7 @@ successor, never a selected custody wallet. That successor separately reviews
 admission/allocation. Exact unreadable backing can still block handoff.
 
 Legacy conversion/recovery1 events, readers and tests remain explicitly historical;
-they do not enable swaps on settlement4. Current canonicalV10 retains the
+they do not enable swaps on settlement4. Fixed-artwork canonical V12 retains the
 royalty4 sale/capacity and whole-ticket records, while separately preserving
 logical exact LP node records in Rewards' fixed canonical child. It requires the
 initial royalty window complete. HistoricalV8 and older record shapes are not

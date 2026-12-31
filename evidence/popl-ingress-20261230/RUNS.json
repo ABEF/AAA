@@ -1,0 +1,420 @@
+{
+  "scope": "Isolated Ubuntu TLS with a private synthetic RPC, Python client, independent IPv4 addresses for four clients. GET timing only. Controlled admission uses real HTTP handlers and a stub projection. No provider, browser, signing, production adoption or continuous load qualification.",
+  "pins": {
+    "release/popl.json": "525216f92a4730ffc6c468ee604545ed8db422d64fa22a6ada7db367521fe373",
+    "config/nginx/popl-api-common.conf": "a90d71b6a69f572cc89419ad68df2e5378c09297bb7b46f68d706df362219e15",
+    "config/nginx/popl-api-http.conf": "d68ff54ab9bf3ed43fa85df14e2a5ec54708c419f523ef486d36b0d10fd80097",
+    "config/nginx/popl-api-locations.conf": "bb080ac7bcb92fbeedb726da0c5dd98536bd0d59c4891828eea177d647523866",
+    "config/nginx/popl-api-prefixed-locations.conf": "b946d6530e7d6042c83004fb8524fe7e32181e7e24956a8d0af52cc4d5ec83e9",
+    "reader_scope": "969b0136a192458642de0deb66e26ce8d97a4c0e3eae815c2827898d8deeb89a"
+  },
+  "unit_properties": [
+    "PrivateNetwork=yes",
+    "PrivateTmp=yes",
+    "PrivateDevices=yes",
+    "DynamicUser=yes",
+    "ProtectSystem=strict",
+    "ProtectHome=yes",
+    "NoNewPrivileges=yes",
+    "Delegate=yes",
+    "TasksMax=96",
+    "MemoryMax=1G",
+    "MemorySwapMax=0",
+    "RuntimeMaxSec=670",
+    "Nice=10",
+    "LimitNOFILE=512",
+    "RestrictSUIDSGID=yes",
+    "UMask=0077",
+    "CPUWeight=20"
+  ],
+  "harness": {
+    "bootstrap.py": "2798023df633f005d63abcfdba7d3775241a6034d73b83021e1c01791dd90d0b",
+    "edge.py": "c83db82a82345679ee89a24cbb9f9cf9ac8636d4e0fdca4a581dcb4a61104157",
+    "journey.py": "6ca7a4059effb9f659277ccf278318d312c9548c79b17914965eef7fe7d8a16b",
+    "pack.py": "eb9ca1da203048f8217669dc3707adee885cfa20ef6629a0bdfd9222bef3cef2"
+  },
+  "archives": {
+    "edge1": "1535726e53f3903f6d0168c8217e2c2a1db53d4d5661b205f9977a059e657eab",
+    "edge2": "33352d984b9ca87a65c811da30fd78645e00edee1a2617282e88aa0f57c5fc28",
+    "edge3": "5003a47dcdc89d171233a021300e0079376f762c7e22848414ed5cb6058f3f87",
+    "edge4": "163b0e6b20a70952d14e8917631764d3b9af38fe8e030ea4a1b6d23a222b288e"
+  },
+  "base": "2e85a7a7561efc46779bcbc33f4cb75e5f227285f3bd89c9b61547df3759bfe9",
+  "early_refusals": [
+    "edge1: control assertion on empty JSON log field representation",
+    "edge2: diagnostic reproduced duplicated nosniff on success. Corrected proxy header and log check for edge3."
+  ],
+  "controls": [
+    {
+      "stage": "host",
+      "ubuntu": "24.04",
+      "python": "3.12.3",
+      "loopback_only": true,
+      "processors": 2,
+      "private": true
+    },
+    {
+      "stage": "tls",
+      "prefix": "",
+      "version": "TLSv1.3",
+      "verified": true
+    },
+    {
+      "stage": "control",
+      "prefix": "",
+      "nosniff_count": 1,
+      "statuses": [
+        200,
+        200,
+        403,
+        404,
+        405,
+        429,
+        429,
+        503
+      ],
+      "edge_retry": 10,
+      "upstream_retry": 10,
+      "log_fields": 6
+    },
+    {
+      "stage": "tls",
+      "prefix": "/api",
+      "version": "TLSv1.3",
+      "verified": true
+    },
+    {
+      "stage": "control",
+      "prefix": "/api",
+      "nosniff_count": 1,
+      "statuses": [
+        200,
+        200,
+        403,
+        404,
+        405,
+        429,
+        429,
+        503
+      ],
+      "edge_retry": 10,
+      "upstream_retry": 10,
+      "log_fields": 6
+    },
+    {
+      "stage": "complete",
+      "passed": true,
+      "unit": {
+        "peak_bytes": 30400512,
+        "limit_bytes": 1073741824,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    }
+  ],
+  "single": [
+    {
+      "stage": "host",
+      "ubuntu": "24.04",
+      "python": "3.12.3",
+      "loopback_only": true,
+      "processors": 2,
+      "private": true
+    },
+    {
+      "stage": "prefix",
+      "size": 15459801,
+      "sha256": "e45f36ebf81e323dbe1b2f6397d7b4bd6f02db1debe24589bb4060bcd314782a",
+      "normalized_sources_sha256": "9a16f75a5a4b4c0c925bbe368b8a701efd53d444062669a0d84b67e8a2dd1395",
+      "catalogue_sha256": "7a816d1e8a6292de735342a51880ad3fa7eeb5f24c17f9cf796d79e0aa0e8ea2",
+      "runtime_pins": 93,
+      "height": 21,
+      "in_process_logical": 17674,
+      "seconds": 35.736
+    },
+    {
+      "stage": "ready",
+      "memory": {
+        "peak_bytes": 134434816,
+        "limit_bytes": 536870912,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    },
+    {
+      "stage": "tls",
+      "prefix": "",
+      "version": "TLSv1.3",
+      "verified": true
+    },
+    {
+      "stage": "wave",
+      "profile": "single",
+      "duration": 65.3745,
+      "age": 66.1089,
+      "clients": [
+        {
+          "stage": "finished",
+          "reason": null,
+          "error": null,
+          "successes": 27,
+          "pages": 17,
+          "raw_getters": 602,
+          "cards": 8,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "count": 1000,
+          "age_seconds": 66.108687,
+          "responses_sha256": "25392cf421750d5a59f8357ab13648d18bb07303323b4907417367ecfe22df4a"
+        }
+      ],
+      "calls": {
+        "eth_chainId": 13801,
+        "eth_blockNumber": 62,
+        "eth_getBlockByNumber": 370,
+        "eth_getCode": 2494,
+        "eth_call": 10813
+      },
+      "posts": 4572,
+      "methods": 27540,
+      "post_peak": 116,
+      "method_peak": 894,
+      "max_batch": 16,
+      "interrupted": 0,
+      "batch_posts": 3406,
+      "helper_groups": {
+        "1": 27,
+        "6": 990,
+        "4": 18
+      },
+      "pair_counts": {
+        "0xa,0x63": 27,
+        "0x63,0xa": 35
+      },
+      "http": {
+        "200": 27
+      },
+      "network_errors": 0,
+      "inflight_peak": 2
+    },
+    {
+      "stage": "cleanup",
+      "empty": true,
+      "code": 0,
+      "worker_max_ms": 2972,
+      "outcomes": {
+        "ok": 27
+      },
+      "memory": {
+        "peak_bytes": 140009472,
+        "limit_bytes": 536870912,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    },
+    {
+      "stage": "complete",
+      "passed": true,
+      "unit": {
+        "peak_bytes": 242581504,
+        "limit_bytes": 1073741824,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    }
+  ],
+  "four": [
+    {
+      "stage": "host",
+      "ubuntu": "24.04",
+      "python": "3.12.3",
+      "loopback_only": true,
+      "processors": 2,
+      "private": true
+    },
+    {
+      "stage": "prefix",
+      "size": 15459801,
+      "sha256": "b3876484b33948b7ead18d6830362d413508858b1ac06992c353c723658deb7b",
+      "normalized_sources_sha256": "9a16f75a5a4b4c0c925bbe368b8a701efd53d444062669a0d84b67e8a2dd1395",
+      "catalogue_sha256": "7a816d1e8a6292de735342a51880ad3fa7eeb5f24c17f9cf796d79e0aa0e8ea2",
+      "runtime_pins": 93,
+      "height": 21,
+      "in_process_logical": 17674,
+      "seconds": 35.84
+    },
+    {
+      "stage": "ready",
+      "memory": {
+        "peak_bytes": 134381568,
+        "limit_bytes": 536870912,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    },
+    {
+      "stage": "tls",
+      "prefix": "/api",
+      "version": "TLSv1.3",
+      "verified": true
+    },
+    {
+      "stage": "wave",
+      "profile": "four",
+      "duration": 69.0191,
+      "age": 69.5636,
+      "clients": [
+        {
+          "stage": "finished",
+          "reason": null,
+          "error": null,
+          "successes": 27,
+          "pages": 17,
+          "raw_getters": 602,
+          "cards": 8,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "count": 250,
+          "age_seconds": 69.563153,
+          "responses_sha256": "7ddea8307561ca4232a223df9c6978f3fd234d6cc16e94ac6e91932b3cbd0321"
+        },
+        {
+          "stage": "finished",
+          "reason": null,
+          "error": null,
+          "successes": 27,
+          "pages": 17,
+          "raw_getters": 602,
+          "cards": 8,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "count": 250,
+          "age_seconds": 68.525731,
+          "responses_sha256": "9a0e8c0d1636f4551ad453dfb2454a92dadef3b845c930443358895dd7ad1d4a"
+        },
+        {
+          "stage": "finished",
+          "reason": null,
+          "error": null,
+          "successes": 27,
+          "pages": 17,
+          "raw_getters": 602,
+          "cards": 8,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "count": 250,
+          "age_seconds": 69.471303,
+          "responses_sha256": "afee6bcb6d8920ccc32c9bbb57332ac661f4679df852704cc167cdc31276077c"
+        },
+        {
+          "stage": "finished",
+          "reason": null,
+          "error": null,
+          "successes": 27,
+          "pages": 17,
+          "raw_getters": 602,
+          "cards": 8,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "count": 250,
+          "age_seconds": 69.519641,
+          "responses_sha256": "e3b9e177a58da24f1a26d8b476825402af11f0362dbdfdc3856754d460354307"
+        }
+      ],
+      "calls": {
+        "eth_chainId": 37204,
+        "eth_blockNumber": 248,
+        "eth_getBlockByNumber": 1480,
+        "eth_getCode": 9976,
+        "eth_call": 25252
+      },
+      "posts": 12241,
+      "methods": 74161,
+      "post_peak": 372,
+      "method_peak": 2658,
+      "max_batch": 16,
+      "interrupted": 1,
+      "batch_posts": 7577,
+      "helper_groups": {
+        "1": 108,
+        "6": 1008
+      },
+      "pair_counts": {
+        "0xa,0x63": 108,
+        "0x63,0xa": 140
+      },
+      "http": {
+        "200": 108
+      },
+      "network_errors": 0,
+      "inflight_peak": 7
+    },
+    {
+      "stage": "cleanup",
+      "empty": true,
+      "code": 0,
+      "worker_max_ms": 3208,
+      "outcomes": {
+        "ok": 108
+      },
+      "memory": {
+        "peak_bytes": 379170816,
+        "limit_bytes": 536870912,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    },
+    {
+      "stage": "complete",
+      "passed": true,
+      "unit": {
+        "peak_bytes": 488140800,
+        "limit_bytes": 1073741824,
+        "events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0,
+          "oom_group_kill": 0
+        }
+      }
+    }
+  ]
+}

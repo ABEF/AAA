@@ -61,6 +61,22 @@ thresholds on the same side. Initial policy is 600 seconds of sampled evidence,
 or cooldown boundary may schedule an earlier read. Eligibility still requires
 the full initial 43,200 second hard execution interval.
 
+**Observation gas.** A sample is usable through `lastSeen + maximumGap`.
+Before maturity the keeper waits if the current sample reaches that deadline.
+After maturity it also waits if the current sample reaches a future cooldown
+unlock. Otherwise it keeps the ordinary renewal cadence. With unchanged state
+a late inclusion past expiry restarts the sample instead of using the mature
+branch. Waiting is never a guarantee of inclusion. An estimate must survive
+the [pinned review](OPERATOR_MANUAL.md#check-observation-gas-across-a-timing-boundary).
+No extra gas, headroom exception, intent or nonce reservation is created by a wait.
+
+**If a deadline passes during the cycle**, the unsigned V12 scheduler can
+wake in one second for a missed check. It compares each bucket's last
+scheduling decision with the earliest check or jitter deadline. The hint is
+in memory only, limited to once per bucket and deadline. It creates no sample
+and never overrides pending recovery, a failed cycle or an attempted job's
+retry. [Scheduler controls](KEEPER_REHEARSALS.md#check-a-deadline-during-other-keeper-work).
+
 The service keeps raw checks during cooldown but opens paid ordinary observations
 only at `earliestCooldown - duration - maximumGap`: initially the final 15 minutes.
 Already-due candidates enroll immediately. Foreign records, acknowledgements,

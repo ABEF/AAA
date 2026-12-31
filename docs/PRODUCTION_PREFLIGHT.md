@@ -92,6 +92,17 @@ grants. Every touched keeper and guardian is checked again, even after
 revocation. The original mint recipient and original buyback ceiling come
 from independently verified constructor records.
 
+Cross-check block, transaction and log positions across both histories.
+For royalty admissions compare the native entry, ordered ERC-20 slots,
+count and capacity with the same anchored ledger. A later capacity increase
+cannot validate a previously excessive count. At full capacity the injected
+46-runtime example splits the 64 extra slots as 55 and 9 across the first
+two passes. This leaves 202 getters in each, within the original limits.
+The fourth pass checks four additional ledger getters. Excessive history,
+unavailable data or any mismatch blocks review. The [injected evidence](../evidence/popl-integrity-20261230/INDEX.json)
+cannot establish token safety, balance backing, actual permission sufficiency
+or readiness to seal.
+
 The module witness covers selected ABI events across the other 38 instances
 and the NFT's SeaDrop events. Semantic checks include Policy2, mint configuration,
 SeaDrop payers and fee recipient, royalty opening, LP asset and converter bindings,

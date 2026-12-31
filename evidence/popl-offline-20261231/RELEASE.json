@@ -1,0 +1,121 @@
+{
+  "captured_real_indexes": {
+    "dependencies": 39,
+    "index_matches": false,
+    "manifest": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+    "output_digest": "44f25b31da9b5a0f732de3fad051d0c02370b8d477f2985c812a8d542028d8a8",
+    "production_approved": false,
+    "scope": "index",
+    "site": {
+      "count": 2179,
+      "differing": [
+        "v12/app.js",
+        "v12/claims.js",
+        "v12/prepare.js",
+        "v12/reader.js",
+        "v12/transport.js"
+      ],
+      "index_digest": "3caca518e94289cf79044b271bd1b92d7d9fc58910afcbef7db55556600ee7ce",
+      "missing": []
+    },
+    "source": {
+      "count": 238,
+      "differing": [
+        "frontend_api/activation.py",
+        "frontend_api/activation_config.py",
+        "frontend_api/fixed_artwork.py",
+        "frontend_api/read_batch.py",
+        "frontend_api/server.py",
+        "frontend_api/service.py",
+        "frontend_api/worker.py",
+        "keeper/health.py",
+        "keeper/monitor.py",
+        "rehearsal/v12-keeper/verify.py",
+        "release/popl.json",
+        "scripts/check-guarded-v12-consumers.py",
+        "scripts/popl-release.py",
+        "scripts/reconcile-principal.py",
+        "zzz_ops/management_base.py"
+      ],
+      "index_digest": "786f4ffcf0138879f5eab00253a0e15c3f7546977e42dbf8801c2f1ea98ad5ed",
+      "missing": [
+        "evidence/v12-keeper-wakeup-20261231/INDEX.json",
+        "frontend_api/entry_binding_batch.py",
+        "frontend_api/entry_rpc_batch.py",
+        "frontend_api/read_batch/WalletEntryBatch.json",
+        "frontend_api/read_batch/WalletEntryBatch.sol"
+      ]
+    },
+    "total": 2464
+  },
+  "controls": [
+    "Independent inspect of scratch output passed",
+    "Eight focused unittest methods on a small tree including missing, additional, stale, oversized and changing inputs, and output refusal"
+  ],
+  "dependencies": 39,
+  "earlier_refusals": [
+    "Old reconstruction assumed 172 service files. This manifest has 175.",
+    "Initial directory check rejected the website parent-relative path. Normalize ordinary path components before comparing to resolved location."
+  ],
+  "generated_sha256": {
+    "POPL.json": "34d33530618590f40ebd3d3aa45e36dd62f33ea7bb24d54a624520ded4275fae",
+    "guarded-v12/BUILD.json": "864efd5131b15feaf1373f8f2e3963a398f35b046e8ddb529bb5edb3bd8c2856",
+    "guarded-v12/compiler-input.json": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+    "guarded-v12/compiler-output.json": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5"
+  },
+  "input_method": "Private reviewed assembly and previously compiled guarded output. SHA-256 over sorted JSON of path-to-SHA256 map. Only required input blobs are compared in each Git index.",
+  "isolated_indexes": {
+    "dependencies": 39,
+    "equal": true,
+    "index_matches": true,
+    "manifest": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+    "output_digest": "44f25b31da9b5a0f732de3fad051d0c02370b8d477f2985c812a8d542028d8a8",
+    "production_approved": false,
+    "scope": "index",
+    "site": {
+      "count": 2179,
+      "differing": [],
+      "index_digest": "bb11d1db486f3ca5a44116f577fd461a8acb4b0b8e1812d5a195d035a130f418",
+      "missing": []
+    },
+    "source": {
+      "count": 243,
+      "differing": [],
+      "index_digest": "a9f2eb0b6f164fb43abe323ae69233ac391bb40ad31a1a4ce8c1b45e3655176c",
+      "missing": []
+    },
+    "total": 2464
+  },
+  "limits": "Scratch indexes were populated from the verified working files without filters to exercise the index path. Actual selected Git inputs disagree. No commit, compilation, public transaction, deployment, sealing or service adoption verified.",
+  "manifest": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "output_digest": "44f25b31da9b5a0f732de3fad051d0c02370b8d477f2985c812a8d542028d8a8",
+  "production_approved": false,
+  "receipt_sha256": {
+    "scratch_checkout.json": "70465ebbee0f11f7d47616824366bbc646f5c0417eb9dbf45e44eb91ac2f4c6b",
+    "worktree.json": "b6d3d8eaf52dcb4c82a7ab184ff905ca48551e2980d5e228e7a39a108a256d52"
+  },
+  "selected_inputs_sha256": {
+    "rehearsal/popl-complete/clean.py": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+    "release/popl.json": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+    "scripts/popl-release.py": "a7940021e0c4e1182996f20bfef24b33b9737572d62984ce7342f65e8ad8a0f5",
+    "tests_python/test_popl_clean_release.py": "2b99916448bf7f794c8567c4e9f8d8b1d5fb1d357011866ab8bfa7a6040ca79f"
+  },
+  "total": 2464,
+  "worktree": {
+    "dependencies": 39,
+    "equal": true,
+    "manifest": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+    "output_digest": "44f25b31da9b5a0f732de3fad051d0c02370b8d477f2985c812a8d542028d8a8",
+    "production_approved": false,
+    "scope": "worktree",
+    "site": {
+      "count": 2179,
+      "worktree_digest": "bbb89f60db5f4d46a9a809dbad3ee3f0042732862b2f5184b7db4f5b910b94f4"
+    },
+    "source": {
+      "count": 243,
+      "worktree_digest": "f4f959c753c75efb026543813ebdac5a44d98b095ec366157c232c44118bd777"
+    },
+    "total": 2464
+  }
+}

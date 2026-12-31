@@ -1,0 +1,126 @@
+{
+  "matched": {
+    "cases": [
+      {
+        "action": "rebalance",
+        "clocks": [
+          "harvest",
+          "rebalance"
+        ],
+        "cost_wei": 56291606,
+        "delay": 60,
+        "interrupted_after_write": false,
+        "new_nonce": 0,
+        "new_simulations": 4,
+        "old_nonce": 1,
+        "old_reset_retained": true,
+        "order": "before",
+        "retry_seconds": 0,
+        "rpc_count": 1186
+      },
+      {
+        "action": "rebalance",
+        "clocks": [
+          "harvest",
+          "rebalance"
+        ],
+        "cost_wei": 56291606,
+        "delay": 60,
+        "interrupted_after_write": true,
+        "new_nonce": 0,
+        "new_simulations": 4,
+        "old_nonce": 1,
+        "old_reset_retained": true,
+        "order": "before",
+        "retry_seconds": 0,
+        "rpc_count": 1180
+      },
+      {
+        "action": "rebalance",
+        "clocks": [],
+        "cost_wei": 544824,
+        "delay": 60,
+        "interrupted_after_write": false,
+        "new_nonce": 0,
+        "new_simulations": 4,
+        "old_nonce": 1,
+        "old_reset_retained": true,
+        "order": "after",
+        "retry_seconds": 3600,
+        "rpc_count": 1187
+      },
+      {
+        "action": "rebalance",
+        "clocks": [],
+        "cost_wei": 544824,
+        "delay": 60,
+        "interrupted_after_write": true,
+        "new_nonce": 0,
+        "new_simulations": 4,
+        "old_nonce": 1,
+        "old_reset_retained": true,
+        "order": "after",
+        "retry_seconds": 3600,
+        "rpc_count": 1180
+      },
+      {
+        "action": "harvest",
+        "clocks": [
+          "harvest"
+        ],
+        "cost_wei": 6300000,
+        "delay": 60,
+        "interrupted_after_write": false,
+        "new_nonce": 0,
+        "new_simulations": 4,
+        "old_nonce": 1,
+        "old_reset_retained": true,
+        "order": "public_harvest",
+        "retry_seconds": 0,
+        "rpc_count": 1186
+      },
+      {
+        "action": "harvest",
+        "clocks": [
+          "harvest"
+        ],
+        "cost_wei": 6300000,
+        "delay": 60,
+        "interrupted_after_write": true,
+        "new_nonce": 0,
+        "new_simulations": 4,
+        "old_nonce": 1,
+        "old_reset_retained": true,
+        "order": "public_harvest",
+        "retry_seconds": 0,
+        "rpc_count": 1180
+      }
+    ],
+    "fixture": "31e48d57af210573f3e9623ef7a5bbf6fa8f85527c991dad554bc157ce0df6f8",
+    "keeper": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+  },
+  "scope": "Real unsigned monitor in private temporary directories with simulated RPC, inclusion, revocation and write interruption. No live keys or transactions. Reset outstanding. No proof of clean-host takeover.",
+  "ubuntu": {
+    "bundle_sha256": "633150cea00b7d027f7e573a01e676a6582ab1d5554e7f8514a54f341836ed5e",
+    "exit_code": 0,
+    "host": "Ubuntu 24.04.3 LTS",
+    "isolation": [
+      "DynamicUser=yes",
+      "PrivateNetwork=yes",
+      "PrivateTmp=yes",
+      "ProtectSystem=strict",
+      "ProtectHome=yes",
+      "NoNewPrivileges=yes",
+      "PrivateDevices=yes",
+      "MemoryMax=384M",
+      "TasksMax=24",
+      "RuntimeMaxSec=160s",
+      "CPUQuota=100%",
+      "LimitCORE=0"
+    ],
+    "python": "3.12.3",
+    "runner_sha256": "190f2c2c51a8255e91827e93ac99bc146264adbccd885f052c282e82e63aef84",
+    "stderr_bytes": 0,
+    "windows_and_ubuntu_result_sha256": "20c80b27608ca895ef69cda733eae5d170aeb9c8e55f86afaab353b40c77ff0d"
+  }
+}

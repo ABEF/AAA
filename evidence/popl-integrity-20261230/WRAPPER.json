@@ -1,0 +1,37 @@
+{
+  "package": "P12",
+  "result": "PASS isolated synthetic contract-wallet and receiver controls",
+  "method": "testWrappedExit",
+  "source_sha256": {
+    "rehearsal/popl-integrity/wrapper_exit.py": "defd9a2091bb79448ee3633f0ca8eb2ac70db75cc30341b4a68db644b78e6825",
+    "rehearsal/popl-integrity/wrapper_exit.sol.inc": "a51d0b1f8924b89c8270da7220b38ee35936a92756cc7ce866bdb927236575e9"
+  },
+  "input_sha256": {
+    "ready_384_paid_genesis": "61ce0f6acb12e241a333de45d496d38c2ceb477b1ecbffee703a92b5a43f635f",
+    "original_1000_row_review": "2299fd85064a9090018077e686accc966d103fcd26c20468e4c087f20bb93ef5",
+    "role_context": "5ebcb098407e6a13f7738a843aa8badf21cf3952011ccb40e30fa5905debe6b0",
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+    "assembled_test": "537713552bad02d89abf0002f6dfb00e46be94ae88755fd4bb735bab878e1e99"
+  },
+  "log_sha256": "e6432d9b9241234c67b2e4fede3b8e516524370327a1b0d952fa74f1a5b648c2",
+  "ledger": {
+    "all_rows_compared_before_and_after": 1000,
+    "paid_before": 384,
+    "paid_after": 416,
+    "units": ["ETH wei", "ZZZ raw"],
+    "before_raw": ["21461512098166415476", "18350823575520303148892"],
+    "paid_raw": ["1115286561929713535", "953622330604839761900"],
+    "after_raw": ["20346225536236701941", "17397201244915463386992"],
+    "unchanged_for_ordinals_385_to_416": ["LP claimable components in ETH and ZZZ", "royalty weights", "claimable royalties in the only admitted currency, ETH"]
+  },
+  "controls": [
+    "Fixture wallet accepts governance. Former governance direct distribution and unrelated wrapper caller refused.",
+    "Equivalent empty receiver storage with 14 writes fails at 180000 requested gas and succeeds at 500000 in a separate one-wei control. Payout policy remains 180000.",
+    "200000 inner budget stops without payout events. Mixed 32 then pays 30 including an accepting contract. Both rejected pairs remain fully backed.",
+    "385 pays its owner-selected alternate through owner fallback. 387 transfers, former receiver loses authority and new owner receives both legs. Repeat pays zero."
+  ],
+  "isolated_wrapper_call_gas_deltas": {"stop": 103913, "mixed": 2353222, "retry": 469009, "repeat": 343772},
+  "initial_refusal": "The harness queried a currency absent from this fixture. InvalidConfiguration stopped it. The corrected harness checks admitted assets only.",
+  "limitations": "Offline Forge using retained guarded V12 synthetic state and synthetic runtime injection only at unused wallet and receiver addresses. Single-controller test wrapper. Gas deltas are harness measurements. Production wallet integration, provider estimates, execution fees and live receipts remain open. No signing, deployment or sealing."
+}

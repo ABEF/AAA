@@ -1,0 +1,267 @@
+{
+  "scope": "Offline unsigned preparation, private simulations, isolated local receipts, restored projections and intercepted Chrome GETs only.",
+  "assembly": {
+    "build": "guarded-fixed-artwork-20261214",
+    "manifest_sha256": "57c07b96869d320b000088e85c5bd31a576a24ecb45649a2db1fd472f9fdca4c",
+    "name": "PoPL",
+    "offline_only": true,
+    "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "production_approved": false,
+    "sources": 101,
+    "previous_manifest_sha256": "80c566ead38be491a7a0e6ab6ac140cb5f9654f7922890cb90813f94d81ce027",
+    "support_files": 171,
+    "additions": [
+      "frontend_api/read_batch/WalletPrincipalBatch.json",
+      "frontend_api/read_batch/WalletPrincipalBatch.sol",
+      "scripts/plan-principal.py",
+      "zzz_ops/principal_page.py"
+    ],
+    "changes": [
+      "scripts/reconcile-principal.py"
+    ],
+    "equal_other_manifest_fields": true,
+    "verified_helper_sha256": "cc8c4c537b56afeb38b7b2efd3210e065399db274a402ae5f30fa9e837d624da"
+  },
+  "source_sha256": {
+    "rehearsal/popl-return/forks.py": "dfcfd0c0793de5087bb65761071a3927b0952d65e8fee05137beb6c5849a6036",
+    "rehearsal/popl-return/operations.py": "6729efb54d2ff6829f05fcb05070eeb515202de2098f1bfbcebb2e0500778b7f",
+    "rehearsal/popl-return/receipted.py": "96fb31ed0f4e304191cd01af59c9951147ea334bb1c52acd42e4e7f43aaf908a",
+    "rehearsal/popl-return/reorg.py": "a313ca61fc75df417a381e0141c48d461f40f878d9e569f274b3ad95a46d5c61",
+    "rehearsal/popl-return/web.cjs": "b6a8e16b7584cdb833791de3c07b903988988213d4a074a4cedabcf12de502da",
+    "scripts/build-principal-page.py": "856e169871b8efd0fd9d9672950f202478ef9e3b558a38c0bb0406e0634ea7cb",
+    "tests_python/test_principal_pages_and_plans.py": "ed551df721ba849967bcf417f13c49bd1a216d17c928b935a07c3d55b7839367"
+  },
+  "normal_suite_rerun": false,
+  "new_focused_methods": 8,
+  "inventory": {
+    "reused_population_sha256": "925487fb1a79c73e9a092ff069b4442cab9dffe6b4d9d101946b50dd99c146d1",
+    "dense": {
+      "scalar_sha256": "2299fd85064a9090018077e686accc966d103fcd26c20468e4c087f20bb93ef5",
+      "paged_sha256": "482bc9638471e24341ede2c6f87b027f94733d3ddc3824a34e47564e81def8d8",
+      "equal_except_profile": true,
+      "totals": {
+        "paid": 384,
+        "unpaid": 616
+      },
+      "receipts": 0,
+      "rows": 1000
+    },
+    "mined": {
+      "scalar_sha256": "5484f2fab8e35ae9197c84eeb0bfc56ba15ca8f9f63b31c1bab1894a0f6bf3c6",
+      "paged_sha256": "056edf4ffb94c6fd16181e0515e21fa56d5411acb0e1687ebdc994b406067b9d",
+      "equal_except_profile": true,
+      "totals": {
+        "paid": 3,
+        "unpaid": 4,
+        "zero": 3
+      },
+      "receipts": 1,
+      "rows": 10
+    },
+    "dense_calls_with_setup": {
+      "previous_scalar": 8447,
+      "new_paged": 479
+    },
+    "pages": 32,
+    "dense_review_seconds": 5.562,
+    "scalar_execution_reused": true
+  },
+  "unsigned_only": {
+    "fee_scope": "Local test ceilings, synthetic price. No actual payouts in these probes. Only the next group receives a complete preparation.",
+    "partial": {
+      "result_sha256": "bd0fc3fbe321b854eda874040d605eaee14f540df459a6d3b5da0e43901cce01",
+      "elapsed_lab_seconds": 13.891,
+      "local_calls_including_setup": 978,
+      "selected": 32,
+      "probe_gas": "750000",
+      "probes": [
+        {
+          "size": 32,
+          "paid": 7
+        },
+        {
+          "size": 16,
+          "paid": 7
+        },
+        {
+          "size": 8,
+          "paid": 8
+        },
+        {
+          "size": 8,
+          "paid": 8
+        },
+        {
+          "size": 16,
+          "paid": 7
+        },
+        {
+          "size": 8,
+          "paid": 8
+        },
+        {
+          "size": 8,
+          "paid": 8
+        }
+      ],
+      "skipped_status": [],
+      "isolated": 0,
+      "remaining_group_sizes": [
+        8,
+        8,
+        8
+      ],
+      "next_group": {
+        "initial": {
+          "count": 8,
+          "estimate": "63190",
+          "padded_25pct": "78988",
+          "simulated_gas": "750000"
+        },
+        "final": {
+          "count": 8,
+          "estimate": "63190",
+          "padded_25pct": "78988",
+          "simulated_gas": "750000"
+        }
+      }
+    },
+    "mixed": {
+      "result_sha256": "d507b7475f51f425594626279ee0e9e39fc33ada66b5e8bcaf4b8370eb3352c9",
+      "elapsed_lab_seconds": 12.016,
+      "local_calls_including_setup": 714,
+      "selected": 4,
+      "probe_gas": "12000000",
+      "probes": [
+        {
+          "size": 3,
+          "paid": 2
+        },
+        {
+          "size": 1,
+          "paid": 0
+        },
+        {
+          "size": 2,
+          "paid": 2
+        }
+      ],
+      "skipped_status": [
+        "already_paid"
+      ],
+      "isolated": 1,
+      "remaining_group_sizes": [],
+      "next_group": {
+        "initial": {
+          "count": 2,
+          "estimate": "60118",
+          "padded_25pct": "75148",
+          "simulated_gas": "12000000"
+        },
+        "final": {
+          "count": 2,
+          "estimate": "60118",
+          "padded_25pct": "75148",
+          "simulated_gas": "12000000"
+        }
+      }
+    },
+    "recipient_substitution": "Simulated overlay changed between probe and review. Refused state_changed_reconcile_again after 1316 local calls including setup."
+  },
+  "history": {
+    "reused_history_sha256": "a0cac5c3a8c1ac49c03a0819c763f6ddce86cd1ea960425601b253c364070910",
+    "reused_checkpoint_sha256": "2aa70e5061cce606239fe9e5b106d429d95b5b9ed3c1d2b2b2c905d8c77c6e8c",
+    "start_database_sha256": "e61be4a470b0ae79f8efe669f951257d8539d44e388ffee8a2c3045e460a9dda",
+    "checkpoint_block": 25,
+    "rolling_seconds": 86400,
+    "competing_branches": [
+      {
+        "suffix_sha256": "3a6b2c1fb1bb553081a72a82b5478963817a5a409d6e4fe0933113dc5ab4f8e9",
+        "state_sha256": "fa8156c6712d267179d3859220007359fe810b812bc0d9afb95d2b020a90c8f6",
+        "wallet_sha256": "598b9a943dfd77f657c5643737096e0a49ccb79136a438ae91fe37e3c6baac28",
+        "block55_hash": "0x29422e4e87b4577a53043f243fcaa98c0de3c59347e3cae7ebcb3d655be214dc",
+        "common_block51_hash": "0x68161546da722798927ac70e2f83223f1d999451eb861ae2edce6b3c3112b208",
+        "transaction_hashes": [
+          "0x06fe61c12445d7581830aab68c1136cbaa1d52f3ac53c2029d69fff91f61a4a3",
+          "0xead5482158d9a1a52c9961c6b3f583b05a95ff286d4dba60ba2a61a0974434a7",
+          "0x134cda52592a6ad91acceddc5dae09ab2572f505720b20bf66d4049fc816055c",
+          "0x77fa4604aea59881d495a01ef44880111a8170d7baaa7ad6683a7da69ebbb0ca"
+        ],
+        "new_holder_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "new_claim_raw": "8273405957",
+        "claim_currency": "LP ETH",
+        "new_royalties_wei": "61",
+        "wallet_elapsed_lab_seconds": 42.094,
+        "archive_adapter_calls_including_ingest": 2649
+      },
+      {
+        "suffix_sha256": "f259aff07b6667c3995dffa2c73ee375a19fcbe7843c4d9d79a57d0bf246f27e",
+        "state_sha256": "b905f8b34e5743e4d73d9c57d8ae8d37ef8e7585ebc1ae2181fbd8c5df459f34",
+        "wallet_sha256": "27067b51487c355ba5fead718bd581f803d5a0729bbe50f2a461a7b462d6cc0b",
+        "block55_hash": "0xb8ed73bfb1411b1e7fcd666c3b0b2bb0a13dc9cb7debc98dd1335708f4776364",
+        "common_block51_hash": "0x68161546da722798927ac70e2f83223f1d999451eb861ae2edce6b3c3112b208",
+        "transaction_hashes": [
+          "0x60f0b973781462633b3b178ed0d362d9dccc0fca44489f42729d442560f6d75a",
+          "0x229782270f253cb94f4f4aa33d7751b22a9b10488685b33dcef47caf330a512d",
+          "0x8d871aafdc025daf3fbd802f65d43dccd160ac546f14810fd9e659ecfbb78494",
+          "0x23dc428c7e5ff7d61eecae5067b3fd6fcaa8645a22c5bdfa2da59c8b55f2153b"
+        ],
+        "new_holder_ordinals": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "new_claim_raw": "33480",
+        "claim_currency": "token royalty",
+        "new_royalties_wei": "2781",
+        "wallet_elapsed_lab_seconds": 41.031,
+        "archive_adapter_calls_including_ingest": 2668
+      }
+    ],
+    "next_block": [
+      52,
+      56,
+      56,
+      52,
+      56
+    ],
+    "stages": [
+      "prior copy",
+      "A indexed",
+      "ancestor unavailable",
+      "verified rollback then logs unavailable",
+      "B indexed after restart"
+    ],
+    "orphan_hash_rejected": true,
+    "original_database_and_checkpoint_unchanged": true
+  },
+  "chrome": {
+    "first_combined": "NONPASS final simultaneous refresh wait at 15s. Before timeout verified both histories, first wallet, mixed hash refusal, 503 clearing, queue cancellation and recovered second tab.",
+    "concurrent_follow_up": {
+      "verified": true,
+      "raceOnly": true,
+      "api": 40,
+      "failedRefreshes": 0,
+      "concurrentTabs": 2,
+      "cardsPerWallet": 5,
+      "block": 55
+    },
+    "reader_limit_seconds": 120,
+    "only_intercepted_get": true
+  },
+  "limitations": [
+    "Preserve old assembly and raw receipts under original pins. The wallet helper builder is a checkpoint dependency. An attempted edit prevented admission and was reverted exactly. The new page has an independent reproducibility checker.",
+    "First branch reader import resolved another fixture module. Selected the exact checkpoint fixture instead. Initial mined page simulation at projected block 1 correctly refused expected block 51. A missing lab head field then stopped setup. Final check used the authenticated block 51 dump and header.",
+    "Competing histories come from two restored isolated nodes, not a consensus switch. Archive adapter models synthetic creation and ETH registration, one confirmation and captured final states. No active service, live RPC, finality, fee, actual authority or sustained browser-load qualification.",
+    "Harness digests identify final sources. Ancestry loader extracted after mining for the exact-height receipt case. Browser follow-up added race-only selection and changed the test wait. Earlier partial observations retain their original scope.",
+    "No public signing, deployment, sealing, rollout, production readiness or real receiver guarantee."
+  ]
+}

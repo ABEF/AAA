@@ -8,7 +8,7 @@ after exit starts. Historical deployments keep their original rules.
 
 
 **Undeployed candidate; production NOT APPROVED.** Accounting7, custody5, portfolio2,
-direct governance2 and `ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_V10` retain
+direct governance2 and `ZZZ_CANONICAL_SAME_CHAIN_EXACT_LP_SEADROP_FIXED_ART_V12` retain
 the economic rights below. Historical profiles retain their own layouts and
 evidence; no existing local deployment is upgraded. See [current profile boundaries](POSITION_V7.md)
 and [pruning review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/architecture-pruning-20261025/REVIEW.md).
@@ -95,6 +95,17 @@ idle. The next harvest did not restore the missing credit. This establishes
 a conditional accounting defect. Reachability with the actual ZZZ, Permit2,
 pool and periphery remains unqualified.
 
+The [two-bucket check](../evidence/popl-integrity-20261230/BUCKETS.json)
+separates gross fees from principal. For each leg and currency, subtract the
+position's last inside fee growth from current inside growth modulo 2^256,
+multiply by the liquidity for that interval and floor after dividing by
+2^128. Sum only the resulting token units. Repeat at each collection or
+liquidity change. A swap during entry can create a second fee interval
+before shares change. For a populated bucket, check shares against
+`floor(existing shares × net added USD / incumbent USD)` at the same
+valuation point. An empty bucket starts with the net USD amount in 18-decimal
+units. The test takes the synthetic oracle and swap outputs as inputs.
+
 The [separate executor candidate](../profiles/v12-principal-debt/src/ZZZLPPositionExecutor.sol)
 requires measured spending in **both** assets to equal each rounded-up
 principal debt at the pre-pull price and existing ticks for an increase.
@@ -158,6 +169,22 @@ function manually; all actual allocation arithmetic stays on-chain.
 | Reinvestment | Keeper `Compounder.compound` or guarded rebalance reinvests the bucket's compound funds for existing shares. A contribution may release old compound into incumbent idle/NAV, but swaps/deploys only the entrant's budget. | It does not consume holder claim balances or mint another collective membership. Retained attributed idle remains backing, not completed LP deployment. |
 | Buyback | A separate keeper `Buyback.execute` spends only the designated reserve, swaps ETH to ZZZ when required, then verifies the actual ZZZ burn and supply reduction. | It does not depend on a holder claiming. Failed execution reverts reserve release; an allocated 5% is not an executed burn. |
 
+**Reconciling a burn.** Check the confirmed `BoughtAndBurned` event from
+the bound Buyback. The input amount is the debit to the selected currency's
+`Fees.buybackBalance` and `Fees.accounted`. For ETH, the burned amount is
+the ZZZ received from the swap. For direct ZZZ, it equals the input. Verify the
+transaction's own supply reduction and unchanged ending Buyback balances.
+Other transactions in the same block can change block-wide totals. A pending
+transaction still needs receipt recovery. For a confirmed revert, check the
+current reserve, operating limit, token and route before a fresh simulation.
+
+The [offline two-position check](../evidence/popl-offline-20261231/BURN.json)
+verified both burns and 16 rejected operations, including requests exceeding
+the reserve by one unit and failing or incomplete burns after swapping.
+Both LP positions and holder ledgers remained intact. The exercise used
+synthetic balances and depth. Live token behavior and the launch venue still
+need separate verification.
+
 Optional portfolio mode does not change NFT activation or reward weights. Enabling
 permits one residual; disabling requests a later guarded merge. Harvest both
 actual legs until replacement succeeds, combine their actual asset receipts and
@@ -197,7 +224,7 @@ Current [native accounting](NATIVE_ETH_ARCHITECTURE.md) keeps venue ETH as ETH t
 
 The old bridge/pair execution stack, external-custodian exits and remote-fee
 intake are removed. Historical profiles retain their original ledgers and
-decoding. Before retirement, same-pair pool moves and compatible canonicalV10
+decoding. Before retirement, same-pair pool moves and compatible fixed-artwork canonical V12
 handoff remain separate operations. Once collective exit starts, minting and all
 new principal work stop permanently; canonical replacement cannot bypass it.
 
@@ -225,8 +252,9 @@ see [history semantics](FRONTEND_HISTORY.md).
 
 ERC-2981 requests **5% of a marketplace sale** payable to the immutable NFT-owned royalty receiver. Payment cannot be forced by this interface. **100% of distributable receipts** is reserved for eligible activated NFTs in weights Commun x1 / Rare x2 / Legendary x3, independently of LP revenue allocations. LP size and evolution do not change royalty weight. Current owners claim all their NFT's accrued balances.
 
-Native ETH and initially16reviewed exact-transfer/non-rebasing ERC20s have separate
-rarity-weighted original-currency claims; reviewed capacity may increase to64.
+Native ETH and up to 16 initially admitted exact-transfer, non-rebasing ERC-20s
+have separate rarity-weighted original-currency claims. Governance can raise
+reviewed capacity to 64 ERC-20s.
 WETH remains WETH; no royalty swaps, unwraps, oracle quotes or converter binding
 remain. New activation checkpoints incumbents; currency faults defer only that
 currency and protect its earlier cohort. Current owners inherit unpaid rights.
@@ -240,15 +268,20 @@ See [exact allocation](EXACT_ROYALTY_ALLOCATION.md),
 [opening and capacity](ROYALTY_LAUNCH_WINDOW.md) and
 [settlement limits](ROYALTY_SETTLEMENT.md). LP fee conversion/whole-unit books are separate.
 
-Revealed metadata reports the fixed Commun x1 / Rare x2 / Legendary x3 trait even while
-Dormant. Unrevealed weight is `Unrevealed`, not an invented rarity. The economic
-ledger stays weight 0 until activation; `royalty_activated` reports that registration,
-not per-currency readiness or a payment promise. No older royalties accrue to
-newly eligible NFTs.
+The minted artwork displays the fixed Commun ×1, Rare ×2 or Legendary ×3
+trait even while Dormant. Economic weight starts at activation.
+`royalty_activated` reports registration. Check each currency separately.
+NFTs activated before the sale end plus one hour share the opening pool.
+With zero eligible NFTs at the cutoff, opening funds remain unallocated
+until an explicit governance allocation. Later activation alone earns future
+receipts and cannot capture that pool.
 
 ## NFT supply and evolution
 
-Mint supply is capped at 1,000, with exact 600/300/100 rarity quotas. Authenticated VRF words are bound to each NFT/request, and permissionless reveal proceeds strictly in mint order. Draws use remaining quotas; 60/30/10 describes initial odds only. Earlier unavailable randomness blocks later reveals; there is no reroll or administrator bypass.
+The 1,000 fixed artwork slots contain 600 Commun, 300 Rare and 100 Legendary.
+The NFT assigns traits at mint using a public ordinal order. Check
+`artworkOrderHash()` and `artworkAtOrdinal(ordinal)`. Mint order is predictable.
+With an incomplete sale, only the minted prefix counts toward actual supply.
 
 Evolution follows current marked LP share NAV, including attributed idle and compounding reserves, excluding claimable rewards and donations. Enhanced defaults to$1,000 and Singularity$10,000; governance may change these display-only increasing thresholds through ProtocolPolicy without changing economic rights. A decline can lower evolution while activation, collective membership and rarity royalties remain. Stale/oracle or parked-custody valuation is unavailable, not a zero-price observation. After confirmed collective closure, Exited5 has verified zero remaining LP and the terminal `LP exited` label using existing Activated artwork. This does not remove royalties or earned rewards.
 
@@ -258,7 +291,7 @@ Rebalancing uses configured range/deviation/cooldown, fresh valuation and bounde
 
 Governance may irreversibly start [collective holder return](HOLDER_COLLECTIVE_EXIT.md) while paused. Final harvested fees keep the fixed allocation; pending 5% compound joins that bucket's principal. Each NFT receives its frozen share of actual ETH/ZZZ, including idle and reinvested compound, by deterministic raw-unit apportionment. Earned LP/royalty liabilities, buyback reserves, donations and quarantines are excluded. The operator closes and allocates bounded batches, then sends direct payouts to current owners; normal recipients take no action. A rejecting or unusually expensive receiver is deferred without blocking others, with retry or owner-selected fallback as exceptional recovery. Receipt cannot be forced for every address. Unpaid rights follow NFT transfer; a paid NFT cannot be paid twice. LP earnings end after all LP closes, while NFTs and future royalty shares remain.
 
-Whole-collection handoff is separate and requires compatible accounting7/canonicalV10 while LP is still operating; it is blocked permanently once collective exit starts. No issuer exchange, bridge or post-exit canonical import is implemented. Failed venues/tokens, gas and recipient behavior can prevent or delay settlement. Actual operating rehearsals and independent review remain release gates.
+Whole-collection handoff is separate and requires compatible accounting7 and fixed-artwork canonical V12 peers while LP is still operating; it is blocked permanently once collective exit starts. No issuer exchange, bridge or post-exit canonical import is implemented. Failed venues/tokens, gas and recipient behavior can prevent or delay settlement. Actual operating rehearsals and independent review remain release gates.
 
 Governance is immediate: the selected wallet/Safe calls modules directly, with
 its own signature/nonce policy. There is no protocol timelock, queued executor

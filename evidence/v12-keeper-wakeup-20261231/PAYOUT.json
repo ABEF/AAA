@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "scope": "P12 offline direct payout history with two Ready inventories and independent local RPC reads",
+  "release_sha256": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "source_sha256": {
+    "scripts/check-principal-interval.py": "ffd73240dab207a69bb720baf782211a6f225afa9be6c8fcbd63a53e51f30fc7",
+    "tests_python/test_principal_interval.py": "1c785ce99390d1eb236db7cc1bbab1840422c8bf7ef7c20c91453810684316db",
+    "scripts/reconcile-principal.py": "007b67a2308266f40c30d34aae48077312397f57f6dc443723ebe39f79a3791a",
+    "rehearsal/popl-integrity/payout_interval.py": "885323f6213a61dd7c808033df74f2831631eb34de048f033049b1f52b4c73d9",
+    "rehearsal/popl-integrity/receipt_turnover.py": "fb01dd0e832ca6ff2a8792e523b56178096728083ae7e3fa5ba06b9b05122819",
+    "rehearsal/popl-complete/settle.py": "e27d8ac9f909b57fa345ec2042843b8bab6bda74a1054562ea5cdbbf890dcde7",
+    "rehearsal/popl-dense/receipts.py": "db03da4d2c87114586672ad039ee0f291474156b99d60496436e90a32253c69b",
+    "rehearsal/popl-integration/joined.py": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+    "rehearsal/popl-integration/bundle.py": "743bb4006b3ca664f5993475958a9748e64ae37aa92db15666d0a8e3d1ce2400",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70"
+  },
+  "prior_cut_sha256": "bb6ecce4865cca98b0e7bf1b7c722f7806a4b11c6ffbe2224f486af419bb023b",
+  "input_sha256": {
+    "seed": "925487fb1a79c73e9a092ff069b4442cab9dffe6b4d9d101946b50dd99c146d1",
+    "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5"
+  },
+  "private_result_sha256": "70bfe41e178fd6c51350828a4107fe7c004e1888f259b16f5972414bf70b59d9",
+  "interval": {
+    "blocks": 6,
+    "transactions": 6,
+    "direct_outcomes": {
+      "deferred": 2,
+      "distribution": 3,
+      "no_event": 3,
+      "owner_claim": 1,
+      "paid": 3
+    },
+    "omitted_direct_refusals": 4,
+    "before_sha256": "b6101560517925de57a63faa86f9d5b04031e7ab2f3d77432b9fb0c417bd045e",
+    "after_sha256": "ac287d543064e441b16fede21ee355351f2553247c08973c8434a079bbbf4c35",
+    "history_sha256": "d3bbee151bb87256c377356c4850138102846b88cb371a05202fbb72d5886df2",
+    "reviewed_reverts": 0
+  },
+  "ledger": {
+    "positions": 1000,
+    "units": [
+      "wei",
+      "ZZZ raw"
+    ],
+    "paid_before": 384,
+    "paid_after": 387,
+    "unpaid_after": 613,
+    "outstanding_before": [
+      "21461512098166415476",
+      "18350823575520303148892"
+    ],
+    "outstanding_after": [
+      "21356795545863033705",
+      "18261144687843337529476"
+    ],
+    "delta": [
+      "104716552303381771",
+      "89678887676965619416"
+    ],
+    "paid_ordinals": [
+      385,
+      387,
+      388
+    ],
+    "deferred_twice": [
+      386
+    ],
+    "transferred": [
+      385,
+      386
+    ]
+  },
+  "checks": [
+    "Fresh PID-fenced Anvil with pre-existing 384-paid state. Two complete schema 2 Ready reports with fresh pinned static pages.",
+    "One rejecting receiver, one paid NFT transfer, silent already-paid call, direct owner fallback and a mixed distribution.",
+    "Ordered block bodies, separate hash lists, filtered logs, transaction receipts and all NFT allocations matched. Exact remaining ETH and ZZZ matched actual balances.",
+    "Each of four single omitted direct calls refused with omitted_direct_call including the successful silent call.",
+    "10 distinct focused Python methods across development. Separate synthetic status-zero and 32-batch controls."
+  ],
+  "limitations": [
+    "Loopback chain ID 4663 only. Different reads of one node cannot establish independence across providers or production finality.",
+    "Starts in Ready. No pending, indirect or wrapped-send proof. No public payment, deployment, sealing or service adoption."
+  ],
+  "ready_for_submission": false
+}

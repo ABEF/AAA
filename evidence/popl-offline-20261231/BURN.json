@@ -1,0 +1,87 @@
+{
+  "build": "guarded-fixed-artwork-20261214",
+  "compiler_output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "earlier_attempts": [
+    {
+      "detail": "Persistent Forge mockFunction remained active during recovery and triggered InvalidState. No production code change. Use clearable call mocks for recovery and defer persistent faults until the end.",
+      "log_sha256": "98f0d3f4fba5cc66190b101d10e901c9f5e891ca1c6bf8b890da10d4a0ce3a88",
+      "result": "NONPASS"
+    },
+    {
+      "detail": "14 cases before independent token probes and excess reserve controls. Counts overlap.",
+      "log_sha256": "7d0918324668ee72fa1a48fabec9a2e466d00ea2479d8dcdceb42fce11b0e5c1",
+      "result": "superseded partial coverage"
+    }
+  ],
+  "execution": "Single isolated Forge testMaximum(), no RPC. Only each execute call is capped at 19000000 gas. The runner aggregate is not an estimate or a production fee.",
+  "fixture": {
+    "active": 1000,
+    "checkpoint_sha256": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+    "genesis_sha256": "74237375134d2630c8e53d691cf60f5401490f229e18956b8ee866fd85ab681d",
+    "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+    "main": 8,
+    "residual": 9,
+    "royalty_assets_including_eth": 65,
+    "state": "synthetic funding, prices, liquidity and token storage",
+    "zzz_runtime_keccak": "0x3d5ba33c3a94f655c16348011ff2c72f6ce8085239454ce4a6c4bf284e84a597"
+  },
+  "generated_test_sha256": "21835482dece2697e8cd382b44a6ce7d7d315f142ecd69ba24ee855bb2bb6f28",
+  "inputs_sha256": {
+    "rehearsal/popl-integrity/burn_verify.py": "a4d29e26341e69446dcda33220671e0ffcdbdadfb9531a7dbdb84027cec25612",
+    "rehearsal/popl-integrity/burn_verify.sol.inc": "77e2850f34ca6f8b6c36cc0a5dc532ec77f3d23a3326543dfb5432b6682d87e1",
+    "rehearsal/popl-integrity/turnover.py": "94b984c88f50671b372fa9658aaa5523edfab9cab40d0655dc6d31f76aea2190",
+    "rehearsal/v12-replacement/Maximum.t.sol": "36b31173aef17f7df413df2477707cf411ebeda3290f22f00f4e6e4d90cf9e0d",
+    "rehearsal/v12-replacement/maximum.py": "2e012d1c74c51ecec289494e7c15ab1f186bd73bc07038ea8f892130a4629546"
+  },
+  "invariants": [
+    "Vault owns both unchanged nonzero raw liquidity positions",
+    "unchanged bucket, total shares, secondary ID and custody epoch",
+    "compound and dust unchanged, fee accounting and surplus reconcile",
+    "both LP and all 65 royalty liabilities and backing balances unchanged",
+    "writes observed at Fees, none at Membership, Vault, NFT, Rewards, RoyaltyRewards or Migration"
+  ],
+  "limits": "No live token state, pool selection, real prices, provider, fees, delivery, keeper scheduling or sustained-operation qualification. No claim that dishonest balance and supply getters are detectable.",
+  "manifest_sha256": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "offline_only": true,
+  "pass": true,
+  "production_approved": false,
+  "qualification": "P08 / P02 fixed ZZZ buybacks with both LP legs open",
+  "refusals": {
+    "both": [
+      "operating limit zero",
+      "reserve plus one unit despite sufficient other backing",
+      "no-op burn",
+      "burn revert",
+      "supply reduction without token debit",
+      "debit without supply reduction",
+      "one unit less than requested on both sides"
+    ],
+    "controls": "Reverting probes independently measured no-op and three malformed token deltas. Persistent burn selector replacements were installed only after both normal burns.",
+    "count": 16,
+    "direct_only": [
+      "unauthorized caller"
+    ],
+    "eth_only": [
+      "injected swap revert"
+    ],
+    "rollback": "Before and after every rejected call compare spot, portfolio fingerprint, total supply, both fee ledgers, Fees, Buyback and PoolManager balances."
+  },
+  "run_log_sha256": "e105157e9824192b97a82048e10c33591c44db2146e67292dcd8fa87cfc90796",
+  "source_check": "All 101 assembled content hashes match the manifest. The test reuses the guarded allocation, not a new deployment.",
+  "success": {
+    "checks": [
+      "actual reserve cash, accounted and buyback debit match input",
+      "unchanged other reserve and Buyback balances",
+      "PoolManager ETH and ZZZ movements reconcile",
+      "supply reduction agrees with exactly one BoughtAndBurned per call"
+    ],
+    "direct_burned_raw_zzz": "414934707303236096",
+    "eth_acquired_and_burned_raw_zzz": "601432961172659331",
+    "eth_input_wei": "421362450933016",
+    "supply_reduction_raw_zzz": "1016367668475895427"
+  },
+  "tools_sha256": {
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  }
+}

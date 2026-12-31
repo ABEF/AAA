@@ -1,0 +1,246 @@
+{
+  "date": "2026-12-30",
+  "purpose": "PoPL browser, HTTPS and unsigned previews under concurrent wallet reads",
+  "approved_for_production": false,
+  "signing": false,
+  "deployment": false,
+  "service_adoption": false,
+  "release_manifest_sha256": "e7095a922d1aa29582e4f4dfcc35ceb51a69aa30e3c0dd6e40f93f03e1b83be6",
+  "base_routing_archive_sha256": "ecdf0def1c7efc3e723ff57827a421098d0d643775fdd3fa7a3616ee605121f3",
+  "previous_routing_evidence_sha256": "ba198cce5289c6556cf17c044233a36025f8f805d49b82769cf0e6fcb4bbf9ee",
+  "lab_sources_at_pass": {
+    "rehearsal/popl-browser/bootstrap.py": "4041b682d6a71b90a9894812a306e68c09008b659fd2452669bfd119f5ad3331",
+    "rehearsal/popl-browser/client.py": "04db7fba90434439d852186cfbcaedc61ea0e41c83ce5c678ccd611b6f268d63",
+    "rehearsal/popl-browser/driver.cjs": "99411843a19a7124991f450bae79928b5c9efe4b8a41baf0d2118dc849660890",
+    "rehearsal/popl-browser/load.py": "bb89a802079ea3a39c42fb7831a6972f44f580777205cab65d111bd5346cd248",
+    "rehearsal/popl-browser/pack.py": "3b5258dfcad287e864d6bcd1ef31bafcf9eb4ca26c5c12e5d1690c61564010a3",
+    "rehearsal/popl-browser/portfolio.py": "d9e4adcfe40134496e294842fed87ce5dab5d9b2b3fef9f14b4dfd48acfef657",
+    "rehearsal/popl-browser/preview.py": "27d65f037eeaa7e65ec8a2acb501a6eec521470d6838660260921e5a7c5c6c21",
+    "rehearsal/popl-browser/ubuntu.py": "7f465a174339aa515860fa65804e4926b4ef54e3704e90b1a9c7e6e2687ea6d1",
+    "rehearsal/popl-browser/wire.py": "db4c5308adfbb53175cf789b3152aae703aaaa1443424bac244abb6650fbb9be"
+  },
+  "composition": {
+    "matching_service_files": 163,
+    "website_pins": 11,
+    "artwork_files": 12,
+    "locations_sha256": "32615c73eb1c6785b17330e7303bd01766b74edc36ebc1d2ccb29987942b7f00",
+    "profile": "root /v1",
+    "overlay": "Only lab release.js supplies ephemeral synthetic identities. No site or released configuration changed.",
+    "history_fixture": "Original committed test_frontend_history.py from the routing archive. Dirty working copy excluded.",
+    "history_fixture_sha256": "fc9028d56b41cbc03ea9161c19d775cc1edf1f831bf06dcd571e97ab42db6e20"
+  },
+  "scope": {
+    "server": "Isolated Ubuntu. Private Nginx TLS and three loopback HTTP handlers calling Projection, ActivationTransactions and Transactions.",
+    "client": "Windows Chrome with fresh sandboxed Playwright context, no provider or extension. SSH pipe forwards the TLS stream. Independent IP, certificate and ephemeral public key checks.",
+    "synthetic": "Chain 31337. Fixed block 99. New SQLite history and checkpoint at block 21. Synthetic RPC, balances, execution trace, gas and simulation responses. Real HTTP, unsigned builders and browser validation.",
+    "owners": 2,
+    "nfts": 3,
+    "active": 2,
+    "dormant": 1,
+    "assets": 3,
+    "history_seconds": 86400,
+    "snapshot_seconds": 120,
+    "budgets": {
+      "activation_gas": 32000000,
+      "claim_gas": 12000000,
+      "headroom_percent": 20
+    },
+    "browser": "Owner with #2 active and #3 dormant. Fixture LP $700 and 40 wei claimable ETH. 100 ETH activation, 5 ETH growth, single ETH LP claim, four unique LP/royalty rights across three currencies, exact 100 ZZZ approval. Test prices only.",
+    "load": "Two separate Ubuntu loopback peers. Check fixed ownership, checkpoint, LP, amounts by asset and source, 24-hour and all-time earnings. Overlap counts preview method intervals intersecting a read method interval.",
+    "timing": "browser_ready measures lookup. browser_complete measures subsequent previews through expiry and clear. max_ms measures server method time. Timings not additive across processes.",
+    "exclusions": [
+      "No native Ubuntu browser, public provider, live chain or real transaction execution.",
+      "Direct service adapters with concurrent slots and request budgets. No spawned worker-pool saturation or process supervisor proof.",
+      "Static small fixture only. No sustained, production ingress, shared-IP, moving-head or maximum mixed load qualification."
+    ]
+  },
+  "initial_refusal": {
+    "bundle_sha256": "f043a99036b136700db88f2e930285fdeb0bc1ee7970bf923e4b2d89ac358fcc",
+    "bytes": 2014657,
+    "members": 248,
+    "status": 1,
+    "receipt": [
+      {
+        "stage": "lab",
+        "unit": "poplv12-79a8a236d6",
+        "archive": "f043a99036b136700db88f2e930285fdeb0bc1ee7970bf923e4b2d89ac358fcc"
+      },
+      {
+        "stage": "isolated",
+        "ubuntu": "24.04",
+        "python": "3.12.3",
+        "memory_cap": 536870912,
+        "private": true
+      },
+      {
+        "stage": "refused",
+        "phase": "listeners",
+        "failures": [],
+        "error": "AttributeError",
+        "where": [
+          [
+            "ubuntu.py",
+            "run",
+            127
+          ],
+          [
+            "load.py",
+            "__init__",
+            90
+          ]
+        ]
+      },
+      {
+        "stage": "exit",
+        "status": 1,
+        "passed": false
+      }
+    ],
+    "cleanup": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "client_input_absent": true
+    }
+  },
+  "correction": "The load generator expects the whole fixture. Passing its nested portfolio failed before browser startup. Only lab/ubuntu.py changed in the remote archive.",
+  "successful_rehearsal": {
+    "bundle_sha256": "38fc98d75d9158aaf74e0c89c9e2159cd3a52d9e23a5c1cfcfb461ffa9d3a4c4",
+    "bytes": 2014652,
+    "members": 248,
+    "status": 0,
+    "receipt": [
+      {
+        "stage": "lab",
+        "unit": "poplv12-fdc126bd49",
+        "archive": "38fc98d75d9158aaf74e0c89c9e2159cd3a52d9e23a5c1cfcfb461ffa9d3a4c4"
+      },
+      {
+        "stage": "isolated",
+        "ubuntu": "24.04",
+        "python": "3.12.3",
+        "memory_cap": 536870912,
+        "private": true
+      },
+      {
+        "stage": "browser_ready",
+        "elapsedMs": 4636,
+        "gets": 5,
+        "cards": 2
+      },
+      {
+        "stage": "browser_action",
+        "kind": "activate",
+        "elapsedMs": 447,
+        "count": 1
+      },
+      {
+        "stage": "browser_action",
+        "kind": "increase",
+        "elapsedMs": 464,
+        "count": 1
+      },
+      {
+        "stage": "browser_action",
+        "kind": "claim",
+        "elapsedMs": 136,
+        "count": 1
+      },
+      {
+        "stage": "browser_action",
+        "kind": "all",
+        "elapsedMs": 178,
+        "count": 4
+      },
+      {
+        "stage": "browser_action",
+        "kind": "approval",
+        "elapsedMs": 194,
+        "count": 1
+      },
+      {
+        "stage": "readers",
+        "result": {
+          "primary": {
+            "summary": 4,
+            "aggregate": 4,
+            "card": 6
+          },
+          "secondary": {
+            "summary": 5,
+            "aggregate": 5,
+            "card": 4
+          },
+          "exact_checks": 28
+        }
+      },
+      {
+        "stage": "browser_complete",
+        "chrome": "159.0.8154.113",
+        "gets": 5,
+        "posts": 5,
+        "elapsedMs": 74414,
+        "expiryObserved": true,
+        "shiftedClock": false,
+        "unchanged": true,
+        "cleared": true
+      },
+      {
+        "stage": "routing",
+        "statuses": {
+          "200": 38
+        },
+        "calls": {
+          "reader.protocol": 1,
+          "reader.wallet_summary_all": 10,
+          "reader.wallet_aggregate": 10,
+          "reader.card_at": 12,
+          "entry.prepare": 3,
+          "transactions.prepare": 1,
+          "transactions.plan_claims": 1
+        },
+        "max_ms": 378,
+        "overlap": 2
+      },
+      {
+        "stage": "complete",
+        "passed": true,
+        "api": {
+          "peak_bytes": 40632320,
+          "limit_bytes": 536870912,
+          "events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        }
+      },
+      {
+        "stage": "exit",
+        "status": 0,
+        "passed": true
+      }
+    ],
+    "cleanup": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "client_input_absent": true
+    }
+  },
+  "local_followup": {
+    "client_sha256": "155582520d1ca0d6ec86d6657d65d511f6cf541d7dc34fff5186a479de7e2774",
+    "change": "Cleanup only. Unwind independent resources after partial failures and only delete a client input created by this invocation.",
+    "checks": [
+      "successful cleanup",
+      "pre-existing input preserved",
+      "browser launch failed",
+      "pipe join failed",
+      "process termination error",
+      "broken stdin",
+      "bounded wait expired"
+    ],
+    "scope": "Isolated mock process controls with real disposable files. No repeat of browser or server tests."
+  }
+}

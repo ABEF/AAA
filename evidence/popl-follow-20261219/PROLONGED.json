@@ -1,0 +1,780 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "calls": 11634,
+  "checks": {
+    "backed_currencies": 65,
+    "checks": [],
+    "claims": [
+      {
+        "blocked": true,
+        "deferred": 6,
+        "lp": 2,
+        "paid": 3,
+        "repeat_nonzero": 0,
+        "selected": 9,
+        "trials": 2
+      },
+      {
+        "blocked": true,
+        "deferred": 4,
+        "lp": 2,
+        "paid": 2,
+        "repeat_nonzero": 0,
+        "selected": 6,
+        "trials": 2
+      },
+      {
+        "blocked": true,
+        "deferred": 2,
+        "lp": 0,
+        "paid": 2,
+        "repeat_nonzero": 0,
+        "selected": 4,
+        "trials": 2
+      },
+      {
+        "blocked": false,
+        "deferred": 0,
+        "lp": 0,
+        "paid": 2,
+        "repeat_nonzero": 0,
+        "selected": 2,
+        "trials": 1
+      }
+    ],
+    "cycles": [],
+    "external_code": "0x6341044e5aaf187ce406941db87e4159afa4f22c937605ea1c285029ed821bb8",
+    "group_size": 20,
+    "no_draft_remaining": 2,
+    "oracle": [
+      {
+        "accounts": 1000,
+        "currency": 62,
+        "cursor": 1,
+        "funded_raw": "7498",
+        "paid_raw": "17",
+        "rights_sha256": "559e3fb66a3003919a3759f8500825e6c1beba7cc938859d9ad417dc5db0012e",
+        "unpaid_raw": "7481"
+      },
+      {
+        "accounts": 1000,
+        "currency": 63,
+        "cursor": 1499,
+        "funded_raw": "8996",
+        "paid_raw": "20",
+        "rights_sha256": "777acbd1dd39572c6f9ae034147c75349313de8fe3c039284281494cdf4d8613",
+        "unpaid_raw": "8976"
+      }
+    ],
+    "reader": "0x4c5b7e03f170a8698aadbc6285551976210dbc2065e6f72ffdc98daf5c3c1c8f",
+    "receipts": [
+      [
+        63,
+        "1498",
+        999
+      ],
+      [
+        62,
+        "1501",
+        999
+      ],
+      [
+        63,
+        "1501",
+        999
+      ],
+      [
+        63,
+        "1501",
+        1000
+      ],
+      [
+        62,
+        "3001",
+        1000
+      ],
+      [
+        63,
+        "1500",
+        1000
+      ]
+    ],
+    "recovery": [
+      {
+        "currency": 63,
+        "day": 3,
+        "newcomer_old_units": 0,
+        "raw_discovered": "2999"
+      }
+    ],
+    "release": {
+      "browser": 11,
+      "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "keeper": {
+        "approval": false,
+        "scope": "named source files only",
+        "source_count": 38,
+        "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+      },
+      "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+      "services": 166
+    },
+    "repayments": [
+      [
+        62,
+        17,
+        "15"
+      ],
+      [
+        62,
+        999,
+        "2"
+      ],
+      [
+        63,
+        17,
+        "18"
+      ],
+      [
+        63,
+        999,
+        "2"
+      ]
+    ],
+    "royalties": [],
+    "scalar_checks": 200,
+    "scope": "Synthetic ERC20 and simulated time. No production token."
+  },
+  "contributions": [
+    {
+      "asset": "ZZZ",
+      "checks": {
+        "added_liquidity": "4761066652262971967",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            1354848553251,
+            135484855325108
+          ],
+          [
+            0,
+            72429755834487
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1448595116689757
+          ]
+        ],
+        "gross_principal": [
+          "38443306578178902",
+          "32581563434173123484"
+        ],
+        "incumbent_nav": "119075786109431767910143",
+        "issued_shares": "114088512793117041548",
+        "marginal_lp_usd": "124220842245741842361",
+        "net_usd": "124221680897228308368",
+        "residual_liquidity": "7342984110329039851803",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      },
+      "elapsed": 86400,
+      "gas": {
+        "estimate": 22884225,
+        "margin": 4538930,
+        "padded": 27461070,
+        "trace_gas": 21439764
+      },
+      "growth": false,
+      "ordinal": 1000,
+      "positions": 2,
+      "rights": "8d8eb7ff36439cb9e186080bf02c6961173cb491b5067efe5aa9c14a89d05471",
+      "usd": 125
+    },
+    {
+      "asset": "ETH",
+      "checks": {
+        "added_liquidity": "2176270104632144913",
+        "approvals_reconciled": true,
+        "backed_both_assets": true,
+        "compound_released": [
+          [
+            0,
+            0
+          ],
+          [
+            14830928222,
+            0
+          ]
+        ],
+        "fee_checkpoints": [
+          [
+            0,
+            0
+          ],
+          [
+            296618564445,
+            0
+          ]
+        ],
+        "gross_principal": [
+          "17572349937847869",
+          "14892908580001888551"
+        ],
+        "incumbent_nav": "119199930987439871953164",
+        "issued_shares": "52149223261963039582",
+        "marginal_lp_usd": "56780934923954277758",
+        "net_usd": "56781001334374987827",
+        "residual_liquidity": "7342984110329039851803",
+        "royalty_weight": 1,
+        "unchanged_incumbent": true
+      },
+      "elapsed": 259200,
+      "gas": {
+        "estimate": 9675633,
+        "margin": 20389240,
+        "padded": 11610760,
+        "trace_gas": 9224733
+      },
+      "growth": true,
+      "ordinal": 1000,
+      "positions": 2,
+      "rights": "5d46e50da88704304f2c7dd2ac2666c259e077e9f6521440dbb6e5732f73615a",
+      "usd": 57
+    }
+  ],
+  "deployment": false,
+  "elapsed_seconds": 2851201,
+  "final_rights": {
+    "active": 1000,
+    "active_by_weight_1_2_3": [
+      600,
+      300,
+      100
+    ],
+    "allocation_nodes": 4094,
+    "deposit_usd": "110072000000000000000001",
+    "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+    "minted": 1000,
+    "owner_count": 2,
+    "rights_sha256": "5d46e50da88704304f2c7dd2ac2666c259e077e9f6521440dbb6e5732f73615a",
+    "royalty_weight": 1500,
+    "shares": "109528623180957666117016"
+  },
+  "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "guarded_costs": [
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57525,
+      "cap": 24000000,
+      "estimate": 46020,
+      "padded": 57525,
+      "trace_gas": 46020
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57525,
+      "cap": 24000000,
+      "estimate": 46020,
+      "padded": 57525,
+      "trace_gas": 46020
+    },
+    {
+      "action": "read outage",
+      "call_gas": 55143,
+      "cap": 24000000,
+      "estimate": 44114,
+      "padded": 55143,
+      "trace_gas": 44114
+    },
+    {
+      "action": "mock receipt",
+      "call_gas": 40890,
+      "cap": 24000000,
+      "estimate": 32712,
+      "padded": 40890,
+      "trace_gas": 32712
+    },
+    {
+      "action": "mock receipt",
+      "call_gas": 45535,
+      "cap": 24000000,
+      "estimate": 36428,
+      "padded": 45535,
+      "trace_gas": 36428
+    },
+    {
+      "action": "approve exact ZZZ",
+      "call_gas": 36107,
+      "cap": 24000000,
+      "estimate": 28885,
+      "padded": 36107,
+      "trace_gas": 28885
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57510,
+      "cap": 24000000,
+      "estimate": 46008,
+      "padded": 57510,
+      "trace_gas": 46008
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 61025,
+      "cap": 24000000,
+      "estimate": 48820,
+      "padded": 61025,
+      "trace_gas": 48820
+    },
+    {
+      "action": "mock receipt",
+      "call_gas": 40890,
+      "cap": 24000000,
+      "estimate": 32712,
+      "padded": 40890,
+      "trace_gas": 32712
+    },
+    {
+      "action": "lab trader approval",
+      "call_gas": 57467,
+      "cap": 24000000,
+      "estimate": 45973,
+      "padded": 57467,
+      "trace_gas": 45973
+    },
+    {
+      "action": "trade into residual",
+      "call_gas": 421883,
+      "cap": 24000000,
+      "estimate": 337506,
+      "padded": 421883,
+      "trace_gas": 270005
+    },
+    {
+      "action": "trade back",
+      "call_gas": 359852,
+      "cap": 24000000,
+      "estimate": 287881,
+      "padded": 359852,
+      "trace_gas": 230305
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50510,
+      "cap": 24000000,
+      "estimate": 40408,
+      "padded": 50510,
+      "trace_gas": 40408
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50510,
+      "cap": 24000000,
+      "estimate": 40408,
+      "padded": 50510,
+      "trace_gas": 40408
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 54025,
+      "cap": 24000000,
+      "estimate": 43220,
+      "padded": 54025,
+      "trace_gas": 43220
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 54025,
+      "cap": 24000000,
+      "estimate": 43220,
+      "padded": 54025,
+      "trace_gas": 43220
+    },
+    {
+      "action": "harvest",
+      "call_gas": 1492668,
+      "cap": 24000000,
+      "estimate": 1194134,
+      "padded": 1492668,
+      "trace_gas": 1010384
+    },
+    {
+      "action": "transfer NFT",
+      "call_gas": 70609,
+      "cap": 24000000,
+      "estimate": 56487,
+      "padded": 70609,
+      "trace_gas": 56487
+    },
+    {
+      "action": "restrict buyer",
+      "call_gas": 54817,
+      "cap": 24000000,
+      "estimate": 43853,
+      "padded": 54817,
+      "trace_gas": 43853
+    },
+    {
+      "action": "restore reads",
+      "call_gas": 33468,
+      "cap": 24000000,
+      "estimate": 26774,
+      "padded": 33468,
+      "trace_gas": 21974
+    },
+    {
+      "action": "royalty checkpoint",
+      "call_gas": 223705,
+      "cap": 24000000,
+      "estimate": 178964,
+      "padded": 223705,
+      "trace_gas": 169254
+    },
+    {
+      "action": "mock receipt",
+      "call_gas": 40890,
+      "cap": 24000000,
+      "estimate": 32712,
+      "padded": 40890,
+      "trace_gas": 32712
+    },
+    {
+      "action": "royalty checkpoint",
+      "call_gas": 120853,
+      "cap": 24000000,
+      "estimate": 96682,
+      "padded": 120853,
+      "trace_gas": 91772
+    },
+    {
+      "action": "mock receipt",
+      "call_gas": 45535,
+      "cap": 24000000,
+      "estimate": 36428,
+      "padded": 45535,
+      "trace_gas": 36428
+    },
+    {
+      "action": "royalty checkpoint",
+      "call_gas": 142485,
+      "cap": 24000000,
+      "estimate": 113988,
+      "padded": 142485,
+      "trace_gas": 94575
+    },
+    {
+      "action": "verified browser selection",
+      "call_gas": 1576973,
+      "cap": 12000000,
+      "estimate": 1314144,
+      "padded": 1576973,
+      "trace_gas": 1223637
+    },
+    {
+      "action": "repeat selection",
+      "call_gas": 516716,
+      "cap": 12000000,
+      "estimate": 430596,
+      "padded": 516716,
+      "trace_gas": 417802
+    },
+    {
+      "action": "verified browser selection",
+      "call_gas": 1438260,
+      "cap": 12000000,
+      "estimate": 1198550,
+      "padded": 1438260,
+      "trace_gas": 1105598
+    },
+    {
+      "action": "repeat selection",
+      "call_gas": 418148,
+      "cap": 12000000,
+      "estimate": 348456,
+      "padded": 418148,
+      "trace_gas": 338343
+    },
+    {
+      "action": "verified browser selection",
+      "call_gas": 451877,
+      "cap": 12000000,
+      "estimate": 376564,
+      "padded": 451877,
+      "trace_gas": 315277
+    },
+    {
+      "action": "repeat selection",
+      "call_gas": 323018,
+      "cap": 12000000,
+      "estimate": 269181,
+      "padded": 323018,
+      "trace_gas": 208523
+    },
+    {
+      "action": "restore transfers",
+      "call_gas": 33412,
+      "cap": 24000000,
+      "estimate": 26729,
+      "padded": 33412,
+      "trace_gas": 21929
+    },
+    {
+      "action": "mock receipt",
+      "call_gas": 40890,
+      "cap": 24000000,
+      "estimate": 32712,
+      "padded": 40890,
+      "trace_gas": 32712
+    },
+    {
+      "action": "royalty checkpoint",
+      "call_gas": 117353,
+      "cap": 24000000,
+      "estimate": 93882,
+      "padded": 117353,
+      "trace_gas": 88972
+    },
+    {
+      "action": "verified browser selection",
+      "call_gas": 369489,
+      "cap": 12000000,
+      "estimate": 307907,
+      "padded": 369489,
+      "trace_gas": 297794
+    },
+    {
+      "action": "repeat selection",
+      "call_gas": 256214,
+      "cap": 12000000,
+      "estimate": 213511,
+      "padded": 256214,
+      "trace_gas": 203398
+    },
+    {
+      "action": "transfer NFT",
+      "call_gas": 70609,
+      "cap": 24000000,
+      "estimate": 56487,
+      "padded": 70609,
+      "trace_gas": 56487
+    }
+  ],
+  "initial_accounts": "54c191dc558962327ac8eedb418a4a948b822782ac4c4acfbbd0072f5ff827a8",
+  "maintenance": [
+    {
+      "action": "harvest",
+      "backing_sha256": "5808e163d75e8a603780efe3350bede8abf534e3f4374f68a95da9331b8252db",
+      "elapsed": 259200,
+      "new": [
+        2,
+        3
+      ],
+      "old": [
+        2,
+        3
+      ],
+      "receipts": [
+        [
+          "187857785200417411",
+          "284167490155370190297"
+        ]
+      ],
+      "rights": "5d46e50da88704304f2c7dd2ac2666c259e077e9f6521440dbb6e5732f73615a"
+    }
+  ],
+  "positions": [
+    {
+      "active": 999,
+      "clock": 1796301014,
+      "elapsed": 0,
+      "event": "initial 999",
+      "ids": [
+        2,
+        3
+      ],
+      "liquidity": [
+        "2744160994898056865663",
+        "7342984110329039851803"
+      ],
+      "raw": [
+        [
+          "22157874507181820046",
+          "18779063736493617525255"
+        ],
+        [
+          "23738981877817530163",
+          "0"
+        ]
+      ],
+      "sqrt_x96": "2939631466311460808092743349901",
+      "ticks": [
+        [
+          68200,
+          79400
+        ],
+        [
+          72600,
+          75200
+        ]
+      ]
+    },
+    {
+      "active": 1000,
+      "clock": 1796301014,
+      "elapsed": 86400,
+      "event": "activation",
+      "ids": [
+        2,
+        3
+      ],
+      "liquidity": [
+        "2748922061550319837630",
+        "7342984110329039851803"
+      ],
+      "raw": [
+        [
+          "22196213850833007909",
+          "18811788421703601080455"
+        ],
+        [
+          "23738981877817530163",
+          "0"
+        ]
+      ],
+      "sqrt_x96": "2939635598457983669166541205121",
+      "ticks": [
+        [
+          68200,
+          79400
+        ],
+        [
+          72600,
+          75200
+        ]
+      ]
+    },
+    {
+      "active": 1000,
+      "clock": 1796301014,
+      "elapsed": 259200,
+      "event": "growth",
+      "ids": [
+        2,
+        3
+      ],
+      "liquidity": [
+        "2751098331654951982543",
+        "7342984110329039851803"
+      ],
+      "raw": [
+        [
+          "22213815506803433572",
+          "18826640985751348740379"
+        ],
+        [
+          "23738981877817530163",
+          "0"
+        ]
+      ],
+      "sqrt_x96": "2939634435666501615540666084864",
+      "ticks": [
+        [
+          68200,
+          79400
+        ],
+        [
+          72600,
+          75200
+        ]
+      ]
+    },
+    {
+      "active": 1000,
+      "clock": 1796301014,
+      "elapsed": 259200,
+      "event": "harvest",
+      "ids": [
+        2,
+        3
+      ],
+      "liquidity": [
+        "2751098331654951982543",
+        "7342984110329039851803"
+      ],
+      "raw": [
+        [
+          "22213815506803433572",
+          "18826640985751348740379"
+        ],
+        [
+          "23738981877817530163",
+          "0"
+        ]
+      ],
+      "sqrt_x96": "2939634435666501615540666084864",
+      "ticks": [
+        [
+          68200,
+          79400
+        ],
+        [
+          72600,
+          75200
+        ]
+      ]
+    }
+  ],
+  "production_approved": false,
+  "public_transactions": 0,
+  "refusals": [
+    [
+      "previous holder",
+      "Unauthorized"
+    ],
+    [
+      "LP and royalty followed by restriction",
+      "Restricted"
+    ]
+  ],
+  "sealing": false,
+  "state_diff_sha256": "b00e6ffa7d9ec1424cef781deee847ed99186c72dd72faf13a40e27eb7a5ef5a"
+}

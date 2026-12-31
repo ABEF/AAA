@@ -1,0 +1,111 @@
+{
+  "cases": {
+    "distinct": {
+      "generated_test_sha256": "1ec7f28e6d5dd5153948cebb4bb8fbf5d1bdbaddb83b00951c8c2cb7c3910890",
+      "genesis_sha256": "74237375134d2630c8e53d691cf60f5401490f229e18956b8ee866fd85ab681d",
+      "log_sha256": "781ff29ead59232f4a6c2f2aa1bc6037665d9aa978c3fc615cfb0908f755c95e",
+      "measured_subset": {
+        "commit": 13265283051,
+        "funded_abort": 13277093201
+      },
+      "observed": {
+        "abort delta": 102837,
+        "backing": "0x0d13e1c28d338040983af1baee5ac619592ce88db1999688dce72c776580c0f1",
+        "commit delta": 6216438,
+        "different holders": 1000,
+        "effective owner payouts": 8,
+        "export group high": 5730638,
+        "export group sum": 3700289782,
+        "finishAbort delta": 2186886,
+        "frozen rights": "0xa7e4abaf6846cdb25382fe687fd10b7657116e46dfda3912f80586f6d0bb1812",
+        "fund checkpoint": 36,
+        "fund sum": 18216462,
+        "funding legs": 71,
+        "import group high": 15659363,
+        "import group sum": 9540560369,
+        "original page calls": 18034,
+        "outer groups": 2450,
+        "parked ETH": 17896333685750432494,
+        "parked ZZZ": 50407573041434589655125,
+        "positive funding legs": 71,
+        "records": 72104,
+        "restored rights": "0xa7e4abaf6846cdb25382fe687fd10b7657116e46dfda3912f80586f6d0bb1812",
+        "resume export": 32064,
+        "resume import": 32064,
+        "return checkpoint": 36,
+        "return sum": 15736865,
+        "shared state root": "0x216bbb159a6bb3a7d9077eb42eadb546c29d07fdf11f72012edbb46c647b5c17",
+        "successor rights": "0xa7e4abaf6846cdb25382fe687fd10b7657116e46dfda3912f80586f6d0bb1812"
+      },
+      "subset_wei_at_historical_base": {
+        "commit": "265305661020000000",
+        "funded_abort": "265541864020000000"
+      }
+    },
+    "mixed": {
+      "generated_test_sha256": "1ebe953285a106e4f16886d1156e180b77e1b1d81d8daaa545dd2498f47e4d64",
+      "genesis_sha256": "74237375134d2630c8e53d691cf60f5401490f229e18956b8ee866fd85ab681d",
+      "log_sha256": "154606513e746ccb0355cb8ded54b8442c06cc12c1a94f5df10c341849918c1d",
+      "measured_subset": {
+        "commit": 13256566802,
+        "funded_abort": 13268376937
+      },
+      "observed": {
+        "abort delta": 102831,
+        "backing": "0x0d13e1c28d338040983af1baee5ac619592ce88db1999688dce72c776580c0f1",
+        "commit delta": 6216432,
+        "different holders": 600,
+        "effective owner payouts": 8,
+        "export group high": 5730632,
+        "export group sum": 3700283004,
+        "finishAbort delta": 2186871,
+        "frozen rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a",
+        "fund checkpoint": 36,
+        "fund sum": 18216462,
+        "funding legs": 71,
+        "import group high": 15659355,
+        "import group sum": 9531850904,
+        "original page calls": 18034,
+        "outer groups": 2450,
+        "parked ETH": 17896333685750432494,
+        "parked ZZZ": 50407573041434589655125,
+        "positive funding legs": 71,
+        "records": 72104,
+        "restored rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a",
+        "resume export": 32064,
+        "resume import": 32064,
+        "return checkpoint": 36,
+        "return sum": 15736865,
+        "shared state root": "0xc44d180f45733cc22de2f852a57edb5b87c33414f1e025f3c5083db1ac7000e0",
+        "successor rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a"
+      },
+      "subset_wei_at_historical_base": {
+        "commit": "265131336040000000",
+        "funded_abort": "265367538740000000"
+      }
+    }
+  },
+  "direct_plan": {
+    "commit": {
+      "calldata_bytes": 15100680,
+      "calls": 18114
+    },
+    "funded_abort": {
+      "calldata_bytes": 15105512,
+      "calls": 18186
+    }
+  },
+  "example_uri_bytes": 40,
+  "price_scenario": {
+    "block": 136067201,
+    "source_sha256": "4eb0dbeb111c6852db903828949f97d611fc0964ab952a8892a7005dccd68e11",
+    "wei_per_gas": 20000000
+  },
+  "production_approved": false,
+  "scope": [
+    "Measured group execution, per-leg funding calls and terminal calls only. Includes test helper overhead and shared warm state. No production grouping mechanism.",
+    "Historical rate for arithmetic only. Not a fee estimate, lower bound or funding recommendation. No V11 gas used.",
+    "Direct call counts cover freeze onward. Costs exclude preparation, freeze, settlement, import finalization, intrinsic calldata and posting fees, wallet overhead, retries, finality and downtime.",
+    "Two owner layouts of 1000 active NFTs. One pinned synthetic paired graph, no real escrow, broadcast or sealing."
+  ]
+}

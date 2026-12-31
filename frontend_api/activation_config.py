@@ -108,6 +108,25 @@ class ActivationConfig:
             raise ValueError('Accounting5 requires confirmation3, execution quality1 and LP routing2')
         if self.rebalance_confirmation_version == 3 and projection.accounting_version not in (5,6,7):
             raise ValueError('Confirmation3 cannot relabel an historical deployment')
+        self.entry_rpc_batch = 'entry_rpc_batch' in config
+        if self.entry_rpc_batch:
+            from frontend_api.entry_rpc_batch import validate
+            validate(projection, self, config)
+            fields.add('entry_rpc_batch')
+        self.entry_http_reuse = 'entry_http_reuse' in config
+        if self.entry_http_reuse:
+            flag = config['entry_http_reuse']
+            if (type(flag) is not int or flag != 1 or not self.entry_rpc_batch or
+                    projection.canonical_schema != 12 or projection.lineage is not None or
+                    projection.wallet_transport_batch):
+                raise ValueError('Entry connection reuse requires grouped original V12 preparation')
+            fields.add('entry_http_reuse')
+        self.entry_binding_batch = 'entry_binding_batch' in config
+        if self.entry_binding_batch:
+            flag = config['entry_binding_batch']
+            if type(flag) is not int or flag != 1 or not self.entry_http_reuse:
+                raise ValueError('Entry binding reads require the original V12 grouped connection')
+            fields.add('entry_binding_batch')
         _keys(config, fields, 'activation configuration')
         if type(config['schema']) is not int or config['schema'] not in (1,2):
             raise ValueError('Unsupported activation configuration schema')
@@ -271,6 +290,10 @@ class ActivationConfig:
     def verify(self, p, block, used_tokens, *, include_bounds=False, timestamp=None, execution_observation=None):
         """All reads use the parent's one confirmed canonical hash."""
         pins = {role: c.address for role, c in {**p.contracts, **self.contracts}.items()}
+        original = p
+        if self.entry_rpc_batch:
+            from frontend_api.entry_rpc_batch import configuration
+            p = configuration(p, self, block, pins, MODULES)
         def read(role, signature, *args, count=1):
             return p._call(pins[role], signature, *args, block=block, words=count)
         for role, contract in self.contracts.items():
@@ -365,8 +388,15 @@ class ActivationConfig:
                     expected_version=getattr(p, 'protocol_policy_version', 1))
             except (ValueError,TypeError,KeyError) as exc:
                 raise ProjectionError('Reviewed contribution-policy binding differs') from exc
+        assets = set(used_tokens)
+        if self.entry_rpc_batch:
+            p.rpc.finish()
+            if not assets.issubset(self.tokens):
+                raise ProjectionError('Input/pool currency is not reviewed')
+            from frontend_api.entry_rpc_batch import prices as price_view
+            p = price_view(original, self, block, pins['oracle'], assets)
         prices = {}; bounds = {}
-        for target in set(used_tokens):
+        for target in assets:
             if target not in self.tokens: raise ProjectionError('Input/pool currency is not reviewed')
             t = self.tokens[target]
             if target != ZERO:
@@ -392,6 +422,9 @@ class ActivationConfig:
                 price = int(read('oracle','price(address)',target)[0],16)
                 if not 0 < price <= 10**36: raise ProjectionError('Invalid governed oracle price')
             prices[target] = price
+        if self.entry_rpc_batch:
+            p.rpc.finish()
+            p = original
         for target, data, expected in self.call_pins:
             if p.rpc.call('eth_call',[{'to':target,'data':data},block]) != expected:
                 raise ProjectionError('Reviewed dependency getter changed')

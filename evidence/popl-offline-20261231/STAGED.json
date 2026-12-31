@@ -1,0 +1,176 @@
+{
+  "actual_index_build": {
+    "dependencies": 39,
+    "equal": true,
+    "index_matches": true,
+    "manifest": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+    "output_digest": "44f25b31da9b5a0f732de3fad051d0c02370b8d477f2985c812a8d542028d8a8",
+    "production_approved": false,
+    "scope": "index",
+    "site": {
+      "count": 2179,
+      "differing": [],
+      "index_digest": "bb11d1db486f3ca5a44116f577fd461a8acb4b0b8e1812d5a195d035a130f418",
+      "missing": []
+    },
+    "source": {
+      "count": 243,
+      "differing": [],
+      "index_digest": "a9f2eb0b6f164fb43abe323ae69233ac391bb40ad31a1a4ce8c1b45e3655176c",
+      "missing": []
+    },
+    "total": 2464
+  },
+  "changed_inputs": 25,
+  "checker_sha256": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+  "checkout_receipt_sha256": "70465ebbee0f11f7d47616824366bbc646f5c0417eb9dbf45e44eb91ac2f4c6b",
+  "deployment": false,
+  "earlier_release_json_sha256": "d59de4f084d799f11496fefaba528020be266ecfa7f9e0692d2ae15fe16740f3",
+  "limits": [
+    "Reused the reviewed guarded compiler output. No recompile or platform, provider, signer or runtime acceptance.",
+    "The release selection does not freeze unrelated Git entries or prove a commit or publication. Repeat in clean approved checkouts.",
+    "Only the changed inputs were separately exported via checkout-index using temporary core.autocrlf=false and core.eol=lf. The working and indexed .gitattributes are not identical in AAA. No changes to Git configuration."
+  ],
+  "manifest_sha256": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "production_approved": false,
+  "public_transactions": 0,
+  "python_imports": {
+    "checker_sha256": "eb09d6a808d0c54bf811ce484e1c36f0ef2a3acc229696dd25a653f33ff69eb7",
+    "method": "scripts/check-python-publication.py --index",
+    "source_count": 612,
+    "sources_digest": "4816b40cb4a61e79aea5ead478751d4fbba2d9e68da7bb000f380e5eefca558f",
+    "static_imports_pass": true
+  },
+  "scope": "Offline check of the actual AAA and AAA-website Git indexes on main. The starting indexes are recorded in RELEASE.json. The two final input maps match the independently exercised scratch maps. Only the required release inputs enter the build.",
+  "sealing": false,
+  "staging": {
+    "site": {
+      "exported_hashes_match": true,
+      "modified_inputs": {
+        "v12/app.js": {
+          "previous_sha256": "f3c4de21b0d1044635520d7adcb7f249b6e8b2b4eac6333fbaf74ae4f4ceaeb5",
+          "staged_sha256": "4f8cdba5aab9249de3335a221335f7a505e5a01b1673de2e0ad44df06ce2420a"
+        },
+        "v12/claims.js": {
+          "previous_sha256": "579c1214848be764692ca7838c3007441c0b781afb9709782d302adaae25fd4a",
+          "staged_sha256": "208f8dd986cd4875fb8aaec6259ba9cb03718f3c62a9943ad157deeb2b147943"
+        },
+        "v12/prepare.js": {
+          "previous_sha256": "e85272ab89c6211c843e05d83d8a7d7ac751a703d1c8739304a7fe1a48f40d20",
+          "staged_sha256": "e7a6ff1f05b1bfa0523e5e9e0165f9729b29f76dbc31c83660cc30a273bdc036"
+        },
+        "v12/reader.js": {
+          "previous_sha256": "47a6925df9708e3997e587336f2ac80c26313c07b37c765e954db5a40b0ba62a",
+          "staged_sha256": "65a1480cc28ea6ceb2940f426c0a78c8cd1ceeba7dc125d8ead1f50afcd63e2d"
+        },
+        "v12/transport.js": {
+          "previous_sha256": "0fd53200316400651745610b29c62cd8348fb26a592ede3e78d4f01060b8a3a2",
+          "staged_sha256": "fa05eb56e65d9dd4cbd37347bfb2c5ea8f0c8fd69c6f4fd07d1688ead9fd4cfb"
+        }
+      },
+      "other_index_entries_preserved": 5915,
+      "paths_with_distinct_worktree_attributes": [],
+      "previous_index_digest": "3caca518e94289cf79044b271bd1b92d7d9fc58910afcbef7db55556600ee7ce",
+      "selected_differing_after": 0,
+      "selected_missing_after": 0
+    },
+    "source": {
+      "exported_hashes_match": true,
+      "modified_inputs": {
+        "evidence/v12-keeper-wakeup-20261231/INDEX.json": {
+          "previous_sha256": null,
+          "staged_sha256": "1599f8cc30f9ed1bdaa6c49b95406f653dc36464acca8a5db4967f948549d9ed"
+        },
+        "frontend_api/activation.py": {
+          "previous_sha256": "5a60fae14b7cfd67239671ab08f53e7ff170517c0067a8ea526ffa6993d1b4f8",
+          "staged_sha256": "53664f9a85b363c6a63cb30ff9934cf9f238c0a784fb8dfc0c0d22367d83a110"
+        },
+        "frontend_api/activation_config.py": {
+          "previous_sha256": "b8b01117a5d5dcdfd4670c4ae75fa86595c8ebf8fd681d00f10ba8d4d764ff99",
+          "staged_sha256": "6035ef09c0afccaf6a43c5d893ae0c8350d84beae5c3c7af62c17943b4d3d07d"
+        },
+        "frontend_api/entry_binding_batch.py": {
+          "previous_sha256": null,
+          "staged_sha256": "24eb0bf60ee5dc291c53295ac2d28b018fa7c9ecc006001a8ac0bc0e7cec22f0"
+        },
+        "frontend_api/entry_rpc_batch.py": {
+          "previous_sha256": null,
+          "staged_sha256": "d603c75f8a03db06052d4e01ee57650ab5a8417cfdd80739fdf88712431decca"
+        },
+        "frontend_api/fixed_artwork.py": {
+          "previous_sha256": "e07fd8be69d44a4221a0c23fb65f258a8c9c9cb3fd90e101affa5e1d72b7bf34",
+          "staged_sha256": "2fd2e2b985f663d6e3c3ca6e29f7824bcc673194aa1c966b2847bd1421dc018d"
+        },
+        "frontend_api/read_batch.py": {
+          "previous_sha256": "f802294e5f310f1f0066c9b042cd441c47e5cbc9e474bc9af03dba6c4b05a1a4",
+          "staged_sha256": "c74f6a6f9cc41507a7d59a274d2d7e135d89951478a4d734b898e7aa6948047d"
+        },
+        "frontend_api/read_batch/WalletEntryBatch.json": {
+          "previous_sha256": null,
+          "staged_sha256": "9ce9cb142d7b2d77838bb7f1cdd4f505e8458ade2323c8be3cc95d531c68e2e7"
+        },
+        "frontend_api/read_batch/WalletEntryBatch.sol": {
+          "previous_sha256": null,
+          "staged_sha256": "9994a51cdb11bf7a651d09c437e9d2875840cb6bbed4cc4acdf92d43b5b9693c"
+        },
+        "frontend_api/server.py": {
+          "previous_sha256": "1d9bc1c962791f0574a705d0243455ebca1cb8a96cf3614ac760bcc5c0907d57",
+          "staged_sha256": "73736a6abf4703a315e611cb121a021b8a38e5cee605c28c9431caf6d3f93eb4"
+        },
+        "frontend_api/service.py": {
+          "previous_sha256": "db04f953e8f8f44c458f5b34dbec493d2a834d135b66935cb0cd158be806efb9",
+          "staged_sha256": "e3277a2d482813ab11ce921ab926dbdfc650b621e387c17a6432039695f73b73"
+        },
+        "frontend_api/worker.py": {
+          "previous_sha256": "d9d227c9f89bb6229fffe66eea0be6d2995123bccd20abdd87f2523a7eab0818",
+          "staged_sha256": "9b5a9a7e703d8b7132314503930545f2c5e265872e030e32b30568df74a739d7"
+        },
+        "keeper/health.py": {
+          "previous_sha256": "5bfdf6efb3ea0e7941efc42dcdf515ecf6083073002d88b98e19cf93a1c9c203",
+          "staged_sha256": "4af0feb426662c0eaeb7d5c00c1517aab021a3a2bd4be86dc890b832e1281791"
+        },
+        "keeper/monitor.py": {
+          "previous_sha256": "eaf195c27fa428aaec48e60e78e6d8cb3e282a982f2f8d52ee790bb8a321557c",
+          "staged_sha256": "14e3c3d7e613b0fbeea0d9c96b38b51d59db44bbd39d762aeeaf1a474f23e0f3"
+        },
+        "rehearsal/v12-keeper/verify.py": {
+          "previous_sha256": "b9c7d016cc5ded49d6a1e7bfecff9cc0a66aec8286b3cbf9c0d4ee73d56788a7",
+          "staged_sha256": "bb1b3bc6d222b9606081574b10f2e7ca41c8dc7b06afffaef937ce20ad50c3b9"
+        },
+        "release/popl.json": {
+          "previous_sha256": "57c07b96869d320b000088e85c5bd31a576a24ecb45649a2db1fd472f9fdca4c",
+          "staged_sha256": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1"
+        },
+        "scripts/check-guarded-v12-consumers.py": {
+          "previous_sha256": "6d2ffa44b2dc2b7c022b3d785d85b8f6a06c89d62cafb8fcbc843bd16b812ccd",
+          "staged_sha256": "b8bd1fc052d57483befce181947c1fd3976be3e420bca178759f07aa2d1371db"
+        },
+        "scripts/popl-release.py": {
+          "previous_sha256": "bfa6e6881de5606071f280d6156c39a68e946627c63a10fdfeb5231fe1ef3c82",
+          "staged_sha256": "a7940021e0c4e1182996f20bfef24b33b9737572d62984ce7342f65e8ad8a0f5"
+        },
+        "scripts/reconcile-principal.py": {
+          "previous_sha256": "a1361fc1adeeff1cb2de8502bd753bd619d6f2aee0c87acf0f763bb28aea9def",
+          "staged_sha256": "007b67a2308266f40c30d34aae48077312397f57f6dc443723ebe39f79a3791a"
+        },
+        "zzz_ops/management_base.py": {
+          "previous_sha256": "029c275f5ccebd3f542404816618daba8d24836df4dbce5678ef3ad1d1e04b9f",
+          "staged_sha256": "679108a86cabe14620bbd10f42344bd4666f43e2c58a5a33f3a6811dd4521b2b"
+        }
+      },
+      "other_index_entries_preserved": 12015,
+      "paths_with_distinct_worktree_attributes": [
+        "evidence/v12-keeper-wakeup-20261231/INDEX.json",
+        "frontend_api/activation_config.py",
+        "frontend_api/entry_binding_batch.py",
+        "frontend_api/entry_rpc_batch.py",
+        "frontend_api/read_batch/WalletEntryBatch.json",
+        "frontend_api/read_batch/WalletEntryBatch.sol",
+        "zzz_ops/management_base.py"
+      ],
+      "previous_index_digest": "786f4ffcf0138879f5eab00253a0e15c3f7546977e42dbf8801c2f1ea98ad5ed",
+      "selected_differing_after": 0,
+      "selected_missing_after": 0
+    }
+  }
+}

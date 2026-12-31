@@ -1,0 +1,23 @@
+{
+  "scope": "Offline timing comparison of the V12 operation review from the synthetic RPC. No live writer, submission or journal adoption.",
+  "source_sha256": {
+    "scripts/check-observation-window.py": "30e643b544a787974cb7e698d5f8f17f1c27e8c434816c372cd8f39b17c73f4f",
+    "tests_python/test_observation_window_check.py": "33031949130c38e9ea0dd263576883b43365c22546f810bc0ed3f9ae365a8794",
+    "keeper/operation_review.py": "66dfcbd9a8a14d28405b49288b090834649b8a3294e821b43b61da4eac74a8c3",
+    "keeper/monitor.py": "eaf195c27fa428aaec48e60e78e6d8cb3e282a982f2f8d52ee790bb8a321557c",
+    "tests_python/test_keeper_v12_review.py": "f8f152c19135670d054f1d698a14461675f9e265b2e953bdbd2e7b65b8436597",
+    "keeper/rebalance_confirmation.py": "20c16651c14065c5676ef308d59c3c7bdaeb9ad0ef350dfba9c55db2ea1bbad0",
+    "zzz_ops/rebalance_confirmation.py": "77a41f2520be5d5c6768505e7bfe75f68db79d37f611062750ecd02f58185331",
+    "evidence/popl-integrity-20261230/MARKET_COST.json": "b40173589dfcc8ed7b3c245669168dafc90e90ee35b4891d3a4c627c167b7a9b"
+  },
+  "command": "python -B -m unittest tests_python.test_observation_window_check",
+  "matched": [
+    "test_paid_branch_599_to_600_and_mature_recheck",
+    "test_cooldown_and_strict_gap_are_independent",
+    "test_expiry_precedes_nominal_maturity_without_renewal",
+    "test_reject_stale_mixed_unmatched_and_unobserved",
+    "test_cli_crossing_and_invalid_input"
+  ],
+  "actual_writer_qualified": false,
+  "production_approved": false
+}

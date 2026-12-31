@@ -16,6 +16,77 @@ guarded graph. The largest of six projected Entry calls used a padded estimate
 of 27,648,878 gas. These branches used synthetic feeds and gas prices. Live
 fee estimates, finality, wallet submission and marketplace refresh remain open.
 
+### Recheck ZZZ spending between reviews
+
+An allowance belongs to the wallet and Entry address. It covers the wallet's
+NFTs collectively. A prepared contribution reserves none of it. Two open
+tabs can both see enough ZZZ and allowance. Before reviewing another action,
+resolve any submitted transaction, then reread the confirmed balance and
+`ZZZ.allowance(wallet, Entry)` and prepare a fresh contribution.
+
+| Change since review | What to do |
+| --- | --- |
+| Allowance falls below the requested ZZZ | Review one replacement `approve(Entry, amountRaw)` for the full input in smallest units (18 decimals in this fixture). A top-up of the difference would overwrite the allowance with that smaller amount. Confirm, then request a new Entry preview. |
+| A smaller contribution spends part of an approval | Check the remaining allowance. Reuse it only if sufficient. Discard the larger draft and refresh the NFT, pool, terms and fees. |
+| NFT transferred after approval | Stop the former owner's flow. The approval stays with that wallet. The new owner must prepare under their own address. |
+| Governance changes entry terms, including restoring previous values | Obtain the fresh `ProtocolPolicy.entryFingerprint()` and independently review the terms and website pin. Restoring the old minimum still changes its revision. Replace the stale review. |
+| User abandons a confirmed approval | Check for pending contributions first. The owner can separately revoke remaining allowance with `ZZZ.approve(Entry, 0)` and verify the receipt and allowance. |
+
+A failed contribution rolls back its own token and LP changes. An earlier
+successful approval is a separate transaction and survives. These checks do
+not remove network gas or guarantee that a pending transaction will succeed.
+
+The [isolated race checks](../evidence/popl-offline-20261231/ENTRY.json) use
+the candidate unsigned review modules with synthetic state and two open LP
+positions. One branch compares a partial approval, NFT transfers and revised
+minimums. The other spends the smaller of two overlapping growth drafts
+first. Keep these cases separate from hosted latency and wallet signing.
+
+### Listener configuration
+
+For the [paired reader](OPERATOR_MANUAL.md#pair-the-reader-and-unsigned-previews),
+the activation listener uses the dedicated preview projection. Bind its exact
+projection digest. Keep GETs on the reader's separately verified digest.
+
+The optional [grouped entry policy](OPERATOR_MANUAL.md#group-activation-and-growth-reads)
+takes integer `entry_rpc_batch: 1` in the schema 2 activation policy only.
+This changes its configuration identity. Omission retains scalar transport.
+Group up to 16 independent rows at one canonical block. Verify the NFT
+ordinal and current owner first. Then group fixed-artwork traits, weight,
+status and pool configuration. Runtime, admission, price and execution
+checks precede the contribution terms. Read every repeated policy value
+independently. Resolve custody before choosing the initial-range or
+existing-portfolio checks. Only for ZZZ, group current LP value, balance
+and allowance before deciding whether to simulate approval. Retain the
+per-row chain checks, direct probe, final simulation, gas estimate, native
+balance and closing canonical checks. See [the six measured paths](../TODO.md#grouped-entry-checks).
+Refuse invalid groups or missing rows without a fallback draft. Preserve
+the 25-second budget, exact caller floors and gas headroom. Consult the
+[measured scope](../TODO.md#grouped-contribution-previews) before adoption.
+
+With both grouping and TLS reuse, [`entry_binding_batch: 1`](OPERATOR_MANUAL.md#verify-the-reduced-entry-request-count)
+optionally submits the fixed sealed links, configuration and existing
+portfolio bindings as separate constructor-only `eth_call` proofs.
+Each getter still executes via `STATICCALL` and consumes its logical
+read budget. The helpers check exact word lengths. The worker verifies
+the sealed plan, targets, chain, count and every decoded result before
+using them. Keep one preflight per physical RPC row, including each helper.
+No mutable state is shared between stages. The original authority, price,
+physical-leg, contribution, simulation, gas and finality checks remain.
+Only full original V12 previews can opt in. Never substitute this policy
+for a reviewed deployment or submit a constructor as a transaction.
+See [the request counts](../TODO.md#entry-binding-reads) and [Ubuntu qualification limits](../TODO.md#ubuntu-entry-binding-checks).
+
+The additional integer `entry_http_reuse: 1` requires that grouped policy
+and the original V12 projection. It uses direct verified HTTPS and keeps
+a private connection only through one preview. It changes the activation
+policy identity. Omission retains the original transport. See
+[setup, provider checks and rollback](OPERATOR_MANUAL.md#reuse-one-connection-per-entry-preview).
+HTTP is restricted to loopback tests. Neither option changes claim or
+wallet transport. The [Robinhood screen](OPERATOR_MANUAL.md#check-entry-tls-against-robinhood)
+uses live dependency reads and discarded simulations. Its timing replay
+uses synthetic PoPL state. Neither authorizes production preparation.
+
 Use the [mint3 read configuration](FRONTEND_API.md#fixed-artwork-v12) and include
 `projection_sha256` in the activation configuration as described in the
 [operator procedure](OPERATOR_MANUAL.md#prepare-a-v12-backend). Inherit

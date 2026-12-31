@@ -1,0 +1,534 @@
+{
+  "clean_index": {
+    "dependencies": 39,
+    "equal": true,
+    "manifest": "57c07b96869d320b000088e85c5bd31a576a24ecb45649a2db1fd472f9fdca4c",
+    "output_digest": "d50bd378ae397382218051a28089f9dc7cc9d82b5f3735243737ea3406e7ff1f",
+    "site": {
+      "count": 2179,
+      "index_digest": "3caca518e94289cf79044b271bd1b92d7d9fc58910afcbef7db55556600ee7ce"
+    },
+    "source": {
+      "count": 239,
+      "index_digest": "0f039cdc829c14c9535b72ccc97243d70ac330f0ee22077a6ced341d2610d61d"
+    },
+    "total": 2460
+  },
+  "earlier_refusals": [
+    "pay01 historical block lookup failed before any payout. The corrected lab supplies canonical local headers at earlier heights.",
+    "ret01 expected a new scan to start at ordinal 1. The resumed cursor was 51. The corrected check preserves that cursor and verifies wraparound."
+  ],
+  "exit": {
+    "anvil_receipts": [
+      {
+        "block": 2,
+        "evidence_sha256": "789f67329e12a557f8da2e3a1a8264a36378fb6f5d1fe0138a0c2e7a390cd6a4",
+        "gas": 73803,
+        "hash": "0x41b253e2078858cf52fb4a32b56f1d2606128afe91d0a36b60f4134a1f8ab717",
+        "purpose": "transfer"
+      },
+      {
+        "block": 3,
+        "evidence_sha256": "57d8da390fa3a272a736b74074fddb5891800e0ea534c56f8ad482e2bdf7e7be",
+        "gas": 56487,
+        "hash": "0xccfe160993a4d68f7fe389b6a6f8661873b9345b51d991a9cbb291625e661b06",
+        "purpose": "transfer"
+      },
+      {
+        "block": 4,
+        "evidence_sha256": "ef712432bf0566c6256135710d77507aeb70ccb4478c6b9f6ceb8a1d8ccec6a5",
+        "gas": 2052736,
+        "hash": "0x3a4b70a63c323fd0de416b406b26dc61f9639c05331650ac1c7b98130778aea0",
+        "purpose": "payout"
+      },
+      {
+        "block": 5,
+        "evidence_sha256": "bfc58d36a4dad6c0cc7f2c3b362dad6a0155ce0d34906ea14979c2ca42c9d0b0",
+        "gas": 145181,
+        "hash": "0x9a48fba5f0faabe857a228cf2e34849d72ec130a437a207b956b12a1b5ae9e6c",
+        "purpose": "payout"
+      },
+      {
+        "block": 6,
+        "evidence_sha256": "052ed668b7179355b39f734cf5d8a125082d2655eacb23bcfe746a0911d924e8",
+        "gas": 2033243,
+        "hash": "0x161b2594e5e83861ed35c7d4b00792d52a1c1b4e6d8c43e5df4935fe60517d9f",
+        "purpose": "payout"
+      },
+      {
+        "block": 7,
+        "evidence_sha256": "b69d118ee86f61d685029d31cc0d6e285a40c6ab4fc89e764ee7d9a0358d9363",
+        "gas": 2033195,
+        "hash": "0x7dc47956fa368bd48d5266789f8004e7d08b802dc70a3958946f9314a059514d",
+        "purpose": "payout"
+      },
+      {
+        "block": 8,
+        "evidence_sha256": "3436e728930a90689991a5b49cb661d928e1a28b02eb19511b35b01fe0b8cf91",
+        "gas": 54439,
+        "hash": "0xb2551b14911efe41b19512bf62562e073011b4f9cb492d0e410be5973219d565",
+        "purpose": "transfer"
+      },
+      {
+        "block": 9,
+        "evidence_sha256": "88dd965264ca7b53a04605e700ed03080227df6832c816ccc7d848b955cbbda5",
+        "gas": 56487,
+        "hash": "0xe23cf780155832d5287aa32d9b2a66f7a7db1bbddba8d11c724c47e74edc301f",
+        "purpose": "transfer"
+      },
+      {
+        "block": 10,
+        "evidence_sha256": "35d29be5ab48147da410efe45d70f135b810c8f25582ef5e5a4dff997f518ac5",
+        "gas": 2040519,
+        "hash": "0xf51972a7a915a11e4dcf8d455af3b6a644f6334b069a0112233171298e52fbbd",
+        "purpose": "payout"
+      },
+      {
+        "block": 11,
+        "evidence_sha256": "aa4c839577e17a0a646f7e38fc12f35cf3e542c498e2bc007aa69c441a8f6628",
+        "gas": 2033219,
+        "hash": "0xbfd59b55cc7e349990dd820fcd61ba1fb08a33a981db65304df914e052fa20ad",
+        "purpose": "payout"
+      },
+      {
+        "block": 12,
+        "evidence_sha256": "808ef728cd7778dc9eba7f6b55d57fb79f074a8a23a4ef2ae7efa6f6fbbeb01a",
+        "gas": 2033219,
+        "hash": "0x7d93327c9a9c1dd0f574c5332fc31904441dc78009e18904764ddaa0289b3514",
+        "purpose": "payout"
+      },
+      {
+        "block": 13,
+        "evidence_sha256": "5659d45b1d1692aea411219c9b106b2a48c66264abe3c8aa3c5dcc2af062b3f6",
+        "gas": 2033231,
+        "hash": "0xe0f2bb76280f738d8b2ff9f78635c05ac9b6e068dd510b97598e216633dd751f",
+        "purpose": "payout"
+      },
+      {
+        "block": 14,
+        "evidence_sha256": "f7b30363b5c39207dc95d5adc374ee08f8481d6291fc0f62144de0fa8814b7c6",
+        "gas": 2033207,
+        "hash": "0xf62f631cb8633446816f674ce07092f12220e523980bbd30b9cb06672ae71bd0",
+        "purpose": "payout"
+      },
+      {
+        "block": 15,
+        "evidence_sha256": "f607f8536231a902748e6e7d6bd8cf39a791ed1d12911f37fa35cf946bc4e338",
+        "gas": 2033231,
+        "hash": "0x5ca1c891b04444cf3b06e3c9e306736c759b8d91156ea5d3b16f86c81ed45d4a",
+        "purpose": "payout"
+      },
+      {
+        "block": 16,
+        "evidence_sha256": "90431ac17301ec6739f1b4de95e4e6c14c1d453c7a5ae498f75563b1df4bd313",
+        "gas": 2033219,
+        "hash": "0x268c2d933fcd0defa4482541effddfe8519d4fa8beff5644caf203fb7da76961",
+        "purpose": "payout"
+      },
+      {
+        "block": 17,
+        "evidence_sha256": "ed5e261bc9ef2514d0661ce1da5da144a1f2e2fc2241b06f51cb93d25eb5725d",
+        "gas": 2033231,
+        "hash": "0xe732bfa672da82f74a13fc0cd231586bb3960cdf60bdad18f492ed827a703c99",
+        "purpose": "payout"
+      },
+      {
+        "block": 18,
+        "evidence_sha256": "bdbe2ad0e0f3897d2ece13943770a562c4a2f13de399f17a4625cbf587adc6f5",
+        "gas": 2033243,
+        "hash": "0x84ce8a6870e4ca46fec6348e19e9adfec2d15a8ae772a2b88009d1f3f1c041d7",
+        "purpose": "payout"
+      },
+      {
+        "block": 19,
+        "evidence_sha256": "ecfe1a40eee3233627c64c4a8a46c4572a7f666de2cb1aa2bd56270b602b03da",
+        "gas": 2033207,
+        "hash": "0x7b0c7cb2035a245ce2cc46ba9ed35d830e36bcfd30593dfc83fff7cfd0712826",
+        "purpose": "payout"
+      },
+      {
+        "block": 20,
+        "evidence_sha256": "0bdc3b251f1a348d8992e8b4dcf071332af9ef2c1b7a1017d74d5ba7136cc8e7",
+        "gas": 2033207,
+        "hash": "0xe02bccf399e90d534d35ab9f98ce0c8de85fa06a99a186f2a8c2906997756176",
+        "purpose": "payout"
+      },
+      {
+        "block": 21,
+        "evidence_sha256": "aea8384d91f49bc6da8c250f7665c1d9fb8ef7e0a9a125ab03bec27c65b75e9f",
+        "gas": 2033183,
+        "hash": "0xde984fd74a4d61334a60caa2f695147bdd83f45be661fd47025c55293a5c7c0a",
+        "purpose": "payout"
+      },
+      {
+        "block": 22,
+        "evidence_sha256": "9591298e2217f32a70d8c8bc3403f2f36124e999cd4ee567d313c52c33d981d9",
+        "gas": 2033207,
+        "hash": "0x9f18a5dc03e67dd22101fd9dc79170236f90bd09be74ae0912d45d393d9dd920",
+        "purpose": "payout"
+      },
+      {
+        "block": 23,
+        "evidence_sha256": "be67abe6fe7642e6ebc29a3e807aa737e0c61179e522c343d4056c5ac37566a6",
+        "gas": 2033219,
+        "hash": "0xfec32d852fe0ca67e4fd819a167dcae1c91ad11dc5449d551d5c2b7c0839de0f",
+        "purpose": "payout"
+      },
+      {
+        "block": 24,
+        "evidence_sha256": "800363c25ddb1589f448a5ee139e26e51c61f6639b1b3332af18de2979ab0dc4",
+        "gas": 2033231,
+        "hash": "0xf9397eafdf5108356a67dc430dc47d55d480d7df2cbee0a926113484573adfc9",
+        "purpose": "payout"
+      },
+      {
+        "block": 25,
+        "evidence_sha256": "4c8c6b4a5aaa10da5753fc63330fe1a0c7675a76552e5a84c2cf4a2a30df504a",
+        "gas": 2033243,
+        "hash": "0xa2d2cc6b1b12d9fc3c8fde7480ddc0cdcc41854df0df5c5f50efc50d8967be8a",
+        "purpose": "payout"
+      },
+      {
+        "block": 26,
+        "evidence_sha256": "876c599690cded40337ae7bd87b972dacbf7ed4a26a12d7e0a3ee0ed7f76ebb8",
+        "gas": 564400,
+        "hash": "0x308f865c9dd31c0206f05d9c06bd69fa59b343d0dde89ccf27060bb38f8f4a76",
+        "purpose": "payout"
+      }
+    ],
+    "checkpoints": [
+      {
+        "paid": 480,
+        "summary_sha256": "8b6211c5b0805b4c447c7edcf1f67718900647aff7b02c33999c3f7f8d6dd495"
+      },
+      {
+        "paid": 608,
+        "summary_sha256": "166bcf32f8fab69426fae67a782d4ab8c1f42c6f01c9620f7f2f428bdbdb7160"
+      },
+      {
+        "paid": 736,
+        "summary_sha256": "8bf8c109ae68a9fa4b04e69aac3536d5c6495c00acf2428784ed5879cc9dad80"
+      },
+      {
+        "paid": 864,
+        "summary_sha256": "5353aff1c932568301e35fd5bac656a62572cbe788e8660bbbbbb54b868edb43"
+      },
+      {
+        "paid": 992,
+        "summary_sha256": "b33294922d6db765dac6b8b2e688fd8ff7384b148471a22638d7f55df56fc1aa"
+      },
+      {
+        "paid": 1000,
+        "summary_sha256": "cc25a9d8600284fd88b5731ab260e084c96c9019718512a6b1ca01c7a1249c7e"
+      }
+    ],
+    "continuation": [
+      "21461512098166415476",
+      "18350823575520303148892"
+    ],
+    "deferred_ordinals": [
+      416
+    ],
+    "historical_paid": 384,
+    "isolated": 1,
+    "max_payout_gas_used": 2052736,
+    "new_paid": 616,
+    "paid": 1000,
+    "payout_gas_used": 39367571,
+    "predecessor_sha256": "925487fb1a79c73e9a092ff069b4442cab9dffe6b4d9d101946b50dd99c146d1",
+    "prior": [
+      "17923237527410881614",
+      "15331058524905032466158"
+    ],
+    "remaining": [
+      "0",
+      "0"
+    ],
+    "skipped": 1,
+    "total": [
+      "39384749625577297090",
+      "33681882100425335615050"
+    ],
+    "unchanged_whole_accounts": [
+      "rewards",
+      "royalties",
+      "vault",
+      "membership",
+      "fees"
+    ],
+    "units": [
+      "wei",
+      "ZZZ base units"
+    ]
+  },
+  "limitations": [
+    "The release comparison uses both Git indexes plus pinned dependencies and existing compiler output. No published revision or fresh compilation is implied.",
+    "The prior fixture and its 384 payouts retain their own provenance. New synthetic Anvil transactions use direct governance and a conditional local receiver. Gas is observed usage, not provider fees or limits.",
+    "Metadata uses actual keeper observation and confirmation with injected heads, simulated submissions and serialized restart. No live service, OpenSea, hosting or delivery proof."
+  ],
+  "metadata": {
+    "active": {
+      "covered": 1000,
+      "pages": [
+        [
+          1,
+          50,
+          338693
+        ],
+        [
+          51,
+          100,
+          338693
+        ],
+        [
+          101,
+          150,
+          338693
+        ],
+        [
+          151,
+          200,
+          338693
+        ],
+        [
+          201,
+          250,
+          338693
+        ],
+        [
+          251,
+          300,
+          338705
+        ],
+        [
+          301,
+          350,
+          338717
+        ],
+        [
+          351,
+          400,
+          338717
+        ],
+        [
+          401,
+          450,
+          338717
+        ],
+        [
+          451,
+          500,
+          338717
+        ],
+        [
+          501,
+          550,
+          338717
+        ],
+        [
+          551,
+          600,
+          338717
+        ],
+        [
+          601,
+          650,
+          338717
+        ],
+        [
+          651,
+          700,
+          338717
+        ],
+        [
+          701,
+          750,
+          338717
+        ],
+        [
+          751,
+          800,
+          338717
+        ],
+        [
+          801,
+          850,
+          338717
+        ],
+        [
+          851,
+          900,
+          338717
+        ],
+        [
+          901,
+          950,
+          338717
+        ],
+        [
+          951,
+          1000,
+          338717
+        ]
+      ],
+      "records_sha256": "cb8a021663978692f01d1a4ae69adf73b19bcf0b73edf52c04f50e280aa0f632",
+      "seed": "4b0bb1c03ce7fb0a2d2e1fa27edf29b7e6d7c28536a5a7078bc14863bca0cb80",
+      "stages": {
+        "1": 997,
+        "2": 3
+      },
+      "summary_sha256": "71b5e6faf594c7cf15d0e7ae21cb83ffc9c847c2956867610dafddec63d936c1"
+    },
+    "exited": {
+      "covered": 1000,
+      "pages": [
+        [
+          51,
+          100,
+          338693
+        ],
+        [
+          101,
+          150,
+          338693
+        ],
+        [
+          151,
+          200,
+          338693
+        ],
+        [
+          201,
+          250,
+          338693
+        ],
+        [
+          251,
+          300,
+          338705
+        ],
+        [
+          301,
+          350,
+          338717
+        ],
+        [
+          351,
+          400,
+          338717
+        ],
+        [
+          401,
+          450,
+          338717
+        ],
+        [
+          451,
+          500,
+          338717
+        ],
+        [
+          501,
+          550,
+          338717
+        ],
+        [
+          551,
+          600,
+          338717
+        ],
+        [
+          601,
+          650,
+          338717
+        ],
+        [
+          651,
+          700,
+          338717
+        ],
+        [
+          701,
+          750,
+          338717
+        ],
+        [
+          751,
+          800,
+          338717
+        ],
+        [
+          801,
+          850,
+          338717
+        ],
+        [
+          851,
+          900,
+          338717
+        ],
+        [
+          901,
+          950,
+          338717
+        ],
+        [
+          951,
+          1000,
+          338717
+        ],
+        [
+          1,
+          50,
+          338693
+        ]
+      ],
+      "records_sha256": "1765c9fde06aba1a473b3d1bbab6c679886f0ab44443a7c2404d102199df8041",
+      "seed": "925487fb1a79c73e9a092ff069b4442cab9dffe6b4d9d101946b50dd99c146d1",
+      "stages": {
+        "4": 1000
+      },
+      "summary_sha256": "e7483fdeb6462c1f41d3a4ee56b5811deed7a393781e717151ec25a98413270e"
+    },
+    "lifecycle": {
+      "ordinal": 925,
+      "stages": [
+        "Dormant",
+        "Activated",
+        "Enhanced",
+        "Singularity",
+        "Enhanced",
+        "Valuation unavailable",
+        "Enhanced"
+      ],
+      "summary_sha256": "24902f113f1a15f14e477f3ebb4ae00dfda7fd5620f1dc499fcb915a5234e857"
+    },
+    "payout": {
+      "ordinal": 385,
+      "stages": [
+        "LP exited",
+        "LP exited"
+      ],
+      "summary_sha256": "0abe1cefe5a94c98b8698ab73b8542a49bcbd82ebedde724c56f0d0368f978eb"
+    }
+  },
+  "release": {
+    "browser": 11,
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "keeper": {
+      "approval": false,
+      "scope": "named source files only",
+      "source_count": 38,
+      "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+    },
+    "release": "57c07b96869d320b000088e85c5bd31a576a24ecb45649a2db1fd472f9fdca4c",
+    "services": 171
+  },
+  "scope": "Isolated staged release reconstruction, continuation of an existing local four-bucket exit and simulated metadata notifications. No approval or rollout.",
+  "source": {
+    "rehearsal/popl-complete/clean.py": "8398e5c1278983e9c7e28944e100dc0440bbf6b7830dd7f2471ba1447e498b9b",
+    "rehearsal/popl-complete/life.py": "ddff483cda21b948a41d9a6c7d188a86c40b4081a1b91299b3f4630afc020e2f",
+    "rehearsal/popl-complete/settle.py": "e27d8ac9f909b57fa345ec2042843b8bab6bda74a1054562ea5cdbbf890dcde7",
+    "rehearsal/popl-complete/watch.py": "8f587b220b9a4240bc27e8a5b1d323cd8d49f27dcd22b7d9c488f18afff2c99b"
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "adopted": false,
+  "assembly": {
+    "build": "guarded-fixed-artwork-20261214",
+    "manifest_sha256": "abf010800a5da1ce1095565e44e03efa19a38aa97bfdf275672638bdf4eadebc",
+    "name": "PoPL",
+    "offline_only": true,
+    "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "production_approved": false,
+    "sources": 101
+  },
+  "baseline": "f6b0ce00fb759fb502724be763a3cbc4c98e7739e008a8a43611a153cafca4b0",
+  "focused_checks": {
+    "provider_sizing": [
+      "test_grouped_entry_limits_and_evidence",
+      "test_grouped_entry_methods_are_not_discounted"
+    ],
+    "transport": [
+      "test_strict_opt_in_and_policy_fingerprint",
+      "test_reject_incompatible_client_at_admission_and_again_at_use",
+      "test_shared_builder_two_concurrent_previews_use_one_socket_each",
+      "test_closed_preflight_rechecks_failover_and_charges_unsent_attempt",
+      "test_wrong_chain_after_close_never_receives_data",
+      "test_quota_is_terminal_and_next_request_starts_clean",
+      "test_reject_ambiguous_endpoint_before_startup",
+      "test_certificate_failure_stops_before_request_or_failover",
+      "test_application_refusal_closes_healthy_connection",
+      "test_outer_work_and_expiry_limits_cover_retry_and_inflight_response",
+      "test_batch_is_charged_per_read_and_original_deadline_is_not_reset"
+    ]
+  },
+  "live_provider_qualified": false,
+  "materials": {
+    "artwork": 2168,
+    "keeper": 38,
+    "services": 172,
+    "website": 11
+  },
+  "policy": {
+    "contribution_gas": 32000000,
+    "entry_http_reuse": 1,
+    "entry_rpc_batch": 1,
+    "history_seconds": 86400,
+    "logical": 1024,
+    "padding_percent": 20,
+    "physical": 2048,
+    "request_seconds": 25,
+    "snapshot_seconds": 120,
+    "supervision_seconds": 30
+  },
+  "previous_receipt_sha256": "46031c2cb9afcd874eac8766a9378acc7556b8b288faa88fbcd2792e614fe24a",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rehearsal": {
+    "browser_sha256": "746778009c082532e1825a4b0d905c27c96e450f85c859b08591a3342413dbb0",
+    "bundle": {
+      "bytes": 1026717,
+      "files": 229,
+      "kind": "concurrent",
+      "loader": "cea08945f0b9b4b033514460a5af699959c9eb96c8111e7859a7810c0a040cc3",
+      "release": "abf010800a5da1ce1095565e44e03efa19a38aa97bfdf275672638bdf4eadebc",
+      "sha256": "59a9ceb8b37d5c820bd6d69b2fe319c97714d0f632652ea6a65b3a9bea798b14"
+    },
+    "cleanup": {
+      "exit": 0,
+      "postcheck": "LoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "unit": "poplv12-ba0428c546"
+    },
+    "environment": {
+      "loopback_only": true,
+      "mode": "tls",
+      "os": "24.04",
+      "payload": "59a9ceb8b37d5c820bd6d69b2fe319c97714d0f632652ea6a65b3a9bea798b14",
+      "py": "3.12.3",
+      "stage": "start",
+      "unit": "poplv12-ba0428c546"
+    },
+    "receipt_sha256": "0cf31f197c2d6aa4037427852f1ca8113fc9e6b1768bb42a7843d80c60dcf84b",
+    "result": {
+      "approval": {
+        "allowance_zzz": 0,
+        "clean": true,
+        "demand": {
+          "calls": {
+            "debug_traceCall": 4,
+            "eth_blockNumber": 12,
+            "eth_call": 1840,
+            "eth_chainId": 2238,
+            "eth_estimateGas": 4,
+            "eth_gasPrice": 4,
+            "eth_getBalance": 4,
+            "eth_getBlockByHash": 4,
+            "eth_getBlockByNumber": 34,
+            "eth_getCode": 320
+          },
+          "max_batch": 16,
+          "methods": 4464,
+          "peak_methods": 700,
+          "peak_posts": 60,
+          "posts": 796
+        },
+        "elapsed_ms": 21948,
+        "history_seconds": 86400,
+        "tls": {
+          "connections_including_reads": 8,
+          "entries": [
+            {
+              "methods": 1026,
+              "posts": 172,
+              "traces": 0
+            },
+            {
+              "methods": 1026,
+              "posts": 172,
+              "traces": 2
+            },
+            {
+              "methods": 1028,
+              "posts": 174,
+              "traces": 0
+            },
+            {
+              "methods": 1028,
+              "posts": 174,
+              "traces": 2
+            }
+          ],
+          "preview_connections": 4,
+          "preview_methods": 4108,
+          "preview_posts": 692
+        },
+        "waves": [
+          {
+            "elapsed_ms": {
+              "activate_eth": 20128,
+              "activate_zzz": 19809,
+              "increase_eth": 20272,
+              "increase_zzz": 20164,
+              "primary": 6806,
+              "secondary": 6804
+            },
+            "full_code_batches": 10,
+            "overlap_ms": 6803,
+            "owners": 2,
+            "read": "summary",
+            "rpc": {
+              "calls": {
+                "debug_traceCall": 4,
+                "eth_blockNumber": 12,
+                "eth_call": 1840,
+                "eth_chainId": 2238,
+                "eth_estimateGas": 4,
+                "eth_gasPrice": 4,
+                "eth_getBalance": 4,
+                "eth_getBlockByHash": 4,
+                "eth_getBlockByNumber": 34,
+                "eth_getCode": 320
+              },
+              "max_batch": 16,
+              "methods": 4464,
+              "peak_methods": 700,
+              "peak_posts": 60,
+              "posts": 796
+            },
+            "simultaneous_entry_leases": 4,
+            "verified": {
+              "activate_eth": {
+                "draft": "2b2c09449e2cc4850c27c26be8fd7ae7021e5be66c46d1ccd75996bd717c25cc",
+                "execution": "1e7ba5ccc5ce9628224e440ec513192626c0e44d089320a52a2097121d5b06cf"
+              },
+              "activate_zzz": {
+                "draft": "9b6215739e37baafac34681071b3253b41dc1e310a7065828858e5a57002ac5f",
+                "execution": "b9acbe5421a9d6f8bfd1a0bd8e7de875fe9a701b47776e672d8834a54d3f633c"
+              },
+              "increase_eth": {
+                "draft": "ab4ea185919f84e2aaaf57da2a2f59b4bbc0bbbc291bd6d99e3d419afb1a8377",
+                "execution": "e1a6c3da1600796c3ea5f01bbbb8597c7fa0e7f1b090bfc72b49e2b707db23bb"
+              },
+              "increase_zzz": {
+                "draft": "2fe929d81334c38a8de15c5d81dab18bd0a2f97d85e23dc7c248b5759f5e55e3",
+                "execution": "ef944b39a975e3cf0ab92ca78a0adbb3bad20620bbc6bc2a39fb053a0959784a"
+              }
+            }
+          }
+        ],
+        "workers": {
+          "ok": 6
+        }
+      },
+      "direct": {
+        "allowance_zzz": 100,
+        "clean": true,
+        "demand": {
+          "calls": {
+            "debug_traceCall": 8,
+            "eth_blockNumber": 14,
+            "eth_call": 1940,
+            "eth_chainId": 2366,
+            "eth_estimateGas": 4,
+            "eth_gasPrice": 4,
+            "eth_getBalance": 4,
+            "eth_getBlockByHash": 4,
+            "eth_getBlockByNumber": 50,
+            "eth_getCode": 324
+          },
+          "max_batch": 16,
+          "methods": 4718,
+          "peak_methods": 688,
+          "peak_posts": 60,
+          "posts": 902
+        },
+        "elapsed_ms": 22282,
+        "history_seconds": 86400,
+        "tls": {
+          "connections_including_reads": 8,
+          "entries": [
+            {
+              "methods": 1026,
+              "posts": 172,
+              "traces": 2
+            },
+            {
+              "methods": 1028,
+              "posts": 174,
+              "traces": 2
+            },
+            {
+              "methods": 1028,
+              "posts": 174,
+              "traces": 2
+            },
+            {
+              "methods": 1030,
+              "posts": 176,
+              "traces": 2
+            }
+          ],
+          "preview_connections": 4,
+          "preview_methods": 4112,
+          "preview_posts": 696
+        },
+        "waves": [
+          {
+            "elapsed_ms": {
+              "activate_eth": 20183,
+              "activate_zzz": 20332,
+              "increase_eth": 20372,
+              "increase_zzz": 20521,
+              "primary": 12183,
+              "secondary": 12185
+            },
+            "full_code_batches": 10,
+            "overlap_ms": 12184,
+            "owners": 2,
+            "read": "card",
+            "rpc": {
+              "calls": {
+                "debug_traceCall": 8,
+                "eth_blockNumber": 14,
+                "eth_call": 1940,
+                "eth_chainId": 2366,
+                "eth_estimateGas": 4,
+                "eth_gasPrice": 4,
+                "eth_getBalance": 4,
+                "eth_getBlockByHash": 4,
+                "eth_getBlockByNumber": 50,
+                "eth_getCode": 324
+              },
+              "max_batch": 16,
+              "methods": 4718,
+              "peak_methods": 688,
+              "peak_posts": 60,
+              "posts": 902
+            },
+            "simultaneous_entry_leases": 4,
+            "verified": {
+              "activate_eth": {
+                "draft": "d8a0b938040348f75c76398456f71bfb532f164b9cd68d8e17154c838e2eae42",
+                "execution": "fc7bf86b404e45243b1b03549571d03d86779f0bb767d4c3beeb44d7015e48d4"
+              },
+              "activate_zzz": {
+                "draft": "6d64914557ee645bbceb717a592381477df5968fbe12311fb2f47ff0329d8ecd",
+                "execution": "ff19fc706e332b6f2318d4324188fdc6b60b65e837ece411f1a5052e7b442ec5"
+              },
+              "increase_eth": {
+                "draft": "af88fb2d562067127ea9ad924f27f8df850f792ccce04063142212ffcd26dadd",
+                "execution": "e33d921748866a2b182b8aeeb73f6e8776690a37064d7ce3d2aa9cc72cc48cf7"
+              },
+              "increase_zzz": {
+                "draft": "baad013efd526d2ec7707d110606e75647365665c6b05c5238b056c1daadc3a5",
+                "execution": "c19114c70525b388fc6b3f9296503dbc8c32c74ab5ede4cd7fb7f7376d5a4078"
+              }
+            }
+          }
+        ],
+        "workers": {
+          "ok": 6
+        }
+      },
+      "memory": {
+        "events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "limit_bytes": 536870912,
+        "peak_bytes": 165535744
+      }
+    },
+    "slowest_preview_ms": 20521,
+    "stages": [
+      "start",
+      "load",
+      "fixture",
+      "card",
+      "fixture",
+      "summary",
+      "complete"
+    ]
+  },
+  "release": "abf010800a5da1ce1095565e44e03efa19a38aa97bfdf275672638bdf4eadebc",
+  "scope": [
+    "Two Ubuntu loopback HTTPS waves under private ephemeral certificate trust. One parent, two actual worker pools, synthetic single-main ledger, four simultaneous unsigned preparations for one owner and two reads for two owners. Delays per POST 102 ms or 468 ms for 16 code rows, plus actual TLS and processing time.",
+    "The direct wave permits both ZZZ contributions. The approval wave returns two exact ZZZ approvals and no ZZZ deposits. Both waves check direct ETH activation and growth. Worker calls include real parsing, calculation, traces and amount checks on simulated replies.",
+    "Each connection is counted by its server handler thread. Preview sockets are identified by an estimate and matched to exact POST and method counts. All combined method counts and batch widths match the previous delayed workload. No timing ratio inferred between runs.",
+    "Focused transport tests stub the economic body. Certificate refusal is injected. Real valid TLS is separate in the Ubuntu rehearsal. Two initial timing assertion issues in the test fixture were corrected before accepting the focused results.",
+    "Reused prior controls, confirmed the provider lab archive is byte-identical and did not repeat public RPC checks. Full public-provider, charge, throughput, failover, maximum population, residual, browser, deployment and service acceptance remain open."
+  ],
+  "service_changes": [
+    "frontend_api/activation.py",
+    "frontend_api/activation_config.py"
+  ],
+  "source_sha256": {
+    "frontend_api/activation.py": "ae86eb97423f6c41eb86e5c60a017372c9eea5edd40d1c262ffc67af65e1d555",
+    "frontend_api/activation_config.py": "2f3844c861600ac7ef55fb524228e61261e80dc7806b294df1012d2068ee5579",
+    "frontend_api/entry_rpc_batch.py": "2c82917d6ddd7aba9ed86a6047930e2ac185329173ac03da922c773b35de7e35",
+    "frontend_api/wallet_http.py": "c86f73fd742adb9056e325888b5e05c76aa1bace5e0fe6d94e6b6bafdf43ac78",
+    "frontend_api/worker.py": "9b5a9a7e703d8b7132314503930545f2c5e265872e030e32b30568df74a739d7",
+    "rehearsal/popl-browser/entry_compare.py": "827ad151a6ce98a524395e5ea793ba1b64425e6928f5e568a1a8ee669bc535ed",
+    "rehearsal/popl-browser/entry_concurrent.py": "79e8ee5661418f85ab48cd07f20fc9662be48e7a2079eaba1d74ee31fa073284",
+    "rehearsal/popl-browser/entry_lab.py": "cea08945f0b9b4b033514460a5af699959c9eb96c8111e7859a7810c0a040cc3",
+    "rehearsal/popl-browser/entry_package.py": "8fbd0cd476ea891a78d042f2e2afdce343105d7130a0f036ac17c2bfb1e02d9b",
+    "rehearsal/popl-browser/entry_tls.py": "1f758447c766e0410ea4e305dec9705d6a4418d739bd494491b88a0ad3c54ba4",
+    "rehearsal/popl-browser/pack.py": "71b443b6c4e7343e0e30e066ff7f40caaaa5ad088e3598ac5bc8144b40b37082",
+    "rehearsal/popl-browser/supervised_reads.py": "7f8ace308984b4df64c78766e644d6b3eb24012c9be77f2575006b49896c4e63",
+    "rehearsal/popl-integration/bundle.py": "dbc5b5858b8d95a7dcd4052ad88e4ce161f15a782905c551de6a45071399dbfb",
+    "rehearsal/v12-provider/capacity.py": "0351cf0c98033ac6c2da90fbd9924294905170bee263b9cb24d82b2648f620df",
+    "rehearsal/v12-provider/preview_capacity.py": "e2cc518a1e4faee34f379935bfbaaf67bc61aaf0bc8e5a7d1c77419961408351",
+    "rehearsal/v12-provider/screen_package.py": "d82f58814fcae772f473646ac623002ec71a4ed3955ee72e44ae83ab87c060e1",
+    "rehearsal/v12-provider/test_preview_capacity.py": "24d1d2c04be9c3649fb24834cf803059d4e7aa8c71e73fdc9c3b6e14c993d082",
+    "scripts/popl-release.py": "55f936b48f911e7748c5fa80d177febddb3f6f76b524afeade7398b815c96b39",
+    "tests_python/test_entry_http_reuse.py": "7394dc2d256e1ab2c64bd32801642dd3e5b1b6e3de2cf6ff4289e5b03fefe063",
+    "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f",
+    "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b"
+  }
+}

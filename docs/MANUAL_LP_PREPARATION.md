@@ -85,6 +85,18 @@ not executable JSON. Bucket IDs identify shared custody, not individual NFTs.
 | `allocate_principal` | `maximum` | Allocating; either pause state. Processes1–32 mint ordinals from the on-chain cursor at inclusion; never choose a separate start cursor. |
 | `distribute_principal` | `nft_ids` | Ready; either pause state. Exactly1–32 distinct explicit NFT IDs. Pays each actual current owner through isolated calls; caller supplies no recipient. |
 
+For a contract wallet use [Ready inventory](OPERATOR_MANUAL.md#reconcile-a-ready-exit-before-another-payment)
+with `--inventory-only`. This separate read path cannot prepare or authorize
+a call. After a handover use the current governance policy and the new
+operator source pins. Rebuild any pending unsigned review after reconciling
+older receipts. Keep already-submitted transaction records intact.
+
+For distribution only, [the unsigned split planner](OPERATOR_MANUAL.md#reconcile-a-ready-exit-before-another-payment)
+accepts this same selection file. It removes settled and zero IDs, separates
+singletons with no simulated progress and prepares at most one subgroup.
+Only the next subgroup receives the full two-snapshot review. The original
+explicit management preparer still evaluates exactly the supplied IDs.
+
 `bucket`, `maximum` and every `nft_ids` element are positive uint256 strings;
 `maximum<=32`. `destination_pool` is the complete lowercase bytes32 pool ID.
 `minimumLiquidity` is positive uint128 **new position L**, not token amounts or

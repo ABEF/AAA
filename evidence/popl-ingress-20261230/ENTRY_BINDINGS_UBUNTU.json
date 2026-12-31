@@ -1,0 +1,855 @@
+{
+  "added_delay_per_preview_us": 30787,
+  "binding_us": {
+    "71": 107820,
+    "105": 114769,
+    "125": 134040
+  },
+  "browser_zip": "1e96510a4a4888f6909c948c6a2342594f707a985aa710aa0033768ad7cf7e14",
+  "deployment": false,
+  "full_preview_qualified": false,
+  "limits": {
+    "calls": 1024,
+    "entry_seconds": 25,
+    "gas": 32000000,
+    "max_batch": 16,
+    "padding_percent": 20,
+    "posts": 2048,
+    "snapshot_seconds": 120,
+    "supervision_seconds": 30
+  },
+  "policy_flags": {
+    "entry_binding_batch": 1,
+    "entry_http_reuse": 1,
+    "entry_rpc_batch": 1
+  },
+  "prior_binding_sha256": "52194b51feb53671f4a1cdf2ef2116d94af24bd5c6b65da3667300f6236590d6",
+  "prior_ubuntu_sha256": "f1829a36171704a768f42fc606aeb9b7a38c56a5ad538a57e212803447344773",
+  "private_replay": {
+    "bytes": 1038386,
+    "cleanup": {
+      "exit": 0,
+      "postcheck": "LoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "stderr_bytes": 0,
+      "unit": "poplv12-5436526090"
+    },
+    "environment": {
+      "loopback_only": true,
+      "mode": "timed",
+      "os": "24.04",
+      "payload": "cfec9c6aa759185b310db608503cee87367b5a8e51dd80fcf508409d34710ca2",
+      "py": "3.12.3",
+      "stage": "start",
+      "unit": "poplv12-5436526090"
+    },
+    "files": 233,
+    "inventory_sha256": "3dcc02db4a5ccdeb0b92dca0c976ced519568225f450eec918b46b40cad3f616",
+    "loader": "34e6cb9c8c91afc450afb5627dccba7a459430c80396f385df3c227e5ade780d",
+    "receipt_sha256": "fbdd9a3016ce190a2c412e316e9d095fd539d7b462ad878ab2b75bb41a3f38c1",
+    "result": {
+      "approval": {
+        "allowance_zzz": 0,
+        "clean": true,
+        "demand": {
+          "calls": {
+            "debug_traceCall": 4,
+            "eth_blockNumber": 12,
+            "eth_call": 648,
+            "eth_chainId": 1046,
+            "eth_estimateGas": 4,
+            "eth_gasPrice": 4,
+            "eth_getBalance": 4,
+            "eth_getBlockByHash": 4,
+            "eth_getBlockByNumber": 34,
+            "eth_getCode": 320
+          },
+          "max_batch": 16,
+          "methods": 2080,
+          "peak_methods": 449,
+          "peak_posts": 49,
+          "posts": 420
+        },
+        "elapsed_ms": 15360,
+        "history_seconds": 86400,
+        "tls": {
+          "connections_including_reads": 8,
+          "entries": [
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 11386244,
+              "groups": {
+                "eth_blockNumber": 2,
+                "eth_call": 10,
+                "eth_call_batch": 11,
+                "eth_chainId": 23,
+                "eth_chainId_batch": 17,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 430,
+              "posts": 78,
+              "proof_rows": [
+                105,
+                125,
+                71
+              ],
+              "traces": 0
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 11386244,
+              "groups": {
+                "eth_blockNumber": 2,
+                "eth_call": 10,
+                "eth_call_batch": 11,
+                "eth_chainId": 23,
+                "eth_chainId_batch": 17,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 432,
+              "posts": 78,
+              "proof_rows": [
+                105,
+                125,
+                71
+              ],
+              "traces": 0
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 11599751,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 10,
+                "eth_call_batch": 10,
+                "eth_chainId": 25,
+                "eth_chainId_batch": 16,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 430,
+              "posts": 80,
+              "proof_rows": [
+                105,
+                125,
+                71
+              ],
+              "traces": 2
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 11599751,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 10,
+                "eth_call_batch": 10,
+                "eth_chainId": 25,
+                "eth_chainId_batch": 16,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 432,
+              "posts": 80,
+              "proof_rows": [
+                105,
+                125,
+                71
+              ],
+              "traces": 2
+            }
+          ],
+          "preview_connections": 4,
+          "preview_methods": 1724,
+          "preview_posts": 316,
+          "wallet_header_pairs": 4
+        },
+        "waves": [
+          {
+            "elapsed_ms": {
+              "activate_eth": 13719,
+              "activate_zzz": 13105,
+              "increase_eth": 13708,
+              "increase_zzz": 13227,
+              "primary": 8555,
+              "secondary": 8558
+            },
+            "full_code_batches": 10,
+            "overlap_ms": 8555,
+            "owners": 2,
+            "read": "summary",
+            "rpc": {
+              "calls": {
+                "debug_traceCall": 4,
+                "eth_blockNumber": 12,
+                "eth_call": 648,
+                "eth_chainId": 1046,
+                "eth_estimateGas": 4,
+                "eth_gasPrice": 4,
+                "eth_getBalance": 4,
+                "eth_getBlockByHash": 4,
+                "eth_getBlockByNumber": 34,
+                "eth_getCode": 320
+              },
+              "max_batch": 16,
+              "methods": 2080,
+              "peak_methods": 449,
+              "peak_posts": 49,
+              "posts": 420
+            },
+            "simultaneous_entry_leases": 4,
+            "verified": {
+              "activate_eth": {
+                "draft": "c63f678ec12e61a09548e8ba0d5d88fe1242c72b8f06af9b4745d03225501e8e",
+                "execution": "cbeb460f951cc41f4d8042fe9edfd50b5aa127c17543f205335b9ba08d17a559"
+              },
+              "activate_zzz": {
+                "draft": "5205366615f10334f99408560c9af143ab3a6176952c4ee893892dd9612b470a",
+                "execution": "b9acbe5421a9d6f8bfd1a0bd8e7de875fe9a701b47776e672d8834a54d3f633c"
+              },
+              "increase_eth": {
+                "draft": "9e00c7911aa2eea2d239f2afaae02e86203780c36e2b1fe41da45552ccdb9098",
+                "execution": "d5d80f91bbeda7a306fe9a378f9371881732ad0b43a892f330f9be946370ad07"
+              },
+              "increase_zzz": {
+                "draft": "b72de82d2be79ce049bc462f418d6c9d5d9fc24f2083a24cb133484d9bddfc9e",
+                "execution": "ef944b39a975e3cf0ab92ca78a0adbb3bad20620bbc6bc2a39fb053a0959784a"
+              }
+            }
+          }
+        ],
+        "workers": {
+          "ok": 6
+        }
+      },
+      "direct": {
+        "allowance_zzz": 100,
+        "clean": true,
+        "demand": {
+          "calls": {
+            "debug_traceCall": 8,
+            "eth_blockNumber": 14,
+            "eth_call": 748,
+            "eth_chainId": 1174,
+            "eth_estimateGas": 4,
+            "eth_gasPrice": 4,
+            "eth_getBalance": 4,
+            "eth_getBlockByHash": 4,
+            "eth_getBlockByNumber": 50,
+            "eth_getCode": 324
+          },
+          "max_batch": 16,
+          "methods": 2334,
+          "peak_methods": 472,
+          "peak_posts": 55,
+          "posts": 526
+        },
+        "elapsed_ms": 16767,
+        "history_seconds": 86400,
+        "tls": {
+          "connections_including_reads": 8,
+          "entries": [
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 11599751,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 10,
+                "eth_call_batch": 10,
+                "eth_chainId": 25,
+                "eth_chainId_batch": 16,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 430,
+              "posts": 80,
+              "proof_rows": [
+                105,
+                125,
+                71
+              ],
+              "traces": 2
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 11599819,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 9,
+                "eth_call_batch": 11,
+                "eth_chainId": 24,
+                "eth_chainId_batch": 17,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 432,
+              "posts": 80,
+              "proof_rows": [
+                105,
+                125,
+                71
+              ],
+              "traces": 2
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 11599819,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 9,
+                "eth_call_batch": 11,
+                "eth_chainId": 24,
+                "eth_chainId_batch": 17,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 434,
+              "posts": 80,
+              "proof_rows": [
+                105,
+                125,
+                71
+              ],
+              "traces": 2
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 11599751,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 10,
+                "eth_call_batch": 10,
+                "eth_chainId": 25,
+                "eth_chainId_batch": 16,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 432,
+              "posts": 80,
+              "proof_rows": [
+                105,
+                125,
+                71
+              ],
+              "traces": 2
+            }
+          ],
+          "preview_connections": 4,
+          "preview_methods": 1728,
+          "preview_posts": 320,
+          "wallet_header_pairs": 6
+        },
+        "waves": [
+          {
+            "elapsed_ms": {
+              "activate_eth": 13464,
+              "activate_zzz": 13702,
+              "increase_eth": 13663,
+              "increase_zzz": 13693,
+              "primary": 15056,
+              "secondary": 15056
+            },
+            "full_code_batches": 10,
+            "overlap_ms": 13464,
+            "owners": 2,
+            "read": "card",
+            "rpc": {
+              "calls": {
+                "debug_traceCall": 8,
+                "eth_blockNumber": 14,
+                "eth_call": 748,
+                "eth_chainId": 1174,
+                "eth_estimateGas": 4,
+                "eth_gasPrice": 4,
+                "eth_getBalance": 4,
+                "eth_getBlockByHash": 4,
+                "eth_getBlockByNumber": 50,
+                "eth_getCode": 324
+              },
+              "max_batch": 16,
+              "methods": 2334,
+              "peak_methods": 472,
+              "peak_posts": 55,
+              "posts": 526
+            },
+            "simultaneous_entry_leases": 4,
+            "verified": {
+              "activate_eth": {
+                "draft": "c9741de7f61fd1f38a15cf1b991732bc8bbf774d1da458189d0b831fb6622413",
+                "execution": "1d2db873d59db85cbf61b66de63d1f62a32581875f7f2809fd8ff9310dd41a4a"
+              },
+              "activate_zzz": {
+                "draft": "f63c991682a57b87b85ac1a480365fc3dcb96babb51bcf67c89f6d0800bd053c",
+                "execution": "e1fcac1f1aa36cc17fcc0a5252bdfaac83cb06bf87dcb821c808091d8448ba99"
+              },
+              "increase_eth": {
+                "draft": "87390095a00d24f7b90f2b906a61a4ae498ebc7c2866b0a34fbab29a6483cb03",
+                "execution": "ccc1ba86e91f29bbf8cfbef6ed3292baaf2233c1a49e41e51d0890d182d7d9d8"
+              },
+              "increase_zzz": {
+                "draft": "a71bab760a0727b5acb20da65c18268f6a0d5c27b66e5e13bc442c1ff5c52371",
+                "execution": "0cdc4264cb369504a9fa096af91afe4f841112217edb474d3b96de63029026fb"
+              }
+            }
+          }
+        ],
+        "workers": {
+          "ok": 6
+        }
+      },
+      "memory": {
+        "events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "limit_bytes": 536870912,
+        "peak_bytes": 188403712
+      }
+    },
+    "stages": [
+      "start",
+      "load",
+      "fixture",
+      "card",
+      "fixture",
+      "summary",
+      "complete"
+    ]
+  },
+  "production_approved": false,
+  "profiles": {
+    "activate_eth": {
+      "fresh_estimate_us": 11599751,
+      "max_batch": 16,
+      "methods": 430,
+      "posts": 80,
+      "traces": 2,
+      "wire_replay_us": 11599751
+    },
+    "activate_zzz": {
+      "fresh_estimate_us": 11599819,
+      "max_batch": 16,
+      "methods": 432,
+      "posts": 80,
+      "traces": 2,
+      "wire_replay_us": 11599819
+    },
+    "activate_zzz_approval": {
+      "fresh_estimate_us": 11386244,
+      "max_batch": 16,
+      "methods": 430,
+      "posts": 78,
+      "traces": 0,
+      "wire_replay_us": 11386244
+    },
+    "increase_eth": {
+      "fresh_estimate_us": 11599751,
+      "max_batch": 16,
+      "methods": 432,
+      "posts": 80,
+      "traces": 2,
+      "wire_replay_us": 11599751
+    },
+    "increase_zzz": {
+      "fresh_estimate_us": 11599819,
+      "max_batch": 16,
+      "methods": 434,
+      "posts": 80,
+      "traces": 2,
+      "wire_replay_us": 11599819
+    },
+    "increase_zzz_approval": {
+      "fresh_estimate_us": 11386244,
+      "max_batch": 16,
+      "methods": 432,
+      "posts": 78,
+      "traces": 0,
+      "wire_replay_us": 11386244
+    }
+  },
+  "provider_qualified": false,
+  "public_probe": {
+    "bytes": 111038,
+    "cleanup": {
+      "exit": 0,
+      "postcheck": "LoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "stderr_bytes": 0,
+      "unit": "poplv12-a80c976ec9"
+    },
+    "environment": {
+      "loopback_only": false,
+      "mode": "pinax-bindings",
+      "os": "24.04",
+      "payload": "bfbafd95aaafa35454e52c18f90b4dfdce72deee4b6184b73a6c3e4196ed549b",
+      "py": "3.12.3",
+      "stage": "start",
+      "unit": "poplv12-a80c976ec9"
+    },
+    "files": 33,
+    "inventory_sha256": "efa9d0aa0e59643124a77100a0e72a7fa68c1f397749ef990d791a7681cb1b25",
+    "loader": "34e6cb9c8c91afc450afb5627dccba7a459430c80396f385df3c227e5ade780d",
+    "receipt_sha256": "bc49febaa87b7e5ab0932c97fa8bc9c6aafbc3398bcc1787a18bb28d0156c573",
+    "result": {
+      "anchor": [
+        149835926,
+        "0xf9db31c1de1a63e3f363945e08d15780bbc675be7610a04f263554ec94574663",
+        1798641294
+      ],
+      "chain": 4663,
+      "controls_passed": true,
+      "elapsed_ms": 22637.854,
+      "final": [
+        149836115,
+        "0xc66ec7907558a9902b95dccc5473ffe9192328f322f00e92ba058521108e70dc",
+        1798641314
+      ],
+      "full_preview_qualified": false,
+      "head": 149835937,
+      "live_popl_state": false,
+      "methods": {
+        "eth_blockNumber": 1,
+        "eth_call": 3,
+        "eth_chainId": 8,
+        "eth_getBlockByNumber": 4
+      },
+      "posted_transactions": 0,
+      "posts": 16,
+      "proofs": {
+        "configuration": {
+          "input_bytes": 3171,
+          "input_sha256": "deda00ecedbf90191798f6eefb97e75c1349d62e40a8183279e280e0dce8db1f",
+          "output_bytes": 4128,
+          "output_sha256": "08a184fd0c21f79e2bc4c2ab6e8c06f704a0ef402d4853baf7346d02f9d1c732",
+          "rows": 125
+        },
+        "portfolio": {
+          "input_bytes": 2627,
+          "input_sha256": "fa685bbf7305f346ec41bbffa3fe0162c05e4fdc99140a90c73e08cedbfc7ccb",
+          "output_bytes": 2400,
+          "output_sha256": "4976616591acf9cd65fa5254f838b310dff3aeff6ca0d1f814a5dce43f52d399",
+          "rows": 71
+        },
+        "sealed": {
+          "input_bytes": 3364,
+          "input_sha256": "ca8b240a7a037c57db1c2a2f4c8422b62aa7e09c7bcb8422817ee21df43c6976",
+          "output_bytes": 3488,
+          "output_sha256": "ff63176054ca04075470ca9bb8890933f9a2530a33f105f36e9bf561c25007e3",
+          "rows": 105
+        }
+      },
+      "provider": "pinax",
+      "provider_qualified": false,
+      "samples": [
+        {
+          "at_ms": 29.118,
+          "bytes": 42,
+          "duration_ms": 314.662,
+          "method": "eth_chainId",
+          "reused": false,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 1529.344,
+          "bytes": 1589,
+          "duration_ms": 100.651,
+          "method": "eth_getBlockByNumber",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 3029.578,
+          "bytes": 42,
+          "duration_ms": 101.057,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 4529.799,
+          "bytes": 45,
+          "duration_ms": 99.195,
+          "method": "eth_blockNumber",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 6030.0,
+          "bytes": 42,
+          "duration_ms": 100.379,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 7530.211,
+          "bytes": 2651,
+          "duration_ms": 104.314,
+          "method": "eth_getBlockByNumber",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 9030.366,
+          "bytes": 44,
+          "duration_ms": 100.138,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 10530.598,
+          "bytes": 7016,
+          "duration_ms": 114.769,
+          "method": "eth_call",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 12030.818,
+          "bytes": 44,
+          "duration_ms": 99.54,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 13531.087,
+          "bytes": 8297,
+          "duration_ms": 134.04,
+          "method": "eth_call",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 15031.309,
+          "bytes": 45,
+          "duration_ms": 100.232,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 16531.541,
+          "bytes": 4841,
+          "duration_ms": 107.82,
+          "method": "eth_call",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 18031.732,
+          "bytes": 43,
+          "duration_ms": 103.49,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 19531.888,
+          "bytes": 2652,
+          "duration_ms": 103.709,
+          "method": "eth_getBlockByNumber",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 21032.108,
+          "bytes": 43,
+          "duration_ms": 100.043,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        },
+        {
+          "at_ms": 22532.31,
+          "bytes": 2859,
+          "duration_ms": 104.239,
+          "method": "eth_getBlockByNumber",
+          "reused": true,
+          "stage": "bindings",
+          "width": 1
+        }
+      ],
+      "stage": "complete",
+      "stages": {
+        "bindings": {
+          "elapsed_ms": 22632.649,
+          "opens": 1,
+          "reused": 15
+        }
+      },
+      "state_overrides": false,
+      "targets": "public_digest_precompiles"
+    },
+    "stages": [
+      "start",
+      "load",
+      "probe",
+      "complete"
+    ]
+  },
+  "public_transactions": 0,
+  "release": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5",
+  "replay_timing_us": {
+    "cold": 438441,
+    "debug_traceCall": 106597,
+    "eth_blockNumber": 104547,
+    "eth_call": 109011,
+    "eth_call_batch": 112254,
+    "eth_chainId": 109392,
+    "eth_chainId_batch": 106217,
+    "eth_estimateGas": 107614,
+    "eth_gasPrice": 104470,
+    "eth_getBalance": 107342,
+    "eth_getBlockByHash": 105368,
+    "eth_getBlockByNumber": 106459,
+    "eth_getCode": 108071,
+    "eth_getCode_batch": 535334
+  },
+  "scope": [
+    "Pinax on Robinhood. Two pinned constructor programs with three production getter plans and synthetic SHA256/RIPEMD160 precompile targets. All 301 words verified. No PoPL contract state or provider billing test.",
+    "Private Ubuntu TLS with a synthetic single-main portfolio, real supervised workers and independent wallet reads. Six profile counts from the exact previous Windows comparison match both Ubuntu waves.",
+    "Per preview, use the larger of each new helper time and the scalar call time. Other latency classes reused from ENTRY_UBUNTU replay. Both timing fields use this same delay model. Actual provider contention, live traces, first opening, residuals, quotas, failover and fees remain open."
+  ],
+  "service_adoption": false,
+  "source_sha256": {
+    "rehearsal/popl-browser/entry_concurrent.py": "b3de5c1e9c35e0f9614f1e33685fbbe8c7dd3ff89086dd9a3721d5c48ee637bf",
+    "rehearsal/popl-browser/entry_lab.py": "34e6cb9c8c91afc450afb5627dccba7a459430c80396f385df3c227e5ade780d",
+    "rehearsal/popl-browser/entry_package.py": "0354242b7190a8e946bdf9e37a77f5546a983d1fbc6ddba1a9a8d37ac89c5fe9",
+    "rehearsal/popl-browser/entry_proof.py": "11183d24dfd06d68c36e963dd689881450060adeda78141b8851e73b6fc0735b",
+    "rehearsal/popl-browser/entry_tls.py": "1bb5bc64eccf05d20312309d63280f7e1c59b03488e72239b06fed3e864380a6",
+    "rehearsal/v12-provider/entry_bindings.py": "56a0d17a4ce78c1c7a7384df1e93918e9ac24ccbebc5329eac33ddd159638094",
+    "rehearsal/v12-provider/entry_live.py": "0d5d787f4c794ba82ed7d9582908a23368ee3dc735c3d1d6c18876d9c0efdb64",
+    "rehearsal/v12-provider/entry_screen.py": "ded21dfcd055a24b23ef28af19b630c569beff398aa3b4973119646bd54290f6",
+    "rehearsal/v12-provider/screen.py": "42ef1e3213f7d8e012f5a71dd83420e8660cd79da261c20b4e05652fd8da5fb3"
+  }
+}

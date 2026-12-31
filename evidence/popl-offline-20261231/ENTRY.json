@@ -1,0 +1,162 @@
+{
+  "accounts_sha256": "54c191dc558962327ac8eedb418a4a948b822782ac4c4acfbbd0072f5ff827a8",
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+  "assets": 66,
+  "browser": 11,
+  "build": "guarded-fixed-artwork-20261214",
+  "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "controls": [
+    "Terms branch starts one raw unit under the intended ZZZ allowance. Transfer after approval invalidates former owner at API and Entry. Raising the $100 minimum by $1 invalidates the input and draft. Restoring the amount advances the revision. The old draft and stale website fingerprint still fail. A reviewed pin and fresh simulation reuse approval for activation.",
+    "Overlap branch starts with one raw unit approved. Review $8 and $5 growth on the same active NFT. $5 spends first, then the $8 request reaches a failing exact transferFrom with insufficient allowance. Replace the remaining partial allowance with the full $8 input and reprepare.",
+    "Approval leaves the group, LP IDs, share card, displayed stage and holder ZZZ balance unchanged. Refusals checked by call and state-diff traces. Each contribution compares balance debit, allowance consumption, exact shares, deployed liquidity, net value, marginal LP and refreshed card. Each branch ends with zero allowance.",
+    "Each review verifies the JS intent, API draft and exact transaction. Deliberately changed native value or calldata is refused."
+  ],
+  "dependencies_sha256": {
+    "rehearsal/popl-integration/bundle.py": "743bb4006b3ca664f5993475958a9748e64ae37aa92db15666d0a8e3d1ce2400",
+    "rehearsal/popl-integration/joined.py": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+    "rehearsal/popl-readiness/review.mjs": "f36d7335eca3a01bd04f9d4c77c1e6f1723e3436bbe2eece0eca9d88a3c65077",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f"
+  },
+  "deployment": false,
+  "earlier_harness_sha256": "395d555565db6eb6c8f90b03118dd88127655384eb1759abb32392ca7f62ef03",
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "initial_active": 999,
+  "initial_terms_harness_sha256": "16e6816e5a71a68a153fcb37f05bb22634238ec538f3ff4f5f79e5b01cd999e6",
+  "keeper": {
+    "approval": false,
+    "scope": "named source files only",
+    "source_count": 38,
+    "source_set_sha256": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71"
+  },
+  "limitations": [
+    "Two independent branches from one private 1000-mint, 999-active, two-position graph. One owner is the fixture governance account in the growth branch. The local header does not authenticate the synthetic override trie.",
+    "Scalar API and unsigned website modules with synthetic clock, prices and fees. No DOM, real wallet, provider latency, public gas or finality qualification.",
+    "First sandbox listener ownership refusal and combined-path 13000-call bound preserved as nonpasses. Split at original fixture, no limit increase. Overlap finished using the earlier harness hash. The terms branch added explicit stale-fingerprint rejection. Its initial stderr tail did not contain the full expected refusal and is a nonpass. The corrected harness checks the exact refusal line without logging the stack."
+  ],
+  "limits": {
+    "entry_gas": 32000000,
+    "padding_bps": 2000,
+    "requests_per_local_branch": 13000
+  },
+  "positions": 2,
+  "production_approved": false,
+  "public_transactions": 0,
+  "release": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "runner": "rehearsal/popl-integrity/entry_race.py",
+  "runs": [
+    {
+      "approvals": [
+        {
+          "approved": "68832986320844944123",
+          "prior": "68832986320844944122",
+          "stage": "dormant"
+        }
+      ],
+      "branch": "terms",
+      "observations": [
+        {
+          "action": "activate",
+          "amount": "68832986320844944123",
+          "asset": "ZZZ",
+          "deployed_usd_18": "99376825272362412693",
+          "gas": {
+            "estimate": 23040719,
+            "margin": 4351137,
+            "padded": 27648863,
+            "trace_gas": 21584256
+          },
+          "liquidity": "3808859127494145296",
+          "net_usd_18": "99377362010282772695",
+          "new": "activated",
+          "old": "dormant",
+          "shares": "91270826132599624473"
+        }
+      ],
+      "refusals": [
+        [
+          "previous owner",
+          "Unauthorized"
+        ],
+        [
+          "minimum changed",
+          "InvalidState"
+        ],
+        [
+          "terms restored with new revision",
+          "InvalidState"
+        ]
+      ],
+      "requests": 6729,
+      "result_sha256": "5870f757fc3aa5f02d308a5e49f33679323c7cfe278f6c5a44b48ab88c2b376e",
+      "runner_sha256": "0a2cd46c73db074bd07ca85e0e00c1a52734a931863f1fea8025fdf1b263f7a2",
+      "stale_browser_pin_refused": true
+    },
+    {
+      "approvals": [
+        {
+          "approved": "5506638905667595530",
+          "prior": "1",
+          "stage": "activated"
+        },
+        {
+          "approved": "5506638905667595530",
+          "prior": "2064989589625348323",
+          "stage": "activated"
+        }
+      ],
+      "branch": "overlap",
+      "observations": [
+        {
+          "action": "increase",
+          "amount": "3441649316042247207",
+          "asset": "ZZZ",
+          "deployed_usd_18": "4968870044239589536",
+          "gas": {
+            "estimate": 10612184,
+            "margin": 19265379,
+            "padded": 12734621,
+            "trace_gas": 9990384
+          },
+          "liquidity": "190444059462693807",
+          "net_usd_18": "4968871386093593538",
+          "new": "activated",
+          "old": "activated",
+          "shares": "4563544327266019157"
+        },
+        {
+          "action": "increase",
+          "amount": "5506638905667595530",
+          "asset": "ZZZ",
+          "deployed_usd_18": "7950190625887791626",
+          "gas": {
+            "estimate": 10226334,
+            "margin": 19728399,
+            "padded": 12271601,
+            "trace_gas": 9591534
+          },
+          "liquidity": "304710439761153694",
+          "net_usd_18": "7950193507669575629",
+          "new": "activated",
+          "old": "activated",
+          "shares": "7301670271055886289"
+        }
+      ],
+      "refusals": [
+        [
+          "overlapping growth",
+          "transferFrom refused"
+        ]
+      ],
+      "requests": 8631,
+      "result_sha256": "e2883b558f3ffa3b8d8aedb4550bb520d278e577a2af780e0267790830589cd2",
+      "runner_sha256": "a79785c6e74cf4464537966b029b905d3263237bc15829205df994bcf180381f"
+    }
+  ],
+  "scope": "Projected synthetic Anvil state, actual unsigned API and JS reviews. No wallet, provider fee or finality proof.",
+  "services": 175,
+  "submission": false
+}

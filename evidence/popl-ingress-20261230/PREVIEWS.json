@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-30",
+  "purpose": "Isolated private TLS routing only with Python client, real Nginx and HTTP handlers, marker replies in place of financial services.",
+  "production_approved": false,
+  "hosted_changes": false,
+  "signing": false,
+  "release_manifest_sha256": "e7095a922d1aa29582e4f4dfcc35ceb51a69aa30e3c0dd6e40f93f03e1b83be6",
+  "bootstrap_sha256": "2798023df633f005d63abcfdba7d3775241a6034d73b83021e1c01791dd90d0b",
+  "unit_properties": [
+    "PrivateNetwork=yes",
+    "PrivateTmp=yes",
+    "PrivateDevices=yes",
+    "DynamicUser=yes",
+    "ProtectSystem=strict",
+    "ProtectHome=yes",
+    "NoNewPrivileges=yes",
+    "Delegate=yes",
+    "TasksMax=96",
+    "MemoryMax=1G",
+    "MemorySwapMax=0",
+    "RuntimeMaxSec=670",
+    "Nice=10",
+    "LimitNOFILE=512",
+    "RestrictSUIDSGID=yes",
+    "UMask=0077",
+    "CPUWeight=20"
+  ],
+  "generated_locations_sha256": {
+    "root": "32615c73eb1c6785b17330e7303bd01766b74edc36ebc1d2ccb29987942b7f00",
+    "prefixed": "01d8c71c4e3718283888e0c90d1b6527766fd238b2e494ba2621546b128803ba"
+  },
+  "comparison": "Only the test client changed between 216-member bundles. Both contained the same 163 runtime files. No service, rate, policy or template change.",
+  "initial_refusal": {
+    "archive_sha256": "a421f1a61817c0a95cb098e4095fa01807c801478b6a697830273b05be63a4d4",
+    "client_sha256": "97bec0661d64893c0c2ec176d1d06e0f13271041baed30f39ed582402de4025d",
+    "log_sha256": "b2f6d713eb11da6033cdcec574b85a008455adb3f93d8aef67b2431bfb74d12d",
+    "exit_code": 1,
+    "unit_after_run": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive"
+    },
+    "events": [
+      {
+        "stage": "host",
+        "ubuntu": "24.04",
+        "python": "3.12.3",
+        "loopback_only": true,
+        "processors": 2,
+        "private": true
+      },
+      {
+        "stage": "tls",
+        "prefix": "",
+        "version": "TLSv1.3",
+        "verified": true
+      },
+      {
+        "stage": "refused",
+        "error": "JSONDecodeError",
+        "where": [
+          [
+            "journey.py",
+            "<module>",
+            91
+          ],
+          [
+            "journey.py",
+            "main",
+            85
+          ],
+          [
+            "journey.py",
+            "check",
+            72
+          ],
+          [
+            "journey.py",
+            "post",
+            44
+          ],
+          [
+            "__init__.py",
+            "loads",
+            346
+          ],
+          [
+            "decoder.py",
+            "decode",
+            337
+          ],
+          [
+            "decoder.py",
+            "raw_decode",
+            355
+          ]
+        ]
+      }
+    ]
+  },
+  "diagnosis": "The first client attempted to parse a non-JSON reply as JSON on a duplicate-key probe. That run did not capture the HTTP status. The separate burst reproduced an edge 429 without upstream forwarding.",
+  "corrected_run": {
+    "archive_sha256": "ecdf0def1c7efc3e723ff57827a421098d0d643775fdd3fa7a3616ee605121f3",
+    "client_sha256": "073db72b002d35b4ec3b2ba41188aad743562e84f7514a7628d4f6b4a6b5412d",
+    "log_sha256": "f856f916c65d50c5d54555067975bae16cd3cfd5eb982c258c373b0ca9818448",
+    "exit_code": 0,
+    "unit_after_run": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive"
+    },
+    "events": [
+      {
+        "stage": "host",
+        "ubuntu": "24.04",
+        "python": "3.12.3",
+        "loopback_only": true,
+        "processors": 2,
+        "private": true
+      },
+      {
+        "stage": "tls",
+        "prefix": "",
+        "version": "TLSv1.3",
+        "verified": true
+      },
+      {
+        "stage": "control",
+        "prefix": "",
+        "statuses": [
+          200,
+          200,
+          405,
+          403,
+          400,
+          200,
+          405,
+          403,
+          400,
+          200,
+          405,
+          403,
+          400
+        ],
+        "read": [
+          "read"
+        ],
+        "transaction": [
+          "prepare",
+          "plan"
+        ],
+        "entry": [
+          "prepare"
+        ],
+        "burst": [
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          400,
+          429
+        ],
+        "rate_retry_seconds": 10
+      },
+      {
+        "stage": "tls",
+        "prefix": "/api",
+        "version": "TLSv1.3",
+        "verified": true
+      },
+      {
+        "stage": "control",
+        "prefix": "/api",
+        "statuses": [
+          200,
+          200,
+          405,
+          403,
+          400,
+          200,
+          405,
+          403,
+          400,
+          200,
+          405,
+          403,
+          400
+        ],
+        "read": [
+          "read"
+        ],
+        "transaction": [
+          "prepare",
+          "plan"
+        ],
+        "entry": [
+          "prepare"
+        ],
+        "burst": [],
+        "rate_retry_seconds": null
+      },
+      {
+        "stage": "complete",
+        "passed": true,
+        "unit": {
+          "peak_bytes": 32079872,
+          "limit_bytes": 1073741824,
+          "events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        }
+      }
+    ]
+  },
+  "routing_counts": {
+    "200": 8,
+    "405": 6,
+    "403": 6,
+    "400": 6
+  },
+  "routing_requests": 26,
+  "order": "Protocol GET, then prepare claim, plan claims and prepare entry. Each POST route exercises valid data, GET, foreign origin and duplicate JSON field, in order.",
+  "rate_control": "Separate root POST burst, invalid bodies only. Nine application 400s followed by an edge 429 with no upstream and one Retry-After of 10 seconds. Stopped at refusal.",
+  "controls": [
+    "One no-store and one nosniff per POST response",
+    "Verified loopback certificate for each prefix",
+    "Matched callback counts, payloads, response statuses and upstream log status",
+    "No URI, body, client or wallet fields in the six-field edge log"
+  ],
+  "exclusions": [
+    "Financial simulation and settlement",
+    "Actual browser and joint-load workflow",
+    "Public TLS, provider, service adoption and production approval"
+  ]
+}

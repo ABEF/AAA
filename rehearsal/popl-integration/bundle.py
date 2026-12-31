@@ -7,7 +7,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PIN = 'bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff'
+PIN = '31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1'
 SOL = '5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5'
 
 

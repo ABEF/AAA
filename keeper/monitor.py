@@ -337,6 +337,9 @@ class Keeper:
         # Ephemeral local wake-up anchor, never persisted or used as permission
         # to sign. Fresh canonical reads/on-chain guards still authorize work.
         self._poll_clock = None
+        # Ephemeral wake hints only. Never use them to approve a transaction.
+        self._confirmation_scans = {}
+        self._expedited_deadlines = {}
         self.skipped_buckets = 0
         self.blocked_actions = 0
         self.confirmed_reverts = 0
@@ -581,7 +584,9 @@ class Keeper:
         self.lp_execution_health['last_error'] = None
         self.confirmation_policy_health.update(
             state='pending_recovery' if started_pending else 'not_observed_this_cycle',last_error=None)
+        self._confirmation_scans.clear()
         self.gas_review_health['state'] = 'not_reviewed_this_cycle'
+        self.gas_review_health.pop('observation_failure',None)
         def health(status: str, **extra: Any) -> None:
             reset_ids,reset_summary = _bucket_health_preview(self.state.get(CONFIRMATION_RESETS,{}))
             clear_ids,clear_summary = _bucket_health_preview(bucket for bucket,record in
@@ -714,12 +719,20 @@ class Keeper:
             if not math.isfinite(elapsed) or not 0<=elapsed<=600:return interval
             now = stamp+elapsed
             delay = interval
-            for record in self.state.get(self._confirmation_namespace(),{}).values():
-                deadline = min(record['next_check_at'],record['last_checked_at']+CONFIRMATION_CHECK_SECONDS)
-                if record['execute_after']:deadline = min(deadline,record['execute_after'])
-                # An already-blocked job must not cause a one-second busy loop.
-                # Retrying a read adds no permission or paid observation itself.
-                remaining = (1 if settled else 60) if deadline<=now else math.ceil(deadline-now)
+            schedules = self.state.get(self._confirmation_namespace(),{})
+            for key in self._expedited_deadlines.keys() - schedules.keys():
+                del self._expedited_deadlines[key]
+            for key,record in schedules.items():
+                deadline = self._confirmation_deadline(record)
+                # A future deadline seen on this pass may elapse during other
+                # work. Wake once for a fresh read. Repeated heads, blocked
+                # attempts and unresolved receipts keep the bounded retry.
+                crossed = (self._v12 and not pending and
+                    self._confirmation_scans.get(key,deadline)<deadline<=now and
+                    self._expedited_deadlines.get(key)!=deadline)
+                if crossed:
+                    self._expedited_deadlines[key]=deadline
+                remaining = (1 if settled or crossed else 60) if deadline<=now else math.ceil(deadline-now)
                 delay = min(delay,remaining)
             return max(1,delay)
         # A healthy V12 receipt poll leaves earlier failures visible until
@@ -1108,6 +1121,11 @@ class Keeper:
             if self._lp_metadata_cache is not None:self._lp_metadata_cache.clear()
             self.lp_execution_health.update(state='unavailable',last_error=error_context(exc))
 
+    @staticmethod
+    def _confirmation_deadline(record):
+        check = min(record['next_check_at'],record['last_checked_at']+CONFIRMATION_CHECK_SECONDS)
+        return min(check,record['execute_after']) if record['execute_after'] else check
+
     def _confirmation_namespace(self):
         return PORTFOLIO_STATE_NAMESPACE if self.rebalance_confirmation.version==3 else CONFIRMATION_STATE
 
@@ -1214,6 +1232,8 @@ class Keeper:
         record=self.state.get(self._confirmation_namespace(),{}).get(str(bucket))
         if record is not None and now<record['last_checked_at']:
             raise RpcError('Confirmation chain clock retreated')
+        if self._v12:
+            self._confirmation_scans[str(bucket)]=now
         # The four-minute cadence is an evaluation schedule, not an attestation
         # or an inclusion-time guard. Submission always calls this with force.
         manual=self.view('strategy','rangeUpdatePending(uint256)',bucket)
@@ -1227,6 +1247,8 @@ class Keeper:
         status=self._confirmation_status(bucket)
         if status['block_timestamp']<now:raise RpcError('Confirmation snapshot precedes the scheduling head')
         now=status['block_timestamp']
+        if self._v12:
+            self._confirmation_scans[str(bucket)]=now
         clear=self.state.get(CONFIRMATION_CLEARS,{}).get(str(bucket))
         if clear is not None:
             if status['observation_identity']!='0x'+'0'*64:
@@ -1277,7 +1299,14 @@ class Keeper:
         enrolled=(self.rebalance_confirmation.version!=3 or
             now>=self._confirmation_enrollment_at(status))
         if enrolled and self.rebalance_confirmation.observation_due(status,now):
-            self._rebalance_observation_due=bucket
+            # Maintain the normal read cadence even while the next paid
+            # observation waits for a new gas branch. The schedule below
+            # already wakes at the earlier of cadence, maturity and cooldown.
+            boundary=self._observation_wait_until(status) if self.rebalance_confirmation.version==3 else None
+            if boundary is None:
+                self._rebalance_observation_due=bucket
+            else:
+                log('observation_waiting_for_gas_boundary',bucket_id=str(bucket),check_at=boundary)
         if not status['manual'] and status['maximum_gap_seconds']==0:
             self.blocked_actions+=1
             log('confirmation_policy_stopped',bucket_id=str(bucket))
@@ -1296,6 +1325,62 @@ class Keeper:
         log('rebalance_scheduled',bucket_id=str(bucket),execute_after=now+delay,manual_range=status['manual'],
             sampled_confirmation=True)
         return False
+
+    @staticmethod
+    def _observation_wait_until(status):
+        """A usable sample can make observe() costlier between estimate and inclusion.
+
+        For an unchanged window, inclusion after expiry restarts the sample.
+        Before expiry, maturity adds the strategy call and cooldown unlock
+        can add its full price checks. Never rely on a guessed mining delay.
+        """
+        expires=status['observation_expires_at']
+        maturity=status['earliest_confirmation_at']
+        if expires is None or maturity is None or status['manual']:
+            return None
+        now=status['block_timestamp']
+        boundary=maturity if now<maturity else status['earliest_cooldown_at']
+        return boundary if now<boundary<=expires else None
+
+    def _observation_quote_changed(self,bucket,quote,current):
+        # Both reads used canonical hashes. Also verify the height sent to
+        # estimateGas still denotes the reviewed block after a head advance.
+        number=quote['block_number']
+        if current['block_number']==number:
+            canonical=(current['block_hash']==quote['block_hash'] and
+                       current['block_timestamp']==quote['block_timestamp'])
+        elif current['block_number']>number and current['block_timestamp']>=quote['block_timestamp']:
+            original=self.rpc.call('eth_getBlockByNumber',[hex(number),False])
+            canonical=(isinstance(original,dict) and original.get('hash')==quote['block_hash'] and
+                       original.get('number')==hex(number) and original.get('timestamp')==hex(quote['block_timestamp']))
+        else:
+            canonical=False
+        if not canonical or current['side']!=quote['side'] or current['identity']!=quote['identity']:
+            self._mark_confirmation_reset(bucket)
+            return True
+        # All other policy, observation, expiry, maturity and cooldown fields
+        # must still agree. Do not invalidate merely for a later healthy head.
+        variable=('block_number','block_hash','block_timestamp','seconds_remaining')
+        return (quote.keys()!=current.keys() or
+                any(current[k]!=v for k,v in quote.items() if k not in variable))
+
+    def _review_observation_quote(self,bucket,quote,review):
+        review.update(state='unavailable',reason='observation_recheck_unavailable')
+        try:
+            current=self.rebalance_confirmation.status(bucket)
+            changed=self._observation_quote_changed(bucket,quote,current)
+        except (ValueError,RpcError):
+            self.gas_review_health.setdefault('observation_failure',review['reason'])
+            self._mark_confirmation_reset(bucket)
+            raise
+        if changed:
+            self.gas_review_health.setdefault('observation_failure','observation_estimate_stale')
+            self.blocked_actions+=1
+            review.update(state='blocked',reason='observation_estimate_stale')
+            log('observation_estimate_stale',bucket_id=str(bucket))
+            return None
+        review.update(state='within_configured_caps',reason=None)
+        return current
 
     def _next_confirmation_check(self,status,now):
         """A maturity/cooldown boundary may precede the ordinary240-second read.
@@ -1580,12 +1665,16 @@ class Keeper:
             if code == '0x' or '0x'+keccak256(bytes.fromhex(code[2:])).hex() != expected:
                 raise ValueError(f'Deployment bytecode mismatch: {name}')
 
-    def _head(self) -> tuple[int,int]:
+    def _head(self, *, observation=None) -> tuple[int,int]:
         head = self.rpc.call('eth_getBlockByNumber',['latest',False])
         if not isinstance(head,dict): raise RpcError('Missing RPC head')
         number = rpc_quantity(head.get('number'),'head block number')
         timestamp = rpc_quantity(head.get('timestamp'),'head timestamp',minimum=1)
-        rpc_hash(head.get('hash'),'head block hash')
+        digest=rpc_hash(head.get('hash'),'head block hash')
+        if observation is not None and (number<observation['block_number'] or
+                timestamp<observation['block_timestamp'] or (number==observation['block_number'] and
+                (digest!=observation['block_hash'] or timestamp!=observation['block_timestamp']))):
+            raise RpcError('Observation review head changed or retreated')
         if abs(time.time()-timestamp) > 600: raise RpcError('RPC head timestamp is stale or implausible')
         self._poll_clock = (timestamp,time.monotonic())
         return number,timestamp
@@ -1921,15 +2010,31 @@ class Keeper:
         lp_conversion_action=self.accounting_version==7 and name=='rewards' and signature==ROYALTY_BATCH
         if lp_balance_action:self._validate_lp_routing()
         confirmation_action=name=='rebalance_confirmation' and signature in ('observe(uint256)','resetObservation(uint256)')
+        quote=None
         if confirmation_action:
             if self.rebalance_confirmation.version not in (1,2,3) or len(args)!=1:
                 raise ValueError('Observation requires the explicit reviewed confirmation profile')
-            if signature=='observe(uint256)':self._confirmation_status(args[0])
-            else:self.rebalance_confirmation.validate()
+            if signature=='resetObservation(uint256)':
+                self.rebalance_confirmation.validate()
+            elif self.rebalance_confirmation.version!=3:
+                self._confirmation_status(args[0])
+            else:
+                bucket=args[0]
+                if self.state.get(CONFIRMATION_RESETS,{}).get(str(bucket)):return False
+                quote=self._confirmation_status(bucket)
+                if (quote['manual'] or not quote['side'] or
+                        (quote['first_seen'] and not quote['record_matches_condition'])):
+                    if quote['first_seen']:self._mark_confirmation_reset(bucket)
+                    return False
+                if quote['maximum_gap_seconds']<CONFIRMATION_CHECK_SECONDS:return False
+                boundary=self._observation_wait_until(quote)
+                if boundary is not None:
+                    log('observation_waiting_for_gas_boundary',bucket_id=str(bucket),check_at=boundary)
+                    return False
         if name == 'vault' and signature == 'rebalance(uint256,uint128,uint256)' and not self._rebalance_submission_ready(args): return False
         if name == 'compounder' and signature == 'compound(uint256,uint128,uint256)' and not self._compound_submission_ready(args): return False
         if self.live: self._validate_checkpoint()
-        review_head,timestamp = self._head()
+        review_head,timestamp = self._head(observation=quote) if quote is not None else self._head()
         retry_after = positive(self.state.get('retry_after',{}).get(key,0),'retry_after',zero=True)
         if timestamp < retry_after:
             self.blocked_actions += 1
@@ -1968,7 +2073,9 @@ class Keeper:
             self.blocked_actions+=1
             log('lp_conversion_deferred',action=key,reason='opaque_pre_send_rejection',**error_context(exc))
             return True
-        try:simulation=self.rpc.call('eth_call',[simulation_tx,'latest'])
+        simulation_at=('latest' if quote is None else
+                       {'blockHash':quote['block_hash'],'requireCanonical':True})
+        try:simulation=self.rpc.call('eth_call',[simulation_tx,simulation_at])
         except RemoteRPCError as exc:
             if capacity_failure(exc,'eth_call'):return False
             raise
@@ -1980,6 +2087,9 @@ class Keeper:
                 raise RpcError('Malformed observation simulation output') from exc
             if observed not in (0,1):
                 raise RpcError('Observation simulation output is not a canonical boolean')
+            if quote is not None and bool(observed)!=quote['ready']:
+                self._mark_confirmation_reset(bucket)
+                raise RpcError('Observation simulation differs from pinned readiness')
         if lp_conversion_action and uint_result(simulation)<args[3]:
             raise RpcError('LP conversion simulation output is below its prepared minimum')
         price_cap=positive(self.config['max_gas_price_wei'],'max_gas_price_wei')
@@ -1991,8 +2101,14 @@ class Keeper:
             'daily_cost_cap_wei':positive(self.config['max_daily_cost_wei'],'max_daily_cost_wei'),
             'padded_gas_required':None,'gas_price_wei':None,'state':'unavailable',
             'reason':'estimate_or_price_unavailable'}
-        self.gas_review_health={'state':'reviewed_this_cycle','last_review':gas_review}
-        try:estimated = rpc_quantity(self.rpc.call('eth_estimateGas',[simulation_tx]),'estimated gas',minimum=1)
+        # Keep the first observation recheck failure through a later
+        # independent harvest or another successful simulation this cycle.
+        self.gas_review_health.update(state='reviewed_this_cycle',last_review=gas_review)
+        estimate_args=[simulation_tx]
+        if quote is not None:
+            estimate_args.append(hex(quote['block_number']))
+            gas_review.update(head_number=quote['block_number'],scope='canonical_observation_estimate')
+        try:estimated = rpc_quantity(self.rpc.call('eth_estimateGas',estimate_args),'estimated gas',minimum=1)
         except RemoteRPCError as exc:
             if capacity_failure(exc,'eth_estimateGas'):return False
             raise
@@ -2024,12 +2140,14 @@ class Keeper:
         gas_review.update(state='within_configured_caps',reason=None,maximum_cost_wei=cost)
         if self._defer_for_lifecycle(name,signature): return False
         if not self.live:
+            if quote is not None and self._review_observation_quote(bucket,quote,gas_review) is None:
+                return False
             log('dry_run',action=key,to=to,calldata=data,estimated_cost_wei=str(cost))
             return False
         # Revalidate code after simulation and before signing; stop on mutable deployments.
         self._validate_code_hashes()
         if lp_balance_action:self._validate_lp_routing()
-        if confirmation_action:
+        if confirmation_action and quote is None:
             if signature=='observe(uint256)':self._confirmation_status(args[0])
             else:self.rebalance_confirmation.validate()
         nonce = rpc_quantity(self.rpc.call('eth_getTransactionCount',[self.sender,'pending']),'pending nonce')
@@ -2085,9 +2203,21 @@ class Keeper:
             # funding reads too. Recheck the current day's budget immediately
             # before publishing an intent, just as LP maintenance/conversion do.
             # This never reprices, resigns, charges or changes the calldata.
+            # Recheck after code, nonce, funding and lifecycle reads. No
+            # stale estimate may create an intent or consume a nonce.
+            if quote is not None:
+                checked=self._review_observation_quote(bucket,quote,gas_review)
+                if checked is None:return False
             gas_review.update(state='unavailable',reason='submission_head_invalid')
             self._validate_checkpoint()
-            head,fresh=self._head()
+            head,fresh=self._head(observation=checked) if quote is not None else self._head()
+            if quote is not None:
+                expiry=checked['observation_expires_at']
+                if expiry is not None and fresh>expiry:
+                    gas_review.update(state='blocked',reason='observation_estimate_stale')
+                    self.blocked_actions+=1
+                    log('observation_estimate_stale',bucket_id=str(bucket))
+                    return False
             if head<review_head or fresh<timestamp:
                 raise RpcError('Submission head or timestamp retreated after review')
             index=JOB_DEADLINE_ARGUMENTS.get((name,signature))
@@ -2659,9 +2789,9 @@ class Keeper:
             raise RpcError('Confirmation priority chain clock retreated')
         deadlines = {key:0 for key in set(resets) | clears}
         for key,record in schedules.items():
-            deadline = min(record['next_check_at'],record['last_checked_at']+CONFIRMATION_CHECK_SECONDS)
-            if record['execute_after']:
-                deadline = min(deadline,record['execute_after'])
+            deadline = self._confirmation_deadline(record)
+            if self._v12 and not paused:
+                self._confirmation_scans[key]=now
             if paused or now >= deadline:
                 deadlines[key] = min(deadlines.get(key,deadline),deadline)
         for key in sorted(deadlines,key=lambda key:(deadlines[key],int(key))):

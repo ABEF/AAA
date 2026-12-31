@@ -1,0 +1,1075 @@
+{
+  "deployment": false,
+  "first_replay_refusal": {
+    "cleanup": {
+      "exit": 2,
+      "postcheck": "LoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "unit": "poplv12-192f6f5119"
+    },
+    "environment": {
+      "loopback_only": true,
+      "mode": "timed",
+      "os": "24.04",
+      "payload": "3e1eb45554a1c8aaec81b6e53d8e1a2458afde41cd3363dda2d414ae6d90651c",
+      "py": "3.12.3",
+      "stage": "start",
+      "unit": "poplv12-192f6f5119"
+    },
+    "package": {
+      "bytes": 1027381,
+      "files": 229,
+      "kind": "concurrent",
+      "loader": "50488ed60ae258a49ad70ef940247112f67de7bf50e0f67ceb4004ab4d66856b",
+      "release": "abf010800a5da1ce1095565e44e03efa19a38aa97bfdf275672638bdf4eadebc",
+      "sha256": "3e1eb45554a1c8aaec81b6e53d8e1a2458afde41cd3363dda2d414ae6d90651c"
+    },
+    "receipt_sha256": "aff5062ca2c0e53ce36d7d9221ed35217bf51e98a6660ffa0f5ec2a0efa40eb6",
+    "result": {
+      "error": "RpcError",
+      "frames": [
+        [
+          "_base.py",
+          456
+        ],
+        [
+          "_base.py",
+          401
+        ],
+        [
+          "thread.py",
+          58
+        ],
+        [
+          "entry_concurrent.py",
+          154
+        ],
+        [
+          "worker.py",
+          541
+        ],
+        [
+          "worker.py",
+          487
+        ],
+        [
+          "worker.py",
+          423
+        ],
+        [
+          "worker.py",
+          299
+        ]
+      ],
+      "phase": "card",
+      "stage": "failed"
+    },
+    "stages": [
+      "start",
+      "load",
+      "fixture",
+      "card",
+      "failed"
+    ]
+  },
+  "full_live_preview_qualified": false,
+  "limits": {
+    "entry_gas": 32000000,
+    "logical": 1024,
+    "padding_percent": 20,
+    "physical": 2048,
+    "preview_seconds": 25,
+    "public_attempts": 1,
+    "public_interval_ms": 1500,
+    "public_posts": 32,
+    "snapshot_seconds": 120,
+    "stage_seconds": 25,
+    "supervisor_seconds": 30
+  },
+  "prior": {
+    "ENTRY.json": "4d7b591739d7a4831edfffa20042b9e62b727421833e6cb435ef025431d7238b",
+    "ENTRY_TLS.json": "cbb70d3da4b6e51bdd8b4f6e4e670e4b477badddf78d9382714b24c802e3740d"
+  },
+  "private_replay": {
+    "cleanup": {
+      "exit": 0,
+      "postcheck": "LoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "unit": "poplv12-e7b6881ddf"
+    },
+    "environment": {
+      "loopback_only": true,
+      "mode": "timed",
+      "os": "24.04",
+      "payload": "742bc57236a04ca14f75618f7a57cde336c24da8aa5e418adf667e75775d282c",
+      "py": "3.12.3",
+      "stage": "start",
+      "unit": "poplv12-e7b6881ddf"
+    },
+    "package": {
+      "bytes": 1027543,
+      "files": 229,
+      "kind": "concurrent",
+      "loader": "50488ed60ae258a49ad70ef940247112f67de7bf50e0f67ceb4004ab4d66856b",
+      "release": "abf010800a5da1ce1095565e44e03efa19a38aa97bfdf275672638bdf4eadebc",
+      "sha256": "742bc57236a04ca14f75618f7a57cde336c24da8aa5e418adf667e75775d282c"
+    },
+    "receipt_sha256": "6b6605ac12c16b0276ac34118ac7c06b5eb6384d96ba7f1b1845b733ccdcaeb9",
+    "result": {
+      "approval": {
+        "allowance_zzz": 0,
+        "clean": true,
+        "demand": {
+          "calls": {
+            "debug_traceCall": 4,
+            "eth_blockNumber": 12,
+            "eth_call": 1840,
+            "eth_chainId": 2238,
+            "eth_estimateGas": 4,
+            "eth_gasPrice": 4,
+            "eth_getBalance": 4,
+            "eth_getBlockByHash": 4,
+            "eth_getBlockByNumber": 34,
+            "eth_getCode": 320
+          },
+          "max_batch": 16,
+          "methods": 4464,
+          "peak_methods": 628,
+          "peak_posts": 56,
+          "posts": 796
+        },
+        "elapsed_ms": 25456,
+        "history_seconds": 86400,
+        "tls": {
+          "connections_including_reads": 8,
+          "entries": [
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 21621418,
+              "groups": {
+                "eth_blockNumber": 2,
+                "eth_call": 42,
+                "eth_call_batch": 26,
+                "eth_chainId": 55,
+                "eth_chainId_batch": 32,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 1026,
+              "posts": 172,
+              "traces": 0
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 21616590,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 40,
+                "eth_call_batch": 26,
+                "eth_chainId": 55,
+                "eth_chainId_batch": 32,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 1026,
+              "posts": 172,
+              "traces": 2
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 21839821,
+              "groups": {
+                "eth_blockNumber": 2,
+                "eth_call": 43,
+                "eth_call_batch": 26,
+                "eth_chainId": 56,
+                "eth_chainId_batch": 32,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 1028,
+              "posts": 174,
+              "traces": 0
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 21834993,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 41,
+                "eth_call_batch": 26,
+                "eth_chainId": 56,
+                "eth_chainId_batch": 32,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 1028,
+              "posts": 174,
+              "traces": 2
+            }
+          ],
+          "preview_connections": 4,
+          "preview_methods": 4108,
+          "preview_posts": 692,
+          "wallet_header_pairs": 4
+        },
+        "waves": [
+          {
+            "elapsed_ms": {
+              "activate_eth": 23517,
+              "activate_zzz": 23272,
+              "increase_eth": 23783,
+              "increase_zzz": 23502,
+              "primary": 8401,
+              "secondary": 8398
+            },
+            "full_code_batches": 10,
+            "overlap_ms": 8398,
+            "owners": 2,
+            "read": "summary",
+            "rpc": {
+              "calls": {
+                "debug_traceCall": 4,
+                "eth_blockNumber": 12,
+                "eth_call": 1840,
+                "eth_chainId": 2238,
+                "eth_estimateGas": 4,
+                "eth_gasPrice": 4,
+                "eth_getBalance": 4,
+                "eth_getBlockByHash": 4,
+                "eth_getBlockByNumber": 34,
+                "eth_getCode": 320
+              },
+              "max_batch": 16,
+              "methods": 4464,
+              "peak_methods": 628,
+              "peak_posts": 56,
+              "posts": 796
+            },
+            "simultaneous_entry_leases": 4,
+            "verified": {
+              "activate_eth": {
+                "draft": "9bf53c75930046ab5e885f6b3dd962d57c4f76eec0c250be9df38e10e357c087",
+                "execution": "5150ec629bdaa5f845b165d51eea5921b5eafa5ea2d5ae4f3267996bc0fb7032"
+              },
+              "activate_zzz": {
+                "draft": "bb0446919f0628e40adcb694a89f91866b21dc602673652e34c3f2ff6f9eb916",
+                "execution": "b9acbe5421a9d6f8bfd1a0bd8e7de875fe9a701b47776e672d8834a54d3f633c"
+              },
+              "increase_eth": {
+                "draft": "f30a27ce0c57e6427f651e091c397b6a1c3098b5854a8d8b262cc92fec262e94",
+                "execution": "9df30ae43ce4922f7aaa75f3ec08a192a754430b68abc4bbf3646f68a18b9af8"
+              },
+              "increase_zzz": {
+                "draft": "545045937d21fdd162e34ea2d707ed9e63d045f4dbbe5f4f8a20f9c8304838d8",
+                "execution": "ef944b39a975e3cf0ab92ca78a0adbb3bad20620bbc6bc2a39fb053a0959784a"
+              }
+            }
+          }
+        ],
+        "workers": {
+          "ok": 6
+        }
+      },
+      "direct": {
+        "allowance_zzz": 100,
+        "clean": true,
+        "demand": {
+          "calls": {
+            "debug_traceCall": 8,
+            "eth_blockNumber": 14,
+            "eth_call": 1940,
+            "eth_chainId": 2366,
+            "eth_estimateGas": 4,
+            "eth_gasPrice": 4,
+            "eth_getBalance": 4,
+            "eth_getBlockByHash": 4,
+            "eth_getBlockByNumber": 50,
+            "eth_getCode": 324
+          },
+          "max_batch": 16,
+          "methods": 4718,
+          "peak_methods": 616,
+          "peak_posts": 56,
+          "posts": 902
+        },
+        "elapsed_ms": 25735,
+        "history_seconds": 86400,
+        "tls": {
+          "connections_including_reads": 8,
+          "entries": [
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 21616590,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 40,
+                "eth_call_batch": 26,
+                "eth_chainId": 55,
+                "eth_chainId_batch": 32,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 1026,
+              "posts": 172,
+              "traces": 2
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 21834993,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 41,
+                "eth_call_batch": 26,
+                "eth_chainId": 56,
+                "eth_chainId_batch": 32,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 1028,
+              "posts": 174,
+              "traces": 2
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 21834993,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 41,
+                "eth_call_batch": 26,
+                "eth_chainId": 56,
+                "eth_chainId_batch": 32,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 1028,
+              "posts": 174,
+              "traces": 2
+            },
+            {
+              "code_widths": [
+                16,
+                10,
+                1,
+                16,
+                5,
+                5,
+                12
+              ],
+              "delay_us": 22053396,
+              "groups": {
+                "debug_traceCall": 2,
+                "eth_blockNumber": 2,
+                "eth_call": 42,
+                "eth_call_batch": 26,
+                "eth_chainId": 57,
+                "eth_chainId_batch": 32,
+                "eth_estimateGas": 1,
+                "eth_gasPrice": 1,
+                "eth_getBalance": 1,
+                "eth_getBlockByHash": 1,
+                "eth_getBlockByNumber": 4,
+                "eth_getCode": 1,
+                "eth_getCode_batch": 6
+              },
+              "methods": 1030,
+              "posts": 176,
+              "traces": 2
+            }
+          ],
+          "preview_connections": 4,
+          "preview_methods": 4112,
+          "preview_posts": 696,
+          "wallet_header_pairs": 6
+        },
+        "waves": [
+          {
+            "elapsed_ms": {
+              "activate_eth": 23580,
+              "activate_zzz": 23894,
+              "increase_eth": 23900,
+              "increase_zzz": 24022,
+              "primary": 14836,
+              "secondary": 14837
+            },
+            "full_code_batches": 10,
+            "overlap_ms": 14836,
+            "owners": 2,
+            "read": "card",
+            "rpc": {
+              "calls": {
+                "debug_traceCall": 8,
+                "eth_blockNumber": 14,
+                "eth_call": 1940,
+                "eth_chainId": 2366,
+                "eth_estimateGas": 4,
+                "eth_gasPrice": 4,
+                "eth_getBalance": 4,
+                "eth_getBlockByHash": 4,
+                "eth_getBlockByNumber": 50,
+                "eth_getCode": 324
+              },
+              "max_batch": 16,
+              "methods": 4718,
+              "peak_methods": 616,
+              "peak_posts": 56,
+              "posts": 902
+            },
+            "simultaneous_entry_leases": 4,
+            "verified": {
+              "activate_eth": {
+                "draft": "2f9c97f45ee9acd131c6015c438358d3fabe7470f2bfb4a47b47439b836a7b98",
+                "execution": "e83759d59a4ab2370d7537e08706b7933838dfd1d977ec2c1a50718c3ac92f0c"
+              },
+              "activate_zzz": {
+                "draft": "2938dff4d8f5f9e277f058570876cb50987a7d208bf1790877284f116384dd14",
+                "execution": "ddc9894eea9745993276f8f92337f798a01e73897ad8b64a369dc08d0015641d"
+              },
+              "increase_eth": {
+                "draft": "c89f6f27a79ddaeefb9d157005c325c61b68bcd6e0a90c0202408ee2aacfb090",
+                "execution": "b881c878b940a2f0e70c4d5e49d55561e248e2ecde6e41d0dedec98eeb0d501a"
+              },
+              "increase_zzz": {
+                "draft": "118d1d593957372f8ab1508939762153eebd04af65e3c84d33fe8c865c0ada0b",
+                "execution": "9e9208f2518414b44748e08950e1f7475042e0e4afad48a1a215ddb2a1421edb"
+              }
+            }
+          }
+        ],
+        "workers": {
+          "ok": 6
+        }
+      },
+      "memory": {
+        "events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "limit_bytes": 536870912,
+        "peak_bytes": 165703680
+      }
+    },
+    "stages": [
+      "start",
+      "load",
+      "fixture",
+      "card",
+      "fixture",
+      "summary",
+      "complete"
+    ]
+  },
+  "production_approved": false,
+  "projections": [
+    {
+      "action": "activate_eth",
+      "approval": false,
+      "budget_margin_ms_approx": 1420,
+      "delay_us": 21616590,
+      "elapsed_ms": 23580,
+      "posts": 172,
+      "three_second_reserve_target_met": true,
+      "wave": "direct"
+    },
+    {
+      "action": "increase_eth",
+      "approval": false,
+      "budget_margin_ms_approx": 1100,
+      "delay_us": 21834993,
+      "elapsed_ms": 23900,
+      "posts": 174,
+      "three_second_reserve_target_met": true,
+      "wave": "direct"
+    },
+    {
+      "action": "activate_zzz",
+      "approval": false,
+      "budget_margin_ms_approx": 1106,
+      "delay_us": 21834993,
+      "elapsed_ms": 23894,
+      "posts": 174,
+      "three_second_reserve_target_met": true,
+      "wave": "direct"
+    },
+    {
+      "action": "increase_zzz",
+      "approval": false,
+      "budget_margin_ms_approx": 978,
+      "delay_us": 22053396,
+      "elapsed_ms": 24022,
+      "posts": 176,
+      "three_second_reserve_target_met": false,
+      "wave": "direct"
+    },
+    {
+      "action": "activate_eth",
+      "approval": false,
+      "budget_margin_ms_approx": 1483,
+      "delay_us": 21616590,
+      "elapsed_ms": 23517,
+      "posts": 172,
+      "three_second_reserve_target_met": true,
+      "wave": "approval"
+    },
+    {
+      "action": "increase_eth",
+      "approval": false,
+      "budget_margin_ms_approx": 1217,
+      "delay_us": 21834993,
+      "elapsed_ms": 23783,
+      "posts": 174,
+      "three_second_reserve_target_met": true,
+      "wave": "approval"
+    },
+    {
+      "action": "activate_zzz",
+      "approval": true,
+      "budget_margin_ms_approx": 1728,
+      "delay_us": 21621418,
+      "elapsed_ms": 23272,
+      "posts": 172,
+      "three_second_reserve_target_met": true,
+      "wave": "approval"
+    },
+    {
+      "action": "increase_zzz",
+      "approval": true,
+      "budget_margin_ms_approx": 1498,
+      "delay_us": 21839821,
+      "elapsed_ms": 23502,
+      "posts": 174,
+      "three_second_reserve_target_met": true,
+      "wave": "approval"
+    }
+  ],
+  "public": {
+    "cleanup": {
+      "exit": 0,
+      "postcheck": "LoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+      "unit": "poplv12-565f30bc2e"
+    },
+    "environment": {
+      "loopback_only": false,
+      "mode": "pinax-entry",
+      "os": "24.04",
+      "payload": "80486ad666fc8b1466fa67a5b4ad0753c624cdb4e50454700a548362b3753881",
+      "py": "3.12.3",
+      "stage": "start",
+      "unit": "poplv12-565f30bc2e"
+    },
+    "package": {
+      "bytes": 96454,
+      "files": 26,
+      "kind": "entry-live",
+      "loader": "ff345e687e3df3d283264b6116b19e83a7b0bd85e0e05e2d9678294bdba1946b",
+      "release": "abf010800a5da1ce1095565e44e03efa19a38aa97bfdf275672638bdf4eadebc",
+      "sha256": "80486ad666fc8b1466fa67a5b4ad0753c624cdb4e50454700a548362b3753881"
+    },
+    "receipt_sha256": "352b61bc674d7fb65db49a6f6089bff046ed726309746fb4ac4b47a12c53c05c",
+    "result": {
+      "anchor": [
+        149777138,
+        "0x46072aecc42b692a3ce0b698233bc8e2ab4292e25f6a23af98cff3f2484e3b34",
+        1798634219
+      ],
+      "chain": 4663,
+      "controls_passed": true,
+      "elapsed_ms": 46699.201,
+      "execution": {
+        "control_event": {
+          "approval_event": true,
+          "frames": 1,
+          "gas_used": 26000
+        },
+        "gas_price_wei": 20030000,
+        "header_gas_limit": 1125899906842624,
+        "native_balance_read": true,
+        "slot_estimate": 28091,
+        "slot_trace_matches": true
+      },
+      "final": [
+        149777481,
+        "0x3c18420042e17ffda7db4cbee67711b7a180ef4f8c8443ac747869c693077b5c",
+        1798634263
+      ],
+      "full_preview_qualified": false,
+      "head": 149777149,
+      "market": {
+        "active_liquidity": true,
+        "code_pins": 7,
+        "lp_fee": 10020,
+        "slot_match": true,
+        "tick": 124341,
+        "token_balance_read": true
+      },
+      "methods": {
+        "debug_traceCall": 2,
+        "eth_blockNumber": 1,
+        "eth_call": 17,
+        "eth_chainId": 46,
+        "eth_estimateGas": 1,
+        "eth_gasPrice": 1,
+        "eth_getBalance": 1,
+        "eth_getBlockByHash": 1,
+        "eth_getBlockByNumber": 5,
+        "eth_getCode": 17
+      },
+      "posted_transactions": 0,
+      "posts": 32,
+      "provider": "pinax",
+      "provider_qualified": false,
+      "samples": [
+        {
+          "at_ms": 30.158,
+          "bytes": 42,
+          "duration_ms": 438.441,
+          "method": "eth_chainId",
+          "reused": false,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 1530.289,
+          "bytes": 1589,
+          "duration_ms": 106.213,
+          "method": "eth_getBlockByNumber",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 3030.514,
+          "bytes": 42,
+          "duration_ms": 105.741,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 4530.731,
+          "bytes": 45,
+          "duration_ms": 104.547,
+          "method": "eth_blockNumber",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 6031.037,
+          "bytes": 42,
+          "duration_ms": 106.188,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 7531.221,
+          "bytes": 1890,
+          "duration_ms": 105.312,
+          "method": "eth_getBlockByNumber",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 9031.447,
+          "bytes": 702,
+          "duration_ms": 106.217,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "market",
+          "width": 16
+        },
+        {
+          "at_ms": 10531.582,
+          "bytes": 362599,
+          "duration_ms": 535.334,
+          "method": "eth_getCode",
+          "reused": true,
+          "stage": "market",
+          "width": 16
+        },
+        {
+          "at_ms": 12031.802,
+          "bytes": 705,
+          "duration_ms": 105.957,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "market",
+          "width": 16
+        },
+        {
+          "at_ms": 13532.099,
+          "bytes": 2433,
+          "duration_ms": 112.254,
+          "method": "eth_call",
+          "reused": true,
+          "stage": "market",
+          "width": 16
+        },
+        {
+          "at_ms": 15032.278,
+          "bytes": 43,
+          "duration_ms": 105.803,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 16532.451,
+          "bytes": 6535,
+          "duration_ms": 108.071,
+          "method": "eth_getCode",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 18032.681,
+          "bytes": 43,
+          "duration_ms": 104.865,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 19532.907,
+          "bytes": 295,
+          "duration_ms": 109.011,
+          "method": "eth_call",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 21033.148,
+          "bytes": 43,
+          "duration_ms": 106.271,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 22533.375,
+          "bytes": 1891,
+          "duration_ms": 105.785,
+          "method": "eth_getBlockByNumber",
+          "reused": true,
+          "stage": "market",
+          "width": 1
+        },
+        {
+          "at_ms": 24088.756,
+          "bytes": 42,
+          "duration_ms": 310.572,
+          "method": "eth_chainId",
+          "reused": false,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 25589.105,
+          "bytes": 1890,
+          "duration_ms": 105.368,
+          "method": "eth_getBlockByHash",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 27089.316,
+          "bytes": 42,
+          "duration_ms": 105.067,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 28589.532,
+          "bytes": 1565,
+          "duration_ms": 106.597,
+          "method": "debug_traceCall",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 30089.769,
+          "bytes": 42,
+          "duration_ms": 105.052,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 31590.063,
+          "bytes": 1494,
+          "duration_ms": 106.188,
+          "method": "debug_traceCall",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 33090.259,
+          "bytes": 42,
+          "duration_ms": 105.142,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 34590.474,
+          "bytes": 42,
+          "duration_ms": 107.614,
+          "method": "eth_estimateGas",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 36090.694,
+          "bytes": 42,
+          "duration_ms": 102.946,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 37590.907,
+          "bytes": 46,
+          "duration_ms": 104.47,
+          "method": "eth_gasPrice",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 39091.112,
+          "bytes": 43,
+          "duration_ms": 105.245,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 40591.326,
+          "bytes": 55,
+          "duration_ms": 107.342,
+          "method": "eth_getBalance",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 42091.565,
+          "bytes": 43,
+          "duration_ms": 104.644,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 43591.793,
+          "bytes": 1891,
+          "duration_ms": 106.459,
+          "method": "eth_getBlockByNumber",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 45092.111,
+          "bytes": 43,
+          "duration_ms": 109.392,
+          "method": "eth_chainId",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        },
+        {
+          "at_ms": 46592.354,
+          "bytes": 1752,
+          "duration_ms": 105.433,
+          "method": "eth_getBlockByNumber",
+          "reused": true,
+          "stage": "execution",
+          "width": 1
+        }
+      ],
+      "stage": "complete",
+      "stages": {
+        "execution": {
+          "elapsed_ms": 22664.666,
+          "opens": 1,
+          "reused": 15
+        },
+        "market": {
+          "elapsed_ms": 22639.521,
+          "opens": 1,
+          "reused": 15
+        }
+      }
+    },
+    "stages": [
+      "start",
+      "load",
+      "probe",
+      "complete"
+    ]
+  },
+  "public_transactions": 0,
+  "release": "abf010800a5da1ce1095565e44e03efa19a38aa97bfdf275672638bdf4eadebc",
+  "scope": [
+    "Pinax on chain 4663. Two paced 16-POST controls using the admitted TLS client, grouped entry verifier and gas header observer. Same canonical anchor. The controls are not PoPL previews. Public quota, finality, archive, actual LP depth and production approval are separate.",
+    "Traced a pool getter at the 32M gas cap and a separate discarded approve(0) event with a 500k ceiling. The recorded estimate is for the getter. No live PoPL Entry estimate, deposit, fee or wallet payability is inferred.",
+    "A first private run stopped on the card wave. An offline reproduction found the two-header pricing case missing from the fixture. The original generic RPC failure alone did not identify a method. Fixed only the timing model and recorded pair counts on the corrected run.",
+    "Private synthetic HTTPS replay with the slower cold opening and maximum sampled method cost per width class. Short groups charged as 16, paired wallet headers as two scalar reads. No intentional public pacing in private. Worker time includes real loopback TLS and all injected waits.",
+    "Four concurrent unsigned entry previews from one owner and two reads for two owners per wave. Same single-main fixture and full request totals as the earlier TLS run. A 3s reserve is a planning target, never a second deadline. Simulated load cannot establish live trace sizes, provider throttling, real fees, sustained capacity or actual full contribution time."
+  ],
+  "service_adoption": false,
+  "source_sha256": {
+    "frontend_api/activation.py": "ae86eb97423f6c41eb86e5c60a017372c9eea5edd40d1c262ffc67af65e1d555",
+    "frontend_api/activation_config.py": "2f3844c861600ac7ef55fb524228e61261e80dc7806b294df1012d2068ee5579",
+    "frontend_api/entry_rpc_batch.py": "2c82917d6ddd7aba9ed86a6047930e2ac185329173ac03da922c773b35de7e35",
+    "frontend_api/transaction_gas.py": "23be6c23c00960403e7d84b1b81f91c00442b3f7a68b1fa5bea55d462cdd44fb",
+    "frontend_api/wallet_http.py": "c86f73fd742adb9056e325888b5e05c76aa1bace5e0fe6d94e6b6bafdf43ac78",
+    "frontend_api/worker.py": "9b5a9a7e703d8b7132314503930545f2c5e265872e030e32b30568df74a739d7",
+    "rehearsal/popl-browser/entry_compare.py": "827ad151a6ce98a524395e5ea793ba1b64425e6928f5e568a1a8ee669bc535ed",
+    "rehearsal/popl-browser/entry_concurrent.py": "ad9a6d7a391585e0d27374d569dede610fd15a0d01c0ec7eac36e954eb76b9ca",
+    "rehearsal/popl-browser/entry_lab.py": "50488ed60ae258a49ad70ef940247112f67de7bf50e0f67ceb4004ab4d66856b",
+    "rehearsal/popl-browser/entry_package.py": "29617feed7a7c587ec57cfbc699972cb464eadec01ec990321bfed6010ab7bb1",
+    "rehearsal/popl-browser/entry_tls.py": "d46394bf28d508d242b251d82632ad6022e2664d8eab7b0600dd94f2c0ac2d46",
+    "rehearsal/popl-browser/supervised_reads.py": "7f8ace308984b4df64c78766e644d6b3eb24012c9be77f2575006b49896c4e63",
+    "rehearsal/v12-provider/entry_live.py": "2e635168fb695eb14909cfec7cb5e5bbfff1746c3b9a631c1af899c2040f195e",
+    "rehearsal/v12-provider/entry_screen.py": "ded21dfcd055a24b23ef28af19b630c569beff398aa3b4973119646bd54290f6",
+    "rehearsal/v12-provider/screen.py": "42ef1e3213f7d8e012f5a71dd83420e8660cd79da261c20b4e05652fd8da5fb3",
+    "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f",
+    "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b"
+  },
+  "timing_us": {
+    "cold": 438441,
+    "debug_traceCall": 106597,
+    "eth_blockNumber": 104547,
+    "eth_call": 109011,
+    "eth_call_batch": 112254,
+    "eth_chainId": 109392,
+    "eth_chainId_batch": 106217,
+    "eth_estimateGas": 107614,
+    "eth_gasPrice": 104470,
+    "eth_getBalance": 107342,
+    "eth_getBlockByHash": 105368,
+    "eth_getBlockByNumber": 106459,
+    "eth_getCode": 108071,
+    "eth_getCode_batch": 535334
+  }
+}

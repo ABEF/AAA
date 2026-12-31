@@ -503,6 +503,7 @@ def observe_preseal(plan, manifest, capsule, rpc):
     sale = expected(base, manifest, addresses)
     sale.extend((role, sig, calldata(sig), '0x'+chain._word(value)) for role, sig, value in checks)
     links = binding_calls(graph, addresses, code)
+    royalty_count = v12_preseal.append_royalty_reads(plan, addresses, sale, links)
     require(len(set(INSTANCES)) == 39 and all(r in addresses for r in INSTANCES), 'incomplete graph')
     require(max(len(sale), len(links)) + len(addresses) + 8 <= 256, 'pre-seal pass budget')
     # Each pass uses the original bounded reader. Both verify all live code
@@ -521,6 +522,7 @@ def observe_preseal(plan, manifest, capsule, rpc):
                 expectation_sha256=D.sha(drop.canonical([sale, links])),
                 runtime_count=len(addresses), instance_count=len(INSTANCES), module_count=len(D.MODULES),
                 sale_and_control_getters=len(sale), binding_getters=len(links), passes=4,
+                royalty_inventory_count=royalty_count,
                 prelaunch_snapshot_matched=True, binding_graph_matched=True,
                 access_permission_history_matched=True, protocol_policy_history_matched=True,
                 module_event_history_matched=True, seadrop_permission_history_matched=True,

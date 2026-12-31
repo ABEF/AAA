@@ -301,6 +301,30 @@ The thinner-depth estimates use the same trade sizes in a single liquidity
 interval. They cannot establish actual quote acceptance, tick-crossing cost or
 the strategy's chosen size at a different depth.
 
+### Separate gas from holder value
+
+The [paid synthetic replay](../evidence/popl-integrity-20261230/MARKET_COST.json)
+gave keeper and trader distinct addresses before measurement. Four ordinary
+cycles matched the prior books at 24 cuts. At 1 gwei the keeper spent
+0.059314575 ETH on observation, replacement and harvest. Trading and allowance
+costs were 0.001189553 ETH. Separate fixture feed writes used 0.004467744 ETH
+from the trader wallet. Record entrants and setup separately. The trader also
+held NFTs, so a wallet delta cannot establish combined strategy profit.
+
+The holder basket changed by −$13,264.00305848 at the fixed initial marks,
+including +$2,606.59724930 between adjustments. This includes changes in asset
+mix during market moves. It cannot be attributed entirely to slippage or
+interpreted as a live return. Recheck real depth and ordering, actual posting
+and gas fees, reference independence and holder exposure before selecting
+operating parameters. A separate [timing control](OPERATOR_MANUAL.md#check-observation-gas-across-a-timing-boundary)
+failed at maturity despite the full 25% gas margin. The
+[automatic observation guard](../evidence/v12-keeper-maturity-20261231/RESULT.json)
+now waits across reachable gas changes. It retained the same margin and
+passed the adjacent-head test on a fresh isolated graph. The subsequent
+[keeper loop check](../evidence/v12-keeper-wakeup-20261231/RESULT.json)
+also covers a deadline crossed during a harvest review. The strict
+300-second gap still applies if inclusion is late.
+
 ### Matched V12 strategy comparison
 
 Keep **85% of the actual centre-to-boundary distance and a 12-hour minimum**

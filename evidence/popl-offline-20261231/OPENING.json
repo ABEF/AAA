@@ -1,0 +1,482 @@
+{
+  "anchor": "0xb8b8927e8f176f75202544078e73dcc9d9cd6eed115b7cb11e3554f73981cbf0",
+  "anvil_sha256": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+  "capture_sha256": "4b90934b81af956db14f720724a4faadd7e6a321405783dc5ee2fe2f09b4c886",
+  "checks": {
+    "activations": [
+      {
+        "gas": {
+          "estimate": 10313782,
+          "margin": 19623461,
+          "padded": 12376539,
+          "trace_gas": 10001701
+        },
+        "offset": -60,
+        "ordinal": 1,
+        "weight": 2
+      },
+      {
+        "gas": {
+          "estimate": 10051797,
+          "margin": 19937843,
+          "padded": 12062157,
+          "trace_gas": 9614908
+        },
+        "offset": -1,
+        "ordinal": 2,
+        "weight": 1
+      },
+      {
+        "gas": {
+          "estimate": 10018454,
+          "margin": 19977855,
+          "padded": 12022145,
+          "trace_gas": 9578765
+        },
+        "offset": -1,
+        "ordinal": 18,
+        "weight": 3
+      },
+      {
+        "gas": {
+          "estimate": 10123272,
+          "margin": 19852073,
+          "padded": 12147927,
+          "trace_gas": 9671983
+        },
+        "offset": 0,
+        "ordinal": 3,
+        "weight": 1
+      }
+    ],
+    "genesis": "b27fa68cc969ec957d395f26143ed9c449eea94934ccd72a148341d746e7d37e",
+    "opening": 1796866139,
+    "original_end": 1796862479,
+    "paid_at_cutoff_wei": 5,
+    "payouts": [
+      {
+        "after_cutoff": [
+          2,
+          3,
+          9,
+          1
+        ],
+        "currency": "wei",
+        "opening": [
+          5,
+          2,
+          6,
+          0
+        ],
+        "outstanding": 0,
+        "paid_total": 20
+      },
+      {
+        "after_cutoff": [
+          8,
+          4,
+          11,
+          1
+        ],
+        "currency": "ERC20",
+        "opening": [
+          6,
+          3,
+          8,
+          0
+        ],
+        "outstanding": 0,
+        "paid_total": 24
+      }
+    ],
+    "proof": {
+      "browser": 11,
+      "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+      "keeper": {
+        "approval": false,
+        "scope": "named source files only",
+        "source_count": 38,
+        "source_set_sha256": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71"
+      },
+      "release": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+      "services": 175
+    },
+    "revised_end": 1796862539,
+    "scope": "Isolated V12 call projections with local sale, feed and currency fixtures. No live checkout or submission.",
+    "sold": 20,
+    "transferred": 18
+  },
+  "controls": [
+    "The initial sandbox attempt stopped at loopback PID inspection before replay. The successful exercise retained the PID and runtime checks in a new output directory.",
+    "The extension was executed at the original final second with a matching forward update of SeaDrop settings and public drop before resuming mints.",
+    "Raw payments 13 wei and 17 ERC20 units during mint. Asset unreadable across the final two timely activations and one at cutoff. Recovery emitted InitialRoyaltiesAllocated with amount 17, count 3, weight 6.",
+    "Amounts are in ordinal order 1, 2, 18, 3. Opening is an allocation. After_cutoff is the eight remaining claim payouts after a 5 wei payout at cutoff and another 7 units of each asset. The new owner collects ordinal 18 after transfer.",
+    "Owner deltas equal returned units. Both ending ledger balances, claimable, opening pools, liabilities, unallocated and accounted balances are zero."
+  ],
+  "costs": [
+    {
+      "action": "ten at old end minus one",
+      "call_gas": 4015780,
+      "cap": 24000000,
+      "estimate": 3212624,
+      "padded": 4015780,
+      "trace_gas": 3134265
+    },
+    {
+      "action": "admit original royalty currency",
+      "call_gas": 165338,
+      "cap": 24000000,
+      "estimate": 132270,
+      "padded": 165338,
+      "trace_gas": 129159
+    },
+    {
+      "action": "receive ETH",
+      "call_gas": 26328,
+      "cap": 24000000,
+      "estimate": 21062,
+      "padded": 26328,
+      "trace_gas": 21062
+    },
+    {
+      "action": "receive token",
+      "call_gas": 88270,
+      "cap": 24000000,
+      "estimate": 70616,
+      "padded": 88270,
+      "trace_gas": 70616
+    },
+    {
+      "action": "mint-only pause",
+      "call_gas": 75873,
+      "cap": 24000000,
+      "estimate": 60698,
+      "padded": 75873,
+      "trace_gas": 60698
+    },
+    {
+      "action": "extend final public sale",
+      "call_gas": 79798,
+      "cap": 24000000,
+      "estimate": 63838,
+      "padded": 79798,
+      "trace_gas": 61038
+    },
+    {
+      "action": "bind new public end",
+      "call_gas": 148133,
+      "cap": 24000000,
+      "estimate": 118506,
+      "padded": 148133,
+      "trace_gas": 118506
+    },
+    {
+      "action": "synchronize public checkout",
+      "call_gas": 103037,
+      "cap": 24000000,
+      "estimate": 82429,
+      "padded": 103037,
+      "trace_gas": 82429
+    },
+    {
+      "action": "resume mint",
+      "call_gas": 54483,
+      "cap": 24000000,
+      "estimate": 43586,
+      "padded": 54483,
+      "trace_gas": 38786
+    },
+    {
+      "action": "ten at revised end",
+      "call_gas": 3853114,
+      "cap": 24000000,
+      "estimate": 3082491,
+      "padded": 3853114,
+      "trace_gas": 2981665
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57480,
+      "cap": 24000000,
+      "estimate": 45984,
+      "padded": 57480,
+      "trace_gas": 45984
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57480,
+      "cap": 24000000,
+      "estimate": 45984,
+      "padded": 57480,
+      "trace_gas": 45984
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57465,
+      "cap": 24000000,
+      "estimate": 45972,
+      "padded": 57465,
+      "trace_gas": 45972
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57465,
+      "cap": 24000000,
+      "estimate": 45972,
+      "padded": 57465,
+      "trace_gas": 45972
+    },
+    {
+      "action": "currency outage",
+      "call_gas": 55360,
+      "cap": 24000000,
+      "estimate": 44288,
+      "padded": 55360,
+      "trace_gas": 44288
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57480,
+      "cap": 24000000,
+      "estimate": 45984,
+      "padded": 57480,
+      "trace_gas": 45984
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57480,
+      "cap": 24000000,
+      "estimate": 45984,
+      "padded": 57480,
+      "trace_gas": 45984
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 60995,
+      "cap": 24000000,
+      "estimate": 48796,
+      "padded": 60995,
+      "trace_gas": 48796
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 60995,
+      "cap": 24000000,
+      "estimate": 48796,
+      "padded": 60995,
+      "trace_gas": 48796
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50480,
+      "cap": 24000000,
+      "estimate": 40384,
+      "padded": 50480,
+      "trace_gas": 40384
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 50480,
+      "cap": 24000000,
+      "estimate": 40384,
+      "padded": 50480,
+      "trace_gas": 40384
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 53995,
+      "cap": 24000000,
+      "estimate": 43196,
+      "padded": 53995,
+      "trace_gas": 43196
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 53995,
+      "cap": 24000000,
+      "estimate": 43196,
+      "padded": 53995,
+      "trace_gas": 43196
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57480,
+      "cap": 24000000,
+      "estimate": 45984,
+      "padded": 57480,
+      "trace_gas": 45984
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 57480,
+      "cap": 24000000,
+      "estimate": 45984,
+      "padded": 57480,
+      "trace_gas": 45984
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 60995,
+      "cap": 24000000,
+      "estimate": 48796,
+      "padded": 60995,
+      "trace_gas": 48796
+    },
+    {
+      "action": "simulated round",
+      "call_gas": 60995,
+      "cap": 24000000,
+      "estimate": 48796,
+      "padded": 60995,
+      "trace_gas": 48796
+    },
+    {
+      "action": "ETH at cutoff during outage",
+      "call_gas": 171364,
+      "cap": 12000000,
+      "estimate": 142803,
+      "padded": 171364,
+      "trace_gas": 137896
+    },
+    {
+      "action": "currency restored",
+      "call_gas": 33685,
+      "cap": 24000000,
+      "estimate": 26948,
+      "padded": 33685,
+      "trace_gas": 22148
+    },
+    {
+      "action": "recover opening",
+      "call_gas": 234229,
+      "cap": 24000000,
+      "estimate": 187383,
+      "padded": 234229,
+      "trace_gas": 177673
+    },
+    {
+      "action": "transfer NFT after recovery",
+      "call_gas": 91984,
+      "cap": 24000000,
+      "estimate": 73587,
+      "padded": 91984,
+      "trace_gas": 73587
+    },
+    {
+      "action": "receive ETH",
+      "call_gas": 26328,
+      "cap": 24000000,
+      "estimate": 21062,
+      "padded": 26328,
+      "trace_gas": 21062
+    },
+    {
+      "action": "receive token",
+      "call_gas": 45520,
+      "cap": 24000000,
+      "estimate": 36416,
+      "padded": 45520,
+      "trace_gas": 36416
+    },
+    {
+      "action": "current holder claim",
+      "call_gas": 168124,
+      "cap": 12000000,
+      "estimate": 140103,
+      "padded": 168124,
+      "trace_gas": 135193
+    },
+    {
+      "action": "current holder claim",
+      "call_gas": 166056,
+      "cap": 12000000,
+      "estimate": 138380,
+      "padded": 166056,
+      "trace_gas": 133473
+    },
+    {
+      "action": "current holder claim",
+      "call_gas": 166056,
+      "cap": 12000000,
+      "estimate": 138380,
+      "padded": 166056,
+      "trace_gas": 133473
+    },
+    {
+      "action": "current holder claim",
+      "call_gas": 166042,
+      "cap": 12000000,
+      "estimate": 138368,
+      "padded": 166042,
+      "trace_gas": 128661
+    },
+    {
+      "action": "current holder claim",
+      "call_gas": 249190,
+      "cap": 12000000,
+      "estimate": 207658,
+      "padded": 249190,
+      "trace_gas": 202751
+    },
+    {
+      "action": "current holder claim",
+      "call_gas": 206177,
+      "cap": 12000000,
+      "estimate": 171814,
+      "padded": 206177,
+      "trace_gas": 166907
+    },
+    {
+      "action": "current holder claim",
+      "call_gas": 226702,
+      "cap": 12000000,
+      "estimate": 188918,
+      "padded": 226702,
+      "trace_gas": 184011
+    },
+    {
+      "action": "current holder claim",
+      "call_gas": 206087,
+      "cap": 12000000,
+      "estimate": 171739,
+      "padded": 206087,
+      "trace_gas": 157232
+    }
+  ],
+  "deployment": false,
+  "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "method": "P09/P14 isolated call, estimate and state-diff replay against the pinned pre-mint CLI genesis. Only empty local blocks advanced. No checkout platform or production fee/throughput qualification.",
+  "production_approved": false,
+  "public_transactions": 0,
+  "rejected": [
+    [
+      "cannot reopen after end",
+      "InvalidState"
+    ],
+    [
+      "old cutoff locked",
+      "InvalidState"
+    ],
+    [
+      "one second early",
+      "InvalidState"
+    ],
+    [
+      "prior holder cannot collect",
+      "Unauthorized"
+    ]
+  ],
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-continuity/access_matrix.py": "232b9be413af4b5d3a55bf04827e8b38f8bfed20b3c6fe09f594b3b051387b50",
+    "rehearsal/popl-integration/bundle.py": "743bb4006b3ca664f5993475958a9748e64ae37aa92db15666d0a8e3d1ce2400",
+    "rehearsal/popl-integrity/opening_boundary.py": "8ad47802a27aa2ceb5f39a18265b5306e746a6169c03d88c02d8531a438cfc0f",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "rehearsal/v12-lifecycle/timing.py": "b14e87c0f887591ec18d7f0e7f839886cf089531dac739413de084835786efe8",
+    "release/popl.json": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1"
+  }
+}

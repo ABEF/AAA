@@ -1,0 +1,184 @@
+{
+  "calldata_samples": {
+    "backing(bytes32,bool,uint8,uint256[],bytes32)/228": 228,
+    "backing(bytes32,bool,uint8,uint256[],bytes32)/260": 260,
+    "backing(bytes32,bool,uint8,uint256[],bytes32)/292": 292,
+    "backing(bytes32,bool,uint8,uint256[],bytes32)/324": 324,
+    "backing(bytes32,bool,uint8,uint256[],bytes32)/356": 356,
+    "backing(bytes32,bool,uint8,uint256[],bytes32)/388": 388,
+    "backing(bytes32,bool,uint8,uint256[],bytes32)/420": 420,
+    "backing(bytes32,bool,uint8,uint256[],bytes32)/452": 452,
+    "pages(bytes32,bool,uint8,uint256,uint256,bytes32)/196": 196
+  },
+  "fixture_sha256": {
+    "allocation": "74237375134d2630c8e53d691cf60f5401490f229e18956b8ee866fd85ab681d",
+    "control_log": "ae144622b57acfc74be3609f748bdde3fef4f721e42129724790dcf71511113c",
+    "generated_test": "75092c21d703a7faaa3f3fc80ac0629067d103cfa26bf8323ed7afced18a2bd8",
+    "log": "167045ea553bd419de7347293022f549f32da9ab672379dbf1ac00a4c6d47cf2"
+  },
+  "limits": [
+    "Measured subset uses in-VM deltas for grouped pages, funding, commit or abort plus returns and finish. Excludes freeze, settlement, completeImport, setup, parking, full wallet envelopes, retries, chain posting and cutover.",
+    "Synthetic allocations, simulated delays and warm-state effects. No approval of production gas, fee, duration, finality, escrow, deployment, role history or real interruption recovery. Retain the full direct fallback."
+  ],
+  "measured_subset_gas": {
+    "candidate": {
+      "commit": 13389754132,
+      "fully_fund_then_abort": 13401825137
+    },
+    "prior_test_only_page_grouping": {
+      "commit": 13256566802,
+      "fully_fund_then_abort": 13268376937
+    }
+  },
+  "observed": {
+    "abort delta": 102892,
+    "backing": "0x0d13e1c28d338040983af1baee5ac619592ce88db1999688dce72c776580c0f1",
+    "commit delta": 6216457,
+    "different holders": 600,
+    "effective owner payouts": 8,
+    "export group high": 5765264,
+    "export group sum": 3739396658,
+    "finishAbort delta": 2189396,
+    "frozen rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a",
+    "fund checkpoint": 36,
+    "fund group high": 2083176,
+    "fund groups": 12,
+    "fund sum": 18763324,
+    "funding legs": 71,
+    "import group high": 15731710,
+    "import group sum": 9625377693,
+    "original page calls": 18034,
+    "outer groups": 2450,
+    "parked ETH": 17896333685750432494,
+    "parked ZZZ": 50407573041434589655125,
+    "positive funding legs": 71,
+    "records": 72104,
+    "relay runtime bytes": 7532,
+    "restored rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a",
+    "resume export": 32064,
+    "resume import": 32064,
+    "return checkpoint": 36,
+    "return group high": 1771661,
+    "return groups": 12,
+    "return sum": 15995174,
+    "shared state root": "0xc44d180f45733cc22de2f852a57edb5b87c33414f1e025f3c5083db1ac7000e0",
+    "successor rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a"
+  },
+  "parameters": {
+    "aliases": 1,
+    "base_uri_bytes_assumption": 40,
+    "buckets": 1,
+    "chain": 4663,
+    "compiler": "0.8.26, optimizer 200, via IR, Cancun, isolated Forge VM",
+    "confirmation_seconds_assumption": 5,
+    "group_forwarded_gas_ceiling": 19000000,
+    "holders": 600,
+    "nfts": 1000,
+    "royalty_currencies_including_eth": 65
+  },
+  "planner_checks": [
+    "test_full_paths_and_distinct_post_funding_abort",
+    "test_control_boundaries_do_not_propose_groups",
+    "test_uneven_restarts_pin_the_correct_prefix_and_slot",
+    "test_sparse_flags_are_sorted_and_never_replayed",
+    "test_partial_bytes_account_for_each_leg_and_terminal_call",
+    "test_reduced_limits_and_long_alias_lists",
+    "test_disagreeing_state_refuses_candidate",
+    "test_restart_at_every_group_boundary"
+  ],
+  "production_approved": false,
+  "ready_for_submission": false,
+  "scenarios": {
+    "17": {
+      "commit": {
+        "calls_saved": 5091,
+        "direct_calldata_bytes": 6396120,
+        "direct_calls": 6054,
+        "direct_seconds": 30270,
+        "grouped_calldata_bytes": 187948,
+        "grouped_calls": 963,
+        "grouped_seconds": 4815
+      },
+      "fully_fund_then_abort": {
+        "calls_saved": 5108,
+        "direct_calldata_bytes": 6397688,
+        "direct_calls": 6078,
+        "direct_seconds": 30390,
+        "grouped_calldata_bytes": 189864,
+        "grouped_calls": 970,
+        "grouped_seconds": 4850
+      }
+    },
+    "65": {
+      "abort_after_funding": {
+        "calls_saved": 59,
+        "direct_calldata_bytes": 4836,
+        "direct_calls": 73,
+        "direct_seconds": 365,
+        "grouped_calldata_bytes": 4632,
+        "grouped_calls": 14,
+        "grouped_seconds": 70
+      },
+      "commit": {
+        "calls_saved": 15643,
+        "direct_calldata_bytes": 15100680,
+        "direct_calls": 18114,
+        "direct_seconds": 90570,
+        "grouped_calldata_bytes": 485052,
+        "grouped_calls": 2471,
+        "grouped_seconds": 12355
+      },
+      "fully_fund_then_abort": {
+        "calls_saved": 15702,
+        "direct_calldata_bytes": 15105512,
+        "direct_calls": 18186,
+        "direct_seconds": 90930,
+        "grouped_calldata_bytes": 489680,
+        "grouped_calls": 2484,
+        "grouped_seconds": 12420
+      }
+    }
+  },
+  "scope": "Offline optional V12 relay candidate. One mixed-owner synthetic fixture. No publication, deployment, RPC, transaction, sealing or readiness approval.",
+  "selectors": {
+    "backing(bytes32,bool,uint8,uint256[],bytes32)": "451df607",
+    "destination()": "b269681d",
+    "pages(bytes32,bool,uint8,uint256,uint256,bytes32)": "23212c24",
+    "source()": "67e828bf"
+  },
+  "source_sha256": {
+    "evidence/popl-next-20261230/HOLDERS.json": "a62c2482efc67169fcac411d14ffcd9359ca1452dbcb94ff0689671aa72d2ab8",
+    "rehearsal/popl-next/Holders.sol": "8df253902d131dec003c09f0ad566e3213cb188986ea1a39b2fd5abc16555617",
+    "rehearsal/popl-next/owners.py": "a614454b769f091b31fa55d9d56ea90a78f2565183d2b613f5d8a64f4361ea16",
+    "rehearsal/v12-replacement/Maximum.t.sol": "36b31173aef17f7df413df2477707cf411ebeda3290f22f00f4e6e4d90cf9e0d",
+    "rehearsal/v12-replacement/RelayBacking.sol.inc": "eecbd236a346232d23356839915f77fad161fd44c6edd3750a7c38679892f0ba",
+    "rehearsal/v12-replacement/RelayControls.t.sol": "40cdf115411b93a2b4eff0a9d03911f65238007ca790a1430aa8ea0b6730f1f3",
+    "rehearsal/v12-replacement/V12Relay.sol": "179c974e0faa003726cf40781a14e87ff064debac68eb5a05a4481abe7e1d8b0",
+    "rehearsal/v12-replacement/grouped.py": "4b4274cb34bb5fe86fd1d56518e5c585c41c3672261506573b01c7c9dc551eae",
+    "rehearsal/v12-replacement/maximum.py": "2e012d1c74c51ecec289494e7c15ab1f186bd73bc07038ea8f892130a4629546",
+    "rehearsal/v12-replacement/peer.py": "5ca5093e9e104a1433224b5e6e29136e40be772cba1a7fec03fd3f5770b64477",
+    "rehearsal/v12-replacement/plan.py": "c3854eeab203790edb98ed3ed5c1482a906b43aed7c14caa4e05e2553e85afa1",
+    "rehearsal/v12-replacement/remaining.py": "4e7ef66eba4557f781c9780a6d246c6f1fe61973bb94e8b7e43f349e784fe39e",
+    "rehearsal/v12-replacement/replay_relay.py": "6029faa6274bccc80a4a0ea402fcfb4da4ff6bdab89990399d99cfe628aacf6f",
+    "rehearsal/v12-replacement/test_grouped.py": "4d2a984518c7c9871e82ca671f0583e71518cbbb445e4f594e183b9e4574d391",
+    "rehearsal/v12-replacement/test_remaining.py": "fb7b0e4abe9c9752d2260bcdfeb2208da58934fb5b6b96fc09d79325b0b912d2",
+    "release/popl.json": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5"
+  },
+  "synthetic_fault_controls": [
+    "testCompetingLegAndBadListsRollback",
+    "testFundingAndReturnAreAtomicEvenWithHoles",
+    "testPageRollbackAndSmallerRestart",
+    "testPairPhaseOrderAndBounds"
+  ],
+  "tools_sha256": {
+    "cast": "610eab893dfb497ad358f7c99b81f4fb0001a5ee8f4f02c0a0ea0a7ec35c90a8",
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  },
+  "verification": [
+    "65 currencies and one mixed distribution executed. The 17-currency comparison is arithmetic only.",
+    "Original mixed allocation, roots, all frozen rights and classified backing matched. Four paid claims and two inactive-side refusals per branch.",
+    "New planner tests run selectively, including restart from each post-settlement decision and grouped step on synthetic progress. No unchanged suites rerun.",
+    "ABI and unpatched executable instructions matched between the inline fixture and separate control compilation, excluding compiler metadata. Cast calldata sizes checked for pages and 1 through 8 indices."
+  ]
+}

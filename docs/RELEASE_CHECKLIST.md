@@ -12,6 +12,10 @@ qualification packages and supporting results.
 
 ## Release identity
 
+Attach the [two-index reconstruction](DEPLOYMENT_PREPARATION.md#reproduce-the-staged-release)
+from clean copies of both proposed commits. A working directory or a synthetic
+index exercise cannot establish publication.
+
 | Approval field | Recorded value |
 | --- | --- |
 | Exact release commit and source/artifact manifest | Not approved |

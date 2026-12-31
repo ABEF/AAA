@@ -1,0 +1,218 @@
+{
+  "package": "P10 / security-keeper-manipulation",
+  "status": "Paired synthetic-chain accounting passed. Separate 599s/600s observation negative control confirmed.",
+  "production_approved": false,
+  "public_transactions": 0,
+  "deployment": false,
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-integrity/market_cost.py": "8eeb17ec29e3b8ec0e7b3c14cf243781969088d80c6d0c6fdc36b3325acd1099",
+    "rehearsal/popl-integrity/market_cost_boundary.py": "4504ba11b56b12be465b6da188849eb37f1953019e1cd7b8c24c6d47ef25cede",
+    "rehearsal/v12-market-risk/economics.py": "c772ab48ed6e4c527bbe38c2edfbe66168a8e09c4f7442db0c9af9cda8860e49",
+    "rehearsal/v12-turnover/ordinary.py": "66fdd532ac0385a9aae77b8c0150e917c86f76fcf8ed8c8046dc20d76f37558e",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-continuity/journey.py": "f39753d42ef3312cebe83a282b173ae38aa27655319af4c5b080dd4d7a611a4e",
+    "rehearsal/v12-lifecycle/timing.py": "b14e87c0f887591ec18d7f0e7f839886cf089531dac739413de084835786efe8",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "evidence/v12-turnover-20261214/TURNOVER.json": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab",
+    "evidence/v12-market-risk-20261214/ECONOMICS.json": "7dd28bfcead7a205a3bcb2a9e76da6a3d229efe59e8ad96cf47b45cb4903c3a2"
+  },
+  "input_sha256": {
+    "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "checkpoint": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+    "genesis": "9ea596cca2cbc9ba9df1004d04073865d34238f618cc3f198c608ee0dd0cc20e"
+  },
+  "capture_sha256": {
+    "receipts": "a651317119cf8f2ccfe5f6602cef50ecb0476896b2ec453415dc7df7c7f6ce68",
+    "paired": "19749a3c212e32db65da75e475e184f092e91dab681bc00c4bd297d94af1ded8",
+    "boundary": "3fb9e31187ce9774e609e16a380be30f9531f9a49d2369c48e8854c241196af0"
+  },
+  "scope": [
+    "Fresh PID-checked Anvil, fee-paying impersonated lab EOAs and pinned guarded V12 graph, 1000 active NFTs. No writer, signer or existing chain used.",
+    "Original external actor has a fixed fixture owner. Before measurement the simulated trader relinquished keeper, guardian and governance permissions. Two new 1 ETH funded synthetic addresses serve as keeper and governance. Five setup payments excluded.",
+    "Keeper-only sender debited exactly gas. The fixture trader also funds the synthetic feed setters and owns NFTs. Trader net is wallet movement less trading and allowance gas. Trader wallet net additionally subtracts feed charges. Neither includes LP ownership attribution.",
+    "Actual synthetic receipt cost at fixed 1 gwei in native ETH. Common valuation from the original initial vector with ETH at 2000 USD. Not a Robinhood fee estimate, return forecast or profitability test.",
+    "Compared 24 corresponding cuts, both LPs, idle, share and fee aggregates, spot, reference, depth, exact swap outputs and original net holder changes. Entry and maintenance caps and padding unchanged. Wallet fees are external to LP equity.",
+    "Original chronology reproduced with feed transactions before observations at 0/240/480/601, maturity at 600. Fixed scenario jitter offsets from maturity. No live scheduler, entropy, independent prices, MEV or variable depth qualified."
+  ],
+  "measured": {
+    "calls": 3581,
+    "gas_by_job": {
+      "approve exact ZZZ": 45985,
+      "entry": 19748087,
+      "harvest": 1453104,
+      "market movement": 1097607,
+      "observe": 14613236,
+      "replace": 43248235,
+      "simulated round": 4467744,
+      "test trader allowance": 91946
+    },
+    "gas_price_wei": 1000000000,
+    "gas_usd": {
+      "entrant": "39.58814400",
+      "keeper": "118.62915000",
+      "trader": "11.31459400"
+    },
+    "gas_wei": {
+      "entrant": 19794072000000000,
+      "keeper": 59314575000000000,
+      "trader": 5657297000000000
+    },
+    "initial_marks_usd18": [
+      "2000000000000000000000",
+      "1387155076646443039"
+    ],
+    "operations": 127,
+    "periods": [
+      {
+        "day": 11,
+        "gas_wei": {
+          "entrant": 9648815000000000,
+          "keeper": 14425984000000000,
+          "trader": 1355888000000000
+        },
+        "holder_change_usd": "1515.23866487",
+        "jitter": 60,
+        "replacement_cost_bps": "24.26552935",
+        "side": 1,
+        "work": "ETH"
+      },
+      {
+        "day": 12,
+        "gas_wei": {
+          "keeper": 15237173000000000,
+          "trader": 1469619000000000
+        },
+        "holder_change_usd": "-8429.25390103",
+        "jitter": 173,
+        "replacement_cost_bps": "29.52345726",
+        "side": 2,
+        "work": "harvest"
+      },
+      {
+        "day": 13,
+        "gas_wei": {
+          "entrant": 10145257000000000,
+          "keeper": 14423413000000000,
+          "trader": 1362145000000000
+        },
+        "holder_change_usd": "-302.60765298",
+        "jitter": 241,
+        "replacement_cost_bps": "24.19736776",
+        "side": 1,
+        "work": "ZZZ"
+      },
+      {
+        "day": 14,
+        "gas_wei": {
+          "keeper": 15228005000000000,
+          "trader": 1469645000000000
+        },
+        "holder_change_usd": "-6047.38016934",
+        "jitter": 300,
+        "replacement_cost_bps": "29.40851104",
+        "side": 2,
+        "work": "harvest"
+      }
+    ],
+    "setup_gas_wei": {
+      "governance": 34552000000000,
+      "trader": 174059000000000
+    },
+    "synthetic_feed_wei": 4467744000000000,
+    "totals": {
+      "deposits": {
+        "raw": [
+          "13500000000000000",
+          "25086020189320419287"
+        ],
+        "usd": "61.79820026"
+      },
+      "holder_net": {
+        "raw": [
+          "-2853831624010563095",
+          "-5447364853196094863075"
+        ],
+        "usd": "-13264.00305848"
+      },
+      "interim_net": {
+        "raw": [
+          "679109544049962500",
+          "899955731132469311448"
+        ],
+        "usd": "2606.59724930"
+      },
+      "keeper_net": {
+        "raw": [
+          "-59314575000000000",
+          "0"
+        ],
+        "usd": "-118.62915000"
+      },
+      "market": {
+        "raw": [
+          "-3876476675492315300",
+          "3078371232003171715072"
+        ],
+        "usd": "-3482.77506871"
+      },
+      "replacement": {
+        "raw": [
+          "343535507431789705",
+          "-9425691816331735889595"
+        ],
+        "usd": "-12387.82523907"
+      },
+      "trader": {
+        "raw": [
+          "993357441237719005441",
+          "-1660246916141358745779629"
+        ],
+        "usd": "-316305.05573665"
+      },
+      "trader_net": {
+        "raw": [
+          "993356251684719005441",
+          "-1660246916141358745779629"
+        ],
+        "usd": "-316307.43484265"
+      },
+      "trader_wallet_net": {
+        "raw": [
+          "993351783940719005441",
+          "-1660246916141358745779629"
+        ],
+        "usd": "-316316.37033065"
+      }
+    }
+  },
+  "holder_change_bps_at_initial_marks": "-1224.76334642",
+  "trading_operations_gas": 1189553,
+  "boundary_control": {
+    "earlier_estimate": 845301,
+    "earlier_padded": 1056627,
+    "fresh_at_601": {
+      "action": "observe",
+      "estimate": 1121849,
+      "gas": 1119049,
+      "padded": 1402312,
+      "role": "keeper",
+      "swaps": [],
+      "timestamp": 1797817086
+    },
+    "gas_used": 1056627,
+    "last_seen_offset": 480,
+    "ready_at_600": true,
+    "status_at_600": 0
+  },
+  "boundary_scope": "Separate first-day branch. A direct estimate at t=599 can be stale by t=600 as observe enters its maturity check. A failed receipt left the previous sample ready. Resolve the receipt and verify the getter before any new review. Fresh successful test at 601 was a separate deliberate control.",
+  "prior_stops": [
+    "Sandbox denied TCP table access before the owned process test. Fresh runs used Windows listener PID verification.",
+    "Original fixture control wallet was not permitted to set synthetic feed rounds. Retained actual fixture setter and separated its measured costs.",
+    "Tuple versus JSON list representation corrected before comparison.",
+    "Initial 600s sample mismatch led to the dedicated receipt negative control."
+  ]
+}

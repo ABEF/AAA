@@ -1,0 +1,94 @@
+{
+  "scope": "P12 direct payout recovery, isolated loopback Anvil and focused injected controls only",
+  "production_approved": false,
+  "source_sha256": {
+    "release/popl.json": "f4d577c233e31456e2df301f13d8ba75a4527376751c77f005e85ddb28ed8c38",
+    "scripts/popl-release.py": "02043f471fb8c0cfe05e5e75f4da64ac08403cb1046d44a5780fc1339c5b6855",
+    "rehearsal/popl-integration/bundle.py": "3e104e13d5390d2fc060daaac5fee220748b29dd3e7d365b4ff5087b384e3f96",
+    "rehearsal/popl-browser/pack.py": "afa907cd0492a9a7c7015d17775ccb8aa26dabb6c63c43de501915ac76aa2cab",
+    "rehearsal/popl-browser/entry_package.py": "4c829d63979c38791d0aec18b7ff116062c0b15b833fddb8725c3ca8608fc37f",
+    "rehearsal/v12-provider/capacity.py": "411c326394e710141b54df1c196a62764c15324f6cbfab6ec72a749da652d0ae",
+    "rehearsal/v12-provider/screen_package.py": "422aa2dfcadd2c1725b81337e18169f1d1c928b72a94edcd43b7dc04db016c24",
+    "scripts/reconcile-principal.py": "007b67a2308266f40c30d34aae48077312397f57f6dc443723ebe39f79a3791a",
+    "zzz_ops/management_base.py": "679108a86cabe14620bbd10f42344bd4666f43e2c58a5a33f3a6811dd4521b2b",
+    "tests_python/test_principal_reconciliation.py": "2548319addbad3db9ff225b3c084a86cb9f4c2fb741733d4a42063b4cde9fedf",
+    "rehearsal/popl-integrity/receipt_turnover.py": "fb01dd0e832ca6ff2a8792e523b56178096728083ae7e3fa5ba06b9b05122819",
+    "rehearsal/popl-complete/settle.py": "e27d8ac9f909b57fa345ec2042843b8bab6bda74a1054562ea5cdbbf890dcde7",
+    "rehearsal/popl-dense/receipts.py": "db03da4d2c87114586672ad039ee0f291474156b99d60496436e90a32253c69b",
+    "rehearsal/popl-integration/joined.py": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+    "rehearsal/popl-four/allocate.py": "467be5736c535204d445a2ff1f7ffeae411c93a863ac82a63f6a73d882cfcacc",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70"
+  },
+  "previous_manifest_sha256": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5",
+  "support_changes": [
+    "scripts/reconcile-principal.py",
+    "zzz_ops/management_base.py"
+  ],
+  "input_sha256": {
+    "seed": "925487fb1a79c73e9a092ff069b4442cab9dffe6b4d9d101946b50dd99c146d1",
+    "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5"
+  },
+  "prior_cut_release": "bb6ecce4865cca98b0e7bf1b7c722f7806a4b11c6ffbe2224f486af419bb023b",
+  "steps": [
+    "original wallet",
+    "transfer paid NFT",
+    "nominate",
+    "accept",
+    "holder fallback",
+    "new wallet"
+  ],
+  "private_capture_sha256": [
+    "d42f379f9b6fdc0a595e68ddef8d9531f67abb75b292d0cdd8b41ee9b010ce6b",
+    "779bfb44978379be37fa5aeaa3376a68532c0ee3384535d2f05b95afa25c0cd4",
+    "c646f66fe3f2994486f3211dcf23e0382e213d09cae0c34beb0b19c882dd0dc7",
+    "b8990656158bc2136600f65acfe769e3b672b8f469ab34e23b7b3ef35022f9ae",
+    "d39c5fb7d0223706afe2f905c204165b62b864eae8d6fa340686a2e5419bcfc2",
+    "cff2068323e7973dec4abcdd4240cd4ed3bdaa6eceed4257d44cb961fee34da7"
+  ],
+  "checks": [
+    "Fresh 175-support file assembly, unchanged guarded compiler, site and keeper pins",
+    "Old governance policy rejected. Three direct receipts reviewed out of order against the new policy.",
+    "All 1000 ordinals matched exact shares, owners, both amounts, bucket and status. Counters matched balances.",
+    "Post-payment transfer and owner-selected fallback. New governance skipped both previously paid IDs.",
+    "The remaining 613 unpaid IDs matched all 20 proposed groups. No repeat payment."
+  ],
+  "ledger": {
+    "units": [
+      "wei",
+      "ZZZ raw"
+    ],
+    "paid_before": 384,
+    "paid_after": 387,
+    "unpaid_after": 613,
+    "outstanding_before": [
+      "21461512098166415476",
+      "18350823575520303148892"
+    ],
+    "paid_delta": [
+      "104804189998365293",
+      "89564695581418927236"
+    ],
+    "outstanding_after": [
+      "21356707908168050183",
+      "18261258879938884221656"
+    ],
+    "report_bytes": 261189
+  },
+  "focused_tests": [
+    "partial_payment_after_transfer_and_silent_tail",
+    "later_payment_supersedes_deferral_even_in_reverse_input_order",
+    "receipt_requires_historical_authority_not_current_sender",
+    "rotation_on_both_sides_of_payment",
+    "direct_fallback_recipient_bound_to_owner_and_input",
+    "no_silent_hole_before_later_payment_or_deferral",
+    "conflicting_slots_heights_and_combined_cap",
+    "contract_wallet_inventory_is_ready_only_and_never_authorizes_a_direct_call"
+  ],
+  "limits": [
+    "Initial sandbox TCP ownership lookup refused before rehearsal. Fresh run used verified PID on isolated loopback.",
+    "Only direct receipts. No wrapper decoding, real approvals, fee estimate or production provider assurance.",
+    "Injected same-block rotations and wallet-code refusals are separate from mined local receipts. No public operations."
+  ]
+}

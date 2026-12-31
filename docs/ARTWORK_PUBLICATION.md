@@ -165,6 +165,62 @@ Existing preflight rejects empty/structurally invalid roots and missing/unreview
 path manifests; actual CID/DAG/content validation requires independent review. Access sealing alone
 is not that review. An emitted ERC-4906 event is not confirmed media retrieval.
 
+The [isolated watcher rehearsal](../evidence/popl-complete-20261230/INDEX.json)
+checked refresh events for all 1,000 actual IDs on each of two states.
+Separate lifecycle checks covered activation, growth, price changes, parking,
+resumption and an exit payment during RPC failures. Use the
+[operator recovery procedure](OPERATOR_MANUAL.md#metadata-lifecycle-and-marketplace-recovery)
+to verify the saved cursor, resolve pending notifications and check real
+marketplace delivery separately. No production watcher was enabled.
+
+### Verify a range refresh after interruption
+
+Follow [receipt recovery](OPERATOR_MANUAL.md#recover-a-direct-metadata-refresh)
+before checkpointing the watcher. The [50-event check](../evidence/popl-integrity-20261230/WATCHER.json)
+used mint ordinals 385–434, including a principal payment during the read gap.
+The receipt attests the IDs refreshed. Recompute the corresponding fingerprints
+at the canonical block and check each changed token URI and image independently.
+An event alone cannot establish that a marketplace indexed or cached that image.
+
+### Save and reconcile a direct refresh
+
+For a direct wallet transaction with a known hash, preserve the original
+watcher state. Using the matching trusted checkout and assembly, export just
+the pending `metadata_observation` object as private JSON. Check its lifecycle2
+renderer address and runtime hash, inclusive ordinal range, observation block
+and maximum age against the original reviewed settings. Never supply a journal,
+wallet file or signer. Use a private directory with new paths on a filesystem
+supporting hard links and the original V12 read configuration.
+
+~~~powershell
+$tool = 'rehearsal/popl-integrity/watcher_restart.py'
+$digest = python -I -B $tool save --capsule $capsule --read-config $readConfig --observation $metadataObservation --sender $originalSender --tx $savedHash --output $newArchive
+if ($LASTEXITCODE -ne 0) { throw 'Stop and retain original request' }
+~~~
+
+Save the returned SHA-256 separately. This first step records a request offline.
+After interruption retrieve that digest from the separate record and run only
+the second command with the original archive. Use a fresh review path.
+
+~~~powershell
+python -I -B $tool recover --capsule $capsule --read-config $readConfig --saved $newArchive --saved-sha256 $digest --output $newReview
+~~~
+
+On failure preserve all files. Investigate the original transaction, deployment,
+history and canonical anchors before retrying the read. Never resubmit or edit
+the journal. On success, compare `changed_by_event` (differences between the
+observation and the event block) with `changed_after_event` (later differences).
+Review `rescan_ordinals` at a fresh confirmed anchor. Expired observations
+require the full saved range. These are instructions for further reads only.
+The tool cannot advance a watcher checkpoint, authorize a send or verify OpenSea.
+
+The [process interruption check](../evidence/popl-integrity-20261230/WATCHER_RESTART.json)
+used release `bc1a9b27…`. A payment changed ordinal 435 before the refresh
+and another changed 484 during interruption. Only 484 needed a fresh scan.
+The separate offline controls used `31cc730d…`. Always recover under the
+original release. The [local harness](../rehearsal/popl-integrity/watcher_restart_lab.py)
+uses the original synthetic 384-paid cut and a fresh PID-checked loopback child.
+
 ## Publication procedure
 
 Track completion in the [metadata task](../TODO.md#task-metadata-ops). These are procedural instructions, not a second task-status list.

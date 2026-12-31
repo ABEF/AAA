@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-30",
+  "production_approved": false,
+  "hosted_changes": false,
+  "signing": false,
+  "paired_ubuntu_get": {
+    "receipt_sha256": "f955b29068cb8b0228642dbeae678462da4437dbf56241f7e266e04972cadfea",
+    "release": "525216f92a4730ffc6c468ee604545ed8db422d64fa22a6ada7db367521fe373",
+    "record": "RUNS.json",
+    "temporary_units": 5,
+    "all_units_inactive_and_collected": true,
+    "controls": [
+      "Verified TLS on root and /api with real handlers, controlled projection, origin and method refusals, admission, single nosniff and retry headers.",
+      "GET waves with 4 spawned workers per service on private synthetic RPC. Cold checkpoint created before each timed wave."
+    ],
+    "limits": "Synthetic RPC, Python clients and private network only. No timing claim for the new preview validators or actual providers."
+  },
+  "assembly": {
+    "sha256": "e7095a922d1aa29582e4f4dfcc35ceb51a69aa30e3c0dd6e40f93f03e1b83be6",
+    "receipt_sha256": "5ae6fdd0adcb3127a6a81abec38d07b8e91fe0846ea16ea0623ca50ef99a8053",
+    "build_output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "compiler_output_reused": true,
+    "service_files": 171,
+    "keeper_files": 64,
+    "website_files": 11,
+    "changed_manifest_entries": [
+      "website_sha256.claims.js",
+      "website_sha256.prepare.js"
+    ],
+    "browser_modules": {
+      "prepare.js": "e7a6ff1f05b1bfa0523e5e9e0165f9729b29f76dbc31c83660cc30a273bdc036",
+      "claims.js": "208f8dd986cd4875fb8aaec6259ba9cb03718f3c62a9943ad157deeb2b147943"
+    }
+  },
+  "split": {
+    "generated_locations_sha256": {
+      "root": "32615c73eb1c6785b17330e7303bd01766b74edc36ebc1d2ccb29987942b7f00",
+      "prefixed": "01d8c71c4e3718283888e0c90d1b6527766fd238b2e494ba2621546b128803ba"
+    },
+    "get_port": 8787,
+    "unsigned_claim_port": 8789,
+    "unsigned_entry_port": 8788,
+    "test_listeners": [
+      "GET-only 405 vs preparer 404, correct routes and foreign-origin refusals over ephemeral local HTTP with real handlers and marker preparers",
+      "Exact generated routing differences for both path layouts",
+      "Full paired read-only WorkerClient and scalar claim WorkerClient construction with separate configurations, synthetic V12 checkpoint and runtime catalogue, negative mismatches"
+    ],
+    "review_mjs": [
+      "Unsigned draft validators with fresh synthetic API replies for activation, growth with residual, exact token approval, direct LP and royalty claims.",
+      "Retained synthetic 16-entry plan with separate simulated GET identity. Wrong GET, planner and nested preview hashes refused.",
+      "No submission, signing, settlement or browser DOM run."
+    ],
+    "planner_input_sha256": "4b56f4365c541f607cb7157c9c962f32156b18b3465a603bcf1b68ee303dfc1f",
+    "local_controls_passed": true,
+    "split_tls_verified": true,
+    "prior_upload_block": "Automatic review refused the additional source and fixture upload before execution. Verify both POST route sets over TLS under separate authority.",
+    "scope": "Routing with marker callbacks on Ubuntu after explicit upload approval. Financial preparation was outside this TLS check.",
+    "record": "PREVIEWS.json",
+    "receipt_sha256": "ba198cce5289c6556cf17c044233a36025f8f805d49b82769cf0e6fcb4bbf9ee"
+  },
+  "capacity": {
+    "new_methods_passed": 4,
+    "attempts_per_pair": 101701,
+    "posts_per_pair": 16813,
+    "controls": [
+      "Exact receipt and defaults",
+      "Combined daily budget and interrupted preflight",
+      "Rolling peaks versus average demand",
+      "Invalid counts and insufficient pacing time"
+    ]
+  },
+  "initial_limitations": [
+    "Windows sandbox blocked temporary hard links. Isolated local worker-pair test used fresh temporary paths outside the sandbox.",
+    "The scalar synthetic constructor mock refused grouped calls. Used the explicit constructor emulator to build the grouped checkpoint.",
+    "The activation fixture needed a canonical block gas-limit reply for schema 2. Used a synthetic 40M block and kept 32M contribution and 12M claim limits."
+  ],
+  "sources": {
+    "rehearsal/popl-ingress/bootstrap.py": "2798023df633f005d63abcfdba7d3775241a6034d73b83021e1c01791dd90d0b",
+    "rehearsal/popl-ingress/drafts.py": "c08f872b6fed905514d114c6b881eac195758aa6c35bfe8b6c04b5be834acd1e",
+    "rehearsal/popl-ingress/edge.py": "c83db82a82345679ee89a24cbb9f9cf9ac8636d4e0fdca4a581dcb4a61104157",
+    "rehearsal/popl-ingress/journey.py": "6ca7a4059effb9f659277ccf278318d312c9548c79b17914965eef7fe7d8a16b",
+    "rehearsal/popl-ingress/listeners.py": "83f5d93894b74734a8a96e27fb1663fcb35a2ca2cfc40e1dcd1d171456283c45",
+    "rehearsal/popl-ingress/pack.py": "d226b190959dbf1ac4278454db27434f6e028d56a5b2277a516630d55beb397a",
+    "rehearsal/popl-ingress/split.py": "073db72b002d35b4ec3b2ba41188aad743562e84f7514a7628d4f6b4a6b5412d",
+    "rehearsal/popl-ingress/test_listeners.py": "35546c0a90e9043627869f6d75b9010018e11c04a9cdf963d655fea58f281a30",
+    "rehearsal/popl-ingress/review.mjs": "cb4b57080d69487bcc9143613a3cdfd1863bf697d344150027e4904ca9e534a6",
+    "rehearsal/v12-provider/capacity.py": "eb204f070a70a97d50c91841a7d5c0ffadadf136180c2361767ea2451489a4a2",
+    "rehearsal/v12-provider/test_paired_capacity.py": "14cdad4f2f4108d1fe1a569d9b3099f2e00bbfe3477698d1b7ddce45299802bc"
+  },
+  "open": [
+    "Packaged browser through private TLS with actual unsigned policies and mixed read/preview load",
+    "Live archive and finality, production resource and fee budgets, sustained admission and real deployment."
+  ]
+}

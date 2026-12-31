@@ -1,0 +1,79 @@
+{
+  "adopted": false,
+  "base_commit": "ad7439335a21b0f5ae91693860781be34532aaf1",
+  "deployment": false,
+  "existing_journals_changed": false,
+  "final_rehearsal_sources_sha256": {
+    "rehearsal/popl-follow/RoyaltyFault.sol": "c0c3cd34618f009c94b4919d65b4aa584b7d279d524247e5fff8a416f791193c",
+    "rehearsal/popl-follow/TicketRead.sol": "790c7cdd7f7e1ae6db376f1c55eb9815a55000e33f4f58cf21342fe924ab36a3",
+    "rehearsal/popl-follow/claims.py": "5b9b59a35c403c11e2745349db6f7c607addbf57bd404835204098df1c7bb37e",
+    "rehearsal/popl-follow/pending.py": "31e62fa94602d30994a0f4a70669d9cbe7b5ea0c31399fec6784a4ff788d0751",
+    "rehearsal/popl-follow/recovery.py": "a8874b290b7018e71becd31f1bb9a1027905675db1d60ae4dcdabe7a3b855401",
+    "rehearsal/popl-follow/sale.py": "1c96d89a33e9925b9d04a2ed05a82910a97030f309f104d9bb4850bb6c804db8",
+    "rehearsal/popl-follow/wallet.py": "6bbbf1d935905d1f6e12dc310278c98d54d02154979f43a3c5d95b593fab52c6",
+    "rehearsal/popl-follow/window.py": "e703a6c5cde719331c7c6a20716d336390c2bd8ca8421e5d7f4d0046e4df299f",
+    "rehearsal/popl-integration/joined.py": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+    "rehearsal/v12-rights/outages.py": "250b53c80c05ac7918c8008726f9c38986a01c6a93ed9c790f9dcefd5bf1c56a",
+    "rehearsal/v12-sale-content/checkout.py": "e34440eb0c9d26b933076c2b8b28d6dcbde5f468797bcf4e6f8d20ef095d81d3"
+  },
+  "new_checks": {
+    "CLAIMS": "Shorter transfer restriction. ETH activation, ZZZ growth, original 2000 scalar entitlement reads. Run preceded the prolonged-only and grouped reader options.",
+    "PENDING": "Rebalance and observation, success and revert, simulated interruption before and after the atomic journal replacement. Verify pending priority, inclusion-day spend, last action and restart reset.",
+    "PROLONGED": "ZZZ activation, ETH growth, a Legendary incumbent and the final entrant. No draft when only restricted entries remained. 100 groups of 20 final claimable calls compared with independent weighted accounting, plus 200 individual reads. The temporary view helper was used only on the final comparison.",
+    "RECOVERY": "Cold restart and rotation with an outstanding compound or harvest. Offline receipt, absent, 11 then 12 confirmations. No sender substitution.",
+    "SALE": "Two local plans, synthetic 250 bps fee and unsigned checkout reviews checked before each independent success. Twenty refusals. Not platform evidence.",
+    "WALLETS": "Fresh prefixes at 21. HTTP snapshot 99, final head 110. All completed clients checked 17 earnings pages and 8 pairs, 602 independent getters each. First timed single failure retained. Four-client run predates single-only static header and bytecode optimization. Per-request logs, checkpoints and runtime files remain private.",
+    "WINDOW": "999 active, 300s/301s boundaries, 600s requalification, renewed sample in 300s delay and simulated guarded replacement."
+  },
+  "production_approved": false,
+  "public_transactions": 0,
+  "refusals": [
+    "Initial token fixture used the wrong storage layout. Matched the original external token and checked opening supply and balances.",
+    "First mixed trace assumed every inner call was a payout. Added funded harvest and checked actual payout targets and amounts before rollback.",
+    "First interruption fixture had a stale 360-second observation. Used a 240-second renewal before the maximum delay expired.",
+    "First prolonged run hit the bounded local RPC harness during the final scalar comparison. Grouped only final reads, retained time and request caps. The accepted branch used 11634 of 13000 calls.",
+    "Original single wallet timed out at card_3 with 25 successful requests. Checked bytecode preparation initially refused a long Windows cache path. Used short new private storage and precomputed static provider argument digests. Reader accounting and acceptance limits unchanged."
+  ],
+  "release": {
+    "browser": 11,
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "keeper": {
+      "approval": false,
+      "scope": "named source files only",
+      "source_count": 38,
+      "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+    },
+    "release": "bf45db861cb5018407a1535e74c410d3b23ff089bb2cfeb546c29d70ba469bff",
+    "services": 166
+  },
+  "release_limits": {
+    "age": 120,
+    "claimGas": 12000000,
+    "claims": 32,
+    "draft": 60,
+    "entryGas": 32000000,
+    "padding": 20,
+    "trials": 10
+  },
+  "remaining": [
+    "Genuine publication, fee settlement and three-stage checkout",
+    "Admitted token behavior and real fees",
+    "Independent host fencing, alert response, inclusion and provider recovery",
+    "Production archive capacity, concurrent end-to-end consumer and reviewed checkpoints",
+    "Final pool, deployment approvals and independent review"
+  ],
+  "results_sha256": {
+    "CLAIMS.json": "a7a12713eb7778bdfa9440fb20eb9938ad4ae1000fd72ab09031b1dd9d6b9e98",
+    "PENDING.json": "ad73db2635abf47c9c5e0f08c0ac6958c61d0b0226bccc505df7177275c3294c",
+    "PROLONGED.json": "dd5b5962fc868fab89bc3799b3c72e5e622ef513a2f766eb3d5b6497becad61a",
+    "RECOVERY.json": "c18394d7c050d7e6bf0b641cae13df8174cece63cb3db56bbc307a05277a216c",
+    "SALE.json": "e46801816a8c29300f490c2efe0de92260c8ed35ed0232ad665e2bd422d37afe",
+    "WALLETS.json": "e1dee640cef2251784e149eb950c96c09b9729f46e273a7ba9b7015484d37721",
+    "WINDOW.json": "c19b05f59537c95c532cc5a0b5e078f59974568477b2ee40e14ed5140073cf0c"
+  },
+  "schema": 1,
+  "scope": "Windows, 19 December 2026. Independent fixtures. Guarded graph calls use synthetic state and empty local clock blocks. Keeper models use synthetic RPC and private temporary journals. Wallet loopback uses simulated replies and real workers. No live market, checkout, failover or production timing claim.",
+  "sealing": false,
+  "signer_used": false,
+  "verification": "Cross-checked sale fees and plans, 300/301 timing, inclusion-day charges and clocks, raw payment conservation, gas padding, 35 successful requests per wallet, source identities and single versus summed wallet LP and claimable ETH. Unchanged suites skipped."
+}

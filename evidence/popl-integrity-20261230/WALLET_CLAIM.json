@@ -1,0 +1,66 @@
+{
+  "packages": [
+    "P06",
+    "P08",
+    "P09"
+  ],
+  "scope": "Isolated synthetic guarded V12 allocation, Forge testMaximum with wallet_claim.sol.inc only. No live RPC, keys, deployment or sealing.",
+  "result": "PASS",
+  "production_approved": false,
+  "source_sha256": {
+    "rehearsal/popl-integrity/wallet_claim.py": "46da9f943b04a8e10c3eb325b8f18fcfffbb007af214b2ca1b5c1051cfc0ff1f",
+    "rehearsal/popl-integrity/wallet_claim.sol.inc": "f94f2fe0550d94c60c51c31494fc3e2f7ffb3293501ead274390c2014f103e1b",
+    "rehearsal/popl-integrity/turnover.py": "94b984c88f50671b372fa9658aaa5523edfab9cab40d0655dc6d31f76aea2190",
+    "rehearsal/v12-replacement/maximum.py": "2e012d1c74c51ecec289494e7c15ab1f186bd73bc07038ea8f892130a4629546",
+    "rehearsal/v12-replacement/Maximum.t.sol": "36b31173aef17f7df413df2477707cf411ebeda3290f22f00f4e6e4d90cf9e0d",
+    "rehearsal/v12-replacement/plan.py": "c3854eeab203790edb98ed3ed5c1482a906b43aed7c14caa4e05e2553e85afa1",
+    "rehearsal/v12-replacement/peer.py": "5ca5093e9e104a1433224b5e6e29136e40be772cba1a7fec03fd3f5770b64477",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "src/ZZZClaimRouter.sol": "88774ea2349d1bedf62768f3d94f85ea36897b1e387128871dc76ced4d85c5e5",
+    "src/ZZZRewards.sol": "d5d011e66799427d656283f677c8e7806b6c83cb06d15a775c2742104bb59a30",
+    "src/ZZZRoyaltyRewards.sol": "69c1933e166ac014580fc8b915d884e03b0922cfc164a49abf379da3b37e60cf",
+    "src/libraries/ExactToken.sol": "a333ee44161447b40b815ca7965ac95676730bd4b9523060a65c4eb28058b5db",
+    "profiles/fixed-artwork/src/ZZZNFT.sol": "52fd583638a42d7314bd31a340f80a1102833ce27f889614e77f2834673650c5"
+  },
+  "inputs_sha256": {
+    "compiler_input": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+    "assembly": "4975ae0b17e2d7ffd0414d34b54f97f3caaf4e3220ab179c09d7bfdea0b1b7b7",
+    "genesis": "74237375134d2630c8e53d691cf60f5401490f229e18956b8ee866fd85ab681d",
+    "checkpoint": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+    "log": "45e262b7bfe5942fb6bac57f149c042c19b0eb7b20d90bd64d63ab5b03bd7a05"
+  },
+  "fixture": {
+    "active": 1000,
+    "LP_positions": 2,
+    "LP_assets": 2,
+    "royalty_currencies": 65,
+    "selected_nfts": 8,
+    "positive_entries": 32
+  },
+  "checks": [
+    "Full before/after sums across 65000 NFT-royalty pairs and ETH plus ZZZ LP rights equaled each ledger liability and actual backing on the recovery branch. Unselected rights, weights, contributions, NFT shares, group and LP identities compared.",
+    "Direct branch settled all 32 entries in order with 16 native deliveries. Repeating returned zero. Restored a separate VM branch before the failure controls.",
+    "A rejecting native receiver, an attempted owner change during a callback and an injected ERC20 transfer refusal each reverted the inner batch. The outer holder nonce advanced even on failure. Selected rights, owners, liabilities and balances remained unchanged.",
+    "While the royalty token transfer fault persisted, the remaining 24 entries paid. One NFT moved to a second wallet and invalidated the previous owner\u2019s eight-entry selection for that currency. After recovery seven entries paid the original wallet, one paid the new owner."
+  ],
+  "raw_by_ledger": {
+    "lp_eth_wei": "6065058265079770",
+    "lp_zzz_raw": "5967153666379570860",
+    "royalty_eth_wei": "18",
+    "royalty_asset_64_raw": "36"
+  },
+  "vm_call_gas_delta": {
+    "mixed": 5156866,
+    "repeat": 2913890,
+    "healthy": 4231672,
+    "remainder": 853916,
+    "new owner": 242248
+  },
+  "limits": [
+    "Synthetic operator-controlled holder code. Currency 64 transfer refusal used a targeted VM mock. No actual product wallet, token admission or public provider qualification.",
+    "10M call cap. VM deltas from inside the harness are not cold transaction estimates, full fees or proof of the 12M padded policy. The whole-suite runner gas includes both exhaustive inventories."
+  ]
+}

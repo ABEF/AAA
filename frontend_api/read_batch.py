@@ -7,6 +7,8 @@ Projection getters still decode and authenticate every seeded response.
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 from copy import deepcopy
 from functools import lru_cache
 import hashlib
@@ -88,6 +90,65 @@ def _arguments(modules, ids, lp_assets, royalty_assets):
     return head+ids_tail+_word(len(royalty_assets))+b''.join(_word(int(a,16)) for a in royalty_assets)
 
 
+# Public, static ABI digests only. Never key by a token, owner, offset or
+# block alone. The prefix predicts likely batches, never membership or rights.
+_PROOFS = ContextVar('wallet_public_digests', default=None)
+
+
+def _public_digest(data):
+    table = _PROOFS.get()
+    if table is not None and data in table:
+        return table[data]
+    return keccak256(data)
+
+
+def _static_inputs(p, admission):
+    """Build once in the same trusted parent that verified this checkpoint."""
+    from frontend_api.checkpoint_admission import thaw_payload
+    prefix = thaw_payload(admission[-1], history_only=True)
+    assets = sorted(p.assets)
+    owners = prefix['history']['owners']
+    pair = sorted(prefix['lp_assets'])
+    if len(owners)>1000 or len(assets)>66 or len(pair)!=2 or pair[0]!=ZERO:
+        return None
+    modules = tuple(p.contracts[r].address for r in ('nft','vault','royalties','rewards'))
+    domain = _word(p.chain)+_word(int(modules[1],16))
+    identities = tuple((arg,keccak256(arg)) for arg in
+                       (domain+_word(i) for i in range(1,1001)))
+    by_owner = {}
+    for identifier in sorted(owners):
+        by_owner.setdefault(owners[identifier],[]).append(identifier)
+    # Full triples only, at most 333 per page. Partial groups, suffix changes,
+    # other origins and all cache misses use the ordinary hash implementation.
+    groups = [ids[i:i+3] for ids in by_owner.values() for i in range(0,len(ids)-2,3)]
+    royalties = set(prefix['royalty_assets'])
+    pages = []
+    for start in range(0,len(assets),4):
+        subset = sorted(royalties.intersection(assets[start:start+4]))
+        args = (_arguments(modules,group,pair,subset) for group in groups)
+        pages.append(tuple((raw,keccak256(raw)) for raw in args))
+    return identities, tuple(pages)
+
+
+@contextmanager
+def _public_proofs(rows):
+    """Private spawn channel only. Do not retain tables outside this request."""
+    if type(rows) is not tuple or len(rows)>1333 or _PROOFS.get() is not None:
+        raise ValueError('Invalid private wallet table')
+    table = {}
+    for row in rows:
+        if (type(row) is not tuple or len(row)!=2 or type(row[0]) is not bytes or
+                len(row[0]) not in (96,416,448,480,512,544) or type(row[1]) is not bytes or
+                len(row[1])!=32 or row[0] in table):
+            raise ValueError('Invalid private wallet digest')
+        table[row[0]] = row[1]
+    token = _PROOFS.set(table)
+    try:
+        yield
+    finally:
+        _PROOFS.reset(token)
+
+
 def _data(signature, identifier, asset=None):
     # The tiny static codec excludes native address0 generally; only this fixed
     # address argument is replaced with the actual zero ABI word.
@@ -106,7 +167,7 @@ def _parse(raw, modules, ids, lp_assets, royalty_assets, arguments, chain):
         _fail('Read-only batch result length or encoding differs')
     result = bytes.fromhex(raw[2:])
     words = [int.from_bytes(result[i:i+32],'big') for i in range(0,len(result),32)]
-    if (result[:32]!=MAGIC or words[1]!=chain or result[64:96]!=keccak256(arguments) or words[3]!=rows):
+    if (result[:32]!=MAGIC or words[1]!=chain or result[64:96]!=_public_digest(arguments) or words[3]!=rows):
         _fail('Read-only batch result identity differs')
     cursor = 4
     entries = []

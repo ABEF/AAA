@@ -89,7 +89,7 @@ def handler(projection: Projection, preparer=None) -> type[BaseHTTPRequestHandle
             protocol = self.path == '/v1/protocol'
             readiness = self.path == '/v1/mint-readiness'
             earned = re.fullmatch(r'/v1/nfts/(0|[1-9][0-9]{0,77})/earnings', self.path)
-            fixed = re.fullmatch(r'/v1/nfts/(0|[1-9][0-9]{0,77})(/earnings)?/at/(0|[1-9][0-9]{0,18})/(0x[0-9a-f]{64})', self.path)
+            fixed = re.fullmatch(r'/v1/nfts/(0|[1-9][0-9]{0,77})(/earnings|/card)?/at/(0|[1-9][0-9]{0,18})/(0x[0-9a-f]{64})', self.path)
             collection_earnings = self.path == '/v1/earnings'
             collection = re.fullmatch(r'/v1/collection/(0|[1-9][0-9]{0,15})/(0|[1-9][0-9]{0,2})', self.path)
             if not match and not wallet and not wallet_page and not summary and not summary_all and not wallet_earnings and not wallet_view and not aggregate and not protocol and not readiness and not earned and not fixed and not collection_earnings and not collection:
@@ -115,7 +115,8 @@ def handler(projection: Projection, preparer=None) -> type[BaseHTTPRequestHandle
             try:
                 self.begin_work()
                 if fixed:
-                    method = projection.earnings_at if fixed[2] else projection.nft_at
+                    method = (projection.card_at if fixed[2]=='/card' else
+                              projection.earnings_at if fixed[2] else projection.nft_at)
                     result = method(identifier, int(fixed[3]), fixed[4])
                 elif summary_all:
                     result = projection.wallet_summary_all(identifier,int(summary_all[2]))

@@ -59,6 +59,7 @@ def _run(output, config, activation_config, action, payload, transaction_config=
     # upstream exception strings or configured credentials in a traceback.
     try:
         checkpoint_admission = None
+        proofs = ()
         if checkpoint_channel is not None:
             # Only the private one-way handle passed by our trusted supervisor
             # can provide this message. No file/network/application pickle input.
@@ -69,6 +70,10 @@ def _run(output, config, activation_config, action, payload, transaction_config=
                 checkpoint_admission = checkpoint_channel.recv()
                 if type(checkpoint_admission) is not tuple:
                     raise ValueError('Invalid private checkpoint admission message')
+                if len(checkpoint_admission)==3 and checkpoint_admission[0]=='wallet_static_v1':
+                    if action!='wallet_aggregate':
+                        raise ValueError('Unexpected public wallet table')
+                    _,checkpoint_admission,proofs = checkpoint_admission
             finally:
                 checkpoint_channel.close()
         from frontend_api.activation import ActivationTransactions, ActivationInputError
@@ -82,6 +87,8 @@ def _run(output, config, activation_config, action, payload, transaction_config=
                 result = p.mint_readiness()
             elif action == 'nft':
                 result = p.nft(payload)
+            elif action == 'card_at':
+                result = p.card_at(*payload)
             elif action == 'nft_at':
                 result = p.nft_at(*payload)
             elif action == 'wallet':
@@ -99,7 +106,9 @@ def _run(output, config, activation_config, action, payload, transaction_config=
             elif action == 'wallet_view':
                 result = p.wallet_view(*payload)
             elif action == 'wallet_aggregate':
-                result = p.wallet_aggregate(*payload)
+                from frontend_api.read_batch import _public_proofs
+                with _public_proofs(proofs):
+                    result = p.wallet_aggregate(*payload)
             elif action == 'earnings':
                 result = p.earnings(payload)
             elif action == 'earnings_at':
@@ -156,6 +165,7 @@ class WorkerClient:
                 _pool_admission is not None and not reuse_checkpoint_admission):
             raise ValueError('Checkpoint admission requires an explicit read-only listener')
         self._checkpoint_admission = None
+        self._static_inputs = None
         if self.config.get('wallet_rpc_batch') and not reuse_checkpoint_admission:
             raise ValueError('Wallet RPC grouping requires a read-only checkpoint listener')
         if reuse_checkpoint_admission:
@@ -222,8 +232,14 @@ class WorkerClient:
                 if time.monotonic() - started >= HARD_SECONDS:
                     event = 'deadline'
                     raise WorkLimit('deadline')
+                message = self._checkpoint_admission
+                if self._static_inputs is not None and action=='wallet_aggregate':
+                    identities,pages = self._static_inputs
+                    offset = payload[2]
+                    if type(offset) is int and 0<=offset<4*len(pages) and offset%4==0:
+                        message = ('wallet_static_v1',message,identities+pages[offset//4])
                 sender_thread = threading.Thread(target=_send_checkpoint_admission,
-                    args=(admission_sender,self._checkpoint_admission,send_outcome),
+                    args=(admission_sender,message,send_outcome),
                     name='popl-checkpoint-admission-send',daemon=True)
                 # Transfer ownership BEFORE start: interruption during start may
                 # leave a late thread. If its state is uncertain, quarantine and
@@ -368,6 +384,9 @@ class WorkerClient:
     def nft_at(self, identifier, block_number, block_hash):
         return self._request('nft_at', [identifier, block_number, block_hash])
 
+    def card_at(self, identifier, block_number, block_hash):
+        return self._request('card_at', [identifier, block_number, block_hash])
+
     def wallet(self, owner):
         return self._request('wallet', owner)
 
@@ -425,6 +444,7 @@ class WorkerPool:
                 reuse_checkpoint_admission and (activation_config is not None or transaction_config is not None)):
             raise ValueError('Checkpoint admission requires an explicit read-only listener')
         admission = None
+        tables = None
         if reuse_checkpoint_admission:
             # Capture the caller's plain configuration once. Every pool client
             # and child is bound to this same snapshot, not later caller edits.
@@ -434,6 +454,9 @@ class WorkerPool:
             # RPC, replay, clock or database connection. Each child is still new.
             prepared = Projection(config, _prepare_checkpoint_admission=True)
             admission = prepared.earnings_history.checkpoint.worker_admission()
+            if getattr(prepared,'wallet_transport_batch',0)==1 and prepared.mint_integration_version==3:
+                from frontend_api.read_batch import _static_inputs
+                tables = _static_inputs(prepared,admission)
             del prepared
             # Projection/engine intentionally refer to each other. Do not retain
             # that otherwise unreachable large graph for each pool client.
@@ -445,6 +468,8 @@ class WorkerPool:
             client = WorkerClient(config, activation_config, transaction_config=transaction_config,
                 **({'reuse_checkpoint_admission':True, '_pool_admission':admission}
                    if reuse_checkpoint_admission else {}))
+            if tables is not None:
+                client._static_inputs = tables
             self._available.put_nowait(client)
             clients.append(client)
             self.chain = client.chain
@@ -478,6 +503,9 @@ class WorkerPool:
 
     def nft_at(self, identifier, block_number, block_hash):
         return self._dispatch('nft_at', identifier, block_number, block_hash)
+
+    def card_at(self, identifier, block_number, block_hash):
+        return self._dispatch('card_at', identifier, block_number, block_hash)
 
     def wallet(self, owner):
         return self._dispatch('wallet', owner)

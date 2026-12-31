@@ -17,7 +17,7 @@ from zzz_ops.abi import address
 
 OBSERVER = runpy.run_path(str(ROOT / 'scripts/observe-fixed-artwork-mint.py'))
 VERIFY = runpy.run_path(str(ROOT / 'rehearsal/v12-keeper/verify.py'))
-RELEASE = 'e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437'
+RELEASE = '56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71'
 ROLE = {'handoff':'canonical', 'royalties':'royalty_rewards', 'budget':'migration_budget',
         'principal_exit':'migration', 'idle_compounding_budget':'migration_budget'}
 INPUTS = {'bindings':drop.MAX_INPUT, 'manifest':drop.MAX_OUTPUT, 'backend':2**20, 'keeper':2**20}

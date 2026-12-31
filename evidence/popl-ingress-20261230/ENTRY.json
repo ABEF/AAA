@@ -1,0 +1,564 @@
+{
+  "assembly": {
+    "build": "guarded-fixed-artwork-20261214",
+    "manifest_sha256": "f6b0ce00fb759fb502724be763a3cbc4c98e7739e008a8a43611a153cafca4b0",
+    "name": "PoPL",
+    "offline_only": true,
+    "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "production_approved": false,
+    "sources": 101
+  },
+  "baseline": "e7095a922d1aa29582e4f4dfcc35ceb51a69aa30e3c0dd6e40f93f03e1b83be6",
+  "baseline_browser": "82206b621e3f606d6e596bcbf75da94a82fdbcf985866b1a72d18d18cd6f1e16",
+  "comparison": "Match independently validated drafts and RPC replies after checking and normalizing policy digests and deadline fields. Compare getter multisets within scalar phases. Preserve duplicate rows, exact estimates and both trace calls on direct entry. Exact approval only on simulated allowance shortfall.",
+  "delayed_growth": [
+    {
+      "action": "increase",
+      "approval": false,
+      "asset": "ETH",
+      "delay": {
+        "delayed_posts": 174,
+        "minimum_ns": 25056300,
+        "total_ns": 4606158300
+      },
+      "grouped": {
+        "checks": {
+          "other_calls": "10451268d9a8bafd2c8c3e5d41ea46f9e68d2dfcc0976aa24302ce38e1347b62",
+          "response": "ef24300712b52cf74a972d8eb02cc94a355fb0eb4419194b889f8e040a8f9fb2",
+          "static_reads": "76839e6fd9446b94dbd61352b57a9d5570147c6307b431b363129b0b471600a9"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 9094,
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 436,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "d29dd320c35254f9c4d86b13da19817660c77797acec43301143aed8ee7700ad",
+        "posts": 174
+      },
+      "latency_ms": 25,
+      "passed": true,
+      "reference_sha256": "6390787efb702753077e85cb09dfa41e4c2bc35b1cc71ed587ea5e56922704dc"
+    },
+    {
+      "action": "increase",
+      "approval": false,
+      "asset": "ZZZ",
+      "delay": {
+        "delayed_posts": 176,
+        "minimum_ns": 25044400,
+        "total_ns": 4486494800
+      },
+      "grouped": {
+        "checks": {
+          "other_calls": "941252c71692c20f7721233d3c3a1968224be7b6285cd9dc042f360dfd250282",
+          "response": "e0f8fffc025a0536fd7b8dbafb625717a678c8f1434001775e8981da8cebd404",
+          "static_reads": "cfd17a1f6e535bc2e56014070e39af18b123252d5d9d39e77d531062e9b42e7a"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 8171,
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 437,
+          "eth_chainId": 516,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "d73c971a3775c690b9a1381c71d9600a6303277b09e4c598004169a081226d79",
+        "posts": 176
+      },
+      "latency_ms": 25,
+      "passed": true,
+      "reference_sha256": "6390787efb702753077e85cb09dfa41e4c2bc35b1cc71ed587ea5e56922704dc"
+    }
+  ],
+  "executed_compare_sha256": {
+    "latency": "cb1ff362e0408c667701412fffd8476af3f7500c65159ce5b5f4ec70da4ff2e4",
+    "pairs": "dc95310e185b6a8af3766389afd8700d592b59f9ec1a603389c00cb8ef29696e"
+  },
+  "notes": [
+    "First partial grouping used 310 POSTs for ETH activation. Retired before comparison of final pricing and LP plans.",
+    "First delayed check refused coarse timer measurements. The lab now uses a high-resolution counter for every delay. Production clocks unchanged.",
+    "Refusal fixture first stopped at sandbox hard-link creation. Authorized isolated check passed. Direct preparer checks below rejected before transaction or gas simulation.",
+    "Current comparison script can also read the preserved six rows from this file. No change to the original results."
+  ],
+  "offline_browser_candidate": "42e3c9d502c055fc6012e44ca8575453d213f7397e7d1cbbbcc342303a8565a1",
+  "pairs": [
+    {
+      "action": "activate",
+      "approval": false,
+      "asset": "ETH",
+      "grouped": {
+        "checks": {
+          "other_calls": "b4e6a50ec1a8631f248aa78405d5203f0ff4f3edec3ff80c4a29d234f89a6e11",
+          "response": "5cd7ce241706106b2f4c6a6e787af1bf833188ffc57be5c13c7ca7016099575e",
+          "static_reads": "aab8ec278e9668ffc989a1357e93250ca9cab4fe514305b2296f01c5251c0cae"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 2000,
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 435,
+          "eth_chainId": 514,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "7cea8e596ca607979aeff2f6fd489c9a900f02b2ac6c86f837adb2030845e5c6",
+        "posts": 172
+      },
+      "passed": true,
+      "scalar": {
+        "checks": {
+          "other_calls": "b4e6a50ec1a8631f248aa78405d5203f0ff4f3edec3ff80c4a29d234f89a6e11",
+          "response": "5cd7ce241706106b2f4c6a6e787af1bf833188ffc57be5c13c7ca7016099575e",
+          "static_reads": "aab8ec278e9668ffc989a1357e93250ca9cab4fe514305b2296f01c5251c0cae"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 4547,
+        "max_batch": 1,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 435,
+          "eth_chainId": 514,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "373f4cc91ac1a24d3bb23edfc51b653691e6def317b8b94e7eea97d729b8793c",
+        "posts": 1026
+      }
+    },
+    {
+      "action": "increase",
+      "approval": false,
+      "asset": "ETH",
+      "grouped": {
+        "checks": {
+          "other_calls": "20ac280d14a890570ff5dcdddc9a9a855c59c8c42f6d8117b843e1e1b9ae592c",
+          "response": "613349d3e8162508e96c3d4459e3f676f59af60e275a47faf24bff94e0b5ad88",
+          "static_reads": "b85ec9b785e01bc0852a110b42867a14597aeef5548b1375a54e8de74abdad08"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 2750,
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 436,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "7cea8e596ca607979aeff2f6fd489c9a900f02b2ac6c86f837adb2030845e5c6",
+        "posts": 174
+      },
+      "passed": true,
+      "scalar": {
+        "checks": {
+          "other_calls": "20ac280d14a890570ff5dcdddc9a9a855c59c8c42f6d8117b843e1e1b9ae592c",
+          "response": "613349d3e8162508e96c3d4459e3f676f59af60e275a47faf24bff94e0b5ad88",
+          "static_reads": "b85ec9b785e01bc0852a110b42867a14597aeef5548b1375a54e8de74abdad08"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 4625,
+        "max_batch": 1,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 436,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "373f4cc91ac1a24d3bb23edfc51b653691e6def317b8b94e7eea97d729b8793c",
+        "posts": 1028
+      }
+    },
+    {
+      "action": "activate",
+      "approval": true,
+      "asset": "ZZZ",
+      "grouped": {
+        "checks": {
+          "other_calls": "432319e91126f84b1ea3fcead7104dfa4d59c4229ed4d4b5351c02d85e787246",
+          "response": "0970720c3a7ac16e2d0f51146326a3c07b49687df69a0d42b563a3fd93e525d3",
+          "static_reads": "4b9326fc2c7382c05289d143e0fae0e48e06d391e21f677b3d49765aabc3a58f"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 2031,
+        "max_batch": 16,
+        "methods": {
+          "eth_blockNumber": 2,
+          "eth_call": 437,
+          "eth_chainId": 514,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "d84717e5d641ad901373b0cbf9b739439ff7b1a46c29a7b18847b78bbeda6def",
+        "posts": 172
+      },
+      "passed": true,
+      "scalar": {
+        "checks": {
+          "other_calls": "432319e91126f84b1ea3fcead7104dfa4d59c4229ed4d4b5351c02d85e787246",
+          "response": "0970720c3a7ac16e2d0f51146326a3c07b49687df69a0d42b563a3fd93e525d3",
+          "static_reads": "4b9326fc2c7382c05289d143e0fae0e48e06d391e21f677b3d49765aabc3a58f"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 5172,
+        "max_batch": 1,
+        "methods": {
+          "eth_blockNumber": 2,
+          "eth_call": 437,
+          "eth_chainId": 514,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "a14c06ff5ae3d04cc8ee60ccd46ca6be148694992b93c2b7fed3a4c36536049b",
+        "posts": 1026
+      }
+    },
+    {
+      "action": "increase",
+      "approval": true,
+      "asset": "ZZZ",
+      "grouped": {
+        "checks": {
+          "other_calls": "8cc8f473d75c98736024fb9a576b4474ef1cc413de615a942bbf98661ff2e6b5",
+          "response": "e4b43e9009c9bdf15bb0c6ee98f30549e79e45a1121b91e3d0122974f78585ed",
+          "static_reads": "36b09a024ab90f512fde0ca81779a5f88556d664fcdca731edf1f11d0225508e"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 1625,
+        "max_batch": 16,
+        "methods": {
+          "eth_blockNumber": 2,
+          "eth_call": 438,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "d84717e5d641ad901373b0cbf9b739439ff7b1a46c29a7b18847b78bbeda6def",
+        "posts": 174
+      },
+      "passed": true,
+      "scalar": {
+        "checks": {
+          "other_calls": "8cc8f473d75c98736024fb9a576b4474ef1cc413de615a942bbf98661ff2e6b5",
+          "response": "e4b43e9009c9bdf15bb0c6ee98f30549e79e45a1121b91e3d0122974f78585ed",
+          "static_reads": "36b09a024ab90f512fde0ca81779a5f88556d664fcdca731edf1f11d0225508e"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 5312,
+        "max_batch": 1,
+        "methods": {
+          "eth_blockNumber": 2,
+          "eth_call": 438,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "a14c06ff5ae3d04cc8ee60ccd46ca6be148694992b93c2b7fed3a4c36536049b",
+        "posts": 1028
+      }
+    },
+    {
+      "action": "activate",
+      "approval": false,
+      "asset": "ZZZ",
+      "grouped": {
+        "checks": {
+          "other_calls": "8afc9f73a315da700e6e8224f39bb637cbd5e9c4bb8522c8f1b481f2043f4e69",
+          "response": "315e747a5b8e39e46e1d8ee396d59bf5692c5aa2ea343a7f4f5b6a0ca1f43a5c",
+          "static_reads": "51c793af746525922d1d50ec2d2ccabadd23fec946be8c442f46474ab53f91e7"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 1782,
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 436,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "3a6c67870b5cfe20e7f31536d2ee5ec251829052f94369d03be5841802f948ec",
+        "posts": 174
+      },
+      "passed": true,
+      "scalar": {
+        "checks": {
+          "other_calls": "8afc9f73a315da700e6e8224f39bb637cbd5e9c4bb8522c8f1b481f2043f4e69",
+          "response": "315e747a5b8e39e46e1d8ee396d59bf5692c5aa2ea343a7f4f5b6a0ca1f43a5c",
+          "static_reads": "51c793af746525922d1d50ec2d2ccabadd23fec946be8c442f46474ab53f91e7"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 6187,
+        "max_batch": 1,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 436,
+          "eth_chainId": 515,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "4d5e5c26eae6d7870b7407ec20b95621cb5f293d5cb229a4d63409c38d10d21b",
+        "posts": 1028
+      }
+    },
+    {
+      "action": "increase",
+      "approval": false,
+      "asset": "ZZZ",
+      "grouped": {
+        "checks": {
+          "other_calls": "827fa495aabd224fbd09caa40227934ab2fa14597128fbca61f4a1de273ba3e7",
+          "response": "61c8c2dcd0695507ee63d5c73083982ecdfba81d6370ed414c03d9e7cd9376be",
+          "static_reads": "a6e8e5a288da5d3b7e2d4d04cf847b0a36adccecf90800d7a8312044de59833b"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 1734,
+        "max_batch": 16,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 437,
+          "eth_chainId": 516,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "3a6c67870b5cfe20e7f31536d2ee5ec251829052f94369d03be5841802f948ec",
+        "posts": 176
+      },
+      "passed": true,
+      "scalar": {
+        "checks": {
+          "other_calls": "827fa495aabd224fbd09caa40227934ab2fa14597128fbca61f4a1de273ba3e7",
+          "response": "61c8c2dcd0695507ee63d5c73083982ecdfba81d6370ed414c03d9e7cd9376be",
+          "static_reads": "a6e8e5a288da5d3b7e2d4d04cf847b0a36adccecf90800d7a8312044de59833b"
+        },
+        "duplicates": {
+          "eth_blockNumber": 1,
+          "eth_call": 191,
+          "eth_getBlockByNumber": 2,
+          "eth_getCode": 28
+        },
+        "elapsed_ms": 4391,
+        "max_batch": 1,
+        "methods": {
+          "debug_traceCall": 2,
+          "eth_blockNumber": 2,
+          "eth_call": 437,
+          "eth_chainId": 516,
+          "eth_estimateGas": 1,
+          "eth_gasPrice": 1,
+          "eth_getBalance": 1,
+          "eth_getBlockByHash": 1,
+          "eth_getBlockByNumber": 4,
+          "eth_getCode": 65
+        },
+        "policy_sha256": "4d5e5c26eae6d7870b7407ec20b95621cb5f293d5cb229a4d63409c38d10d21b",
+        "posts": 1030
+      }
+    }
+  ],
+  "policy": "Only the grouped worker adds entry_rpc_batch integer 1 to the activation configuration. The paired projection and normal per-method checks remain. 25 seconds, 1024 logical calls, 2048 physical POSTs, 16 rows per batch.",
+  "production_approved": false,
+  "provider_qualified": false,
+  "raw_sha256": {
+    "latency": "bd07b4581090e51ee228e1567888c38441bf7edb51352f2e7d08634d43fd1b41",
+    "six": "6390787efb702753077e85cb09dfa41e4c2bc35b1cc71ed587ea5e56922704dc"
+  },
+  "rejected": [
+    {
+      "action": "activate",
+      "case": "nft_runtime",
+      "changed_group": 16,
+      "posts": 27
+    },
+    {
+      "action": "increase",
+      "case": "entry_runtime",
+      "changed_group": 16,
+      "posts": 87
+    },
+    {
+      "action": "activate",
+      "case": "stale_eth",
+      "changed_group": 16,
+      "posts": 107
+    },
+    {
+      "action": "approval",
+      "case": "zzz_disagreement",
+      "changed_group": 5,
+      "posts": 105
+    },
+    {
+      "action": "increase",
+      "case": "round_changed",
+      "changed_group": 16,
+      "posts": 107
+    },
+    {
+      "action": "increase",
+      "case": "lp_owner",
+      "changed_group": 16,
+      "posts": 153
+    },
+    {
+      "action": "activate",
+      "case": "lp_principal",
+      "changed_group": 16,
+      "posts": 151
+    }
+  ],
+  "release": "f6b0ce00fb759fb502724be763a3cbc4c98e7739e008a8a43611a153cafca4b0",
+  "scope": "Local Windows, fresh synthetic ledger, loopback chain 31337, real supervised activation worker, no signer. Six separate scalar versus grouped cases, one existing main LP. No Ubuntu, provider, public fees, residual, new bucket, sustained load, browser or production qualification.",
+  "source_sha256": {
+    "frontend_api/activation.py": "b8ab2730409b2337ce3f0e20470cf958d7833606dbc833132b7efdc4b8a717bd",
+    "frontend_api/activation_config.py": "4b861fde1c87692a5396eec10fe9b502fde86e363faeb51a0a78b6f15e70ef12",
+    "frontend_api/entry_rpc_batch.py": "2c82917d6ddd7aba9ed86a6047930e2ac185329173ac03da922c773b35de7e35",
+    "frontend_api/service.py": "e3277a2d482813ab11ce921ab926dbdfc650b621e387c17a6432039695f73b73",
+    "frontend_api/wallet_rpc_batch.py": "3d7ef24e3cccf50b02ffd0cbcc946efae1f20e1adfe7fac7398d13b18c0d827b",
+    "frontend_api/worker.py": "9b5a9a7e703d8b7132314503930545f2c5e265872e030e32b30568df74a739d7",
+    "rehearsal/popl-browser/entry_compare.py": "827ad151a6ce98a524395e5ea793ba1b64425e6928f5e568a1a8ee669bc535ed",
+    "rehearsal/popl-browser/entry_refusals.py": "b4b331765a102039536aef2ba245ec699563e42ac4184f3980c06fdeaaf38689",
+    "rehearsal/popl-browser/pack.py": "d519ad7ad1cf7e7f137f0d7b1cb37b2f5bcb32132247fc3cc8e391144437eb2d",
+    "rehearsal/popl-browser/portfolio.py": "d9e4adcfe40134496e294842fed87ce5dab5d9b2b3fef9f14b4dfd48acfef657",
+    "rehearsal/popl-browser/preview.py": "27d65f037eeaa7e65ec8a2acb501a6eec521470d6838660260921e5a7c5c6c21",
+    "rehearsal/popl-browser/supervised.py": "384dbc0e447d704893d3e89838d3f90308b5d17290df3fa1763662c6a99e4ac5",
+    "rehearsal/popl-browser/supervised_reads.py": "7f8ace308984b4df64c78766e644d6b3eb24012c9be77f2575006b49896c4e63",
+    "tests_python/test_entry_rpc_batch.py": "9aade16809b2a8910d0a484ef0d6cf5cb9cb234fae71b1df0354bc214baa490a",
+    "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f",
+    "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b"
+  }
+}

@@ -1,0 +1,1157 @@
+{
+  "deployment": false,
+  "examples": {
+    "all_imported_unconfirmed": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 65
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": false,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "abort_now": {
+          "calldata_bytes": 8,
+          "calls": 2,
+          "scenario_seconds": 10,
+          "scenario_wei": "2000000000000"
+        },
+        "commit": {
+          "calldata_bytes": 4836,
+          "calls": 73,
+          "scenario_seconds": 365,
+          "scenario_wei": "73000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 9668,
+          "calls": 145,
+          "scenario_seconds": 725,
+          "scenario_wei": "145000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 146,
+        "seconds": 730,
+        "wei": "146000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "lp_rewards": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "membership": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "nft": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "royalties": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "vault": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        }
+      },
+      "snapshot_sha256": "59137a61f5893a114aa4f85f83af4ddeb660613bdfd1518e2cbdb3e5d19b05d9",
+      "through_funding": {
+        "complete_import": 1,
+        "freeze": 0,
+        "fund": 71,
+        "settle": 0
+      }
+    },
+    "export_32064": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 65
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": false,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "abort_now": {
+          "calldata_bytes": 8,
+          "calls": 2,
+          "scenario_seconds": 10,
+          "scenario_wei": "2000000000000"
+        },
+        "commit": {
+          "calldata_bytes": 14776440,
+          "calls": 13342,
+          "scenario_seconds": 66710,
+          "scenario_wei": "13342000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 14781272,
+          "calls": 13414,
+          "scenario_seconds": 67070,
+          "scenario_wei": "13414000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 13415,
+        "seconds": 67075,
+        "wei": "13415000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 1,
+          "export_rows": 5,
+          "import_bytes": 1060,
+          "import_calls": 1,
+          "import_rows": 5
+        },
+        "lp_rewards": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 2495276,
+          "import_calls": 379,
+          "import_rows": 3026
+        },
+        "membership": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 140728,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "nft": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 204888,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "royalties": {
+          "export_calls": 4251,
+          "export_rows": 34002,
+          "import_bytes": 11434764,
+          "import_calls": 8259,
+          "import_rows": 66066
+        },
+        "vault": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 205752,
+          "import_calls": 126,
+          "import_rows": 1005
+        }
+      },
+      "snapshot_sha256": "d9e29b148c560e775b296f1ecb4fae49ebce37b194d47a4a8498466c5c37304d",
+      "through_funding": {
+        "complete_import": 1,
+        "freeze": 0,
+        "fund": 71,
+        "settle": 0
+      }
+    },
+    "full_1": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 1
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": true,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "commit": {
+          "calldata_bytes": 3494600,
+          "calls": 2034,
+          "scenario_seconds": 10170,
+          "scenario_wei": "2034000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 3495080,
+          "calls": 2042,
+          "scenario_seconds": 10210,
+          "scenario_wei": "2042000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 2043,
+        "seconds": 10215,
+        "wei": "2043000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 1,
+          "export_rows": 5,
+          "import_bytes": 1060,
+          "import_calls": 1,
+          "import_rows": 5
+        },
+        "lp_rewards": {
+          "export_calls": 379,
+          "export_rows": 3026,
+          "import_bytes": 2495276,
+          "import_calls": 379,
+          "import_rows": 3026
+        },
+        "membership": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 140728,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "nft": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 204888,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "royalties": {
+          "export_calls": 251,
+          "export_rows": 2002,
+          "import_bytes": 377580,
+          "import_calls": 251,
+          "import_rows": 2002
+        },
+        "vault": {
+          "export_calls": 126,
+          "export_rows": 1005,
+          "import_bytes": 205752,
+          "import_calls": 126,
+          "import_rows": 1005
+        }
+      },
+      "through_funding": {
+        "complete_import": 1,
+        "freeze": 1,
+        "fund": 7,
+        "settle": 6
+      }
+    },
+    "full_17": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 17
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": true,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "commit": {
+          "calldata_bytes": 6396120,
+          "calls": 6054,
+          "scenario_seconds": 30270,
+          "scenario_wei": "6054000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 6397688,
+          "calls": 6078,
+          "scenario_seconds": 30390,
+          "scenario_wei": "6078000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 6079,
+        "seconds": 30395,
+        "wei": "6079000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 1,
+          "export_rows": 5,
+          "import_bytes": 1060,
+          "import_calls": 1,
+          "import_rows": 5
+        },
+        "lp_rewards": {
+          "export_calls": 379,
+          "export_rows": 3026,
+          "import_bytes": 2495276,
+          "import_calls": 379,
+          "import_rows": 3026
+        },
+        "membership": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 140728,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "nft": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 204888,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "royalties": {
+          "export_calls": 2253,
+          "export_rows": 18018,
+          "import_bytes": 3141876,
+          "import_calls": 2253,
+          "import_rows": 18018
+        },
+        "vault": {
+          "export_calls": 126,
+          "export_rows": 1005,
+          "import_bytes": 205752,
+          "import_calls": 126,
+          "import_rows": 1005
+        }
+      },
+      "through_funding": {
+        "complete_import": 1,
+        "freeze": 1,
+        "fund": 23,
+        "settle": 6
+      }
+    },
+    "full_65": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 65
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": true,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "commit": {
+          "calldata_bytes": 15100680,
+          "calls": 18114,
+          "scenario_seconds": 90570,
+          "scenario_wei": "18114000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 15105512,
+          "calls": 18186,
+          "scenario_seconds": 90930,
+          "scenario_wei": "18186000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 18187,
+        "seconds": 90935,
+        "wei": "18187000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 1,
+          "export_rows": 5,
+          "import_bytes": 1060,
+          "import_calls": 1,
+          "import_rows": 5
+        },
+        "lp_rewards": {
+          "export_calls": 379,
+          "export_rows": 3026,
+          "import_bytes": 2495276,
+          "import_calls": 379,
+          "import_rows": 3026
+        },
+        "membership": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 140728,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "nft": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 204888,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "royalties": {
+          "export_calls": 8259,
+          "export_rows": 66066,
+          "import_bytes": 11434764,
+          "import_calls": 8259,
+          "import_rows": 66066
+        },
+        "vault": {
+          "export_calls": 126,
+          "export_rows": 1005,
+          "import_bytes": 205752,
+          "import_calls": 126,
+          "import_rows": 1005
+        }
+      },
+      "through_funding": {
+        "complete_import": 1,
+        "freeze": 1,
+        "fund": 71,
+        "settle": 6
+      }
+    },
+    "funded_36": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 65
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": false,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "abort_now": {
+          "calldata_bytes": 2456,
+          "calls": 38,
+          "scenario_seconds": 190,
+          "scenario_wei": "38000000000000"
+        },
+        "commit": {
+          "calldata_bytes": 2384,
+          "calls": 36,
+          "scenario_seconds": 180,
+          "scenario_wei": "36000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 7216,
+          "calls": 108,
+          "scenario_seconds": 540,
+          "scenario_wei": "108000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 109,
+        "seconds": 545,
+        "wei": "109000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "lp_rewards": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "membership": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "nft": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "royalties": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "vault": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        }
+      },
+      "snapshot_sha256": "e2a868905c7d5d9fc5b0c31eaecdbf3ba36b67b4a1237c606e7ed8acc4b415f1",
+      "through_funding": {
+        "complete_import": 0,
+        "freeze": 0,
+        "fund": 35,
+        "settle": 0
+      }
+    },
+    "funded_71": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 65
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": false,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "abort_now": {
+          "calldata_bytes": 4836,
+          "calls": 73,
+          "scenario_seconds": 365,
+          "scenario_wei": "73000000000000"
+        },
+        "commit": {
+          "calldata_bytes": 4,
+          "calls": 1,
+          "scenario_seconds": 5,
+          "scenario_wei": "1000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 4836,
+          "calls": 73,
+          "scenario_seconds": 365,
+          "scenario_wei": "73000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 74,
+        "seconds": 370,
+        "wei": "74000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "lp_rewards": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "membership": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "nft": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "royalties": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "vault": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        }
+      },
+      "snapshot_sha256": "38f4b528e21209c790b77722acf7e476c171622526a5b2addf712d0c31fd331e",
+      "through_funding": {
+        "complete_import": 0,
+        "freeze": 0,
+        "fund": 0,
+        "settle": 0
+      }
+    },
+    "import_32064": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 65
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": false,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "abort_now": {
+          "calldata_bytes": 8,
+          "calls": 2,
+          "scenario_seconds": 10,
+          "scenario_wei": "2000000000000"
+        },
+        "commit": {
+          "calldata_bytes": 5887796,
+          "calls": 4325,
+          "scenario_seconds": 21625,
+          "scenario_wei": "4325000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 5892628,
+          "calls": 4397,
+          "scenario_seconds": 21985,
+          "scenario_wei": "4397000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 4398,
+        "seconds": 21990,
+        "wei": "4398000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 1060,
+          "import_calls": 1,
+          "import_rows": 5
+        },
+        "lp_rewards": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "membership": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "nft": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        },
+        "royalties": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 5881900,
+          "import_calls": 4251,
+          "import_rows": 34002
+        },
+        "vault": {
+          "export_calls": 0,
+          "export_rows": 0,
+          "import_bytes": 0,
+          "import_calls": 0,
+          "import_rows": 0
+        }
+      },
+      "snapshot_sha256": "c084a02cd0d5356cf3b699e0f52394c234e8fd701e5a859d0f17b5e2cc0ca396",
+      "through_funding": {
+        "complete_import": 1,
+        "freeze": 0,
+        "fund": 71,
+        "settle": 0
+      }
+    },
+    "returned_36": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 65
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": false,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "abort_in_progress": {
+          "calldata_bytes": 2384,
+          "calls": 36,
+          "scenario_seconds": 180,
+          "scenario_wei": "36000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 37,
+        "seconds": 185,
+        "wei": "37000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "snapshot_sha256": "692109dc024f42ca03c305a2fdd91cd4c06f76b5e6d7e2597a3b8aa35fc11567"
+    },
+    "settlement_3": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 65
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": false,
+      "import_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "paths": {
+        "abort_now": {
+          "calldata_bytes": 8,
+          "calls": 2,
+          "scenario_seconds": 10,
+          "scenario_wei": "2000000000000"
+        },
+        "commit": {
+          "calldata_bytes": 15100568,
+          "calls": 18110,
+          "scenario_seconds": 90550,
+          "scenario_wei": "18110000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 15105400,
+          "calls": 18182,
+          "scenario_seconds": 90910,
+          "scenario_wei": "18182000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 18183,
+        "seconds": 90915,
+        "wei": "18183000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 1,
+          "export_rows": 5,
+          "import_bytes": 1060,
+          "import_calls": 1,
+          "import_rows": 5
+        },
+        "lp_rewards": {
+          "export_calls": 379,
+          "export_rows": 3026,
+          "import_bytes": 2495276,
+          "import_calls": 379,
+          "import_rows": 3026
+        },
+        "membership": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 140728,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "nft": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 204888,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "royalties": {
+          "export_calls": 8259,
+          "export_rows": 66066,
+          "import_bytes": 11434764,
+          "import_calls": 8259,
+          "import_rows": 66066
+        },
+        "vault": {
+          "export_calls": 126,
+          "export_rows": 1005,
+          "import_bytes": 205752,
+          "import_calls": 126,
+          "import_rows": 1005
+        }
+      },
+      "snapshot_sha256": "4452cb8e5c7338e24537f23c97f6ecb8fb3366ac02f332d25ee1f54abd419108",
+      "through_funding": {
+        "complete_import": 1,
+        "freeze": 0,
+        "fund": 71,
+        "settle": 3
+      }
+    },
+    "small_pages": {
+      "dimensions": {
+        "aliases": 1,
+        "base_bytes": 40,
+        "buckets": 1,
+        "minted": 1000,
+        "royalty_currencies": 65
+      },
+      "export_page": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fee_wei": 1000000000000,
+      "from_freeze": true,
+      "import_page": [
+        8,
+        8,
+        8,
+        1,
+        4,
+        8
+      ],
+      "paths": {
+        "commit": {
+          "calldata_bytes": 16191180,
+          "calls": 29019,
+          "scenario_seconds": 145095,
+          "scenario_wei": "29019000000000000"
+        },
+        "fully_fund_then_abort": {
+          "calldata_bytes": 16196012,
+          "calls": 29091,
+          "scenario_seconds": 145455,
+          "scenario_wei": "29091000000000000"
+        }
+      },
+      "production_approved": false,
+      "ready_for_submission": false,
+      "retry_calls": 1,
+      "scenario_reserve": {
+        "calls": 29092,
+        "seconds": 145460,
+        "wei": "29092000000000000"
+      },
+      "scope": "Direct coordinator calls only. Supplied scenario inputs, no live fees, receipt verification, balance proof, page gas approval or authority.",
+      "seconds_per_call": 5,
+      "slots": {
+        "fee_reserves": {
+          "export_calls": 1,
+          "export_rows": 5,
+          "import_bytes": 1060,
+          "import_calls": 1,
+          "import_rows": 5
+        },
+        "lp_rewards": {
+          "export_calls": 379,
+          "export_rows": 3026,
+          "import_bytes": 2759976,
+          "import_calls": 3026,
+          "import_rows": 3026
+        },
+        "membership": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 140728,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "nft": {
+          "export_calls": 126,
+          "export_rows": 1001,
+          "import_bytes": 204888,
+          "import_calls": 126,
+          "import_rows": 1001
+        },
+        "royalties": {
+          "export_calls": 8259,
+          "export_rows": 66066,
+          "import_bytes": 12260564,
+          "import_calls": 16517,
+          "import_rows": 66066
+        },
+        "vault": {
+          "export_calls": 126,
+          "export_rows": 1005,
+          "import_bytes": 205752,
+          "import_calls": 126,
+          "import_rows": 1005
+        }
+      },
+      "through_funding": {
+        "complete_import": 1,
+        "freeze": 1,
+        "fund": 71,
+        "settle": 6
+      }
+    }
+  },
+  "live_rpc": false,
+  "passed_new_methods": {
+    "rehearsal/popl-dense/test_payout_review.py": [
+      "test_partial_probe_isolates_first_failure_and_reviews_only_the_second",
+      "test_positive_partial_final_count_refuses_the_whole_draft",
+      "test_owner_changed_after_split_requires_reconciliation",
+      "test_smaller_tip_limit_cannot_replace_the_frozen_budget"
+    ],
+    "rehearsal/popl-integrity/test_asymmetric.py": [
+      "test_wrapped_growth_rounds_each_leg_each_interval",
+      "test_opposite_inventories_round_debt_up_and_value_down",
+      "test_carry_day_boundary_and_partial_claim",
+      "test_two_bucket_barrier_and_fees_before_new_member",
+      "test_compound_distinguishes_existing_and_new_reserves",
+      "test_wrong_credit_and_unfunded_dust_are_rejected"
+    ],
+    "rehearsal/v12-replacement/test_remaining.py": [
+      "test_two_capacities_and_reserve",
+      "test_variable_width_prefixes",
+      "test_uneven_midpage_restarts",
+      "test_settlement_and_import_boundary",
+      "test_matching_individual_funds_and_returns",
+      "test_mismatch_and_impossible_stage_rejections",
+      "test_bounded_snapshot_and_scenario_inputs"
+    ]
+  },
+  "prior_owner_layout_evidence": "a62c2482efc67169fcac411d14ffcd9359ca1452dbcb94ff0689671aa72d2ab8",
+  "production_approved": false,
+  "release": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5",
+  "scope": [
+    "Direct-call V12 work from freeze or illustrative synthetic states. No peer, escrow, gas or live backing verification.",
+    "Reuses dimensions and stopping counts of two holder layouts. Identities, roots and state samples are synthetic. Export or import slots 0 to 3 complete and slot 5 pending at royalty cursor 32064.",
+    "All-in scenario: 1000000000000 wei and five seconds per direct outer call, with one additional attempt for sizing only. No real fee data or automatic retries.",
+    "Two-bucket arithmetic on synthetic balances, fee growth, opposite inventories and ExactReplay events. No new EVM or live token coverage.",
+    "Principal split and final review use a guarded capsule with synthetic RPC responses. Initial fixture import refusal corrected by pinning packages before fixture imports. Standalone method run preceded a separate test discovery guard check. No real wallets or receipts."
+  ],
+  "signed": false,
+  "sources": {
+    "rehearsal/popl-dense/test_payout_review.py": "53e84534e8cb0a816f9d7a7a0ab29e1c19ffc71855db9b8a0028b724d69112b7",
+    "rehearsal/popl-integration/bundle.py": "d44c64330743afbbf0f3bbce338415213d1fdfeb8beb98a8062f63e71e1cb656",
+    "rehearsal/popl-integrity/buckets.py": "efe2a43f209de2e10aa81f4c35bcc86ca7f0d2c5ea5ae61e5bc50e93a2314e5b",
+    "rehearsal/popl-integrity/exercise.py": "9a827d7b19c18154545966d756b4bbac4726c4d39c1336412aea956432b601cb",
+    "rehearsal/popl-integrity/test_asymmetric.py": "ba6136324a9f9be434167dc1775fe0a59580390de5501c9c815d4f68f9965fe0",
+    "rehearsal/popl-next/owners.py": "a614454b769f091b31fa55d9d56ea90a78f2565183d2b613f5d8a64f4361ea16",
+    "rehearsal/v12-guard-graph/accounting.py": "679a4078ffc67e00b9774dd63b2f354615a0f593a0a9cac2a36bfd166e2c2acf",
+    "rehearsal/v12-replacement/Maximum.t.sol": "36b31173aef17f7df413df2477707cf411ebeda3290f22f00f4e6e4d90cf9e0d",
+    "rehearsal/v12-replacement/plan.py": "c3854eeab203790edb98ed3ed5c1482a906b43aed7c14caa4e05e2553e85afa1",
+    "rehearsal/v12-replacement/remaining.py": "4e7ef66eba4557f781c9780a6d246c6f1fe61973bb94e8b7e43f349e784fe39e",
+    "rehearsal/v12-replacement/test_remaining.py": "fb7b0e4abe9c9752d2260bcdfeb2208da58934fb5b6b96fc09d79325b0b912d2",
+    "tests_python/test_frontend_api.py": "a9334c246cb2ab5b073863dc1331a28fcbe3e4dec4e2912303ab1e6e7f8bd01c",
+    "tests_python/test_management_exit.py": "28a2958116c2c00f18388e2ca66ed5c11d3019efa783011ab156ce54f76a3d83",
+    "tests_python/test_manual_lp_review.py": "cf39311652426bcb324fa0569c74316642a8e961ee570610e3cfd838c283af18",
+    "tests_python/test_v12_management.py": "39935393d5d3efbf5497cb3763324e2d610588a928c01340e9803099a8fb3831"
+  }
+}

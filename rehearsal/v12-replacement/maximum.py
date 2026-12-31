@@ -56,7 +56,7 @@ def allocation(args):
     return genesis, roles, target, state['stamp']
 
 
-def run(args):
+def run(args, *, adapt=None):
     forge, solc = args.forge.resolve(), args.solc.resolve()
     need(sha(forge) == FORGE and sha(solc) == SOLC, 'Tool identities')
     genesis, roles, target, stamp = allocation(args)
@@ -77,6 +77,8 @@ def run(args):
                           ('TIME_ANCHOR', str(stamp))):
         need(code.count(marker) == 1, marker)
         code = code.replace(marker, value)
+    if adapt is not None:
+        code = adapt(code)
     (out/'test/Maximum.t.sol').write_text(code, encoding='ascii', newline='\n')
     # Forge charges the entire test method, including three 65,000-view
     # comparisons, to a single runner counter. Individual actions below keep

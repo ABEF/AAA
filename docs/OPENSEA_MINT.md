@@ -90,6 +90,14 @@ or authorize signing.
 
 ## Rehearse guarded V12 sale accounting
 
+In the [two full campaigns](../evidence/popl-integrity-20261230/SALE_LIMITS.json),
+20 TEAM + 500 ALLOWLIST + 480 PUBLIC sold out. With just 13 TEAM
+and 400 ALLOWLIST, PUBLIC could mint 580. Supply stopped at 993 and the
+seven remaining TEAM slots stayed reserved. A transfer did not restore
+allowlist eligibility or reset a wallet's cumulative count. The losing
+final buyer and a rejected creator payment left supply and balances intact.
+Verify the actual quotas, terms and final checkout response independently.
+
 The [local simulations](../evidence/v12-sale-content-20261213/SALE.json)
 exercise actual SeaDrop bytecode and the guarded V12 pre-mint fixture.
 Eight positive branches include the first and last second of each sale,

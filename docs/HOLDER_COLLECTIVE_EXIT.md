@@ -4,6 +4,98 @@ The fixed-artwork V12 candidate uses accounting 7 and custody 5.
 Keep the mint2 V10 and earlier V9 peer identities separate. Production is
 **NOT APPROVED**. Existing deployments and evidence keep their original scope.
 
+## When a payout block changes
+
+If a previously successful receipt disappears, freeze the payout queue.
+Preserve the transaction hash, receipt, block hash and governance sender history.
+A missing receipt can also mean provider failure or pending inclusion. A receipt
+from a discarded block cannot settle a debt on the replacement branch.
+Follow the [distribution recovery procedure](OPERATOR_MANUAL.md#recover-a-replaced-payout-block)
+before preparing another payment. Never use a receipt count as a list of IDs.
+
+## Check payouts across governance changes
+
+Use [schema 2 reconciliation](OPERATOR_MANUAL.md#reconcile-a-ready-exit-before-another-payment)
+with the current policy. Label each direct governance hash `--batch`
+and each direct owner fallback `--owner-claim`. Both count toward the
+same 32-hash limit. Review at the confirmed receipt block. Compare the
+historical sender, payment recipient and current NFT owner separately.
+When retiring a wallet, preserve its signed history and receipt references.
+An outgoing governor gets no new authority from a historical receipt.
+
+Use `--inventory-only` to reconcile a Ready exit under contract governance.
+It provides balances and positions without a retry list. Verify wrapper
+transactions separately, including the inner calls. Normal preparation
+still rejects contract and delegated wallets. If history is unavailable,
+an inventory can measure the debt but cannot resolve a pending transaction.
+
+A silent suffix can result from low gas. A missing event for an NFT
+known to be owed before a later reported ID in that batch cannot.
+Stop on `missing_payout_event` or `conflicting_receipt_history`, retain
+the evidence and check canonical receipts and logs independently.
+Re-read paid flags and remaining backing before resuming.
+
+## Check a confirmed payout interval
+
+The [offline checker](../scripts/check-principal-interval.py) compares two
+reviewed schema 2 Ready reports with a separate capture. Run from the
+matching checkout. Keep private captures and wallet journals separate.
+Begin with a confirmed inventory before the first payment you want to check.
+End with a later confirmed inventory that lists **every successful direct
+payment call within the interval**, including zero-event calls. Use
+`--batch` and `--owner-claim` on the reconciler for that ending report.
+For a confirmed revert, investigate the failure separately and include its
+hash only in the interval check. Never classify a pending hash as reverted.
+
+~~~sh
+python -I -B scripts/check-principal-interval.py --before START.json --after END.json --history PRIVATE_DIR
+~~~
+
+For each block **after** START through END inclusive, save these independent
+RPC `result` values as JSON in `PRIVATE_DIR`. Use decimal heights for filenames,
+canonical lowercase hexadecimal on the wire and the reviewed Migration address.
+Check the source chain, both anchors and finality independently.
+
+| Private filename | Evidence |
+| --- | --- |
+| `N.block.json` | `eth_getBlockByNumber` for height N with full transactions. |
+| `N.header.json` | The same height from an independent source with transaction hashes only. |
+| `N.logs.json` | `eth_getLogs` by exact block hash and Migration address. Include both `PrincipalPaid` and `PrincipalDeferred` in a single topic-zero OR filter, in order. Save `[]` for no matches. |
+| `0xHASH.json` | Full `eth_getTransactionReceipt` result for each direct `distributePrincipal` or `claimPrincipal`, including silent successes and reversions. |
+
+Use the `PAID` and `DEFERRED` topics from the matching
+[reconciler](../scripts/reconcile-principal.py). Repeat `--reverted 0xHASH`
+on the checker for each reviewed status-zero direct call. It must have no
+logs and cannot reduce any debt. The checker compares ordered blocks, calls,
+receipts, recipients, individual allocations, paid flags and both remaining
+totals. An unpaid NFT can transfer between reports. A later owner can never
+collect a previously paid pair again.
+
+Stop on omitted calls, unmatched events, contradictions, gaps or changed
+anchors. Recheck the independent sources, original wallet records and each
+inclusion before a new inventory. Use up to 128 blocks, 4,096 transactions
+and 32 direct hashes including reverts, with 512 KiB per file and 16 MiB
+total. Keep adjacent captures with a shared end/start inventory. A missing
+boundary or oversized block needs separate review. Never truncate a capture.
+Keep the two report digests and `history_sha256` with the evidence. The
+latter hashes the filename-to-digest map for all consumed history files.
+Each digest uses the reviewed canonical JSON encoding and SHA-256.
+
+This evidence depends on complete independent records. It cannot detect
+colluding or identically incomplete providers, pending sends, or silent
+internal calls. Any payout event from an unsupported wrapper requires
+separate review. The output authorizes no transaction and extends no expiry.
+Use fresh confirmed reads and simulation before each new payment.
+
+The [isolated six-block check](../evidence/v12-keeper-wakeup-20261231/PAYOUT.json)
+compared 1,000 positions before and after two transfers, three governance
+calls and one direct owner fallback. Three more NFTs received both assets.
+One receiver deferred twice and still had its full pair owed. All four
+omitted-call controls stopped review, even when the missing transaction
+succeeded without emitting a payout event. The [exercise](../rehearsal/popl-integrity/payout_interval.py)
+read one disposable node through separate queries. Production needs
+independently verified captures.
+
 ## Verify the unsigned preview
 
 For each closed bucket, read `bucketSettlement(bucketId)` at the same confirmed
@@ -124,6 +216,35 @@ matched each of 1,000 distinct owners and both remaining totals reached zero.
 The [mixed-owner check](../evidence/v12-lifecycle-20261213/TERMINAL.json)
 also covered a dormant NFT, a transfer after allocation, rejection by a
 receiver, owner fallback and a batch that stopped without an event.
+
+The [four-bucket run](../evidence/popl-four-20261230/INDEX.json)
+kept 17 positive and 983 zero allocations separate. Across all 34 projected
+distribution calls the padded estimate was lower than the trace at the
+reviewed call budget. The maximum padded estimate was 94,333 gas, versus a
+peak trace of 737,506. These figures describe a sparse local case only.
+
+At [full population](../evidence/popl-dense-20261230/INDEX.json) all 1,000
+NFTs had different positive shares, 250 per funded bucket. All five positions
+closed. The [operator inventory](OPERATOR_MANUAL.md#reconcile-a-ready-exit-before-another-payment)
+found 616 outstanding after 384 payments. All 32 projected payout calls used
+more gas than their padded estimates. The peak trace reached 2,040,531 gas.
+In a separate isolated receipt check a successful 100,000-gas call paid
+neither selected NFT. Both stayed fully backed. Always separate a deferred
+receiver from an ID with no payout event. Confirm unpaid units from the ledger.
+
+For large inventories, [the optional page reader and payout planner](OPERATOR_MANUAL.md#reconcile-a-ready-exit-before-another-payment)
+retain the same per-NFT tests. The planner bisects partial simulations. An
+unpaid ID with no progress stays owed even if other IDs succeed. Verify actual
+events and re-read the ledger before each new selection. The principal tools
+have no effect on reward or royalty claims.
+
+[Resume a partially paid exit](OPERATOR_MANUAL.md#resume-an-interrupted-distribution)
+from the confirmed per-NFT ledger. In the [isolated continuation](../evidence/popl-complete-20261230/INDEX.json),
+384 NFTs were already paid. Five restarts, four transfers and one deferred
+payment later, the other 616 were paid across 21 governance payout calls.
+A receipt can include both successful and deferred payments. Review each
+outcome before preparing another batch. A receiver that continues to reject
+payment can still leave its pair outstanding.
 
 **A successful estimate can cover zero payouts.** Estimates ranged from
 63,178 to 75,466 gas. The largest completed payout trace used 3,609,243.

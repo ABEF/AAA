@@ -196,7 +196,12 @@ class KeeperPortfolioPolicyTests(unittest.TestCase):
         # A changed actual replacement checkpoint changes the policy basis and
         # makes the late enrollment window open without a restart or journal edit.
         self.rpc.position[6]=self.rpc.now-43200+600
-        self.assertFalse(self.due(force=True));self.assertEqual(7,self.k._rebalance_observation_due)
+        # This sample survives maturity. Wake then for a fresh gas estimate
+        # rather than paying for a redundant renewal just before it.
+        self.assertFalse(self.due(force=True));self.assertIsNone(self.k._rebalance_observation_due)
+        self.assertEqual(self.rpc.now+120,self.k.state[PORTFOLIO_STATE_NAMESPACE]['7']['next_check_at'])
+        self.rpc.now+=120
+        self.assertFalse(self.due());self.assertEqual(7,self.k._rebalance_observation_due)
 
     def test_manual_mode_pending_during_cooldown_does_not_guess_from_secondary(self):
         self.rpc.mode=1;self.rpc.geometry=1;self.rpc.position[6]=self.rpc.now-1

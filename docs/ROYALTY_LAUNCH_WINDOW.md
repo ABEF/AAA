@@ -1,7 +1,7 @@
 # Mint close and the royalty activation window
 
 Royalty4/recovery2/reporting5 was introduced with inventory13/canonicalV8;
-the current inventory17/mint2/canonicalV10 retains that launch-window layout.
+the selected schema17/mint3 fixed-artwork canonical V12 retains the window.
 See the [current profile](POSITION_V7.md) and [OpenSea procedure](OPENSEA_MINT.md).
 Source candidate only: existing contracts, sites, services and journals are unchanged.
 
@@ -13,11 +13,13 @@ rejected afterward. An unset end rejects minting and royalty claims. Selling all
 1,000 NFTs early does not change the official clock; an undersubscribed sale can
 still end normally. This call does not configure OpenSea: its reviewed drop
 integration and exact matching stage configuration remain release requirements.
+Before resuming, [reconcile all three clocks and checkout](ROYALTY_SETTLEMENT.md#changing-the-final-sale-end)
+after any change.
 
 Governance may revise the end to another future timestamp while the OLD end has
 not passed. At exact equality with the old end, revision remains allowed if the
 new end is strictly future and opening is not finalized; once the current timestamp
-is greater than the old end, revision rejects. It cannot shorten the fixed1-hour grace
+is greater than the old end, revision rejects. It cannot shorten the fixed one-hour grace
 duration. Coordinate every change with all marketplace mint stages and announce
 the new deadline. Future production integration must enforce the same end across
 all mint paths; a marketplace interface alone cannot enforce our contract state.
@@ -98,12 +100,15 @@ is still allowed. After closing, no automatic pause/extension changes the cutoff
 Late activation earns future royalties only. Terminal LP exit also stops new LP
 activation: do not initiate it during grace except as a deliberate emergency.
 
-CanonicalV8 deliberately requires the window to have opened/finalized and every
+The selected V12 handoff requires the window to have opened/finalized and every
 admitted currency's initial allocation to have synchronized before capture.
 This temporary restriction avoids dropping a live initial cohort. Exact token
-read failures can still block that handoff. V8 also preserves exact ticket starts/activation ordinals and cursors; NFT/currency rows flatten whole units. The five-word royalty header carries
-currency count, NFT count, weight, mint end and configured capacity; V7 and older peers are
-rejected early. LP emergency/parking/terminal-return paths remain independent.
+read failures can still block that handoff. Preserve ticket starts, activation
+ordinals and cursors. NFT/currency rows flatten whole units. The royalty header
+carries currency count, NFT count, weight, mint end and configured capacity.
+Require matching fixed-artwork V12 peers. A shared five-word header alone
+cannot establish compatibility. LP emergency, parking and terminal return
+remain separate.
 An importing replacement retains the closed sale and never reopens the grace
 window. Prefunds remain classified separately.
 

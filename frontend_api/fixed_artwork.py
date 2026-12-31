@@ -91,7 +91,8 @@ def verify_id(lifecycle, identifier, ordinal, minted_count):
         raise ProjectionError('Invalid V12 origin Vault') from exc
     # abi.encode(uint256,address,uint256) left-pads every field to 32 bytes.
     identity = b''.join(x.to_bytes(32, 'big') for x in (origin['chain_id'], vault, ordinal))
-    if int.from_bytes(keccak256(identity), 'big') != identifier:
+    from frontend_api.read_batch import _public_digest
+    if int.from_bytes(_public_digest(identity), 'big') != identifier:
         raise ProjectionError('NFT ID differs from the original V12 Vault mint identity')
 
 

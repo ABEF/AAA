@@ -1,0 +1,556 @@
+{
+  "actual_meter_checked": false,
+  "assumptions": [
+    "Published per-method forecast at 6 micro-USD. No approved team plan or usage export.",
+    "All work selected for each example window counts within the same minute. No other usage in these examples.",
+    "One direct wave and one approval wave include four wallet reads. Additional post-approval previews are separate.",
+    "Costs exclude chain gas, taxes and discounts. Unconfirmed burst limits and method billing require independent verification."
+  ],
+  "checked": "2026-12-30",
+  "comparison_sha256": "52194b51feb53671f4a1cdf2ef2116d94af24bd5c6b65da3667300f6236590d6",
+  "control": {
+    "cleanup": [
+      "LoadState=not-found",
+      "ActiveState=inactive",
+      "SubState=dead"
+    ],
+    "exit": 0,
+    "receipt": {
+      "access": "public_keyless",
+      "chain": 4663,
+      "control_passed": true,
+      "elapsed_ms": 3543.827,
+      "provider": "pinax",
+      "provider_qualified": false,
+      "public_transactions": 0,
+      "samples": [
+        {
+          "at_ms": 0.003,
+          "duration_ms": 330.21,
+          "headers": {},
+          "status": 200,
+          "width": 1
+        },
+        {
+          "at_ms": 1830.451,
+          "duration_ms": 106.627,
+          "headers": {},
+          "status": 200,
+          "width": 2
+        },
+        {
+          "at_ms": 3437.347,
+          "duration_ms": 106.299,
+          "headers": {},
+          "status": 200,
+          "width": 1
+        }
+      ]
+    },
+    "source": "968b816f3956cee439a31ae56cc952655da8750cb429318f7114d12f326901e0",
+    "stderr_bytes": 0,
+    "unit": "poplv12-58b95f9aac"
+  },
+  "deployment": false,
+  "limits": {
+    "calls": 1024,
+    "entry_seconds": 25,
+    "gas": 32000000,
+    "max_batch": 16,
+    "padding_percent": 20,
+    "posts": 2048,
+    "snapshot_seconds": 120,
+    "supervision_seconds": 30
+  },
+  "provider_qualified": false,
+  "public_load_test": false,
+  "public_transactions": 0,
+  "release": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5",
+  "scenarios": {
+    "free_team": {
+      "cycle": {
+        "base_usd": 0,
+        "calls": 132420,
+        "days": 30,
+        "estimated_team_bill_usd": null,
+        "included_usd": 25,
+        "other_usage_usd": "0.000000",
+        "rpc_usd": "0.794520",
+        "team_usage_usd": "0.794520",
+        "windows_per_day": 1
+      },
+      "insufficient": [
+        "minute_calls"
+      ],
+      "limits": {
+        "calls": 1024,
+        "entry_seconds": 25,
+        "gas": 32000000,
+        "max_batch": 16,
+        "padding_percent": 20,
+        "posts": 2048,
+        "snapshot_seconds": 120,
+        "supervision_seconds": 30
+      },
+      "meter_comparison": null,
+      "plan": "free",
+      "provider_qualified": false,
+      "release": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5",
+      "scope": "One selected minute. No demonstrated overlap, retry or sustained capacity. Null cap means unconfirmed. Separate waves exclude standalone peaks. Null meter means no reconciliation. Check all other team usage. Flat per-method estimate before discounts and tax. Excludes chain gas. Check actual plan, meter, trace limits and latency independently.",
+      "sources": [
+        "https://pinax.network/pricing/rpc",
+        "https://pinax.network/pricing",
+        "https://pinax.network/chain/robinhood"
+      ],
+      "window": {
+        "by_method": {
+          "debug_traceCall": 12,
+          "eth_blockNumber": 26,
+          "eth_call": 1396,
+          "eth_chainId": 2220,
+          "eth_estimateGas": 8,
+          "eth_gasPrice": 8,
+          "eth_getBalance": 8,
+          "eth_getBlockByHash": 8,
+          "eth_getBlockByNumber": 84,
+          "eth_getCode": 644
+        },
+        "cap": 120,
+        "gross_usage_usd": "0.026484",
+        "max_separate_wave_calls_per_second": 472,
+        "other_rpc_calls": 0,
+        "peak_cap": null,
+        "preview_and_wallet_methods": 4414,
+        "preview_and_wallet_posts": 946,
+        "previews": 8,
+        "total_calls": 4414,
+        "wallet_reads": 4
+      }
+    },
+    "pro_busy_example": {
+      "cycle": {
+        "base_usd": 49,
+        "calls": 39726000,
+        "days": 30,
+        "estimated_team_bill_usd": "87.356000",
+        "included_usd": 200,
+        "other_usage_usd": "0.000000",
+        "rpc_usd": "238.356000",
+        "team_usage_usd": "238.356000",
+        "windows_per_day": 300
+      },
+      "insufficient": [],
+      "limits": {
+        "calls": 1024,
+        "entry_seconds": 25,
+        "gas": 32000000,
+        "max_batch": 16,
+        "padding_percent": 20,
+        "posts": 2048,
+        "snapshot_seconds": 120,
+        "supervision_seconds": 30
+      },
+      "meter_comparison": null,
+      "plan": "pro",
+      "provider_qualified": false,
+      "release": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5",
+      "scope": "One selected minute. No demonstrated overlap, retry or sustained capacity. Null cap means unconfirmed. Separate waves exclude standalone peaks. Null meter means no reconciliation. Check all other team usage. Flat per-method estimate before discounts and tax. Excludes chain gas. Check actual plan, meter, trace limits and latency independently.",
+      "sources": [
+        "https://pinax.network/pricing/rpc",
+        "https://pinax.network/pricing",
+        "https://pinax.network/chain/robinhood"
+      ],
+      "window": {
+        "by_method": {
+          "debug_traceCall": 12,
+          "eth_blockNumber": 26,
+          "eth_call": 1396,
+          "eth_chainId": 2220,
+          "eth_estimateGas": 8,
+          "eth_gasPrice": 8,
+          "eth_getBalance": 8,
+          "eth_getBlockByHash": 8,
+          "eth_getBlockByNumber": 84,
+          "eth_getCode": 644
+        },
+        "cap": null,
+        "gross_usage_usd": "0.026484",
+        "max_separate_wave_calls_per_second": 472,
+        "other_rpc_calls": 0,
+        "peak_cap": null,
+        "preview_and_wallet_methods": 4414,
+        "preview_and_wallet_posts": 946,
+        "previews": 8,
+        "total_calls": 4414,
+        "wallet_reads": 4
+      }
+    },
+    "pro_example": {
+      "cycle": {
+        "base_usd": 49,
+        "calls": 13242000,
+        "days": 30,
+        "estimated_team_bill_usd": "49.000000",
+        "included_usd": 200,
+        "other_usage_usd": "0.000000",
+        "rpc_usd": "79.452000",
+        "team_usage_usd": "79.452000",
+        "windows_per_day": 100
+      },
+      "insufficient": [],
+      "limits": {
+        "calls": 1024,
+        "entry_seconds": 25,
+        "gas": 32000000,
+        "max_batch": 16,
+        "padding_percent": 20,
+        "posts": 2048,
+        "snapshot_seconds": 120,
+        "supervision_seconds": 30
+      },
+      "meter_comparison": null,
+      "plan": "pro",
+      "provider_qualified": false,
+      "release": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5",
+      "scope": "One selected minute. No demonstrated overlap, retry or sustained capacity. Null cap means unconfirmed. Separate waves exclude standalone peaks. Null meter means no reconciliation. Check all other team usage. Flat per-method estimate before discounts and tax. Excludes chain gas. Check actual plan, meter, trace limits and latency independently.",
+      "sources": [
+        "https://pinax.network/pricing/rpc",
+        "https://pinax.network/pricing",
+        "https://pinax.network/chain/robinhood"
+      ],
+      "window": {
+        "by_method": {
+          "debug_traceCall": 12,
+          "eth_blockNumber": 26,
+          "eth_call": 1396,
+          "eth_chainId": 2220,
+          "eth_estimateGas": 8,
+          "eth_gasPrice": 8,
+          "eth_getBalance": 8,
+          "eth_getBlockByHash": 8,
+          "eth_getBlockByNumber": 84,
+          "eth_getCode": 644
+        },
+        "cap": null,
+        "gross_usage_usd": "0.026484",
+        "max_separate_wave_calls_per_second": 472,
+        "other_rpc_calls": 0,
+        "peak_cap": null,
+        "preview_and_wallet_methods": 4414,
+        "preview_and_wallet_posts": 946,
+        "previews": 8,
+        "total_calls": 4414,
+        "wallet_reads": 4
+      }
+    },
+    "pro_small_window_example": {
+      "cycle": {
+        "base_usd": 49,
+        "calls": 132420,
+        "days": 30,
+        "estimated_team_bill_usd": null,
+        "included_usd": 200,
+        "other_usage_usd": "0.000000",
+        "rpc_usd": "0.794520",
+        "team_usage_usd": "0.794520",
+        "windows_per_day": 1
+      },
+      "insufficient": [
+        "minute_calls"
+      ],
+      "limits": {
+        "calls": 1024,
+        "entry_seconds": 25,
+        "gas": 32000000,
+        "max_batch": 16,
+        "padding_percent": 20,
+        "posts": 2048,
+        "snapshot_seconds": 120,
+        "supervision_seconds": 30
+      },
+      "meter_comparison": null,
+      "plan": "pro",
+      "provider_qualified": false,
+      "release": "6f571e6da92e1a14297929068f1e0b43f47a1ef764e5761968d58d4bbe4e49d5",
+      "scope": "One selected minute. No demonstrated overlap, retry or sustained capacity. Null cap means unconfirmed. Separate waves exclude standalone peaks. Null meter means no reconciliation. Check all other team usage. Flat per-method estimate before discounts and tax. Excludes chain gas. Check actual plan, meter, trace limits and latency independently.",
+      "sources": [
+        "https://pinax.network/pricing/rpc",
+        "https://pinax.network/pricing",
+        "https://pinax.network/chain/robinhood"
+      ],
+      "window": {
+        "by_method": {
+          "debug_traceCall": 12,
+          "eth_blockNumber": 26,
+          "eth_call": 1396,
+          "eth_chainId": 2220,
+          "eth_estimateGas": 8,
+          "eth_gasPrice": 8,
+          "eth_getBalance": 8,
+          "eth_getBlockByHash": 8,
+          "eth_getBlockByNumber": 84,
+          "eth_getCode": 644
+        },
+        "cap": 4413,
+        "gross_usage_usd": "0.026484",
+        "max_separate_wave_calls_per_second": 472,
+        "other_rpc_calls": 0,
+        "peak_cap": null,
+        "preview_and_wallet_methods": 4414,
+        "preview_and_wallet_posts": 946,
+        "previews": 8,
+        "total_calls": 4414,
+        "wallet_reads": 4
+      }
+    }
+  },
+  "source_sha256": {
+    "rehearsal/v12-provider/capacity.py": "0cb5f8c29bc9176ec971500f2f4e6377210f83ab4ea5279aa8da0f643ba47548",
+    "rehearsal/v12-provider/entry_billing.py": "ed42611a43f77238c0dc9a7392f28b9e4c769707c2cce9ffe46edb5e4fba3c2e",
+    "rehearsal/v12-provider/entry_quota.py": "968b816f3956cee439a31ae56cc952655da8750cb429318f7114d12f326901e0",
+    "rehearsal/v12-provider/preview_capacity.py": "16d584e475920b181b0d728b6f85dee60b6130ae164dc7b5d73f5c503f8aa315",
+    "rehearsal/v12-provider/test_entry_billing.py": "7f1efbad8bc83b2b4b20be5fb54753710b53196b97fb05e4a9ae92f5f1cfa85e"
+  },
+  "team_subscription": false,
+  "ubuntu_sha256": "09214e69cc57cbacee7ac3b0fa51216120c80f9f96e97d7400d12f0bac4a3a8e",
+  "window_samples": {
+    "activate_eth": {
+      "by_method": {
+        "debug_traceCall": 2,
+        "eth_blockNumber": 2,
+        "eth_call": 137,
+        "eth_chainId": 216,
+        "eth_estimateGas": 1,
+        "eth_gasPrice": 1,
+        "eth_getBalance": 1,
+        "eth_getBlockByHash": 1,
+        "eth_getBlockByNumber": 4,
+        "eth_getCode": 65
+      },
+      "cap": null,
+      "gross_usage_usd": "0.002580",
+      "max_separate_wave_calls_per_second": null,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 430,
+      "preview_and_wallet_posts": 80,
+      "previews": 1,
+      "total_calls": 430,
+      "wallet_reads": 0
+    },
+    "activate_zzz": {
+      "by_method": {
+        "debug_traceCall": 2,
+        "eth_blockNumber": 2,
+        "eth_call": 138,
+        "eth_chainId": 217,
+        "eth_estimateGas": 1,
+        "eth_gasPrice": 1,
+        "eth_getBalance": 1,
+        "eth_getBlockByHash": 1,
+        "eth_getBlockByNumber": 4,
+        "eth_getCode": 65
+      },
+      "cap": null,
+      "gross_usage_usd": "0.002592",
+      "max_separate_wave_calls_per_second": null,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 432,
+      "preview_and_wallet_posts": 80,
+      "previews": 1,
+      "total_calls": 432,
+      "wallet_reads": 0
+    },
+    "activate_zzz_approval": {
+      "by_method": {
+        "eth_blockNumber": 2,
+        "eth_call": 139,
+        "eth_chainId": 216,
+        "eth_estimateGas": 1,
+        "eth_gasPrice": 1,
+        "eth_getBalance": 1,
+        "eth_getBlockByHash": 1,
+        "eth_getBlockByNumber": 4,
+        "eth_getCode": 65
+      },
+      "cap": null,
+      "gross_usage_usd": "0.002580",
+      "max_separate_wave_calls_per_second": null,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 430,
+      "preview_and_wallet_posts": 78,
+      "previews": 1,
+      "total_calls": 430,
+      "wallet_reads": 0
+    },
+    "approval": {
+      "by_method": {
+        "debug_traceCall": 4,
+        "eth_blockNumber": 12,
+        "eth_call": 648,
+        "eth_chainId": 1046,
+        "eth_estimateGas": 4,
+        "eth_gasPrice": 4,
+        "eth_getBalance": 4,
+        "eth_getBlockByHash": 4,
+        "eth_getBlockByNumber": 34,
+        "eth_getCode": 320
+      },
+      "cap": null,
+      "gross_usage_usd": "0.012480",
+      "max_separate_wave_calls_per_second": 449,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 2080,
+      "preview_and_wallet_posts": 420,
+      "previews": 4,
+      "total_calls": 2080,
+      "wallet_reads": 2
+    },
+    "direct": {
+      "by_method": {
+        "debug_traceCall": 8,
+        "eth_blockNumber": 14,
+        "eth_call": 748,
+        "eth_chainId": 1174,
+        "eth_estimateGas": 4,
+        "eth_gasPrice": 4,
+        "eth_getBalance": 4,
+        "eth_getBlockByHash": 4,
+        "eth_getBlockByNumber": 50,
+        "eth_getCode": 324
+      },
+      "cap": null,
+      "gross_usage_usd": "0.014004",
+      "max_separate_wave_calls_per_second": 472,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 2334,
+      "preview_and_wallet_posts": 526,
+      "previews": 4,
+      "total_calls": 2334,
+      "wallet_reads": 2
+    },
+    "increase_eth": {
+      "by_method": {
+        "debug_traceCall": 2,
+        "eth_blockNumber": 2,
+        "eth_call": 138,
+        "eth_chainId": 217,
+        "eth_estimateGas": 1,
+        "eth_gasPrice": 1,
+        "eth_getBalance": 1,
+        "eth_getBlockByHash": 1,
+        "eth_getBlockByNumber": 4,
+        "eth_getCode": 65
+      },
+      "cap": null,
+      "gross_usage_usd": "0.002592",
+      "max_separate_wave_calls_per_second": null,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 432,
+      "preview_and_wallet_posts": 80,
+      "previews": 1,
+      "total_calls": 432,
+      "wallet_reads": 0
+    },
+    "increase_zzz": {
+      "by_method": {
+        "debug_traceCall": 2,
+        "eth_blockNumber": 2,
+        "eth_call": 139,
+        "eth_chainId": 218,
+        "eth_estimateGas": 1,
+        "eth_gasPrice": 1,
+        "eth_getBalance": 1,
+        "eth_getBlockByHash": 1,
+        "eth_getBlockByNumber": 4,
+        "eth_getCode": 65
+      },
+      "cap": null,
+      "gross_usage_usd": "0.002604",
+      "max_separate_wave_calls_per_second": null,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 434,
+      "preview_and_wallet_posts": 80,
+      "previews": 1,
+      "total_calls": 434,
+      "wallet_reads": 0
+    },
+    "increase_zzz_approval": {
+      "by_method": {
+        "eth_blockNumber": 2,
+        "eth_call": 140,
+        "eth_chainId": 217,
+        "eth_estimateGas": 1,
+        "eth_gasPrice": 1,
+        "eth_getBalance": 1,
+        "eth_getBlockByHash": 1,
+        "eth_getBlockByNumber": 4,
+        "eth_getCode": 65
+      },
+      "cap": null,
+      "gross_usage_usd": "0.002592",
+      "max_separate_wave_calls_per_second": null,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 432,
+      "preview_and_wallet_posts": 78,
+      "previews": 1,
+      "total_calls": 432,
+      "wallet_reads": 0
+    },
+    "zzz_activation_with_followup": {
+      "by_method": {
+        "debug_traceCall": 2,
+        "eth_blockNumber": 4,
+        "eth_call": 277,
+        "eth_chainId": 433,
+        "eth_estimateGas": 2,
+        "eth_gasPrice": 2,
+        "eth_getBalance": 2,
+        "eth_getBlockByHash": 2,
+        "eth_getBlockByNumber": 8,
+        "eth_getCode": 130
+      },
+      "cap": null,
+      "gross_usage_usd": "0.005172",
+      "max_separate_wave_calls_per_second": null,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 862,
+      "preview_and_wallet_posts": 158,
+      "previews": 2,
+      "total_calls": 862,
+      "wallet_reads": 0
+    },
+    "zzz_growth_with_followup": {
+      "by_method": {
+        "debug_traceCall": 2,
+        "eth_blockNumber": 4,
+        "eth_call": 279,
+        "eth_chainId": 435,
+        "eth_estimateGas": 2,
+        "eth_gasPrice": 2,
+        "eth_getBalance": 2,
+        "eth_getBlockByHash": 2,
+        "eth_getBlockByNumber": 8,
+        "eth_getCode": 130
+      },
+      "cap": null,
+      "gross_usage_usd": "0.005196",
+      "max_separate_wave_calls_per_second": null,
+      "other_rpc_calls": 0,
+      "peak_cap": null,
+      "preview_and_wallet_methods": 866,
+      "preview_and_wallet_posts": 158,
+      "previews": 2,
+      "total_calls": 866,
+      "wallet_reads": 0
+    }
+  }
+}

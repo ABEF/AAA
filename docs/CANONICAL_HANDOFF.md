@@ -279,6 +279,17 @@ list of instructions.
   `finishAbort()`, subject to destination cancellation and backing checks.
   Do not assume the remaining export or import work must complete first.
 
+For interruptions before, during or after row relay, use the [remaining
+work procedure](OPERATOR_MANUAL.md#size-a-paused-v12-replacement).
+It checks the two coordinator phases independently and counts the tail
+of each domain from its actual cursor. Full import cursors alone leave
+one more call before funding. At 36 of 71 funded legs with no returns,
+36 calls lead to commit, 38 to immediate abort and 108 through the rest
+of funding and full return. Once abort starts and 36 of 71 legs have
+returned, 36 calls remain including `finishAbort()`. These are mutually
+exclusive paths. Check [the offline scenarios](../TODO.md#offline-replacement-and-accounting-checks)
+before budgeting. Independent backing and live fee review remain required.
+
 The [arithmetic checks](../evidence/v12-replacement-20261213/INDEX.json)
 cover 2,700 progress combinations for 71 legs, 64 uniform page-size pairs,
 15 invalid inputs, several alias counts, partial sales and independently
@@ -348,6 +359,160 @@ wallet overhead, retry costs, posting fees and finality. Fewer submissions
 can still cost more gas. The runner also charges all three rights scans,
 test scaffolding and both branches to one counter. Never use that number
 as a transaction limit or fee quote.
+
+#### Owner layouts and interruptions
+
+The [additional paired runs](../evidence/popl-next-20261230/HOLDERS.json)
+transferred all 1,000 active NFTs before freeze. One case used 1,000 owners.
+The other used 100 owners with five NFTs each and 500 with one each. Both
+branches checked every owner, balance and rights digest, all 71 funded legs
+and four sample payouts on the operating peer. The frozen transfer failed.
+
+At royalty cursor 32,064 the rehearsal delayed export and import for 420
+seconds each. The job wrapper rejected replay of the old cursor. The roots
+and confirmed cursors stayed unchanged. After the 36th funding and return
+legs, the contracts refused duplicate transfers after 900 seconds. These
+are simulated gaps. Rebuild the job from confirmed state on actual restart.
+A process crash, real escrow compatibility and chain finality remain untested.
+
+The measured grouped work and selected terminal calls consumed about 13.26
+to 13.28 billion gas across each branch. Applying the historical 20,000,000
+wei/gas rate gives roughly 0.265 ETH for those measurements alone. Warm state
+and test overhead affect this calculation. Budget the direct calls separately,
+including preparation, freeze, settlement, import finalization, wallet and
+calldata costs, posting, retries and finality. No grouped relay is approved.
+
+For a changed scenario use `rehearsal/popl-next/owners.py` with the same six
+runner arguments below and `--layout distinct` or `--layout mixed`. Give each
+run a fresh directory. With both generated directories in the same private
+parent, run `python -I -B rehearsal/popl-next/costs.py PARENT DISTINCT_DIR MIXED_DIR NEW_JSON`
+using directory names relative to that parent. Keep private state and logs
+out of the project record.
+
+#### Bounded V12 relay candidate
+
+The [optional helper](../rehearsal/v12-replacement/V12Relay.sol) gives
+one reviewed coordinator pair a shorter submission path. Both V12 peers
+and all six accounting formats stay unchanged. No new role, asset holder,
+generic executor, replacement release or journal is required. Review this
+helper separately from the 39-contract build. It remains unapproved.
+
+* One `pages` call handles consecutive records in a single domain. It binds
+  chain, coordinator runtimes, controller links, attempt, phases, slot,
+  start cursor and running root. It checks the final cursor. Each inner
+  coordinator call still processes at most eight rows.
+* Export groups contain up to 64 rows. Imports begin only after the full
+  source snapshot. Import in slot order with caps 32, 32, 32, 16, 64, 32.
+  Earlier imported slots must match the source roots. The helper fetches
+  each record from the frozen source, and the importer reads it independently.
+  The original export logs remain necessary for independent reconciliation.
+* One `backing` call selects up to eight strictly increasing indices in
+  a single slot. Check the common snapshot root, both phase values, and
+  source funded/returned and destination incoming flags. The coordinator
+  still handles each asset individually, including zero-value legs. A
+  stale entry or failed inner call reverts the entire group. Direct calls
+  and earlier confirmed groups keep their effects.
+* The helper cannot freeze, settle, finalize import, commit, begin abort
+  or finish it. Anyone may still relay the original permissionless work.
+  After any competing advance, rebuild from the two confirmed peers.
+
+The [operator comparison](OPERATOR_MANUAL.md#review-grouped-v12-calls)
+uses the same 1,000-NFT, one-bucket, one-alias, 40-byte URI assumptions
+as the direct plan. Count ETH in the royalty currency total. The first
+four rows start before freeze, the last starts after full funding.
+
+| Scenario | Direct submissions | Grouped submissions | Direct calldata bytes | Grouped calldata bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 17 currencies, commit | 6,054 | 963 | 6,396,120 | 187,948 |
+| 17 currencies, fully fund then abort | 6,078 | 970 | 6,397,688 | 189,864 |
+| 65 currencies, commit | 18,114 | 2,471 | 15,100,680 | 485,052 |
+| 65 currencies, fully fund then abort | 18,186 | 2,484 | 15,105,512 | 489,680 |
+| 65 currencies, abort from fully funded | 73 | 14 | 4,836 | 4,632 |
+
+Maximum grouping keeps 1,130 export and 1,320 import groups. Funding
+and returns each need 12 groups at 65 currencies. Each page group has
+196 input bytes. A backing group adds 32 bytes per index to that base.
+The figures exclude transaction envelopes, deployment, wallet wrapping,
+log data, retry, posting and finality. Fewer confirmations and fewer
+input bytes do not guarantee lower gas, lower fees or faster finality.
+Preserve the alternative direct budget, including full abort recovery.
+
+Use [the mixed-owner replay](../rehearsal/v12-replacement/replay_relay.py)
+with the same six private runner inputs described below and a fresh output
+path. It constructs the helper inside the offline test VM. It compares
+the allocation, roots, rights, backing and next payouts against the
+[prior mixed-owner result](../evidence/popl-next-20261230/HOLDERS.json).
+Correlate the [new evidence](../evidence/popl-integrity-20261230/RELAY.json)
+with the exact helper source. The separate [fault controls](../rehearsal/v12-replacement/RelayControls.t.sol)
+use synthetic peers for deliberate interruptions. They do not measure V12 gas.
+Use a fresh offline Forge test directory containing only those controls and
+the helper together, Solidity 0.8.26, Cancun, via IR, optimizer 200 runs
+and `--isolate --match-contract '^RelayControlsTest$'`.
+
+#### Review size and restart evidence
+
+Use the [budget procedure](OPERATOR_MANUAL.md#size-the-next-relay-group)
+for a direct helper call. The original maximum group is only a starting
+point. An independently verified successful estimate above the gas cap
+can justify halving a prefix. A failed simulation, missing estimate,
+expired review, changed anchor or uncertain receipt cannot. The helper
+does not split calls itself. Never queue dependent calls against the
+old cursor. Obtain new evidence after every confirmed step, including
+the first half of a split group.
+
+For a missing or competing transaction use the [receipt procedure](OPERATOR_MANUAL.md#recover-one-interrupted-relay-submission).
+The checker reconstructs exact calldata and the expected state change
+from one saved review. It checks ordered coordinator events, recomputes
+rolling page roots from frozen bytes and checks the final export commitment
+when applicable. For funding and return, compare actual parent balances
+and all three flags on both peers. Other transactions or independent
+donations in the same interval can require manual reconciliation. Never
+infer a successful submission from the end cursor, the absence of an error
+or a matching total balance. Keep the original artifacts and a separate
+decision record. These tools parse supplied evidence offline. Verify RPC
+authenticity, finality, chain ancestry and current approved runtimes separately.
+
+New isolated runners use the same private inputs as the maximum harness
+below, each with a fresh output directory. [Cold groups](../rehearsal/v12-replacement/cold_relay.py)
+measure actual relay calls after checking storage warming across isolated
+calls. [Contract wallets and royalty receipts](../rehearsal/v12-replacement/replay_receipts.py)
+use altered ownership and new payments. Compare the second runner's
+frozen digest with its own terminal rights after removing only the known
+late-payment increments from the comparison. Never substitute one
+scenario's root for the other. See [the evidence and limits](../TODO.md#replacement-safety-and-recovery).
+
+The cold-access control measured 2,107 gas on a first storage read,
+117 on the repeated read and 2,107 again in the next isolated call.
+Across 1,000 NFTs and 65 currencies the observed maxima were 5,765,242
+gas for export, 15,731,706 for import, 2,083,150 for funding and
+1,771,590 for return. These are VM call deltas, including measurement
+overhead. They cannot establish an inclusive provider estimate, wallet
+cost, posting fee or available block capacity.
+
+| Reduced-allowance probe | Original group | Test gas allowance | Smaller calls | Largest smaller call |
+| --- | ---: | ---: | --- | ---: |
+| LP slot 3 export, cursor 1,024 | 64 rows | 4,269,571 | 32 + 32 | 2,924,572 |
+| LP slot 3 import, cursor 1,024 | 16 rows | 4,421,672 | 8 + 8 | 3,067,717 |
+| Royalty slot 4 funding, indices 8–15 | 8 legs | 1,562,292 | 4 + 4 | 1,101,588 |
+| Royalty slot 4 return, indices 8–15 | 8 legs | 1,328,624 | 4 + 4 | 944,826 |
+
+Each probe replayed the same predecessor. The smaller calls matched
+the original whole-group progress, roots or backing. Four such splits
+add four successful submissions across the full abort path, plus any
+failed attempts. The refusal data was empty. Empty data alone cannot
+diagnose an out-of-gas failure on a live chain.
+
+The separate contract-holder run measured a larger import peak of
+15,771,495 gas. It verified all 71 funding legs, one pre-freeze royalty
+round and 30,000 additional raw units per tested currency on both branches.
+With 1,500 weighted tickets that gives exactly 20 units per weight for
+each of ETH and one token. Source receipts above the cutoff and destination
+prefunds remained separate. Recovery before backing restoration, while
+paused, by an unauthorized caller or with a zero review hash was refused.
+After authorized recovery a repeated call credited zero. An additional
+single-unit token receipt raised the sum of claims by exactly one.
+See the [holder controls](HOLDER_PREFLIGHT.md#interpreting-the-isolated-holder-checks)
+before applying this evidence to a real custody setup.
 
 #### Recheck this result offline
 
@@ -432,7 +597,7 @@ increase before the companion restores only that amount, preserving unrelated
 prefunds. Importer acceptance separately retains its own pre-funding baseline.
 This avoids allowing dust donations to add source freeze storage work.
 
-Destination donations remain unassigned/quarantined; pre-activation receipts
+Destination royalty donations remain unallocated at activation. These receipts
 cannot become retroactive rewards. The retired royalty ledger can still receive
 marketplace payments. Its permissionless [`forwardLate(asset)`](https://github.com/ABEF/AAA/blob/7b55c8900f657e29416c887f8223673b128081e9/src/ZZZRoyaltyRewards.sol)
 sends the actual balance of that currency to the fixed immediate successor.
@@ -440,6 +605,8 @@ It can forward even an unadmitted ERC20 if its balance and transfer behave
 correctly. Repeat one hop at a time for retired intermediaries. Forwarding
 does not grant admission or allocate the receipt. At the active destination
 check admission, synchronization and any explicit unallocated-funds review.
+For timing, original-currency checks and allocation calls use the
+[royalty reconciliation procedure](OPERATOR_MANUAL.md#reconcile-royalty-payments-during-replacement).
 Inventory cached receivers,
 currencies and pending orders before cutover. Creator inboxes and remote fee
 intake do not exist in the current candidate. Unknown unsolicited tokens do not

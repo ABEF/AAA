@@ -18,6 +18,32 @@ retain their original deployment scope. The public demo
 remains a simulation; current-profile service, website and provider
 qualification remain open. See the [financial-history task](../TODO.md#task-financial-history).
 
+## Check a missing price
+
+The [paired card](FRONTEND_API.md#fixed-block-nft-detail-and-earnings)
+carries a separately verified earnings report. For each period use the
+same block and the same confirmed price for each currency. Mark individual
+LP, collective LP and royalties separately in integer USD units at 18
+decimals. A missing price on a nonzero credit makes that period's USD
+total unavailable. An exact zero credit still contributes zero. Preserve
+all original token balances. Never substitute an earlier quote or add
+a prior payment, ownership transfer or principal return to income.
+
+The [mixed replay](../evidence/popl-shared-20261230/INDEX.json) reused
+the retained block 51 receipt history and two competing block 55 histories.
+To reproduce an affected case only, use the matching private fixture roots
+containing `read2` and `reorg2`. Keep the output private.
+
+~~~text
+python -I -B rehearsal/popl-shared/marks.py PACKAGE DENSE_ROOT RETURN_ROOT NEW_FRAMES.json
+node rehearsal/popl-shared/marks.cjs PACKAGE NEW_FRAMES.json NEW_RESULT.json
+~~~
+
+Use the Chrome setup from the [API guide](FRONTEND_API.md#shared-reader-check).
+These are alternative replay scenarios with synthetic prices and a recorded
+clock. They check displayed units and refusal of conflicting proofs. They
+do not establish live price-feed coverage or finality.
+
 ## Unallocated royalty recovery
 
 Fresh royalty4/reporting5 credits original-unit `RoyaltiesAllocated` exactly once.

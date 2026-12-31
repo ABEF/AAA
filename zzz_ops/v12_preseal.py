@@ -7,7 +7,7 @@ from collections import defaultdict
 
 from zzz_ops import deployment_plan as deploy, opensea_drop as drop, production_observer as chain
 from zzz_ops import v12_authority as authority, v12_policy_history as policy
-from zzz_ops.abi import address, decode_words, keccak256
+from zzz_ops.abi import address, calldata, decode_words, keccak256
 from zzz_ops.production_v15 import configuration_hashes
 from zzz_ops.preseal_plan import _canonical_type
 from zzz_ops.work_budget import Budget, request_scope
@@ -230,6 +230,41 @@ def _mint_events(rows, a, base, manifest):
     return len(upstream)
 
 
+def royalty_inventory(events, ledger):
+    """Reconstruct the append-only order, including capacity at each admission."""
+    _require(isinstance(events, list) and 0 < len(events) <= authority.MAX_EVENTS, 'module event count')
+    addition = _topic('AssetAdded(address,uint256)')
+    increase = _topic('AssetCapacityIncreased(uint8,bytes32)')
+    assets, capacity = [], 16
+    for event in events:
+        row = authority.normalize(event)
+        if row['address'] != ledger:
+            continue
+        if row['topics'][0] == increase:
+            new, review = _values(row, 2)
+            _require(assets and capacity < new <= 64 and review, 'royalty capacity history')
+            capacity = new
+        elif row['topics'][0] == addition:
+            _values(row, 1, 1)  # A nonzero prefund is legitimate, including at creation.
+            asset = _account(row['topics'][1]) if assets else chain.ZERO
+            _require(row['topics'][1] == _word(asset) and asset not in assets and
+                     len(assets) <= capacity, 'royalty asset history')
+            assets.append(asset)
+    _require(assets, 'royalty genesis')
+    return assets, capacity
+
+
+def append_royalty_reads(plan, addresses, sale, links):
+    """Fit up to 64 ERC-20 slots into the unused space in the two bounded passes."""
+    assets, _ = royalty_inventory(plan['module_history']['events'], addresses['royalty_rewards'])
+    limit = 256 - len(addresses) - 8
+    for index, asset in enumerate(assets[1:], 1):
+        batch = sale if len(sale) < limit else links
+        _require(len(batch) < limit, 'royalty inventory pass budget')
+        batch.append(('royalty_rewards', 'assets(uint256)', calldata('assets(uint256)', index), _word(asset)))
+    return len(assets)
+
+
 def _control_events(reader, plan, a, by_emitter):
     base = plan['bindings_plan']['policy_plan']
     token_hash = int(base['contracts']['zzz']['runtime_keccak256'], 16)
@@ -239,10 +274,11 @@ def _control_events(reader, plan, a, by_emitter):
         _require(len(rows) == 1 and rows[0]['topics'][1:] == [_word(a['zzz'])], 'fixed ZZZ binding')
         pin, review = _values(rows[0], 2, 1)
         _require(pin == token_hash and review, 'fixed ZZZ code or review')
-    additions = [r for r in by_emitter[a['royalty_rewards']]
-                 if r['topics'][0] == _topic('AssetAdded(address,uint256)')]
-    _require(additions and additions[0]['topics'][1:] == [_word(0)], 'royalty genesis')
-    _values(additions[0], 1, 1)
+    ledger = a['royalty_rewards']
+    assets, capacity = royalty_inventory(by_emitter[ledger], ledger)
+    for signature, args, expected in (('assetCount()', (), len(assets)), ('assetCapacity()', (), capacity),
+                                       ('assets(uint256)', (0,), 0), ('isAsset(address)', (0,), 1)):
+        _require(reader.read(ledger, signature, *args) == [chain._word(expected)], 'royalty '+signature)
 
     # Both limits start at the constructor maximum. Zero operating size is
     # a legitimate stop, never an exception to the maximum.
@@ -318,6 +354,23 @@ def _next_head(previous, current, team_start):
              and (previous['number'] != current['number'] or previous == current), 'head drift')
 
 
+def consistent_history(access_events, module_events):
+    """Two separately verified scans must still describe the same chain."""
+    blocks, heights, slots, transactions, last = {}, {}, {}, {}, {}
+    rows = [authority.normalize(e) for part in (access_events, module_events) for e in part]
+    for row in sorted(rows, key=lambda e: (int(e['blockNumber'], 16), int(e['logIndex'], 16))):
+        height, block = row['blockNumber'], row['blockHash']
+        tx, index, log = row['transactionHash'], int(row['transactionIndex'], 16), int(row['logIndex'], 16)
+        slot = (height, index)
+        _require(blocks.setdefault(height, block) == block and heights.setdefault(block, height) == height,
+                 'conflicting history block')
+        _require(slots.setdefault(slot, tx) == tx and transactions.setdefault(tx, slot) == slot,
+                 'conflicting history transaction')
+        prior_tx, prior_log = last.get(height, (-1, -1))
+        _require(prior_tx <= index and prior_log < log, 'conflicting history log order')
+        last[height] = index, log
+
+
 def observe(plan, manifest, rpc, build, instances, addresses, state_readers):
     """The two independent history passes must match the preceding two state passes."""
     graph = plan['bindings_plan']
@@ -347,4 +400,5 @@ def observe(plan, manifest, rpc, build, instances, addresses, state_readers):
             reader.finish()
             _next_head(before, reader.head, start)
             previous = reader.head
+    consistent_history(plan['authority_history']['events'], plan['module_history']['events'])
     return dict(details, final_head=previous)

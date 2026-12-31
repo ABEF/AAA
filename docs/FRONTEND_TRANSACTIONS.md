@@ -24,7 +24,9 @@ The public website remains a simulation. A separate local
 [browser-wallet profile](BROWSER_WALLET.md) implements signing and receipt recovery
 against disposable Anvil contracts. No production PoPL deployment is configured.
 
-For V12 pin `projection_sha256` from the exact reviewed read configuration.
+For V12 pin `projection_sha256` from the exact scalar configuration used
+for this preview. With the [paired reader](OPERATOR_MANUAL.md#pair-the-reader-and-unsigned-previews)
+this is the `projection` digest. The GET listener uses the distinct `reader` digest.
 The planner and final draft verify the original ID, one-based ordinal, current
 owner and activation weight against the committed order. A successful draft
 covers only the simulated selection at that hash. Stop on any changed owner,
@@ -145,12 +147,13 @@ backing and payout callback behavior. Failed operations reject the entire draft.
 
 ## Optional HTTP endpoint
 
-GET-only operation remains the default. To explicitly enable unsigned preparation
-for a reviewed local deployment configuration:
+GET-only operation remains the default. For the grouped wallet profile use
+[three separate listeners](API_INGRESS.md#split-the-paired-reader-and-previews).
+This command is for the scalar preview listener inside an isolated lab.
 
-```sh
-python -m frontend_api.server --config /operator/path/frontend-read.json --transaction-config /operator/path/wallet-policy.json --port 8787
-```
+~~~sh
+python -m frontend_api.server --config /operator/path/preview.json --transaction-config /operator/path/wallet-policy.json --port 8789
+~~~
 
 The read configuration pins the canonical chain, deployment anchor, complete
 selected contract/helper graph and admitted reward assets. Fresh7 also binds

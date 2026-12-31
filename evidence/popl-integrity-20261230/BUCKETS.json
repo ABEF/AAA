@@ -1,0 +1,838 @@
+{
+  "original_market_fees": {
+    "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+    "checks": {
+      "buckets": {
+        "accounts": 1000,
+        "active_buckets": 2,
+        "claim_asset": "ETH",
+        "components": [
+          [
+            0,
+            18784855332554
+          ],
+          [
+            0,
+            28415337365800531
+          ]
+        ],
+        "partial_claim": "18784855332554",
+        "rights": "8d6bbfa824aabde9b76a58772963a69513b2dec7031d1f22d57cdec729e3eba6",
+        "scope": "Projected local market. Activated one new bucket while earlier LP remained. Synthetic prices and currencies.",
+        "steps": [
+          {
+            "action": "compound",
+            "baskets_settled_dust": [
+              [
+                9385371636315551,
+                0,
+                9
+              ],
+              [
+                14197127929050148589,
+                0,
+                12
+              ]
+            ],
+            "gross": [
+              [
+                187707432726311025,
+                283942453492099116862
+              ],
+              [
+                0,
+                105088903854915
+              ]
+            ],
+            "initial_by_leg": [
+              [
+                59773893778401639,
+                89429219715591502586
+              ],
+              [
+                127933538947909386,
+                194513233776507614276
+              ]
+            ]
+          },
+          {
+            "action": "grow",
+            "baskets_settled_dust": [
+              [
+                33265056964,
+                28,
+                0
+              ],
+              [
+                0,
+                12,
+                0
+              ]
+            ],
+            "gross": [
+              [
+                0,
+                0
+              ],
+              [
+                665301139299,
+                0
+              ]
+            ],
+            "incumbent": "119115125829045490152548",
+            "issued": "117068265249804472859",
+            "legs": 2,
+            "net": "127508202103399669813",
+            "ordinal": 2,
+            "source": "ETH"
+          },
+          {
+            "action": "harvest",
+            "baskets_settled_dust": [
+              [
+                9392365944540391,
+                0,
+                11
+              ],
+              [
+                14207583510248204268,
+                0,
+                12
+              ]
+            ],
+            "gross": [
+              [
+                187847318890807831,
+                284151670204964085372
+              ]
+            ],
+            "initial_by_leg": [
+              [
+                59913779942898445,
+                89638436428456471096
+              ],
+              [
+                127933538947909386,
+                194513233776507614276
+              ]
+            ]
+          },
+          {
+            "action": "activate",
+            "baskets_settled_dust": [
+              [
+                0,
+                11,
+                0
+              ],
+              [
+                0,
+                12,
+                0
+              ]
+            ],
+            "gross": [],
+            "incumbent": "0",
+            "issued": "154404350796785075875",
+            "legs": 1,
+            "net": "154404350796785075875",
+            "ordinal": 1000,
+            "source": "ETH"
+          },
+          {
+            "action": "grow",
+            "baskets_settled_dust": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "gross": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "incumbent": "154404350796785075875",
+            "issued": "44719932367449642218",
+            "legs": 1,
+            "net": "44719932367449642218",
+            "ordinal": 1000,
+            "source": "ZZZ"
+          },
+          {
+            "action": "harvest",
+            "baskets_settled_dust": [
+              [
+                40353215231,
+                0,
+                3
+              ],
+              [
+                26135379681829,
+                0,
+                6
+              ]
+            ],
+            "gross": [
+              [
+                807064304623,
+                522707593636586
+              ]
+            ],
+            "initial_by_leg": [
+              [
+                807064304623,
+                522707593636586
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "action": "grow",
+            "baskets_settled_dust": [
+              [
+                9392387313061527,
+                4,
+                0
+              ],
+              [
+                14207642547520583583,
+                13,
+                0
+              ]
+            ],
+            "gross": [
+              [
+                187847746261230541,
+                284152258547352967966
+              ],
+              [
+                0,
+                592403058703701
+              ]
+            ],
+            "incumbent": "119321485064536566810486",
+            "issued": "46502090477155421189",
+            "legs": 2,
+            "net": "50682555550832819009",
+            "ordinal": 2,
+            "source": "ZZZ"
+          },
+          {
+            "action": "harvest",
+            "baskets_settled_dust": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "gross": [
+              [
+                0,
+                0
+              ]
+            ],
+            "initial_by_leg": [
+              [
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "release": {
+        "browser": 11,
+        "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+        "keeper": {
+          "approval": false,
+          "scope": "named source files only",
+          "source_count": 38,
+          "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+        },
+        "release": "53b8f46cd5fc6ca67da6029e6b7aff33676a9bf319baff278b54c0c6b5f52a9a",
+        "services": 166
+      }
+    },
+    "costs": [
+      {
+        "action": "lab trader approval",
+        "call_gas": 57467,
+        "cap": 24000000,
+        "estimate": 45973,
+        "padded": 57467,
+        "trace_gas": 45973
+      },
+      {
+        "action": "trade into residual",
+        "call_gas": 421883,
+        "cap": 24000000,
+        "estimate": 337506,
+        "padded": 421883,
+        "trace_gas": 270005
+      },
+      {
+        "action": "trade back",
+        "call_gas": 359867,
+        "cap": 24000000,
+        "estimate": 287893,
+        "padded": 359867,
+        "trace_gas": 230315
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57480,
+        "cap": 24000000,
+        "estimate": 45984,
+        "padded": 57480,
+        "trace_gas": 45984
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57480,
+        "cap": 24000000,
+        "estimate": 45984,
+        "padded": 57480,
+        "trace_gas": 45984
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57495,
+        "cap": 24000000,
+        "estimate": 45996,
+        "padded": 57495,
+        "trace_gas": 45996
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57495,
+        "cap": 24000000,
+        "estimate": 45996,
+        "padded": 57495,
+        "trace_gas": 45996
+      },
+      {
+        "action": "compound",
+        "call_gas": 11832777,
+        "cap": 24000000,
+        "estimate": 9466221,
+        "padded": 11832777,
+        "trace_gas": 8542864
+      },
+      {
+        "action": "grow",
+        "estimate": 10065497,
+        "margin": 19921403,
+        "padded": 12078597,
+        "trace_gas": 9604897
+      },
+      {
+        "action": "lab trader approval",
+        "call_gas": 57467,
+        "cap": 24000000,
+        "estimate": 45973,
+        "padded": 57467,
+        "trace_gas": 45973
+      },
+      {
+        "action": "trade into residual",
+        "call_gas": 379133,
+        "cap": 24000000,
+        "estimate": 303306,
+        "padded": 379133,
+        "trace_gas": 242645
+      },
+      {
+        "action": "trade back",
+        "call_gas": 359867,
+        "cap": 24000000,
+        "estimate": 287893,
+        "padded": 359867,
+        "trace_gas": 230315
+      },
+      {
+        "action": "harvest",
+        "call_gas": 1428543,
+        "cap": 24000000,
+        "estimate": 1142834,
+        "padded": 1428543,
+        "trace_gas": 959084
+      },
+      {
+        "action": "initialize lab venue",
+        "call_gas": 64645,
+        "cap": 24000000,
+        "estimate": 51716,
+        "padded": 64645,
+        "trace_gas": 51716
+      },
+      {
+        "action": "disable deposits",
+        "call_gas": 74699,
+        "cap": 24000000,
+        "estimate": 59759,
+        "padded": 74699,
+        "trace_gas": 54959
+      },
+      {
+        "action": "single target",
+        "call_gas": 601454,
+        "cap": 24000000,
+        "estimate": 481163,
+        "padded": 601454,
+        "trace_gas": 481163
+      },
+      {
+        "action": "price orientation",
+        "call_gas": 514984,
+        "cap": 24000000,
+        "estimate": 411987,
+        "padded": 514984,
+        "trace_gas": 411987
+      },
+      {
+        "action": "activate",
+        "estimate": 21730889,
+        "margin": 5922933,
+        "padded": 26077067,
+        "trace_gas": 20689628
+      },
+      {
+        "action": "approve exact ZZZ",
+        "call_gas": 36107,
+        "cap": 24000000,
+        "estimate": 28885,
+        "padded": 36107,
+        "trace_gas": 28885
+      },
+      {
+        "action": "grow",
+        "estimate": 9372052,
+        "margin": 20753537,
+        "padded": 11246463,
+        "trace_gas": 8913552
+      },
+      {
+        "action": "harvest",
+        "call_gas": 1271664,
+        "cap": 24000000,
+        "estimate": 1017331,
+        "padded": 1271664,
+        "trace_gas": 873381
+      },
+      {
+        "action": "disable deposits",
+        "call_gas": 74699,
+        "cap": 24000000,
+        "estimate": 59759,
+        "padded": 74699,
+        "trace_gas": 54959
+      },
+      {
+        "action": "single target",
+        "call_gas": 480579,
+        "cap": 24000000,
+        "estimate": 384463,
+        "padded": 480579,
+        "trace_gas": 384463
+      },
+      {
+        "action": "lab trader approval",
+        "call_gas": 57467,
+        "cap": 24000000,
+        "estimate": 45973,
+        "padded": 57467,
+        "trace_gas": 45973
+      },
+      {
+        "action": "trade into residual",
+        "call_gas": 379133,
+        "cap": 24000000,
+        "estimate": 303306,
+        "padded": 379133,
+        "trace_gas": 242645
+      },
+      {
+        "action": "trade back",
+        "call_gas": 359867,
+        "cap": 24000000,
+        "estimate": 287893,
+        "padded": 359867,
+        "trace_gas": 230315
+      },
+      {
+        "action": "approve exact ZZZ",
+        "call_gas": 57482,
+        "cap": 24000000,
+        "estimate": 45985,
+        "padded": 57482,
+        "trace_gas": 45985
+      },
+      {
+        "action": "grow",
+        "estimate": 11189284,
+        "margin": 18572859,
+        "padded": 13427141,
+        "trace_gas": 10392584
+      },
+      {
+        "action": "harvest",
+        "call_gas": 414112,
+        "cap": 24000000,
+        "estimate": 331289,
+        "padded": 414112,
+        "trace_gas": 300839
+      },
+      {
+        "action": "one currency only",
+        "call_gas": 446235,
+        "cap": 12000000,
+        "estimate": 371862,
+        "padded": 446235,
+        "trace_gas": 362155
+      }
+    ],
+    "deployment": false,
+    "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+    "production_approved": false,
+    "public_transactions": 0,
+    "rejected": [],
+    "sealing": false
+  },
+  "scope": "Independent Q128 growth and share arithmetic using actual fixture pool state, trace outputs and oracle bounds. The opening 999 rows are given. All 1000 share records, reserve balances and aggregate changes checked. Selected individual reward checks only.",
+  "second_market_fees": {
+    "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+    "checks": {
+      "release": {
+        "browser": 11,
+        "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+        "keeper": {
+          "approval": false,
+          "scope": "named source files only",
+          "source_count": 38,
+          "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+        },
+        "release": "53b8f46cd5fc6ca67da6029e6b7aff33676a9bf319baff278b54c0c6b5f52a9a",
+        "services": 166
+      },
+      "reverse": {
+        "accounts": 1000,
+        "active_buckets": 2,
+        "other_collective_increased_both_assets": true,
+        "other_personal_unchanged": true,
+        "rights": "68673d1e96a549afa1e1133422571d7d68423818c1ab379b512071e5add8c606",
+        "scope": "Second synthetic market for swaps, no real venue or public transaction.",
+        "steps": [
+          {
+            "action": "activate",
+            "baskets_settled_dust": [
+              [
+                0,
+                4,
+                0
+              ],
+              [
+                0,
+                15,
+                0
+              ]
+            ],
+            "gross": [],
+            "incumbent": "0",
+            "issued": "4980724602874821753331",
+            "legs": 1,
+            "net": "4980724602874821753331",
+            "ordinal": 1000,
+            "source": "ETH"
+          },
+          {
+            "action": "grow",
+            "baskets_settled_dust": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                134025572023471,
+                6,
+                0
+              ]
+            ],
+            "gross": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                2680511440469426
+              ]
+            ],
+            "incumbent": "4980727799467570974909",
+            "issued": "8993098121687029330",
+            "legs": 1,
+            "net": "8993103893391859634",
+            "ordinal": 1000,
+            "source": "ZZZ"
+          },
+          {
+            "action": "grow",
+            "baskets_settled_dust": [
+              [
+                80064751287,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "gross": [
+              [
+                0,
+                0
+              ],
+              [
+                1601295025758,
+                0
+              ]
+            ],
+            "incumbent": "4989718152120268889165",
+            "issued": "11999707695243293495",
+            "legs": 1,
+            "net": "11999708780145001377",
+            "ordinal": 1000,
+            "source": "ETH"
+          },
+          {
+            "action": "grow",
+            "baskets_settled_dust": [
+              [
+                1298703871789,
+                18,
+                0
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "gross": [
+              [
+                25974077435798,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "incumbent": "119075788779402353857498",
+            "issued": "11017133750557436280",
+            "legs": 2,
+            "net": "11995659075091517057",
+            "ordinal": 5,
+            "source": "ETH"
+          },
+          {
+            "action": "harvest",
+            "baskets_settled_dust": [
+              [
+                80039311376,
+                0,
+                19
+              ],
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "gross": [
+              [
+                1600786227539,
+                0
+              ]
+            ],
+            "initial_by_leg": [
+              [
+                1600786227539,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "costs": [
+      {
+        "action": "simulated round",
+        "call_gas": 57480,
+        "cap": 24000000,
+        "estimate": 45984,
+        "padded": 57480,
+        "trace_gas": 45984
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57480,
+        "cap": 24000000,
+        "estimate": 45984,
+        "padded": 57480,
+        "trace_gas": 45984
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57495,
+        "cap": 24000000,
+        "estimate": 45996,
+        "padded": 57495,
+        "trace_gas": 45996
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57495,
+        "cap": 24000000,
+        "estimate": 45996,
+        "padded": 57495,
+        "trace_gas": 45996
+      },
+      {
+        "action": "new local venue",
+        "call_gas": 64645,
+        "cap": 24000000,
+        "estimate": 51716,
+        "padded": 64645,
+        "trace_gas": 51716
+      },
+      {
+        "action": "disable deposits",
+        "call_gas": 74699,
+        "cap": 24000000,
+        "estimate": 59759,
+        "padded": 74699,
+        "trace_gas": 54959
+      },
+      {
+        "action": "single target",
+        "call_gas": 601454,
+        "cap": 24000000,
+        "estimate": 481163,
+        "padded": 601454,
+        "trace_gas": 481163
+      },
+      {
+        "action": "price orientation",
+        "call_gas": 514984,
+        "cap": 24000000,
+        "estimate": 411987,
+        "padded": 514984,
+        "trace_gas": 411987
+      },
+      {
+        "action": "activate",
+        "estimate": 21726631,
+        "margin": 5928042,
+        "padded": 26071958,
+        "trace_gas": 20688237
+      },
+      {
+        "action": "swap via new venue",
+        "call_gas": 491065,
+        "cap": 24000000,
+        "estimate": 392852,
+        "padded": 491065,
+        "trace_gas": 392852
+      },
+      {
+        "action": "approve exact ZZZ",
+        "call_gas": 36092,
+        "cap": 24000000,
+        "estimate": 28873,
+        "padded": 36092,
+        "trace_gas": 28873
+      },
+      {
+        "action": "grow",
+        "estimate": 10242890,
+        "margin": 19708532,
+        "padded": 12291468,
+        "trace_gas": 9619590
+      },
+      {
+        "action": "grow",
+        "estimate": 9669484,
+        "margin": 20396619,
+        "padded": 11603381,
+        "trace_gas": 9230084
+      },
+      {
+        "action": "disable deposits",
+        "call_gas": 74699,
+        "cap": 24000000,
+        "estimate": 59759,
+        "padded": 74699,
+        "trace_gas": 54959
+      },
+      {
+        "action": "single target",
+        "call_gas": 480579,
+        "cap": 24000000,
+        "estimate": 384463,
+        "padded": 480579,
+        "trace_gas": 384463
+      },
+      {
+        "action": "grow",
+        "estimate": 10036828,
+        "margin": 19955806,
+        "padded": 12044194,
+        "trace_gas": 9588528
+      },
+      {
+        "action": "harvest",
+        "call_gas": 779593,
+        "cap": 24000000,
+        "estimate": 623674,
+        "padded": 779593,
+        "trace_gas": 567724
+      }
+    ],
+    "deployment": false,
+    "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+    "production_approved": false,
+    "public_transactions": 0,
+    "rejected": [
+      [
+        "previous target",
+        "InvalidConfiguration"
+      ]
+    ],
+    "sealing": false
+  },
+  "units": "ETH then ZZZ, raw units. Net and incumbent use USD with 18 decimals. Each baskets_settled_dust tuple gives complete 20-unit baskets, dust settled and remaining dust. Phases retain their original meaning."
+}

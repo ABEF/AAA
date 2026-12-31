@@ -1,0 +1,377 @@
+{
+  "browser_runs": {
+    "1": {
+      "age": 95.341522,
+      "browser": {
+        "chrome": "159.0.8154.113",
+        "results": [
+          {
+            "cards": 8,
+            "confirmed": true,
+            "exact": true,
+            "faults": [],
+            "gets": 35,
+            "ms": 94760
+          }
+        ]
+      },
+      "checkpoint": "f46d1c1ab09312d33c2c9d56620d59ec01c2d406181e55080e976954074f6c7f",
+      "clients": [
+        {
+          "age_seconds": 95.341522,
+          "cards": 8,
+          "count": 1000,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "fd37d65d1019a9048d9477616e57df8d5e951026b1e630c4ab1050ab8f7a2fe9",
+          "successes": 35
+        }
+      ],
+      "release": "d835f0b06782668fb53617facd8e43d8a85e1348ae2ee681ce6ca610985a22be",
+      "rpc_posts": 5076
+    },
+    "4": {
+      "age": 76.254045,
+      "browser": {
+        "chrome": "159.0.8154.113",
+        "results": [
+          {
+            "cards": 8,
+            "confirmed": true,
+            "exact": true,
+            "faults": [],
+            "gets": 35,
+            "ms": 75361
+          },
+          {
+            "cards": 8,
+            "confirmed": true,
+            "exact": true,
+            "faults": [],
+            "gets": 35,
+            "ms": 75310
+          },
+          {
+            "cards": 8,
+            "confirmed": true,
+            "exact": true,
+            "faults": [],
+            "gets": 35,
+            "ms": 75401
+          },
+          {
+            "cards": 8,
+            "confirmed": true,
+            "exact": true,
+            "faults": [],
+            "gets": 35,
+            "ms": 75326
+          }
+        ]
+      },
+      "checkpoint": "316e07bac4d71b27780ac7bbba4d234c4ce0e987f868f34b873e892ff247f453",
+      "clients": [
+        {
+          "age_seconds": 76.116265,
+          "cards": 8,
+          "count": 250,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "3b60f1f73d1b862788f1bdd765ebae3a364ce903ec1fed640b9e59ed2037b33c",
+          "successes": 35
+        },
+        {
+          "age_seconds": 76.160077,
+          "cards": 8,
+          "count": 250,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "e4c9124d68e2fe17a450dbdbc61145febf19580bac6b6eff07022f5fd70e84a1",
+          "successes": 35
+        },
+        {
+          "age_seconds": 76.210373,
+          "cards": 8,
+          "count": 250,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "6f98c89ff417c5f7c25409c9c114c8f11f408530d273e7b0552d09bd58db09bd",
+          "successes": 35
+        },
+        {
+          "age_seconds": 76.254045,
+          "cards": 8,
+          "count": 250,
+          "descriptors": 66,
+          "history_seconds": 86400,
+          "pages": 17,
+          "raw_getters": 602,
+          "responses_sha256": "5a2dd0f43dc3f5432976727e29c4e1b218f04f9704b4ea3420ecb02d16528dbc",
+          "successes": 35
+        }
+      ],
+      "release": "d835f0b06782668fb53617facd8e43d8a85e1348ae2ee681ce6ca610985a22be",
+      "rpc_posts": 14257
+    }
+  },
+  "change": {
+    "frontend_api/fixed_artwork.py": {
+      "previous": "e07fd8be69d44a4221a0c23fb65f258a8c9c9cb3fd90e101affa5e1d72b7bf34",
+      "updated": "2fd2e2b985f663d6e3c3ca6e29f7824bcc673194aa1c966b2847bd1421dc018d"
+    },
+    "frontend_api/read_batch.py": {
+      "previous": "f802294e5f310f1f0066c9b042cd441c47e5cbc9e474bc9af03dba6c4b05a1a4",
+      "updated": "c74f6a6f9cc41507a7d59a274d2d7e135d89951478a4d734b898e7aa6948047d"
+    },
+    "frontend_api/worker.py": {
+      "previous": "d9d227c9f89bb6229fffe66eea0be6d2995123bccd20abdd87f2523a7eab0818",
+      "updated": "900967d588be43787baf0528916774eead62f130020e9eada5e8db3f1e93bad9"
+    }
+  },
+  "checked_raw": "Per wallet check 602 plain getter responses and canonical block after browser completion. Both original-currency ledgers stay separate. Full 86400 seconds and 120-second deadline.",
+  "claims": {
+    "amounts": "Exact units per NFT, asset and ledger across six retained planning responses. Final accepted amounts simulated only.",
+    "entries": 72,
+    "optIns": {
+      "both": 6,
+      "default": 2,
+      "small": 5,
+      "unknown": 1,
+      "unpriced": 3
+    },
+    "originalInputs": [
+      "20d8c500a9629989d42b630ca2afebab30b24c5c61056ea376ea7f786f395776",
+      "f45dc53f37388a755714d71b1707b8e8c2372601a0d8c57dc0e0089398fc4511",
+      "4b56f4365c541f607cb7157c9c962f32156b18b3465a603bcf1b68ee303dfc1f",
+      "8319d77776e4a0d8f9529c0abb972118e36f6ffda022d60e655f164d9ee07da2",
+      "a7e20c00e0e1a5b375732afe4185b6eecc6779b11c48c5b7834a708023df21de",
+      "79219069b6626c1fcda4b60fc268e9507e41f007479bd2dd7b7d8a2b0d5ad1c8"
+    ],
+    "refusal": [
+      "new owner",
+      "changed amount",
+      "other hash",
+      "abort during reads",
+      "expiry during reads",
+      "expired plan",
+      "stale continuation",
+      "changed preferences"
+    ],
+    "release": "57c07b96869d320b000088e85c5bd31a576a24ecb45649a2db1fd472f9fdca4c",
+    "results": [
+      {
+        "accepted": 3,
+        "anchorReads": 4,
+        "excluded": 6,
+        "remaining": 69,
+        "selected": 9
+      },
+      {
+        "accepted": 8,
+        "anchorReads": 4,
+        "excluded": 0,
+        "remaining": 61,
+        "selected": 8
+      },
+      {
+        "accepted": 16,
+        "anchorReads": 2,
+        "excluded": 16,
+        "remaining": 45,
+        "selected": 32
+      },
+      {
+        "accepted": 16,
+        "anchorReads": 2,
+        "excluded": 16,
+        "remaining": 29,
+        "selected": 32
+      },
+      {
+        "accepted": 15,
+        "anchorReads": 2,
+        "excluded": 14,
+        "remaining": 14,
+        "selected": 29
+      },
+      {
+        "accepted": 14,
+        "anchorReads": 2,
+        "excluded": 0,
+        "remaining": 0,
+        "selected": 14
+      }
+    ],
+    "syntheticAnchors": true
+  },
+  "fixtures": "Direct Chrome GETs through separate local origins, no interception. Private lab pins only. RPC synthetic, original fixed history, 12 confirmations, same head 99, checkpoint height 21, 93 runtime pins. Precompute only public hash inputs in provider fixture and service, independently. Excludes cold listener/checkpoint build. Concurrent case includes one interrupted preflight, 12ms every 64th request, 2ms otherwise. Single has 5ms per request. The concurrent timeouts predate precomputation on the simulator. No comparable real-provider speedup is inferred.",
+  "focus": "Four new wallet public-input tests passed. Checked fresh groups, origins and bounds, malformed results, nested and stale request scope.",
+  "payout": {
+    "already_paid_skipped": [
+      992,
+      994
+    ],
+    "orphan_hash": "0x308f865c9dd31c0206f05d9c06bd69fa59b343d0dde89ccf27060bb38f8f4a76",
+    "outstanding_in_raw_ETH_ZZZ": [
+      [
+        "320877509656199841",
+        "274582108281351197081"
+      ],
+      [
+        "205820389147438132",
+        "176244545672583207558"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ],
+    "paid": [
+      992,
+      995,
+      1000
+    ],
+    "parent_summary": "b33294922d6db765dac6b8b2e688fd8ff7384b148471a22638d7f55df56fc1aa",
+    "prior_receipt": "876c599690cded40337ae7bd87b972dacbf7ed4a26a12d7e0a3ee0ed7f76ebb8",
+    "refusal_codes": [
+      "receipt_unavailable",
+      "distribution_not_canonical"
+    ],
+    "release": "57c07b96869d320b000088e85c5bd31a576a24ecb45649a2db1fd472f9fdca4c",
+    "same_height": 26,
+    "transactions": [
+      {
+        "block_hash": "0x8dcf93c4aa3efa749a325a8216532d67cc472df7c97be9c667afa281f5ab9f71",
+        "gas": 56487,
+        "hash": "0xd65ef35ddc4354f3e50d65a3530e18e9919fbbacf06d8f185f81d371f4a5ead0",
+        "kind": "transfer"
+      },
+      {
+        "block_hash": "0xcc818d3aa1e14ca2ab00feec0f67c076f0d2b62f4988f1169ae0f3cc70738624",
+        "gas": 267002,
+        "hash": "0x06fa0f2a5a005edb9b0f4cede7eac7a66a37ca7d3b52277c1aa72c50210a6b4d",
+        "kind": "payout"
+      },
+      {
+        "block_hash": "0x8d66b542275bbd9b08200ccfdaecddf4c18bc16b1bf06d2363f7e958468cea83",
+        "gas": 381687,
+        "hash": "0x1a6631da40490d7c333740239e557e3e0880515539465cbec483e50792f098d5",
+        "kind": "payout"
+      }
+    ],
+    "transfer_ordinal": 993
+  },
+  "preparation": {
+    "catalogue_sha256": "30ac6633225b5c53a6c7452c8d7325655cca62852a38313518946500cc9abb65",
+    "checkpoint_normalized_sources_sha256": "2083679dcb1505865a69cbc186626e7a76f998e663d4298c89af945e1c02a587",
+    "concurrent_checkpoint_seconds": 66.937,
+    "single_checkpoint_seconds": 68.547
+  },
+  "prior": "57c07b96869d320b000088e85c5bd31a576a24ecb45649a2db1fd472f9fdca4c",
+  "prior_browser_nonpass": {
+    "four1": {
+      "chrome": "159.0.8154.113",
+      "results": [
+        {
+          "cards": 0,
+          "confirmed": false,
+          "exact": false,
+          "faults": [],
+          "gets": 27,
+          "ms": 119782
+        },
+        {
+          "cards": 0,
+          "confirmed": false,
+          "exact": false,
+          "faults": [],
+          "gets": 26,
+          "ms": 119778
+        },
+        {
+          "cards": 0,
+          "confirmed": false,
+          "exact": false,
+          "faults": [],
+          "gets": 28,
+          "ms": 119782
+        },
+        {
+          "cards": 0,
+          "confirmed": false,
+          "exact": false,
+          "faults": [],
+          "gets": 28,
+          "ms": 119782
+        }
+      ]
+    },
+    "single2": {
+      "chrome": "159.0.8154.113",
+      "results": [
+        {
+          "cards": 0,
+          "confirmed": false,
+          "exact": false,
+          "faults": [],
+          "gets": 35,
+          "ms": 120093
+        }
+      ]
+    },
+    "single3": {
+      "chrome": "159.0.8154.113",
+      "results": [
+        {
+          "cards": 0,
+          "confirmed": false,
+          "exact": false,
+          "faults": [],
+          "gets": 18,
+          "ms": 119898
+        }
+      ]
+    }
+  },
+  "production_approved": false,
+  "receipt": {
+    "build": "guarded-fixed-artwork-20261214",
+    "manifest_sha256": "d835f0b06782668fb53617facd8e43d8a85e1348ae2ee681ce6ca610985a22be",
+    "name": "PoPL",
+    "offline_only": true,
+    "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "production_approved": false,
+    "sources": 101
+  },
+  "release": "d835f0b06782668fb53617facd8e43d8a85e1348ae2ee681ce6ca610985a22be",
+  "release_checks": "Guarded offline assembly from worktree only. Prior staged reconstruction is historical. No activated service, real provider, signer, TLS, physical-host or long-duration proof.",
+  "reuse": "Previous assembly for claims and payout branch. Only three read-side files changed. All 11 web and other 168 service pins, guarded compiler output, keeper and limits identical. No old checkpoint relabelled.",
+  "scope": "Windows loopback. No public RPC, public transactions, deployment or sealing. Local principal branch uses disposable unlocked Anvil accounts.",
+  "setup_nonpass": [
+    "initial branch harness module-name collision before Anvil",
+    "initial Windows cache path too long before browser reads",
+    "initial unit fixture lacked mint inventory before test methods"
+  ],
+  "sources_note": "Hashes identify the linked harness and current release tools. The earlier fork used the original bundle pin. Prior failure harnesses precede setup corrections.",
+  "sources_sha256": {
+    "rehearsal/popl-complete/settle.py": "e27d8ac9f909b57fa345ec2042843b8bab6bda74a1054562ea5cdbbf890dcde7",
+    "rehearsal/popl-integration/bundle.py": "ab28557794bb6cc30c0f67c2e6233e2966d3288061246b525e8cefd694be1759",
+    "rehearsal/popl-linked/branch.py": "67da2f906b0670240a62d87df7239f7d0ebf3b59300e74e682b00e252d9691ea",
+    "rehearsal/popl-linked/browser.cjs": "ea05964ed9e2b7478949e8de3b806e8708b0b87a58e321b8b6dcb183ffb1c15b",
+    "rehearsal/popl-linked/claims.mjs": "a3a74b2cbc328909c43742a00a840f596cc1f2cbcf56c3fcb1d106fd659a0d75",
+    "rehearsal/popl-linked/http_view.py": "7230f6a39600e80a78cd61e325233e4b9065740661b47525efba62572b7e1beb",
+    "rehearsal/v12-backend/client.py": "64258913e25f4037e5649436bc933b847e2e442fb6d916fad910cebe80fb6f61",
+    "rehearsal/v12-backend/rpc.py": "94b05f5ad27f11dd3f3068451f764c1de109c53f28cbc4b224a8cb13ce090b13",
+    "rehearsal/v12-backend/run.py": "b4294015b5e8ec2a5e32497f603f91321d5fb72847e10a070747a653ded01e19",
+    "scripts/popl-release.py": "bd392ae6a0773857c231e4167f281eff108aea038fe5b6f32b99639094d0fb74",
+    "tests_python/test_wallet_public_inputs.py": "798d428cf5d690989967c5f4b747ae4eca66b52dae068177371751cd3c3ed8ae"
+  }
+}

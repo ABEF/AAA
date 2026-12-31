@@ -389,7 +389,14 @@ def summary(data):
     policy_state = policy.get('state') if isinstance(policy,dict) else None
     result['confirmation_policy_state'] = policy_state if policy_state in (*states,'stopped','incompatible_cadence') else 'unknown'
     gas = data.get('gas_review')
-    review = gas.get('last_review') if isinstance(gas, dict) else None
+    if isinstance(gas,dict) and gas.get('state')=='reviewed_this_cycle':
+        failure=gas.get('observation_failure')
+        if failure in ('observation_estimate_stale','observation_recheck_unavailable'):
+            result['observation_failure']=failure
+    # Older standalone diagnostics have no cycle field. A heartbeat that
+    # explicitly skipped gas review must not repeat last cycle's quote.
+    review = (gas.get('last_review') if isinstance(gas,dict) and
+              gas.get('state','reviewed_this_cycle')=='reviewed_this_cycle' else None)
     if isinstance(review, dict):
         result['gas_review'] = {key: review.get(key) if _uint(review.get(key)) else None for key in
             ('head_number', 'estimated_gas', 'padded_gas_required', 'gas_limit_cap', 'gas_price_wei',
@@ -397,6 +404,7 @@ def summary(data):
         reason = review.get('reason')
         result['gas_review']['reason'] = reason if reason in (None, 'estimate_or_price_unavailable',
             'gas_limit_cap', 'gas_price_cap', 'conversion_uneconomic', 'cost_cap',
+            'observation_estimate_stale','observation_recheck_unavailable',
             'lp_final_simulation_unavailable','lp_submission_head_invalid','lp_submission_deadline_invalid',
             'lp_submission_retry_cooldown','lp_submission_nonce_changed','lp_submission_balance_insufficient') else 'unknown'
     return result

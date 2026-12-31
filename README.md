@@ -46,13 +46,13 @@ root](docs/ARTWORK_PUBLICATION.md#reproduce-the-offline-v12-content-root)
 covers all 4,000 scheduled image lookups. Public configuration remains null.
 Gateway delivery, marketplace refresh and live integration are pending.
 
-The [V12 wallet reader](TODO.md#wallet-qualification)
-groups NFT, LP and header checks. With added delay on isolated Ubuntu,
-the 1,000-NFT view used 5,076 HTTP POSTs. Four simultaneous 250-NFT
-wallets used 14,257 including a retry. Both finished within 120 seconds.
-The reader checks royalty availability, activation history and snapshot
-freshness through the end of each request.
-[Real RPC and browser qualification](TODO.md#wallet-qualification)
+The [paired V12 reader](TODO.md#https-wallet-qualification) completed
+one 1,000-NFT wallet in 65.37 seconds and four concurrent 250-NFT wallets
+in 69.02 seconds over isolated Ubuntu HTTPS. They used 4,572 and 12,241
+upstream POSTs respectively against synthetic RPC. The
+[unsigned previews](docs/OPERATOR_MANUAL.md#pair-the-reader-and-unsigned-previews)
+use separate services with pinned configurations. End-to-end browser,
+production provider and public hosting checks
 remain open.
 
 ## Architecture

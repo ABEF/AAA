@@ -73,7 +73,11 @@ capabilities remain separately granted and revocable within their actual control
    wallet's authority. Preparation/frozen/terminal handoff states block rotation.
 
 A pending mint-payment nominee can still accept after a governance transfer.
-Cancel unwanted nominations before handover. Review current grants, including
+A pause cannot prevent acceptance. After cancelling, check the accepted
+recipient, pending field and revision together. A successful cancellation
+can follow a previously accepted nomination. Confirm inner-call success
+and the actual wallet nonce before collecting new approvals.
+Review current grants, including
 those held by the outgoing wallet, and explicitly remove obsolete ones.
 Follow the [handover checks](OPERATOR_MANUAL.md#transfer-authority-without-leaving-old-grants).
 Lost

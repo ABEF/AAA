@@ -1,0 +1,715 @@
+{
+  "date": "2026-12-30",
+  "purpose": "Four funded buckets, principal return and one mixed wallet",
+  "productionApproved": false,
+  "method": "Private loopback Anvil. Previously constructed guarded graph. Read-only calls, local empty blocks, gas estimation and simulated state differences. Synthetic markets, holders and feeds. No transactions, deployment, sealing or service adoption.",
+  "projectedAgainst": {
+    "browser": 11,
+    "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "keeper": {
+      "approval": false,
+      "scope": "named source files only",
+      "source_count": 38,
+      "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+    },
+    "release": "eeeec723faae1cdf73d8738ea13a9a16b37f29bedd3416f48e1029373d897641",
+    "services": 166
+  },
+  "offlineAssembly": {
+    "build": "guarded-fixed-artwork-20261214",
+    "manifest_sha256": "bb6ecce4865cca98b0e7bf1b7c722f7806a4b11c6ffbe2224f486af419bb023b",
+    "name": "PoPL",
+    "offline_only": true,
+    "output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+    "production_approved": false,
+    "sources": 101
+  },
+  "readerOnlyDelta": {
+    "before": "027eeb4e274b9be90aeaeeb177fdab801aaf68f6a12577769c9298b80d607334",
+    "after": "47a6925df9708e3997e587336f2ac80c26313c07b37c765e954db5a40b0ba62a"
+  },
+  "fixtureDigests": {
+    "m2/private-through102.json": "293b24547d7f8050c1e4dff25ad69c8f14869037a44ad7aa6fb78f29e6ae23ab",
+    "fund1/private-fund3.json": "eae20c750856f5eccd59c9392c3481c5a1bc09c4b1102a5d93c9ee06fbbe532a",
+    "before1/private-live.json": "d796ac6f47ec2982e69ab341d66cbecfb4e2f0cc355a41f05fffe1ac29552fac",
+    "exit1/private-closing.json": "f8cd6e76bb9d01a05c3a3e994b89496fa6a272b57d18b26b2bd70a2fa770de13",
+    "exit1/private-closed.json": "e8ce056df0e4d614815d833e61a45c1c095559ee9d71cc9d9a283c3aa0251e25",
+    "alloc1/private-through256.json": "5fead802fc189408f379707a558d0982dc4aae097bf63c809cb7a48ecd9fd284",
+    "alloc1/private-through512.json": "b798e07b61b8197918aaced787813119280cca7b131a85f4e0039d45bfcf934e",
+    "alloc1/private-through768.json": "a1a5fefae460d9ea38854508c36c917213b125cd5d892920f4d36c58d3e2cf18",
+    "alloc1/private-through1000.json": "2d7603fef5b4c642e645bb22599a06bf2b58950c8ae07dfece46dbd092f15257",
+    "pay1/private-interrupted.json": "62933c2cb40ed5c13f41d4dee3bb2d3fe85faf19ab11c8b88985b6d2a32d4878",
+    "pay1/private-returned.json": "85049fa72eefb9aaf5cbdda5d146d744f5bde01bfaaded0d151ff3532614e8f5",
+    "pay1/private-claimed.json": "9212cf5f058e7ca8b3f7de480c53b06936f67c3213a8ad70d91f6fdbb5f44b9c"
+  },
+  "sources": {
+    "allocate.py": "467be5736c535204d445a2ff1f7ffeae411c93a863ac82a63f6a73d882cfcacc",
+    "before.py": "5fde91ba869577b924f41798eb0d7aeb3f541748639dcbb515d422df92d6eb7a",
+    "exit4.py": "f486e3cc233482a48a4301fcb7a84e4a1eb2f6491519f0ac432c4b14e9020cb9",
+    "four.py": "871ff1fee82a6f14aab34d844deaa1e038dc9694fbe3f616747c0c08376b36c2",
+    "fund.py": "29530f4050b94e2d3ed34ca50df2bf9c88dd6a8ba98327906d00b3aad68fa334",
+    "income.py": "115823258a0d3a711a769703c7e27946a8b6f230f3929c2113d7f6cbc9c501a1",
+    "ledger4.py": "56732a797e075d752b9f85bbd7acb4f8f049f6d30a636997978b0d6b19d36a55",
+    "pay.py": "736325e3b99ef249fc2846ac00d6e3ef658cea42f42cfdf9fd94a86affe70cfe",
+    "render.cjs": "d9aa0065787816c96ce254b4626dd2db2e89c0fcf04cfcac8b0aedf8d3a741ec",
+    "review.mjs": "d6f20641600af318d0078f7fd1343bd69c5ae0f6fe35f71f54ced31df678b9c0",
+    "totals.py": "409d8612d5375a5f0fdc7775ed0656c6cbd1cdd1bdbea71dcbd5bf371b83741c",
+    "views.py": "70184f1503d63f6765e797c2a0bbc3fd5629c84efc0e7090ced63cc00d6ba7db"
+  },
+  "historyAndCards": {
+    "live": {
+      "views1": "afc84fa1a0baa4ab920a556d7019f3d0f604b330dbe938d8db1c93f936ca2617",
+      "totals1": "082550360aa5aabc2adb7bc81127a7dfea5b0c5b33de438bb4f58104149f09d9",
+      "history": "3c1f2861639acf9990582d9ad1cd1143750139880206516eeb1ad1f7f4153e70"
+    },
+    "closing": {
+      "views1": "caf528ad1fe1552bbdbe5f3ce981c5f876f1ee6ea7c5482182575a999931bd9c",
+      "totals1": "300de4ac836dbd52d8f154bd1abe6f92ff76c1faa20eb8e7c4e940286958de32",
+      "history": "1205e62802d6f22f642a966e5b7bf8b6a2c8734c84a32d2c12cacfe91fcd03f9"
+    },
+    "through256": {
+      "views1": "68759e21e9b51c5fb7d5f687de2bad0fd0296d51389e880ddfbb3c7d6d47052b",
+      "totals1": "698b24c64d4811411dc523be6b41ca4a15403e464ed5030bc9d359317be33011",
+      "history": "ca4ecff8c2fdfddc3be08c93e63d554e9df7aceb04dfbc26c0dabd85ad85950a"
+    },
+    "through1000": {
+      "views1": "69a58466cc2da2c6c30b5aae92d0aceba3ad3075b782a02d378f375a40fecdb8",
+      "totals1": "9fff3c858852ac55b6857176cfec792ec550ed0bbab34078eaee5be7f6c27aa2",
+      "history": "d2e963ad8e2b0829e93ceb786a7374e458a06ecce9b88d37a7fb9370f3565429"
+    },
+    "interrupted": {
+      "views1": "bc5d5f068ef4e468ec71fcfa9d4e139ada51d7d59f8298007c78fbade5317ba5",
+      "totals1": "41147a2bba0f26ea757f4299b81d5ef5362e3bda3a886561898c8c244bab5d30",
+      "history": "307eb3c297c160c602816468bd98081f550bae0a8ec94b4f27d65fa52cb55f13"
+    },
+    "returned": {
+      "views1": "e9ecb9963c80daca08884fce81ec8c827d23ebbc9ab2d5b1f25907f2c8ba55b3",
+      "totals1": "d33e5243586447c4b19a27c5fa531beb0ba6b7ae93ffb08e936946d1b83872db",
+      "history": "7b0bb7738706a22e9b0bbe4c7367c66e0c9e89dd4e6d7d92fc33664027d2e59f"
+    },
+    "claimed": {
+      "views1": "192faf7b2506cddd115b50467096f3dcfcbdb7f0899c9d4548a77c8e8db8c9c1",
+      "totals1": "71d3f86f203d9defcb548d79b1a67eb4f58bfc9a51945ec3076adb94a87eb47f",
+      "history": "eb65c0497d054293212d20d5b4c1a4070500ce7c01b1af82c55a1136c5977619"
+    }
+  },
+  "checks": {
+    "artworkAndOrdinalChecks": 1000,
+    "legsAtClose": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "closeOrder": [
+      2,
+      0,
+      3,
+      1
+    ],
+    "bucketIndices": "zero based",
+    "activationsPerBucket": [
+      4,
+      4,
+      4,
+      5
+    ],
+    "operations": {
+      "activate": 17,
+      "grow": 7,
+      "replace": 1,
+      "compound": 1,
+      "harvest": 4,
+      "claim": 4,
+      "close": 4
+    },
+    "fees": "Q128 growth and whole-unit allocation. Price inputs and swap fills are fixture inputs.",
+    "assets": [
+      "native ETH wei",
+      "fixed ZZZ raw"
+    ],
+    "principalPerAssetReturned": [
+      "5275952322002507682",
+      "4465888956205975222060"
+    ],
+    "unitKey": "by_bucket = total shares, ETH, ZZZ, apportioned shares, ETH, ZZZ, closed. Weights = counts at 1, 2 and 3. new_owner_paid = LP ETH, LP ZZZ, royalty ETH, original ERC-20 raw.",
+    "royaltyUnitsPerWeight": [
+      [
+        1797470922,
+        1009
+      ],
+      [
+        1797470958,
+        23
+      ],
+      [
+        1797557358,
+        151
+      ]
+    ],
+    "royaltyTokenMultiplier": 2,
+    "lateActivationOrdinal": 18,
+    "lateExcludedUnits": 1009,
+    "transferCases": "Ordinals 32 and 513 during allocation, 18 before payment, 1 after payment, 700 transferred after rejected ETH. Two final beneficiaries.",
+    "results": {
+      "after_exit": {
+        "new_owner_paid": [
+          4113037826893,
+          6215818352261016,
+          1183,
+          2366
+        ],
+        "principal_remaining": [
+          0,
+          0
+        ],
+        "repeated": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "allocation": {
+        "active": 17,
+        "all_ordinal_amounts_sha256": "21ea74927571414eb3077b2915dd3f5edbb7fe6dc3dc2dfa6a49a04af3fb6318",
+        "by_bucket": [
+          [
+            "507118547066253012069",
+            "193725980170264062",
+            "113851812009175754125",
+            "507118547066253012069",
+            "193725980170264062",
+            "113851812009175754125",
+            1
+          ],
+          [
+            "5434606541340251259841",
+            "1676507491444154469",
+            "1436083201458147334444",
+            "5434606541340251259841",
+            "1676507491444154469",
+            "1436083201458147334444",
+            1
+          ],
+          [
+            "5434604404002998695997",
+            "1676659901982158565",
+            "1435769971925729319390",
+            "5434604404002998695997",
+            "1676659901982158565",
+            "1435769971925729319390",
+            1
+          ],
+          [
+            "5603936129511414507179",
+            "1729058948405930586",
+            "1480183970812922814101",
+            "5603936129511414507179",
+            "1729058948405930586",
+            "1480183970812922814101",
+            1
+          ]
+        ],
+        "checkpoints": 32,
+        "dormant": 983,
+        "reloads": 3
+      },
+      "distribution": {
+        "calls": 34,
+        "largest_padded_execution": 921883,
+        "ordered_payments_sha256": "2034ecd943f0729a4268cd417a2c8e9b9fad5b44881d2f0b06a19be8320b0a35",
+        "paid": 17,
+        "recovered_ordinal": 700,
+        "remaining": [
+          0,
+          0
+        ],
+        "unique_beneficiaries": 2
+      },
+      "rights": {
+        "before exit": {
+          "active": 16,
+          "burn": [
+            98233274675035,
+            "103516626053246383"
+          ],
+          "components_sha256": "b6a70ba0bc5e43fdede5a09c064f2a31b3f72826edcdaa84d0304bd4e7bba8dd",
+          "earnings_sha256": "6229a8f29debdb02e00e44c5877a60a68a8aceffe3e82848023e809f46afbefa",
+          "unpaid": [
+            1225577419737347,
+            "1863137989467436021"
+          ]
+        },
+        "closed 0": {
+          "active": 17,
+          "burn": [
+            132370652803488,
+            "154978616227749445"
+          ],
+          "components_sha256": "d2ad64fe06f279429aca7778bc89f8e52516c9afbf73ed9877de108a89b07411",
+          "earnings_sha256": "ed3e06cac4629d3c228ecf852b8608c24f04d430f96281f388b3812323fda9af",
+          "unpaid": [
+            1840050226049508,
+            "2789453812608491156"
+          ]
+        },
+        "closed 1": {
+          "active": 17,
+          "burn": [
+            132370652803488,
+            "154978616227749445"
+          ],
+          "components_sha256": "d2ad64fe06f279429aca7778bc89f8e52516c9afbf73ed9877de108a89b07411",
+          "earnings_sha256": "ed3e06cac4629d3c228ecf852b8608c24f04d430f96281f388b3812323fda9af",
+          "unpaid": [
+            1840050226049508,
+            "2789453812608491156"
+          ]
+        },
+        "closed 2": {
+          "active": 17,
+          "burn": [
+            98233274675035,
+            "103516626053246383"
+          ],
+          "components_sha256": "32cae6673ecbc5337bae9638fcf875097b4c48bfb1da1dcf454440e9dac8a43c",
+          "earnings_sha256": "6229a8f29debdb02e00e44c5877a60a68a8aceffe3e82848023e809f46afbefa",
+          "unpaid": [
+            1225577419737347,
+            "1863137989467436021"
+          ]
+        },
+        "closed 3": {
+          "active": 17,
+          "burn": [
+            132370652803488,
+            "154978616227749445"
+          ],
+          "components_sha256": "d2ad64fe06f279429aca7778bc89f8e52516c9afbf73ed9877de108a89b07411",
+          "earnings_sha256": "ed3e06cac4629d3c228ecf852b8608c24f04d430f96281f388b3812323fda9af",
+          "unpaid": [
+            1840050226049508,
+            "2789453812608491156"
+          ]
+        },
+        "funded": {
+          "active": 16,
+          "burn": [
+            98233274675035,
+            "103516626053246383"
+          ],
+          "components_sha256": "694e2e8b6691b4cdc45f3863a4a8373de92ba0a74568d8a1382bd84392b50bc4",
+          "earnings_sha256": "6229a8f29debdb02e00e44c5877a60a68a8aceffe3e82848023e809f46afbefa",
+          "unpaid": [
+            1768198944150673,
+            "1863299268958434962"
+          ]
+        },
+        "late": {
+          "active": 17,
+          "burn": [
+            98233274675035,
+            "103516626053246383"
+          ],
+          "components_sha256": "32cae6673ecbc5337bae9638fcf875097b4c48bfb1da1dcf454440e9dac8a43c",
+          "earnings_sha256": "6229a8f29debdb02e00e44c5877a60a68a8aceffe3e82848023e809f46afbefa",
+          "unpaid": [
+            1225577419737347,
+            "1863137989467436021"
+          ]
+        },
+        "principal returned": {
+          "active": 17,
+          "burn": [
+            132370652803488,
+            "154978616227749445"
+          ],
+          "components_sha256": "d2ad64fe06f279429aca7778bc89f8e52516c9afbf73ed9877de108a89b07411",
+          "earnings_sha256": "ed3e06cac4629d3c228ecf852b8608c24f04d430f96281f388b3812323fda9af",
+          "unpaid": [
+            1840050226049508,
+            "2789453812608491156"
+          ]
+        },
+        "rewards paid": {
+          "active": 17,
+          "burn": [
+            132370652803488,
+            "154978616227749445"
+          ],
+          "components_sha256": "4b356036e6f857045c1a22f14e70827485cd62c27d7271ba2b08b8cfda113a65",
+          "earnings_sha256": "ed3e06cac4629d3c228ecf852b8608c24f04d430f96281f388b3812323fda9af",
+          "unpaid": [
+            1835937188222615,
+            "2783237994256230140"
+          ]
+        }
+      },
+      "weights": [
+        12,
+        4,
+        1
+      ]
+    },
+    "refusals": [
+      [
+        "previous target",
+        "InvalidConfiguration"
+      ],
+      [
+        "previous target",
+        "InvalidConfiguration"
+      ],
+      [
+        "previous target",
+        "InvalidConfiguration"
+      ],
+      [
+        "live start",
+        "InvalidState"
+      ],
+      [
+        "outsider start",
+        "Unauthorized"
+      ],
+      [
+        "duplicate start",
+        "InvalidState"
+      ],
+      [
+        "insufficient floor",
+        "Slippage"
+      ],
+      [
+        "unauthorized close",
+        "Unauthorized"
+      ],
+      [
+        "duplicate close",
+        "InvalidState"
+      ],
+      [
+        "insufficient floor",
+        "Slippage"
+      ],
+      [
+        "unauthorized close",
+        "Unauthorized"
+      ],
+      [
+        "duplicate close",
+        "InvalidState"
+      ],
+      [
+        "early allocation",
+        "InvalidState"
+      ],
+      [
+        "insufficient floor",
+        "Slippage"
+      ],
+      [
+        "unauthorized close",
+        "Unauthorized"
+      ],
+      [
+        "duplicate close",
+        "InvalidState"
+      ],
+      [
+        "insufficient floor",
+        "Slippage"
+      ],
+      [
+        "unauthorized close",
+        "Unauthorized"
+      ],
+      [
+        "duplicate close",
+        "InvalidState"
+      ],
+      [
+        "unauthorized allocation",
+        "Unauthorized"
+      ],
+      [
+        "allocation overflow",
+        "InvalidState"
+      ],
+      [
+        "early payout",
+        "InvalidState"
+      ],
+      [
+        "already allocated",
+        "InvalidState"
+      ],
+      [
+        "unauthorized payout",
+        "Unauthorized"
+      ],
+      [
+        "new owner already paid",
+        "InvalidState"
+      ],
+      [
+        "former owner principal",
+        "Unauthorized"
+      ],
+      [
+        "restart",
+        "LPExitLocked"
+      ],
+      [
+        "harvest",
+        "LPExitLocked"
+      ],
+      [
+        "former owner reward",
+        "Unauthorized"
+      ]
+    ],
+    "projectedCallsIncludingFixtureSetup": 313,
+    "gas": {
+      "activate": {
+        "count": 16,
+        "ceiling": 32000000,
+        "paddingPercent": 20,
+        "maximumPaddedEstimate": 13245239,
+        "peakTrace": 10374599
+      },
+      "late activation": {
+        "count": 1,
+        "ceiling": 32000000,
+        "paddingPercent": 20,
+        "maximumPaddedEstimate": 12099696,
+        "peakTrace": 9723299
+      },
+      "grow": {
+        "count": 7,
+        "ceiling": 32000000,
+        "paddingPercent": 20,
+        "maximumPaddedEstimate": 12721122,
+        "peakTrace": 9966435
+      },
+      "guarded replacement": {
+        "count": 1,
+        "ceiling": 24000000,
+        "paddingPercent": 25,
+        "maximumPaddedEstimate": 14160124,
+        "peakTrace": 10551999
+      },
+      "compound": {
+        "count": 1,
+        "ceiling": 24000000,
+        "paddingPercent": 25,
+        "maximumPaddedEstimate": 12096444,
+        "peakTrace": 8707202
+      },
+      "harvest": {
+        "count": 4,
+        "ceiling": 24000000,
+        "paddingPercent": 25,
+        "maximumPaddedEstimate": 1321668,
+        "peakTrace": 868784
+      },
+      "partial claim": {
+        "count": 2,
+        "ceiling": 12000000,
+        "paddingPercent": 20,
+        "maximumPaddedEstimate": 790488,
+        "peakTrace": 625033
+      },
+      "close bucket": {
+        "count": 4,
+        "ceiling": 24000000,
+        "paddingPercent": 25,
+        "maximumPaddedEstimate": 3157569,
+        "peakTrace": 2040055
+      },
+      "allocate": {
+        "count": 32,
+        "ceiling": 24000000,
+        "paddingPercent": 25,
+        "maximumPaddedEstimate": 2375253,
+        "peakTrace": 1897402
+      },
+      "push": {
+        "count": 34,
+        "ceiling": 24000000,
+        "paddingPercent": 25,
+        "maximumPaddedEstimate": 94333,
+        "peakTrace": 737506,
+        "callLimit": 24000000,
+        "traceAbovePaddedEstimate": 34
+      },
+      "post-exit claims": {
+        "count": 2,
+        "ceiling": 12000000,
+        "paddingPercent": 20,
+        "maximumPaddedEstimate": 1578713,
+        "peakTrace": 1256919
+      }
+    },
+    "gasScope": "Local only. Distribution estimates can stop before paying anyone. Every push used the separate full bounded call limit. Trace gas is not a replacement estimate or a fee quote."
+  },
+  "browser": {
+    "source": "47a6925df9708e3997e587336f2ac80c26313c07b37c765e954db5a40b0ba62a",
+    "stages": {
+      "live": {
+        "count": 4,
+        "pages": 1,
+        "phase": "operating",
+        "active": 3,
+        "exited": 0,
+        "dormant": 1,
+        "paid": 0,
+        "positiveUnpaid": 0,
+        "unpricedRights": 3,
+        "lpUsd18": "432875226162069009821",
+        "nativeRewardWei": "186558590434",
+        "events": 1160
+      },
+      "closing": {
+        "count": 4,
+        "pages": 1,
+        "phase": "closing",
+        "active": 1,
+        "exited": 2,
+        "dormant": 1,
+        "paid": 0,
+        "positiveUnpaid": 0,
+        "unpricedRights": 3,
+        "lpUsd18": "144448182862344314913",
+        "nativeRewardWei": "146043797902809",
+        "events": 1177
+      },
+      "through256": {
+        "count": 5,
+        "pages": 1,
+        "phase": "allocating",
+        "active": 0,
+        "exited": 4,
+        "dormant": 1,
+        "paid": 0,
+        "positiveUnpaid": 3,
+        "unpricedRights": 4,
+        "lpUsd18": "0",
+        "nativeRewardWei": "553422665468755",
+        "events": 1177
+      },
+      "through1000": {
+        "count": 7,
+        "pages": 1,
+        "phase": "ready",
+        "active": 0,
+        "exited": 6,
+        "dormant": 1,
+        "paid": 0,
+        "positiveUnpaid": 6,
+        "unpricedRights": 6,
+        "lpUsd18": "0",
+        "nativeRewardWei": "561629950501282",
+        "events": 1177
+      },
+      "interrupted": {
+        "count": 9,
+        "pages": 2,
+        "phase": "ready",
+        "active": 0,
+        "exited": 8,
+        "dormant": 1,
+        "paid": 6,
+        "positiveUnpaid": 2,
+        "unpricedRights": 8,
+        "lpUsd18": "0",
+        "nativeRewardWei": "1394780581109052",
+        "events": 1177
+      },
+      "returned": {
+        "count": 10,
+        "pages": 2,
+        "phase": "ready",
+        "active": 0,
+        "exited": 9,
+        "dormant": 1,
+        "paid": 9,
+        "positiveUnpaid": 0,
+        "unpricedRights": 9,
+        "lpUsd18": "0",
+        "nativeRewardWei": "1398893618938940",
+        "events": 1181
+      },
+      "claimed": {
+        "count": 10,
+        "pages": 2,
+        "phase": "ready",
+        "active": 0,
+        "exited": 9,
+        "dormant": 1,
+        "paid": 9,
+        "positiveUnpaid": 0,
+        "unpricedRights": 9,
+        "lpUsd18": "0",
+        "nativeRewardWei": "1394780581110864",
+        "events": 1183
+      }
+    },
+    "controls": {
+      "summaryLP": "V12 read refused: wallet LP vs cards",
+      "summaryETH": "V12 read refused: wallet ETH vs cards",
+      "earnings": "V12 read refused: wallet earnings vs cards",
+      "stale": "V12 read refused: anchor identity",
+      "zeroShares": "V12 read refused: exit",
+      "owner": "V12 read refused: NFT identity",
+      "paidWithBalance": "V12 read refused: principal units",
+      "partialETH": "V12 read refused: wallet ETH vs cards",
+      "partialDay": "V12 read refused: wallet earnings vs cards"
+    }
+  },
+  "preCorrection": {
+    "summaryLP": "ACCEPTED",
+    "summaryETH": "ACCEPTED",
+    "earnings": "ACCEPTED",
+    "stale": "V12 read refused: indexed history",
+    "zeroShares": "ACCEPTED",
+    "owner": "V12 read refused: NFT identity",
+    "paidWithBalance": "V12 read refused: principal units"
+  },
+  "chrome": {
+    "transport": "Intercepted local GETs. In-memory test pins only. Real app, reader, transport, artwork and DOM assertions. No signing.",
+    "firstRun": "Live, closing and through256 passed with 4, 4 and 5 images. Harness timed out at 15s on the 17-GET page before writing a file. Preserved via console evidence.",
+    "continuation": {
+      "through1000": {
+        "pages": 1,
+        "images": 7
+      },
+      "interrupted": {
+        "pages": 2,
+        "images": 9
+      },
+      "returned": {
+        "pages": 2,
+        "images": 10
+      },
+      "claimed": {
+        "pages": 2,
+        "images": 10
+      }
+    },
+    "pages": 10,
+    "cardInstances": 49
+  },
+  "failures": [
+    "Initial fixture stopped on absent synthetic holder. Only absent zero-balance, code-free accounts with nonce/balance-only deltas admitted for reconstruction.",
+    "Earlier reader admitted three one-unit total discrepancies and zero exit shares. See preCorrection.",
+    "Browser harness 15s wait was shorter than paced reads. Only failed and unfinished browser stages used the original 120s reader limit."
+  ],
+  "limits": [
+    "17 active and 983 dormant. Not 1000 simultaneous active shares across four buckets.",
+    "One wallet of 4 to 10 NFTs at seven anchors. Actual contract reads and summary accumulator, known owner selection. Modeled event inputs, display prices, history and HTTP envelopes. No live archive, indexer, receipt history or wallet authorization proof.",
+    "One partial page only bounds totals from below. A permanently rejecting payee can still require fallback.",
+    "Trace projections are not signed transactions. Live market, RPC, fees, host performance and independent review remain open."
+  ]
+}

@@ -197,7 +197,7 @@ class Journey:
         weight = self.lab.history.weights[identifier]
         suffix = f'/at/{TIP}/{self.block}'
         path = f'/v1/nfts/{identifier}'
-        item = self.get(f'card_{index}', path+suffix)
+        item = self.get(f'card_{index}', path+('/card' if self.paired else '')+suffix)
         self.canonical(item)
         fields(item, 'nft', owner=wallet, token_id=str(identifier),
                mint_ordinal=self.ordinals[identifier], traits_ready=True)
@@ -225,7 +225,7 @@ class Journey:
         for row in previous['assets']:
             self.descriptor(row)
             fields(row, 'paid', lp_raw='0', royalties_raw='0', total_raw='0')
-        earned = self.get(f'card_earnings_{index}', path+'/earnings'+suffix)
+        earned = item['card_earnings'] if self.paired else self.get(f'card_earnings_{index}', path+'/earnings'+suffix)
         fields(earned, 'card', owner=wallet, token_id=str(identifier))
         self.earnings(earned, self.assets, 1, weight, card=True)
 
@@ -295,6 +295,9 @@ class Journey:
         self.barrier.wait(timeout=min(5.,self.remaining()))
         protocol = self.get('protocol','/v1/protocol')
         self.life = protocol['lifecycle']
+        self.paired = 'fixed_block_card_profile' in protocol
+        if self.paired:
+            fields(protocol, 'card_profile', fixed_block_card_profile=1)
         self.canonical(protocol)
         fields(protocol, 'protocol', wallet_view_profile=2, fixed_block_nft_view_profile=1,
                complete_wallet_summary_profile=1)
@@ -304,7 +307,7 @@ class Journey:
         for index, identifier in enumerate(self.cards):
             self.card(index, identifier)
         self.verify_raw()
-        require(sum(x['status']==200 for x in self.attempts) == 35, 'incomplete')
+        require(sum(x['status']==200 for x in self.attempts) == (27 if self.paired else 35), 'incomplete')
         self.report.update(ok=True, stage='finished')
 
     def execute(self):

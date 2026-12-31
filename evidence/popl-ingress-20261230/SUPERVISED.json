@@ -1,0 +1,397 @@
+{
+  "date": "2026-12-30",
+  "purpose": "Private HTTPS shared-IP PoPL browsers with real request supervisors and concurrent reads",
+  "approved_for_production": false,
+  "signing": false,
+  "deployment": false,
+  "service_adoption": false,
+  "release_manifest_sha256": "e7095a922d1aa29582e4f4dfcc35ceb51a69aa30e3c0dd6e40f93f03e1b83be6",
+  "base_routing_archive_sha256": "ecdf0def1c7efc3e723ff57827a421098d0d643775fdd3fa7a3616ee605121f3",
+  "previous_direct_evidence_sha256": "ce6c7da9b4f262ac24544a852edbf9794f5c9dc8a756e9dc7c3c6265752142ff",
+  "lab_sources_at_pass": {
+    "rehearsal/popl-browser/bootstrap.py": "4041b682d6a71b90a9894812a306e68c09008b659fd2452669bfd119f5ad3331",
+    "rehearsal/popl-browser/client.py": "24984541e34867d34ed814b7211458f0d31d1020b6c1a6fcb8e92d1d89a00f83",
+    "rehearsal/popl-browser/driver.cjs": "eb31c9a10d8445ed37d4eb36d2ad1c3ce90cf4b46f7e775d001c7f7d111bf418",
+    "rehearsal/popl-browser/joint.py": "e047324dad63bf49313f1f1e55eba616e00f7c930e3feb7c77a04115ea11d84f",
+    "rehearsal/popl-browser/load.py": "a9c9c9cce178d4cabc36a2359e27538d3a86ddc2e20034c65dbcb4f012f9563b",
+    "rehearsal/popl-browser/mixed.cjs": "fa5d2ffaeb67867689c4c8901d2e443a56bfafcb4c4a40ee57186831ef27c172",
+    "rehearsal/popl-browser/pack.py": "90279e420c0ab9a86e68d66867439bcc4257fbb62836e1db6d4e665398e67e76",
+    "rehearsal/popl-browser/portfolio.py": "d9e4adcfe40134496e294842fed87ce5dab5d9b2b3fef9f14b4dfd48acfef657",
+    "rehearsal/popl-browser/preview.py": "27d65f037eeaa7e65ec8a2acb501a6eec521470d6838660260921e5a7c5c6c21",
+    "rehearsal/popl-browser/supervised.py": "384dbc0e447d704893d3e89838d3f90308b5d17290df3fa1763662c6a99e4ac5",
+    "rehearsal/popl-browser/supervised_reads.py": "7f8ace308984b4df64c78766e644d6b3eb24012c9be77f2575006b49896c4e63",
+    "rehearsal/popl-browser/ubuntu.py": "9dc5db16930171f61dcca68aaf29a55d0383ba5badb64e1c32c0aa8419dc65b8",
+    "rehearsal/popl-browser/wire.py": "db4c5308adfbb53175cf789b3152aae703aaaa1443424bac244abb6650fbb9be",
+    "rehearsal/v12-backend/rpc.py": "c0c788c6055bb1a0dabee5484b80e8acbe0d642b2fbbc1c7a1f0c45768f71316",
+    "rehearsal/popl-ingress/listeners.py": "83f5d93894b74734a8a96e27fb1663fcb35a2ca2cfc40e1dcd1d171456283c45"
+  },
+  "composition": {
+    "matching_service_files": 163,
+    "website_pins": 11,
+    "artwork_files": 12,
+    "locations_sha256": "32615c73eb1c6785b17330e7303bd01766b74edc36ebc1d2ccb29987942b7f00",
+    "profile": "root /v1",
+    "overlay": "Only lab release.js supplies ephemeral synthetic identities. No site or released configuration changed.",
+    "history_fixture": "Original committed test_frontend_history.py from the routing archive. Dirty working copy excluded.",
+    "history_fixture_sha256": "fc9028d56b41cbc03ea9161c19d775cc1edf1f831bf06dcd571e97ab42db6e20"
+  },
+  "scope": {
+    "server": "Isolated Ubuntu 24.04. Three HTTP listeners with separate four-slot WorkerPools in the same private parent behind loopback Nginx. Each dispatched request runs in a fresh supervised process. Reused reviewed admission only for the reader.",
+    "client": "Two independent sandboxed Chrome contexts on Windows over private SSH stream with IP and pinned TLS identity. Same client IP. Two additional private read clients on distinct addresses.",
+    "synthetic": "Chain 31337. Fixed block 99. New SQLite history and checkpoint at block 21. Synthetic read-only JSON-RPC endpoint in isolated network. Reversed batches. Execution, fee, trace and deployment answers are fixtures.",
+    "owners": 2,
+    "nfts": 3,
+    "active": 2,
+    "dormant": 1,
+    "assets": 3,
+    "history_seconds": 86400,
+    "snapshot_seconds": 120,
+    "budgets": {
+      "activation_gas": 32000000,
+      "claim_gas": 12000000,
+      "headroom_percent": 20,
+      "worker_seconds": 25,
+      "supervision_seconds": 30
+    },
+    "browser": "Primary #2 and #3 with $700 LP and 40 wei ETH claimable. Secondary #1 with $300 and 49 wei. Cancel during pacing after protocol, then two complete secondary lookups with independent balances and both history windows. Editing 100 ZZZ approval to 101 clears the stale preview. No signature, send or POST retry.",
+    "timing": "gets includes both browser contexts. Secondary contributes 9 of 14. Background traffic is additional. Routing overlap counts previews intersecting at least one successful server read. Browser overlap counts preview request intervals intersecting successful secondary GET intervals. Peak concurrent methods includes dispatch and cleanup. Expiry was covered by the earlier direct run.",
+    "measurement": "Mixed provider counts include the reads and all five unsigned actions. Peaks are maxima in a rolling second on a local synthetic endpoint. The separate Windows action timings and posts are independent planning inputs and must not be added again for the same mixed session.",
+    "exclusions": [
+      "No native Ubuntu browser, public provider, live chain or real transaction execution.",
+      "Not three independent service units, full saturation, socket abort during a preview, 1,000-NFT mixed load or a sustained hosting measurement."
+    ]
+  },
+  "refusals": [
+    {
+      "bundle_sha256": "822b60b5e7cebb5e39cae5e9b9c6b7d4c026e245788f96ee505cc6f455734026",
+      "bytes": 2026754,
+      "members": 252,
+      "receipt": [
+        {
+          "stage": "lab",
+          "unit": "poplv12-96e570a592",
+          "archive": "822b60b5e7cebb5e39cae5e9b9c6b7d4c026e245788f96ee505cc6f455734026"
+        },
+        {
+          "stage": "isolated",
+          "ubuntu": "24.04",
+          "python": "3.12.3",
+          "memory_cap": 536870912,
+          "private": true
+        },
+        {
+          "stage": "refused",
+          "phase": "pools",
+          "failures": [],
+          "error": "FileNotFoundError",
+          "where": [
+            [
+              "supervised_reads.py",
+              "reader_rpc",
+              48
+            ],
+            [
+              "supervised_reads.py",
+              "__init__",
+              33
+            ],
+            [
+              "rpc.py",
+              "__init__",
+              73
+            ],
+            [
+              "pathlib.py",
+              "read_bytes",
+              1021
+            ],
+            [
+              "pathlib.py",
+              "open",
+              1015
+            ]
+          ]
+        },
+        {
+          "stage": "exit",
+          "status": 1,
+          "passed": false
+        }
+      ],
+      "cleanup": {
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "client_input_absent": true
+      },
+      "cause": "Fixture path was one directory too shallow for helper artifacts. Restore the original rehearsal/v12-backend path. No browser actions."
+    },
+    {
+      "bundle_sha256": "a56b765ee5476d416b94f7370e9a70982e989149410ba5bca11c950928a1fb72",
+      "bytes": 2026792,
+      "members": 252,
+      "receipt": [
+        {
+          "stage": "lab",
+          "unit": "poplv12-3851077b62",
+          "archive": "a56b765ee5476d416b94f7370e9a70982e989149410ba5bca11c950928a1fb72"
+        },
+        {
+          "stage": "isolated",
+          "ubuntu": "24.04",
+          "python": "3.12.3",
+          "memory_cap": 536870912,
+          "private": true
+        },
+        {
+          "stage": "diagnostic",
+          "rpc_posts": 0,
+          "workers": {},
+          "children": 0
+        },
+        {
+          "stage": "refused",
+          "phase": "browser",
+          "failures": [],
+          "error": "ValueError",
+          "where": [
+            [
+              "ubuntu.py",
+              "run",
+              146
+            ],
+            [
+              "wire.py",
+              "attach",
+              34
+            ]
+          ]
+        },
+        {
+          "stage": "exit",
+          "status": 1,
+          "passed": false
+        }
+      ],
+      "cleanup": {
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "client_input_absent": true
+      },
+      "cause": "Static browser bootstrap reached the 12-channel lab transport cap before any RPC. Stagger document loads and expire idle lab-only static connections in one second. Preserve API limits and all transport bounds."
+    }
+  ],
+  "local_preview_screen": {
+    "scope": "Windows isolated Python -I -B -c, production WorkerPool (4 clients per unsigned service), one synthetic chain, sequential worker smoke checks. Values transcribed from terminal output. Browser, UTC event timestamps, per-method counters, sustained load and provider capacity excluded.",
+    "checks": [
+      {
+        "action": "claim_on_entry",
+        "outcome": "rejected",
+        "rpc_posts": 0,
+        "worker_elapsed_ms": 577
+      },
+      {
+        "action": "increase_on_transactions",
+        "outcome": "rejected",
+        "rpc_posts": 0,
+        "worker_elapsed_ms": 515
+      },
+      {
+        "action": "activate_eth",
+        "outcome": "activation_transaction",
+        "rpc_posts": 1026,
+        "worker_elapsed_ms": 4172
+      },
+      {
+        "action": "increase_eth",
+        "outcome": "activation_transaction",
+        "rpc_posts": 1028,
+        "worker_elapsed_ms": 4187
+      },
+      {
+        "action": "claim_lp_eth",
+        "outcome": "unsigned_transaction_draft",
+        "rpc_posts": 340,
+        "worker_elapsed_ms": 1907
+      },
+      {
+        "action": "plan_four_lp_and_royalty_claims",
+        "outcome": "unsigned_claim_plan",
+        "rpc_posts": 468,
+        "worker_elapsed_ms": 2561
+      },
+      {
+        "action": "activate_zzz_approval",
+        "outcome": "approval_required",
+        "rpc_posts": 1026,
+        "worker_elapsed_ms": 5358
+      }
+    ],
+    "rpc_posts_total": 3888,
+    "max_rpc_posts_per_action": 1028,
+    "max_rpc_methods_per_post": 1,
+    "max_worker_elapsed_ms": 5358,
+    "per_method_counts": null,
+    "peak_posts_per_second": null,
+    "clean_exit": true
+  },
+  "successful_rehearsal": {
+    "bundle_sha256": "82206b621e3f606d6e596bcbf75da94a82fdbcf985866b1a72d18d18cd6f1e16",
+    "bytes": 2026809,
+    "members": 252,
+    "receipt": [
+      {
+        "stage": "lab",
+        "unit": "poplv12-2290a47904",
+        "archive": "82206b621e3f606d6e596bcbf75da94a82fdbcf985866b1a72d18d18cd6f1e16"
+      },
+      {
+        "stage": "isolated",
+        "ubuntu": "24.04",
+        "python": "3.12.3",
+        "memory_cap": 536870912,
+        "private": true
+      },
+      {
+        "stage": "browser_ready",
+        "elapsedMs": 5055,
+        "gets": 6,
+        "cards": 2
+      },
+      {
+        "stage": "browser_action",
+        "kind": "activate",
+        "elapsedMs": 3984,
+        "count": 1
+      },
+      {
+        "stage": "browser_action",
+        "kind": "increase",
+        "elapsedMs": 2170,
+        "count": 1
+      },
+      {
+        "stage": "browser_action",
+        "kind": "claim",
+        "elapsedMs": 960,
+        "count": 1
+      },
+      {
+        "stage": "browser_action",
+        "kind": "all",
+        "elapsedMs": 1038,
+        "count": 4
+      },
+      {
+        "stage": "browser_action",
+        "kind": "approval",
+        "elapsedMs": 1976,
+        "count": 1
+      },
+      {
+        "stage": "readers",
+        "result": {
+          "primary": {
+            "summary": 6,
+            "aggregate": 5,
+            "card": 10
+          },
+          "secondary": {
+            "summary": 7,
+            "aggregate": 7,
+            "card": 7
+          },
+          "exact_checks": 42
+        }
+      },
+      {
+        "stage": "browser_complete",
+        "chrome": "159.0.8154.113",
+        "gets": 14,
+        "posts": 5,
+        "elapsedMs": 23541,
+        "expiryObserved": false,
+        "shiftedClock": false,
+        "secondaryReads": 2,
+        "secondaryGets": 9,
+        "cancelled": true,
+        "retries": 0,
+        "overlapped": 2,
+        "edited": true,
+        "unchanged": true,
+        "cleared": true
+      },
+      {
+        "stage": "supervision",
+        "outcomes": {
+          "ok": 61
+        },
+        "peak_concurrent_methods": 4,
+        "leases": 12,
+        "clean": true,
+        "rpc": {
+          "posts": 7875,
+          "methods": 15959,
+          "calls": {
+            "eth_chainId": 8052,
+            "eth_blockNumber": 145,
+            "eth_getBlockByNumber": 736,
+            "eth_getCode": 1987,
+            "eth_call": 5010,
+            "eth_getBlockByHash": 7,
+            "debug_traceCall": 4,
+            "eth_estimateGas": 6,
+            "eth_gasPrice": 6,
+            "eth_getBalance": 6
+          },
+          "max_batch": 16,
+          "peak_posts": 898,
+          "peak_methods": 1155
+        }
+      },
+      {
+        "stage": "routing",
+        "statuses": {
+          "200": 61
+        },
+        "calls": {
+          "reader.protocol": 4,
+          "reader.wallet_summary_all": 16,
+          "reader.wallet_aggregate": 15,
+          "reader.card_at": 21,
+          "entry.prepare": 3,
+          "transactions.prepare": 1,
+          "transactions.plan_claims": 1
+        },
+        "max_ms": 3179,
+        "overlap": 5
+      },
+      {
+        "stage": "complete",
+        "passed": true,
+        "api": {
+          "peak_bytes": 120401920,
+          "limit_bytes": 536870912,
+          "events": {
+            "low": 0,
+            "high": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_kill": 0,
+            "oom_group_kill": 0
+          }
+        },
+        "supervised": true
+      },
+      {
+        "stage": "exit",
+        "status": 0,
+        "passed": true
+      }
+    ],
+    "cleanup": {
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "client_input_absent": true
+    }
+  }
+}

@@ -1,0 +1,660 @@
+{
+  "guarded_projection": {
+    "anchor": "0x56a323410c1449902cd6edfa739bbf38f638c301a3e0edb480a394815ca42a86",
+    "checks": {
+      "release": {
+        "browser": 11,
+        "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+        "keeper": {
+          "approval": false,
+          "scope": "named source files only",
+          "source_count": 38,
+          "source_set_sha256": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+        },
+        "release": "53b8f46cd5fc6ca67da6029e6b7aff33676a9bf319baff278b54c0c6b5f52a9a",
+        "services": 166
+      },
+      "rotation": {
+        "active": 999,
+        "cleared_while_paused": true,
+        "explicit_reset_reason": 5,
+        "fresh_authority": true,
+        "guarded_replacement_at": 780,
+        "new_samples": [
+          0,
+          240,
+          480,
+          599,
+          600
+        ],
+        "old_ready_after_rotation": true,
+        "rights": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+        "scope": "Projected V12 calls and elapsed lab time. No real receipt, signer or inclusion."
+      }
+    },
+    "costs": [
+      {
+        "action": "grant",
+        "call_gas": 67594,
+        "cap": 24000000,
+        "estimate": 54075,
+        "padded": 67594,
+        "trace_gas": 54075
+      },
+      {
+        "action": "revoke",
+        "call_gas": 46189,
+        "cap": 24000000,
+        "estimate": 36951,
+        "padded": 46189,
+        "trace_gas": 32151
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 61025,
+        "cap": 24000000,
+        "estimate": 48820,
+        "padded": 61025,
+        "trace_gas": 48820
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 61025,
+        "cap": 24000000,
+        "estimate": 48820,
+        "padded": 61025,
+        "trace_gas": 48820
+      },
+      {
+        "action": "market movement",
+        "call_gas": 332754,
+        "cap": 24000000,
+        "estimate": 266203,
+        "padded": 332754,
+        "trace_gas": 212963
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 50510,
+        "cap": 24000000,
+        "estimate": 40408,
+        "padded": 50510,
+        "trace_gas": 40408
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 50510,
+        "cap": 24000000,
+        "estimate": 40408,
+        "padded": 50510,
+        "trace_gas": 40408
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 54025,
+        "cap": 24000000,
+        "estimate": 43220,
+        "padded": 54025,
+        "trace_gas": 43220
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 54025,
+        "cap": 24000000,
+        "estimate": 43220,
+        "padded": 54025,
+        "trace_gas": 43220
+      },
+      {
+        "action": "sample",
+        "call_gas": 1078957,
+        "cap": 24000000,
+        "estimate": 863165,
+        "padded": 1078957,
+        "trace_gas": 860365
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "sample",
+        "call_gas": 1034109,
+        "cap": 24000000,
+        "estimate": 827287,
+        "padded": 1034109,
+        "trace_gas": 824487
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "sample",
+        "call_gas": 1034109,
+        "cap": 24000000,
+        "estimate": 827287,
+        "padded": 1034109,
+        "trace_gas": 824487
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "sample",
+        "call_gas": 1380977,
+        "cap": 24000000,
+        "estimate": 1104781,
+        "padded": 1380977,
+        "trace_gas": 1101981
+      },
+      {
+        "action": "revoke",
+        "call_gas": 46204,
+        "cap": 24000000,
+        "estimate": 36963,
+        "padded": 46204,
+        "trace_gas": 32163
+      },
+      {
+        "action": "grant",
+        "call_gas": 67594,
+        "cap": 24000000,
+        "estimate": 54075,
+        "padded": 67594,
+        "trace_gas": 54075
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "pause",
+        "call_gas": 37652,
+        "cap": 24000000,
+        "estimate": 30121,
+        "padded": 37652,
+        "trace_gas": 30121
+      },
+      {
+        "action": "clear while paused",
+        "call_gas": 76364,
+        "cap": 24000000,
+        "estimate": 61091,
+        "padded": 76364,
+        "trace_gas": 48873
+      },
+      {
+        "action": "resume",
+        "call_gas": 37637,
+        "cap": 24000000,
+        "estimate": 30109,
+        "padded": 37637,
+        "trace_gas": 30109
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "sample",
+        "call_gas": 1078957,
+        "cap": 24000000,
+        "estimate": 863165,
+        "padded": 1078957,
+        "trace_gas": 860365
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "sample",
+        "call_gas": 1034109,
+        "cap": 24000000,
+        "estimate": 827287,
+        "padded": 1034109,
+        "trace_gas": 824487
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "sample",
+        "call_gas": 1034109,
+        "cap": 24000000,
+        "estimate": 827287,
+        "padded": 1034109,
+        "trace_gas": 824487
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "sample",
+        "call_gas": 1034109,
+        "cap": 24000000,
+        "estimate": 827287,
+        "padded": 1034109,
+        "trace_gas": 824487
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "sample",
+        "call_gas": 1380977,
+        "cap": 24000000,
+        "estimate": 1104781,
+        "padded": 1380977,
+        "trace_gas": 1101981
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57510,
+        "cap": 24000000,
+        "estimate": 46008,
+        "padded": 57510,
+        "trace_gas": 46008
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "simulated round",
+        "call_gas": 57525,
+        "cap": 24000000,
+        "estimate": 46020,
+        "padded": 57525,
+        "trace_gas": 46020
+      },
+      {
+        "action": "fresh eligible replacement",
+        "call_gas": 13049903,
+        "cap": 24000000,
+        "estimate": 10439922,
+        "padded": 13049903,
+        "trace_gas": 9768122
+      }
+    ],
+    "deployment": false,
+    "graph_sha256": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+    "production_approved": false,
+    "public_transactions": 0,
+    "rejected": [
+      [
+        "unauthorized observe",
+        "Unauthorized"
+      ],
+      [
+        "unauthorized resetObservation",
+        "Unauthorized"
+      ],
+      [
+        "unauthorized adjustment",
+        "Unauthorized"
+      ],
+      [
+        "unauthorized observe",
+        "Unauthorized"
+      ],
+      [
+        "unauthorized resetObservation",
+        "Unauthorized"
+      ],
+      [
+        "unauthorized adjustment",
+        "Unauthorized"
+      ],
+      [
+        "paused renewal",
+        "Paused"
+      ],
+      [
+        "599 seconds after clear",
+        "InvalidState"
+      ]
+    ],
+    "sealing": false
+  },
+  "scope": "Separate exercises. Worker receives modeled status and RPC replies. Both successful reset cases end with a deliberately injected new foreign sample after a healthy empty read. Failed transactions retain the reset demand. No real confirmations.",
+  "unsigned_worker": {
+    "cases": [
+      {
+        "empty_read_requires_new_samples": true,
+        "foreign_observation_rejected": true,
+        "interrupted_after_write": false,
+        "nonce": 1,
+        "outage_ack_retained": true,
+        "receipt_charges": 1,
+        "reset_still_required": true,
+        "retries_after_revert": false,
+        "simulated_actions": 0,
+        "success": true
+      },
+      {
+        "empty_read_requires_new_samples": true,
+        "foreign_observation_rejected": true,
+        "interrupted_after_write": true,
+        "nonce": 1,
+        "outage_ack_retained": true,
+        "receipt_charges": 1,
+        "reset_still_required": true,
+        "retries_after_revert": false,
+        "simulated_actions": 0,
+        "success": true
+      },
+      {
+        "empty_read_requires_new_samples": null,
+        "foreign_observation_rejected": null,
+        "interrupted_after_write": false,
+        "nonce": 1,
+        "outage_ack_retained": null,
+        "receipt_charges": 1,
+        "reset_still_required": true,
+        "retries_after_revert": true,
+        "simulated_actions": 0,
+        "success": false
+      },
+      {
+        "empty_read_requires_new_samples": null,
+        "foreign_observation_rejected": null,
+        "interrupted_after_write": true,
+        "nonce": 1,
+        "outage_ack_retained": null,
+        "receipt_charges": 1,
+        "reset_still_required": true,
+        "retries_after_revert": true,
+        "simulated_actions": 0,
+        "success": false
+      }
+    ],
+    "fixture": "31e48d57af210573f3e9623ef7a5bbf6fa8f85527c991dad554bc157ce0df6f8",
+    "keeper": "e56d75b5fe036492986aaf85025b90c5828d2f454ea04bf08590b7ba8eebe437"
+  }
+}

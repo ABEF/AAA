@@ -9,7 +9,7 @@ from aging import Aging
 from series import STAMP
 
 
-def independent(s, i):
+def independent(s, i, *, read_all=None):
     # Enumerate tickets in actual descending activation order followed by ordinal 1000.
     # Whole turns scale to wide amounts without mimicking the contract's bitmap.
     order=rights._order()
@@ -33,7 +33,8 @@ def independent(s, i):
             due[idx]-=int(amount)
             paid+=int(amount)
     coin=s.assets[i]
-    actual=[s.one('royalties','claimable(uint256,address)',nft,coin) for nft in s.ids]
+    actual=([s.one('royalties','claimable(uint256,address)',nft,coin) for nft in s.ids]
+            if read_all is None else read_all(s,coin))
     need(due==actual and min(due)>=0 and cursor==s.one('royalties','allocationCursor(address)',coin)
          and sum(due)==funded-paid==s.cash('royalties',coin),'Ticket, carry or conservation mismatch')
     return dict(currency=i,rights_sha256=hash_rows(actual),funded_raw=str(funded),

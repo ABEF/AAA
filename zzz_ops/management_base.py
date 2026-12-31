@@ -18,6 +18,13 @@ class ManagementBlocked(ValueError):
 
 class ManagementReader(Reader):
     def base(self, governance, *, paused, phase, allow_preparation=False):
+        return self._verified_state(governance, paused, phase, allow_preparation, inventory_only=False)
+
+    def ready_inventory(self, governance):
+        """Ledger inspection only. A contract wallet is never a direct-call envelope."""
+        return self._verified_state(governance, None, 3, False, inventory_only=True)
+
+    def _verified_state(self, governance, paused, phase, allow_preparation, *, inventory_only):
         p=self.p;c=self.targets
         life=p._verify_deployment(self.block,allow_locked=True)
         for role,item in self.extra.items():p._code(item['address'],item['code_hash'],self.block)
@@ -55,7 +62,7 @@ class ManagementReader(Reader):
         code=p.rpc.call('eth_getCode',[governance,self.block])
         if not isinstance(code,str) or re.fullmatch(r'0x(?:[0-9a-fA-F]{2})*',code) is None:
             raise RpcError('Malformed governance runtime code')
-        if code!='0x':
+        if not inventory_only and code!='0x':
             raise UnsupportedGovernanceEnvelope('unsupported_contract_wallet_envelope: direct empty-code governance EOA required')
         zzz=self.uint('principal_exit','currentZZZ()')
         if zzz==0 or self.uint('activation_assets','zzz()')!=zzz:
@@ -71,4 +78,5 @@ class ManagementReader(Reader):
             'canonical_state':0,'exit_phase':actual_phase,'preparation_active':preparation,
             'preparation_nonce':str(self.uint('access','preparationNonce()')),
             'preparation_hash':'0x'+self.read('access','preparationHash()')[0],
-            'fixed_zzz':asset,'governance_wallet_scope':'direct_empty_code_governance_eoa_only'}
+            'fixed_zzz':asset,'governance_wallet_scope':(
+                'ready_inventory_only' if inventory_only else 'direct_empty_code_governance_eoa_only')}
