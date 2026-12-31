@@ -1,0 +1,60 @@
+{
+  "assembled_popl_json_sha256": "34d33530618590f40ebd3d3aa45e36dd62f33ea7bb24d54a624520ded4275fae",
+  "checkout_receipt_sha256": "70465ebbee0f11f7d47616824366bbc646f5c0417eb9dbf45e44eb91ac2f4c6b",
+  "compiler_output_sha256": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "limits": [
+    "The release pair is identified by the two source commits. This record and its accompanying documentation are separate.",
+    "Previously reviewed compiler output and 39 verified ignored dependency files supplied locally. No fresh compile, CI campaign, provider or market qualification.",
+    "No deployment, service adoption, public transactions or sealing."
+  ],
+  "method": "GitHub main branches cloned separately with local Git object references. Verified both public ref IDs, checked every required working input against the manifest and checked the two Git indexes with the verifier from AAA. A separate path received the build. No local changes to tracked inputs.",
+  "package": "P01",
+  "predecessor_staged_json_sha256": "ce77accaf41b707cf5a7a53b6fef29f50a2b54d0f9d84dac4ca0e759fac729fb",
+  "production_approved": false,
+  "release_check": {
+    "dependencies": 39,
+    "equal": true,
+    "index_matches": true,
+    "manifest": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+    "output_digest": "44f25b31da9b5a0f732de3fad051d0c02370b8d477f2985c812a8d542028d8a8",
+    "production_approved": false,
+    "scope": "index",
+    "site": {
+      "count": 2179,
+      "differing": [],
+      "index_digest": "bb11d1db486f3ca5a44116f577fd461a8acb4b0b8e1812d5a195d035a130f418",
+      "missing": []
+    },
+    "source": {
+      "count": 243,
+      "differing": [],
+      "index_digest": "a9f2eb0b6f164fb43abe323ae69233ac391bb40ad31a1a4ce8c1b45e3655176c",
+      "missing": []
+    },
+    "total": 2464
+  },
+  "sources": {
+    "site": {
+      "clean_before_and_after": true,
+      "commit": "2a2c672c01c304c2a4302edf031c43863b210584",
+      "git_tree": "73221f5c46c2c30bb901f68b5de0a935ab09f79a",
+      "repository": "ABEF/AAA-website",
+      "verified_required_inputs": 2179
+    },
+    "source": {
+      "clean_before_and_after": true,
+      "commit": "20e0821cc6906fcf31b64c1b1b8f28cea23c1cce",
+      "git_tree": "c17761bc0d3d16a66588927290d6ace469fb5452",
+      "repository": "ABEF/AAA",
+      "verified_required_inputs": 243
+    }
+  },
+  "support_checks": {
+    "clean_todo_pass": true,
+    "published_files": 303,
+    "python_hash_map_sha256": "b9b37db0b8966987965468be8b47269d6e0593bd689d52e82364f48061071273",
+    "python_matched": 626,
+    "python_static_imports_index_and_revision": true
+  },
+  "verifier_sha256": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d"
+}

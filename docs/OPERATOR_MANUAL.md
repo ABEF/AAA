@@ -281,6 +281,14 @@ import check, `--inspect` or `--worktree` alone cannot clear this block.
 Require the full [staged build receipt](DEPLOYMENT_PREPARATION.md#reproduce-the-staged-release)
 for the selected commit pair. This needs no service restart.
 
+The [published source receipt](../evidence/popl-offline-20261231/PUBLISHED.json)
+pins [AAA `20e0821c`](https://github.com/ABEF/AAA/commit/20e0821cc6906fcf31b64c1b1b8f28cea23c1cce)
+and [AAA-website `2a2c672`](https://github.com/ABEF/AAA-website/commit/2a2c672c01c304c2a4302edf031c43863b210584).
+Use both full commit IDs from the receipt. A later guide or evidence commit
+can advance `main`. Check its diff before reusing a result. Stop if a source,
+checker, dependency or output pin changes. Preserve earlier evidence and
+reconstruct the new pair in fresh directories.
+
 For [this release](../evidence/popl-offline-20261231/STAGED.json), expect
 243 AAA and 2,179 website inputs, 39 local dependencies, zero missing or
 differing inputs and 2,464 matching output files. Check the full digest and
