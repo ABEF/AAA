@@ -544,8 +544,11 @@ Stop on any nonzero exit, malformed output, or unexpected commit.
 Keep incomplete directories and choose a new path for the next attempt.
 Do not substitute working files or update pins to clear a mismatch.
 
-The [initial isolated reconstruction](DEPLOYMENT_PREPARATION.md#verify-the-rc1-git-inputs)
-used a temporary index because AAA `afa3c9c6` lacked five inputs.
+The [published RC1 pair](DEPLOYMENT_PREPARATION.md#published-rc1-source-pair)
+includes all five inputs missing in AAA `afa3c9c6`. Use the two source
+commit IDs in the [receipt](../evidence/popl-offline-20261231/VAULT_RC_PUBLICATION.json).
+A later documentation commit can point to that receipt. It cannot
+substitute for either recorded source commit.
 For a release check, first verify the main commits against both remote
 heads. Use clean checkouts and run the verifier from that AAA checkout.
 Supply only the 39 hash-checked dependency files in its ignored
@@ -554,6 +557,10 @@ Confirm both worktrees are clean before and after the check. Compare the
 checkout files to their pins too, as the Git checks read blobs directly.
 Recheck both heads before recording the result. If one moved, compare
 the new selection and repeat every affected check before approval.
+For a documentation-only change, verify the diff and compare both
+required Git object maps to the recorded digests. If a builder, verifier,
+manifest, dependency or selected input changed, require a new reconstruction.
+Preserve existing builds, journals and services under their own identities.
 
 ### Recover an interrupted RC1 contribution review
 

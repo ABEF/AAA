@@ -141,6 +141,28 @@ rules, including 118 assembly inputs. All 313 matched after the rules.
 Preserve LF explicitly where required and preserve mixed or CRLF bytes
 exactly on the listed paths. Avoid blanket renormalization.
 
+#### Published RC1 source pair
+
+| Input | Verified identity |
+| --- | --- |
+| AAA | [`a60e11685371a25336233d0fde38b11a4b483a54`](https://github.com/ABEF/AAA/commit/a60e11685371a25336233d0fde38b11a4b483a54) |
+| AAA-website | [`2a2c672c01c304c2a4302edf031c43863b210584`](https://github.com/ABEF/AAA-website/commit/2a2c672c01c304c2a4302edf031c43863b210584) |
+| RC1 manifest SHA-256 | `827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670` |
+| Assembled path and SHA-256 map digest | `52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba` |
+
+The [clean-checkout receipt](../evidence/popl-offline-20261231/VAULT_RC_PUBLICATION.json)
+records both source trees, the Git object maps and the pinned dependency
+and compiler inputs. Both clones matched every working file required
+for the build. The verifier from the published AAA checkout checked
+both indexes and reconstructed all 2,465 files from the two commits.
+The website revision already matched. The release evidence and guide
+updates follow the source commit separately.
+
+This proves assembly with the captured compiler output. Recheck compiler
+generation separately when required. For the original release, use its
+[baseline verification](#check-a-published-release-pair) and manifest.
+Keep service adoption and release approval separate from both checks.
+
 ### Fixed artwork release candidate
 
 For the published reference use **one PoPL release** throughout the review. Its compiler identity is

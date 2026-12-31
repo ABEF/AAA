@@ -1,0 +1,88 @@
+{
+  "assembly_receipt_sha256": "661a2f9719b24cbf38dd90a0cc526f786aef62426f8345129728d0798fa0afa5",
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "checked_assembly_bytes": 290799165,
+  "checked_assembly_files": 2465,
+  "commit_receipt_sha256": "83a5a1a2adea77beba38484b34922657f8ff1c287bfafe58f92c77c5a3d35d1b",
+  "compiler_output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+  "deployment": false,
+  "differing_assembly_files": 0,
+  "head_rebuild": {
+    "dependency_count": 39,
+    "files": 2465,
+    "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "matches": true,
+    "production_approved": false,
+    "rebuilt": true,
+    "reference_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+    "scope": "head",
+    "source": {
+      "commit": "a60e11685371a25336233d0fde38b11a4b483a54",
+      "differing": [],
+      "expected": 249,
+      "missing": [],
+      "object_map_sha256": "b307c4397e40aef93e610b13c826fa7fe0811687c0bafbd3281e5725b01fe88f"
+    },
+    "website": {
+      "commit": "2a2c672c01c304c2a4302edf031c43863b210584",
+      "differing": [],
+      "expected": 2179,
+      "missing": [],
+      "object_map_sha256": "bb11d1db486f3ca5a44116f577fd461a8acb4b0b8e1812d5a195d035a130f418"
+    }
+  },
+  "index_matches": true,
+  "index_receipt_sha256": "d1ecd60f2cc46ecf5087e185f0230fea4c9ca7dc6658d6914a282171b4d43d42",
+  "limits": [
+    "Reassembly from the captured output is separate from fresh compiler generation. No unchanged test suites rerun.",
+    "Static Python closure checks cover the configured directories only. Dynamic imports and external services require separate qualification.",
+    "The candidate retains the original Vault trailing blank line to preserve its pinned bytes. This produced a Git whitespace notice.",
+    "No provider or market qualification. No adoption, deployment, sealing or public transactions."
+  ],
+  "method": "Independent GitHub main clones, borrowing local objects only during clone and then dissociating. Both remote branch heads matched the recorded pair. Checked working file SHA-256 digests and Git objects. Copied only the 39 reviewed ignored dependencies. Ran the verifier from the clean AAA revision, using the original compiler output. Compared every assembled path and file byte with the reference.",
+  "package": [
+    "P01",
+    "P02",
+    "P23"
+  ],
+  "previous_incomplete_revision": "afa3c9c62847fbd054f6993abc9be49aafcf7121",
+  "previous_result_sha256": "37b3be44c4e792517fe04f9d4311f1250b24c8c4b573cebf2bbee09822cf3fc1",
+  "production_approved": false,
+  "python_publication": {
+    "checker_sha256": "eb09d6a808d0c54bf811ce484e1c36f0ef2a3acc229696dd25a653f33ff69eb7",
+    "index_and_commits_agree": true,
+    "sha256_map_digest": "74c7d477678db8bee6b5819e3302ba9e7e4a24e77af7e5a122828b0a1e82e215",
+    "static_import_files": 645
+  },
+  "resolved_source_paths": [
+    "rehearsal/popl-offline/compile_release.py",
+    "release/vault-rc1/ZZZVault.sol",
+    "release/vault-rc1/graph.json",
+    "release/vault-rc1/popl.json",
+    "scripts/popl-vault-candidate.py"
+  ],
+  "scope": "RC1 source publication and exact clean checkout assembly. Evidence commit follows source commit.",
+  "sealing": false,
+  "submitted_transactions": 0,
+  "verified_checkouts": {
+    "aaa": "a60e11685371a25336233d0fde38b11a4b483a54",
+    "assembly": "f8693149c1f4a88ea533dec47e37ae835218a1ed0c53fdb8e68cbb7036838a9e",
+    "checked_release_and_review_files": 313,
+    "clean_after": true,
+    "clean_before": true,
+    "dependencies": "3583389081be2879af52e5477c2718f74daeb891ff51bf3ce3f8964f8b25e3a3",
+    "digest_method": "SHA-256 of sorted-key Python JSON maps (default separators). Working file values are SHA-256. Git object map values are blob IDs.",
+    "git_alternates": false,
+    "local_ignored_dependencies": 39,
+    "published_changed_files": 167,
+    "review": "92f830dcc43b2f93f413a0928e2f4263746372f9436888fb487f7c0ee945213e",
+    "selection": "397e53c9408bc22c4db29b0ffd0589d05bd89a75049942be227e038adb86fec6",
+    "tree_ids": {
+      "aaa": "913142910b8e00bfbdb75a3025a0f707c4e898f7",
+      "website": "73221f5c46c2c30bb901f68b5de0a935ab09f79a"
+    },
+    "web": "bbb89f60db5f4d46a9a809dbad3ee3f0042732862b2f5184b7db4f5b910b94f4",
+    "website": "2a2c672c01c304c2a4302edf031c43863b210584"
+  },
+  "verifier_sha256": "3c64f1fe82d414403eb2ccb2222f16c51203aa93b13cccac84ab0f1053e3778c"
+}

@@ -22,6 +22,8 @@ review of any tools outside the assembly. Compare published identities
 before approval. Record the verified source pair separately from any
 later documentation commit. Recheck both selected file sets if either
 head moves. Keep the original V12 and RC1 compiler identities distinct.
+The [published RC1 pair](DEPLOYMENT_PREPARATION.md#published-rc1-source-pair)
+has reconstruction evidence only. Every approval below remains outstanding.
 
 | Approval field | Recorded value |
 | --- | --- |
