@@ -1,0 +1,210 @@
+{
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "deployment": false,
+  "fees": {
+    "active": 999,
+    "deployment": false,
+    "harness": "d39858ee780c0219b83c36e57a9968e0986c4c176587a8b42ff6a8eabbe582a6",
+    "observed": {
+      "first dust ETH": "4",
+      "first dust ZZZ": "11",
+      "first main ETH": "0",
+      "first main ZZZ": "22671845442787806250",
+      "first residual ETH": "0",
+      "first residual ZZZ": "15880005097919601946",
+      "paid ETH resumed": "235388216693020",
+      "paid ZZZ paused": "34760234941499456",
+      "refusals": "3",
+      "repeat dust ETH": "19",
+      "repeat dust ZZZ": "11",
+      "repeat main ETH": "0",
+      "repeat main ZZZ": "0",
+      "repeat residual ETH": "0",
+      "repeat residual ZZZ": "0",
+      "resumed dust ETH": "19",
+      "resumed dust ZZZ": "11",
+      "resumed main ETH": "16114222982942977",
+      "resumed main ZZZ": "0",
+      "resumed residual ETH": "11106476137347318",
+      "resumed residual ZZZ": "0"
+    },
+    "physical_positions": 2,
+    "production_approved": false,
+    "receipt": "c695565e3e1d71e49bce384746618e71ca01b32074c45663b496b0e5893e4fa9",
+    "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+    "scope": "Synthetic local RC1. Per-leg V4 Q128 growth, both-asset split, transfer, paused ZZZ claim, ETH after resume. Full liabilities across 1000 IDs twice. No cold estimate, market, provider, wallet, keeper or production token qualification.",
+    "script": "f2e0fa583a4c358f0ab735fcbdf5d4208312fed5c963aaa350a5580142001b79",
+    "sealing": false,
+    "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+    "submitted_transactions": 0,
+    "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "template": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+    "trader_fixture": "b80efe4eca37f0873bebf0381b9f432dbfe0875f9bf87127f96f72c78aabe940"
+  },
+  "gross_raw": {
+    "ETH": 27220699120290295,
+    "ZZZ": 38551850540707408196
+  },
+  "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+  "native": {
+    "active_after": 1000,
+    "active_before": 999,
+    "actor_fixture": "b80efe4eca37f0873bebf0381b9f432dbfe0875f9bf87127f96f72c78aabe940",
+    "deployment": false,
+    "frame_allowance": 32000000,
+    "harness": "4b12594ef1f1af4fca165c639fac4592ac087fe649dd0e3ecb7a71cabbc1373c",
+    "observed": {
+      "activation added L": "3817954914747247011",
+      "activation credited USD18": "100000000000000000000",
+      "activation frame": "21408342",
+      "activation new price": "2939602069996797693484662422468",
+      "activation old price": "2939631466311460808092743349901",
+      "activation prior L": "3818009920850331832",
+      "activation wei": "50000000000000000",
+      "growth added L": "190893148787902648",
+      "growth credited USD18": "5000000000000000000",
+      "growth frame": "9443664",
+      "growth new price": "2939570634171141081862954212675",
+      "growth old price": "2939600030171442796290917121846",
+      "growth prior L": "190896927067707349",
+      "growth wei": "2500000000000000",
+      "incumbent rights": "0xea31776c58135082f256eb38b1854d36d412d3df5a7badec4daf8a7cdd3637cc",
+      "refusals": "13",
+      "weight": "1"
+    },
+    "physical_positions": 2,
+    "production_approved": false,
+    "receipt": "04c2784ecffca3abfea413d94c5464d159f2183854de7ddcd3076fc6e0d88b29",
+    "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+    "scope": "Synthetic local ETH fixture. Sizing and retry branches discarded. Frame deltas only, no provider estimates, cold budget admission, fees, signatures or live pool.",
+    "script": "f84f6ae87d5d667e8f35df47f095bacb1eff2acd8fe766a303975ed155ec6046",
+    "sealing": false,
+    "shared_inventory": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+    "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+    "submitted_transactions": 0,
+    "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "template": "c1fe85466c764b9eb88878eff3c652c07232662a2b0d49a685e3c5e924411f04",
+    "transferred_before_growth": true
+  },
+  "previous_operations_sha256": "2319b38a37b6220707024113d0a9e4405929964f01347ac8f19f8943792ed97b",
+  "private_result_sha256": {
+    "fees": "23f06213e3a3e5f831c9e18d940c1aa8b798ef1d9c2fd8b77d3ee99b434e8807",
+    "native": "fc918e35cdd52625f3f7f1643b5983acaf88f1be7334c0b8369c650042984936",
+    "turnover": "56a43b657c7fc13967040371c487bbbb6dd35590fe3463f9a32872ee86660acd"
+  },
+  "production_approved": false,
+  "retained_fixture_refusals": {
+    "native": "Corrected a wrapper pin transcription against the prior capture before execution.",
+    "review": "First CLI fixture passed paths in place of argument text. Corrected arguments exposed a sandbox hard-link denial. The CLI-only test passed outside the sandbox. Final Windows exclusive rename and collision checks passed inside the sandbox.",
+    "sizing": [
+      "Wrong native amount on token leg",
+      "Missing synthetic trader allowance"
+    ],
+    "sizing_output_sha256": [
+      "911e29f4bf1d9bd8ebaaa445a9bc71c3748c8af45b5599951c87223e11fe85d7",
+      "4ca608dacd47b3a8df229b8a1e73f2b12a551101ad3e2d2c7f6a6888870f17b6",
+      "ae31bf40e13274bde96f924ab58a29f1966443fb452d38c03c93aac9fcbcbb28"
+    ]
+  },
+  "role_observation": {
+    "abi_reads": {
+      "access": 13,
+      "nft": 3,
+      "policy": 3
+    },
+    "before_reversal_checks_sha256": {
+      "tests_python/test_authority_turnover.py": "a5a1e9c909d3a8b29e65c941258d6c1d34aed8195fc77855718048c8d1627406",
+      "zzz_ops/authority_turnover.py": "56fa1064e9f8c450174c4539350d1a508e2d3843bebb8acba19367b31e4da627"
+    },
+    "cli_and_cancellation_methods": [
+      "test_cli_writes_new_private_files_only",
+      "test_missing_coverage_always_requires_review",
+      "test_new_nominee_cleared_even_if_endpoints_look_clean",
+      "test_renomination_and_acceptance_race"
+    ],
+    "compiler_output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+    "grant_reversal_methods": [
+      "test_temporary_permissions_between_identical_rosters",
+      "test_independent_grants_are_not_reversals"
+    ],
+    "indexed_event_schemas": 9,
+    "intermediate_proof_sha256": "8f55c9a4244f83f780d53a37be179293cb6a8da97613f5355f5120f671bd1734",
+    "output_sha256": [
+      "d5cc8e3088650982657bcbc7df5245fcb90ace96d9a3c12af22240d5db08f5ce",
+      "131a680d75d2770c64838b52121c85d5089c4443faed8abdb025aa2900f59097",
+      "10bfb7a7221a162683b6511089216afe5afc95946ba794d2d7b9cd915137a397",
+      "2795edcb44f80c463c5cb3fc1148d1863cbbd4e93baa5c9e9f921f0f4fa489f3"
+    ],
+    "prior_passing_methods": [
+      "test_anchor_profile_and_budget",
+      "test_event_omission_in_scan_or_receipt",
+      "test_paired_success",
+      "test_price_and_both_pauses_with_pending_recipient",
+      "test_roles_retained_and_unexpected",
+      "test_unknown_prior_grant_or_live_drift",
+      "test_wrong_nomination_revision_emitter_or_words"
+    ],
+    "scope": "Synthetic RPC data and real compiled ABI comparison. No live endpoints, wallet queue proof, independent archive, signature or grant completeness.",
+    "unique_methods": 13
+  },
+  "schema": 1,
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-offline/rc_entry.sol.inc": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+    "rehearsal/popl-offline/rc_fees.py": "f2e0fa583a4c358f0ab735fcbdf5d4208312fed5c963aaa350a5580142001b79",
+    "rehearsal/popl-offline/rc_fees.sol.inc": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_native.py": "f84f6ae87d5d667e8f35df47f095bacb1eff2acd8fe766a303975ed155ec6046",
+    "rehearsal/popl-offline/rc_native.sol.inc": "c1fe85466c764b9eb88878eff3c652c07232662a2b0d49a685e3c5e924411f04",
+    "rehearsal/popl-offline/rc_turnover.py": "c64a60eebc81c2f2c68d5bc41cc2f7bd258754d4989cd853fb5c58e933928f22",
+    "rehearsal/popl-offline/rc_turnover.sol.inc": "40632af503a97985e16b2cf8d65bff3e8539e4d8b7bccea57eaac27dadcd3e80",
+    "rehearsal/popl-offline/rc_wallet_move.sol.inc": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "scripts/review-authority-turnover.py": "562eec52aaaeb929cc1044d0a18665c516fd82928f164fdadbb829d38d1e47bf",
+    "tests_python/test_authority_turnover.py": "61e07ddde083e92943578f5288c7828796514ba6d89f366dc969e04d24ad2260",
+    "zzz_ops/authority_turnover.py": "a6a6d4328526eacb55513151399b2fde38c91a5a5bc6090d0df063df1cf334fe",
+    "zzz_ops/deployment_plan.py": "0e908f34d9e54c41c4cd0f23d99ecb8a14b5ee07f1d2543856dc7cbc5de568f8",
+    "zzz_ops/operator_review.py": "d73474b2dbeaf8404072206906ef124f635e25cebcf27fcfa3e39c723baff0c8",
+    "zzz_ops/production_observer.py": "e420d952a813f565958e6d94bd29cdd8dda1df8d434ebe8232c17c052c0e46fd",
+    "zzz_ops/v12_authority.py": "9b71b8056031d08ed3d1dffeeaf6c5fbe46c716af239cbd227d0ea60205263a1",
+    "zzz_ops/v12_preseal.py": "7dbec3c567906121de7be7882035a7f80e2654fa1840eb7b77ae1e79cf27ebac",
+    "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b"
+  },
+  "submitted_transactions": 0,
+  "turnover": {
+    "active": 999,
+    "delayed_clear_can_remove_other_nominee": [
+      "governance",
+      "mint_recipient"
+    ],
+    "deployment": false,
+    "entry": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+    "final_mint_recipient_unchanged": true,
+    "harness": "dc9e634eeba091accbb9e1a1eaf1fa4775801287808bfb232934310b374eba41",
+    "independent_guardian_and_both_nominations_survived_keeper_revocation": true,
+    "nfts": 1000,
+    "observed": {
+      "denials": "15",
+      "initial revision": "1",
+      "ownership and backing": "0xcebb6f47488cc1406bbd13ad28fa881745138bfce3ba1647e8599ab5b9ba70d7",
+      "terminal revision": "5"
+    },
+    "paused_replacement_keeper_reset": true,
+    "physical_positions": 2,
+    "production_approved": false,
+    "receipt": "7d7270d8b82b77af99d9a367434080ee4a991b41e8a02fb3819a35a3abd2e663",
+    "repeated_notice_hash_changed": true,
+    "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+    "same_nominee_old_accept_payloads_executable": [
+      "governance",
+      "mint_recipient"
+    ],
+    "scope": "Synthetic local callers, pinned RC1 two-leg state, two discarded branches. Calls only. No actual signature, nonce, transport, funded payment, chain, full grant history or wallet proof.",
+    "script": "c64a60eebc81c2f2c68d5bc41cc2f7bd258754d4989cd853fb5c58e933928f22",
+    "sealing": false,
+    "stale_notice_cancellation_rejected": true,
+    "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+    "submitted_transactions": 0,
+    "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "template": "40632af503a97985e16b2cf8d65bff3e8539e4d8b7bccea57eaac27dadcd3e80"
+  }
+}

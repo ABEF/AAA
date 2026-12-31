@@ -1,0 +1,400 @@
+{
+  "build": "864efd5131b15feaf1373f8f2e3963a398f35b046e8ddb529bb5edb3bd8c2856",
+  "capture_manifest_sha256": "63e1cd49baab6a8faa0f23011141466096eff4764c18f33fc90405fcfa16aa86",
+  "compiler": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+  "compiler_input": "89951eb7eda45bda9f93a348f93157e31b278873761bd35974f3e923b1dc0141",
+  "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "diagnostics": {
+    "WalletBindingBatch": {
+      "after": {
+        "function_names": 96,
+        "internal_edges": 151,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "before": {
+        "function_names": 98,
+        "internal_edges": 151,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "guard_increases": [],
+      "input_sha256": "66fca5d2a395adfe8940a7c5ea9e3bce90eec388c3c4074b4d1793e79079a8f7",
+      "objects_sha256": "748fa55479db27324765ff8279fefffc74a09366df1be030e0b561b1ddb4bcb2",
+      "output_sha256": "21b908a89787ae62457e1a6c051922c3e9ce3040e8ddc34ac2fe11fa3d5b5563",
+      "targets": 1
+    },
+    "WalletEntryBatch": {
+      "after": {
+        "function_names": 98,
+        "internal_edges": 154,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "before": {
+        "function_names": 100,
+        "internal_edges": 154,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "guard_increases": [],
+      "input_sha256": "5cd2a715ce4b4b7f61f5e470fe011e78951ceafc0fd49f8176d4d57172ae5f0f",
+      "objects_sha256": "1927c4bb38df9035d2bf6f04efbbf4bda5fab878dcc5ec083f1b5a4432b59f9d",
+      "output_sha256": "9ba3d0cc997ce1a083a2fd93ad31c72fddb9870d9ac2a3cba0c181d9aa1fb634",
+      "targets": 1
+    },
+    "WalletPrincipalBatch": {
+      "after": {
+        "function_names": 102,
+        "internal_edges": 158,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "before": {
+        "function_names": 105,
+        "internal_edges": 158,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "guard_increases": [],
+      "input_sha256": "ebb09bf4da947f4325a3637545bddf3aaf44d4ee9dc346a6ad38f16344e6ff7d",
+      "objects_sha256": "273ae488540494941a5156bfae7522495f5e436585c316cc5b27ba2b7655d6e5",
+      "output_sha256": "1c8822e790efc5e05075d4463b12b469130ee3687b9243439ea316ab7856147c",
+      "targets": 1
+    },
+    "WalletReadBatch": {
+      "after": {
+        "function_names": 117,
+        "internal_edges": 193,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "before": {
+        "function_names": 119,
+        "internal_edges": 193,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "guard_increases": [],
+      "input_sha256": "949bbaa56fb30e7fde5318b28522e0d049696dd2b1c816011e4a8fadb336604a",
+      "objects_sha256": "23254e1d615a90ee01df189bf35fa005f0e019229bec7f0d77298d23b2ae57aa",
+      "output_sha256": "121c98042b39d638848771dd6e1b8ea24fcd3bbc1a6c6f54cb870ebaf8b4d33a",
+      "targets": 1
+    },
+    "WalletRoyaltyBatch": {
+      "after": {
+        "function_names": 77,
+        "internal_edges": 115,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "before": {
+        "function_names": 79,
+        "internal_edges": 115,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "guard_increases": [],
+      "input_sha256": "949d247f8ef8569ce8de25f4dd4e8f5f807544ed68dfe0d35ca1ece27946786f",
+      "objects_sha256": "1f6d0d5af37c8b78139f4c84261a8dc010c8247334ad488cf7ff0b1c5f97e64c",
+      "output_sha256": "59a703843fa263034e8a4f38f8291967c8703a69a43a321cfa48c90eb512237f",
+      "targets": 1
+    },
+    "WalletSummaryBatch": {
+      "after": {
+        "function_names": 100,
+        "internal_edges": 160,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "before": {
+        "function_names": 102,
+        "internal_edges": 160,
+        "objects": 2,
+        "with_memory_guard": 2
+      },
+      "guard_increases": [],
+      "input_sha256": "8d0aad7adb75bd67fe78a2a0849561bb2d16369235f8b7927e5b3e9cb5c25c68",
+      "objects_sha256": "a2d4c84b891c24b4a21493db6ff6b701702a4fb47c60f345d02b36dc3b13bcee",
+      "output_sha256": "a01ab67c9d92c0915ee1cd6b5dd8a23fced0f0ec2c56247c8cd999af3cb9532d",
+      "targets": 1
+    },
+    "group0": {
+      "after": {
+        "function_names": 2625,
+        "internal_edges": 6024,
+        "objects": 64,
+        "with_memory_guard": 64
+      },
+      "before": {
+        "function_names": 2727,
+        "internal_edges": 6041,
+        "objects": 64,
+        "with_memory_guard": 64
+      },
+      "guard_increases": [],
+      "input_sha256": "b46a52f08a5c924cc9d106b824ed5d133850ae366c192d64d97a6d490fbdf666",
+      "objects_sha256": "14f72e80383c70ee5fe62914e0a47c36331121f21524fe923e758caa8309558b",
+      "output_sha256": "427e7f8cc70d6d16cc4a0e9413590c18dd45a730a6768e6f415eb20436e4aa85",
+      "targets": 26
+    },
+    "group1": {
+      "after": {
+        "function_names": 2129,
+        "internal_edges": 5981,
+        "objects": 14,
+        "with_memory_guard": 14
+      },
+      "before": {
+        "function_names": 2153,
+        "internal_edges": 5994,
+        "objects": 14,
+        "with_memory_guard": 14
+      },
+      "guard_increases": [
+        [
+          "ZZZCustodyValidation",
+          "ZZZCustodyValidation_21568_deployed",
+          96
+        ]
+      ],
+      "input_sha256": "fe595ef20ac85f919260d3d92431e76e4ee10aeb9fb65875def6783ee97c61d0",
+      "objects_sha256": "c91980d8d99f7510bc872c7c322e8db0193747d9f8ecd86f75de0fccf4ea4e5c",
+      "output_sha256": "db636343cae1ff5c1c438fc608f5de9085d6f487d4a520b6179209b5ec4b5255",
+      "targets": 7
+    },
+    "group10": {
+      "after": {
+        "function_names": 1173,
+        "internal_edges": 3372,
+        "objects": 22,
+        "with_memory_guard": 22
+      },
+      "before": {
+        "function_names": 1216,
+        "internal_edges": 3383,
+        "objects": 22,
+        "with_memory_guard": 22
+      },
+      "guard_increases": [
+        [
+          "ZZZVault",
+          "ZZZVault_73670_deployed",
+          288
+        ]
+      ],
+      "input_sha256": "080b07cbeb46318effdf8417eeecfca566366ab81b2b092b96f41965013c2de9",
+      "objects_sha256": "df6e10b6cdb1388e42c354ff89319c808b77dce401d6d774272fd526daa69a2d",
+      "output_sha256": "08efcc2bb6f9143778cff181096291dfdb5fd6a8c3e508b81313e4604bbada06",
+      "targets": 11
+    },
+    "group2": {
+      "after": {
+        "function_names": 2228,
+        "internal_edges": 5931,
+        "objects": 8,
+        "with_memory_guard": 8
+      },
+      "before": {
+        "function_names": 2250,
+        "internal_edges": 5949,
+        "objects": 8,
+        "with_memory_guard": 8
+      },
+      "guard_increases": [
+        [
+          "ZZZLPBalancer",
+          "ZZZLPBalancer_28891_deployed",
+          384
+        ],
+        [
+          "ZZZLPPositionExecutor",
+          "ZZZLPPositionExecutor_31342_deployed",
+          736
+        ]
+      ],
+      "input_sha256": "a8c0675b5cb6bad9097a6ce107585a894b298102eab7ac2067fe9c0aaf737a0f",
+      "objects_sha256": "d5495fee09dbe04f8b243c84ee98cd3d2fa64a37c90d82959efff0442af67c10",
+      "output_sha256": "518f766e3b2a324caf4e9b979f2319631687578a06681dba095268ebcc52b201",
+      "targets": 3
+    },
+    "group3": {
+      "after": {
+        "function_names": 2087,
+        "internal_edges": 5174,
+        "objects": 10,
+        "with_memory_guard": 10
+      },
+      "before": {
+        "function_names": 2106,
+        "internal_edges": 5191,
+        "objects": 10,
+        "with_memory_guard": 10
+      },
+      "guard_increases": [
+        [
+          "ZZZLiquidityManager",
+          "ZZZLPPositionExecutor_31342_deployed",
+          736
+        ],
+        [
+          "ZZZLiquidityManager",
+          "ZZZLiquidityManager_34141_deployed",
+          512
+        ]
+      ],
+      "input_sha256": "e824af6c26e662983cdf2423028ef804911cfb7dae3528bc4ebba140667498c2",
+      "objects_sha256": "22b95dd149b7ed918b7f02fb320850630dd991b4bb4027c670c0d3c8b15c3253",
+      "output_sha256": "362cbe92af6e3d9a9ce612c16b67f3f2ca8cc841fd52622beb88527922c651ff",
+      "targets": 3
+    },
+    "group4": {
+      "after": {
+        "function_names": 1613,
+        "internal_edges": 4452,
+        "objects": 6,
+        "with_memory_guard": 6
+      },
+      "before": {
+        "function_names": 1623,
+        "internal_edges": 4455,
+        "objects": 6,
+        "with_memory_guard": 6
+      },
+      "guard_increases": [
+        [
+          "ZZZMigration",
+          "ZZZCustodyValidation_21568_deployed",
+          96
+        ]
+      ],
+      "input_sha256": "9c8eb7a426c2a16cd2db4a1742d2500238be5c92b2c97d9a2958f770dfeea074",
+      "objects_sha256": "40580c88a4c1d6a43d776719b2ad95bd8f695ea6936baa48f25b697030e5ca61",
+      "output_sha256": "6b558bc09c67806d50065533d86762102cbed5b2e2d86b141a1eefaf5de881bc",
+      "targets": 2
+    },
+    "group5": {
+      "after": {
+        "function_names": 2055,
+        "internal_edges": 4567,
+        "objects": 8,
+        "with_memory_guard": 8
+      },
+      "before": {
+        "function_names": 2073,
+        "internal_edges": 4577,
+        "objects": 8,
+        "with_memory_guard": 8
+      },
+      "guard_increases": [],
+      "input_sha256": "c0bed3dc58c5a9beb1079d0c6e12aba7eacb9dfeaf1257dbaca4dc670239a97c",
+      "objects_sha256": "b5da8ed509ff196a9826dc999d120689651d080e44960c7e7d2aebd69165e170",
+      "output_sha256": "23c672ad6247daaa138a818e2aeaa8fe1d13f2ccda5647dec5f8b902f31353b0",
+      "targets": 3
+    },
+    "group6": {
+      "after": {
+        "function_names": 2541,
+        "internal_edges": 6588,
+        "objects": 10,
+        "with_memory_guard": 10
+      },
+      "before": {
+        "function_names": 2570,
+        "internal_edges": 6603,
+        "objects": 10,
+        "with_memory_guard": 10
+      },
+      "guard_increases": [
+        [
+          "ZZZPortfolioPolicy",
+          "ZZZPortfolioPolicy_52299_deployed",
+          96
+        ]
+      ],
+      "input_sha256": "a2175f5cde9de1e238bf71f6758671ddc54fb3753a159cdf0819debc040b5060",
+      "objects_sha256": "70f9570a34b787b35cbaea7b94c71ccc260cbfe300208e3d336c249e7570f502",
+      "output_sha256": "38a56a9ac96864df6dc06e42bb5808c6a0fe260972776fac376f988ff3daa325",
+      "targets": 3
+    },
+    "group7": {
+      "after": {
+        "function_names": 2194,
+        "internal_edges": 5412,
+        "objects": 10,
+        "with_memory_guard": 10
+      },
+      "before": {
+        "function_names": 2219,
+        "internal_edges": 5424,
+        "objects": 10,
+        "with_memory_guard": 10
+      },
+      "guard_increases": [],
+      "input_sha256": "70783230a26bf5ad841d08bc0500ad9adb3c74fe5ac5633f7d80f59aca9b40bc",
+      "objects_sha256": "f1e2ca38e68873a5f0be26cd11adc4a3700f6c7eed427e94eaa5abe887ab8e51",
+      "output_sha256": "803e3bd24eac43fe9a3c8495f0942874ea05c1b98456625f9cb74a205cfc7ea1",
+      "targets": 4
+    },
+    "group8": {
+      "after": {
+        "function_names": 1903,
+        "internal_edges": 5564,
+        "objects": 12,
+        "with_memory_guard": 12
+      },
+      "before": {
+        "function_names": 1933,
+        "internal_edges": 5584,
+        "objects": 12,
+        "with_memory_guard": 12
+      },
+      "guard_increases": [],
+      "input_sha256": "469e7524a977e35626c163f32a7a8be85c70252a1557c38752374005b22dafd3",
+      "objects_sha256": "fd1c1423bcd2fc4f5deaf97749e3a2640b6ac9d61defa9ddc152b39c92b694c7",
+      "output_sha256": "b854b61151908d0949f417d4af48697468c6ba9e3222f9e8c98c9107abae64bb",
+      "targets": 4
+    },
+    "group9": {
+      "after": {
+        "function_names": 2134,
+        "internal_edges": 5118,
+        "objects": 8,
+        "with_memory_guard": 8
+      },
+      "before": {
+        "function_names": 2156,
+        "internal_edges": 5132,
+        "objects": 8,
+        "with_memory_guard": 8
+      },
+      "guard_increases": [],
+      "input_sha256": "0611f424c4e4091359de893e13557e4e7596dd52e5f244ddb18e616e24bba98a",
+      "objects_sha256": "8f3be16458b0c24a7d3098fda968f415c5d12943d443ef8a6f7d0033d87af091",
+      "output_sha256": "ec071411a47bd4ec24d73d69dffc904f865c9274af4467396cb2a0cef64d4640",
+      "targets": 4
+    }
+  },
+  "last_declared_slot": 52,
+  "limits": "No independent compiler validation, proof of compiler correctness, dynamic slot or manual assembly proof, new compiler selection, deployment, fees or external audit.",
+  "manifest": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "original_size_gates": 49,
+  "production_approved": false,
+  "recursive_yul_names": 0,
+  "scope": "One pinned published assembly. Trusted local compilation and local captures only. Creation and runtime bytecode and ABI matched for the protocol. Only creation bytecode and ABI are pinned for the six disabled-deployment readers. Nested objects are counted within each target, including repeated dependencies.",
+  "script_sha256": {
+    "compile_release.py": "414710f8d1a04b0194ced4975cf72db7cb2851438cc0344fa293796a497ea63c",
+    "screen_release.py": "9438a6eb3f1cda2dbfdc29428f1e20b247ba4ce043005448b72022835584aab2"
+  },
+  "source_ast": {
+    "explicit_sstore": 8,
+    "inline_assembly": 136,
+    "named_errors": 0,
+    "recursive_structs": 0,
+    "requires": 25,
+    "runtime_code": 0,
+    "slot_rebindings": 0,
+    "source_units": 107,
+    "structs": 72
+  }
+}

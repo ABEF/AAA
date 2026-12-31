@@ -28418,7 +28418,7 @@
       "reason": "Internal-only library; no callable ABI."
     }
   ],
-  "notes_sha256": "6f1baf68a02e8f6d9c0ae4db549b9b9e55e894795cd9397d9b495fe0e5fe72c3",
+  "notes_sha256": "8ff6e58be2a2dd808ad35daf937903165a84bb88faadb8fe9eb49a06bceda983",
   "contracts": [
     {
       "name": "ZZZAccessController",
@@ -44187,7 +44187,7 @@
                   "type": "bytes32",
                   "canonical_type": "bytes32",
                   "internal_type": "bytes32",
-                  "explanation": "Exact current Migration.emergencyCustodyHash(bucket), including chain, position, shares, nonce/epoch and current controls; not consolidationCustodyHash."
+                  "explanation": "Read Migration.emergencyCustodyHash(bucket) after pausing. It binds chain, Vault, bucket, full Position, total shares and execution portfolio fingerprint. Only consolidationCustodyHash adds parking nonce, custody epoch and policy controls. invalidateParking cannot revoke this full replacement."
                 },
                 {
                   "position": 2,

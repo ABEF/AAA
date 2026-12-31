@@ -112,7 +112,13 @@ and harvests both current bucket legs. Entrant-only swaps/deployment increase th
 existing main; incumbent residual, idle and compound remain in its aggregate NAV.
 Contributions do not recenter the portfolio or reset its rebalance clock. Sub-twenty-unit dust settles to existing owner shares. Vault entry-balancing swaps are followed by settlement so their fees belong to incumbents; old LP is revalued after balancing. Fresh 5% compounding belongs to incumbent NAV. Final LP updates, actual marginal deployed-LP and dust guards precede owner checkpoint and share issuance.
 
-First shares equal measured net principal USD; later shares round down as `supply * netNewUSD / (incumbentNAV + historicalCompoundValue)`. Historical non-current compounding stays incumbent backing and cannot subsidize the new contribution's captured deployed-LP floor. Zero-NAV/zero-share/cap violations revert. Donations, unclaimed rewards and buyback reserves do not buy shares. After successful issuance the Vault activates one `ZZZMembership` share for an initially dormant NFT and notifies the fixed NFT, which joins its separate rarity royalty ledger. Optional royalty-currency faults defer that currency's eligibility without undoing otherwise valid activation; the earlier cohort is protected. Other failed contribution checks roll back atomically. A top-up never adds collective/royalty weight.
+First shares equal measured net principal in USD18. Later issuance uses
+`floor(supply * netUSD / incumbentNAV)`, where `netUSD` is final deployed
+value plus final attributed idle minus incumbent NAV. Incumbent NAV includes
+the repriced pre-existing physical LP, prior idle and the incumbent share
+of compound released during the operation, including late receipts. Count
+each amount once. Both historical compound getters return zero for this
+ETH/ZZZ release. Existing assets cannot meet the entrant's marginal LP floor. Zero-NAV/zero-share/cap violations revert. Donations, unclaimed rewards and buyback reserves do not buy shares. After successful issuance the Vault activates one `ZZZMembership` share for an initially dormant NFT and notifies the fixed NFT, which joins its separate rarity royalty ledger. Optional royalty-currency faults defer that currency's eligibility without undoing otherwise valid activation; the earlier cohort is protected. Other failed contribution checks roll back atomically. A top-up never adds collective/royalty weight.
 
 **Reviewed signing boundary:** Entry/Pricing bind the caller maximum; a higher governed cap cannot silently widen a signed review. Actual source/route/feed and wallet qualification remain release gates.
 

@@ -1,0 +1,895 @@
+{
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "build_sha256": "fa186738369c55696ca2e16d9354090d8b2f72385caa216d9a075c9a9d01fbe5",
+  "checks": {
+    "active_move": {
+      "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+      "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "checks": {
+        "activation ETH": {
+          "added_liquidity": "4578593871677860381",
+          "approvals_reconciled": true,
+          "backed_both_assets": true,
+          "compound_released": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fee_checkpoints": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "gross_principal": [
+            "36970100739938045",
+            "31332602678784071580"
+          ],
+          "incumbent_nav": "118926884575516562286561",
+          "issued_shares": "109897556927820674072",
+          "marginal_lp_usd": "119459950590769312914",
+          "net_usd": "119508860516496496917",
+          "residual_liquidity": "0",
+          "rights": "cee3cd5a0a2345a35e8a7a268d1d3f8a84ff8f39711799b2428101fe5c9d2b82",
+          "royalty_weight": 1,
+          "unchanged_incumbent": true
+        },
+        "active cutover": {
+          "backing_after": "671f8b55029f1d7c9f9c8141df70928cdc9c1cd2d844784b8942502f5460b96e",
+          "backing_before": "fb4efeb9f76401aef05b2f2900062e7f303e9903638cccc1885a3f4118bd6393",
+          "fee": 3000,
+          "harvested": [
+            [
+              "187707432726311025",
+              "283942453492099116862"
+            ]
+          ],
+          "idle_cap_bps": 500,
+          "loss_bps": 300,
+          "minimum": "4557792497765555277604",
+          "new_legs": 1,
+          "prior_legs": 2,
+          "rights": "b0d8ae46bf29952b9547ffc6cea00e1496ba796405bb2742d01a925105af9f1a",
+          "slots": 1,
+          "usd18_before_deployed_idle": [
+            "119115182210984646006182",
+            "118917222589678126230560",
+            "9661985838436056001"
+          ]
+        },
+        "growth ZZZ": {
+          "added_liquidity": "4570658820487445669",
+          "approvals_reconciled": true,
+          "backed_both_assets": true,
+          "compound_released": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fee_checkpoints": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "gross_principal": [
+            "36906028745323966",
+            "31278300896806198549"
+          ],
+          "incumbent_nav": "119046393436033058783478",
+          "issued_shares": "109707060870097122661",
+          "marginal_lp_usd": "119252917416456608832",
+          "net_usd": "119301704257268834833",
+          "residual_liquidity": "0",
+          "rights": "9b90cee6c1da921bc2c56082cf02d0682c86d5739c3f9f70b79a57a22943b411",
+          "royalty_weight": 2,
+          "unchanged_incumbent": true
+        },
+        "initial": "b0d8ae46bf29952b9547ffc6cea00e1496ba796405bb2742d01a925105af9f1a",
+        "physical": [
+          {
+            "active": 999,
+            "clock": 1796301014,
+            "elapsed": 0,
+            "event": "source",
+            "ids": [
+              2,
+              3
+            ],
+            "liquidity": [
+              "2744160994898056865663",
+              "7342984110329039851803"
+            ],
+            "raw": [
+              [
+                "22157874507181820046",
+                "18779063736493617525255"
+              ],
+              [
+                "23738981877817530163",
+                "0"
+              ]
+            ],
+            "sqrt_x96": "2939631466311460808092743349901",
+            "ticks": [
+              [
+                68200,
+                79400
+              ],
+              [
+                72600,
+                75200
+              ]
+            ]
+          },
+          {
+            "active": 999,
+            "clock": 1796866085,
+            "elapsed": 0,
+            "event": "active cutover",
+            "ids": [
+              4
+            ],
+            "liquidity": [
+              "4557792497765555277604"
+            ],
+            "raw": [
+              [
+                "36802138935370909309",
+                "31190253039957460131667"
+              ]
+            ],
+            "sqrt_x96": "2939631466311460808092743349901",
+            "ticks": [
+              [
+                68200,
+                79400
+              ]
+            ]
+          },
+          {
+            "active": 1000,
+            "clock": 1796866085,
+            "elapsed": 0,
+            "event": "return home",
+            "ids": [
+              5,
+              6
+            ],
+            "liquidity": [
+              "4562524334587669752608",
+              "27318480409186586542"
+            ],
+            "raw": [
+              [
+                "36880894906158659051",
+                "31166831238934143001961"
+              ],
+              [
+                "0",
+                "86032704598907399834"
+              ]
+            ],
+            "sqrt_x96": "2938662446572037629512483092304",
+            "ticks": [
+              [
+                68200,
+                79400
+              ],
+              [
+                70200,
+                72000
+              ]
+            ]
+          }
+        ],
+        "rc1": {
+          "active": 999,
+          "bound_graph": "e9b1e873fc13d412981b39fded616e6a246117c26f1d6b1407db84512c9761c4",
+          "compiler_output": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+          "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+          "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+          "minted": 1000,
+          "vault_keccak": "0x3f305cff4f29170f691f81b263b44e4e62e2f95b8718a82c91d23ce3c791fb3d"
+        },
+        "restored": {
+          "evm_royalty_views": 10,
+          "holders": {
+            "active": 1000,
+            "active_by_weight_1_2_3": [
+              600,
+              300,
+              100
+            ],
+            "allocation_nodes": 4094,
+            "deposit_usd": "110130000000000000000001",
+            "incumbent_sha256": "e5144c6c518cfa793511f9446a7e254c70bac87b4eaa48e52749dc767a0a1e65",
+            "minted": 1000,
+            "owner_count": 2,
+            "rights_sha256": "f3f2db2f0355b1bd4d86be2b2a0cb1852f29fba7c1a0139568620104c22647cf",
+            "royalty_weight": 1500,
+            "shares": "109581990062700503832619"
+          },
+          "royalties": {
+            "active": 1000,
+            "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+            "currencies": 65,
+            "cutoff": 1796866079,
+            "entrant_opening_units_each": 0,
+            "funded_units_each": 2996,
+            "liabilities_each": 2996,
+            "opening_count": 999,
+            "opening_finalized": true,
+            "opening_pool_each": 0,
+            "opening_weight": 1499,
+            "per_nft_currency_checks": 65000
+          }
+        },
+        "return home": {
+          "backing_after": "b07213d4f728eb7531662ce6672c49fa451b33b5279cacfb53eb9e3268edd6de",
+          "backing_before": "b07213d4f728eb7531662ce6672c49fa451b33b5279cacfb53eb9e3268edd6de",
+          "fee": 10020,
+          "harvested": [
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "idle_cap_bps": 500,
+          "loss_bps": 300,
+          "minimum": "4562524334587669752608",
+          "new_legs": 2,
+          "prior_legs": 1,
+          "rights": "9b90cee6c1da921bc2c56082cf02d0682c86d5739c3f9f70b79a57a22943b411",
+          "slots": 1,
+          "usd18_before_deployed_idle": [
+            "119165695140290327618311",
+            "119165695140290327616306",
+            "2"
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "baseline": {
+            "estimate": 10361462,
+            "padded": 12951828,
+            "trace_gas": 9379290
+          },
+          "calls_sha256": "e2200c0f9f29d1dc0c677dd0efc4333cbaea0ecb0027faf184f32239af7cdb97",
+          "cap": 24000000,
+          "effects_sha256": "4eaefc7f5569ecd8ed5b8755e5da028ba391634726cb1281846eb5645853d259",
+          "event_count": 48,
+          "frames": 2140,
+          "name": "active cutover",
+          "optimized": {
+            "estimate": 10362309,
+            "padded": 12952887,
+            "trace_gas": 9380124
+          },
+          "padded_margin": 11047113,
+          "padding_percent": 25,
+          "predecessor_sha256": "5c7a0341e0c10c571dd243cd42ef73de3e07b4c4e29d25799ff1b0a4851aa2f4",
+          "reused_reference": false,
+          "timestamp": 1796866085,
+          "tx_sha256": "da0f7fb39eee45821591149e7e576aa41e2be990dcfc7d868e989c45fe7b7ab8"
+        },
+        {
+          "baseline": {
+            "estimate": 21838564,
+            "padded": 26206277,
+            "trace_gas": 20651021
+          },
+          "calls_sha256": "fc5b23121d6e7db60477ebaa63fc51298f496f7bb60e502daa1473942a4800bc",
+          "cap": 32000000,
+          "effects_sha256": "ae14e683f075a3e771b503084abe061582fd8c62f84524e456e038138bdccf2b",
+          "event_count": 166,
+          "frames": 2166,
+          "name": "activation ETH",
+          "optimized": {
+            "estimate": 21839442,
+            "padded": 26207331,
+            "trace_gas": 20651885
+          },
+          "padded_margin": 5792669,
+          "padding_percent": 20,
+          "predecessor_sha256": "89ee86e7d50c733ed580c9396a2544b0e5d07b3fbf1002388f2f15c7da69a072",
+          "reused_reference": false,
+          "timestamp": 1796866085,
+          "tx_sha256": "63703ef9d52fc7119a3c386c1ee4ac4334317e1bfbe7c9aefeb36c5affd651fa"
+        },
+        {
+          "baseline": {
+            "estimate": 9678076,
+            "padded": 11613692,
+            "trace_gas": 9215576
+          },
+          "calls_sha256": "481e32e6eb8f6fc4e6bd73a7c6ef4f811a6d867c91f5881b84dd87e9a5e0cbf6",
+          "cap": 32000000,
+          "effects_sha256": "019bc29a53493cb2d0ba5f2865c116a0a8df0af215e9e99c606016fff09617a3",
+          "event_count": 31,
+          "frames": 2067,
+          "name": "growth ZZZ",
+          "optimized": {
+            "estimate": 9678940,
+            "padded": 11614728,
+            "trace_gas": 9216440
+          },
+          "padded_margin": 20385272,
+          "padding_percent": 20,
+          "predecessor_sha256": "55a9704166f1aed1b206d814affa267db6100f0b45cb0d70f6905e60498d6b72",
+          "reused_reference": false,
+          "timestamp": 1796866085,
+          "tx_sha256": "f2a5f6d19c46a7b3f24f88f4c97a0075c5d442a9b7e31653cb53b153799847e7"
+        },
+        {
+          "baseline": {
+            "estimate": 8506269,
+            "padded": 10632837,
+            "trace_gas": 7818084
+          },
+          "calls_sha256": "ba3942f5d20df58609eb35f6439f3eea5c669a830a27184c35091bdc920176a9",
+          "cap": 24000000,
+          "effects_sha256": "6feed9737ee1d900538715b97f64857a2702f95597850a54455096bc1b6d6f52",
+          "event_count": 31,
+          "frames": 1737,
+          "name": "return home",
+          "optimized": {
+            "estimate": 8506979,
+            "padded": 10633724,
+            "trace_gas": 7818783
+          },
+          "padded_margin": 13366276,
+          "padding_percent": 25,
+          "predecessor_sha256": "41b3ebdc6ad101edf2fd025fa051e9470a6082cd2e28dda3e4f5101247b7e6e0",
+          "reused_reference": false,
+          "timestamp": 1796866085,
+          "tx_sha256": "2a5c62736c3b3a3213e8185e03462c7cc2442f66d4b4e7b4713a8c2edbc5eaa7"
+        }
+      ],
+      "deployment": false,
+      "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+      "identity": {
+        "bound_sha256": [
+          "684612f7e8102704fd3f55978acd439bc848e8481ffd0db18ca562b7ea97e701",
+          "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+        ],
+        "synthetic_commitments": [
+          "0x176189ef0b1731c27a56f198cff27b1afa09a24b7d6333ab713abe0e962f9cc8",
+          "0xe5b38a13f5a1c018c0e3521ee7ee0fa238ecfd1968744f4330ab92de26f8675e"
+        ]
+      },
+      "probe": "89fefb81b34d5cba9c6643471b3370c176e7541c209ecce2c5c59c101425cab0",
+      "production_approved": false,
+      "reference_accounting": "476b43700ff3a543d7102adf3eb96902d1b2de7ed8a7fecfcc51867e6ee12cf9",
+      "refusals": [
+        {
+          "error": "InvalidConfiguration",
+          "late": false,
+          "name": "two deposit targets",
+          "proof": "fcd0b5fe7a166ed4a3a50024a3ce642c203ebb7d11ea0b8365d0e635eebcaa86"
+        },
+        {
+          "error": "Unauthorized",
+          "late": false,
+          "name": "non-governance",
+          "proof": "424801c6f8b8b76812b17075b3204a468342dca1070af2852c4fa73c045e6316"
+        },
+        {
+          "error": "InvalidConfiguration",
+          "late": false,
+          "name": "zero minimum",
+          "proof": "b2b48eaaec56ff8e63aca8393b7e5e6aed47ecafa3d6bb5d30ad7e91a6e05a9a"
+        },
+        {
+          "error": "Expired",
+          "late": false,
+          "name": "expired",
+          "proof": "7f203ccf2799894b717af4ff124fe7902450238ef6515ee9f7a35b744e47e2ab"
+        },
+        {
+          "error": "Slippage",
+          "late": true,
+          "name": "active cutover late minimum",
+          "proof": "fe757d6c030f09347c1a12a5445c09a8e1ab01e1bf8e0006a4e564bb5e6ea5f0"
+        },
+        {
+          "error": "InvalidConfiguration",
+          "late": false,
+          "name": "active cutover duplicate",
+          "proof": "117c611f45f6f36d19c436a92fc9ca131cad9efa8d467b4ded831348ec68e5cc"
+        },
+        {
+          "error": "InvalidConfiguration",
+          "late": false,
+          "name": "old activation after move",
+          "proof": "7fb557d95b134d1e3cda24038bb612f412df4f63ce7e01bf070f2db203a536dc"
+        },
+        {
+          "error": "Slippage",
+          "late": true,
+          "name": "return home late minimum",
+          "proof": "74dce83120506491f725b9acf831518f11b36b32ca4ecc48ed049969161843b6"
+        },
+        {
+          "error": "InvalidConfiguration",
+          "late": false,
+          "name": "return home duplicate",
+          "proof": "6c47f4652b44969dc098e8016b7e425a3c121c239a81823dec3c833968339dc9"
+        }
+      ],
+      "requests": 811,
+      "sealing": false,
+      "submitted_transactions": 0
+    },
+    "checkout": {
+      "accepted_frame": 12000000,
+      "creator_wei": "48750000000000000",
+      "delegated_allowlist": true,
+      "deployment": false,
+      "direct_vault_refused": true,
+      "failed_frame": 3000000,
+      "fee_wei": "1250000000000000",
+      "harness": "b4c55b7d048b972d28d0980a70e9713f6daa80df88c1c7d4bddba522509aa48e",
+      "observed": {
+        "ERC721 gas": "10978881",
+        "creator gas": "10973234"
+      },
+      "original": "b27fa68cc969ec957d395f26143ed9c449eea94934ccd72a148341d746e7d37e",
+      "price_wei": "50000000000000000",
+      "production_approved": false,
+      "script": "8549b509dc492b05a1afc7dbd53be854325657c3ffa33b48131daa1aa2035c8b",
+      "sealing": false,
+      "state": "746cd539f8d20554d0b0233cb36df863a4a0f1f7f2590418299207d42aef10ce",
+      "submitted_transactions": 0,
+      "threshold": 3500000,
+      "vault_input": "f13f6982d689cb39b9b016ceebf5fff428df6e677af85671e029a94ccd0996e0"
+    },
+    "claim": {
+      "atomic_rollback": [
+        "LP",
+        "royalty",
+        "ownership change in LP callback"
+      ],
+      "claim_frame_bound": 10000000,
+      "deployment": false,
+      "harness": "3a6814fc11f85b78ab63401dbdbe7a5aeb7a28349649a0bb69a1de8337bafa9c",
+      "native_callback_guard_checks": 2,
+      "native_threshold": 2500000,
+      "observed": {
+        "minimum native callback gas": "7556781",
+        "native LP units": "757395884558961",
+        "native royalty units": "2",
+        "ordered claim amounts": "0xf2e6be5d7e9a6cc9cac571fd6afb86a7b1e6a1d7fc2f42f2df791558e144c823"
+      },
+      "owner_transfer_native_recovery": 2,
+      "production_approved": false,
+      "receipt": "51df98dd49653e1391e31af5fa44adef70a3f4ec3d362fa4c2c3141bd1bae24e",
+      "refusal_frame": 2200000,
+      "repeat_paid_zero": true,
+      "scope": "Synthetic gas-sensitive owner. No provider or wallet fee estimate. No deployment.",
+      "script": "7e2c2e62c521623fc07a2ea2d60b0502432b5c507a611aab2218e45c882e66de",
+      "sealing": false,
+      "separate_token_payouts": 2,
+      "state": "f13f6982d689cb39b9b016ceebf5fff428df6e677af85671e029a94ccd0996e0",
+      "submitted_transactions": 0,
+      "total_entries": 32
+    },
+    "park_then_resume": {
+      "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+      "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "checks": {
+        "physical": [
+          {
+            "active": 999,
+            "clock": 1796301014,
+            "elapsed": 0,
+            "event": "source",
+            "ids": [
+              2,
+              3
+            ],
+            "liquidity": [
+              "2744160994898056865663",
+              "7342984110329039851803"
+            ],
+            "raw": [
+              [
+                "22157874507181820046",
+                "18779063736493617525255"
+              ],
+              [
+                "23738981877817530163",
+                "0"
+              ]
+            ],
+            "sqrt_x96": "2939631466311460808092743349901",
+            "ticks": [
+              [
+                68200,
+                79400
+              ],
+              [
+                72600,
+                75200
+              ]
+            ]
+          },
+          {
+            "active": 999,
+            "clock": 1796866085,
+            "elapsed": 0,
+            "event": "resume elsewhere",
+            "ids": [
+              4
+            ],
+            "liquidity": [
+              "4556280001319455073998"
+            ],
+            "raw": [
+              [
+                "36789926202040920480",
+                "31179902602349993532221"
+              ]
+            ],
+            "sqrt_x96": "2939631466311460808092743349901",
+            "ticks": [
+              [
+                68200,
+                79400
+              ]
+            ]
+          }
+        ],
+        "rc1": {
+          "active": 999,
+          "bound_graph": "e9b1e873fc13d412981b39fded616e6a246117c26f1d6b1407db84512c9761c4",
+          "compiler_output": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+          "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+          "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+          "minted": 1000,
+          "vault_keccak": "0x3f305cff4f29170f691f81b263b44e4e62e2f95b8718a82c91d23ce3c791fb3d"
+        },
+        "resume elsewhere": {
+          "backing_after": "b06603d5c8c43ad961b68a3738af7f44ceb4d8246283da4366363c564915396b",
+          "backing_before": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+          "fee": 3000,
+          "harvested": [],
+          "idle_cap_bps": 500,
+          "loss_bps": 300,
+          "minimum": "4556280001319455073998",
+          "new_legs": 1,
+          "prior_legs": 0,
+          "rights": "b0d8ae46bf29952b9547ffc6cea00e1496ba796405bb2742d01a925105af9f1a",
+          "slots": 4,
+          "usd18_before_deployed_idle": [
+            "119075786003914135791332",
+            "118877760091849369921588",
+            "9667983829566484000"
+          ]
+        },
+        "slot_recovery": {
+          "alias_count": 5,
+          "deposits_on_destination": true,
+          "initial": "b0d8ae46bf29952b9547ffc6cea00e1496ba796405bb2742d01a925105af9f1a",
+          "parked_raw": [
+            "45896856384999350209",
+            "18779063736493617525259"
+          ],
+          "slots": 4
+        }
+      },
+      "comparisons": [
+        {
+          "baseline": {
+            "estimate": 205286,
+            "padded": 256608,
+            "trace_gas": 205286
+          },
+          "calls_sha256": "964cc07f23f63f218b184e70bc640b3b2f34e2048a15a34686fa54e5f4922d0c",
+          "cap": 24000000,
+          "effects_sha256": "7e6f9f28db9cfec88eb846ef0a6e6fb15936ad9add00a4ee377859b2c0b48188",
+          "event_count": 1,
+          "frames": 21,
+          "name": "reserve destination alias",
+          "optimized": {
+            "estimate": 205313,
+            "padded": 256642,
+            "trace_gas": 205313
+          },
+          "padded_margin": 23743358,
+          "padding_percent": 25,
+          "predecessor_sha256": "9434e210dc522f3a91585ea1de5bc1644db624f4fbed13c871c0ba417dbd8a59",
+          "reused_reference": false,
+          "timestamp": 1796866085,
+          "tx_sha256": "bf74913c40b4c7b6f9a81b61bd3a6b0e47dcf437c66e8b3817508b6ebc89dfd9"
+        },
+        {
+          "baseline": {
+            "estimate": 1322020,
+            "padded": 1652525,
+            "trace_gas": 1069772
+          },
+          "calls_sha256": "f7e8245fe40b8cd765b0c6427bfb68b9907608e5871ec1b1cd2f81f269f204c7",
+          "cap": 24000000,
+          "effects_sha256": "c9996e524a71c2677d83c8b95a413194bc598beb9a19c246df5670009acb6702",
+          "event_count": 11,
+          "frames": 226,
+          "name": "park before changing market",
+          "optimized": {
+            "estimate": 1322182,
+            "padded": 1652728,
+            "trace_gas": 1069934
+          },
+          "padded_margin": 22347272,
+          "padding_percent": 25,
+          "predecessor_sha256": "94a0afdf109836e6495a254b58cfb0459a39fe7657b769593e1877f286518a5c",
+          "reused_reference": false,
+          "timestamp": 1796866085,
+          "tx_sha256": "c90198e75aa84500654e1098920fb91add542db21ca639bda95dd62a1a1a2858"
+        },
+        {
+          "baseline": {
+            "estimate": 8437652,
+            "padded": 10547065,
+            "trace_gas": 7831147
+          },
+          "calls_sha256": "39cd84fc92b8cb9f028f0e18766cb2b31dccac99db2b479da8b295e2a521962e",
+          "cap": 24000000,
+          "effects_sha256": "9e0ad91de8f046a26f6957c7876fbdf60d5b5df7da8d22bf55d7cfc5b61af4f1",
+          "event_count": 24,
+          "frames": 1788,
+          "name": "resume elsewhere",
+          "optimized": {
+            "estimate": 8438252,
+            "padded": 10547815,
+            "trace_gas": 7831738
+          },
+          "padded_margin": 13452185,
+          "padding_percent": 25,
+          "predecessor_sha256": "65c5d1c0267c694ae2673b1aaed3d40ba90ff950d650bb0249d6354f046f5038",
+          "reused_reference": false,
+          "timestamp": 1796866085,
+          "tx_sha256": "4456a6c6ffc8f1c82eda969a33e1aeb4ab4e05cf0dbb045c9e788cfd142c6b7a"
+        }
+      ],
+      "deployment": false,
+      "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+      "identity": {
+        "bound_sha256": [
+          "684612f7e8102704fd3f55978acd439bc848e8481ffd0db18ca562b7ea97e701",
+          "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+        ],
+        "synthetic_commitments": [
+          "0x176189ef0b1731c27a56f198cff27b1afa09a24b7d6333ab713abe0e962f9cc8",
+          "0xe5b38a13f5a1c018c0e3521ee7ee0fa238ecfd1968744f4330ab92de26f8675e"
+        ]
+      },
+      "probe": "89fefb81b34d5cba9c6643471b3370c176e7541c209ecce2c5c59c101425cab0",
+      "production_approved": false,
+      "reference_accounting": "476b43700ff3a543d7102adf3eb96902d1b2de7ed8a7fecfcc51867e6ee12cf9",
+      "refusals": [
+        {
+          "error": "InvalidState",
+          "late": false,
+          "name": "fifth bucket",
+          "proof": "24740ccbdf15eed947ceaa0b51a86cfb753a3a60f42839ab47d7a9eafb308277"
+        },
+        {
+          "error": "InvalidState",
+          "late": false,
+          "name": "rebind occupied alias",
+          "proof": "16f38db02abaa07f8ef45efe194bc250570d1175435c38b83a10e851ae396a1b"
+        },
+        {
+          "error": "InvalidState",
+          "late": false,
+          "name": "occupied destination",
+          "proof": "b8dd436923e4d15bd85f7bb4a610b2529d1dd3607ce0ce27fd1274889907af5e"
+        },
+        {
+          "error": "InvalidState",
+          "late": false,
+          "name": "early activation on alias",
+          "proof": "4d29d2c4892eacf194950a2cb871007cf30ea1c1921efd4df6ef98965d466483"
+        },
+        {
+          "error": "Paused",
+          "late": false,
+          "name": "move paused",
+          "proof": "fa13fbdc22d50dbc25cfb220b0b52b1929fe555d66766ea8f3d9ed924fad477f"
+        },
+        {
+          "error": "Paused",
+          "late": false,
+          "name": "resume paused",
+          "proof": "59565357f7ef655be70ba5d2a85a77c6e27b00b437ec170da26d6959fc2b3797"
+        },
+        {
+          "error": "InvalidState",
+          "late": false,
+          "name": "active move on parked funds",
+          "proof": "e84b38fa9dd94ff083dca0dc74c8547adda59041a41222a3509bde7de6d69e73"
+        },
+        {
+          "error": "Unauthorized",
+          "late": false,
+          "name": "resume by non-governance",
+          "proof": "1dab08cdb31817bd76302521cbe78ec12e9089471a3ef2f9e19a97e3216523d1"
+        },
+        {
+          "error": "InvalidConfiguration",
+          "late": false,
+          "name": "operations disabled",
+          "proof": "73959d90f187ec25371722e0364826b1786a02039e899c20aefe422afa418e8f"
+        },
+        {
+          "error": "Slippage",
+          "late": true,
+          "name": "resume elsewhere late minimum",
+          "proof": "78708537a01a391fe79a96abfff837b98316fdd2b56eea53cdecf326d1ae3ac2"
+        },
+        {
+          "error": "InvalidState",
+          "late": false,
+          "name": "resume elsewhere duplicate",
+          "proof": "c6aaa3d808ee9b06ff7728b5d1cae51cca348f4486d58ffce599655b64d255cd"
+        }
+      ],
+      "requests": 567,
+      "sealing": false,
+      "submitted_transactions": 0
+    },
+    "principal": {
+      "default_branch": {
+        "owner_fallback": 1,
+        "payout_gas": 180000,
+        "remaining_selected": 28,
+        "transferred_owner_paid": 1
+      },
+      "deployment": false,
+      "first_batch": {
+        "costly": 29,
+        "deferred": 30,
+        "paid": 2,
+        "refusing": 1,
+        "selected": 32
+      },
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "harness": "cdceb4ca7978de138e082e11c28a170be93d3e618db010b2955e3581cf2a1c64",
+      "observed": {
+        "candidate": {
+          "receipt": "0fcd0f94330ffe0967d019673477bf98f6bbab08e4d5c184406beba3b3506616",
+          "seed": "7ba98c436236c4b560cd598b0167b63af6aee27bc79daa406ec7707a44edeb91",
+          "values": {
+            "before": "0x014271f7fb96850b5670f0fcf0b0e4b9b14a30eaad72d972889847d45916f45c",
+            "default ledger": "0xc49fbe8e0e7b1b1918ee6f923ec5800f5a317b14788349fefea46b649b44c1c8",
+            "default mixed": "5864987",
+            "default mixed ledger": "0xdf3ade7306622455ebebb0aa1a5461619fece1f020aa2b85bc3f1a5e4092c8c5",
+            "new holder": "193652",
+            "replay": "339131",
+            "rights": "0xc59716e13b1ee47e326be4676fd056265e9b8dbe162280bb9179cf8d8502a564",
+            "single retry": "248884",
+            "stipend ledger": "0x6894f339f3c469745553a920ffd9a5f6f74ceda15d62a9960a64770289163989",
+            "temporary stipend": "11633198"
+          }
+        },
+        "reference": {
+          "receipt": "bb6547651c689c477fc8f908dadcff48e78ab6aa82bdbc6066fbd79fc98865aa",
+          "seed": "4419b6d8e89059c8057c2d0bacc58ffffaa31beb28f725aec3d1898a8760736f",
+          "values": {
+            "before": "0x014271f7fb96850b5670f0fcf0b0e4b9b14a30eaad72d972889847d45916f45c",
+            "default ledger": "0xc49fbe8e0e7b1b1918ee6f923ec5800f5a317b14788349fefea46b649b44c1c8",
+            "default mixed": "5864987",
+            "default mixed ledger": "0xdf3ade7306622455ebebb0aa1a5461619fece1f020aa2b85bc3f1a5e4092c8c5",
+            "new holder": "193652",
+            "replay": "339131",
+            "rights": "0xc59716e13b1ee47e326be4676fd056265e9b8dbe162280bb9179cf8d8502a564",
+            "single retry": "248884",
+            "stipend ledger": "0x6894f339f3c469745553a920ffd9a5f6f74ceda15d62a9960a64770289163989",
+            "temporary stipend": "11633198"
+          }
+        }
+      },
+      "operating_paused": true,
+      "production_approved": false,
+      "rc1_bound_vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596",
+      "rc1_peers": "f13f6982d689cb39b9b016ceebf5fff428df6e677af85671e029a94ccd0996e0",
+      "ready": "2cd17c121ce0730057b202bbb5abc27e2e18233daa41b1071a4ccefae771c8ec",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "scope": "Offline fixture. Isolated gasleft deltas only.",
+      "sealing": false,
+      "separate_stipend_branch": {
+        "deferred": 1,
+        "owner_fallback": 1,
+        "paid": 29,
+        "payout_gas": 500000
+      },
+      "source": "e933256895f32a86cf2341efa9899d9539c9e14d9684bd6c8a02deeff966e355",
+      "submitted_transactions": 0,
+      "template": "a51d0b1f8924b89c8270da7220b38ee35936a92756cc7ce866bdb927236575e9"
+    }
+  },
+  "compiler_output": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+  "deployment": false,
+  "evidence_limits": [
+    "Single funded bucket. Three additional reservations only in the parked case. One synthetic destination with the same pair and different fee. Finite trading sequence at controlled time. No selected live pool, reserve assurance at future depth, simultaneous user traffic or field operation.",
+    "Seven local estimate pairs use 20 percent entry or 25 percent maintenance padding. No full wallet fee, billing, provider or real approval evidence.",
+    "Synthetic callbacks and direct calls. No proof for arbitrary receivers, escrow governance, proxy upgrades, code inspection or a live OpenSea order. Unpaid rights can remain inaccessible to an incompatible holder.",
+    "No adoption, signature, chain submission, public configuration, release change or independent audit."
+  ],
+  "graph_sha256": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+  "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+  "original_nonpasses": [
+    "First local move stopped at Windows TCP owner inspection. Recovered with PID verification intact in a fresh directory.",
+    "First parking harness treated enum slot 2 as Parked. Corrected the assertion to 4 from ZZZTypes and verified both raw assets plus fee split and remainder on a new branch. No protocol change."
+  ],
+  "previous_recovery_sha256": "4a7744b1f43baae7807f954fa732f9f4caf277cc8546aa44b22ee9f7b88aae41",
+  "private_result_sha256": {
+    "active_move": "8dde1824ea36d1f06991dbde1082b5a2815ba9e048843eb8875407b1344a46ec",
+    "checkout": "03ef5ad6ee743acfbfacd502c631fd4fd2aa041c3664de1980d9b44351147a1b",
+    "claim": "e5dd8c425db949e5d3f730ace3c40dcc943f7b286e074c51a232cf4392420f38",
+    "park_then_resume": "ab75f59a72d7af00131f4c9d4cdaaa30a9c7915901dd605f9a79a5b036d54bd9",
+    "principal": "57f722b0edb5662af7b59bc2c67989ccd230a4b4712fe03cd219f1037d982145"
+  },
+  "production_approved": false,
+  "reference_manifest_sha256": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "reproduction": {
+    "anchors": "graph and probe in each move result bind the original fixture and comparison inputs. checks.rc1 binds the candidate. Fee values use v4 raw units. Word pairs follow native ETH then ZZZ, in smallest units. The three USD fields are before, deployed and idle at 18 decimals.",
+    "claims": "rc_claim.py uses the private pre-notice primary RC1 allocation before redistribution. Etch a synthetic owner only in the harness. A separate branch tests paying just tokens and transferring before native recovery.",
+    "moves": "Use fresh output directories for rc_move.py and rc_park_move.py with the pinned vault_pair inputs and RC1 compiler output. Start from the two-leg 999-active predecessor on an owned local Anvil. Use RC1 on preparatory steps. Compare each selected call with the original Vault at the same predecessor. Compare traces excluding gas, events and projected writes. Sizing projections are not signed limits.",
+    "principal": "Use rc_receivers.py with the private fully allocated Ready snapshot and verified RC1 peers. Both Vault bodies run the same synthetic callback cases. The temporary policy branch is reverted before the default recovery branch. Reported gas is measured by gasleft deltas and excludes the outer wallet and provider overhead.",
+    "sale": "rc_mint.py uses the empty sale fixture with the RC1 Vault and pinned SeaDrop. One delegated allowlist proof, synthetic 250 bps fee. Two independent low-gas rejections precede success with both contract receivers. Frame allowances are not estimates."
+  },
+  "scope": "Isolated call projections and in-memory Forge fixtures. Different native ETH / fixed ZZZ v4 pool, same bucket. Principal, claims and mint use independent synthetic contract recipients.",
+  "script_sha256": {
+    "rc_claim.py": "7e2c2e62c521623fc07a2ea2d60b0502432b5c507a611aab2218e45c882e66de",
+    "rc_mint.py": "8549b509dc492b05a1afc7dbd53be854325657c3ffa33b48131daa1aa2035c8b",
+    "rc_move.py": "b076d9c64e527feab0dfb486e23e814afacab388d886c88ecf6e7135e63b895d",
+    "rc_park_move.py": "e01900ef17b631811e7b3c331d4310c9584a08522f8a7fb412b4893ca5dc48d6",
+    "rc_receivers.py": "e933256895f32a86cf2341efa9899d9539c9e14d9684bd6c8a02deeff966e355"
+  },
+  "sealing": false,
+  "submitted_transactions": 0,
+  "supporting_files_sha256": {
+    "rehearsal/popl-integrity/wrapper_exit.sol.inc": "a51d0b1f8924b89c8270da7220b38ee35936a92756cc7ce866bdb927236575e9",
+    "rehearsal/popl-offline/rc_emergency.py": "301734beba5ec20848ab9757b04d56d78a1ed8c837237c4be120d811eddb6ff0",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_nonce.py": "0e181858404e27d14d72f3dfb056f81ccb2b89e0d1ea92974e800ace95600cc6",
+    "rehearsal/popl-offline/vault_manual.py": "2570680f8b4e3ae30d6ecfa7e63b03b59f47c6141cfe307a1ea5bad105d965b4",
+    "rehearsal/popl-offline/vault_pair.py": "d331a7d6d48c91223d48ebd050e92ac768095aab5ffceac8724b17d190c66661",
+    "rehearsal/popl-offline/vault_runtime.py": "60a22664b9f8072839f4212da0a6681d194406b3d7f383c419f5ac3866e1d80d",
+    "rehearsal/v12-continuity/journey.py": "f39753d42ef3312cebe83a282b173ae38aa27655319af4c5b080dd4d7a611a4e",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-guard-graph/accounting.py": "679a4078ffc67e00b9774dd63b2f354615a0f593a0a9cac2a36bfd166e2c2acf",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-lifecycle/closing_fees.py": "d78fcf9681d59fe5ee55b203f2159a23d965f829376a7fb17aeea56cb04ba84c",
+    "rehearsal/v12-lifecycle/markets.py": "b05df12a4c7531fc8bb90fb0a621af6a72c09762931b8d83fa00d292096ae3be",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "rehearsal/v12-sale-content/checkout.py": "e34440eb0c9d26b933076c2b8b28d6dcbde5f468797bcf4e6f8d20ef095d81d3"
+  },
+  "tools_sha256": {
+    "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  }
+}

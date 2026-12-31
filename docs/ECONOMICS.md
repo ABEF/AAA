@@ -50,7 +50,7 @@ there is no USD-loss promise when closing without price feeds.
 
 ## Permanent capital
 
-Fresh [SeaDrop Mint2](OPENSEA_MINT.md) implements free TEAM mints and paid AL/public mints at the reviewed governed gross price(default0.05 ETH), with network gas separate. SeaDrop deducts the actual platform fee and pays the accepted creator recipient the net; no platform percentage or actual OpenSea onboarding is qualified yet. Neither mint proceeds nor fees become LP or holder rewards. The NFT/Vault callback receives0ETH, so `Vault.DormantMinted.mintPrice` is not the buyer's gross price on this path. Historical unbound direct mint forwards its reviewed price to the payee and remains an explicit test profile. See [qualification](OPENSEA_MINT.md#v12-checkout-decision). Contributions accept native ETH or fixed ZZZ only. Activation defaults to **$100 conservative original-source value** and growth to **$5**, governed for future contributions through ProtocolPolicy, subject to a higher pool minimum. The **captured marginal-LP floor is 97% at the default 3% limit**, with gas separate. Vault balancing and deployment share that budget; direct Entry3/review-policy2 also binds the caller maximum and exact entry-policy fingerprint. Incumbent LP, idle and compound cannot subsidize a newcomer. Stricter venue bounds remain. The immutable [Entry](ACTIVATION_ENTRY.md) authenticates exact source ingress, owner intent and measured USD through the actual Vault call. Its context preserves the original budget across the Vault balancing/deployment steps. Actual feeds/routes and selected-pool execution remain unqualified.
+The [V12 fixed-artwork sale](OPENSEA_MINT.md) uses the mint3 profile. It implements free TEAM mints and paid AL/public mints at the reviewed governed gross price(default0.05 ETH), with network gas separate. SeaDrop deducts the actual platform fee and pays the accepted creator recipient the net; no platform percentage or actual OpenSea onboarding is qualified yet. Neither mint proceeds nor fees become LP or holder rewards. The NFT/Vault callback receives0ETH, so `Vault.DormantMinted.mintPrice` is not the buyer's gross price on this path. Historical unbound direct mint forwards its reviewed price to the payee and remains an explicit test profile. See [qualification](OPENSEA_MINT.md#v12-checkout-decision). Contributions accept native ETH or fixed ZZZ only. Activation defaults to **$100 conservative original-source value** and growth to **$5**, governed for future contributions through ProtocolPolicy, subject to a higher pool minimum. The **captured marginal-LP floor is 97% at the default 3% limit**, with gas separate. Vault balancing and deployment share that budget; direct Entry3/review-policy2 also binds the caller maximum and exact entry-policy fingerprint. Incumbent LP, idle and compound cannot subsidize a newcomer. Stricter venue bounds remain. The immutable [Entry](ACTIVATION_ENTRY.md) authenticates exact source ingress, owner intent and measured USD through the actual Vault call. Its context preserves the original budget across the Vault balancing/deployment steps. Actual feeds/routes and selected-pool execution remain unqualified.
 
 The default shared bucket has one physical main; optional mode adds at most one
 Vault-owned residual in the same pool. NAV and harvest include both legs, not
@@ -71,6 +71,27 @@ yield target. Mixed/filled residual inventory stays valued and fee-eligible wher
 physically in range. [Composed multi-day evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/portfolio-long-horizon-20261102/VERIFICATION.md)
 is scoped contract execution, not a profit forecast or live-service rehearsal.
 
+### Reprice both positions before issuing shares
+
+For an existing bucket let `S` be the prior share supply, `I` the incumbent
+value at the final pool price and `F` the final attributed value. Measure
+both values in the same 18-decimal USD units. Include each position's
+actual inventory, idle assets and attributed compound amounts exactly
+once. Keep the incumbent share of compound fees earned during the entrant's
+swap in `I`. Do not credit unattributed Vault surplus.
+
+For positive `S` and `I`, issue `floor(S × (F − I) / I)`. Check the
+NFT and total supply deltas against that same integer. The remainder
+`F × S − I × (S + issued)` must lie in `[0, I)`. The initial deposit
+uses its own rule. The separate marginal LP floor still applies.
+
+In the [two-position RC1 fixture](../evidence/popl-offline-20261231/VAULT_RC_REPRODUCTION.json)
+a 0.055 ETH activation added $109.576545913567048394 of attributed value.
+After transfer, growth by 7.571628495292943854 ZZZ added
+$10.931792876006948640. Using pre-swap quantities changed the calculated
+issuance in both cases. Adding 1 ETH and 100 ZZZ of unrelated surplus
+left the correct results unchanged. These are synthetic prices.
+
 ## Collected local LP fees
 
 | Purpose | Share | Weight or destination |
@@ -79,6 +100,26 @@ is scoped contract execution, not a profit forecast or live-service rehearsal.
 | Collective | 10% | One equal share per activated canonical NFT, across pools |
 | Permanent compounding | 5% | Isolated attributed reinvestment reserve |
 | ZZZ buyback/burn | 5% | Isolated approved execution reserve |
+
+### Check both positions after an interruption
+
+Reconcile ETH and ZZZ independently. For a standalone collection with
+no other intervening operations, take both positions' actual gross fees
+in the asset's smallest units. Add the previous bucket remainder and
+divide by 20 using integer division. Each complete group funds 16 units
+for bucket shares, two for equal membership, one for compound and one
+for burn. The remainder of 0–19 units stays separately attributed in
+that bucket for a later collection. If membership, shares or the pool
+changes first, the separate incumbent-share rule below applies. A
+repeated collection with no new fees cannot pay a group twice.
+
+When reconstructing the exchange side, compute the change in fee growth
+inside each position's own ticks, multiply by that leg's liquidity and
+round down separately before adding the amounts. Reconcile with actual
+receipts. Never pool fee growth across different ranges. A pause can
+separate two harvests without stopping a transfer or a funded claim.
+Check both currencies and the owner at each payment. Follow the
+[restart procedure](OPERATOR_MANUAL.md#resume-harvesting-after-a-pause-or-owner-change).
 
 ### Fees during an LP increase
 
@@ -149,6 +190,32 @@ offline and without keys. Use `historical` for the original characterization
 or `math` for the independent rounding comparisons, each in its own directory.
 The harness uses an earlier mint and substituted dependencies. Test method
 gas includes fixture setup and cannot price an activation.
+
+### Check liquid reserves and new burn funding
+
+The [LP reconciler](OPERATOR_MANUAL.md#check-liquid-lp-balances-by-contract)
+checks both currencies independently. Each individual allocation tree's
+weight must match that bucket's shares. Collective weight must match
+eligible NFT count. Outstanding amounts from all individual trees, the
+collective tree and direct credits must add up to funded liabilities.
+Compare the actual reward balance with those liabilities plus unallocated
+LP units. A surplus in Fees cannot repair a shortage in Rewards.
+
+In the [RC1 exercise](../evidence/popl-offline-20261231/VAULT_RC_SETTLEMENT.json),
+both burn branches exhausted their designated amounts. The ETH swap
+itself generated 354,170,684,216 wei in new LP fees. With 19 wei of prior
+dust, the **next harvest** credited another 17,708,534,211 wei to buyback
+and carried 15 wei of dust. Thus a positive balance after a later harvest
+does not by itself indicate a missed burn. Confirm supply, token transfers,
+reserve debits and event order for the actual transaction.
+
+### Check the reserve across both collections
+
+In the [RC1 compound exercise](../evidence/popl-offline-20261231/VAULT_RC_REWARDS.json),
+the balancing swap earned 13,015,726,045,206 raw ZZZ units after the
+initial collection. The second collection left 650,786,302,260 units in
+the compound reserve for the next cycle. Check the [event sequence](OPERATOR_MANUAL.md#explain-a-nonzero-reserve-after-compounding)
+before treating a remaining balance as missing reinvestment.
 
 ### Allocation, reinvestment and claim timing
 

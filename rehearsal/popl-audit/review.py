@@ -5,10 +5,12 @@ source references are a screen only. Compiler-generated code, indirect calls,
 live immutable values and variable init arguments require separate evidence.
 """
 from collections import Counter, defaultdict
+import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
+import runpy
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -108,10 +110,23 @@ def shape(args):
     return '(' + ', '.join(map(describe, args)) + ')'
 
 
-def audit(capsule):
-    path = ROOT/'release/popl.json'
+def audit(capsule, *, vault_candidate=False):
+    path = ROOT/('release/vault-rc1/popl.json' if vault_candidate else 'release/popl.json')
     release = json.loads(path.read_bytes())
     pin = digest(path)
+    graph_path = 'rehearsal/v12-guard-graph/graph.json'
+    if vault_candidate:
+        # Reconstruct the changed service bytes independently of the supplied
+        # capsule. Never import code from the directory being reviewed.
+        tools = runpy.run_path(str(ROOT/'scripts/popl-vault-candidate.py'))
+        require(pin == tools['PIN'], 'Unreviewed candidate')
+        base = tools['base']
+        prior = json.loads(base['checked'](ROOT,base['MANIFEST'],base['PIN']))
+        service = {key:base['checked'](ROOT,key,value) for key,value in prior['service_sha256'].items()}
+        graph_path = tools['FOLDER']+'graph.json'
+        mapping = base['checked'](ROOT,graph_path,release['service_sha256'][graph_path])
+        service = tools['adapt'](service,prior['compiler'],release['compiler'],mapping)
+        require(base['hashes'](service)==release['service_sha256'], 'Candidate tool mismatch')
     receipt = json.loads((capsule/'POPL.json').read_bytes())
     require(release['production_approved'] is False and receipt['production_approved'] is False and
             receipt['offline_only'] is True and receipt['manifest_sha256'] == pin and
@@ -121,7 +136,7 @@ def audit(capsule):
     for key, prefix in [('service_sha256',''), ('website_sha256','web/v12')]:
         for filename, expected in release[key].items():
             require(digest(capsule/prefix/filename) == expected, filename)
-            if not prefix:
+            if not prefix and not vault_candidate:
                 require(digest(ROOT/filename) == expected, filename)
     profile = release['compiler']
     data = {}
@@ -137,7 +152,7 @@ def audit(capsule):
         require(sha256(src['sources'][name]['content'].encode()).hexdigest() == sha ==
                 digest(capsule/name) == digest(ROOT/release['sources'].get(name,name)), name)
     require(all(row['severity'] == 'warning' for row in out.get('errors',[])), 'Compiler diagnostic')
-    graph = json.loads((ROOT/'rehearsal/v12-guard-graph/graph.json').read_bytes())['instances']
+    graph = json.loads((ROOT/graph_path).read_bytes())['instances']
     require(len(graph) == 39, 'Graph instances')
     for row in graph.values():
         rt = out['contracts'][row['source']][row['contract']]['evm']['deployedBytecode']['object']
@@ -196,4 +211,9 @@ def audit(capsule):
 
 
 if __name__ == '__main__':
-    print(json.dumps(audit(Path(sys.argv[1]).resolve(strict=True)), indent=2, sort_keys=True))
+    cli = argparse.ArgumentParser(allow_abbrev=False)
+    cli.add_argument('capsule',type=Path)
+    cli.add_argument('--vault-candidate',action='store_true')
+    args = cli.parse_args()
+    print(json.dumps(audit(args.capsule.resolve(strict=True),vault_candidate=args.vault_candidate),
+                     indent=2, sort_keys=True))

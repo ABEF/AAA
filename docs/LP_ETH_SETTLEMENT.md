@@ -109,6 +109,16 @@ after binding. Supported new routes remain configurable; unsupported algorithms
 or a different immutable wrapper need compatible reviewed replacement code.
 A harmful governance-approved dependency remains an accepted trust risk.
 
+## Rebuild a changed conversion selection
+
+The [RC1 example](../evidence/popl-offline-20261231/VAULT_RC_REWARDS.json)
+started with four NFTs. One holder took the original ZZZ during a route
+pause. The old minimum of 3,820,430,338,596 wei then blocked the smaller
+swap. A fresh quote for three NFTs produced a minimum of 3,146,186,032,863
+wei with the same 1% limit. Actual output was 3,152,424,169,100 wei.
+[Reconcile and requote](OPERATOR_MANUAL.md#resume-lp-conversion-after-a-direct-zzz-claim)
+before resuming. These amounts belong only to the isolated fixture.
+
 ## Keeper configuration and scheduling
 
 `lp_conversion` is opt-in and disabled by default. Settings are `enabled`,

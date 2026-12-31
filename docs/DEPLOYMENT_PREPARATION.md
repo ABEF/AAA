@@ -28,9 +28,122 @@ are refused; the planner does not install packages or fetch replacement evidence
 
 ## Select the exact reviewed build
 
+### Assemble the optimized Vault candidate
+
+Use this procedure for **isolated RC1 review only**. The following
+[published assembly](#fixed-artwork-release-candidate) remains the reference.
+The [candidate manifest](../release/vault-rc1/popl.json) identifies the
+[Vault source](../release/vault-rc1/ZZZVault.sol) and [binding map](../release/vault-rc1/graph.json).
+The [assembler](../scripts/popl-vault-candidate.py) verifies the published
+inputs first and emits one complete directory. It changes the compiler
+allowlist, graph and consumer checks only inside that directory. The CLI
+for reviewing construction evidence is separately pinned in `POPL.json`.
+The baseline checkout continues to reject candidate artifacts.
+
+Use a trusted source checkout with installed pinned dependencies and the
+matching website. From the repository root set `$website` to the sibling
+AAA-website checkout, `$solc` to the reviewed Windows 0.8.26 executable,
+and `$rc` to a **new** private directory under an existing short path.
+The commands use no keys or RPC.
+
+~~~powershell
+python -I -B scripts/popl-vault-candidate.py --website "$website" --solc "$solc" --output "$rc"
+if ($LASTEXITCODE) { throw "Preserve the partial assembly and stop" }
+python -I -B scripts/popl-vault-candidate.py --website "$website" --verify "$rc"
+if ($LASTEXITCODE) { throw "Candidate file verification failed" }
+python -I -B rehearsal/popl-audit/review.py --vault-candidate "$rc"
+if ($LASTEXITCODE) { throw "Candidate call comparison failed" }
+~~~
+
+To reuse the exact reviewed full compiler stream, replace `--solc "$solc"`
+with `--compiler-output "$stream"` pointing to uncompressed standard JSON.
+The isolated check used that option after compiling the full input and a
+separate immutable-reference query. The earlier size probe is insufficient.
+Never supply a partial tree as executable input. Verify the complete
+directory before invoking any of its modules. A failed check ends the
+review. Preserve that attempt and use another empty destination after
+resolving the cause.
+
+| Check | Expected RC1 value |
+| --- | --- |
+| Profile | `guarded-fixed-artwork-vault-rc1` |
+| Manifest SHA-256 | `827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670` |
+| `guarded-v12/BUILD.json` SHA-256 | `fa186738369c55696ca2e16d9354090d8b2f72385caa216d9a075c9a9d01fbe5` |
+| Projection map SHA-256 | `fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286` |
+| Constructor and runtime limits | Vault 25,174 bytes with arguments and 23,810 runtime bytes. All 49 gates pass. |
+| Map | 39 instances, 1,141 immutable words. Vault has 25 Access, 2 migration budget and 1 chain ID word. |
+| Public interfaces | 40 types, 948 functions, 40 constructors and 13 receive rows. Unchanged selectors, mutability, inputs and outputs. |
+
+The [integration evidence](../evidence/popl-offline-20261231/VAULT_RC.json)
+pins the input, output and independent compiler query. The map inventory
+hash covers the sorted compact JSON mapping of the 39 roles to contract
+names. Each substituted word must have a unique location and the correct
+value. All other runtime templates and offsets matched. On the synthetic
+graph the bound trial runtime and constructor bytecode match the
+[execution comparison](#compare-the-smaller-vault-offline), so the prior
+limited gas and rights results apply to the same bytes and fixture only.
+
+The fresh Slither scan analyzed 235 compiled definitions, excluding
+dependency findings. The [review](../evidence/popl-offline-20261231/VAULT_RC_STATIC.json)
+binds 591 findings to these sources. The 535 unchanged direct contexts
+retain their original scope. The 54 Vault contexts and two executor reports
+were reassessed. Fewer reports than the prior 598 do not establish risk
+reduction. Retain the incumbent share-supply checks, before/after balance
+measurements and callback assumptions for independent assessment. The
+25 compiler warning codes and messages persisted.
+
+For an isolated consumer comparison use the original pinned synthetic
+files only. `$reference` is the published capsule, `$request` the private
+constructor fixture, `$originalPlan` its original one-change comparison,
+`$population` the population receipt, `$context` its continuation context,
+and `$result` a new private JSON path. Missing fixtures block this specific
+comparison. Never substitute live records.
+
+~~~powershell
+python -I -B rehearsal/popl-offline/vault_rc_review.py --capsule "$rc" --original "$reference" --request "$request" --prior "$originalPlan" --population "$population" --context "$context" --output "$result"
+if ($LASTEXITCODE) { throw "Candidate integration review failed" }
+~~~
+
+See [RC1 operator boundaries](OPERATOR_MANUAL.md#review-vault-rc1-without-adoption)
+for profile selection and stop conditions. The [RC1 recovery rehearsal](OPERATOR_MANUAL.md#rc1-recovery-checks)
+matched the two synthetic 39-contract graphs, the new destination commitment,
+both handoff outcomes, manual recovery and principal payouts. Require
+fresh checks against real addresses, constructor execution, authority
+history, custody, wallet budgets and provider fees before adoption.
+
+### Verify the RC1 Git inputs
+
+The baseline checker covers `release/popl.json`. RC1 separately checks `release/vault-rc1/popl.json` and also
+requires the candidate builder, compiler helper, construction checker,
+Vault source, graph and manifest. Run the [operator commands](OPERATOR_MANUAL.md#reproduce-rc1-from-both-repositories)
+with trusted inputs and no running writers. Use standard Git directories
+with no alternate index, work tree or object database environment overrides.
+
+| Stage | Required evidence |
+| --- | --- |
+| Reference | Exactly 2,465 files with the pinned RC1 manifest, generated artifacts and website assets. |
+| Git selections | 249 contracts-repository inputs and 2,179 website inputs. Both selections must still agree after review. |
+| Reassembly | A fresh output directory, 39 installed dependencies matching the pins, and the reference compiler stream. Verify the assembled tree again. |
+| Release | Record both actual commits and verify clean published checkouts. Check compiler reproduction, auxiliary scripts, operating configuration and approvals independently. |
+
+Both `index` and `head` compare only the required paths. Adding `--output`
+materializes selected files and rebuilds on a match. Without it there is no
+rebuild. The compiler stream is reused. Keep the original build evidence.
+
+In the [RC1 review](../evidence/popl-offline-20261231/VAULT_RC_REPRODUCTION.json),
+the local AAA index and `afa3c9c6` lacked `scripts/popl-vault-candidate.py`,
+`rehearsal/popl-offline/compile_release.py` and `ZZZVault.sol`, `graph.json`
+and `popl.json` under `release/vault-rc1/`. The website index and `2a2c672c`
+matched all selected inputs. An isolated index containing the five files
+reproduced the candidate. A Windows checkout with automatic conversion
+changed 139 of 313 selected build and review files before the new path
+rules, including 118 assembly inputs. All 313 matched after the rules.
+Preserve LF explicitly where required and preserve mixed or CRLF bytes
+exactly on the listed paths. Avoid blanket renormalization.
+
 ### Fixed artwork release candidate
 
-Use **one PoPL release** for every fresh review. Its compiler identity is
+For the published reference use **one PoPL release** throughout the review. Its compiler identity is
 `guarded-fixed-artwork-20261214` with mint3, Policy2, accounting7, payload7 and
 canonical V12. Those identify different interfaces in a single release.
 Use the [source manifest](../release/popl.json) with SHA-256
@@ -237,7 +350,7 @@ python -I -B "$g/review.py" --build $newBuild --input $review --input-sha256 $re
 if ($LASTEXITCODE -ne 0) { throw "Guarded review refused" }
 ~~~
 
-Require 39 exact constructor lengths, 1,166 immutable offsets, 124 expected
+For the published build require 39 exact constructor lengths, 1,166 immutable offsets, 124 expected
 reads, the expected graph digest and the correct sender. Changing only
 governance in the isolated control changed the Access constructor and expected
 read digest while **every projected runtime hash stayed identical**. Verify
@@ -300,6 +413,22 @@ with `python -I -B rehearsal/v12-guard-static/review.py --check`. Add
 `--export $newPrivateFile` for the individual dispositions. Prior matches
 cover directly referenced bytes only. Recheck transitive dependencies and
 get independent review of the final code and configuration.
+
+### Check the RC1 Vault constructor
+
+For the candidate, use `scripts/check-v12-construction.py` **inside the
+verified RC1 assembly** with its matching capsule. The published checker
+below pins a different manifest. Compare the Vault creation input, returned
+code, Access, chain ID and `Vault.migrationBudget()` to the reviewed graph.
+Verify both the budget's address and runtime. A compatible substitute
+passed the simulated constructor but failed the independent review.
+
+The [RC1 check](../evidence/popl-offline-20261231/VAULT_RC_SETUP.json)
+evaluated the changed initcode in memory and reused the other 38 returned
+bodies. The 25 direct and 14 nested records and 19 bindings were synthetic.
+Retain real creation traces, receipts, getters and gas for the later check.
+[Compare the unsigned setup](OPERATOR_MANUAL.md#compare-rc1-setup-before-any-write)
+separately before making any configuration changes.
 
 ### Compare all construction records with the reviewed inputs
 
@@ -388,24 +517,293 @@ and types, selectors and mutability. Check examples, authority and semantics
 separately. A mismatch stops adoption. Regenerate from independently verified
 inputs and preserve the failed attempt. Never edit a stored result to match.
 
-The pinned Solidity 0.8.26 output contains 25 warnings. The transient-storage
-warning concerns transaction-wide lifetime. Review the clearing in
-`ZZZContributionPricing._clear`, `ZZZOracle.endExecution` and
-`endManagerExecution`, including a borrowed scope returning to its owner.
-The tightest runtime margins are 32 bytes for Vault, 69 for MigrationBudget
-and 94 for RoyaltyRewards. Check actual deployment arguments and constructor
-output for every instance, especially dynamic strings and royalty data parts.
+The pinned Solidity 0.8.26 output contains 25 warnings. Apply the
+[warning, assembly and size review](#review-warnings-and-assembly-against-the-captured-build)
+before accepting a source change. Preserve all diagnostic locations.
 
-Recheck the [compiler advisory list](https://docs.soliditylang.org/en/latest/bugs.html)
-at every freeze. The 19 December screen used via-IR and disabled the Yul
-optimizer. SOL-2026-10 and -7 list a Yul optimizer condition, -9 and -5
-require the legacy pipeline, and -3 and -1 were introduced after this version.
-The AST contained no recursive struct declarations or named arguments in
-`require` error calls for -8 and -6. No cycles appeared in direct declaration
-references for -4 and -2. This does not resolve indirect calls, virtual
-dispatch or generated Yul. Independently review spill behavior and the
-storage-boundary conditions for SOL-2025-1. Retain the independent compiler
-and bytecode review gate before release.
+### Reproduce the published compiler and inspect generated calls
+
+Use the [published release pair](#check-a-published-release-pair), guarded
+assembly and [locked package comparison](DEVELOPMENT.md#check-the-selected-solidity-packages-offline).
+The release comparison above reused the previous compiler output. This
+additional check runs the exact SHA-256-pinned Windows Solidity 0.8.26 binary.
+Use a trusted checkout of the two review scripts and an absent private
+capture directory under an existing parent. Use a short path with ample free
+space. No RPC, compiler download, installation or deployment is involved.
+
+```text
+python -I -B rehearsal/popl-offline/compile_release.py --assembly REVIEWED_ASSEMBLY --solc SOLC_EXE --output NEW_CAPTURE
+python -I -B rehearsal/popl-offline/screen_release.py --assembly REVIEWED_ASSEMBLY --capture NEW_CAPTURE
+```
+
+1. Require both commands to exit zero. The first rebuilds the exact compiler
+   input from 101 files and compares the full output hash. A receipt named
+   `complete.json` is written only after all additional compiler calls finish.
+   Keep the private captures together. Preserve partial output on failure.
+   Use a new directory for a fresh run.
+2. The second binds the capture to the [compiler evidence](../evidence/popl-offline-20261231/COMPILER.json).
+   Check all 49 reviewed size records. Diagnostic requests select extra outputs
+   in bounded groups. Their ABI and both creation and runtime bytecode must
+   equal the normal output. The six separate read helpers compare ABI and
+   creation bytes to their own artifacts. They have no deployment approval.
+3. Check source triggers and both generated Yul trees per code object. Nested
+   contracts can recur in several groups. Object totals include these copies.
+   A changed guard size is a signal for review, not a financial loss or proof
+   of a compiler defect. Keep all compiler warnings for review. Actual
+   constructor inputs and returned code still need separate size checks.
+4. Stop on changed bytes, a missing group, unexpected compiler settings,
+   recursive generated calls or a newly detected source condition. Compare
+   original inputs, tool and capture hashes. Do not repair a partial receipt,
+   widen a budget or switch compilers to make the check pass. This is an
+   offline gate with no service restart.
+
+Recheck [Solidity's published advisories](https://docs.soliditylang.org/en/latest/bugs.html)
+at every freeze. The following scope applies to the selected compiler only.
+
+| Advisory | Interpretation for this build |
+| --- | --- |
+| SOL-2026-11 | No `runtimeCode` member access was found. All compiler sources are Solidity. A direct creation reference alone does not establish this trigger. |
+| SOL-2026-10 and -7 | Their Yul optimizer condition is absent. Solidity 0.8.26 still runs a minimal pass and may relocate stack values. See [YulStack](https://github.com/ethereum/solidity/blob/v0.8.26/libyul/YulStack.cpp#L152-L185) and the [optimizer sequence](https://github.com/ethereum/solidity/blob/v0.8.26/libyul/optimiser/Suite.cpp#L149-L197). |
+| SOL-2026-9, -5 and the legacy variant of -8 | Require the other code generation pipeline. This build uses via-IR. |
+| SOL-2026-8 via-IR and -6 | Screen the full AST for recursive struct references and named arguments inside `require` errors, including declarations outside ordinary functions. |
+| SOL-2026-4 and -2 | Both concern recursive call patterns. Inspect generated calls across dispatch, modifiers and compiler helpers within each object, before and after optimization. Review [stack relocation](https://github.com/ethereum/solidity/blob/v0.8.26/libyul/optimiser/StackLimitEvader.cpp) separately when the compiler or graph changes. |
+| SOL-2026-3 and -1 | Introduced after 0.8.26. |
+| SOL-2025-1 | Check declared layout extents, explicit storage stores and storage-pointer assignments. Dynamic storage placement and manual assembly still require independent review. |
+
+The published source check found 107 source units including six read
+helpers. The 184 generated object occurrences in each pass had no detected
+recursive function names. Eight increases in reserved memory reduce to six
+distinct runtime objects after counting embedded copies once. The increases
+were 96 bytes each for CustodyValidation and PortfolioPolicy, 288 for Vault,
+384 for LPBalancer, 512 for LiquidityManager and 736 for LPPositionExecutor.
+The highest declared storage slot was 52. This excludes dynamically
+addressed payloads. See the [eight explicit writes](#transient-and-persistent-storage).
+
+The [focused controls](../rehearsal/popl-offline/screen_checks.py) cover
+intersecting cycles, indirect dispatch, object scope, source triggers,
+storage extent, artifact differences and a rewritten capture index.
+The screen pins the original 17 diagnostic request and output records in
+`complete.json`. A changed record requires a new reviewed capture. Never
+edit the digest to accept an unexplained difference.
+
+The check cannot independently validate the compiler that emitted its inputs
+or prove correct execution. Preserve the independent review gate.
+
+### Review warnings and assembly against the captured build
+
+Use the trusted release tools with the original private capture. No network,
+compiler or signer is needed for these three commands.
+
+```text
+python -I -B rehearsal/popl-offline/assembly_review.py --assembly REVIEWED_ASSEMBLY --capture NEW_CAPTURE
+python -I -B rehearsal/popl-offline/transient_words.py --capture NEW_CAPTURE
+python -I -B rehearsal/popl-offline/assembly_checks.py --assembly REVIEWED_ASSEMBLY --capture NEW_CAPTURE
+```
+
+Compare parsed results with [assembly and sizes](../evidence/popl-offline-20261231/ASSEMBLY.json)
+and [transient copy checks](../evidence/popl-offline-20261231/TRANSIENT.json).
+Run the controls when changing these checks. Preserve the previous build and
+stop on a mismatch. The list records source byte offsets and lengths, including
+library bodies that may never reach deployed code. The six wallet helpers are
+separate constructor-only read tools. Source counts do not measure execution.
+
+#### Disposition of all 25 diagnostics
+
+Locations below refer to the assembled compiler inputs. A changed location,
+subject or type requires review even when the warning count stays constant.
+
+| Code | Sites | Disposition for this build |
+| --- | --- | --- |
+| 2519 ×4 | ExactRoyaltyAllocation 61, 75, 89, 94 | Local `rounds` parameters and named returns carry the enrollment coefficient. They do not invoke the `rounds(Book)` getter. Keep the wide spill semantics. Rename locals on a justified rebuild. |
+| 2519 ×4 | RewardsCanonical 137, 150, 181, 196 | Each asset and seed branch returns before the node branch. Each `r` has its own record type. Keep row ordering, exact import lengths and node checks. Distinct local names would improve readability. |
+| 8760 ×3 | ProtocolPolicy 92 | All three gas inputs share getter names. The setter bounds and stores the inputs in payout, source, sync order, then advances the revision. Keep the public argument names and generated clients aligned. Verify the separate royalty balance limit too. |
+| 5667 ×2 and 2018 ×2 | ContributionPricing 366 and MigrationBudget 444 | Both compatibility reads return zero regardless of bucket. There is no separate foreign compound component. Keep the inputs and view ABI. Use [current share issuance](ARCHITECTURE.md#entry-and-membership). |
+| 2018 ×1 | Membership 96 | The eligibility ledger reports zero assets for handoff. Its view getter can stay compatible. |
+| 2018 ×8 | FeesCanonical 138, Membership 97, NFTCanonical 141/213, RewardsCanonical 125/236, VaultCanonical 202/335 | These capture, settle or activate hooks validate state without writing in these implementations. They share lifecycle semantics with mutating peers. Retain the calls, access checks and published mutability. |
+| 2394 ×1 | ContributionPricing 185 | Transaction-scoped storage needs explicit cleanup between calls. Review both owners and every borrowed execution below. |
+
+#### Transient and persistent storage
+
+[Transient storage](https://eips.ethereum.org/EIPS/eip-1153) survives successful
+returns in the same transaction. A reverting frame rolls back its changes.
+One warning covers a wider surface of 15 blocks in Pricing and Oracle.
+
+- Entry captures a basis before pulls and approvals. Budget checks the active
+  Entry context. Three Vault NAV checkpoints advance the contribution phase
+  from 1 to 4. Direct completion clears at finish. Entry reaches phase 5,
+  resets approval, checks balances and owner, then calls `endEntry()`.
+  Pricing ends Oracle execution, clears each three-word price mark and
+  clears the bounded asset list and all 13 basis words.
+- Ordinary maintenance and explicitly priced manual operations use Pricing's
+  matching bucket start/end. The manager either owns its scope or borrows
+  Pricing's scope for the Vault. It validates both sides of the swap and the
+  actual settlement. A pending swap blocks completion. Owned completion
+  clears the record. Borrowed completion returns control to Pricing, retaining
+  the outer proof. Only destination liquidity can subsequently change under
+  that exception. The explicit governance bypass remains separate.
+- Oracle stores exactly 49 ABI words plus a length. Controls occupy 0–6,
+  round hashes 7–10, fingerprints 11–12, bounds 13–16, decimals 17, markets
+  18–35, flags and destination 36–39, and venue 40–48. The quote path needs
+  0–6, 11–17 and pending flag 38. The full path also reads both nested market
+  pointers and the venue. Review the actual loaders. The unused
+  `_executionWord` and `QUOTE_*_WORD` declarations do not enforce offsets.
+- The [copy model](../rehearsal/popl-offline/transient_words.py) exercises the
+  selected Yul loops with separate memory addresses, two records, a full
+  34-entry list, price bounds and zero marks. It assumes the reviewed nested
+  pointer layout and supplies the slot bases. It cannot establish compiler
+  correctness, caller permissions, EVM rollback, target fork support or gas.
+  For a changed release check two successes, a caught revert followed by
+  success, nested callback refusal and borrowed return **inside one transaction**.
+  Reading an empty scope in the next block cannot prove cleanup.
+
+The eight explicit persistent writes rely on the following typed storage.
+
+| Sites | Invariant to recheck |
+| --- | --- |
+| ExactLPAllocation ×3 | Rewards owner and collective roots 5 and 6. Carry has adjacent packed and wide slots. Low values at or above `2^128−1` use the wide slot. Returning to compact clears it. Preserve high and low phase independently of money. |
+| ExactRoyaltyAllocation ×4 | Royalty root 8 holds packed and wide rounds. Bit 255 selects the wide value at `2^223` rounds. A stale spill after coefficient wrap is ignored without its tag. Root 51 holds cohort rounds and four bitmap words. The caller must enforce strictly increasing ends in 1–1,000. Liability addition stays checked. |
+| RoyaltyRewards ×1 | Root 16 stores three 16-bit fields at 0, 16, 32 and a flag at bit 48. Each write relies on bounded values fitting its mask. Keep [actual widths](EXACT_ROYALTY_ALLOCATION.md#royalty-status-word-correction) and recheck all five caller sites on any change. |
+
+#### Memory, calls and return data
+
+The inventory covers 47 project blocks, 75 dependency blocks and 14 helper
+blocks. The [memory-safe annotation](https://docs.soliditylang.org/en/v0.8.26/assembly.html)
+is a compiler promise. Its presence does not prove a block respects it.
+
+- Oracle, spot and Pyth adapters check external success and expected lengths
+  before copying. The round decoder requires exactly 160 remaining bytes,
+  including when reading the tail of a 320-byte proof. Preserve wide-word
+  validation, signed tick extension, address masks and narrow fee fields.
+- Activation isolates a royalty sync with a four-byte failure copy. Its token
+  balance read accepts at least 32 bytes and uses one word. Check the
+  [two gas allowances](OPERATOR_MANUAL.md#royalty-currency-outage-and-recovery)
+  together. Ordinary token settlement has a different call and failure path.
+- Balancer checks a 196-byte quote revert and selector before copying 192
+  bytes and validating the decoded market. Entry bubbles Vault failure bytes.
+  Solidity can allocate the original revert data before those blocks run.
+  SafeERC20 can also bubble token errors. A bounded decoded result gives no
+  universal gas guarantee for untrusted token or venue code.
+- Package blocks also cover numeric rounding and signed deltas, pool key
+  hashing, token transfers, error bubbling, strings and Base64 scratch space.
+  Keep exact package pins and verify real dependency behavior separately.
+  The read helpers use fixed return shapes, bounded static calls and explicit
+  failure or row status. Preserve off-chain checks of chain, plan, identity
+  and amount. No helper is a deployable protocol module.
+
+#### Runtime and creation margins
+
+Use the project ceilings of 24,576 bytes for [returned runtime](https://eips.ethereum.org/EIPS/eip-170)
+and 49,152 for [initcode with arguments](https://eips.ethereum.org/EIPS/eip-3860).
+Confirm target chain rules independently. The 49 compiler gates include
+templates. Below are the tight executable runtimes, the two tightest creation
+budgets and both actual data payload sizes reconstructed offline.
+
+| Contract | Runtime bytes | Space left | Initcode with arguments | Space left |
+| --- | ---: | ---: | ---: | ---: |
+| Vault | 24,544 | 32 | 26,083 | 23,069 |
+| MigrationBudget | 24,507 | 69 | 25,343 | 23,809 |
+| RoyaltyRewards | 24,482 | 94 | 25,485 | 23,667 |
+| LiquidityManager | 24,459 | 117 | 48,606 | 546 |
+| CanonicalHandoff | 24,400 | 176 | 25,090 | 24,062 |
+| AccessController | 10,916 | 13,660 | 48,562 | 590 |
+| Royalty data part 0 | 24,576 | 0 | 25,095 | 24,057 |
+| Royalty data part 1 | 883 | 23,693 | 1,415 | 47,737 |
+
+Vault's constructor has three fixed words. Their values do not change the
+96-byte argument length. NFT's string is dynamic and still needs its exact
+final encoded length. The factory splits 25,453 creation bytes at 24,573
+and prepends `5f5ffd` to each part. Its first part is full by design.
+Verify both returned bodies and code hashes. The 62-byte carrier template
+does not describe either returned body. Evidence SHA-256 digests are offline
+file checks. Use Ethereum code hashes for the factory and deployed readback.
+
+[One isolated experiment](../evidence/popl-offline-20261231/VAULT_PROBE.json)
+factored 26 references to the immutable migration budget through a private
+getter. External validations remain in place. The pinned compiler produced
+23,810 runtime bytes and 25,174 initcode bytes including arguments. This saves
+734 runtime bytes and leaves 766. The public ABI and normalized storage layout
+matched. The [probe](../rehearsal/popl-offline/vault_probe.py) changes only the
+in-memory compiler request and outputs measurements. Use the same `--assembly`,
+`--capture` and `--solc` inputs only when revisiting this experiment.
+
+### Compare the smaller Vault offline
+
+**Keep the published Vault in the reference release.** The [runtime comparison](../evidence/popl-offline-20261231/VAULT_EQUIVALENCE.json)
+extends the size experiment. The `runtime_equivalence_verified: false` field
+belongs to the earlier size-only result. The later comparison establishes
+agreement on specific executions. The two bytecodes and the values returned by
+`CanonicalHandoff.deploymentCommitment()` differ even at identical addresses.
+
+The compiler identified 26 reads across 21 functions. Each new call resolves
+to the same private, zero-argument getter returning the original immutable.
+Inlining just those reads and removing the helper recovered the original
+source byte for byte. The diagnostic build with syntax trees reproduced the
+measured Vault artifact. The helper does not cache a budget response. Keep
+each external validation, balance comparison and callback check intact.
+
+| Workload | Release padded gas | Trial padded gas | Trial margin |
+| --- | ---: | ---: | ---: |
+| Highest entry, ZZZ activation | 27,634,071 | 27,635,157 | 4,364,843 of 32M |
+| Highest maintenance, two-position replacement | 14,687,965 | 14,688,839 | 9,311,161 of 24M |
+
+Across 61 pairs, observed gas used was unchanged for 37 and increased by
+up to 918 for 24. Estimates rose by up to 933 before padding. Use a fresh
+estimate for the exact artifact and state, rounded up with full 20% entry
+or 25% maintenance padding. Never substitute trace usage or the old allowance.
+The six cold controls also matched at the release's original padded limits.
+
+#### Reproduce the comparison
+
+Use only the original private synthetic fixture and verified local tools.
+Work from the repository root in an isolated checkout with short paths.
+Keep the capture, restored state, compiler outputs and traces private.
+An absent input is a blocked comparison. Do not fetch a live state or
+substitute a different graph. Use the original release assembly, reference
+compiler capture from above and a different unused output path for each step.
+
+```text
+python -I -B rehearsal/popl-offline/vault_runtime.py --assembly REVIEWED_ASSEMBLY --solc SOLC_EXE --output NEW_TRIAL_JSON
+python -I -B rehearsal/popl-offline/vault_reads.py --assembly REVIEWED_ASSEMBLY --capture NEW_CAPTURE --probe NEW_TRIAL_JSON --solc SOLC_EXE --output NEW_READS_JSON
+python -I -B rehearsal/popl-offline/vault_cold.py --capture NEW_CAPTURE --probe NEW_TRIAL_JSON --cache Q03_CACHE --population POPULATION --prior MEASURED --anvil ANVIL_EXE --output NEW_CASE_DIR
+```
+
+- `Q03_CACHE` contains `population-002/CONTINUATION_CONTEXT.json`.
+  `POPULATION` holds the pinned population receipt, private genesis and
+  accounts. `MEASURED` contains the authenticated compressed reference
+  simulations. Use the pinned Windows Anvil and a fresh PID-checked
+  loopback child for each scenario. Never attach to a running node.
+- Use the last command's arguments with the relevant script and a fresh
+  directory. `vault_cold.py` checks four entries, compound and consolidation.
+  `vault_fixed_gas.py` isolates the original allowance. `vault_edges.py`
+  checks refusals and recovery with one or 64 failed currency reads.
+  `vault_lifecycle.py` needs the original `cache-lifecycle-timing-1/private-merged.json`
+  and follows eight simulated days from one to two positions, replacement
+  of both, then return to one. `vault_manual.py` checks residual close,
+  parking and guarded resume. `vault_exit.py` checks closure and all 32
+  allocation batches, ending before distribution.
+- Require zero exit and a fresh `result.json` for each requested simulation.
+  Match graph, predecessor, three immutable getter values and distinct
+  commitments. The trial overrides only Vault code on the same simulated
+  state. The [comparison harness](../rehearsal/popl-offline/vault_pair.py)
+  compares ordered calls, values, results, errors and logs, separating gas
+  fields. It compares raw state changes after verifying the differing Vault
+  predecessor code and checks the projected state. Reverts must roll back.
+  A Windows TCP ownership refusal stopped the first attempt before simulation.
+  Retain the refusal and the check. Fix access to the local process inspection
+  facility and use a new directory. No signing or service restart is involved.
+
+The [RC1 build](#assemble-the-optimized-vault-candidate) integrates this exact experiment.
+**Before any adoption**, independently review its static
+findings, constructors, immutable offsets, target runtime hashes, consumer
+pins and peer commitments. The [isolated RC1 results](../evidence/popl-offline-20261231/VAULT_RC_RECOVERY.json)
+apply only to the synthetic import, funded abort, emergency and payout
+branches tested. The [RC1 cutover and recipient evidence](../evidence/popl-offline-20261231/VAULT_RC_CUTOVER.json)
+adds active and parked moves between synthetic ETH/ZZZ pools, a move back,
+deferred principal, claims and delegated mint callbacks. Verify the selected
+market, actual wallet and escrow code, code-sensitive receivers and provider
+gas and fees separately.
+These comparisons cover neither arbitrary low gas nor every reachable
+state. Never reuse an earlier approval, checkpoint or journal for new code.
 
 ## Inputs and outputs
 

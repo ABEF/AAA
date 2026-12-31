@@ -26,10 +26,9 @@ sources and callbacks through settlement and final LP checks. It never chooses
 another trade or lowers a caller floor. The earlier `da24f65` manual rejection
 and gas measurements retain their [historical scope](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/manual-recovery-rehearsal-20261115/REVIEW.md).
 
-Current [accounting7 / portfolio2](POSITION_V7.md) source candidate with mint2/
-canonicalV10 and optional execution-price1/LP-routing3. The original portfolio
-implementation began on30October under accounting6; its earlier evidence retains
-that source scope.
+The selected [accounting7 / portfolio2](POSITION_V7.md) candidate uses mint3,
+canonical V12, ProtocolPolicy2, execution-price1 and LP-routing3. Earlier
+accounting6 and mint2 / canonical V10 checks retain their original scope.
 **Undeployed; production NOT APPROVED.** Normal size/runtime gates, scoped offline
 checks and local actual-v4-core integration pass within their
 [recorded scope](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/residual-operations-20261031/VERIFICATION.md).
@@ -151,6 +150,26 @@ protection; deliberate governance changes retain their manual exception.
 [Emergency recovery](EMERGENCY_REBALANCE.md) remains separate, paused and
 manually governed; optional financial bypass can lose almost all principal.
 
+### Ordinary adjustment at the threshold
+
+The [RC1 replay](../evidence/popl-offline-20261231/VAULT_RC_SAFETY.json)
+tested rising and falling ZZZ prices separately after the 43,200-second
+cooldown, with no pending mode or range change. External fixture trades
+moved the still-active main from 84.99% to 85.01% of the actual rounded
+centre-to-boundary price distance. Movement of either price alone failed
+to establish the required same-side evidence.
+
+Each direction kept a 300-second sample gap and restarted at 301. It refused
+execution at 599 seconds and reached readiness at 600. Reference disagreement
+113 seconds into the wait stopped execution. The next confirmed observation
+cleared the record. A fresh sequence at 0, 240, 480 and 600 seconds followed
+by a controlled 300-second wait replaced both positions. Repeating the call
+failed. Both runs reconciled NFT ownership, shares and funded fee liabilities.
+
+These were [ordinary calls](OPERATOR_MANUAL.md#diagnose-an-interrupted-ordinary-rebalance)
+with controlled timestamps and prices. Verify service retries, actual sample
+inclusion, random delay persistence, gas and sustained execution separately.
+
 ## Optional main and residual portfolio
 
 Governance calls Policy `setMode(pool,bool enabled,reviewHash)`; default false.
@@ -214,6 +233,22 @@ closing both actual IDs until successful atomic merge into a single main. A
 failed merge leaves the old portfolio and rights intact; never remove a live
 residual from a reader/config to make single-mode status look applied.
 [Exact procedure](OPERATOR_MANUAL.md#optional-main-and-residual-mode).
+
+### Rehearsed mode change
+
+In [the isolated RC1 exercise](../evidence/popl-offline-20261231/VAULT_RC_CONTINUITY.json)
+governance disabled the residual and later enabled it again. Each request
+left the existing LP intact until a normal guarded adjustment. The keeper
+merged two positions into one after the cooldown. The reverse change
+failed one second early. After eligibility a trade moved spot, and the
+keeper refreshed the quote before restoring two positions. The old IDs
+were retired and the Vault owned each new position. All 1,000 holder
+records and both funded reward books reconciled.
+
+These were deliberate geometry changes. They exercise neither the ordinary
+85% market trigger nor the randomness of the keeper delay. The delays
+were simulated. Use [the changeover checks](OPERATOR_MANUAL.md#confirm-a-change-from-two-positions-to-one-and-back)
+and requalify execution with the selected pool.
 
 ## Execution venue selection
 
@@ -324,6 +359,26 @@ passed the adjacent-head test on a fresh isolated graph. The subsequent
 [keeper loop check](../evidence/v12-keeper-wakeup-20261231/RESULT.json)
 also covers a deadline crossed during a harvest review. The strict
 300-second gap still applies if inclusion is late.
+
+### Count the trader's own NFT exposure
+
+At the same opening prices, the [offline attribution](../evidence/popl-offline-20261231/HOLDER_EXPOSURE.json)
+reconciled both owners at the start and after each of four adjustments.
+The trader's 999 NFTs changed by −$13,240.60716384 in marked principal and
+funded LP rewards. The other NFT changed by −$23.39589464 after subtracting
+its two contributions. Together they reconcile to −$13,264.00305848. The trader's wallet and NFT holdings together changed
+by −$329,548.04 after trading and approval gas. Including the synthetic
+feed costs gave −$329,556.98. The keeper paid its own gas.
+
+For each cut, use current shares to value both legs, idle and compound.
+Read actual assigned personal and collective units separately. Do not
+apply today's ownership percentage to the entire fee history. The
+[offline calculator](../rehearsal/popl-offline/holder_exposure.py) combines
+the original five holder snapshots with gas from the separate paid replay.
+It assumes unchanged holder accounting across the matched runs. This
+measures changes in inventory at fixed marks. It excludes royalties,
+NFT resale value and setup costs. It cannot establish how much loss a
+trader caused, or predict results for a different market or holder mix.
 
 ### Matched V12 strategy comparison
 

@@ -1,0 +1,246 @@
+{
+  "compiler_output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+  "deployment": false,
+  "findings": [
+    "Q03 / MW01",
+    "Q05"
+  ],
+  "fixture_limits": [
+    "Narrower initial burn passed with test-only shadow warnings. Two subsequent harness builds exceeded compiler stack depth. Final split helper frames passed under unchanged settings.",
+    "Initial exit run exceeded the 185-second wrapper. The first helper revision exceeded compiler stack depth. Grouped test bookkeeping into helper calls and memory counters. No individual payment or claim calls removed.",
+    "The generated reserve capture retains two shadowing warnings in the local test only. No release source or compiler changes."
+  ],
+  "isolated": {
+    "afterexit": {
+      "active": 999,
+      "deployment": false,
+      "dormant": 1,
+      "fee_support": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+      "harness": "a5ce37a19370c8c52be05a32c9052aea5ea5e1db03e8eedab4d3cc50765a51ea",
+      "minted": 1000,
+      "observed": {
+        "LP ZZZ": "35288147656024881042",
+        "LP wei": "235268816599632281",
+        "paid ETH royalty": "4504",
+        "paid token royalty": "6007",
+        "principal ZZZ": "18780991464505508220777",
+        "principal receipts": "999",
+        "principal wei": "45898218774803917974",
+        "refusals": "9"
+      },
+      "physical_positions": 2,
+      "principal_batches": 32,
+      "production_approved": false,
+      "receipt": "0f98322826cd86ea342321c8078626d2e51e8d505cf0eef8cdae291d0cf20592",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "royalty_weight": 1499,
+      "scope": "Synthetic local RC1. Two original royalty assets, LP ETH and ZZZ, one bucket. Calls in one in-memory rehearsal, no real token qualification, provider, cold estimates, wallet execution, service or transaction submissions.",
+      "script": "243f44a5ae5dfcda14934b2f7421657b1f3528dcca006065b6248797e9a6c697",
+      "sealing": false,
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+      "template": "83175c27f4025a8976e63fbe753dbec35a3c697c8773f929f7dc2d4c5ae8a1e1",
+      "trader_fixture": "b80efe4eca37f0873bebf0381b9f432dbfe0875f9bf87127f96f72c78aabe940"
+    },
+    "books": {
+      "active": 999,
+      "captured_reads": 72,
+      "deployment": false,
+      "fee": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+      "harness": "a6c8c418c9b5ce86653eec7eaee160c65b9613c90a485aa9414f3a68b32c913f",
+      "observed": {
+        "ETH": {
+          "burn": "13070489811090372",
+          "compound": "1362389804567765",
+          "dust": "19",
+          "excess": [
+            "rewards_excess"
+          ],
+          "liabilities": "235268816599632262"
+        },
+        "ZZZ": {
+          "burn": "1960452647556937614",
+          "compound": "1927728011890695518",
+          "dust": "11",
+          "excess": [
+            "fees_excess"
+          ],
+          "liabilities": "35288147656024881031"
+        }
+      },
+      "positions": 2,
+      "production_approved": false,
+      "reader": "157fb33fc74d4053de4ddbe4d0fb02d29fe901032e0aee469c45aa0c35791884",
+      "receipt": "f04eeb5d633d3e707674910a3e80eb485601b792d0ef6d63f90662f3f6ebf228",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "scope": "RC1 in-memory two-leg trading, harvest and two donations, synthetic headers and transport.",
+      "script": "a33ddddffcfd0a99a81a7d3e77aef366131f53226ec8532d526f68d95032d778",
+      "sealing": false,
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+      "trader_fixture": "b80efe4eca37f0873bebf0381b9f432dbfe0875f9bf87127f96f72c78aabe940"
+    },
+    "burn": {
+      "active": 999,
+      "deployment": false,
+      "fee": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+      "harness": "1530559332582b1604c05cdb528d759d0f60b1a78440dc168e55202d396e6a56",
+      "observed": {
+        "after buyback dust ETH": "15",
+        "after buyback dust ZZZ": "11",
+        "after buyback main ETH": "354170684216",
+        "after buyback main ZZZ": "0",
+        "after buyback residual ETH": "0",
+        "after buyback residual ZZZ": "0",
+        "back dust ETH": "19",
+        "back dust ZZZ": "11",
+        "back main ETH": "16114222982942977",
+        "back main ZZZ": "0",
+        "back residual ETH": "11106476137347318",
+        "back residual ZZZ": "0",
+        "direct ZZZ": "1960452647556937614",
+        "input wei": "13070489811090372",
+        "next ETH": "17708534211",
+        "original maximum USD18": "100000000000000000000",
+        "out dust ETH": "4",
+        "out dust ZZZ": "11",
+        "out main ETH": "0",
+        "out main ZZZ": "22671845442787806250",
+        "out residual ETH": "0",
+        "out residual ZZZ": "15880005097919601946",
+        "policy refusals": "4",
+        "purchased ZZZ": "17813312457950713123",
+        "refusals": "12",
+        "spent USD18": "26140979622180744000",
+        "supply delta": "19773765105507650737",
+        "temporary maximum USD18": "26140979622180744000"
+      },
+      "physical_positions": 2,
+      "production_approved": false,
+      "receipt": "484ff32ac5f2bddbc07133f12f5e0ed7151ccda08f4cbc281b206199ac6f1ae7",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "scope": "Synthetic local RC1 fees and burnable ZZZ, controlled keeper and venue stops, exact supply change and per-ID LP comparisons. No live token, issuer, provider, scheduler or gas qualification.",
+      "script": "eafa08d91b7a0c04d761f1b7043d51f2063560d775929b1ac7413c6e2e260e56",
+      "sealing": false,
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+      "template": "11e15c2703bdb0ccf720a05d4802ce8898310f789c7a522dcbd575f08679407f",
+      "trader_fixture": "b80efe4eca37f0873bebf0381b9f432dbfe0875f9bf87127f96f72c78aabe940"
+    },
+    "checkout": {
+      "deployment": false,
+      "fee_bps": 1000,
+      "harness": "f0e9ff4892ecb26dd48261212cd706c65016b231243d9bc281be30bbd506c0e3",
+      "last_success_seconds_from_end": 0,
+      "observed": {
+        "creator wei": "225000000000000000",
+        "issued": "5",
+        "new fee wei": "20000000000000000",
+        "original fee wei": "5000000000000000",
+        "refused": "7"
+      },
+      "production_approved": false,
+      "receipt": "cdcefe36d4226f81691e3b71ae1519fc91aa0c756b6d51cf7d102c2b66f77093",
+      "refusals": [
+        "third ERC721 callback",
+        "platform fee receiver",
+        "mint pause",
+        "stale recipient",
+        "one wei short",
+        "one wei excess",
+        "one second after end"
+      ],
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "scope": "Synthetic local RC1 PUBLIC only. One original fee and four replacement fees. No live platform or fee approval, gas estimate, real wallet or presale proof.",
+      "script": "8f60f914e4ab5ce556a900d84ec775b32ea5ac6ef6c899ac858f197e0745f173",
+      "sealing": false,
+      "state": "746cd539f8d20554d0b0233cb36df863a4a0f1f7f2590418299207d42aef10ce",
+      "submitted_transactions": 0,
+      "template": "74b53524547d23fcf7d32208c9d043d0c00dba33676f59f574cda5690835f300",
+      "unit_price_wei": "50000000000000000"
+    }
+  },
+  "limitations": "Synthetic in-memory RC1 calls, controlled actors and prices. Aggregate harness gas is not a transaction estimate. No live token, platform, market, signer, service, provider, gas or release approval.",
+  "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+  "offline_review": {
+    "cross_checks": [
+      "Both pre-burn reserves matched across independent scenarios. Burned supply equalled both burns added together. The subsequent harvest carried 19 wei of dust before dividing by 20.",
+      "Matching post-collection liabilities plus remaining dust equalled ETH and ZZZ paid from the reward ledgers in the exit fixture.",
+      "Gross public checkout equalled creator net plus original and new fees. All successful mints used the same unit price."
+    ],
+    "diagnostic_replay_summary_sha256": "208bad22884fc7c586bb607d7f5b303ab7420a5e22f085576632ca4bdaa1a0f0",
+    "reserve_reader": "Captured 72 actual liquid balance and getter results with a single funded bucket and two physical positions. Two deliberate excesses of 23 wei in Rewards and 17 raw ZZZ in Fees. The original captured reader hash remains in books. Replayed exactly those same responses for the diagnostic-only revision in source_sha256, without rerunning the EVM.",
+    "test_methods": [
+      "test_changed_anchor_and_identity",
+      "test_cli_preserves_original_and_omits_provider_errors",
+      "test_cli_reports_the_local_mismatch_without_private_input",
+      "test_failure_is_never_zero",
+      "test_four_buckets_including_reserved_parked_and_closed",
+      "test_no_double_counting_converted_credits_or_unallocated_rewards",
+      "test_no_netting_between_contracts_or_currencies",
+      "test_reject_ledger_mismatch_even_if_balance_covers"
+    ],
+    "test_receipt_sha256": {
+      "a": "3e60abb3733afb59ab5d16473ca15db6196444b11e92194b14eac7834ca0bfc1",
+      "b": "1daa17c58aedb8e784896a3b68497089478bc0657ed37ad25baf6bcfbe6cc37d"
+    },
+    "tests": "Seven original focused methods. Four after adding local mismatch diagnostics, including one new method. Eight unique. Four logical buckets and all four exit phases use injected read responses."
+  },
+  "packages": [
+    "P08",
+    "P09",
+    "P11",
+    "P12",
+    "P14"
+  ],
+  "prior_fixtures_sha256": {
+    "burn_compile1": "3f502541f35d0af13691728750ef9de4e7aa173a679eff3977c7a4ae3de69b74",
+    "burn_compile2": "5e439036ab0f664b7d530b269790625328c3c69e9ee898571a413c5f5136816f",
+    "burn_initial": "ab7a507f9170a531a7f2706d2774e486efdc039bf5b3fb1d0ee6e0167eaeda3b",
+    "exit_compile": "041afe8d39cf4cd988e1163917f4f7746d0bd5481dba68674e2e25e196d82ab4",
+    "exit_timeout": "6b86cec8dfb9222b139fcda43fbcd436e9571ffb4f164f2b6eeb063722b874c2"
+  },
+  "prior_rewards_sha256": "04cf227afa10bced21d032f5d82fa44242afd940079b7d35045345651f474cd3",
+  "private_summary_sha256": {
+    "afterexit": "ee6e12078ce9e3a7ec6a0ee5918c4004fb45f9b1305f9a7a30415cefe5102a78",
+    "books": "8dd8f1e45568d64f3fa211a181b86f145b1abbae7d8ac90e541d2188afd9abdf",
+    "burn": "c665b0538356cdb7b6647ef2d1d70df7de7046851c4a3441fd9e4df537e38d61",
+    "checkout": "5b539707de4414d8568f96063dcb9bb3b67155d0da8dca34996e7922515d067f"
+  },
+  "production_approved": false,
+  "release": "PoPL Vault RC1",
+  "scenarios": {
+    "afterexit": "One funded bucket. Transfers before and after direct principal payment. Former owner refused. Unpause did not resume activation, growth or harvest. After 30 simulated days, 999 active NFTs each claimed two LP and two royalty balances. Verified all 1,499 royalty tickets, dormant exclusion and zero final obligations for those four legs.",
+    "burn": "Direct ZZZ branch with venue operations disabled. ETH branch after revalidation. Both positions and 1,000 holder records checked. Governance lowered the operating cap before the maximum and restored maximum before operating. Twelve refused executions and four refused policy changes.",
+    "checkout": "PUBLIC only. Fee is synthetic. Changed the fee recipient during mint pause and rejected stale checkout data. Five successful mints, including the exact final second."
+  },
+  "schema": 1,
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-offline/rc_afterexit.py": "243f44a5ae5dfcda14934b2f7421657b1f3528dcca006065b6248797e9a6c697",
+    "rehearsal/popl-offline/rc_afterexit.sol.inc": "83175c27f4025a8976e63fbe753dbec35a3c697c8773f929f7dc2d4c5ae8a1e1",
+    "rehearsal/popl-offline/rc_books.py": "a33ddddffcfd0a99a81a7d3e77aef366131f53226ec8532d526f68d95032d778",
+    "rehearsal/popl-offline/rc_burn.py": "eafa08d91b7a0c04d761f1b7043d51f2063560d775929b1ac7413c6e2e260e56",
+    "rehearsal/popl-offline/rc_burn.sol.inc": "11e15c2703bdb0ccf720a05d4802ce8898310f789c7a522dcbd575f08679407f",
+    "rehearsal/popl-offline/rc_checkout.py": "8f60f914e4ab5ce556a900d84ec775b32ea5ac6ef6c899ac858f197e0745f173",
+    "rehearsal/popl-offline/rc_checkout.sol.inc": "74b53524547d23fcf7d32208c9d043d0c00dba33676f59f574cda5690835f300",
+    "rehearsal/popl-offline/rc_fees.py": "f2e0fa583a4c358f0ab735fcbdf5d4208312fed5c963aaa350a5580142001b79",
+    "rehearsal/popl-offline/rc_fees.sol.inc": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_wallet_move.sol.inc": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "scripts/reconcile-lp-reserves.py": "ccabaffd60ca380b59f4bb7ad8c16dcff85846e553de1d80dbc4bf4ce266172b",
+    "tests_python/test_lp_reserves.py": "b3e111bf39e88e673298854814757b08fee08879d683d8a77e05c2f5e9ebd9a1",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/deployment_plan.py": "0e908f34d9e54c41c4cd0f23d99ecb8a14b5ee07f1d2543856dc7cbc5de568f8",
+    "zzz_ops/errors.py": "1dcc2855b45af8f806835f70f7f75200aa5b93ef84ddcf862e1e0f067aba5305",
+    "zzz_ops/lp_reserves.py": "647285eee20a7b91f12c8cfa47e27bcdca0a4b8ff8f6f86a9f9ebccdc83e7200",
+    "zzz_ops/operator_review.py": "d73474b2dbeaf8404072206906ef124f635e25cebcf27fcfa3e39c723baff0c8",
+    "zzz_ops/production_observer.py": "e420d952a813f565958e6d94bd29cdd8dda1df8d434ebe8232c17c052c0e46fd",
+    "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f",
+    "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b"
+  },
+  "submitted_transactions": 0
+}

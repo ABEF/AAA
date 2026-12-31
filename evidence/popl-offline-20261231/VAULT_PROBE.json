@@ -1,0 +1,28 @@
+{
+  "abi_and_storage_shape_equal": true,
+  "base_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "experiment_input": "0b888ea24b9c5b01e1854286c43bfb390ad7f17044c6789ee70c073f1f073a55",
+  "experiment_output": "86151f7b02519b643ff754c659197eb2dcda94adb932667c3d4093f97a0996ad",
+  "experiment_source": "f0efe7c0a062fa36525d88627db0ad0e11caeb1bc036f6fd46ebb0d2ada617aa",
+  "immutable_load_counts": [
+    1,
+    2,
+    25
+  ],
+  "production_approved": false,
+  "release_change": false,
+  "runtime_equivalence_verified": false,
+  "script": "94a94791e3f7ff9b841da7f8310c6d1ac82ff804d87620ba5096b2ad03365e48",
+  "sizes": {
+    "experiment": {
+      "init_with_args": 25174,
+      "runtime": 23810,
+      "runtime_margin": 766
+    },
+    "release": {
+      "init_with_args": 26083,
+      "runtime": 24544,
+      "runtime_margin": 32
+    }
+  }
+}

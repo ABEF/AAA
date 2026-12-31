@@ -119,6 +119,17 @@ owner. This proves neither a specific wallet implementation nor its outer gas
 budget. Keep the normal limits, isolate failing entries and review again after
 each confirmed outcome. Never redirect a payout to a signer of the wallet.
 
+The [RC1 contract owner check](../evidence/popl-offline-20261231/VAULT_RC_CUTOVER.json)
+used a separate 1,000-active fixture. A four-entry selection rolled back
+on insufficient callback gas for either native payment or a mid-call
+ownership change. A successful 32-entry call settled two LP and 30 royalty
+entries. A repeat of the first four paid zero. On a separate branch, two
+token entries settled before transfer and only the new owner could collect
+the remaining native payments. These were bounded call frames. Obtain a
+new estimate through the actual wallet and preserve the claim planner's
+padding and limits. [Principal distribution](OPERATOR_MANUAL.md#resolve-a-deferred-contract-payment)
+has a different gas policy and retry procedure.
+
 ### Reproduce the isolated V12 checks
 
 Use a private working directory for new output paths. From the contract

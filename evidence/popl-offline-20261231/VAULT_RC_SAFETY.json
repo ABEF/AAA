@@ -1,0 +1,213 @@
+{
+  "authority_queue": {
+    "distinct_methods": 8,
+    "output_sha256": "facae3014c1e7a9733a35b4c1ee131b1b43073143057e8e725b6f14f67a0e42b",
+    "scope": "Only inventory records supplied. No submitted payloads or wallet provider connections."
+  },
+  "compiler_output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+  "contribution_refusals": {
+    "expired": 4,
+    "feed_faults": 64,
+    "minimum": 4,
+    "scope": "Two assets, activation and growth, four sources and four faults. Agreement and age boundaries checked directly at the oracle."
+  },
+  "deployment": false,
+  "early_trigger_harness_refusals": {
+    "a": {
+      "diagnostic": "rational_const",
+      "harness": "48955456fe7993131fd7a7295267d11230a3bb7c9e05f5343a8cc12e259a9af2",
+      "receipt": "48d08649160e405157cadafcb2893eb0c3c4ef6a74c2f23a824e8a9d259dcb1f"
+    },
+    "b": {
+      "diagnostic": "[FAIL: window start]",
+      "harness": "cceeb4d900a1247b9ef3a540c4b57a723aeff5336797600dcb9efe599f492a90",
+      "receipt": "a3461c3a3b6242b462f8e29a80dc7137c419f8fed5dbcddccbaf0d0917173210"
+    },
+    "c": {
+      "diagnostic": "[FAIL: window start]",
+      "harness": "570a67f71580c970278e7ade5de91307c4c1caa376433779870243039ee409f9",
+      "receipt": "0d3aabb7018defcb98af0dfea9786bbe32b645ecc58371e9fb7ef2e6a11a25aa"
+    }
+  },
+  "findings": [
+    "Q01",
+    "Q03 / MW01",
+    "Q04"
+  ],
+  "isolated": {
+    "contributions": {
+      "active_after_each": 1000,
+      "active_before": 999,
+      "branches": 2,
+      "deployment": false,
+      "frame_allowance": 32000000,
+      "harness": "2b493fdb3f366b572a91ba0acc17a80b6a3894152b14155e70b1cb0e08f17c82",
+      "observed": {
+        "ETH activation added L": "3818009920850331832",
+        "ETH activation credited USD18": "100000000000000000000",
+        "ETH activation frame": "21214249",
+        "ETH activation raw amount": "50000000000000000",
+        "ETH age A": "86400",
+        "ETH age B": "86400",
+        "ETH deviation bps": "300",
+        "ETH growth added L": "190900705326544208",
+        "ETH growth credited USD18": "5000000000000000000",
+        "ETH growth frame": "9226394",
+        "ETH growth raw amount": "2500000000000000",
+        "ZZZ activation added L": "3808859127494145296",
+        "ZZZ activation credited USD18": "100000000000000000000",
+        "ZZZ activation frame": "21587846",
+        "ZZZ activation raw amount": "68832986320844944123",
+        "ZZZ age A": "86400",
+        "ZZZ age B": "86400",
+        "ZZZ deviation bps": "300",
+        "ZZZ growth added L": "190443718682655014",
+        "ZZZ growth credited USD18": "5000000000000000001",
+        "ZZZ growth frame": "9593045",
+        "ZZZ growth raw amount": "3441649316042247207",
+        "native refusals": "36",
+        "token refusals": "36"
+      },
+      "physical_positions": 2,
+      "production_approved": false,
+      "receipt": "0123bcbaf4c557ab0de1b7e0b0352ea9370e3487ef039f7e8e85aba416a983ba",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "scope": "Synthetic USD feeds with controlled rounds and simulated read outages. Two independent in-memory ETH and ZZZ activation then growth branches from the same seed. Call frame deltas only. No cold admission, provider, live sources, actual source independence, fees, public signing or pool qualification.",
+      "script": "8c6ce6aad228bf4bda21a3eeb03fe964161d93f67233538b14ec1747071831b2",
+      "sealing": false,
+      "shared_inventory": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+      "template": "8a61a8547b086323af16e6feeb78297635668c4b0bae66c99ac9f50d03682151"
+    },
+    "falling": {
+      "active": 999,
+      "adjust": "88280c4b2e795f652830c55ac65dd5bb42fe179d84fb34feea1c61733c8d080c",
+      "deployment": false,
+      "entry": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+      "fee": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+      "harness": "feda16283de41743e9a7a242fead78da77d083a67fb0dbfe1b9eb9e3fdd302d3",
+      "observed": {
+        "inside": "3904230239314655042433065959456",
+        "interval": "43200",
+        "new pair main L": "2512528377745797748531",
+        "outside": "3904580553314251434653397401373",
+        "refusals": "5",
+        "residual L": "9555840052346710452594",
+        "side": "2"
+      },
+      "production_approved": false,
+      "receipt": "a83bc5288b837bd6e84ffeddadeb970976828bf456f40fa7a24a5e381e7621ef",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "scope": "Synthetic local RC1 ordinary trigger while main remains active, 8499/8501 bps of actual boundary distance. Simulated feed and trader, 113s interrupted wait and 300s recovery wait. No real scheduler, market corroboration, cold gas or provider proof.",
+      "script": "8d16ec3535c420661d580464ae394765a3c0fbc3662ddc312bb4ebcde9c8dc41",
+      "sealing": false,
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+      "template": "b29d7830080d5d13a35a1b2d215626358b83c707fda180f765f382b1fc044639",
+      "trader_fixture": "b80efe4eca37f0873bebf0381b9f432dbfe0875f9bf87127f96f72c78aabe940"
+    },
+    "rising": {
+      "active": 999,
+      "adjust": "88280c4b2e795f652830c55ac65dd5bb42fe179d84fb34feea1c61733c8d080c",
+      "deployment": false,
+      "entry": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+      "fee": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+      "harness": "732131846314d96b6cbc6a3f41d00e9e8534c81bcfdd56baf3a9304f6f893d76",
+      "observed": {
+        "inside": "2460179463185957573574890964896",
+        "interval": "43200",
+        "new pair main L": "2407037589426662302961",
+        "outside": "2460092576481968458151590860488",
+        "refusals": "5",
+        "residual L": "6434741445632000311290",
+        "side": "1"
+      },
+      "production_approved": false,
+      "receipt": "5f28347254c26ed277b65fe4d3f20f3c865f751eb09c167b01e498930e0702f5",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "scope": "Synthetic local RC1 ordinary trigger while main remains active, 8499/8501 bps of actual boundary distance. Simulated feed and trader, 113s interrupted wait and 300s recovery wait. No real scheduler, market corroboration, cold gas or provider proof.",
+      "script": "8d16ec3535c420661d580464ae394765a3c0fbc3662ddc312bb4ebcde9c8dc41",
+      "sealing": false,
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+      "template": "b29d7830080d5d13a35a1b2d215626358b83c707fda180f765f382b1fc044639",
+      "trader_fixture": "b80efe4eca37f0873bebf0381b9f432dbfe0875f9bf87127f96f72c78aabe940"
+    },
+    "wallets": {
+      "competing_rows": 7,
+      "compiler_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+      "current_pending_checked": true,
+      "deployment": false,
+      "direct_selectors": {
+        "acceptGovernance": "238efcbc",
+        "acceptMintRecipient": "c194cd1d",
+        "proposeGovernance": "c373a08e",
+        "proposeMintRecipient": "e76ecad4",
+        "setGuardian": "2b8a1c5a",
+        "setKeeper": "d1b9e853",
+        "setMintPaused": "b6935501",
+        "setMintPrice": "3a0b1c55",
+        "setPaused": "16c38b3c"
+      },
+      "hashes": {
+        "blank": "a041bdec3f02cddcae626354edefa7fa9e4e4ed157a6650432545e5ccd7db4a9",
+        "cfg": "915622934a01a83c03ce56f8fb8c8a5cdee0c7c15db4dd66188d9156bc1867e1",
+        "compare": "969577fbc16feb9a43d8f83db311e4d7051293e60791037376b856dcc833b1dc",
+        "inventory": "074fb98541372a78cf6c63ee9d7dd3767b1f3c44b4ac3195f7a7f158a8fba6f8",
+        "review": "57e9c7a82802f72d6381b572f98eae767613fa50ff4a14743677d1074f28a84b"
+      },
+      "production_approved": false,
+      "scope": "Fixture chain and synthetic wallet inventory. No live signatures, nonce finality or completeness proof.",
+      "sealing": false,
+      "stop_exit": 2,
+      "submitted_transactions": 0,
+      "wallet_count": 7
+    }
+  },
+  "limitations": "No production market, price independence, signed wallet, queue coverage, provider gas/fees, sustained scheduling, installation or launch acceptance.",
+  "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+  "notes": "Initial trigger fixture literal and simulated clock assertions corrected. Observed timings are chain timestamps in isolation. No new contract, runtime, financial setting, sender or service.",
+  "packages": [
+    "P03",
+    "P07",
+    "P10",
+    "P11"
+  ],
+  "prior_continuity_sha256": "542c437cfe2a154e3c89f780f9beb5493f5f22f80d75fa5369aac172ba829434",
+  "private_summary_sha256": {
+    "contributions": "995e5e601923d91ad1e143d8b265539bb578a222bc9da89766e839c12b1de062",
+    "falling": "055d75e4bdf4f864fe27fbe016f3a2abdb64b43823c9ea0d9d1c090c69adfc31",
+    "rising": "8b380dddedcf4579ca9ab3c9142a01265583753e5c138865f45787018c2ef499",
+    "wallets": "1ad2388e99890b45a3bff7b628355c6a3c3a7e497b093d8d3301b0f1b7557c09"
+  },
+  "production_approved": false,
+  "release": "PoPL Vault RC1",
+  "schema": 1,
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-offline/rc_adjust.py": "b1c2639561045f636c180cd19c3c0622110026af6b80284be6e1e6a68efd37af",
+    "rehearsal/popl-offline/rc_adjust.sol.inc": "88280c4b2e795f652830c55ac65dd5bb42fe179d84fb34feea1c61733c8d080c",
+    "rehearsal/popl-offline/rc_entry.sol.inc": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+    "rehearsal/popl-offline/rc_fees.sol.inc": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_prices.py": "8c6ce6aad228bf4bda21a3eeb03fe964161d93f67233538b14ec1747071831b2",
+    "rehearsal/popl-offline/rc_prices.sol.inc": "8a61a8547b086323af16e6feeb78297635668c4b0bae66c99ac9f50d03682151",
+    "rehearsal/popl-offline/rc_queue.py": "7a3a7c4d5781d1682c5abe65e22f7c7f02b64f37b7d818482e40f5a3f00aa047",
+    "rehearsal/popl-offline/rc_trigger.py": "8d16ec3535c420661d580464ae394765a3c0fbc3662ddc312bb4ebcde9c8dc41",
+    "rehearsal/popl-offline/rc_trigger.sol.inc": "b29d7830080d5d13a35a1b2d215626358b83c707fda180f765f382b1fc044639",
+    "rehearsal/popl-offline/rc_wallet_move.sol.inc": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "scripts/review-authority-queue.py": "69ee0a316c20f9c056f3a412c33d839f3b310b8c28e66a74598ffc20c119beba",
+    "scripts/review-authority-turnover.py": "562eec52aaaeb929cc1044d0a18665c516fd82928f164fdadbb829d38d1e47bf",
+    "tests_python/test_authority_queue.py": "7d59bed272628db30d2b463f5ecd533c90b8be640bfbadc8db26fa26b31a8eed",
+    "tests_python/test_authority_turnover.py": "61e07ddde083e92943578f5288c7828796514ba6d89f366dc969e04d24ad2260",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/authority_queue.py": "76c8fbbb4ece92972b2b697d888dfa2650a4b4ea7ccfdd9cc7915efc7752263c",
+    "zzz_ops/authority_turnover.py": "a6a6d4328526eacb55513151399b2fde38c91a5a5bc6090d0df063df1cf334fe",
+    "zzz_ops/operator_review.py": "d73474b2dbeaf8404072206906ef124f635e25cebcf27fcfa3e39c723baff0c8"
+  },
+  "submitted_transactions": 0
+}

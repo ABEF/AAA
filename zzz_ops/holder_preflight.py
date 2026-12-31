@@ -43,7 +43,7 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 
-def _check_snapshot(snapshot):
+def _check_snapshot(snapshot, *, aborting=False):
     """Revalidate the V12 profile/attempt when reading previously stored pages."""
     chain = integer(snapshot['chain_id'], 1)
     integer(snapshot['block_number'])
@@ -61,7 +61,7 @@ def _check_snapshot(snapshot):
                 raise ValueError('Invalid or overlapping inventory identity')
             parties.add(who)
         integer(peer['phase'], 0, 8)
-        integer(peer['canonical_state'], 0, 2)
+        integer(peer['canonical_state'], 0, 4 if aborting else 2)
         if (hash32(peer['schema']) != '0x'+CANONICAL.hex() or integer(peer['artwork_profile']) != 3
                 or hash32(peer['artwork_order']) == ZERO or hash32(peer['deployment']) == ZERO):
             raise ValueError('Expected fixed-artwork V12')
@@ -69,16 +69,18 @@ def _check_snapshot(snapshot):
     frozen = source['canonical_state'] == 1
     active = source['preparation_active']
     notice = hash32(source['preparation_hash'])
-    if (source['canonical_state'] not in (0, 1)
-            or source['phase'] not in ((1, 8) if frozen else (0, 5))
+    phases = (6,) if aborting else ((1, 8) if frozen else (0, 5))
+    if (source['canonical_state'] not in (0, 1) or (aborting and not frozen)
+            or source['phase'] not in phases
             or type(active) is not bool or (active and notice == ZERO)
             or (frozen and (not active or target is None))):
         raise ValueError('Unexpected source or missing frozen peer')
     if target is None:
         return
-    if (target['canonical_state'] != 2 or target['incoming_source'] != source['controller']
+    targets = (7,) if aborting else ((2, 4) if source['phase'] == 1 else (4,))
+    if (target['canonical_state'] != (4 if aborting else 2) or target['incoming_source'] != source['controller']
             or target['artwork_order'] != source['artwork_order']
-            or target['phase'] not in ((2, 4) if source['phase'] == 1 else (4,))):
+            or target['phase'] not in targets):
         raise ValueError('Unexpected V12 destination')
     if not frozen:
         # A previous abort or a prior successful import can leave an old
@@ -118,6 +120,12 @@ def scan_page(rpc, config, *, first=1, limit=MAX_PAGE, now=None):
     Fixed block configuration allows independent pages/retries without silently
     mixing ownership snapshots. A failed page produces no successful inventory.
     """
+    return _scan_page(rpc, config, first=first, limit=limit, now=now, aborting=False)
+
+
+def _scan_page(rpc, config, *, first, limit, now, aborting):
+    # A cancelled peer is only admissible for the separate approval review
+    # before finishAbort. Ordinary scan and summary continue to reject it.
     first = integer(first, 1, MAX_SUPPLY)
     limit = integer(limit, 1, MAX_PAGE)
     chain = integer(config['chain_id'], 1)
@@ -197,7 +205,7 @@ def scan_page(rpc, config, *, first=1, limit=MAX_PAGE, now=None):
         destination = None
         if config.get('destination') is not None:
             destination = binding(config['destination'])
-            if (destination['canonical_state'] != 2
+            if (destination['canonical_state'] != (4 if aborting else 2)
                     or destination['controller'] == controller
                     or destination['nft'] == nft):
                 raise RpcError('Replacement must be a distinct inert importer')
@@ -214,7 +222,7 @@ def scan_page(rpc, config, *, first=1, limit=MAX_PAGE, now=None):
                     'timestamp': int(header['timestamp'], 16), 'minimum_confirmations': confirmations,
                     'source': observed_source, 'destination': destination, 'minted_count': count}
         try:
-            _check_snapshot(snapshot)
+            _check_snapshot(snapshot, aborting=aborting)
         except ValueError as exc:
             raise RpcError('Invalid V12 inventory snapshot') from exc
         if first > max(count, 1):
@@ -260,6 +268,10 @@ def summarize(pages):
     SHA256 catches accidental edits, not forged RPC/local evidence. No receiver
     callback/interface probe can establish withdrawal compatibility.
     """
+    return _summary(pages, aborting=False)
+
+
+def _summary(pages, *, aborting):
     if not isinstance(pages, list) or not 1 <= len(pages) <= MAX_SUPPLY:
         raise ValueError('Invalid inventory pages')
     snapshot, rows, owners = None, {}, {}
@@ -269,7 +281,7 @@ def summarize(pages):
                 or page['schema'] != PAGE_SCHEMA or not isinstance(page.get('owners'), dict)
                 or page.get('sha256') != digest({k: v for k, v in page.items() if k != 'sha256'})):
             raise ValueError('Inventory page checksum mismatch')
-        _check_snapshot(page['snapshot'])
+        _check_snapshot(page['snapshot'], aborting=aborting)
         if snapshot is None:
             snapshot = page['snapshot']
         if snapshot != page['snapshot']:

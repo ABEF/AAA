@@ -1,12 +1,26 @@
 # Same-chain canonical handoff
 
-The selected undeployed candidate is **fixed-artwork V12**. Use
-`fixed-artwork-20261212` and `schema17/mint3/V12/execution1/LP3` on both peers.
+The undeployed project uses **fixed-artwork V12**. Match the exact build
+on both peers. The published guarded profile is `guarded-fixed-artwork-20261214`.
+[Vault RC1](OPERATOR_MANUAL.md#rc1-recovery-checks) uses
+`guarded-fixed-artwork-vault-rc1` in a separate offline review. The earlier
+`fixed-artwork-20261212` profile and shared `schema17/mint3/V12/execution1/LP3`
+labels alone cannot identify either guarded release.
 The [source assembler](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
 combines the pinned V10 base with the V12 overlay. The top-level Solidity
 directory by itself does not represent that build. V10 and compact V11 retain
 their own mint2, randomness and record formats. Never mix peers or proofs.
 **Production NOT APPROVED.** [Open qualifications](../TODO.md#task-security-chain-recovery).
+
+Verify all 39 bound code hashes for **each** peer against its own addresses.
+Read `deploymentCommitment()` on the intended successor coordinator after
+it is inert and bound to this source. Record it in the preparation notice.
+Changing the Vault runtime changes this commitment even at identical addresses.
+The RC1 rehearsal rejected the old destination at `startPreparation`.
+After freeze, re-read both handoff IDs, cursors and roots. Compare roots
+within the same attempt. An earlier build’s root is never a resume point.
+An identity mismatch requires reconciliation before any further calls.
+See [replacement and abort](OPERATOR_MANUAL.md#whole-collection-replacement).
 
 ## Current exact-LP and exact-royalty compatibility
 
@@ -142,6 +156,12 @@ Verify shares, activation, exact LP pending/phase/direct books, whole-unit
 royalty entitlements, reserves, admitted assets and protected unallocated balances.
 Both commit and funded abort preserve the expired sale. The next unused
 ordinal stays unused. No V12 randomness or reveal step exists.
+[Review approvals and escrow records on both peers](OPERATOR_MANUAL.md#check-approvals-before-commit-or-abort-completion)
+before committing or completing an abort. A destination can already have
+its own operator grants. On abort, ordinary transfers can resume while
+the restored source is still paused. Confirm canonical state even if the
+cancelled importer still returns a matching owner.
+
 Operator approvals are deliberately not imported. Existing minted IDs retain
 the original collection/Vault identity; current custody routing is remapped to
 the replacement. Ordinary holder redemption remains unavailable;
@@ -611,6 +631,11 @@ Inventory cached receivers,
 currencies and pending orders before cutover. Creator inboxes and remote fee
 intake do not exist in the current candidate. Unknown unsolicited tokens do not
 expand its bounded handoff inventory.
+
+Before either final decision, [review both collections' permissions](HOLDER_PREFLIGHT.md#review-transfer-permissions-on-both-collections).
+Use the destination NFT import cursor, since its declared count includes
+IDs it has yet to import. Repeat after any intervening approval. During
+abort, only the dedicated approval scan accepts the cancelled target.
 
 ## Cancellation and recovery
 

@@ -270,6 +270,11 @@ Windows cleanup reaps the direct SSH process; descendant containment, process
 creation and kernel stalls still require host supervision. This single-threaded
 utility change neither enables monitoring nor changes a keeper signer/journal.
 
+For the [RC1 identity check](OPERATOR_MANUAL.md#check-the-rc1-keeper-before-recovery),
+verify the Vault runtime even when every keeper source and contract address
+matches. Keep old packages with their own release. The offline reorg
+exercise used synthetic local state and cannot certify a second host.
+
 ## Restart and custody
 
 LP stays on chain. The keeper discovers the Vault's shared buckets and reads current state. A restart reconciles a pending transaction before evaluating current maintenance with fresh prices, deadlines, simulations and budgets. It does not replay missed rebalances or restore missed earnings; LP may remain out of range while offline.

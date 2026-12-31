@@ -1,15 +1,16 @@
 # Direct ETH/ZZZ activation Entry
 
-Fresh **Entry-routing3 / pricing2 / reviewed-policy2**, over unchanged accounting6,
-ProtocolPolicy1, Portfolio2 and canonical V6. The release inventory is schema10
-with20 helpers. This is undeployed source; historical routed Entry2 deployments,
-API configurations and signed/pending records retain their original ABI.
+The [selected fixed-artwork V12 release](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate)
+uses Entry-routing3, pricing2, review-policy2, ProtocolPolicy2, accounting7,
+Portfolio2, execution-price1 and LP-routing3. Historical Entry2 deployments,
+API profiles and pending records keep their original ABI and identities.
 
 `ZZZActivationEntry` accepts native ETH or the one fixed ZZZ, already one of the
 selected pool's currencies. It forwards that exact input to the fixed Vault.
 **There is no pre-Vault conversion, route catalogue, route toggle or Entry-owned
 v4 executor.** The Vault still performs reviewed ratio balancing and actual LP
-placement. Separate earned-LP and royalty converters remain.
+placement. Earned ZZZ LP fees have a separate reviewed conversion path.
+[Royalties](ROYALTY_SETTLEMENT.md) stay in their admitted original currencies.
 
 ## Exact owner transaction
 
@@ -42,6 +43,12 @@ Native ETH requires exactly `msg.value=amountIn`, with no approval. ZZZ requires
 fixed Vault for exactly that amount, clears approval afterward and preserves
 pre-existing balances. Unsolicited plain ETH transfers are rejected; forced ETH
 is not caller input or spendable surplus. No sweep, rescue or arbitrary recipient.
+
+For native ETH, send exactly the reviewed wei amount. A price movement
+before inclusion can invalidate the added-liquidity floor while every
+policy binding remains unchanged. Recheck the holder separately after
+a transfer. Follow the [native retry checks](OPERATOR_MANUAL.md#retry-a-native-eth-contribution-after-a-trade-or-transfer)
+after resolving the previous receipt. Never substitute a weaker floor.
 
 ## Preserved economic and callback checks
 
@@ -98,13 +105,18 @@ of conservative source value. Incumbent LP/idle/compound cannot subsidize it.
 
 ## Profiles and wallet review
 
-Fresh activation configuration explicitly selects routing_version3, pricing2,
-review_policy_version2 and matching accounting6/Portfolio2 read bindings. Source
-rows contain only pool_id,source_asset,asset_policy_id; old route fields and
-contracts.v4_executor are rejected. The shorter seven-field Entry request has a
-new selector. Exact ZZZ approval remains a separate transaction; reprepare after
-it confirms. ETH needs one Entry transaction. Values/artwork update after actual
-confirmed LP execution, not approval or submission.
+Use the V12 projection with `routing_version:3`, `pricing_version:2`,
+`review_policy_version:2` and `lp_routing_version:3` in the matching
+activation policy. The parent pins ProtocolPolicy2 and accounting7.
+Use the [listener settings](ACTIVATION_PREPARATION.md#listener-configuration)
+for the exact configuration. Source rows contain only `pool_id`,
+`source_asset` and `asset_policy_id`. Old route fields and
+`contracts.v4_executor` are rejected.
 
+Reprepare after a separately confirmed exact ZZZ approval. ETH needs one
+Entry transaction. Update values and artwork only after confirmed LP execution.
+If a source fails, [resolve the original submission first](OPERATOR_MANUAL.md#recover-after-a-price-source-outage).
+The original policy fingerprint can still match once a later round restores
+the quoted prices.
 
 Historical profiles retain their own tuples/runtime pins and journals. See [preparation](ACTIVATION_PREPARATION.md) and the [current operator tables](OPERATOR_MANUAL.md#operator-call-tables). No source publication rolls out a website/service or public signer.

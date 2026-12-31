@@ -10,9 +10,13 @@ governance shutdown, actual proportional ETH+ZZZ returns, bounded direct payouts
 and current-owner fallback. NFTs remain transferable and keep future royalties;
 previously earned rewards remain claimable.
 
-Before exit, governance can use Migration.moveFunds for an admitted same-native-
-ETH/ZZZ pool, or reviewed park/resume. Principal stays inside the protocol.
-Follow [the operator procedure](OPERATOR_MANUAL.md#custody-and-lp-migration).
-Whole-collection replacement remains separate and is supported only before
-collective exit, using [accounting7/canonical V10](POSITION_V7.md) after closing both physical legs and
-checking zero active residuals before parked export.
+Before exit, governance can move the same logical bucket to another
+admitted native ETH/ZZZ pool using `Migration.moveFunds` for active LP
+or `Migration.resume` for parked principal. Keep target deposits disabled
+until the new custody, both aliases, final fees and shares reconcile.
+[Move the bucket and switch deposits](OPERATOR_MANUAL.md#move-an-existing-bucket-to-a-different-pool).
+
+[Whole-collection replacement](CANONICAL_HANDOFF.md) is a separate
+pre-exit operation. The fixed-artwork build requires matching canonical V12
+peers. Close both physical legs and verify zero active residuals before
+parked export. RC1 requires fresh bound code and destination commitments.

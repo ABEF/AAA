@@ -25,7 +25,7 @@ reference manipulation remains possible; largest TVL is a screening preference,
 not source admission. Current core guards and operating limits remain.
 
 
-Fresh source uses accounting7/LP-allocation1, mint2/canonicalV10, maintenance3,
+The selected V12 source uses accounting7/LP-allocation1, mint3, ProtocolPolicy2, maintenance3,
 confirmation3 and optional portfolio2. Historical pricing-V2 evidence retains
 its original source scope; unchanged pricing semantics do not upgrade old runtimes.
 Ordinary samples require the physical pool and independent reference on the same
@@ -42,6 +42,30 @@ financial/timing checks; exact custody/accounting remain, but near-total economi
 loss is possible. It is not an automatic keeper fallback or API signing feature.
 Live independent sources/routes remain unqualified. [Execution policy](LP_EXECUTION_POLICY.md),
 [optional portfolio](OPERATOR_MANUAL.md#portfolio-management-controls), [emergency procedure](EMERGENCY_REBALANCE.md).
+
+## Contribution recovery after a feed failure
+
+[RC1 contribution checks](../evidence/popl-offline-20261231/VAULT_RC_SAFETY.json)
+started with two LP positions and 999 active NFTs. Separate ETH and ZZZ
+branches activated the last NFT and grew its shares. Both branches exercised
+all four synthetic sources on both actions.
+
+- At the fixture limits the oracle accepted exactly 300 bps over the lower
+  price and exactly the configured maximum age. One more normalized unit
+  beyond the spread or one extra second failed. The 86,400-second fixture
+  age is a test boundary. Set live ages from reviewed source behavior.
+- Excess spread, excessive age, zero and a reverting read caused 64 refusals.
+  Both input feeds agreeing on a 1% lower price brought a minimum contribution
+  below the USD floor in four more cases. Four expired requests also failed.
+  Agreement alone cannot establish deployable value.
+- New valid rounds with restored prices allowed the original unexpired
+  requests in discarded simulations. The successful fresh reviews consumed
+  exactly the submitted amounts and increased only main LP. Confirmed ZZZ
+  approval survived refusal and was fully consumed on success.
+
+Use [interrupted contribution recovery](OPERATOR_MANUAL.md#recover-after-a-price-source-outage).
+These tests used controlled sources. Actual independence, liveness, source
+ages, token prices, external depth and fees still require live qualification.
 
 ## Status and security boundary
 

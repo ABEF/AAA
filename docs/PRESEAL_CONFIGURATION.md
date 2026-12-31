@@ -38,6 +38,75 @@ unresolved. A plan cannot verify the intended wallet or a payment callback.
 Use [confirmed readback](OPERATOR_MANUAL.md#extend-the-sale-check-to-policy2-and-lp-bindings)
 after separately authorized setup.
 
+## Prepare a separate RC1 review
+
+For `guarded-fixed-artwork-vault-rc1` use the verified RC1 directory as
+`$rc` and the matching input. Keep earlier plans under their original pins.
+Choose a new private file for `$setupReview`.
+
+~~~powershell
+python -I -B "$rc/scripts/prepare-preseal.py" --source-capsule $rc --input $setupInput --output $setupReview
+~~~
+
+Follow the [RC1 comparison procedure](OPERATOR_MANUAL.md#compare-rc1-setup-before-any-write).
+The [offline checker](../rehearsal/popl-offline/rc_preseal.py) compares
+the exact plan, original sale file and independent schema 3 binding input
+for a fresh direct bootstrap. Resolve mismatches before using the plan.
+Actual creation, configuration, authority history and dependency checks
+remain separate. The published example above retains its original identity.
+
+Before any irreversible artwork write, run the [RC1 delivery comparison](OPERATOR_MANUAL.md#match-rc1-artwork-to-the-setup-plan).
+A synthetic directory can pass the setup structure check. Verify the
+exact original CID, local content and metadata evidence separately.
+
+## Capture the confirmed RC1 setup prefix
+
+Use the [recovery procedure](OPERATOR_MANUAL.md#check-rc1-setup-after-an-interruption)
+and [offline checker](../rehearsal/popl-offline/rc_setup.py) only for the
+original, direct, unsealed bootstrap sequence on chain 4663. A complete
+plan does not set either pause. After the last binding the comparison
+expects a global pause, a mint pause, all planned calls in family order,
+then the optional royalty gas edit if requested. No other nonce use is
+supported by this check. Use original inputs and the final binding receipt
+from the independently reconciled 44 construction records.
+
+Save a new private UTF-8 JSON object, at most 16 MiB, with exactly
+`schema` (integer `1`), `review_sha256` (lowercase SHA-256 of the entire
+original setup review file, without `0x`), `anchor` and `records`.
+Use genuine RPC values. Preserve each original provider response separately.
+Use RPC hex quantities, e.g. `"0x0"`, for numbers below and JSON booleans
+for flags. Keep the approved plan's file hash distinct from its internal
+`manifest_sha256`.
+
+| Field in `anchor` | Independent source |
+| --- | --- |
+| `chain_id`, `number`, `hash`, `timestamp` | `eth_chainId` and one confirmed canonical block before TEAM. Recheck the block after capture. |
+| `bootstrap`, `sender_code` | `Access.bootstrap()` and `eth_getCode` of that address at the anchor. Direct EOA requires `"0x"`. |
+| `confirmed_nonce`, `pending_nonce` | `eth_getTransactionCount` for that sender at the anchor and at `pending`. Check the wallet and another provider for unresolved work even if they agree. |
+| `can_configure`, `sealed`, `minted` | `Access.canConfigure(bootstrap)`, `Access.isSealed()`, `NFT.mintedCount()`. Require true, false and zero. |
+| `protocol_paused`, `mint_paused` | `Access.paused()` and `NFT.mintPaused()` at the same block. Require the precise pair for the supplied history. |
+
+`records` is an ordered array. Start with the last binding
+`NFT.setSeaDropMint(helper)`, then include every confirmed setup transaction
+through the anchor. Each record contains exactly these four keys.
+
+| Key | Required source |
+| --- | --- |
+| `transaction` | Full `eth_getTransactionByHash` result including type, chain, sender, target, nonce, value, input, hash and mined block coordinates. |
+| `receipt` | Corresponding `eth_getTransactionReceipt` result including status, type, parties, null creation address, block coordinates and original logs. Never remove an unexpected event. |
+| `block` | `eth_getBlockByNumber(height,false)` including number, timestamp, hash and ordered transaction hashes. Retain the same block contents for every transaction in it. |
+| `sender_code` | `eth_getCode` of the bootstrap sender at that block. |
+
+The checker compares exact planned inputs, mined order, hashes, receipt
+status, selected event fields and observed pause flags. It checks the
+SeaDrop events against each update and replays the sale history on a
+complete match. It cannot authenticate a provider, establish finality or
+prove every state change. Keep the [full schema 4 review](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions),
+creation trace checks, independent receipt review and live dependency
+checks. If a capture cannot fit or the caller sequence differs, preserve
+the originals and reconcile separately. Never trim data or retry a send
+to obtain a match.
+
 ## Inputs and command
 
 Copy the V12 example above into a new private review file. Keep unknown

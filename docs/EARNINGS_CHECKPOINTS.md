@@ -27,6 +27,14 @@ This is not V9-to-V10 artifact adoption: changed source, contract pins or deploy
 requires reviewed rebuild/re-pin. The checkpoint is an earnings seed, not a backup
 or restoration codec for SeaDrop phase quotas and original-mint recipient books.
 
+## Check a restored checkpoint against the reader
+
+For a restored V12 reader using a separate catalogue, confirm the restore
+receipt and use the [complete offline check](HISTORY_RECOVERY.md#verify-the-separate-v12-runtime-catalogue)
+before connecting an RPC. The latest retained tip must cover the full day
+after the checkpoint anchor. A checkpoint inside that day can still be
+valid backup data but cannot serve as the starting point for that tip.
+
 ## V12 checkpoint and restore
 
 The [V12 transport reader](https://github.com/ABEF/AAA/blob/ed636580b72875d9f69d8d3cf1ec5d71b553fc2e/reports/CURRENT_REVIEW.md#v12-transport-qualification)

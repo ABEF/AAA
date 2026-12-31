@@ -49,6 +49,15 @@ uses explicit ticks and is independent of automatic width selection. When bit16
 is retained, the stable confirmation policy and raw observations are captured
 across callbacks even if bit4 financial checks are disabled.
 
+### Cancelling a review
+
+`Migration.invalidateParking(bucket)` advances the nonce for parking,
+residual close and same-main consolidation. The [RC1 control](OPERATOR_MANUAL.md#rc1-recovery-checks)
+confirmed that the emergency replacement hash stayed unchanged. For a full
+replacement, stop wallet authorization, verify any cancellation or expiry
+and reconcile pending receipts before preparing another operation.
+Always read the correct hash after pausing. Neither hash fixes market price.
+
 ## Request and retained-check mask
 
 | Input | Meaning |
@@ -93,6 +102,14 @@ agreement is disabled. These are necessary data dependencies, not a promise
 that all32 masks can execute during a price outage. `checks=0` is the reviewed
 no-price/no-policy force route from Active OR Parked custody. The automatic
 Balancer venue list is not used to select its explicit swap.
+
+In the [RC1 feed outage check](OPERATOR_MANUAL.md#rc1-recovery-checks)
+even a one-second age overrun stopped masks 14, 10 and 12 on both the
+same-main and parked replacement paths. Mask 24 also failed. A stale
+active reference can prevent confirmation, and a parked bucket has no
+active main to confirm. Repair the input, verify fresh rounds and rebuild
+the review. Restore the original protections before considering a distinct
+waiver. Never implement an automatic reduction of the mask.
 
 ### Captured prices without dropping retained safeguards
 

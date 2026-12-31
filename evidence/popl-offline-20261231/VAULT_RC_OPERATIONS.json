@@ -1,0 +1,212 @@
+{
+  "approval_review": {
+    "approval_event_indexed": [
+      "owner",
+      "operator"
+    ],
+    "compiler_output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+    "first_test_file_sha256": "cb073d9fd765095d81bf4840f252c794e7e49986de58b138181fdca600d76fe2",
+    "full_import": {
+      "nfts": 1000,
+      "operator_pairs": 25,
+      "ordinal_pages": 67,
+      "owners": 3
+    },
+    "methods": [
+      "test_approval_cli_separates_inputs_and_preserves_prior_results",
+      "test_cancelled_peer_only_for_abort_review",
+      "test_canonical_recheck_and_request_budget",
+      "test_destination_identity_and_read_failures",
+      "test_history_drift_and_conflicting_approvals",
+      "test_long_history_requires_contiguous_segments_at_one_anchor",
+      "test_maximum_page_and_complete_1000",
+      "test_paged_operator_sets_and_duplicate_token_review",
+      "test_partial_import_independent_grants_and_per_id",
+      "test_zero_and_header_only_are_not_full_imports"
+    ],
+    "output_sha256": "656af0f98ba32607c13b3fd8fb7ecc32d68f8e2d03b1e987db5e7075497f4fab",
+    "read_abi_by_contract": {
+      "ZZZAccessController": 9,
+      "ZZZCanonicalHandoff": 8,
+      "ZZZNFT": 9
+    },
+    "scope": "Injected RPC and compiled ABI comparison. No live logs, custody or history completeness. Manual review required.",
+    "separate_test": {
+      "first_page_operator_pairs": 25,
+      "first_page_owners": 15,
+      "method": "test_distinct_owners_through_read_only_rpc_envelopes",
+      "nfts": 1000,
+      "operator_pairs": 1010,
+      "ordinal_pages": 67,
+      "output_sha256": "ad5a850dbecd50bb5dd7d2529f0428608aafc883efd03367ecb999e119d1b500",
+      "owners": 1000,
+      "scope": "Actual Rpc envelope and chain ID code with injected HTTP response bytes. No network or provider performance claim."
+    }
+  },
+  "artwork": {
+    "original_car_proof": "fcd205e443869eb4a94670b72a5f2602d5af40427e187d135e93efbcb1a204d1",
+    "original_order_file": "39db3d009bcd627c96871194dccf3ccf817cc15987f207add1ddf4d7ab1560cd",
+    "plans": [
+      {
+        "mode": "constructor",
+        "setup_calls": 24
+      },
+      {
+        "mode": "one_time_setBaseURI",
+        "setup_calls": 26
+      }
+    ],
+    "refused": [
+      "config23b synthetic URI",
+      "config23c synthetic URI",
+      "missing slash",
+      "extra subdirectory",
+      "other CID",
+      "changed order hash",
+      "wrong metadata receipt",
+      "wrong setter bytes",
+      "missing setter",
+      "truncated CAR",
+      "wrong body digest"
+    ],
+    "scope": "Two fresh synthetic setup reviews. One shared local delivery and full one-time setter CLI. Original CAR audit reused by file SHA-256. Paths reconstructed from pinned code and tables. No new renderer calls, publication, gateway, actual metadata approval or checkout.",
+    "whole": {
+      "actual_onchain_verified": false,
+      "bindings_sha256": "a7006114f857323141878a7e2653885a196d6ddee91b56fc29a50d9b3fe8ef52",
+      "build": "guarded-fixed-artwork-vault-rc1",
+      "calls": 26,
+      "car_sha256": "0583e9213304c14e7c2c1edc4516dcf9cd16acef8995a95beddc8f4eaf5aa2dc",
+      "distinct_svg": 2168,
+      "evolution_paths": 4000,
+      "exited_paths": 1000,
+      "families": 12,
+      "gateway_checked": false,
+      "history_verified": false,
+      "independent_review_verified": false,
+      "input_sha256": "b4aeb0bef4b83beaa33d26f889469a3422263e394fe92c1e09fd23b7d76e971d",
+      "inputs_matched": true,
+      "mapping_sha256": "50e042251d1111c6872f8306b5b48c5d2e27723f8ea148f3ee1842c030eb6003",
+      "marketplace_checked": false,
+      "metadata_review_digest_matched": true,
+      "mode": "one_time_setBaseURI",
+      "order": "0x971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646",
+      "ordinal_count": 1000,
+      "production_approved": false,
+      "projected_contracts": 39,
+      "rarities": {
+        "Commun": 600,
+        "Legendary": 100,
+        "Rare": 300
+      },
+      "ready_for_submission": false,
+      "review_sha256": "d8801f26657e62ccac9a24f5476ef7f640926c8767de0eefc697f6d5b06d83fd",
+      "rpc_performed": false,
+      "sale_sha256": "7ac78ff1021cac43071bc88776ba6c4d766904356278369f6cc8183304566264",
+      "sealing_authorized": false,
+      "starting_nonce": "0",
+      "unavailable_renderer_paths": 1000
+    }
+  },
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "deployment": false,
+  "entry": {
+    "active_after": 1000,
+    "active_before": 999,
+    "exact_approvals": 2,
+    "frame_allowance": 32000000,
+    "harness": "f1f5dbf48ef4e04364205d355a06bdfec3cb222ce872b52321e9c7819cfd437b",
+    "mint_pause_allowed_lp": true,
+    "observed": {
+      "activation added L": "3808859127494145296",
+      "activation credited USD18": "100000000000000000000",
+      "activation frame": "21587859",
+      "activation raw amount": "68832986320844944123",
+      "growth added L": "190443718682655014",
+      "growth credited USD18": "5000000000000000001",
+      "growth frame": "9590270",
+      "growth raw amount": "3441649316042247207",
+      "incumbent rights": "0xea31776c58135082f256eb38b1854d36d412d3df5a7badec4daf8a7cdd3637cc",
+      "inherited allowance": "75716284952929438535",
+      "rolled back calls": "12",
+      "weight": "1"
+    },
+    "pause_only_retained_review": true,
+    "physical_positions": 2,
+    "receipt": "8b00101d84f101a29de87698ceee6982e159a299c3010904bb40652bdf71c50f",
+    "restored_values_rejected_old_review": true,
+    "scope": "Pinned synthetic RC1 two-leg state, ZZZ input. Discarded sizing and pause-only branches. Gas frame observations only, no cold estimates, fees, live quotes or RPC.",
+    "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+    "terminal_allowance": 0
+  },
+  "keeper": {
+    "attempt_nonce": 8,
+    "daily_spend_wei": {
+      "2026-12-30": 12345,
+      "2026-12-31": 3200000
+    },
+    "exact_backup_and_restore": true,
+    "identical_addresses_different_vault_identity": true,
+    "late_reorg_preserved": true,
+    "next_nonce": 9,
+    "prior_jitter_preserved_seconds": 237,
+    "read_calls": {
+      "eth_getBlockByNumber": 22,
+      "eth_getTransactionByHash": 4,
+      "eth_getTransactionReceipt": 3
+    },
+    "rejected_fee_change": true,
+    "retained_original_files": 7,
+    "same_keeper_sources_as_reference": true,
+    "scope": "Offline RC1 CLI and unsigned Keeper on private Windows files. Synthetic receipt data, fees, state, and sender. No operating provider, signer, new host, timer, service or restart qualification.",
+    "service_adopted": false,
+    "settled_once": true,
+    "source_count": 38,
+    "stale_vault_refused": [
+      "verify",
+      "restore",
+      "keeper_load_before_rpc"
+    ],
+    "wait_for_healthy_read": true
+  },
+  "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+  "previous_interruption_sha256": "2703dcbfc3d6f3f53dda31d00696bba4ab5e243b2fba8eddb5ddfacbede207fc",
+  "private_result_sha256": {
+    "content": "3906ff6d5101ef94aa2f148d89eace937325035ed5888a0588e3b058cb57a4db",
+    "entry": "574bfedc8eaf7a5e622dbc900de820d0abf88fdcb1e9a0df06fa36866aeabd77",
+    "keeper": "b5386c51b40b85bd1d32fb9df817f1f186ec842c9054af59aab44720c1fd3d93"
+  },
+  "production_approved": false,
+  "retained_fixture_refusals": {
+    "entry": "Nonzero inherited allowance. Preserved original fixture and explicitly revoked in fresh scratch state.",
+    "entry_receipt_sha256": "1f99630f60c23578325dd2df08d557dce0fd8c22ad2c79f0d4e994dd7a99e7ef",
+    "keeper": [
+      "missing interval",
+      "stale head",
+      "missing chain ID"
+    ],
+    "separate_test": "First assertion used owners instead of inventory.owners. Only the new method was corrected and repeated.",
+    "separate_test_output_sha256": "cc19a4a94e14013b3026aa5a04aaa01821139f117d19c1f75564ea0abfb8b9c5"
+  },
+  "schema": 1,
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-offline/rc_content.py": "2795ba90e1cbd1a5e373225f8434c799d3d53edffa16d6f400635d7a500d7715",
+    "rehearsal/popl-offline/rc_content_checks.py": "a69aadaa1d575d39c511e63c212929972f8c23d93e49e447472a42ca0853cc22",
+    "rehearsal/popl-offline/rc_entry.py": "961b3cea68533b9a07ac07149aefb0857215517f1521f7b79161d790777a4a1f",
+    "rehearsal/popl-offline/rc_entry.sol.inc": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_kept.py": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+    "rehearsal/popl-offline/rc_preseal.py": "c7a94a0c378ef7db3193b8a028638b6ccfc787103af705e535aeab23319b91eb",
+    "rehearsal/popl-offline/rc_wallet_move.sol.inc": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "rehearsal/popl-offline/vault_rc_review.py": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+    "scripts/inventory-nft-holders.py": "7557d099d5a5084bf731bbe53d1db1a6d581b6bf2dc09335775cd141438735a7",
+    "tests_python/test_holder_approvals.py": "8837e8b6c924184aae95552791095ada184db1f312d5fd9c352becc853d5c1d1",
+    "tests_python/test_holder_inventory_input.py": "ae9d3461aa59d88bf931edfdc743965ff56b384a262737be72bbccbfc2523261",
+    "tests_python/test_holder_preflight.py": "6950d19596b73c7c80da05b33c44554fa1fd359ea6099daced615fb0e5bd2c97",
+    "zzz_ops/holder_approvals.py": "9f7fbd1749db122643b12f96d2423584305c8422027bdecc268368d1142eec20",
+    "zzz_ops/holder_preflight.py": "76398ef0b6f297ac2de19195f2a30d927d900005f9b84a88ec37be93aa9327ea",
+    "zzz_ops/v12_authority.py": "9b71b8056031d08ed3d1dffeeaf6c5fbe46c716af239cbd227d0ea60205263a1",
+    "zzz_ops/v12_preseal.py": "7dbec3c567906121de7be7882035a7f80e2654fa1840eb7b77ae1e79cf27ebac"
+  },
+  "submitted_transactions": 0
+}

@@ -1,0 +1,321 @@
+{
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "compiler_output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+  "deployment": false,
+  "derivative_checks": {
+    "cli_exit_codes": {
+      "config23c": 0,
+      "failure": 1,
+      "interrupt": 2
+    },
+    "cli_results": {
+      "config23c": {
+        "captures_sha256": "e9f24b13c2ef626fb825f442fa542dc033ae83d9b95f81ec3867846ea1417f9d",
+        "expected_setup_receipts": 28,
+        "history_verified": false,
+        "matched_through": "setRoyaltyBalanceGas",
+        "production_approved": false,
+        "ready_for_submission": false,
+        "review_sha256": "27a8970a00d2721b92e7d4ef346009802bc88801f7205fa297c1bb5d92620f6f",
+        "rpc_performed": false,
+        "sale_events_checked": true,
+        "sealing_authorized": false,
+        "separate_pause_calls": 2,
+        "setup_receipts": 28,
+        "status": "receipts_matched"
+      },
+      "failure": "Stop. RC1 setup evidence refused at record 24 (updateCreatorPayoutAddress), reverted transaction.",
+      "interrupt": {
+        "captures_sha256": "7661f01d4d6021290d8fb6c9d892d0f458fdd3079e6d4ff90d4202024c370e80",
+        "expected_setup_receipts": 28,
+        "history_verified": false,
+        "matched_through": "updateCreatorPayoutAddress",
+        "production_approved": false,
+        "ready_for_submission": false,
+        "review_sha256": "27a8970a00d2721b92e7d4ef346009802bc88801f7205fa297c1bb5d92620f6f",
+        "rpc_performed": false,
+        "sale_events_checked": false,
+        "sealing_authorized": false,
+        "separate_pause_calls": 2,
+        "setup_receipts": 23,
+        "status": "incomplete"
+      }
+    },
+    "external_signatures_checked_against_observer_only": 6,
+    "failed_capture_sha256": "012c5aa4def4e8289cf572a4e3ad4cd3c767b071870cf418e9951ad653de156f",
+    "pause_and_deadline_topics_match_in_memory_events": true,
+    "primary_and_selected_secondary_events_checked_against_compiler": [
+      "AssetAdded(address)",
+      "ConfirmationConfigured(uint32,uint32,uint64,bytes32)",
+      "ConfirmationInvalidated(uint64)",
+      "DualPolicyActivated(address,bytes32,bytes32)",
+      "Enabled(bool)",
+      "ExecutionPoolsConfigured(uint64,bytes32[],bytes32)",
+      "ExecutionSourceConfigured(address,bool,bytes32,bytes32,uint64)",
+      "MetadataBaseChanged(string)",
+      "MintConfigurationReviewed(uint64,bytes32,bytes32)",
+      "MintEndConfigured(uint64,uint256)",
+      "MintPauseChanged(bool)",
+      "PauseChanged(bool)",
+      "PoolConfigured(bytes32,address,address)",
+      "RangeOrientationChanged(bytes32,uint8,uint8)",
+      "ReferenceExitConfigured(bool,uint64,bytes32)",
+      "RoyaltyBalanceGasConfigured(uint32,uint64,bytes32)",
+      "SeaDropConfigurationChanging(uint64)",
+      "SeaDropMintBound(address)",
+      "V4RouteRecorded(bytes32,address,bytes32)",
+      "ZZZConfigured(address,bytes32,bytes32)",
+      "ZZZIdentityConfigured(address,bytes32,bytes32)"
+    ],
+    "private_cli_sha256": "7bf08c06c563cdb7edf999d7ed30dd5d816b41e64d20696805b56e1ccb7878e3",
+    "topic_counts_and_static_data_lengths_checked": true
+  },
+  "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+  "previous_setup_sha256": "d84b3e7d98e98fc7268a2e8226d70c9e74cb4131d074e214141990d5a13b74a5",
+  "private_result_sha256": {
+    "escrow": "8377eb489a43ef64debda8f845033fa03ec3b623e9072c96c21c498da4d40c95",
+    "pauses": "e5af7e522b9cd92b24bb5fb6df419efd8bed0de4afa118e3dc33005a40002c32",
+    "proofs": "4f75ef09c5ed72fa6c1264a21c0c1eb2fe592bd42bfe69144c82cbb0f294672d",
+    "setup": "7f4a383672e6340fa4763e3078f9cab141f5debe2e847a0ab5629ebaa33edd9f"
+  },
+  "production_approved": false,
+  "results": {
+    "escrow": {
+      "deployment": false,
+      "harness": "47a959614902c2d26b1b77bebd7272a4a826f2571edb20f2d5f474784c4b4d8f",
+      "observed": {
+        "additional callbacks": "0",
+        "beneficiary payouts": "4",
+        "export group high": "5730352",
+        "export group sum": "3699964120",
+        "funding legs": "71",
+        "imported NFT rows": "2",
+        "parked ETH": "17896333685750432494",
+        "parked ZZZ": "50407573041434589655125",
+        "preserved item rights": "0xb9dbcff744215a50aedc5bda7744ee6116e869be00bf606b6cab343fc2790407",
+        "records": "72104",
+        "source approval exercised on discarded branch": "1"
+      },
+      "production_approved": false,
+      "receipt": "c3c69ee5af317d29ee88ea55f4cd297555948f24803d888c7e909465a204c05c",
+      "scope": "One synthetic callback-indexed escrow. Full export, NFT header and two rows only, abort before funding. No commit, funded rollback, real custody or fee qualification.",
+      "script": "8d945b86dc38a64f77661ae4c895a03294368cd7ce016fde18ae0c57975912ab",
+      "sealing": false,
+      "state": "f13f6982d689cb39b9b016ceebf5fff428df6e677af85671e029a94ccd0996e0",
+      "submitted_transactions": 0,
+      "template": "31a75d55b17253a21a26ca9450c3c24f48ce0ce26ff7b8ad467a2669c36842bb"
+    },
+    "pauses": {
+      "bindings": "496c8f23f0b07b920409358f6e6bc6d702caacd950238ab2742677b0b82ba026",
+      "both_finally_true": true,
+      "both_initially_false": true,
+      "build": "guarded-fixed-artwork-vault-rc1",
+      "deadline": 399,
+      "deadline_revision": 1,
+      "deployment": false,
+      "events": {
+        "deadline": "0xaab6cb7596cdcb0b49c16aaf2082b05255e7c98e226e8c001a597f75975d40a3",
+        "global": "0x8fb6c181ee25a520cf3dd6565006ef91229fcfe5a989566c2a3b8c115570cec5",
+        "mint": "0xdfba112dadae7a5b945215d9bb808bbf3c77f2a0f1160326a725f3847e2dbb97"
+      },
+      "global_pause": [
+        "bootstrap",
+        "governance",
+        "guardian"
+      ],
+      "global_unpause": [
+        "bootstrap",
+        "governance"
+      ],
+      "harness": "d69c146cf22dafa8534748cf60cb249f04acf260de95c9c30bbc8f1ecbb92e3f",
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "mint_pause_and_unpause": [
+        "bootstrap"
+      ],
+      "minted": 0,
+      "opening": 3999,
+      "plan": "27a8970a00d2721b92e7d4ef346009802bc88801f7205fa297c1bb5d92620f6f",
+      "planned_calls": 26,
+      "production_approved": false,
+      "raw_uncredited_wei_unchanged": 17,
+      "receipt": "939d557e5eba6b064b75be489d927ef628d2c02066ae8d0720b3073e1c106d79",
+      "required_pauses_omitted_from_planner": 2,
+      "runtime_sha256": {
+        "access": "24b2f57bbe61eee6b78b23dd9fa04a16bf721cde0bd8e4103d1191368745da6d",
+        "nft": "e8ab9b06bf0fa514635821fd0188bc46d78cac0ec284a8f3a0d656c67781eb97",
+        "royalty_rewards": "82a6d7700910cd9d0d6a9c4537eae2d5522f2c1b41817d5ccefba967a36b0e7f"
+      },
+      "schema": 1,
+      "scope": "Three in-memory RC1 runtimes, focused synthetic unsealed storage and separate callers. No other setup calls executed. No authority history or fee proof.",
+      "script": "7af42a3bbb37a7e6d4e6231c01b95541f25685152ebeab2e5435e02ea1260222",
+      "sealing": false,
+      "seed": "bd2379a238be189eab7045ce64458a11a81ce4c17bbed230c862e5f5ee703c04",
+      "separate_roles": true,
+      "submitted_transactions": 0,
+      "template": "12ad3f304def1acea5b162d01035255717e5b2ff41f953ca5e88f767fb7606e9"
+    },
+    "proofs": {
+      "changed_order_only": [
+        ".request.source_sha256",
+        ".source_sha256"
+      ],
+      "changed_reviews": {
+        "allowlist": {
+          "candidate_sha256": "eb3c5b0e06ee2af925e7c7c474097ee0d2e37c037946acabf39d23581e6426d1",
+          "changed_request_fields": [
+            "allowlist"
+          ],
+          "original_sha256": "24d23ec5756690880abe490361644018c0aa667b72f396868180508eb8beda8d",
+          "production_approved": false,
+          "raw_pin_matches": false,
+          "ready_for_submission": false,
+          "result": "review_changed",
+          "same_merkle_root": false,
+          "same_review_hash": false
+        },
+        "public_window": {
+          "candidate_sha256": "aeb434d0e348ddfb28ce44afde32677f186c1afe6672335f1fb3cb9c909cd4f8",
+          "changed_request_fields": [
+            "public_window"
+          ],
+          "original_sha256": "24d23ec5756690880abe490361644018c0aa667b72f396868180508eb8beda8d",
+          "production_approved": false,
+          "raw_pin_matches": false,
+          "ready_for_submission": false,
+          "result": "review_changed",
+          "same_merkle_root": true,
+          "same_review_hash": false
+        }
+      },
+      "checker": "e4aae8e4ab515852a46c3a49c710371c13d5a9e8c49079910be5b5ff30361947",
+      "cli_status": 2,
+      "comparison_statuses": [
+        0,
+        3
+      ],
+      "deployment": false,
+      "helper": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "producer": "1facb44382ef303ddd0c3e667f3179ee051bcbb08b7d6c400eb19802cd4d6b2a",
+      "production_approved": false,
+      "refused": [
+        "wrong original digest",
+        "duplicate schema key",
+        "tampered proof",
+        "changed source",
+        "boolean schema",
+        "oversize",
+        "identical invalid pair"
+      ],
+      "schema": 1,
+      "scope": "Offline RC1 synthetic proof bytes and review terms only. No platform or launch authority.",
+      "script": "75afd5b0c2bd5371207e240a8a9995049a544832f83e248133983fb22e51a737",
+      "sealing": false,
+      "submitted_transactions": 0,
+      "synthetic_sources": [
+        "24d23ec5756690880abe490361644018c0aa667b72f396868180508eb8beda8d",
+        "7ac78ff1021cac43071bc88776ba6c4d766904356278369f6cc8183304566264"
+      ]
+    },
+    "setup": {
+      "cases": [
+        {
+          "captures": "c0d00e7fb578834f3983e736bcfacd3211ece121ad427d05b10a46eafc9ec6c7",
+          "full": {
+            "expected_setup_receipts": 26,
+            "history_verified": false,
+            "matched_through": "setMintEnd",
+            "production_approved": false,
+            "ready_for_submission": false,
+            "rpc_performed": false,
+            "sale_events_checked": true,
+            "sealing_authorized": false,
+            "separate_pause_calls": 2,
+            "setup_receipts": 26,
+            "status": "receipts_matched"
+          },
+          "prefixes": 26,
+          "review": "c01bffdb12d5f87cc5552a85f391137d1c3e82271d05cde0294edd215a28642d"
+        },
+        {
+          "captures": "e9f24b13c2ef626fb825f442fa542dc033ae83d9b95f81ec3867846ea1417f9d",
+          "full": {
+            "expected_setup_receipts": 28,
+            "history_verified": false,
+            "matched_through": "setRoyaltyBalanceGas",
+            "production_approved": false,
+            "ready_for_submission": false,
+            "rpc_performed": false,
+            "sale_events_checked": true,
+            "sealing_authorized": false,
+            "separate_pause_calls": 2,
+            "setup_receipts": 28,
+            "status": "receipts_matched"
+          },
+          "prefixes": 28,
+          "review": "27a8970a00d2721b92e7d4ef346009802bc88801f7205fa297c1bb5d92620f6f"
+        }
+      ],
+      "checker": "0e56d6eea299b67dc2971af0bdf467f53075896293099b3450c133c3465d2b4e",
+      "deployment": false,
+      "production_approved": false,
+      "refusals": {
+        "already minted": "fresh closed pre-TEAM state",
+        "changed drop URI": "record 23 (updateDropURI), SeaDrop update differs from plan",
+        "changed proof URI": "record 22 (updateAllowList), SeaDrop update differs from plan",
+        "cross transaction": "record 4 (setDualFeed), conflicting block",
+        "different block": "record 6 (configureZZZ), canonical block slot",
+        "failed": "record 5 (setDualFeed), reverted transaction",
+        "foreign nonce": "record 10 (configureNative), sender type, chain, nonce, value or calldata",
+        "gas revision": "record 29 (setRoyaltyBalanceGas), royalty read allowance or revision",
+        "helper revision": "record 26 (updatePayer), upstream revision",
+        "indirect": "record 8 (configureZZZ), sender type, chain, nonce, value or calldata",
+        "mint running": "pause readback",
+        "missing pause": "record 2 (setPaused), sender type, chain, nonce, value or calldata",
+        "missing payer": "record 27 (updatePayer), missing or extra SeaDrop update",
+        "missing receipt": "record 3 (setMintPaused), unresolved receipt",
+        "network": "record 9 (setExecutionSource), sender type, chain, nonce, value or calldata",
+        "overpayment": "record 9 (setExecutionSource), sender type, chain, nonce, value or calldata",
+        "pending": "unresolved pending nonce",
+        "removed log": "record 10 (configureNative), malformed or missing record",
+        "repeated transaction": "record 9 (setExecutionSource), repeated transaction across blocks",
+        "stale review": "setup review identity",
+        "superseded log": "record 11 (setRangeOrientation), strategy revision",
+        "swapped pause event": "record 2 (setPaused), pause result",
+        "too late": "fresh closed pre-TEAM state",
+        "unknown send": "unexpected confirmed nonce",
+        "wrong configuration": "record 20 (configure), initial mint commitment",
+        "wrong delay": "record 28 (setMintEnd), royalty opening",
+        "wrong orientation": "record 11 (setRangeOrientation), sender type, chain, nonce, value or calldata",
+        "wrong payer": "record 27 (updatePayer), SeaDrop update differs from plan",
+        "wrong sender": "record 7 (addAsset), malformed or missing record"
+      },
+      "scope": "Offline synthetic envelope projections with selected log fields. No RPC, full event coverage, construction, finality, fee, signature or permission proof.",
+      "script": "ed05a9d27f5f88f135882e6bc38af07e187399d6f5e245fc7ad33dde0149182d",
+      "sealing": false,
+      "submitted_transactions": 0
+    }
+  },
+  "schema": 1,
+  "scope": [
+    "Exact RC1 local rehearsals only. Setup receipt envelopes are synthetic and include selected events.",
+    "The two pause writes and final deadline used actual unsealed runtime code on synthetic storage. Other setup transactions were not executed.",
+    "A partial inventory is diagnostic only. Full construction, live state, independent permission history and external dependencies remain separate.",
+    "No actual escrow, OpenSea, provider, operator acceptance or launch qualification. The new abort case stops before funding."
+  ],
+  "script_sha256": {
+    "rc_escrow.py": "8d945b86dc38a64f77661ae4c895a03294368cd7ce016fde18ae0c57975912ab",
+    "rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rc_pause.py": "7af42a3bbb37a7e6d4e6231c01b95541f25685152ebeab2e5435e02ea1260222",
+    "rc_pause.sol.inc": "12ad3f304def1acea5b162d01035255717e5b2ff41f953ca5e88f767fb7606e9",
+    "rc_preseal.py": "c7a94a0c378ef7db3193b8a028638b6ccfc787103af705e535aeab23319b91eb",
+    "rc_proof.py": "75afd5b0c2bd5371207e240a8a9995049a544832f83e248133983fb22e51a737",
+    "rc_proof_checks.py": "e4aae8e4ab515852a46c3a49c710371c13d5a9e8c49079910be5b5ff30361947",
+    "rc_setup.py": "ed05a9d27f5f88f135882e6bc38af07e187399d6f5e245fc7ad33dde0149182d",
+    "rc_setup_checks.py": "0e56d6eea299b67dc2971af0bdf467f53075896293099b3450c133c3465d2b4e",
+    "vault_rc_review.py": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+    "vault_runtime.py": "60a22664b9f8072839f4212da0a6681d194406b3d7f383c419f5ac3866e1d80d"
+  },
+  "sealing": false,
+  "submitted_transactions": 0
+}

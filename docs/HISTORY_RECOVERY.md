@@ -146,6 +146,28 @@ deployment/history identity, runtimes, semantic source pins or old journals.
 Before hosting, run the unchanged canonical RPC/history admission and verify
 complete raw coverage, earnings/ownership/claim reporting and the full24-hour day.
 
+## Verify the separate V12 runtime catalogue
+
+The portable profile uses `external-runtime-catalogue.json` as a placeholder.
+The backup omits the code index and runtime bodies. Preserve the reviewed
+index, its sibling `.bodies` directory and its original pins separately.
+A valid history archive alone does not establish a completed restore.
+
+Use the [restored reader procedure](OPERATOR_MANUAL.md#verify-the-restored-reader-files-together)
+after restore and before starting any reader or indexer. The offline review
+requires independent receipt and manifest digests, the expected current
+Vault address and runtime hash, an exact checkpoint and at least 86,400
+chain seconds of retained history after the checkpoint. It rejects the
+wrong runtime even at the same address. It rechecks payloads, the profile
+bytes used to identify the reader, and the complete external catalogue
+including each body's SHA-256 and Ethereum Keccak. Keep the original file
+tree intact and review on a stopped copy. Restore or repair missing
+dependencies independently, without altering recorded pins.
+
+The reviewer covers V12 with an explicit batched reader and catalogue.
+Raw-only and older archives retain their original verification procedure.
+Neither tool proves RPC completeness, canonical finality or current prices.
+
 ## Interruption and recovery
 
 | Condition | Required action |

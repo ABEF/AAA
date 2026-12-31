@@ -1,0 +1,242 @@
+{
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "build_sha256": "fa186738369c55696ca2e16d9354090d8b2f72385caa216d9a075c9a9d01fbe5",
+  "compiler_output": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+  "deployment": false,
+  "graph_sha256": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+  "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+  "methods": {
+    "configuration": "Use rc_config_fixture.py twice in new private directories, first with the approved synthetic request then with --empty. Use rc_preseal.py on each with the matching reviewed setup, schema 3 binding input, sale file and nonce. The consumer reconstructs each full plan and verifies the fresh Policy2 projection. No actual evidence, permission or history is assumed.",
+    "construction": "Call the candidate initcode in an isolated EVM at a synthetic slot. Compare returned bytes, immutable getters and expected binding. Reuse 38 unchanged bodies and synthetic records with the RC1 construction checker. No CREATE.",
+    "independent_calldata": "rc_config_checks.py allows only the two captured synthetic plan files by hash. Call Cast calldata once per distinct synthetic signature and argument list. Refusals exercise the subsequent comparison layer with individual field changes. New paths or different JSON serialization produce different source file digests.",
+    "royalty_recovery": "Use the pre-notice primary RC1 allocation. One admitted balance shrinks externally, another transfer returns success with no movement. Check failed batches, transfer, healthy payout, partial and exact balance replacement, later income, 1500 independent weighted tickets and per-NFT payouts in original units.",
+    "wallet_move": "Pinned in-memory two-step governance transfer to a synthetic wallet. The final enable deliberately fails. The outer nonce advances and prior inner changes roll back. After a trade a 99 percent raw liquidity floor still permits the old terms on a discarded branch. The recovered proposal uses a new minimum. Gasleft deltas only."
+  },
+  "nonpasses": [
+    "The isolated royalty test initially used an ambiguous overloaded fund selector. The harness specified fund(address,uint256).",
+    "First Windows setup fixture stopped during exclusive hard-link publication. No plan was adopted. The same pinned CLI completed in fresh private directories with hard-link support."
+  ],
+  "previous_cutover_sha256": "1529141b9cac65da5a9ab33d514c307cdb09bdd6d04fbdcdf65ff5b790d2c779",
+  "private_result_sha256": {
+    "configuration": "a1714b8a7109be1149d60959eb82b04f47bc6a779de4be8d0298a2312b7669a5",
+    "construction": "59a088718466937047c89789a14321e37c356cbd9ea9b380e183e06ae46c7553",
+    "royalty_recovery": "daa61d03933ecaf66270d734db336121fb975b996288c5906fc20ea885c904dc",
+    "wallet_move": "4ae805580ff1d9a0cf80de1626f73dd2860cba05762b924339b97ab9905c6eb0"
+  },
+  "production_approved": false,
+  "remaining": [
+    "Real bootstrap, construction and permission history, actual authorities and code, predecessor and funding evidence.",
+    "Pool selection, useful depth, independent price feeds, OpenSea, live mint recipients and real wallet simulation.",
+    "Asset recovery depends on restored token behavior and backing. No missing assets are created by the ledger.",
+    "No estimates of real execution or fees, service adoption, independent review or launch authorization."
+  ],
+  "results": {
+    "configuration": {
+      "cases": [
+        {
+          "checks": 20,
+          "graph_sha256": "b5394237dc409f229acc38a93348d57c50411a9b82b4fc4e6b72e2fe11f6f835",
+          "input_sha256": "493a170c7435b3829ec85a24cec06b800d5ab19509d549fd9d8bf864ba01ac9f",
+          "review_sha256": "c01bffdb12d5f87cc5552a85f391137d1c3e82271d05cde0294edd215a28642d",
+          "sale_digest": "24d23ec5756690880abe490361644018c0aa667b72f396868180508eb8beda8d",
+          "semantic_sale_sha256": "b1a4d1218c085e7d208ab14e5cb8d0f017a56b5b5006b6151776bfc392956339",
+          "total": 24
+        },
+        {
+          "checks": 20,
+          "graph_sha256": "496c8f23f0b07b920409358f6e6bc6d702caacd950238ab2742677b0b82ba026",
+          "input_sha256": "077e1cab9d21c3f39ef118c61b4b51afa91c94d6b5ac7ad6aa540ad5bc3e835d",
+          "review_sha256": "27a8970a00d2721b92e7d4ef346009802bc88801f7205fa297c1bb5d92620f6f",
+          "sale_digest": "7ac78ff1021cac43071bc88776ba6c4d766904356278369f6cc8183304566264",
+          "semantic_sale_sha256": "b1a4d1218c085e7d208ab14e5cb8d0f017a56b5b5006b6151776bfc392956339",
+          "total": 26
+        }
+      ],
+      "cast_sha256": "610eab893dfb497ad358f7c99b81f4fb0001a5ee8f4f02c0a0ea0a7ec35c90a8",
+      "comparison_layer_refusals": [
+        "incomplete offline review",
+        "closed before TEAM",
+        "bootstrap",
+        "constructor roles",
+        "direct CREATE order",
+        "top and helper inventory",
+        "artwork directory",
+        "LP converter policy",
+        "fresh Policy2 terms and revisions",
+        "explicit operating stops",
+        "sale participant and contract overlap",
+        "price feed address overlap",
+        "ordered families",
+        "configuration dependencies",
+        "sale revisions",
+        "setup targets"
+      ],
+      "deployment": false,
+      "production_approved": false,
+      "sealing": false,
+      "submitted_transactions": 0,
+      "unique_encodings": 26
+    },
+    "construction": {
+      "build": "guarded-fixed-artwork-vault-rc1",
+      "companion_refusals": {
+        "different budget argument": "direct transaction or constructor bytes",
+        "different budget runtime": "constructor returned different code",
+        "prior Vault graph": "observed graph differs from build",
+        "prior Vault runtime": "runtime length"
+      },
+      "constructor_refusals": [
+        "different chain",
+        "absent policy",
+        "wrong budget controller",
+        "wrong version"
+      ],
+      "deployment": false,
+      "getter_inputs": [
+        "Registry.activationAssets()",
+        "NFT.royaltyRewards()"
+      ],
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "harness": "546fa55b5c77ebc4d80d82c8504892a2426d0d682eb9502b27afbce2b03ce4ad",
+      "immutable_counts": {
+        "access": 25,
+        "canonicalChainId": 1,
+        "migrationBudget": 2
+      },
+      "init_bytes": 25174,
+      "init_sha256": "bbc6458225cbb2b7a4c9e58d0a6cfe95fc8bdbff01fe67e2379374263fcfee63",
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "observed": {
+        "alternate": "0x37f342a16c2ea3846fd5f1663992065f87fe793bd6d92b99935386eb323beb64",
+        "runtime": "0xfe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+      },
+      "prior_outputs_reused": 38,
+      "production_approved": false,
+      "receipt": "0e4dfbc3cc39871eca0d145c5104ed09bb8e0fd4995ab8591a37c25d520a819a",
+      "runtime_bytes": 23810,
+      "schema": 1,
+      "scope": "CALL of optimized initcode at an empty simulated Vault slot. Synthetic historical dependencies and envelopes. No CREATE, deployment gas, live getters, signatures or authentic receipts.",
+      "script": "b87c5febc8bcb5d6dd65cddec0e1000539eb9bf1f68dd306b289549c47c414a9",
+      "sealing": false,
+      "seed": "a0548c6c9954b526ecea29071d15c344486ddd1c882fd78fd94279ac480cb272",
+      "submitted_transactions": 0,
+      "verified": {
+        "bindings": 19,
+        "nested_creations": 14,
+        "sequence_sha256": "82ea075dfc15df5790eb77a57a85bc0d04137d7bd4315669c1f94e74e8e16973",
+        "top_level_creations": 25
+      }
+    },
+    "royalty_recovery": {
+      "coverage": "Separate calls under the in-memory harness. No provider, cold transaction or fee estimate.",
+      "deployment": false,
+      "excess_receipts": [
+        1507,
+        2999
+      ],
+      "harness": "bde577597770f7de1c3e9ce8e367174954f08c81548be2428e6d88716414b5b6",
+      "mixed_batch_refusals": 2,
+      "observed": {
+        "buyer A": "3",
+        "buyer B": "6",
+        "final entitlement fingerprint": "0x14e1459af423c3d6862fda067c230acfe7aa1caa2fedfc4be1fc9758190f414c",
+        "healthy raw payment": "2"
+      },
+      "paid_per_recovered_token": 1000,
+      "partial_restoration": 10,
+      "production_approved": false,
+      "receipt": "a171d5b0d37c726212cc17b97b26a903d54c5ee38e05a611f41f93c57ff729a6",
+      "remaining_raw": [
+        0,
+        0
+      ],
+      "repeated_claims_paid_zero": 2,
+      "restoration_balance": 1,
+      "scope": "RC1 in-memory EVM. Two synthetic token models preserve initial royalty backing. One healthy control.",
+      "script": "75f98d064b34a627ea60bc32796c1498d3cb2c3968e7199551acc121cfc6f9a0",
+      "sealing": false,
+      "shrink_units": 11,
+      "stale_owner_refusals": 2,
+      "state": "f13f6982d689cb39b9b016ceebf5fff428df6e677af85671e029a94ccd0996e0",
+      "submitted_transactions": 0,
+      "template": "1ebe953285a106e4f16886d1156e180b77e1b1d81d8daaa545dd2498f47e4d64",
+      "transfer_during_outage": true
+    },
+    "wallet_move": {
+      "active": 999,
+      "deployment": false,
+      "frame_allowance": 24000000,
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "harness": "b80efe4eca37f0873bebf0381b9f432dbfe0875f9bf87127f96f72c78aabe940",
+      "minted": 1000,
+      "new_review_recovered": true,
+      "observed": {
+        "changed liquidity": "4556243121766781094765",
+        "earlier proposal frame": "9318493",
+        "late rollback frame": "9902571",
+        "new mark": "2939602069996797693484662422468",
+        "old mark": "2939631466311460808092743349901",
+        "reconciled": "0xa7c365104974276df89873da668d87c1c50d3f56ef40e9593803a90efc55cf40",
+        "recovery frame": "9320553",
+        "reviewed liquidity": "4556280001319455073998",
+        "rights": "0x492da56df2cc226e72f09dc568edebf5df881623bac6fa8f544445fdae1cf1e8"
+      },
+      "outer_nonce_consumed": true,
+      "plan": "ab41ea5f6f9668d493f1071c24fe6fefcbbd75fd7838c2718b532fbeaf891972",
+      "prior_floor_could_execute": true,
+      "production_approved": false,
+      "rc1_peers": "f13f6982d689cb39b9b016ceebf5fff428df6e677af85671e029a94ccd0996e0",
+      "receipt": "d2082ab22447a3675d89712d4ba636a2d2b5ea1573919f12026773f4e4965114",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "scope": "One in-memory governance model. Measured frame deltas only. No signing, wallet fee, provider or market qualification.",
+      "script": "ca046203f7e6ae66caca5ff2c154b5c8d5897947dcddf10774738c098e657204",
+      "sealing": false,
+      "seed": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "source": "e8cd6930efa2765c846e845a820e824a02af2931abe623e281fedbde48741dd6",
+      "source_deposits_restored_on_late_rejection": true,
+      "stale_wallet_nonce_refused": true,
+      "submitted_transactions": 0,
+      "template": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e"
+    }
+  },
+  "scope": "New offline RC1 cases only. Synthetic inputs. No authority, observed-chain, fee, release or production claims.",
+  "script_sha256": {
+    "rc_config_checks.py": "3810e57e3d8927c088324c8268cd025828215182f980526a7ace1a1fe8b28d01",
+    "rc_config_fixture.py": "a2e851cc655a09cbc81376f64a1264850da8835e4b55c0fd487debbdbf7932a9",
+    "rc_construction.py": "b87c5febc8bcb5d6dd65cddec0e1000539eb9bf1f68dd306b289549c47c414a9",
+    "rc_preseal.py": "c7a94a0c378ef7db3193b8a028638b6ccfc787103af705e535aeab23319b91eb",
+    "rc_royalty.py": "75f98d064b34a627ea60bc32796c1498d3cb2c3968e7199551acc121cfc6f9a0",
+    "rc_wallet_move.py": "ca046203f7e6ae66caca5ff2c154b5c8d5897947dcddf10774738c098e657204",
+    "rc_wallet_move.sol.inc": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e"
+  },
+  "sealing": false,
+  "setup_inputs": {
+    "bootstrap_nonce": "0",
+    "constructor_request_sha256": "92aef23f09dffeb4bffb55e250dcbe1c48209453038dbe8a87605b15b029f476",
+    "direct_creations": 25,
+    "extra": "Empty constructor URI, one setBaseURI and a reviewed simulated balance-read policy, 26 calls",
+    "families": 12,
+    "guarded_graph_selected": true,
+    "history_verified": false,
+    "inert_royalty_parts": 2,
+    "logic_unchanged": true,
+    "normal": "Constructor content URI, default policy, 24 setup calls",
+    "planner_children": 12,
+    "positive_cli_checks": 2,
+    "roles": 39,
+    "sale": "Synthetic 250 bps with two payers, one team address and two listed addresses. 20 / 500 / remainder quotas. Only the order of tool keys differed in the two proof artifacts. Retain the original bytes per plan.",
+    "submitted": false
+  },
+  "submitted_transactions": 0,
+  "supporting_files_sha256": {
+    "rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rc_nonce.py": "0e181858404e27d14d72f3dfb056f81ccb2b89e0d1ea92974e800ace95600cc6",
+    "vault_rc_review.py": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+    "vault_runtime.py": "60a22664b9f8072839f4212da0a6681d194406b3d7f383c419f5ac3866e1d80d"
+  },
+  "tools_sha256": {
+    "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  }
+}

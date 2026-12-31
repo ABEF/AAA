@@ -118,6 +118,18 @@ proceeds. A failed or changed phase requires explicit reconciliation with the
 original records. This is **not a resume tool**: do not automatically shift saved
 nonces, restart a partial deployment as fresh or relabel existing contracts.
 
+### Account for RC1 setup after the last binding
+
+Keep the original creation nonce and the last binding receipt. The
+44 transactions cover construction and bindings only. For the [direct RC1
+procedure](OPERATOR_MANUAL.md#check-rc1-setup-after-an-interruption), count
+both pause writes in addition to the planner's calls. Include the optional
+royalty balance edit once if requested. With a first nonce of zero and
+26 planned calls, setup uses nonces 44 through 71 inclusive, conditional
+on no other use or failed transaction. The 24-call case ends at 69. Leave
+capacity for a separately authorized seal. These examples do not reserve
+nonces or authorize a retry.
+
 ## Outputs, status and publication
 
 The result records public sender/nonces,25 conditional addresses,44 nonce-bearing

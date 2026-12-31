@@ -121,6 +121,15 @@ Fresh royalties have no scaled fraction/index reserve: all allocated raw units
 are assigned to eligible tickets. Fresh7 LP rewards use separate exact-unit trees; fresh royalty allocation2 uses round books; historical royalty/LP fractions retain their old rules. Taxed/rebasing/blacklisted/unreadable tokens are
 not universally supported. Review conventional exact-transfer token behavior.
 
+## Distinguish a deficit from a new receipt
+
+A readable token balance can fall below the amount already owed. In that
+case `fund` can fail at its initial synchronization. A later receipt can
+restore backing without adding distributable income. A token can also
+return success without actually paying the holder. [Check both balances,
+separate affected claims and reconcile recovery](OPERATOR_MANUAL.md#separate-missing-royalty-backing-from-new-income).
+Keep each currency's ledger intact through any ownership change.
+
 ## Operator procedure
 
 | Action | Exact call/config | Verify |
@@ -151,6 +160,23 @@ In schema17, declare an admitted non-ETH royalty currency's strategy as
 token identity/decimals/transfer-behavior/admission checks still apply. ETH, ZZZ,
 LP reward assets, contribution assets and conversion sources retain required
 independent price policies. The observer uses the same narrow distinction.
+
+## Check backing before recovery
+
+[Review every configured currency](OPERATOR_MANUAL.md#check-royalty-backing-by-currency)
+at one confirmed block. Compare credited liabilities, unallocated units,
+opening funds and the raw balance even when `pending` is zero. In the
+[RC1 exercise](../evidence/popl-offline-20261231/VAULT_RC_REWARDS.json),
+all 65 ledgers held opening funds just after the deadline. The token at
+index 18 still answered a direct balance query while refusing the ledger.
+A successful external read alone cannot establish that the ledger can settle.
+
+In a separate partial sale, zero NFTs qualified at opening. The first
+activation at the exact cutoff received no opening credit. Governance
+allocated 9 of 21 unallocated wei across two NFTs. Another NFT activated
+before the remaining 12 were allocated. The second allocation used the
+new weights. The first credits stayed intact. The exercise settled 27 wei
+and 24 raw token units in total, including later income.
 
 ## Unexpected currencies and unallocated recovery
 

@@ -299,6 +299,18 @@ Source9 website, live services, configs and signer are unchanged.
 
 ## Prepare the plan and proofs offline
 
+Retain the exact proof file used for the unsigned setup. Two [RC1
+preparations](../evidence/popl-offline-20261231/VAULT_RC_SETUP.json)
+produced the same decoded proofs and Merkle root with different JSON key
+order and file hashes. Verify the original bytes against the recorded
+SHA-256. If the file changes, review the new artifact and rebuild the
+dependent review separately. Do not repin an old plan.
+
+For RC1, use the [read-only proof comparison](OPERATOR_MANUAL.md#compare-rc1-sale-proof-files).
+A change to the PUBLIC end can preserve the Merkle root but alter the
+sale review and the royalty opening time. Check the exact file and full
+terms before relying on any saved allowlist proof.
+
 Use the [V12 source-capsule commands](#opensea-primary-mint-fresh-source-profile)
 for the selected sale, always with the same [PoPL directory](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
 Generate new source pins and proofs for that build. A missing capsule or an
@@ -323,6 +335,41 @@ OpenSea acceptance. Its review hash is an audit fingerprint, not an on-chain pro
 of opaque root contents. Initial roots and historically reused roots still need
 review. `configure` additionally takes the **expected current mint price** so a
 price change between preparation and execution cannot silently rebind old proofs.
+
+## Recover a changed Merkle root
+
+The [RC1 presale rehearsal](../evidence/popl-offline-20261231/VAULT_RC_CONTINUITY.json)
+tested two independent synthetic campaigns. With the 20/500/480 policy
+it minted two free TEAM, two paid ALLOWLIST and three PUBLIC NFTs.
+A delegated payer did not acquire the recipient's allowance. Transfers
+preserved mint counts. An interrupted root change, a removed proof and
+a renewed proof for an already-used allowance were refused. The new
+eligible recipient succeeded. At a synthetic 250 bps fee, the five paid
+mints divided 0.25 ETH into 0.24375 ETH for the creator and 0.00625 ETH
+for the fee recipient.
+
+A separate 996/3/1 boundary case used one TEAM and one ALLOWLIST slot.
+PUBLIC could take its own slot plus the two unused ALLOWLIST slots.
+The 995 unused TEAM slots stayed reserved. This allocation was test
+input only. [Keep minting paused through a root change](OPERATOR_MANUAL.md#recover-a-presale-root-change)
+and reconcile the helper, singleton and distributed proofs. Independently
+verify the actual platform and both presale paths.
+
+## PUBLIC fee recipient recovery
+
+The [isolated RC1 rehearsal](../evidence/popl-offline-20261231/VAULT_RC_SETTLEMENT.json)
+used a synthetic 1,000 bps fee and 0.05 ETH per NFT. Rejection at the
+third NFT callback or platform fee payment rolled back the entire batch.
+The stale recipient, a mint during pause, one wei short or extra, and a
+checkout one second late also failed. The exact final second succeeded.
+Five issued NFTs cost 0.25 ETH in total. The creator received 0.225 ETH,
+the first platform recipient 0.005 ETH and the replacement 0.020 ETH.
+Neither the royalty cutoff nor prior ownership changed.
+
+[Recover the helper and recipient list together](OPERATOR_MANUAL.md#recover-a-rejected-public-checkout).
+Keep real fee terms, publication and checkout evidence separate. This
+case exercises PUBLIC only. TEAM and ALLOWLIST still require their own
+platform evidence.
 
 ## Governance calls and recovery
 

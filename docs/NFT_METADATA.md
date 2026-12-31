@@ -55,7 +55,29 @@ The immutable 1,000-entry inventory contains 200 monochrome, 500 bicolor and 300
 
 `design/nft-metadata/palette-system-v1/inventory.json` defines the finite entries. `packed-catalog.json` filters those entries by rarity and packs each as palette-index×4 + pattern-index. `scripts/generate-artwork-library.py --check` verifies the generated immutable `ZZZArtwork` source. The generator rejects duplicate JSON keys, nonfinite/overflowing numbers, boolean or fractional codes, and zero/invalid color masks before emitting source; normal and optimized Python retain those checks. The reviewed catalogue and existing generated library remain byte-identical in this hardening pass. The preview's deterministic seed fixes catalogue contents and illustrative token order; it never supplies production mint randomness or lets an owner choose a mint's traits.
 
+## Read the fixed artwork lifecycle
+
+Use the ordered slot and the confirmed `tokenURI` fields together. The
+[RC1 exercise](../evidence/popl-offline-20261231/VAULT_RC_CONTINUITY.json)
+decoded 15 snapshots and checked six image paths against the reviewed
+order. It covered Commun, Rare and Legendary. An isolated threshold change
+exercised Singularity without adding shares. It did not change launch settings.
+
+| Observation | Interpretation |
+| --- | --- |
+| Dormant, including activation closed | The rarity weight is known. Royalty participation has never started. |
+| Valuation unavailable, with Activated image | A stale feed prevented a mark. The LP value is null. Do not record a zero. |
+| LP exit in progress | Read the close and allocation state before interpreting principal. |
+| LP exited, with Activated image | The NFT keeps royalty participation. Check the allocation and payment fields to distinguish unpaid and paid principal. |
+
+The lifecycle changed when principal was paid even though the image stayed
+the same. [Check on-chain metadata](OPERATOR_MANUAL.md#diagnose-artwork-after-an-lp-change)
+before requesting a marketplace refresh. The rehearsal checked on-chain
+notifications for 1,000 allocation IDs. It did not test a live marketplace cache.
+
 ## Random reveal
+
+**Historical mint2 only.** Skip this section for fixed-artwork V12.
 
 Before sealing/import preparation, bootstrap configures a reviewed VRF-v2.5-compatible coordinator, expected runtime, key, funded subscription, confirmations, callback gas and payment mode through ProtocolPolicy. Governance may later perform planned provider/subscription/lane/payment rotation only after every existing draw finalizes; no pending retargeting, reroll or trait setter exists. Production must verify actual proof-verifying code and availability on the selected chain; the matching ABI and mock tests are not proof of a working oracle.
 
@@ -176,6 +198,8 @@ mark; ownership, activated royalty eligibility and claims persist. See
 [dynamic liquidity](DYNAMIC_LIQUIDITY.md) and its scoped verification.
 
 ## Operator reveal-drain policy
+
+**Historical mint2 only.** Fixed-artwork V12 has no reveal queue.
 
 See [the operator manual](OPERATOR_MANUAL.md#mint-and-metadata). Qualify/fund and
 monitor the original randomness service; for planned collection replacement stop

@@ -16,6 +16,13 @@ Attach the [two-index reconstruction](DEPLOYMENT_PREPARATION.md#reproduce-the-st
 from clean copies of both proposed commits. A working directory or a synthetic
 index exercise cannot establish publication.
 
+For Vault RC1 also require the [candidate reconstruction](DEPLOYMENT_PREPARATION.md#verify-the-rc1-git-inputs)
+from both actual commits, the full RC1 manifest digest, and independent
+review of any tools outside the assembly. Compare published identities
+before approval. Record the verified source pair separately from any
+later documentation commit. Recheck both selected file sets if either
+head moves. Keep the original V12 and RC1 compiler identities distinct.
+
 | Approval field | Recorded value |
 | --- | --- |
 | Exact release commit and source/artifact manifest | Not approved |

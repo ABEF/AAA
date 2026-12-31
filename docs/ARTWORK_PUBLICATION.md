@@ -55,6 +55,11 @@ art with distinct labels. The 4,000 scheduled lookups use 2,168 distinct
 files. These checks cover path and metadata agreement. They do not measure
 served bytes or marketplace rendering. See the [rehearsal inputs](OPENSEA_MINT.md#rehearse-guarded-v12-sale-accounting).
 
+For Vault RC1, [compare delivery and both setup inputs](OPERATOR_MANUAL.md#match-rc1-artwork-to-the-setup-plan)
+before accepting a constructor root or planned one-time write. Preserve
+the original CAR and metadata evidence. A valid local directory does
+not establish gateway availability or marketplace indexing.
+
 ## Reproduce the offline V12 content root
 
 The local candidate for the original V12 order is

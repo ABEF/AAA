@@ -1,0 +1,1039 @@
+{
+  "anchor": "0xaab8790c9d1631735f910515aeac7ea2ededdc0ad03fde97fa2cdf674d080e68",
+  "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+  "binding_order": [
+    "release",
+    "experiment"
+  ],
+  "comparator_controls": [
+    "gas",
+    "gasUsed",
+    "value",
+    "input",
+    "to",
+    "output",
+    "error",
+    "logs",
+    "order",
+    "unverified predecessor",
+    "code mutation",
+    "second override",
+    "overlap",
+    "dirty word",
+    "wrong opcode"
+  ],
+  "comparison": "Bounded synthetic comparison. Only the Vault runtime was replaced in each call override. The two canonical commitments differ.",
+  "deployment": false,
+  "first_attempt": "Windows TCP ownership unavailable in sandbox. No cases executed. Retried with verification enabled in a separate private directory.",
+  "graph": "21488fc1d671e5b973cf08c4241a1da66385cdd5381a1e8104925effadc8d888",
+  "identity": {
+    "bound_sha256": [
+      "684612f7e8102704fd3f55978acd439bc848e8481ffd0db18ca562b7ea97e701",
+      "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+    ],
+    "synthetic_commitments": [
+      "0x176189ef0b1731c27a56f198cff27b1afa09a24b7d6333ab713abe0e962f9cc8",
+      "0xe5b38a13f5a1c018c0e3521ee7ee0fa238ecfd1968744f4330ab92de26f8675e"
+    ]
+  },
+  "limits": [
+    "No release substitution, constructor execution, live pricing or production gas and fee qualification.",
+    "No universal equivalence for low gas, runtime inspection or gas-sensitive callees.",
+    "No approved canonical import, emergency override, different destination or holder distribution replay."
+  ],
+  "observations": "Ordered frames including logs and outcomes excluding gas fields. Raw pre/post differences excluding only verified predecessor Vault code. Projected overrides matched. Rejections included rollback.",
+  "population": "ab5422c59d33e98b8296a0885a6b040220f84e20cbfa6e2c1da9762cc1fa4033",
+  "probe": "89fefb81b34d5cba9c6643471b3370c176e7541c209ecce2c5c59c101425cab0",
+  "production_approved": false,
+  "readonly_source_check": {
+    "diagnostic_input_sha256": "d4ab8d93adbd9f2773d2198d7b0023c9127933e7fbfb33675a3df9559d0df8d8",
+    "diagnostic_output_sha256": "79a9c07c69fb6d7c8fb1810e5f37a532f4d1c8ff71c8b2f087e5e8c0005c9c01",
+    "measured_artifact_equal": true,
+    "reads": {
+      "_balanceUsing": 2,
+      "_idle": 1,
+      "_idleValue": 1,
+      "_join": 2,
+      "_migrationCheckpoint": 1,
+      "_movePool": 1,
+      "_nav": 1,
+      "_put": 1,
+      "_rebalance": 1,
+      "_redeploy": 1,
+      "_requireOwner": 1,
+      "_reserve": 1,
+      "_tokens": 1,
+      "_unwind": 1,
+      "_valueBucket": 1,
+      "canonicalWrite": 2,
+      "closeResidual": 1,
+      "emergencyRebalance": 2,
+      "exitBucketToHolders": 2,
+      "onERC721Received": 1,
+      "receive": 1
+    },
+    "recovered_sha256": "1d24910c1ed1d6e8267c51f654ca8c30b8ff6f8a1dbb50583a2da0f5567980a7"
+  },
+  "reference_accounting": "476b43700ff3a543d7102adf3eb96902d1b2de7ed8a7fecfcc51867e6ee12cf9",
+  "reference_faults": "122a37bae67d4799ac7ae2673c1749725c2d3d1fd9d47e1dd7f076fa8c3174aa",
+  "reference_gas": "f08a833c53bd536027940b44a51eb7c2636712887ac4c9051821d1e53a74b679",
+  "release_change": false,
+  "release_manifest": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "row_order": [
+    "name",
+    "release_estimate",
+    "release_padded",
+    "release_trace_gas",
+    "trial_estimate",
+    "trial_padded",
+    "trial_trace_gas"
+  ],
+  "runs": {
+    "cold": {
+      "calls_sha256": "4d4a06768328ca7c23e644b80ba172abd7e75cce0829b3ea626bb366b8a0d22f",
+      "checks": {
+        "accounting": {
+          "compound": {
+            "active": 999,
+            "rights": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+            "royalty": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+            "royalty_rows": 65000,
+            "settlement": "166bdd3a7294e0c4fc1d2a29daf650b5baa9ff1bd2d99fcd6b8d4762b1f66047"
+          },
+          "consolidation": {
+            "active": 999,
+            "rights": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+            "royalty": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+            "royalty_rows": 65000,
+            "settlement": "b22a83a99658047144daf61d9d5a107bb2c9a6fbdea81d982cb0af97ef610ada"
+          },
+          "growth-ETH": {
+            "active": 1000,
+            "rights": "b1a2b8c874259411448a3c9a1e479f3fd6aac67828658a7eac8ea4d365eaf00d",
+            "royalty": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+            "royalty_rows": 65000,
+            "settlement": "82f9a3c56c1e79ba977a4dc69dcac91fb189af5adb4bcc6b82c8dd0ffd4b41b8"
+          },
+          "growth-ZZZ": {
+            "active": 1000,
+            "rights": "29433acdf802993492091e74f5e911c0dc55b62f4956e44202cb8b4e34995ca5",
+            "royalty": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+            "royalty_rows": 65000,
+            "settlement": "6e7c426b0e87663585ac83ea37506168b52e00ba23a14cff986be0d599803081"
+          },
+          "opening-ETH": {
+            "active": 1000,
+            "rights": "55f8131137732b9e058b79db66f4ec223b9c1303c467348070f2253e3fc98a9e",
+            "royalty": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+            "royalty_rows": 65000,
+            "settlement": "09e09dbdbebfcdc6e65b787f65644a05a80888e000b122ace5bd8ba6f881b7b5"
+          },
+          "opening-ZZZ": {
+            "active": 1000,
+            "rights": "160e4225d4f2386a718268ebcb097994147ddb1b6b45715bed8059802962161d",
+            "royalty": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+            "royalty_rows": 65000,
+            "settlement": "57d30db28d81e0811b767de67a0eeaa4128306374a5a336c02bee8d96a80d457"
+          }
+        }
+      },
+      "checks_sha256": "f384ff0fda4ac26b952fb3d552551c504042cd6d9b99f9a0df384bb9b2a8adb7",
+      "comparison_set_sha256": "c2be8d6eb6f3bdf6b3cd453295a3e037845c4ecc88192720a22b80ce1a101454",
+      "effects_sha256": "08de3b3b30317d9a27849e3e8a92873e612d27a0bbc3ef1f7c316bc58f874d15",
+      "operations": [
+        [
+          "opening-ZZZ",
+          23028392,
+          27634071,
+          21572120,
+          23029297,
+          27635157,
+          21573011
+        ],
+        [
+          "opening-ETH",
+          22493762,
+          26992515,
+          21223764,
+          22494694,
+          26993633,
+          21224682
+        ],
+        [
+          "growth-ETH",
+          9676162,
+          11611395,
+          9222462,
+          9677053,
+          11612464,
+          9223353
+        ],
+        [
+          "growth-ZZZ",
+          10252246,
+          12302696,
+          9614646,
+          10253110,
+          12303732,
+          9615510
+        ],
+        [
+          "compound",
+          8766481,
+          10958102,
+          8041658,
+          8767082,
+          10958853,
+          8042249
+        ],
+        [
+          "consolidation",
+          8991421,
+          11239277,
+          8190621,
+          8992039,
+          11240049,
+          8191239
+        ]
+      ],
+      "pairs": 6,
+      "refusals": [],
+      "result_sha256": "55b64264fd9e449df1acb2acaf4c25ba073ecebbe080556a345d633dc95f66a3"
+    },
+    "edges": {
+      "calls_sha256": "2ce9c94fa1ff72c19ca98562800bc991f1e8c936fb402529ee8fa01ff62443f8",
+      "checks": {
+        "1": {
+          "faulty_currencies": 1,
+          "holder_rights": "160e4225d4f2386a718268ebcb097994147ddb1b6b45715bed8059802962161d",
+          "matched_after_sync": true,
+          "opening_rights": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6"
+        },
+        "64": {
+          "faulty_currencies": 64,
+          "holder_rights": "b1a2b8c874259411448a3c9a1e479f3fd6aac67828658a7eac8ea4d365eaf00d",
+          "matched_after_sync": true,
+          "opening_rights": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6"
+        }
+      },
+      "checks_sha256": "d94bf7969457181d7d2dbb656f59e1f162dc13c30f298f54ccfc40ddc1583427",
+      "comparison_set_sha256": "d0830b270e2709ae5950e296e6fc18ee965f5a2d26439c678ff7a00704b8ab28",
+      "effects_sha256": "213ebf76bcaccb545c0f71802d6ab50f296889669f00c3109d5b83150fece061",
+      "operations": [
+        [
+          "1 unavailable opening-ZZZ",
+          22919844,
+          27503813,
+          21473381,
+          22920749,
+          27504899,
+          21474272
+        ],
+        [
+          "64 unavailable opening-ETH",
+          15551227,
+          18661473,
+          14904468,
+          15552160,
+          18662592,
+          14905386
+        ],
+        [
+          "64 unavailable growth-ETH",
+          9676162,
+          11611395,
+          9222462,
+          9677053,
+          11612464,
+          9223353
+        ]
+      ],
+      "pairs": 3,
+      "refusals": [
+        {
+          "error": "Slippage",
+          "late": true,
+          "name": "opening-ZZZ excess minimum",
+          "proof": "eea5107cab29c985d8032fa24337b36e717d1dc73b9c9b7e618962442c6d3426"
+        },
+        {
+          "error": "Slippage",
+          "late": true,
+          "name": "opening-ETH excess minimum",
+          "proof": "298647020f9b32e0c5f48fa0f7a66893b36a008d154808cf9edbee2decb67061"
+        },
+        {
+          "error": "Slippage",
+          "late": true,
+          "name": "growth-ETH excess minimum",
+          "proof": "9951d63d5ed427c4b6f42ca0686f1d5bdf476499ada60e2e328dcb0348752f8e"
+        },
+        {
+          "error": "Slippage",
+          "late": true,
+          "name": "growth-ZZZ excess minimum",
+          "proof": "f0f5ebe472e459be139a35a510e7bbeffde33de62014032b5d69dddf0a552da1"
+        },
+        {
+          "error": "InvalidState",
+          "late": false,
+          "name": "changed policy",
+          "proof": "acc420e23c908ca90d3f7b9a47e8595fe333778ad77de71acbfab77e9d808879"
+        },
+        {
+          "error": "Unauthorized",
+          "late": false,
+          "name": "wrong owner",
+          "proof": "68d0c2445ffe487392b9855e44b81cdb8c6a7bfb05cefb269b41d0a9e23e1095"
+        },
+        {
+          "error": "Unauthorized",
+          "late": false,
+          "name": "unapproved keeper",
+          "proof": "c68525fd4cf94c29e832cda0c5eaf97a7bcad77f95227d9af0f7b2515f7303f3"
+        },
+        {
+          "error": "Unauthorized",
+          "late": false,
+          "name": "unauthorized canonical write",
+          "proof": "40538b435d0a43e9aaf63a32e9c3606008a5515be2f698cf2cf2d824114f0b28"
+        },
+        {
+          "error": "Unauthorized",
+          "late": false,
+          "name": "unsolicited ERC721",
+          "proof": "b432d46424d5fbd82698ff0a74007d1e1c95f736a8e2d837ff95ef2c0cb5b193"
+        },
+        {
+          "error": "Unauthorized",
+          "late": false,
+          "name": "unsolicited ETH",
+          "proof": "422e94f36f6c199dd66be61d7f6af593e07b46e24a97fc9abbd5a140cdd155eb"
+        },
+        {
+          "error": "InvalidConfiguration",
+          "late": false,
+          "name": "unpaused consolidation",
+          "proof": "bbeeafbc2f34dbbff41f4ab357250b9f8bacf5d862d49ff3406c8f200782fa23"
+        },
+        {
+          "error": "Unauthorized",
+          "late": false,
+          "name": "unauthorized consolidation",
+          "proof": "4dc32a6ecee5e7bdc3833b1ff794bf34f32ff06182fc4511ad783071d130afb5"
+        },
+        {
+          "error": "InvalidConfiguration",
+          "late": false,
+          "name": "stale custody",
+          "proof": "2255131c58984671a0dc6b14a583b27e7513a19854f7bf7f9bfddbceaf0d9dc6"
+        },
+        {
+          "error": "InvalidConfiguration",
+          "late": false,
+          "name": "changed checks",
+          "proof": "a04aa425cf9e85d4ff243f4911c877a77c25aad2fd8142672bf38f72fe29b3ab"
+        }
+      ],
+      "result_sha256": "64d953f1d2a6fd11609774f52aabdaaa81a86f6b28359d61994a3913d360365d"
+    },
+    "exit": {
+      "calls_sha256": "b92e3ba7d32f716d89ba609627bcfc4dfbf64ded60db89f07b09f217b111cca7",
+      "checks": {
+        "allocation": {
+          "batches": 32,
+          "distinct_shares": 1000,
+          "dormant": 1,
+          "funded": 999,
+          "ordered_units_sha256": "daf8fc97542d919716fde09556f4d7191822a417b93bbbd228b99338a7088de9"
+        },
+        "close": {
+          "final_fees": [
+            "0",
+            "0"
+          ],
+          "physical_positions_closed": 2,
+          "principal_wei_raw": [
+            "45896857739847903460",
+            "18779063871978472850367"
+          ],
+          "shares": "109362385444902586035886"
+        },
+        "initial_rights": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+        "scope": "Allocation only, no distribution or transfer"
+      },
+      "checks_sha256": "cb11883b52a9d174ec9047b6fac097f8ae1b2a165c9d752e225a53c3786971a4",
+      "comparison_set_sha256": "feb5393cf83a9dac8ed889b50043496d717518b2ef8699b5e9ba2b7efc08074b",
+      "effects_sha256": "2e57b42847da09c0d98b3a5ce8ab51a46c5a2983d08bb6ba727047299288c83f",
+      "operations": [
+        [
+          "begin",
+          358373,
+          447967,
+          352773,
+          358373,
+          447967,
+          352773
+        ],
+        [
+          "close",
+          2050228,
+          2562785,
+          1683228,
+          2050606,
+          2563258,
+          1683606
+        ],
+        [
+          "allocate",
+          3123352,
+          3904190,
+          3120552,
+          3123352,
+          3904190,
+          3120552
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          3072052,
+          3840065,
+          3069252,
+          3072052,
+          3840065,
+          3069252
+        ],
+        [
+          "allocate",
+          820446,
+          1025558,
+          817646,
+          820446,
+          1025558,
+          817646
+        ]
+      ],
+      "pairs": 34,
+      "refusals": [
+        {
+          "error": "Slippage",
+          "late": false,
+          "name": "insufficient return",
+          "proof": "7d0ad3839e120782a57823fc9edef6ce2c172e3bad91640b606572b0ddbed32d"
+        }
+      ],
+      "result_sha256": "e70e1687f625c4a4a3ab01969235c31198139ce85614180209296677fff1f674"
+    },
+    "fixed_gas": {
+      "checks_sha256": "c0e33a3272e7d99da0c6996109a461ea4b6bca85b322ccc4c54d91d8d9011b12",
+      "comparison_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pairs": 0,
+      "refusals": [],
+      "result_sha256": "fb81a4d893f40aeedddfd4659579b8c623c6cfbe8f4e12c4bebaf496078c7672",
+      "same_gas_matches": 6
+    },
+    "lifecycle": {
+      "calls_sha256": "373f68e79626e28b5b3266191fa865bfb81045b83ee74945d1232dc92b7e2acb",
+      "checks": {
+        "elapsed": 691200,
+        "final": {
+          "active": 1000,
+          "active_by_weight_1_2_3": [
+            600,
+            300,
+            100
+          ],
+          "allocation_nodes": 4094,
+          "deposit_usd": "110610000000000000000001",
+          "incumbent_sha256": "726b5f489caef50db7e71be2615af387525e1b63beef32d2323e4915e222d6db",
+          "minted": 1000,
+          "owner_count": 2,
+          "rights_sha256": "bebd93656fd5caf2248f2da9b859515566952f96f43bb2966acda292eda00460",
+          "royalty_weight": 1500,
+          "shares": "110051483181110379159330"
+        },
+        "previous_merge": {
+          "initial_merged": "abe507eb1bb0a9fa3499533070411462591ab434235d59fa7d862b040140f492"
+        },
+        "replacement_positions": [
+          2,
+          2,
+          1
+        ]
+      },
+      "checks_sha256": "d86a2c57d11d067bcae082e8516494a332ef0e39176511955588952a812b32de",
+      "comparison_set_sha256": "2ad1bb7bbff570e040e26953c86c9ee6971ac6d45485c70d6d67e3ad54a69419",
+      "effects_sha256": "0fc8633ccb16dcd6ab9eb68d9e4a5635ca1f402675135878b44d291beac22f92",
+      "operations": [
+        [
+          "grow ETH legs 1",
+          9745453,
+          11694544,
+          9329453,
+          9746344,
+          11695613,
+          9330344
+        ],
+        [
+          "replace",
+          11364236,
+          14205295,
+          10568936,
+          11364962,
+          14206203,
+          10569662
+        ],
+        [
+          "harvest",
+          1174234,
+          1467793,
+          973384,
+          1174315,
+          1467894,
+          973465
+        ],
+        [
+          "activate ETH legs 2",
+          22488922,
+          26986707,
+          21246500,
+          22489855,
+          26987826,
+          21247418
+        ],
+        [
+          "grow ZZZ legs 2",
+          10319264,
+          12383117,
+          9681664,
+          10320128,
+          12384154,
+          9682528
+        ],
+        [
+          "compound",
+          8984372,
+          11230465,
+          8201244,
+          8984972,
+          11231215,
+          8201835
+        ],
+        [
+          "observe",
+          885565,
+          1106957,
+          882765,
+          885565,
+          1106957,
+          882765
+        ],
+        [
+          "grow ETH legs 2",
+          10301497,
+          12361797,
+          9703597,
+          10302388,
+          12362866,
+          9704488
+        ],
+        [
+          "observe",
+          849687,
+          1062109,
+          846887,
+          849687,
+          1062109,
+          846887
+        ],
+        [
+          "observe",
+          849687,
+          1062109,
+          846887,
+          849687,
+          1062109,
+          846887
+        ],
+        [
+          "observe",
+          1129058,
+          1411323,
+          1126258,
+          1129058,
+          1411323,
+          1126258
+        ],
+        [
+          "replace",
+          11750372,
+          14687965,
+          10854972,
+          11751071,
+          14688839,
+          10855671
+        ],
+        [
+          "grow ETH legs 2",
+          9937499,
+          11924999,
+          9459899,
+          9938390,
+          11926068,
+          9460790
+        ],
+        [
+          "replace",
+          10163413,
+          12704267,
+          9399813,
+          10164139,
+          12705174,
+          9400539
+        ],
+        [
+          "grow ZZZ legs 1",
+          10012968,
+          12015562,
+          9400868,
+          10013832,
+          12016599,
+          9401732
+        ]
+      ],
+      "pairs": 15,
+      "refusals": [
+        {
+          "error": "InvalidState",
+          "late": false,
+          "name": "cooldown",
+          "proof": "8b6f54f7b37b61df6a0d82819c91b88871124db41a7903e3a7c7b80145a5fe5a"
+        }
+      ],
+      "result_sha256": "9364ac476c1be5e006fd422db1f30c6ae8b128da4693ab5ff25b6244fa77b405"
+    },
+    "manual": {
+      "calls_sha256": "e2e5478041e8717283e90aef51cfa8487dc326edd750045b625c35df721ec484",
+      "checks": {
+        "park": {
+          "backing": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+          "rights": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784"
+        },
+        "residual": {
+          "backing": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+          "rights": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784"
+        },
+        "resume": {
+          "backing": "b06603d5c8c43ad961b68a3738af7f44ceb4d8246283da4366363c564915396b",
+          "rights": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784"
+        }
+      },
+      "checks_sha256": "b3418d64ae76b8d69b9dca1a86aa8719a640b122c7425e18bb5dbc3295c4c97d",
+      "comparison_set_sha256": "badc0ca18bf254174b23d1670efb82e6cf46cf22a7d8b1d7eb5792c1d15e0190",
+      "effects_sha256": "8282e97bf99b536cee73840fc5d11bc680ef70f58466863b5d41b9379d8fe5f8",
+      "operations": [
+        [
+          "close residual only",
+          1322864,
+          1653580,
+          1183264,
+          1323026,
+          1653783,
+          1183426
+        ],
+        [
+          "park both legs",
+          1322020,
+          1652525,
+          1069772,
+          1322182,
+          1652728,
+          1069934
+        ],
+        [
+          "guarded resume",
+          7615317,
+          9519147,
+          7066260,
+          7615890,
+          9519863,
+          7066824
+        ]
+      ],
+      "pairs": 3,
+      "refusals": [
+        {
+          "error": "InvalidState",
+          "late": false,
+          "name": "repeat residual close",
+          "proof": "f4faf367a819b7b299e830ffb847b21c0c8c541cf469fbebceb26cfaac2b7218"
+        }
+      ],
+      "result_sha256": "f02a614379a61fa89aaa6ded9e1987fc84af28e20c808c3507edebc040f98d00"
+    }
+  },
+  "script_sha256": {
+    "rehearsal/popl-offline/compile_release.py": "414710f8d1a04b0194ced4975cf72db7cb2851438cc0344fa293796a497ea63c",
+    "rehearsal/popl-offline/vault_cold.py": "dac3b6590c0a0c122a78adaed0851ee97a3caeae50486495b0df61dcbeb2674e",
+    "rehearsal/popl-offline/vault_edges.py": "8b52e59a3cf6de146caedd0336857816bc608826e922d1d5ef9b0da20ca570a0",
+    "rehearsal/popl-offline/vault_exit.py": "d0ade22ddd17bddaccc8f0e201882b9b9e9b7369460a0af8a35567b2eb2d258c",
+    "rehearsal/popl-offline/vault_fixed_gas.py": "aa42a190126df6e2b522fd5d8b0d0f8c42576fcf1bdf62870adca4912a0d047e",
+    "rehearsal/popl-offline/vault_lifecycle.py": "e154d50647ca6f9308df5e4c72c9818a1260d0be05912b45b81b870816d1138e",
+    "rehearsal/popl-offline/vault_manual.py": "2570680f8b4e3ae30d6ecfa7e63b03b59f47c6141cfe307a1ea5bad105d965b4",
+    "rehearsal/popl-offline/vault_pair.py": "d331a7d6d48c91223d48ebd050e92ac768095aab5ffceac8724b17d190c66661",
+    "rehearsal/popl-offline/vault_probe.py": "94a94791e3f7ff9b841da7f8310c6d1ac82ff804d87620ba5096b2ad03365e48",
+    "rehearsal/popl-offline/vault_reads.py": "37f57736c0f9b54a7247a91d27192e430e2eec22dc6eb0dba678adf540ef6ee4",
+    "rehearsal/popl-offline/vault_runtime.py": "60a22664b9f8072839f4212da0a6681d194406b3d7f383c419f5ac3866e1d80d",
+    "rehearsal/v12-continuity/journey.py": "f39753d42ef3312cebe83a282b173ae38aa27655319af4c5b080dd4d7a611a4e",
+    "rehearsal/v12-continuity/series.py": "2d9faecc5bc5d87a31986084335795322681965039952d761ad50d498f304e2a",
+    "rehearsal/v12-guard-gas/bindings.py": "95f2c75233a7b3074a237616c6f92951ac39a3d9bc20ef6c643e7ccba93ff4a8",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-gas/maintenance.py": "cb30cd4c29fb4392696e447ee4aa9779b4d08ccd9c22924b69d28069349c8caf",
+    "rehearsal/v12-guard-gas/measure.py": "a411d2d8cf7684dd735053c857f7c584193194e2f032c9ac8a75a5230ac4882e",
+    "rehearsal/v12-guard-graph/accounting.py": "679a4078ffc67e00b9774dd63b2f354615a0f593a0a9cac2a36bfd166e2c2acf",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/cohort.py": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+    "rehearsal/v12-guard-graph/compiler.py": "ed711bca55c285f9de2410ab3ae6d9ca009bc113c977da2dbddc027c6e7da28e",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/refusals.py": "3da7674afb4b33a7d5ac998d1f41afb486f42d1b9339ab04b43331691e044b0a",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-guard-graph/screen.py": "953b0509777321d2edaea02cf9deb3a4b52133f9d6b0e05355ac29d5b44b84cb",
+    "rehearsal/v12-guard-graph/seed.py": "3830b01306a86915ce730cbf562f53fc4a73ab181fce73b9c74710f5133db12f",
+    "rehearsal/v12-lifecycle/authority.py": "2f64d821b8c768ef04cadadaa2090d7fd4bb4fef3c9a74a5aead1c093c137093",
+    "rehearsal/v12-lifecycle/closing_fees.py": "d78fcf9681d59fe5ee55b203f2159a23d965f829376a7fb17aeea56cb04ba84c",
+    "rehearsal/v12-lifecycle/fanout.py": "e3cebdc83594322f7cc1b5204ca5a5946d046ac5a790899506d1dbc7e23ae230",
+    "rehearsal/v12-lifecycle/maximum.py": "f51f664039a7a9366550a2ac945276a3a81dbab32ce15bb29fae8c84e645323c",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "rehearsal/v12-lifecycle/swing.py": "7e0b454d3a4a13e59975dace44749f0f4ffebb0996974f0b3dafbe57f8a0eefc",
+    "rehearsal/v12-lifecycle/terminal.py": "a66f8b7587394103f814c466258797abad38b5a1b0a001896c259431ebf0faaa",
+    "rehearsal/v12-lifecycle/timing.py": "b14e87c0f887591ec18d7f0e7f839886cf089531dac739413de084835786efe8"
+  },
+  "sealing": false,
+  "sizes": {
+    "experiment": {
+      "init_with_args": 25174,
+      "runtime": 23810,
+      "runtime_margin": 766
+    },
+    "release": {
+      "init_with_args": 26083,
+      "runtime": 24544,
+      "runtime_margin": 32
+    }
+  },
+  "statistics": {
+    "24000000": {
+      "baseline": {
+        "estimate": 11750372,
+        "padded": 14687965,
+        "trace_gas": 10854972
+      },
+      "count": 48,
+      "optimized": {
+        "estimate": 11751071,
+        "padded": 14688839,
+        "trace_gas": 10855671
+      },
+      "padded_margin": 9311161,
+      "padding_percent": 25,
+      "peak": "replace"
+    },
+    "32000000": {
+      "baseline": {
+        "estimate": 23028392,
+        "padded": 27634071,
+        "trace_gas": 21572120
+      },
+      "count": 13,
+      "optimized": {
+        "estimate": 23029297,
+        "padded": 27635157,
+        "trace_gas": 21573011
+      },
+      "padded_margin": 4364843,
+      "padding_percent": 20,
+      "peak": "opening-ZZZ"
+    },
+    "estimate_delta": {
+      "max": 933,
+      "min": 0,
+      "unchanged": 37
+    },
+    "frames": 48853,
+    "logs": 3434,
+    "padded_delta": {
+      "max": 1119,
+      "min": 0,
+      "unchanged": 37
+    },
+    "pairs": 61,
+    "refusals": 17,
+    "saved_baselines": 6,
+    "trace_gas_delta": {
+      "max": 918,
+      "min": 0,
+      "unchanged": 37
+    }
+  },
+  "submitted_transactions": 0
+}

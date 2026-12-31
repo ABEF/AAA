@@ -1,0 +1,320 @@
+{
+  "assembly_refusals": [
+    "baseline rejects RC1",
+    "baseline construction rejects RC1",
+    "missing substitution",
+    "ambiguous substitution",
+    "stale manifest",
+    "wrong compiler output",
+    "missing receipt",
+    "different receipt",
+    "unexpected module"
+  ],
+  "build": {
+    "abi_entries": 2399,
+    "build_sha256": "fa186738369c55696ca2e16d9354090d8b2f72385caa216d9a075c9a9d01fbe5",
+    "checked_gates": 49,
+    "compiled_definitions": 235,
+    "compiler_warnings_same_codes_and_messages": 25,
+    "creation_and_runtime_changes": [
+      "ZZZVault"
+    ],
+    "images": 2168,
+    "immutable_counts": {
+      "access": 25,
+      "canonicalChainId": 1,
+      "migrationBudget": 2
+    },
+    "immutable_map_sha256": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+    "input_sha256": "c798902360079e80ffcaaacf7d415d414b94ca5c283948c7c76afb0fe7b56e40",
+    "keeper_source_changes": 0,
+    "output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+    "query_sha256": "6583cfc94d62b8ae2c3464aa1e7d1fd3edd63609d50854a112e8ce13fb99796e",
+    "references_sha256": "31c1a68a747bbace78785a60ed400f175570785fbc7268bdb9ab774a040abe91",
+    "release_files": 2465,
+    "role_inventory": "SHA-256 of sorted compact role-to-contract JSON for 39 instances including two carriers",
+    "service_changes": [
+      "scripts/check-guarded-v12-consumers.py",
+      "zzz_ops/deployment_plan.py",
+      "zzz_ops/guarded_v12.py",
+      "release/vault-rc1/graph.json"
+    ],
+    "service_files": 175,
+    "solc_sha256": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+    "source_changes": [
+      "src/ZZZVault.sol"
+    ],
+    "source_count": 101,
+    "storage_fields": 343,
+    "vault_template_sha256": "5c3b2a75b47758385f292666605ef149d6c89029f3884271041e493389450add",
+    "web_modules": 11
+  },
+  "candidate": {
+    "build": "guarded-fixed-artwork-vault-rc1",
+    "construction_checker_sha256": "0dd82ebec0efd6da90ec4edb1fe94cc0a70dd9146d4418da13ea264d30fc021e",
+    "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "name": "PoPL",
+    "offline_only": true,
+    "output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+    "production_approved": false,
+    "sources": 101
+  },
+  "candidate_source_manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+  "deployment": false,
+  "integrations": {
+    "assembly_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "construction": {
+      "constructor_inputs_checked": 39,
+      "creation_change": [
+        "vault"
+      ],
+      "input_sha256": "92aef23f09dffeb4bffb55e250dcbe1c48209453038dbe8a87605b15b029f476",
+      "management_build": "fa186738369c55696ca2e16d9354090d8b2f72385caa216d9a075c9a9d01fbe5",
+      "management_sha256": "15aed7cf2e988f176b247176bcbb1f50956c12c35ee7f3d4662ef4c2ff676d62",
+      "missing": 23,
+      "pending_getters": [
+        "activation_entry",
+        "claim_router"
+      ],
+      "preseal_status": "blocked_preview_missing_inputs",
+      "sequence_sha256": "7c8d543da47371ded97105bf4c12b3a9698247d4f6d013c9f53ce67552ad2324",
+      "stale_build_refusals": [
+        "constructor",
+        "operator"
+      ],
+      "steps": 44
+    },
+    "consumers": {
+      "backend_contracts": 26,
+      "build": "guarded-fixed-artwork-vault-rc1",
+      "configuration_adopted": false,
+      "deployment_anchor_verified": false,
+      "deployment_verified": false,
+      "history_targets": 39,
+      "history_verified": false,
+      "immutable_words": 1141,
+      "keeper_contracts": 22,
+      "keeper_identity": "a4360017ce0d9abc511bbd7c8d06ea60a932f11195d4e4be5af49a3b4b2d8eb3",
+      "keeper_sources_sha256": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+      "operational_policy_verified": false,
+      "production_approved": false,
+      "projected_contracts": 39,
+      "rpc_performed": false,
+      "sale_proofs": 2,
+      "sale_sources_sha256": "692e77cb8662a184c71e6cdca401077ee280906789a0541d5b31c6a6b932009b",
+      "schema": 1,
+      "source_capsule_checked": true,
+      "stale_vault_refusals": [
+        "backend",
+        "keeper",
+        "graph"
+      ],
+      "synthetic_keeper_changed": true,
+      "transaction_submitted": false
+    },
+    "deployment": false,
+    "fixture_sha256": {
+      "context": "5ebcb098407e6a13f7738a843aa8badf21cf3952011ccb40e30fa5905debe6b0",
+      "population": "ab5422c59d33e98b8296a0885a6b040220f84e20cbfa6e2c1da9762cc1fa4033",
+      "prior": "f724be0ac3d17c72977a41ce010bd410195937fed637b6034501958eda1e2db5",
+      "request": "92aef23f09dffeb4bffb55e250dcbe1c48209453038dbe8a87605b15b029f476"
+    },
+    "production_approved": false,
+    "sealing": false,
+    "synthetic_projection_sha256": "920d312e0d2b1e8883acbaeb0e7aeb80991843e724e3f39fb3f8700c9314688d",
+    "synthetic_runtime_change": [
+      "vault"
+    ],
+    "synthetic_vault_keccak256": "0x3f305cff4f29170f691f81b263b44e4e62e2f95b8718a82c91d23ce3c791fb3d"
+  },
+  "interfaces": {
+    "abi_contracts": 40,
+    "abi_rows": {
+      "constructor": 40,
+      "function": 948,
+      "receive": 13
+    },
+    "argument_and_output_shapes_verified": true,
+    "calls_sha256": "738c1139c8d3c62dd1f0aa8362e6092b8ffea57b1972040646c3ff83c0147cf8",
+    "documented_roles": {
+      "B": 10,
+      "C": 4,
+      "D": 40,
+      "G": 71,
+      "H": 12,
+      "K": 7,
+      "M": 158,
+      "N": 2,
+      "P": 18,
+      "R": 679
+    }
+  },
+  "prior_attempt": "The first end-to-end harness rejected mixed indexer imports from a fixture module. Test-only builders now run in an isolated process and supply JSON examples. Final service imports came from the candidate.",
+  "production_approved": false,
+  "public_transactions": 0,
+  "published_source_manifest": "31cc730dd4d064af5f12a7eb2b5512e9fa5f6d3a2939e69e4c21abc840b605a1",
+  "release_changed": false,
+  "release_tools": {
+    "rehearsal/popl-audit/review.py": "472b233843b73a18054d6ed469f0ec52c47d879fc8fd67fef0cc46056fec558f",
+    "rehearsal/popl-offline/compile_release.py": "414710f8d1a04b0194ced4975cf72db7cb2851438cc0344fa293796a497ea63c",
+    "rehearsal/popl-offline/vault_rc_review.py": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+    "scripts/check-v12-construction.py": "862701ef9abb3f4d7b9f26069b3729ddf8496af8d265b93260b824b6d1f53ab4",
+    "scripts/popl-release.py": "a7940021e0c4e1182996f20bfef24b33b9737572d62984ce7342f65e8ad8a0f5",
+    "scripts/popl-vault-candidate.py": "715e9e5fdd66bc923b040b6095cd90849b68242e540f08c34eb6ef8dc82ab16f"
+  },
+  "scope": "Isolated full compiler and immutable graph, reviewed synthetic fixture, offline plans and consumer identities only. No constructor execution, adoption, deployment, provider or operating approval.",
+  "sealing": false,
+  "static": {
+    "analyzer": "Slither 0.11.6 / crytic-compile 0.4.2",
+    "arguments": [
+      "-m",
+      "slither",
+      ".",
+      "--foundry-ignore-compile",
+      "--foundry-out-directory",
+      "out",
+      "--foundry-build-info-directory",
+      "build-info",
+      "--config-file",
+      "slither.config.json",
+      "--json",
+      "slither.json",
+      "--json-types",
+      "detectors,compilations",
+      "--disable-color"
+    ],
+    "build_info_sha256": "1be0a3d15d3dd502e533eb129328fa13eaf8fd9ac265aea9fd07e5eb4d3abb67",
+    "controls": {
+      "foundry.toml": "1e1c1372260eff6f48d73f914c755a2ecb3feea6e7167769d25d407b43e01f72",
+      "package-lock.json": "4f88f4ce04a06f93158e3def09b94414f2093745964e1996f207b180e8cc7a11",
+      "requirements-slither.lock": "97261a0c3c85406691e72930848dd3ae8fd4fd8ab97b2f1761a4634b5f23f749",
+      "scripts/check-slither-review.py": "e6f2ffc19feedf3d8251cb05803426d404b6360a84602865a74603950adb5cd7",
+      "slither.config.json": "60d1763e090e182dca4a996b92770b9f9ff40ce0dfa8873fdb93fdf626eaee0f"
+    },
+    "controls_rejected": [
+      "missing detector",
+      "duplicate detector",
+      "changed impact",
+      "changed Vault digest"
+    ],
+    "delta": {
+      "executor_order_only": 2,
+      "prior_join_supply": 4,
+      "prior_venue_token0": 6,
+      "shifted_or_getter_adjusted": 49,
+      "unmatched_current": [
+        "4167f386885754db53a35e3354e26fac80e6435f5dac09476d1561e2fb634c3c",
+        "89c43a3e579321800aa5d1d2572fb973723cd99ca2569e9a000ab6cecd4b2f88",
+        "9d213bf4f177d20c52f16c1740fded9c02f786334d0eac7b333a44486e71f3d5",
+        "b63a9fcf555a27c781988f30a81c4310235e878d8e02c00e519914f1058b5f68",
+        "f9b104c0d5edac2f32f950170615d0a4dcee5c853335d5d7f6dcb50c74e9f184"
+      ],
+      "unmatched_prior": [
+        "042dbb967bb352b3dddddafd29e90341810e0c664277d5120af1d5616901eb24",
+        "0daf5644faf78d695df7178e9c12a0e2a30495f40efb26556fc7f1ab9fedd732",
+        "1057104682005e02deab0016e4601429a7eafbc37e6773f85f3241ecbbe89250",
+        "1846f761a6ad4828f748d7a216378b9e0ba67286259bfea502dbd34742751b87",
+        "25f16c9f6501ef360c7c5ddbfbdfa46ca8ec820ccb38517e9af249ac5132dd3e",
+        "399c6a8823aa58230e5e01a3fe6688537e60a5218fffda6954050c111ec680ee",
+        "5a559d5a52348b05308b8241d0026aa28385e49e995689307afa9f11a24ae6ae",
+        "872f75573e30f1478e87e378f245c10e94431365287174c6dc5888fa265b8722",
+        "b8eae13f5c4e4b49d19e31e2928013ea7d0a0f8ec0c9423a825dd810165360f3",
+        "d49f86625117728f9ced71d1f1445790ef91f25c76305c42dc952abebf31429c",
+        "ea7feddf27b72bfb444e91f2670e8d8435d397c39a6ee5547842fbb8f4af5413",
+        "f73558fca87e2ffb462fe7485d9e4a4dc7987771c3168c499d23f62ccd15e4d1"
+      ],
+      "venue_amount0": 3
+    },
+    "dependency_findings_excluded": true,
+    "detector_classes": 102,
+    "detectors": 591,
+    "direct": 56,
+    "direct_impact": {
+      "High": 37,
+      "Informational": 4,
+      "Low": 9,
+      "Medium": 6
+    },
+    "dispositions": {
+      "accepted_risk": 251,
+      "false_positive": 131,
+      "informational": 209
+    },
+    "elapsed_seconds": 51.719,
+    "exact_fingerprints": 537,
+    "exit_code": 4294967295,
+    "groups": {
+      "alias": 1,
+      "balance": 6,
+      "entry": 13,
+      "exact_reuse": 535,
+      "executor": 2,
+      "exit": 2,
+      "initialization": 1,
+      "interfaces": 3,
+      "maintenance": 16,
+      "mint": 2,
+      "placement": 3,
+      "reserve": 2,
+      "venue": 5
+    },
+    "historical_records": 598,
+    "impact": {
+      "High": 72,
+      "Informational": 154,
+      "Low": 233,
+      "Medium": 118,
+      "Optimization": 14
+    },
+    "independent_audit": false,
+    "input_sha256": "c798902360079e80ffcaaacf7d415d414b94ca5c283948c7c76afb0fe7b56e40",
+    "log_sha256": "c6afa40b6dd0192bc1a9f750aeb45987204563abc8be5334d5ef0499a22a95ea",
+    "output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+    "parsed_contracts": 235,
+    "prior_review_sha256": "b9fef293a227d62c96c6002c098acf533570c3818f7421a3a44f7f0b3fc75049",
+    "production_approved": false,
+    "report_sha256": "51d0cb7a7d2d7a1fbda6772518d5cdf57f14fb97545b433eef2805d5fde1b844",
+    "review_script_sha256": "55c11f449e6e2fc67a188ce4e050f56cf409261b5f15b8fbea58c07c6cd699a5",
+    "scan_script_sha256": "3f7f1126d0ae40203d710b43cd43cb72701c0f3eb9093ef3d08d37469ee9d336",
+    "screen": {
+      "direct_call_cycle_ids": [],
+      "function_definitions": 1842,
+      "named_require_errors": [],
+      "recursive_struct_ids": [],
+      "require_sites": 4,
+      "settings": {
+        "evmVersion": "cancun",
+        "optimizer": {
+          "details": {
+            "yul": false
+          },
+          "enabled": true,
+          "runs": 1
+        },
+        "viaIR": true
+      },
+      "structs": 72,
+      "units": 101
+    },
+    "source_count": 101,
+    "source_review_sha256": "cd61eab33f8dc26a1d91d5f7e206858ed3980e12f7e7aaa7497e1d550cc3d36c",
+    "static_review_scope": "Only directly referenced unchanged findings reused. All 54 Vault contexts and two executor call-order contexts received fresh group assessments. No reduction in actual risk inferred. Retain all earlier concerns including supply consistency, balance attribution, dependency and callback assumptions.",
+    "strict_matcher": true,
+    "success": true,
+    "tools": {
+      "forge.exe": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+      "foundry.py": "931faae3a50bf522cfab8c2ac0b636d7d79d62997101ef5f27253ea52c4e03c3",
+      "python.exe": "82264b3fe4248d1ff3564a0296cbb4a266ef968799bd85902ab5eaaf3e17eb62",
+      "solc.exe": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+    },
+    "vault_referenced": 54
+  },
+  "static_file": "VAULT_RC_STATIC.json",
+  "static_file_sha256": "95cdd9755cc6ffb707013c0f009159d4401795a58535b073c437cbb874dc8c7e",
+  "supplied_cold_evidence": {
+    "identical_trial_init_and_runtime_template": true,
+    "matched_bound_vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596",
+    "receipt_reuse": "Exact synthetic fixture bytecode. No rerun or extension of path coverage.",
+    "source": "cbe42bab7d6ae97693df4432f6ac1d987bb279c42f3474662ee55a7984381490"
+  }
+}

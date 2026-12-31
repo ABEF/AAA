@@ -2,7 +2,7 @@
 
 The selected contribution preparation ceiling is now32M/full20%, in the
 [non-live candidate](../config/activation-gas-32m.candidate.json). The
-[current F6 evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) passes
+[historical F6 evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md) passes
 all13 controlled cold cases at the earlier20M/full20% setting. Older launch16
 refusals keep their original source scope. Actual32M provider/execution/fee and
 expanded-workload acceptance remains open; no default or live setting changes.
@@ -15,6 +15,11 @@ used the website's decimal parser and calldata review, packaged API and the
 guarded graph. The largest of six projected Entry calls used a padded estimate
 of 27,648,878 gas. These branches used synthetic feeds and gas prices. Live
 fee estimates, finality, wallet submission and marketplace refresh remain open.
+
+After a price outage, [resolve submitted transactions](OPERATOR_MANUAL.md#recover-after-a-price-source-outage)
+before preparing another activation or increase. `entryFingerprint()` binds
+policy terms. It does not expire a request on every feed update. An unexpired
+request may execute after recovery if all current checks pass.
 
 ### Recheck ZZZ spending between reviews
 
@@ -121,6 +126,15 @@ block-number limits separate. Before adopting these sources, verify a fresh
 matching backend inventory and checkpoint. Keep prior receipts tied to their
 original sources. See the [isolated scenarios](../evidence/v12-continuity-20261214/INDEX.json).
 
+Follow the [interrupted review procedure](OPERATOR_MANUAL.md#recover-an-interrupted-rc1-contribution-review).
+Pausing can leave an outstanding contribution executable after resumption.
+A policy revision can invalidate a review even when the displayed dollar
+amounts return to their old values. Recheck allowance independently.
+
+For ETH, [refresh the quote after a market move](OPERATOR_MANUAL.md#retry-a-native-eth-contribution-after-a-trade-or-transfer)
+and invalidate the wallet review on owner change. Position identity and
+a matching policy fingerprint cannot guarantee the original marginal LP.
+
 ## Optional execution-price1 / LP-routing3
 
 Explicit `execution_price_version:1` requires the matching LP3 runtime graph and
@@ -170,7 +184,11 @@ guards, and a source spread can consume the available marginal-LP budget.
 
 ## Current deployment and review profile
 
-Fresh Entry3 has a seven-field direct ETH/ZZZ request. Use `routing_version:3`,
+For V12, use [the paired listener settings](#listener-configuration) and
+the reviewed [Entry profile](ACTIVATION_ENTRY.md#profiles-and-wallet-review).
+The source9 and mint2 examples below are historical compatibility records.
+
+Entry3 has a seven-field direct ETH/ZZZ request. Use `routing_version:3`,
 no `contracts.v4_executor`, and source rows containing only
 `pool_id,source_asset,asset_policy_id`. Removed route fields fail closed, rather
 than being ignored. Verify `ENTRY_ROUTING_VERSION()==3`, `REVIEW_POLICY_VERSION()==2`
@@ -191,7 +209,7 @@ confirmation3/execution-quality1. Pin Policy, Confirmation, Budget, Balancer,
 math, typed LP child and actual core/periphery, including reciprocal module/parent
 bindings. Fresh pins must match their corresponding parent read configuration.
 No version field upgrades old contracts or grants signing permission.
-Fresh LP-routing2 verification passes the configured `lp_position_executor`
+Historical LP-routing2 verification passes the configured `lp_position_executor`
 binding into the actual execution observer; a present address alone is not
 verification. Missing helpers, wrong parent/core/runtime and historical profile
 substitution fail closed. [Actual verifier tests](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/day-audit-20261031/VERIFICATION.md)
@@ -423,7 +441,7 @@ configurations pin the same `protocol_policy` address/code hash and every other
 shared role. `activation.contracts.migration` must equal the parent's
 `contracts.principal_exit`. The parent has8 base roles, `principal_exit`,
 `rewards_canonical` and14 portfolio/policy/dependency roles; its24 bindings belong
-to the original source9 scope, not interchangeable with current production inventory's
+to the original source9 scope, separate from the later mint2 inventory's
 17 modules/20 callable helpers plus2 inert data children. Mint2 adds its own
 reviewed parent-read roles; do not relabel the original24-binding example. Authenticate Rewards.canonicalModule(),
 the child's access()/rewards() and coordinator moduleAt(3) at the same block.
@@ -432,7 +450,7 @@ Native ETH has address zero, code hash null,18 decimals and its own two-source
 policy; on-chain admission uses `NATIVE_ASSET_CODE_HASH()`. Exact native value is
 verified at Entry-to-Vault and Vault-to-manager boundaries, not only outside.
 
-| Field | Fresh source9/direct Entry3 contents |
+| Field | Historical source9 / direct Entry3 contents |
 | --- | --- |
 | `schema` | Integer1. Missing/unknown/boolean versions and extra fields fail closed. |
 | `routing_version`, `pricing_version`, `review_policy_version` | Explicit integers3,2,2. Direct Entry3/review-policy2 calldata includes `expectedContributionPolicy`. |

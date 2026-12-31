@@ -73,6 +73,68 @@ observations. Scan exit 0 means a page was saved. Summary exit 2 means incomplet
 inventory or unresolved code-bearing owners; exit 0 only means neither was found.
 Exit 1 means the operation failed. **None is release approval.**
 
+## Review transfer permissions on both collections
+
+Run the [read-only approval commands](OPERATOR_MANUAL.md#scan-both-collections-for-transfer-approvals)
+from the matching checkout after verifying the two deployed peers.
+Keep the ordinary ownership scan. These commands add transfer permissions
+to the review and cannot clear them. Point `--config` at the same pinned
+configuration with **both** peers. Record the earlier NFT creation block
+from independent creation receipts, including any period before either
+address first held a token. Scanning from the first transfer can miss
+operator approvals.
+
+| Command | Inputs and coverage | Review |
+| --- | --- | --- |
+| `approval-history` | `--first-block` in decimal through the configured confirmed block, both inclusive. | Replays ordered `ApprovalForAll` logs for both addresses, including revocations. |
+| `approvals` | `--history` plus `--first` ordinal starting at 1, `--limit` 1–15 and `--part` starting at 1. | Confirm each token approval separately. Check each observed current-owner/operator pair on both collections, 25 pairs per part. Fetch all `parts` for the same ordinal range. |
+| `approval-summary` | `--history` and all saved approval page paths. No RPC needed. | Match history digest, snapshot, attempt, import progress, operator parts, owners and IDs. Review `per_token`, `collection_wide`, `inventory.missing_ordinals` and `inventory.unresolved_contract_holders`. |
+
+**Long histories.** Each discovery reads ranges of at most 2,000 blocks
+under the same 60-second, 256-call and 1,024-POST budget per invocation.
+Use `--last-block` for segments of at most 500,000 blocks. Split earlier
+on a timeout or provider limit. For example, with first creation at
+100 and a review anchor at 500123, run from the checkout. Replace the
+example heights and use absolute private input and output paths outside Git.
+
+~~~sh
+python -I -B scripts/inventory-nft-holders.py approval-history --config peers.json --first-block 100 --last-block 499999 --output part-a.json
+python -I -B scripts/inventory-nft-holders.py approval-history --config peers.json --first-block 500000 --last-block 500123 --output part-b.json
+python -I -B scripts/inventory-nft-holders.py approval-join --config peers.json --first-block 100 part-a.json part-b.json --output all-logs.json
+~~~
+
+Supply segments in ascending order, including empty ranges. The join
+requires the original start, contiguous inclusive ranges and the same
+final anchor. A segment cannot serve as full history. Use `all-logs.json`
+as `--history`. Keep each file within 2 MiB. The join and approval summary
+each admit at most 1,000 part files totaling 16 MiB. The combined history
+must fit both 3,000 logs and the file limit. If these limits prevent full
+coverage, stop and obtain independent archival review. Never truncate the
+history, skip accounts or increase limits to obtain a clean result.
+
+**Interpreting the review.** The destination imports its supply header
+before individual IDs. Domain 0 cursor 0 or 1 has imported no IDs. Cursor
+2 has imported ordinal 1. The scanner compares the forward and reverse
+mappings and owner for each imported ID. `null` means not yet imported.
+The zero address means no token-specific approval. Neither excludes a
+global approval, which can predate the mint. A repeated owner gets one
+global entry per operator and separate findings for each approved ID.
+The review covers current holders, not future buyers.
+
+Use `--aborting` on approval pages and summary together only while the
+source is frozen and aborting (state 1, phase 6) and the target cancelled
+(state 4, phase 7) for this same attempt. Standard ownership pages still
+reject a cancelled target. Before `commit()` require a complete import
+and an independent check of funding and all handoff gates. Before
+`finishAbort()` resolve source permissions even if import was partial.
+
+Exit 1 means a failed operation, including missing operator parts. Exit 2
+from the approval summary means missing ordinals, flagged owners or grants.
+Exit 0 never establishes completeness of RPC logs, current key control or
+release approval. Verify creation heights and logs independently. Repeat
+all reads at a new common anchor after a change, reorg or delay. Signed
+listings, wallet modules and escrow deposit records need separate review.
+
 ## Input validation and failed commands
 
 Each config or page must fit within 2 MiB. The reader stops at one byte
@@ -123,6 +185,22 @@ before freeze. In a separate VM snapshot it could hold the successor NFT
 but could not release it. That snapshot was discarded. This is a reason
 to block commitment until the actual owner can withdraw or demonstrate
 compatibility. Never send a production NFT to an escrow as a test.
+
+### Escrow deposit records and approvals
+
+The [RC1 rehearsal](../evidence/popl-offline-20261231/VAULT_RC_INTERRUPTION.json)
+showed two different risks. The same owner appeared on both contracts,
+but the escrow had no beneficiary record under the new address. Import
+did not call its receiver. A global approval granted directly on the
+destination before import was still present afterwards. No approval
+was copied from the source.
+
+[Check token and operator permissions](OPERATOR_MANUAL.md#check-approvals-before-commit-or-abort-completion)
+on both addresses. Repeat before either irreversible commitment or
+completion of an abort. A frozen transfer does not prevent an approval
+change. The scan does not enumerate these permissions. Preserve a new
+block-specific record with the owner, collection, ID, approved address,
+operator checks and demonstrated beneficiary release.
 
 ## Freeze, final review and recovery
 

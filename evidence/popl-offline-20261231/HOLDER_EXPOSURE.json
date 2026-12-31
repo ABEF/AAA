@@ -1,0 +1,65 @@
+{
+  "captured_runner_sha256": "607b1ea6440af11cdc8d873be165e6b681005bee9c487a15fb876b1a30d8e4cd",
+  "change_after_capture": "Output description clarified 1,000 NFTs across two owners. Arithmetic unchanged.",
+  "change_usd": {
+    "entrant_1": {
+      "collective": "0.27384328",
+      "individual": "3.87676878",
+      "principal": "34.25169356",
+      "total": "38.40230562"
+    },
+    "entrant_after_deposits": "-23.39589464",
+    "entrant_after_deposits_and_gas": "-62.98403864",
+    "trader_999": {
+      "collective": "273.56943622",
+      "individual": "2186.86946721",
+      "principal": "-15701.04606726",
+      "total": "-13240.60716384"
+    },
+    "trader_plus_holder_after_trading_gas": "-329548.04200649",
+    "trader_plus_holder_including_feed_gas": "-329556.97749449",
+    "trading_after_trading_gas": "-316307.43484265"
+  },
+  "checks": [
+    "Ownership and shares across 999 trader-held NFTs and one entrant NFT on five guarded V12 snapshots. Both physical LPs, idle and compound marked in raw units.",
+    "20,000 personal and collective amounts for ETH and ZZZ matched independent integer division. Both holders reconciled to total funded rights and net additions at all five cuts.",
+    "127 gas debits separated by job and payer. Altered outstanding balance and bad subtree weight refused on a three-leaf model."
+  ],
+  "context_sha256": "5ebcb098407e6a13f7738a843aa8badf21cf3952011ccb40e30fa5905debe6b0",
+  "endpoints_sha256": [
+    "8e1df0a2a33ea378d50c11b0e2313abfe7851307dc9f682e58046bd0ad675d4d",
+    "a2c7f128ceb6279ebaa7282c93682d3b238b7177124bdd510d5793d1b5833ebe",
+    "d6a29570982eb46625aabf52f9e862530e8ca8f4331ab30ebefad9251c1229b1",
+    "d68a7982330b887d6b3ee8af371d31e54205156bd8e249b5c18cc6a978f99180"
+  ],
+  "gas_wei": {
+    "entrant": 19794072000000000,
+    "keeper": 59314575000000000,
+    "trader": 5657297000000000
+  },
+  "initial_accounts_sha256": "54c191dc558962327ac8eedb418a4a948b822782ac4c4acfbbd0072f5ff827a8",
+  "limits": [
+    "Paired original turnover snapshots with separate synthetic 1 gwei receipt totals. No per-leaf measurement on the fee-paying chain.",
+    "Trading gas includes allowance. Synthetic feed charges shown separately. Setup, keeper gas, NFT market value, royalties, unassigned fee dust and buyback reserves excluded from trading result.",
+    "No principal payout, attack attribution, independent market marks, live costs, or proof of trading profitability."
+  ],
+  "opening_marks_usd18": [
+    "2000000000000000000000",
+    "1387155076646443039"
+  ],
+  "opening_snapshot_sha256": "2e21beeb875ade03d14f2d2cce2a4721ddb153672b50b270920cebbab78ed060",
+  "package": "P10",
+  "production_approved": false,
+  "receipts_sha256": "a651317119cf8f2ccfe5f6602cef50ecb0476896b2ec453415dc7df7c7f6ce68",
+  "scope": "Selected fixed-opening-price differences from offline holder_exposure.py. No execution, RPC or state writes. The full command prints exact rational marked principal and integer LP rights.",
+  "source_sha256": {
+    "evidence/popl-integrity-20261230/MARKET_COST.json": "b40173589dfcc8ed7b3c245669168dafc90e90ee35b4891d3a4c627c167b7a9b",
+    "evidence/v12-turnover-20261214/TURNOVER.json": "eb39319793aa66c9dfb18d982712a0a451aaf7d4127c518d193f98bc39d5d8ab",
+    "rehearsal/popl-offline/holder_exposure.py": "0431c4fb96ccd24fa4de1399bfb56a041b60578260f3cc58130ee772f5031af8",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-market-risk/economics.py": "c772ab48ed6e4c527bbe38c2edfbe66168a8e09c4f7442db0c9af9cda8860e49",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/exact_lp.py": "397279d87ef7caa85f98f329277cce8da2e10ad7129d5a6e54b5d7b361129259"
+  },
+  "synthetic_feed_wei": 4467744000000000
+}

@@ -14,6 +14,11 @@ operator tools and unsigned website. Compiling the repository root directly
 can select older code. [Claim all](docs/CLAIM_PLANNING.md#review-a-v12-wallet)
 groups small balances by currency and preserves individual claims.
 
+The [optimized Vault candidate](docs/DEPLOYMENT_PREPARATION.md#assemble-the-optimized-vault-candidate)
+is available for isolated review. It has its own compiler, runtime and operator
+fingerprints. [Verify RC1 from both repositories](docs/OPERATOR_MANUAL.md#reproduce-rc1-from-both-repositories).
+The reference manifest and running environments remain unchanged.
+
 Start with the **[project Todo](TODO.md)**. It combines the current findings,
 release order, qualification results and acceptance checks for all 83 tasks.
 

@@ -143,6 +143,13 @@ documented governance incident procedure; never use entrant funds to deploy old
 idle or silently bypass the rebalance cooldown. See
 [ownership, thresholds and recovery](IDLE_AND_DUST.md).
 
+## Distinguish a new reserve from a failed compound
+
+A successful compound can collect twice. Fees earned during the balancing
+swap can fund the next cycle. [Match both collections in order](OPERATOR_MANUAL.md#explain-a-nonzero-reserve-after-compounding)
+and recover the original receipt before deciding the next action. Multiple
+events in one transaction do not authorize a second compound.
+
 ## Harvest clocks follow proved collection
 
 Standalone harvesting remains hourly by default for accounting7. Harvesting

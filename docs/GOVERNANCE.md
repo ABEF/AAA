@@ -98,6 +98,30 @@ supported; no new wallet or mandatory multi-person approval is imposed.
 | Preparation/parking/canonical handoff | Governance controls the exact lifecycle; complete records/backing and atomic same-chain retirement/activation or funded abort remain required. |
 | Replace sealed code | No generic in-place upgrade. Only implemented compatible pre-exit canonical handoff permits reviewed replacement code. |
 
+### Resolve queued wallet actions
+
+Governance and mint-recipient acceptance each check the pending address
+at execution. Neither takes an expected nomination revision. A zero
+proposal can clear a different nominee after a later change. Earlier
+acceptance instructions can also succeed after canceling and nominating
+the same account again. The mint proposal's review hash records the
+review and does not lock the pending field.
+
+Check all affected wallet queues and saved authorizations before reuse.
+Resolve pending nonces, confirm the final recipient and verify every
+independent grant. Use [the sealed authority review](OPERATOR_MANUAL.md#compare-governance-and-role-history)
+to compare both confirmed endpoints and the intervening event sequence.
+That review cannot cancel queued calls or enumerate historic grants
+outside its interval. The separate preparation notice cancellation
+requires its matching notice hash.
+
+Use the [private inventory procedure](OPERATOR_MANUAL.md#check-outstanding-wallet-operations-offline)
+with the exact comparison result. The inventory includes displaced nominees
+and accounts whose grants have already ended. A saved call can matter again
+if an address is nominated or authorized later. A competing operation at the
+same nonce requires verifying which one executed, including the wallet's inner
+result. Unsupported calls always require separate review.
+
 ## What is not a governance timelock
 
 Ordinary rebalance cooldowns, sampled confirmation, transaction expiry, oracle
@@ -122,11 +146,12 @@ identify bytes, not honest behavior. The user accepted reviewed different
 successor code; no identical-code restriction is added. Emergency financial
 bypass expands this trust further. [Change boundaries](CHANGE_AND_RECOVERY.md).
 
-Fresh accounting6/schema10 inventory binds governance2, actual governance and
-pending-governance state, capability grants and their complete history. Actual
-wallet type, signers/threshold and recovery require qualification; no mandatory
-committee is implied. Historical manifests retain their own semantics and cannot
-approve a fresh deployment.
+For the selected accounting 7, canonical V12 release, review the
+[schema 4 pre-seal evidence](OPERATOR_MANUAL.md#verify-v12-pre-seal-permissions)
+for all 39 instances and the complete grant history. After sealing, reconcile
+each change from a previously verified roster. Check wallet type, controllers,
+threshold and recovery separately. The earlier accounting 6 / schema 10
+inventory applies only to its original release.
 
 The [zero-delay review](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/immediate-governance/VERIFICATION.md) describes
 its original scheduled controller, not this direct controller or later emergency

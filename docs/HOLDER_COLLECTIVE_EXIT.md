@@ -4,6 +4,44 @@ The fixed-artwork V12 candidate uses accounting 7 and custody 5.
 Keep the mint2 V10 and earlier V9 peer identities separate. Production is
 **NOT APPROVED**. Existing deployments and evidence keep their original scope.
 
+## Check gas before distribution
+
+For the [RC1 distinct-owner scenario](OPERATOR_MANUAL.md#rc1-recovery-checks),
+the first 32-ID simulation returned success at 94,303 gas with zero
+payments. With the reviewed 24M call allowance the same batch paid
+all 32 and used 3,609,219 trace gas. The loop can stop before emitting
+an event. Reconcile every ID against the confirmed ledger, including
+transfers, retries and owner claims. Keep the configured budget and
+review actual fees separately. Neither figure is a live fee quote.
+
+For [contract holders](OPERATOR_MANUAL.md#resolve-a-deferred-contract-payment),
+separate a batch that stopped early from a payment that reverted inside the
+per-recipient allowance. The RC1 mixed contract batch paid two and deferred
+30 with a 24M outer allowance. Reducing the retry to one ID still deferred
+a costly wallet. Check outstanding pairs, then simulate the exact receiver.
+Any policy change requires a separate governance review. The owner's
+fallback remains available in Ready without waiting for a failed batch.
+
+## Settle a mixed receiver batch
+
+In Ready, compare each allocated pair and paid flag with the claimable
+amounts for that ID. Sum unpaid ETH and ZZZ separately in raw units.
+The sums must equal `Migration.remainingETH()` and `Migration.remainingZZZ()`
+at the same confirmed block. A paid ID keeps its historical allocation and
+has zero principal claimable. Check holder rewards separately. Resolve a
+mismatch before issuing another payment.
+
+The [isolated RC1 continuation](../evidence/popl-offline-20261231/VAULT_RC_REPRODUCTION.json)
+recreated the four settled IDs from the original 32 at the unchanged
+180,000 gas allowance. All 28 retries deferred again. Owners transferred
+14 NFTs to a compatible wallet in the simulation. Governance then paid
+that wallet for each ID. The other 14 owners used their own fallback.
+Governance paid the remaining 968 IDs in 31 batches. Including the first
+four payments, 985 were distributions and 15 were owner claims. Both
+remaining totals reached zero. The first 32 retained their LP and royalty
+rights. This required capable owners. Review [rejected payments](OPERATOR_MANUAL.md#resolve-a-deferred-contract-payment)
+for each real receiver before relying on recovery.
+
 ## When a payout block changes
 
 If a previously successful receipt disappears, freeze the payout queue.
@@ -327,6 +365,25 @@ keeper configuration. Existing journals must be recovered in their own profile.
 **Reward claims are separate.** Current owners may still call Rewards/RoyaltyRewards
 or the fixed ClaimRouter to claim their earned balances, before or after LP exit.
 Governance cannot claim another owner's rewards or redirect their principal fallback.
+
+## Verify post-exit entitlements
+
+[RC1 settlement](../evidence/popl-offline-20261231/VAULT_RC_SETTLEMENT.json)
+closed both positions in one logical bucket. Governance distributed
+principal in 32 batches covering 1,000 NFTs. All 999 active NFTs received
+one principal payout and the dormant NFT received none. One NFT changed
+hands before and after payment. Only its owner at payment received
+principal. The subsequent owner retained the NFT's unclaimed rewards.
+
+After 30 simulated days, the 999 eligible NFTs settled four balances
+each. These were previously earned ETH and ZZZ LP rewards and original
+ETH and ERC20 royalties, including new receipts after exit. All 1,499
+weighted royalty tickets and the four final liabilities reconciled.
+The 3,996 individual reward claims were separate from the automatic
+principal payments. This exercise used synthetic assets and does not
+establish successful delivery to every contract wallet. Follow the
+[operator checks](OPERATOR_MANUAL.md#verify-rewards-after-principal-distribution)
+for each actual payment and any deferred payout.
 
 ## Restore a reserve swap venue after exit
 

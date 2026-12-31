@@ -1,0 +1,12 @@
+{
+  "basis_cleared": 13,
+  "compiler_output": "5002836376d7d36fdc650ad409fff5baf3095d9e7085d784c1edd6deceda15f5",
+  "evm_execution": false,
+  "listed_assets_cleared": 34,
+  "mark_vectors": 2,
+  "oracle_records": 2,
+  "oracle_words": 49,
+  "production_approved": false,
+  "quote_words": 15,
+  "script": "38645a6be5bdd792b8a71ab5d7a0ea32dd2182db30255b0ff5592e5ef2af142e"
+}

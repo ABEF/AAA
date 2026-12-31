@@ -23,6 +23,32 @@ to 0.8.26/Cancun with the committed via-IR/optimizer profile. Use the actual
 [Foundry settings](../foundry.toml), [packages](../package.json), lockfile and
 [dependency installer](../scripts/install-deps.sh), not an old report's sizes.
 
+## Check the selected Solidity packages offline
+
+Use the [published release pair](DEPLOYMENT_PREPARATION.md#check-a-published-release-pair)
+and a reviewed copy of [the supply checker](../rehearsal/popl-offline/supply.py).
+Point `--npm-cache` to an existing npm cache directory containing `_cacache`.
+No registry access, installation, archive extraction to disk or lifecycle
+scripts are needed.
+
+```text
+python -I -B rehearsal/popl-offline/supply.py --npm-cache CACHE_ROOT
+python -I -B rehearsal/popl-offline/supply_checks.py
+```
+
+The [recorded comparison](../evidence/popl-offline-20261231/SUPPLY.json)
+covers 22 OpenZeppelin Contracts, 16 Uniswap v4-core and one v4-periphery
+source files. Require exit zero and 39 matches. Each locked archive must
+match its SHA-512 before reading any member. The exact package names,
+versions, selected archive paths and installed file bytes must agree with
+the release. A valid lockfile alone cannot detect an edited installed file.
+
+A missing cache object leaves provenance unverified. Use a reviewed offline
+copy of the locked archive and repeat. On a mismatch, preserve the inputs,
+stop the release review and investigate the difference. Never repin to an
+unverified local package. This does not authenticate the upstream publisher,
+review advisories, or qualify deployed contracts and operating dependencies.
+
 ## Setup and change verification
 
 Before publication, check the exact staged Python source closure with

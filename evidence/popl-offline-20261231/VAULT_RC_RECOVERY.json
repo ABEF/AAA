@@ -1,0 +1,1506 @@
+{
+  "assembly_evidence_sha256": "209905fb725e40c68b6994fdd50b2a68f4c40f42f0d8cad92d17df7802ba43c9",
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "build_sha256": "fa186738369c55696ca2e16d9354090d8b2f72385caa216d9a075c9a9d01fbe5",
+  "canonical": {
+    "addresses": "Same synthetic addresses on both runs. Two distinct 39-role peers, independent bindings, 1141 immutable words each.",
+    "baseline": "a62c2482efc67169fcac411d14ffcd9359ca1452dbcb94ff0689671aa72d2ab8",
+    "comparison": "1000 activated NFTs, 600 EOA owners, 100 holding five and 500 holding one. All 65 royalty balances and both LP components in ETH and ZZZ per NFT. Four actual claim simulations after each outcome on one transferred NFT.",
+    "genesis": "f13f6982d689cb39b9b016ceebf5fff428df6e677af85671e029a94ccd0996e0",
+    "harness": "31a75d55b17253a21a26ca9450c3c24f48ce0ce26ff7b8ad467a2669c36842bb",
+    "historical_control": "Read destination commitment only. RC1 preparation refused it with InvalidConfiguration(). Matched earlier frozen rights and backing, required a new root.",
+    "historical_fixture": "74237375134d2630c8e53d691cf60f5401490f229e18956b8ee866fd85ab681d",
+    "limits": "19M gas inner bound in the synthetic page harness. No provider estimation. No claim that all 1000 holders withdrew. No changes to chain, financial or service limits.",
+    "log_sha256": "ea5927f8dd8ee587ac96409c532263ded0bc094472e23248a9e2ea8b5087bb20",
+    "observed": {
+      "abort delta": "102831",
+      "backing": "0x0d13e1c28d338040983af1baee5ac619592ce88db1999688dce72c776580c0f1",
+      "commit delta": "6216432",
+      "different holders": "600",
+      "effective owner payouts": "8",
+      "export group high": "5730620",
+      "export group sum": "3700269443",
+      "finishAbort delta": "2186871",
+      "fresh destination": "0x9fea3c7fb88fb8a40f73edef00279a28d5889f48a176f26659833ff2cae6aaf6",
+      "frozen rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a",
+      "fund checkpoint": "36",
+      "fund sum": "18216489",
+      "funding legs": "71",
+      "import group high": "15659342",
+      "import group sum": "9531862174",
+      "original page calls": "18034",
+      "outer groups": "2450",
+      "parked ETH": "17896333685750432494",
+      "parked ZZZ": "50407573041434589655125",
+      "positive funding legs": "71",
+      "records": "72104",
+      "restored rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a",
+      "resume export": "32064",
+      "resume import": "32064",
+      "return checkpoint": "36",
+      "return sum": "15736892",
+      "shared state root": "0xfd06b39c93d290a42fd93f219f831dcfa5a31dff762d8ac8818d84c9222407d0",
+      "successor rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a"
+    },
+    "old_destination": "0x376c139691db7b1b7794b664cd620b02191b5f5d59fcb0a104b903b993bc5146",
+    "projection": {
+      "destination": {
+        "count": 39,
+        "digest": "b24a76073aef503d0b11f01ce17f111f95b68b3a1120588eccd5c968cd0aeaa4",
+        "vault": "0x221faaac3bc8c50a4240102fed8aa8d73982cad60aceb9dd1cad083e8babb2bc"
+      },
+      "source": {
+        "count": 39,
+        "digest": "bcdbedf566824c1d0a5ee52ceff008da524f71b5c984ffec64bcc516424a32ca",
+        "vault": "0x3f305cff4f29170f691f81b263b44e4e62e2f95b8718a82c91d23ce3c791fb3d"
+      }
+    },
+    "projection_identity": "SHA-256 of sorted Python json.dumps of RC1 role to bound runtime Keccak-256. All accounts equal to the pinned allocation after restoring only both previous Vault bodies.",
+    "receipt_sha256": "e482e4840da0e1b3e10ccac4848e63d421648d42881f945bc198116b8149a31f",
+    "roles_sha256": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+    "verified": {
+      "classified_backing": "0x0d13e1c28d338040983af1baee5ac619592ce88db1999688dce72c776580c0f1",
+      "counts": {
+        "commit": {
+          "direct": 18114,
+          "modeled_grouped": 2530
+        },
+        "funded_abort": {
+          "direct": 18186,
+          "modeled_grouped": 2602
+        }
+      },
+      "export_groups": 1130,
+      "frozen_rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a",
+      "import_groups": 1320,
+      "legs": 71,
+      "observed_payouts": 8,
+      "page_calls": 18034,
+      "parked_eth_zzz_raw": [
+        "17896333685750432494",
+        "50407573041434589655125"
+      ],
+      "positive_legs": 71,
+      "records_by_domain": {
+        "fee_reserves": 5,
+        "lp_rewards": 3026,
+        "membership": 1001,
+        "nft": 1001,
+        "royalties": 66066,
+        "vault": 1005
+      },
+      "restored_rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a",
+      "state_root": "0xfd06b39c93d290a42fd93f219f831dcfa5a31dff762d8ac8818d84c9222407d0",
+      "successor_rights": "0x9ead8c3f7a6ca524e02a01e936de3d0b30661a2ccb6dce3b15ca7efb0a05ea3a",
+      "test_gasleft_deltas": {
+        "export": 5730620,
+        "import": 15659342
+      }
+    }
+  },
+  "compiler_output": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+  "deployment": false,
+  "distinct_holders": {
+    "checks": {
+      "allocated_projection": "2268724259ec5bcd14bbc7cc0245a1387132c02685e5be3ec429d50f785de468",
+      "allocation": {
+        "batches": 32,
+        "distinct_shares": 1000,
+        "dormant": 0,
+        "funded": 1000,
+        "ordered_units_sha256": "cd3f5c184f21cc2304263b3b61be575d80f5b4246acb93e8c27eec60724f7eb4"
+      },
+      "close": {
+        "final_fees": [
+          "0",
+          "0"
+        ],
+        "physical_positions_closed": 2,
+        "principal_wei_raw": [
+          "45964564896375629688",
+          "18836524538781348735953"
+        ],
+        "shares": "109563422215160839406215"
+      },
+      "distribution": {
+        "batches": 32,
+        "confirmed_by_trace_and_balance_sha256": "b3ec89332d7746163cd4b0ee346ab692b2aa42c61dea6e88d1ad74746371964d",
+        "receivers": 1000,
+        "remaining": [
+          0,
+          0
+        ],
+        "reverse_ordinal": true
+      },
+      "low_gas": {
+        "entries": 32,
+        "estimate": 75442,
+        "logs": 0,
+        "padded": 94303,
+        "returned": 0,
+        "stipend": 180000,
+        "threshold": 240000
+      },
+      "withdrawals": {
+        "count": 32,
+        "exact_ordered_units_sha256": "8822916f287da67e0546ecef02b523a8b2309a7a01d71ecd2112961db567ab1e",
+        "lp_assets": 2,
+        "native_and_token_credits": true,
+        "royalty_assets": 30
+      }
+    },
+    "first_distribution": {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75442,
+      "padded": 94303,
+      "trace_gas": 3609219
+    },
+    "gas_by_action": {
+      "32 claims": {
+        "call_max": 7141329,
+        "estimate_max": 5951107,
+        "n": 1,
+        "padded_max": 7141329,
+        "trace_max": 5784711
+      },
+      "allocate": {
+        "call_max": 3904190,
+        "estimate_max": 3123352,
+        "n": 32,
+        "padded_max": 3904190,
+        "trace_max": 3120552
+      },
+      "begin": {
+        "call_max": 447967,
+        "estimate_max": 358373,
+        "n": 1,
+        "padded_max": 447967,
+        "trace_max": 352773
+      },
+      "close": {
+        "call_max": 2216558,
+        "estimate_max": 1773246,
+        "n": 1,
+        "padded_max": 2216558,
+        "trace_max": 1481146
+      },
+      "distribute": {
+        "call_max": 24000000,
+        "estimate_max": 75466,
+        "n": 32,
+        "padded_max": 94333,
+        "trace_max": 3609243
+      },
+      "pause": {
+        "call_max": 37652,
+        "estimate_max": 30121,
+        "n": 1,
+        "padded_max": 37652,
+        "trace_max": 30121
+      },
+      "repeat paid entries": {
+        "call_max": 529845,
+        "estimate_max": 441537,
+        "n": 1,
+        "padded_max": 529845,
+        "trace_max": 428743
+      }
+    },
+    "pinned_historical_predecessor": "8f629a5bdfaec99b56eb5ea1cf37a273e44df1bf559a28e67bdf0cc93fa7cfad",
+    "projected_calls": 69,
+    "receipt_sha256": "15a862b38b2f585a3037c9556df19ac3404450314c1b4e56ab3531cb9fbb425c",
+    "rejections": [
+      [
+        "live start",
+        "InvalidState"
+      ],
+      [
+        "unauthorized start",
+        "Unauthorized"
+      ],
+      [
+        "repeat start",
+        "InvalidState"
+      ],
+      [
+        "insufficient return",
+        "Slippage"
+      ],
+      [
+        "unauthorized allocation",
+        "Unauthorized"
+      ],
+      [
+        "oversized allocation",
+        "InvalidState"
+      ],
+      [
+        "oversized payout",
+        "InvalidState"
+      ],
+      [
+        "external self call",
+        "Unauthorized"
+      ],
+      [
+        "former owner",
+        "Unauthorized"
+      ],
+      [
+        "duplicate claim",
+        "DuplicateClaim"
+      ],
+      [
+        "oversized claim",
+        "InvalidBatch"
+      ]
+    ],
+    "requests": 1170,
+    "scope": "Historical activation, growth and transfers used only as input. Fresh RC1 close, allocation, payout and claims."
+  },
+  "evidence_limits": [
+    "Prepopulated source and inert importer. No bootstrap, seal or signer. No mixed-build approval.",
+    "Harness page groups and gasleft deltas are not provider estimates, transactions, relay or duration proof.",
+    "Synthetic fungible assets, controlled venue and finite receiver behavior. No live escrow, arbitrary callback or fee proof.",
+    "Allocation and distribution refer to principal only. No merger with claims or retirement of royalty rights."
+  ],
+  "feed_age_recovery": {
+    "cases": [
+      {
+        "baseline": {
+          "estimate": 4135492,
+          "padded": 5169365,
+          "trace_gas": 3519692
+        },
+        "calls_sha256": "0c198999def4acb9cea3a661e3a19897c58f11dde207a0d1d206826db441a966",
+        "cap": 24000000,
+        "effects_sha256": "063c063f48871a0f21e4a23030bfad61157e48427403d1b7cfb521b783f2c11c",
+        "event_count": 28,
+        "frames": 1008,
+        "name": "stale C8",
+        "optimized": {
+          "estimate": 4136137,
+          "padded": 5170172,
+          "trace_gas": 3520337
+        },
+        "padded_margin": 18829828,
+        "padding_percent": 25,
+        "predecessor_sha256": "b582f285f740922778827e023c5880b8a02802fa2f04b430dc5608cf7f3f76ac",
+        "reused_reference": false,
+        "timestamp": 1796952480,
+        "tx_sha256": "0a6762378a3ee62159e008fae08175771ed535bdf5c72b1eec73eced6623fef3"
+      },
+      {
+        "baseline": {
+          "estimate": 2867778,
+          "padded": 3584723,
+          "trace_gas": 2476678
+        },
+        "calls_sha256": "53558215f28da44e0af7e3556ef545b5baf59495548d4367affb748c34f53654",
+        "cap": 24000000,
+        "effects_sha256": "5f84451084eca84a10d00aaf5b604cf6f729836c01ee1595bb97bd612cc0738e",
+        "event_count": 23,
+        "frames": 712,
+        "name": "stale parked D8",
+        "optimized": {
+          "estimate": 2868342,
+          "padded": 3585428,
+          "trace_gas": 2477242
+        },
+        "padded_margin": 20414572,
+        "padding_percent": 25,
+        "predecessor_sha256": "9092ec936203c649d9877d0d9d15b30f16b078e2f91f1242d9ea3d76d2280f5b",
+        "reused_reference": false,
+        "timestamp": 1796952480,
+        "tx_sha256": "f71ad979cdd77f63148979b7a8b1e2ad9d72fc66469b19133d01c5abbbf7755e"
+      },
+      {
+        "baseline": {
+          "estimate": 8050101,
+          "padded": 10062627,
+          "trace_gas": 7360501
+        },
+        "calls_sha256": "09b7d8a7196b582d49a142bc2fd18e0691a35241241582adf4c5949a942fead4",
+        "cap": 24000000,
+        "effects_sha256": "35f6f8fb970ebcfe17afbf16c16c611e9c6d3c6b70b6d401ff8269b3fb2a5e9f",
+        "event_count": 24,
+        "frames": 1891,
+        "name": "renewed parked D14",
+        "optimized": {
+          "estimate": 8050665,
+          "padded": 10063332,
+          "trace_gas": 7361065
+        },
+        "padded_margin": 13936668,
+        "padding_percent": 25,
+        "predecessor_sha256": "522c0a006f8deab9dc2ab973c5d03c41a3709f24ee6abc503ae06e83e25cecba",
+        "reused_reference": false,
+        "timestamp": 1796952480,
+        "tx_sha256": "f86f89726bc75871b8b7d9e70256f518df1fb845afa325348b24788708008ed6"
+      }
+    ],
+    "checks": {
+      "holder_checks": {
+        "active": 999,
+        "active_by_weight_1_2_3": [
+          599,
+          300,
+          100
+        ],
+        "allocation_nodes": 4094,
+        "deposit_usd": "109890000000000000000000",
+        "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+        "minted": 1000,
+        "owner_count": 2,
+        "rights_sha256": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+        "royalty_weight": 1499,
+        "shares": "109362385444902586035886"
+      },
+      "park_reference": "f02a614379a61fa89aaa6ded9e1987fc84af28e20c808c3507edebc040f98d00",
+      "physical": [
+        {
+          "active": 999,
+          "clock": 1796301014,
+          "elapsed": 0,
+          "event": "before",
+          "ids": [
+            2,
+            3
+          ],
+          "liquidity": [
+            "2744160994898056865663",
+            "7342984110329039851803"
+          ],
+          "raw": [
+            [
+              "22157874507181820046",
+              "18779063736493617525255"
+            ],
+            [
+              "23738981877817530163",
+              "0"
+            ]
+          ],
+          "sqrt_x96": "2939631466311460808092743349901",
+          "ticks": [
+            [
+              68200,
+              79400
+            ],
+            [
+              72600,
+              75200
+            ]
+          ]
+        },
+        {
+          "active": 999,
+          "clock": 1796301014,
+          "elapsed": 86395,
+          "event": "stale C8",
+          "ids": [
+            2
+          ],
+          "liquidity": [
+            "4554887219297816293865"
+          ],
+          "raw": [
+            [
+              "36819127354780551789",
+              "31114707650047946827084"
+            ]
+          ],
+          "sqrt_x96": "2938663245421845815161749340108",
+          "ticks": [
+            [
+              68200,
+              79400
+            ]
+          ]
+        },
+        {
+          "active": 999,
+          "clock": 1796952480,
+          "elapsed": 86395,
+          "event": "stale parked D8",
+          "ids": [
+            4
+          ],
+          "liquidity": [
+            "4551859259986102633589"
+          ],
+          "raw": [
+            [
+              "36794760652142360349",
+              "31093872689592124859307"
+            ]
+          ],
+          "sqrt_x96": "2938660620840312629835209097856",
+          "ticks": [
+            [
+              68200,
+              79400
+            ]
+          ]
+        },
+        {
+          "active": 999,
+          "clock": 1796952480,
+          "elapsed": 86395,
+          "event": "renewed parked D14",
+          "ids": [
+            4
+          ],
+          "liquidity": [
+            "4551859259986102633589"
+          ],
+          "raw": [
+            [
+              "36794760652142360349",
+              "31093872689592124859307"
+            ]
+          ],
+          "sqrt_x96": "2938660620840312629835209097856",
+          "ticks": [
+            [
+              68200,
+              79400
+            ]
+          ]
+        }
+      ],
+      "price_age": {
+        "elapsed": 86395,
+        "limit": 86400,
+        "observed": 86401
+      },
+      "rc1": {
+        "active": 999,
+        "bound_graph": "e9b1e873fc13d412981b39fded616e6a246117c26f1d6b1407db84512c9761c4",
+        "compiler_output": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+        "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+        "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+        "minted": 1000,
+        "vault_keccak": "0x3f305cff4f29170f691f81b263b44e4e62e2f95b8718a82c91d23ce3c791fb3d"
+      },
+      "renewed parked D14": {
+        "amount_in": "9102097087705543110",
+        "backing_after": "b06603d5c8c43ad961b68a3738af7f44ceb4d8246283da4366363c564915396b",
+        "backing_before": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+        "checks": 14,
+        "harvested": [],
+        "idle": [
+          "0",
+          "86029288723430533305"
+        ],
+        "minimum_out": "12276840689976595236694",
+        "mode_after": 1,
+        "mode_before": 1,
+        "parked_before": true,
+        "paused": true,
+        "received": "12400838106337082542246",
+        "same_main": false
+      },
+      "stale C8": {
+        "amount_in": "9102097087705543110",
+        "backing_after": "79aa576c952ef7c34ef32dae57e955052c4f31c952970a0f499d737d7dca7013",
+        "backing_before": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+        "checks": 8,
+        "harvested": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "246639261416575",
+            "0"
+          ]
+        ],
+        "idle": [
+          "0",
+          "31669794042528170610"
+        ],
+        "minimum_out": "12276840689976595236694",
+        "mode_after": 0,
+        "mode_before": 1,
+        "parked_before": false,
+        "paused": true,
+        "received": "12400849181794540643125",
+        "same_main": true
+      },
+      "stale parked D8": {
+        "amount_in": "9102097087705543110",
+        "backing_after": "b06603d5c8c43ad961b68a3738af7f44ceb4d8246283da4366363c564915396b",
+        "backing_before": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+        "checks": 8,
+        "harvested": [],
+        "idle": [
+          "0",
+          "86029288723430533305"
+        ],
+        "minimum_out": "12276840689976595236694",
+        "mode_after": 1,
+        "mode_before": 1,
+        "parked_before": true,
+        "paused": true,
+        "received": "12400838106337082542246",
+        "same_main": false
+      }
+    },
+    "paired_requests": 608,
+    "receipt_sha256": "9211e65a71372f3947191123b1d9ed906432ab939e8fc45756ac2056a050f62e",
+    "refusals": [
+      {
+        "error": "InvalidPrice(address(0))",
+        "name": "stale C14",
+        "proof": "cf5d766e2d7fbe75a01e6b2ac105132a79b7b6aca90870fc122de7b41b7a8c67",
+        "retained": 14
+      },
+      {
+        "error": "InvalidPrice(address(0))",
+        "name": "stale C10",
+        "proof": "058470ec37fac71bce2a29c3b28ea56df7adcc218899bd0328f80e76d6723ab1",
+        "retained": 10
+      },
+      {
+        "error": "InvalidPrice(address(0))",
+        "name": "stale C12",
+        "proof": "140cb9d320b0caf526dc1e635e9f061ea66283459ea966104de128576d05289b",
+        "retained": 12
+      },
+      {
+        "error": "InvalidPrice(address(0))",
+        "name": "stale parked D14",
+        "proof": "f4e866c5c4c85cb35e44006e7e9b7325fa14ec0d71471e1d304bc941c26d3dd9",
+        "retained": 14
+      },
+      {
+        "error": "InvalidPrice(address(0))",
+        "name": "stale parked D10",
+        "proof": "178b589cf32b6e7fc9389030d5b73012b125e85458f08020bda13a70a3775f27",
+        "retained": 10
+      },
+      {
+        "error": "InvalidPrice(address(0))",
+        "name": "stale parked D12",
+        "proof": "85be699baef18530257789b2514e78acc79489ad65fd79516dc31ff472cdb0ab",
+        "retained": 12
+      },
+      {
+        "error": "InvalidPrice(address(0))",
+        "name": "stale C8 confirmation retained",
+        "proof": "f7f33a7ed508bd7c10e9ef9ad48c2f6905d3b7488080c7bb13ab461f8f5f5078",
+        "retained": 24
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "stale C8 replay",
+        "proof": "e3954f4a1663492bf13fb545c921387baab63926231d433ea63517cfbe28590c"
+      },
+      {
+        "error": "InvalidState",
+        "late": false,
+        "name": "stale parked D8 confirmation retained",
+        "proof": "e552139954f6befec572b3ceb44c4236db987173edbc8aef02e3cb02313458b0"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "stale parked D8 replay",
+        "proof": "f6f6d255bb2395f69bf8eb2a2f6c751506a77e3c0a4670f2bea6aaa0bcfcd8cf"
+      },
+      {
+        "error": "InvalidState",
+        "late": false,
+        "name": "renewed parked D14 confirmation retained",
+        "proof": "fc33fc187bc6859d6c06a980a4262ba3179c3ccc3c7f222c621d3146c82428dd"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "renewed parked D14 replay",
+        "proof": "d0429e2d7a37af5ae974e91d280a45f4e5f4a21b6c4cc6a576b7d08d94024631"
+      }
+    ]
+  },
+  "graph_sha256": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+  "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+  "mixed_holders": {
+    "checks": {
+      "allocation": {
+        "batches": 32,
+        "distinct_shares": 1000,
+        "dormant": 1,
+        "funded": 999,
+        "ordered_units_sha256": "52864448b25cc852029d05d129cea2d369e7fc1cefc010c1ed791f4771e4f7e4"
+      },
+      "close": {
+        "final_fees": [
+          "187707432726311025",
+          "283942453492099116862"
+        ],
+        "physical_positions_closed": 2,
+        "principal_wei_raw": [
+          "45906243111484219011",
+          "18793260994653077806210"
+        ],
+        "shares": "109362385444902586035886"
+      },
+      "distribution": {
+        "automatic": 998,
+        "batches": 32,
+        "owner_fallback": 1,
+        "partial_stop_no_event": true,
+        "rejecting_receiver_isolated_branch": true,
+        "remaining": [
+          0,
+          0
+        ],
+        "transfer_after_allocation": true
+      },
+      "last_receipt": {
+        "collective_raw": [
+          "18770743272631102",
+          "28394245349209911686"
+        ],
+        "each_compound_and_burn_raw": [
+          "9385371636315551",
+          "14197122674604955843"
+        ],
+        "individual_raw": [
+          "150165946181048825",
+          "227153962793679293505"
+        ],
+        "indivisible_to_incumbents": [
+          9,
+          17
+        ],
+        "prior_dust": [
+          4,
+          15
+        ]
+      },
+      "lp_owner_claims_sha256": "91ca00419d177ad987da9ea445ddc94e24522a61b29c3dd918fbb5cb76a8e112",
+      "paid_sha256": "52e36de037e8e0d4f6b3f2327a66b20130cb08ad987cb4017a9f840921df3731",
+      "royalties": {
+        "cycle": 1499,
+        "dormant_credit": 0,
+        "sample": 4,
+        "transferred_holder_claims": [
+          4,
+          2
+        ],
+        "weights": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "first_distribution": {
+      "action": "distribute",
+      "call_gas": 24000000,
+      "cap": 24000000,
+      "estimate": 75454,
+      "padded": 94318,
+      "trace_gas": 1988085
+    },
+    "gas_by_action": {
+      "allocate": {
+        "call_max": 3904190,
+        "estimate_max": 3123352,
+        "n": 32,
+        "padded_max": 3904190,
+        "trace_max": 3120552
+      },
+      "approve": {
+        "call_max": 63102,
+        "estimate_max": 50481,
+        "n": 1,
+        "padded_max": 63102,
+        "trace_max": 50481
+      },
+      "begin": {
+        "call_max": 447967,
+        "estimate_max": 358373,
+        "n": 1,
+        "padded_max": 447967,
+        "trace_max": 352773
+      },
+      "close": {
+        "call_max": 3239737,
+        "estimate_max": 2591789,
+        "n": 1,
+        "padded_max": 3239737,
+        "trace_max": 2081789
+      },
+      "current owner royalty": {
+        "call_max": 363970,
+        "estimate_max": 303308,
+        "n": 2,
+        "padded_max": 363970,
+        "trace_max": 242151
+      },
+      "distribute": {
+        "call_max": 24000000,
+        "estimate_max": 75466,
+        "n": 32,
+        "padded_max": 94333,
+        "trace_max": 2033243
+      },
+      "lab trader approval": {
+        "call_max": 57467,
+        "estimate_max": 45973,
+        "n": 1,
+        "padded_max": 57467,
+        "trace_max": 45973
+      },
+      "owner fallback": {
+        "call_max": 159934,
+        "estimate_max": 127947,
+        "n": 1,
+        "padded_max": 159934,
+        "trace_max": 125147
+      },
+      "pause": {
+        "call_max": 37652,
+        "estimate_max": 30121,
+        "n": 1,
+        "padded_max": 37652,
+        "trace_max": 30121
+      },
+      "post-exit royalty": {
+        "call_max": 26328,
+        "estimate_max": 21062,
+        "n": 1,
+        "padded_max": 26328,
+        "trace_max": 21062
+      },
+      "rejecting receiver": {
+        "call_max": 24000000,
+        "estimate_max": 60118,
+        "n": 1,
+        "padded_max": 75148,
+        "trace_max": 239169
+      },
+      "repeat": {
+        "call_max": 24000000,
+        "estimate_max": 61130,
+        "n": 1,
+        "padded_max": 76413,
+        "trace_max": 84235
+      },
+      "sync ETH": {
+        "call_max": 231977,
+        "estimate_max": 185581,
+        "n": 1,
+        "padded_max": 231977,
+        "trace_max": 175871
+      },
+      "trade back": {
+        "call_max": 359867,
+        "estimate_max": 287893,
+        "n": 1,
+        "padded_max": 359867,
+        "trace_max": 230315
+      },
+      "trade into residual": {
+        "call_max": 421883,
+        "estimate_max": 337506,
+        "n": 1,
+        "padded_max": 421883,
+        "trace_max": 270005
+      },
+      "transfer": {
+        "call_max": 92254,
+        "estimate_max": 73803,
+        "n": 2,
+        "padded_max": 92254,
+        "trace_max": 73803
+      },
+      "transferred NFT original-currency LP claim": {
+        "call_max": 766672,
+        "estimate_max": 638893,
+        "n": 2,
+        "padded_max": 766672,
+        "trace_max": 624386
+      },
+      "unpause": {
+        "call_max": 37637,
+        "estimate_max": 30109,
+        "n": 1,
+        "padded_max": 37637,
+        "trace_max": 30109
+      }
+    },
+    "last_receipt_rule": "final fees + previous dust = individual (including the terminal remainder) + collective + compound + burn. No extra remainder debit.",
+    "projected_calls": 83,
+    "receipt_sha256": "4da944e275691f2c8ae28568fab2b66ec7e6b16a229cfff403471cae2e166e1f",
+    "rejections": [
+      [
+        "live start",
+        "InvalidState"
+      ],
+      [
+        "unauthorized start",
+        "Unauthorized"
+      ],
+      [
+        "repeat start",
+        "InvalidState"
+      ],
+      [
+        "insufficient return",
+        "Slippage"
+      ],
+      [
+        "unauthorized allocation",
+        "Unauthorized"
+      ],
+      [
+        "oversized allocation",
+        "InvalidState"
+      ],
+      [
+        "unauthorized distribution",
+        "Unauthorized"
+      ],
+      [
+        "operator redirect",
+        "Unauthorized"
+      ],
+      [
+        "paid fallback",
+        "InvalidState"
+      ],
+      [
+        "terminal resume",
+        "LPExitLocked"
+      ],
+      [
+        "terminal harvest",
+        "LPExitLocked"
+      ],
+      [
+        "previous royalty holder",
+        "Unauthorized"
+      ],
+      [
+        "previous royalty holder",
+        "Unauthorized"
+      ]
+    ],
+    "requests": 1026,
+    "scope": "Receiver refusal and low-gas stop in separate branches. Final settlement included an authorized holder fallback."
+  },
+  "original_nonpasses": [
+    "First emergency fixture stopped at local process inspection before checks.",
+    "First stale fixture expected a generic refusal for active mask 24. Corrected only the harness to require the precise native price rejection and rollback.",
+    "First nonce harness retained an unused fragment with unresolved _reject. Compile refusal before calls, removed fragment.",
+    "Initial evidence cross-check counted final indivisible units twice. They are included in individual_raw. Verified the full fee sum and the remainder separately for each asset."
+  ],
+  "parking_invalidation": {
+    "consolidation_hash_changed": true,
+    "emergency_hash_changed": false,
+    "epoch_delta": 0,
+    "initial_compile_refusal": "715783719c30d71d97a93dda9ac32c80e4267fb6bc1b02118a0faf1a3317f46c",
+    "log_sha256": "863701065e2fe7696a7ed4d4100305cd3431d3f467c55199f787fd9fa00622a8",
+    "nonce_delta": 1,
+    "paused": true,
+    "unauthorized_refused": true
+  },
+  "paused_recovery": {
+    "cases": [
+      {
+        "baseline": {
+          "estimate": 9180653,
+          "padded": 11475817,
+          "trace_gas": 8286253
+        },
+        "calls_sha256": "f0e110393e3b297d2094996d8eeb1d6c4aa1aa672c5dd53792b192d2f798389f",
+        "cap": 24000000,
+        "effects_sha256": "902a85548c12984ddafaa67c24b140f4cdaa096fcb9e08348083afebfcac566b",
+        "event_count": 29,
+        "frames": 2167,
+        "name": "C14",
+        "optimized": {
+          "estimate": 9181298,
+          "padded": 11476623,
+          "trace_gas": 8286898
+        },
+        "padded_margin": 12523377,
+        "padding_percent": 25,
+        "predecessor_sha256": "b582f285f740922778827e023c5880b8a02802fa2f04b430dc5608cf7f3f76ac",
+        "reused_reference": false,
+        "timestamp": 1796866085,
+        "tx_sha256": "5f44d98e43c7d3270d0ff306ec560576d796759729f5322fa1a38c301bcfebdd"
+      },
+      {
+        "baseline": {
+          "estimate": 9137140,
+          "padded": 11421425,
+          "trace_gas": 8224340
+        },
+        "calls_sha256": "14f7272825febfe310f5f520642c68f4436705e817c9ee632dfa7b3c3f3e4806",
+        "cap": 24000000,
+        "effects_sha256": "cf91a500f48f1d6946b0da6ed568859dbf3ebcbead09a6d8b47b98af366c9297",
+        "event_count": 33,
+        "frames": 2153,
+        "name": "D14",
+        "optimized": {
+          "estimate": 9137893,
+          "padded": 11422367,
+          "trace_gas": 8225093
+        },
+        "padded_margin": 12577633,
+        "padding_percent": 25,
+        "predecessor_sha256": "b582f285f740922778827e023c5880b8a02802fa2f04b430dc5608cf7f3f76ac",
+        "reused_reference": false,
+        "timestamp": 1796866085,
+        "tx_sha256": "758cc289ce7c422274555529908ae6580a00f258f9ee0ddc32d13524ce985fdd"
+      },
+      {
+        "baseline": {
+          "estimate": 8050101,
+          "padded": 10062627,
+          "trace_gas": 7360501
+        },
+        "calls_sha256": "54051e20479a9395b5e8be6f2ee5c061a2a297c30d7369b411a6a231fa81910d",
+        "cap": 24000000,
+        "effects_sha256": "5ce79749db039d57809ce799900ffce5ba3ed0ebd83f275eb4291969ea97fe14",
+        "event_count": 24,
+        "frames": 1891,
+        "name": "parked D14",
+        "optimized": {
+          "estimate": 8050665,
+          "padded": 10063332,
+          "trace_gas": 7361065
+        },
+        "padded_margin": 13936668,
+        "padding_percent": 25,
+        "predecessor_sha256": "9092ec936203c649d9877d0d9d15b30f16b078e2f91f1242d9ea3d76d2280f5b",
+        "reused_reference": false,
+        "timestamp": 1796866085,
+        "tx_sha256": "4de991840773acd4f777518f7c59350cbdad25d68e1b33a047fb0ee1e71d58aa"
+      },
+      {
+        "baseline": {
+          "estimate": 4135285,
+          "padded": 5169107,
+          "trace_gas": 3519485
+        },
+        "calls_sha256": "bc6989f1425b29d51516260f3fb588a2a214929c70aa176b8ae609731f26d0c2",
+        "cap": 24000000,
+        "effects_sha256": "d7f9ba505fbadc5350597257d4872bd942add0ab0dc9f951bcac26c597827be0",
+        "event_count": 28,
+        "frames": 1008,
+        "name": "C0",
+        "optimized": {
+          "estimate": 4135930,
+          "padded": 5169913,
+          "trace_gas": 3520130
+        },
+        "padded_margin": 18830087,
+        "padding_percent": 25,
+        "predecessor_sha256": "b582f285f740922778827e023c5880b8a02802fa2f04b430dc5608cf7f3f76ac",
+        "reused_reference": false,
+        "timestamp": 1796866085,
+        "tx_sha256": "f3240b5b7c37b131e21713f9b79ebf526de7d115e1ad67f5a96a6dd83d0941d2"
+      },
+      {
+        "baseline": {
+          "estimate": 2699139,
+          "padded": 3373924,
+          "trace_gas": 2377339
+        },
+        "calls_sha256": "7b6a2c97c2d3bab3da7e0bebe9b9cc214bfe1895c84d80d4f82949f1dd6002f1",
+        "cap": 24000000,
+        "effects_sha256": "7a0c709cc1543a932f0767f763a78d2c3ec0490f3dd090a5b892d89e5025e9e6",
+        "event_count": 21,
+        "frames": 685,
+        "name": "parked D0 no swap",
+        "optimized": {
+          "estimate": 2699730,
+          "padded": 3374663,
+          "trace_gas": 2377930
+        },
+        "padded_margin": 20625337,
+        "padding_percent": 25,
+        "predecessor_sha256": "9092ec936203c649d9877d0d9d15b30f16b078e2f91f1242d9ea3d76d2280f5b",
+        "reused_reference": false,
+        "timestamp": 1796866085,
+        "tx_sha256": "032315171c682ce3fe5b329ebb2c2c2418beea54cadda65bfea1b83551e138c8"
+      }
+    ],
+    "checks": {
+      "C0": {
+        "amount_in": "9102097087705543110",
+        "backing_after": "79aa576c952ef7c34ef32dae57e955052c4f31c952970a0f499d737d7dca7013",
+        "backing_before": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+        "checks": 0,
+        "harvested": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "246639261416575",
+            "0"
+          ]
+        ],
+        "idle": [
+          "0",
+          "31669794042528170610"
+        ],
+        "minimum_out": "12276840689976595236694",
+        "mode_after": 0,
+        "mode_before": 1,
+        "parked_before": false,
+        "paused": true,
+        "received": "12400849181794540643125",
+        "same_main": true
+      },
+      "C14": {
+        "amount_in": "9102097087705543110",
+        "backing_after": "79aa576c952ef7c34ef32dae57e955052c4f31c952970a0f499d737d7dca7013",
+        "backing_before": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+        "checks": 14,
+        "harvested": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "246639261416575",
+            "0"
+          ]
+        ],
+        "idle": [
+          "0",
+          "31669794042528170610"
+        ],
+        "minimum_out": "12276840689976595236694",
+        "mode_after": 0,
+        "mode_before": 1,
+        "parked_before": false,
+        "paused": true,
+        "received": "12400849181794540643125",
+        "same_main": true
+      },
+      "D14": {
+        "amount_in": "9102097087705543110",
+        "backing_after": "b06603d5c8c43ad961b68a3738af7f44ceb4d8246283da4366363c564915396b",
+        "backing_before": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+        "checks": 14,
+        "harvested": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "idle": [
+          "0",
+          "86029288723430533305"
+        ],
+        "minimum_out": "12276840689976595236694",
+        "mode_after": 1,
+        "mode_before": 1,
+        "parked_before": false,
+        "paused": true,
+        "received": "12400838106337082542246",
+        "same_main": false
+      },
+      "holder_checks": {
+        "active": 999,
+        "active_by_weight_1_2_3": [
+          599,
+          300,
+          100
+        ],
+        "allocation_nodes": 4094,
+        "deposit_usd": "109890000000000000000000",
+        "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+        "minted": 1000,
+        "owner_count": 2,
+        "rights_sha256": "8f8175fe6be26cacb23663adde7c29810d6381974051bb661145b6f7dd94b784",
+        "royalty_weight": 1499,
+        "shares": "109362385444902586035886"
+      },
+      "park_reference": "f02a614379a61fa89aaa6ded9e1987fc84af28e20c808c3507edebc040f98d00",
+      "parked D0 no swap": {
+        "amount_in": "0",
+        "backing_after": "b06603d5c8c43ad961b68a3738af7f44ceb4d8246283da4366363c564915396b",
+        "backing_before": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+        "checks": 0,
+        "harvested": [],
+        "idle": [
+          "23738983072804204033",
+          "4"
+        ],
+        "minimum_out": "0",
+        "mode_after": 1,
+        "mode_before": 1,
+        "parked_before": true,
+        "paused": true,
+        "received": "0",
+        "same_main": false
+      },
+      "parked D14": {
+        "amount_in": "9102097087705543110",
+        "backing_after": "b06603d5c8c43ad961b68a3738af7f44ceb4d8246283da4366363c564915396b",
+        "backing_before": "a62219ca294c0509f357164379e79a427fb2392d912e49d7acbe43b3c1f859f5",
+        "checks": 14,
+        "harvested": [],
+        "idle": [
+          "0",
+          "86029288723430533305"
+        ],
+        "minimum_out": "12276840689976595236694",
+        "mode_after": 1,
+        "mode_before": 1,
+        "parked_before": true,
+        "paused": true,
+        "received": "12400838106337082542246",
+        "same_main": false
+      },
+      "physical": [
+        {
+          "active": 999,
+          "clock": 1796301014,
+          "elapsed": 0,
+          "event": "before",
+          "ids": [
+            2,
+            3
+          ],
+          "liquidity": [
+            "2744160994898056865663",
+            "7342984110329039851803"
+          ],
+          "raw": [
+            [
+              "22157874507181820046",
+              "18779063736493617525255"
+            ],
+            [
+              "23738981877817530163",
+              "0"
+            ]
+          ],
+          "sqrt_x96": "2939631466311460808092743349901",
+          "ticks": [
+            [
+              68200,
+              79400
+            ],
+            [
+              72600,
+              75200
+            ]
+          ]
+        },
+        {
+          "active": 999,
+          "clock": 1796301014,
+          "elapsed": 0,
+          "event": "C14",
+          "ids": [
+            2
+          ],
+          "liquidity": [
+            "4554887219297816293865"
+          ],
+          "raw": [
+            [
+              "36819127354780551789",
+              "31114707650047946827084"
+            ]
+          ],
+          "sqrt_x96": "2938663245421845815161749340108",
+          "ticks": [
+            [
+              68200,
+              79400
+            ]
+          ]
+        },
+        {
+          "active": 999,
+          "clock": 1796866085,
+          "elapsed": 0,
+          "event": "D14",
+          "ids": [
+            4
+          ],
+          "liquidity": [
+            "4551859259986102633589"
+          ],
+          "raw": [
+            [
+              "36794760652142360349",
+              "31093872689592124859307"
+            ]
+          ],
+          "sqrt_x96": "2938660620840312629835209097856",
+          "ticks": [
+            [
+              68200,
+              79400
+            ]
+          ]
+        },
+        {
+          "active": 999,
+          "clock": 1796866085,
+          "elapsed": 0,
+          "event": "parked D14",
+          "ids": [
+            4
+          ],
+          "liquidity": [
+            "4551859259986102633589"
+          ],
+          "raw": [
+            [
+              "36794760652142360349",
+              "31093872689592124859307"
+            ]
+          ],
+          "sqrt_x96": "2938660620840312629835209097856",
+          "ticks": [
+            [
+              68200,
+              79400
+            ]
+          ]
+        },
+        {
+          "active": 999,
+          "clock": 1796301014,
+          "elapsed": 0,
+          "event": "C0",
+          "ids": [
+            2
+          ],
+          "liquidity": [
+            "4554887219297816293865"
+          ],
+          "raw": [
+            [
+              "36819127354780551789",
+              "31114707650047946827084"
+            ]
+          ],
+          "sqrt_x96": "2938663245421845815161749340108",
+          "ticks": [
+            [
+              68200,
+              79400
+            ]
+          ]
+        },
+        {
+          "active": 999,
+          "clock": 1796866085,
+          "elapsed": 0,
+          "event": "parked D0 no swap",
+          "ids": [
+            4
+          ],
+          "liquidity": [
+            "2744161014696288587943"
+          ],
+          "raw": [
+            [
+              "22157874667043699426",
+              "18779063871978472850362"
+            ]
+          ],
+          "sqrt_x96": "2939631466311460808092743349901",
+          "ticks": [
+            [
+              68200,
+              79400
+            ]
+          ]
+        }
+      ],
+      "rc1": {
+        "active": 999,
+        "bound_graph": "e9b1e873fc13d412981b39fded616e6a246117c26f1d6b1407db84512c9761c4",
+        "compiler_output": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+        "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+        "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+        "minted": 1000,
+        "vault_keccak": "0x3f305cff4f29170f691f81b263b44e4e62e2f95b8718a82c91d23ce3c791fb3d"
+      }
+    },
+    "paired_requests": 857,
+    "receipt_sha256": "73e53ac36ecc456806315c5d2478a6d0f10c46a0ec034c679ebdedf75c470c86",
+    "refusals": [
+      {
+        "error": "InvalidState",
+        "late": false,
+        "name": "C14 confirmation retained",
+        "proof": "545d1b41c72b0971c7c9a966664c93a3421a242fbc6b640d3d75899f2324fde4"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "C14 replay",
+        "proof": "61a9f35996d6c62f78b595f99e98c10efba0454c2ec1ebc1172125258a99e8fc"
+      },
+      {
+        "error": "InvalidState",
+        "late": false,
+        "name": "D14 confirmation retained",
+        "proof": "77737d767c23e29d88b45a8013b3474c625b92fe28a0fb9679d3f564267940cf"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "D14 replay",
+        "proof": "97deafc459983ff64f3e5e98b013e3af9c09b45ac80a8f368e69334e8c65dcf2"
+      },
+      {
+        "error": "InvalidState",
+        "late": false,
+        "name": "parked D14 confirmation retained",
+        "proof": "c27d4798ed5bdd979833efcfeb2adede7946eb420e5821f7aaad515819c55cf9"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "parked D14 replay",
+        "proof": "96351118e777bf229d6faf340f21b096d04aa344e32fae04780f7dab0c14c9f4"
+      },
+      {
+        "error": "Unauthorized",
+        "late": false,
+        "name": "C0 unauthorized",
+        "proof": "dec2bc53e42115cb95558ad8bf41f5325cdaa0859e2b1ca496889e2132d629aa"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "C0 stale custody",
+        "proof": "b0f658b792844ac0fac2629f334f384d1bcad7c96ac3f75653ded014149d3913"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "C0 missing review",
+        "proof": "5256102f147b07265a7ea465289b2df887bdee2852eddc039719b88e90c5b5ab"
+      },
+      {
+        "error": "Expired",
+        "late": false,
+        "name": "C0 expired",
+        "proof": "f924a6c6e647e0626f3145d9f217939da00cfc780b29643a55ee1b83296c73f4"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "C0 zero minimum",
+        "proof": "784677fec506948bafc5290a99f9a7b35194986e10e08d930008ef7566c9cf12"
+      },
+      {
+        "error": "Slippage",
+        "late": true,
+        "name": "C0 late floor",
+        "proof": "b3b40a705fa37a65535051a50a909fab97b25f60be511bd231103cdb9ea98479"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "C0 replay",
+        "proof": "0355589d2380edc6fa16cdaf86c85563fb12ef457a47718facc3953828267f76"
+      },
+      {
+        "error": "Unauthorized",
+        "late": false,
+        "name": "parked D0 no swap unauthorized",
+        "proof": "b840463cc2bbf34e21b36b1796c6b40a529d2847f50990f32543a389b3537a3c"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "parked D0 no swap stale custody",
+        "proof": "3b52bf6a07570dc76098d2fa2f77178cdec9dc12b4599e1120caff70bf6afe34"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "parked D0 no swap missing review",
+        "proof": "e71d00c4dbd02deee3c80630a9f076ed687933f8f76d3800142a37181af84199"
+      },
+      {
+        "error": "Expired",
+        "late": false,
+        "name": "parked D0 no swap expired",
+        "proof": "07731fd73a3af7bbc2e11a770c22ea34fdad4af4c7f91f3bfa0351f02ec26541"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "parked D0 no swap zero minimum",
+        "proof": "b5e237476e19ffa95dd6b9f1d7ccd841e6be9aa5f63c856a57a159a4620e2ccd"
+      },
+      {
+        "error": "Slippage",
+        "late": true,
+        "name": "parked D0 no swap late floor",
+        "proof": "e923c96557147bbdfa28120285a5565e8a8b9ab084e8f4759db97f6d423982b3"
+      },
+      {
+        "error": "InvalidConfiguration",
+        "late": false,
+        "name": "parked D0 no swap replay",
+        "proof": "859318f353d5bab0ad3e2bf13226a16fa97363adadfd8c16e00e7725bb07b04c"
+      }
+    ]
+  },
+  "production_approved": false,
+  "reproduction": {
+    "control_script_sha256": "0dd82ebec0efd6da90ec4edb1fe94cc0a70dd9146d4418da13ea264d30fc021e",
+    "emergency": "Use the same reference captures, full candidate output and two-leg predecessor as vault_pair. Separate nonce check. The outage fixture crosses its synthetic price limit by one second. No mask fallback.",
+    "fixture": "Pinned earlier mixed1 genesis, harness and foundry.toml. See rc_handoff.py. The control reads only deploymentCommitment(). Both new bodies supplied in temporary allocations. rc_nonce.py reads that candidate allocation in a separate process.",
+    "principal": "Isolated Anvil, state overrides at the pinned population. rc_payout includes final fees and transfer. rc_payout_full consumes only the pinned fanout predecessor and checks all distribution outcomes. All projections are call-only.",
+    "projection": "Fresh isolated Python -I -B. Verify candidate directory and check-v12-construction.py. load_release(candidate), then project both role maps with candidate guarded_v12.project and its D.Artifacts(GUARDED_BUILD_PROFILE). Require every result equals Keccak-256 of that bound allocation code and no other account or state differences.",
+    "projection_source_sha256": "a7d1e5debca0afccd634a4be5021ca4d32adfe229ac4559f378f65cfe35cbbca",
+    "roles": "Historical maximum.allocation(args) with 1000-active private-reopened checkpoint and guard graph population. Encode [roles, {**roles, **target}] using json.dumps(sort_keys=True) in UTF-8. Historical Python process only.",
+    "source": "Use the verified candidate and control release directories. Only private, hash-matched synthetic inputs. Never supply live data."
+  },
+  "scope": "Isolated synthetic state. Separate branch points. No chain, release, site or journal adoption.",
+  "script_sha256": {
+    "rc_emergency.py": "301734beba5ec20848ab9757b04d56d78a1ed8c837237c4be120d811eddb6ff0",
+    "rc_emergency_outage.py": "df64acdfcea77529af3c1d9d12604160c6a305d30aabe176876e5238ce9c3683",
+    "rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rc_nonce.py": "0e181858404e27d14d72f3dfb056f81ccb2b89e0d1ea92974e800ace95600cc6",
+    "rc_payout.py": "b3e0d05d0a4721469421bf1db12a1b9ab1e82f8752d0f8db890102a5f3d04f11",
+    "rc_payout_full.py": "e0ac1fe0a586febd10aee474fa76316fa2c4bc770d6f277dba12de06625fc188"
+  },
+  "sealing": false,
+  "submitted_transactions": 0,
+  "supporting_files_sha256": {
+    "rehearsal/popl-next/Holders.sol": "8df253902d131dec003c09f0ad566e3213cb188986ea1a39b2fd5abc16555617",
+    "rehearsal/popl-next/owners.py": "a614454b769f091b31fa55d9d56ea90a78f2565183d2b613f5d8a64f4361ea16",
+    "rehearsal/popl-offline/screen_release.py": "9438a6eb3f1cda2dbfdc29428f1e20b247ba4ce043005448b72022835584aab2",
+    "rehearsal/popl-offline/vault_pair.py": "d331a7d6d48c91223d48ebd050e92ac768095aab5ffceac8724b17d190c66661",
+    "rehearsal/popl-offline/vault_runtime.py": "60a22664b9f8072839f4212da0a6681d194406b3d7f383c419f5ac3866e1d80d",
+    "rehearsal/v12-lifecycle/closing_fees.py": "d78fcf9681d59fe5ee55b203f2159a23d965f829376a7fb17aeea56cb04ba84c",
+    "rehearsal/v12-lifecycle/terminal.py": "a66f8b7587394103f814c466258797abad38b5a1b0a001896c259431ebf0faaa",
+    "rehearsal/v12-replacement/Maximum.t.sol": "36b31173aef17f7df413df2477707cf411ebeda3290f22f00f4e6e4d90cf9e0d",
+    "rehearsal/v12-replacement/maximum.py": "2e012d1c74c51ecec289494e7c15ab1f186bd73bc07038ea8f892130a4629546",
+    "rehearsal/v12-replacement/plan.py": "c3854eeab203790edb98ed3ed5c1482a906b43aed7c14caa4e05e2553e85afa1",
+    "rehearsal/v12-replacement/review_maximum.py": "879231466f9df6b7f4d51ed55cdb407beb49dd26bd696bb6b84d05f756f34a98"
+  },
+  "tools_sha256": {
+    "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+    "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67"
+  }
+}
