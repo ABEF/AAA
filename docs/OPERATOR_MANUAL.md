@@ -651,6 +651,24 @@ required Git object maps to the recorded digests. If a builder, verifier,
 manifest, dependency or selected input changed, require a new reconstruction.
 Preserve existing builds, journals and services under their own identities.
 
+### Verify the published wallet and recovery tools
+
+The [January publication receipt](../evidence/popl-offline-20261231/VAULT_RC_WALLET_PUBLICATION.json)
+identifies AAA `8df90375f0e494550dc2783ab384d3c590815655` and AAA-website
+`2a2c672c01c304c2a4302edf031c43863b210584`. Use these exact commits to reproduce
+the review tools. The original source pair above remains the input to the
+separate fresh compilation procedure below.
+
+* In a clean checkout, compare selected inputs and reconstruct the full
+  assembly as above. The January check reused the verified compiler output
+  and matched 290,799,165 bytes. It left both checkouts clean.
+* Use the new assembly as `$rc` in the [dual-price reader review](#check-the-corrected-dual-price-reader).
+  Compare the separate manifest and file set. Passing one check cannot
+  establish the other. Keep prior backups with their original releases.
+* For the mixed-wallet fixture, retain the earlier AAA source and `1d7280d4`
+  history for helper comparisons. Private simulated states and receiver
+  records stay outside Git. The public receipts document the observed scope.
+
 ### Recompile RC1 without a saved build
 
 Use [the exact pair of commits](DEPLOYMENT_PREPARATION.md#published-rc1-source-pair)

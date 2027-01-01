@@ -1,0 +1,76 @@
+{
+  "base_contracts_commit": "a60e11685371a25336233d0fde38b11a4b483a54",
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "clean_after": true,
+  "clean_before": true,
+  "clean_python_map_match": true,
+  "counts": {
+    "dependencies": 39,
+    "evidence_files": 8,
+    "full_build_bytes": 290799165,
+    "individual_receipts": 36,
+    "published_files": 77,
+    "python_publication_files": 652,
+    "reviewed_captured_source_paths": 111,
+    "reviewed_markdown_links": 519,
+    "service_files": 175,
+    "source_files": 249,
+    "website_files": 2179
+  },
+  "dependencies_map_sha256": "3583389081be2879af52e5477c2718f74daeb891ff51bf3ce3f8964f8b25e3a3",
+  "deployment": false,
+  "exact_file_sha256": {
+    "evidence/popl-offline-20261231/VAULT_RC_WALLET_AND_RESTART.json": "8a6910c57aab46197a6ced898039b5e3d5016d75e66795461791814096f74867",
+    "rehearsal/popl-complete/rc1.py": "3c64f1fe82d414403eb2ccb2222f16c51203aa93b13cccac84ab0f1053e3778c",
+    "rehearsal/popl-complete/rc1_reader.py": "be259ce81858287d58f6199b9e38fa031fef0a637653551f44e7c0571870d602"
+  },
+  "git_alternates": false,
+  "index_map_match": true,
+  "method": "Main GitHub checkouts. Verified both main heads, all published changes, both selected Git object maps, on-disk source files and exact ignored dependencies. Rebuilt with pinned compiler output. Recreated the corrected reader independently. Map digests use sorted keys and default Python JSON separators.",
+  "original_compiler_output_sha256": "fb8fbf3dcda36a9c057af97434da72fd77d87bb31f7f6896b01b570fa4158e84",
+  "production_approved": false,
+  "python_map_sha256": "652c03c4b906dd71ce033ab018717f0e77fef82ca074ce5ae6ad55aa79e720fc",
+  "reader": {
+    "mode": "built",
+    "offline_only": true,
+    "production_approved": false,
+    "reader_manifest_sha256": "dbdfb7d1d3d9cd9fe95848ebec58c89937a9fb97513a3d19ae7807a96ba1fd97",
+    "service_files": 175,
+    "service_map_sha256": "242fa2e983411a068e6f99233ffc656b209c239ab82abcf8b24c499292081768"
+  },
+  "reviewed": "2027-01-01",
+  "scope_limits": [
+    "Assembly reuses the recorded compiler output. No repeated compile, behavioral suites, production configuration or live transactions.",
+    "Reader correction is separately packaged. Prior service identities, runtime catalogues and history checkpoints are unchanged. No service adoption or host recovery proof.",
+    "Import closure covers static repository imports. The wallet helper inventory is tied to the recorded clean checkout."
+  ],
+  "sealing": false,
+  "source_blobs_sha256": "2a033dfeae2462b8f59ad5d4e8c86e99156240d79380bf05b7c874d7fc585062",
+  "source_commit": "8df90375f0e494550dc2783ab384d3c590815655",
+  "submitted_transactions": 0,
+  "verified_head": {
+    "dependency_count": 39,
+    "files": 2465,
+    "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "matches": true,
+    "production_approved": false,
+    "rebuilt": true,
+    "reference_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+    "scope": "head",
+    "source": {
+      "commit": "8df90375f0e494550dc2783ab384d3c590815655",
+      "differing": [],
+      "expected": 249,
+      "missing": [],
+      "object_map_sha256": "b307c4397e40aef93e610b13c826fa7fe0811687c0bafbd3281e5725b01fe88f"
+    },
+    "website": {
+      "commit": "2a2c672c01c304c2a4302edf031c43863b210584",
+      "differing": [],
+      "expected": 2179,
+      "missing": [],
+      "object_map_sha256": "bb11d1db486f3ca5a44116f577fd461a8acb4b0b8e1812d5a195d035a130f418"
+    }
+  },
+  "website_commit": "2a2c672c01c304c2a4302edf031c43863b210584"
+}

@@ -129,6 +129,13 @@ collector could omit both sources for a valid price policy. Use the
 to reproduce the correction. Preserve the verified RC1 assembly. The
 corrected source needs new catalogue and checkpoint review before any use.
 
+[Clean source verification](evidence/popl-offline-20261231/VAULT_RC_WALLET_PUBLICATION.json)
+at [AAA `8df90375`](https://github.com/ABEF/AAA/commit/8df90375f0e494550dc2783ab384d3c590815655)
+and [AAA-website `2a2c672c`](https://github.com/ABEF/AAA-website/commit/2a2c672c01c304c2a4302edf031c43863b210584)
+reproduced the original 2,465 files with the pinned compiler output and
+independently rebuilt the 175-file reader. The source pair adds offline
+review tools. It changes no live services or selected contract inputs.
+
 Next, verify actual roles, wallet cancellation, custody, complete history,
 content delivery, marketplace behavior, provider capacity and the selected
 market. Complete separate release review before adoption.
