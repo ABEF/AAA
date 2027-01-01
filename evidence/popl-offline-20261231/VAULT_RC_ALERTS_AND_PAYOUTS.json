@@ -1,0 +1,589 @@
+{
+  "assembly": {
+    "contracts_source": "a60e11685371a25336233d0fde38b11a4b483a54",
+    "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "website_source": "2a2c672c01c304c2a4302edf031c43863b210584"
+  },
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "cross_checks": [
+    "11 opening liabilities equal paid plus outstanding. All accepted estimates include ceiling-rounded 20 percent padding within 12M. Reverting trace excluded.",
+    "999 active and one dormant. Both principal remainders zero. Twelve token units and nine gross royalty wei paid, including the returned unit in new receipts.",
+    "Three ordinary and sixteen held backup pairs. One expense across a simulated reorg, healthy read still required. Four distinct accepted alerts across five local HTTP attempts.",
+    "Constructed draft and receipt controls are separate from the simulated wallet execution. No paid status inferred from a wallet counter or outer success."
+  ],
+  "deployment": false,
+  "initial_nonpass": [
+    "kcont39a negative-control amount changed without matching fee maximum. Stock validation refused the fixture. kcont39b corrects the synthetic input only."
+  ],
+  "method": "Five independent isolated scopes. Canonical encoding for each receipt uses sorted keys, two-space JSON indent and final LF. CLI comparisons consume private pinned inputs offline.",
+  "package": [
+    "P06",
+    "P08",
+    "P09",
+    "P12",
+    "P19",
+    "P20",
+    "P21"
+  ],
+  "production_approved": false,
+  "receipt_sha256": {
+    "alerts": "f58bed6140febfdc311e2a91db243f023636157892eabe45ea248df179704a15",
+    "batch": "8c33f7a0b56b3e7590a42e959d93456af219273955aa77b870eb0f732369a4f0",
+    "exit": "b18636d4c4c469e3a97ef669ad428d9fb1dd05d8478f82441b6094125ab3a29c",
+    "keeper": "4dadfd98bac26b70232712cfbd6c6026bf6b71260be61977910b82de3bdee072",
+    "receipts": "9b119eaa80ef28c63c335f73e2040c80e98c01c52d6854bd613221c6279233ed"
+  },
+  "records": {
+    "alerts": {
+      "checker": "c36fe3702997e9b77ae26cad7fafc2204814be8e2569ae13e63df915091df7be",
+      "cli": [
+        [
+          "complete",
+          0
+        ],
+        [
+          "short",
+          2
+        ],
+        [
+          "wrong-pin",
+          1
+        ],
+        [
+          "wrong-manifest",
+          1
+        ]
+      ],
+      "deployment": false,
+      "dropped_replies": 1,
+      "exact_retry": 1,
+      "fixture": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+      "held": [
+        "accepted reply lost",
+        "not delivered",
+        "incident remains",
+        "pending survives"
+      ],
+      "loader": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+      "production_approved": false,
+      "queue": [
+        64,
+        56,
+        0
+      ],
+      "refusals": [
+        "pending timestamp reset",
+        "pending dropped",
+        "receipt missing",
+        "remote later than restored view",
+        "duplicate id changed time",
+        "old event rewritten",
+        "different payload still queued",
+        "invalid acceptance",
+        "scope change",
+        "clock retreat",
+        "oversized sequence gap",
+        "sequence rollback",
+        "skipped ack",
+        "queue hole",
+        "partial all-clear",
+        "invented incident",
+        "receipt limit",
+        "reintroduced acknowledged events"
+      ],
+      "release_manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "scope": "Actual RC1 observer codec and HTTP client against ephemeral loopback. Synthetic Windows observer extracts, no POSIX package, live scheduler or remote receiver proof.",
+      "script": "d71e741f45a15707b48f402050082a762139daf1f97f5403eab0bf961dc587d0",
+      "sealing": false,
+      "sources": 38,
+      "submitted_transactions": 0,
+      "unique_accepted": 4,
+      "wire_attempts": 5
+    },
+    "batch": {
+      "anchor": "0x474fe5ffe102ec97a61c464b9123b76db2b15aa7173c94933bc057fafd369603",
+      "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "calls": 1107,
+      "claim_cap": 12000000,
+      "claim_padding_percent": 20,
+      "cohort": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+      "cold": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+      "deployment": false,
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "holders": {
+        "active": 1000,
+        "active_by_weight_1_2_3": [
+          600,
+          300,
+          100
+        ],
+        "allocation_nodes": 4094,
+        "deposit_usd": "110000000000000000000000",
+        "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+        "minted": 1000,
+        "owner_count": 2,
+        "rights_sha256": "199db95cf05a88d4f88f75479ede0474ad07bdf083036fa3874361f1639318cb",
+        "royalty_weight": 1500,
+        "shares": "109463023473583878041744"
+      },
+      "ledger": "831551aae50455dcd348502f0483f55e1e0f4cd1f4fe203f55b0d43cced8792e",
+      "opening": {
+        "active": 1000,
+        "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+        "currencies": 65,
+        "cutoff": 1796866079,
+        "entrant_opening_units_each": 0,
+        "funded_units_each": 2996,
+        "liabilities_each": 2996,
+        "opening_count": 999,
+        "opening_finalized": true,
+        "opening_pool_each": 0,
+        "opening_weight": 1499,
+        "per_nft_currency_checks": 65000
+      },
+      "prior": "7c54306113c063756529c24a7db312deb7bce9354a1449e5f6a85f50bceb6537",
+      "production_approved": false,
+      "result": {
+        "actions_sha256": "b46f5d289808c8bfe22c83b03282e649dcd3df7a798d2924e82c577da6c33e65",
+        "fault": {
+          "failed_trace_sha256": "0a067d4d2df280aafacee4853d8db7ec10fa8e70fb70d33d35df4a7fd1667a5d",
+          "final_currency": 8,
+          "outer_success": true,
+          "paid": 0,
+          "rolled_back": 31,
+          "wallet_counter_delta": 1
+        },
+        "ledgers": [
+          {
+            "index": -1,
+            "ledger": "rewards",
+            "opening": 591482169388213666,
+            "outstanding": 586620487709382240,
+            "paid": 4861681678831426
+          },
+          {
+            "index": 0,
+            "ledger": "rewards",
+            "opening": 210777438927836319,
+            "outstanding": 202550434314869671,
+            "paid": 8227004612966648
+          },
+          {
+            "index": 0,
+            "ledger": "royalty_rewards",
+            "opening": 2996,
+            "outstanding": 2972,
+            "paid": 24
+          },
+          {
+            "index": 1,
+            "ledger": "royalty_rewards",
+            "opening": 2996,
+            "outstanding": 2994,
+            "paid": 2
+          },
+          {
+            "index": 2,
+            "ledger": "royalty_rewards",
+            "opening": 2996,
+            "outstanding": 2994,
+            "paid": 2
+          },
+          {
+            "index": 3,
+            "ledger": "royalty_rewards",
+            "opening": 2996,
+            "outstanding": 2994,
+            "paid": 2
+          },
+          {
+            "index": 4,
+            "ledger": "royalty_rewards",
+            "opening": 2996,
+            "outstanding": 2992,
+            "paid": 4
+          },
+          {
+            "index": 5,
+            "ledger": "royalty_rewards",
+            "opening": 2996,
+            "outstanding": 2992,
+            "paid": 4
+          },
+          {
+            "index": 6,
+            "ledger": "royalty_rewards",
+            "opening": 2996,
+            "outstanding": 2992,
+            "paid": 4
+          },
+          {
+            "index": 7,
+            "ledger": "royalty_rewards",
+            "opening": 2996,
+            "outstanding": 2994,
+            "paid": 2
+          },
+          {
+            "index": 8,
+            "ledger": "royalty_rewards",
+            "opening": 2996,
+            "outstanding": 2994,
+            "paid": 2
+          }
+        ],
+        "paid_batches": [
+          {
+            "entries": 31,
+            "gas_estimate": 9551044,
+            "lp": 16,
+            "ordered_payouts_sha256": "c6d579676cb41788ace56fe70290efe71e7d82f89f0daa4b4466c498558d309e",
+            "padded": 11461253,
+            "request": "0a88c685352ae3fb7f14eb24ac5a52306dfb83881780e05a20992014bbd6efeb",
+            "trace_gas": 8829391
+          },
+          {
+            "entries": 1,
+            "gas_estimate": 284557,
+            "lp": 0,
+            "ordered_payouts_sha256": "ccb32cff8de8f897f7b0a3dd372da1620512b27e746cc2215eaa23ac89617a26",
+            "padded": 341469,
+            "request": "e7e3a9bd8625be3c5b75bd0ec37fa6134c2adc154ed590d917a54d0b4b16061e",
+            "trace_gas": 221186
+          },
+          {
+            "entries": 16,
+            "gas_estimate": 6596736,
+            "lp": 16,
+            "ordered_payouts_sha256": "bb34dba26c9e19311917a9c7f6f073a79f6675612f94a6c67031b334f5003aa7",
+            "padded": 7916084,
+            "request": "ba80d47adaa8e3c1e613e427cd9b4ced554feb321f2ff67f56858be48749841d",
+            "trace_gas": 6070562
+          },
+          {
+            "entries": 16,
+            "gas_estimate": 6037390,
+            "lp": 15,
+            "ordered_payouts_sha256": "425e2b0a8d3c648e8f651a2f610f63b679064590986eed04e855fc2b6bb01388",
+            "padded": 7244868,
+            "request": "aabd61afe7d956795719de14e14ff6f5eb9f62579964ccfc838a53f0df9258ff",
+            "trace_gas": 5569969
+          }
+        ],
+        "positions": 2,
+        "protected_sha256": "e61f0f2d6f8acf9694b9c6ab8e43fa0c2d4b0d0897ea61946849c5adb0fa5733",
+        "splits": [
+          {
+            "request": "9304641a7f7525ce1d4ac9acbbfae2e35d5a81551dadedb958dcc71166022603",
+            "size": 32,
+            "status": "estimate refused and call reverted at cap",
+            "trace_gas": 11809963
+          }
+        ],
+        "wallet_runtime_sha256": "17598db1246eed1e5c6b2f899c652b6ada442b7fe10f4a00d6ce2079222bbe20"
+      },
+      "rights": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "runtime_map": "668c6ed8cc22655bbc639d66765da9c0676f8048f7dab45df1c6e75d5fe3d2c5",
+      "scope": "Isolated synthetic contract owner with one counter. Two positions and 1,000 activated NFTs. Cold estimates on read-only call projections only. Splits are fixture decisions, not a live wallet wrapper, planner, platform fee, public RPC or finality proof.",
+      "script": "2fc3ad74ac6c22545add60d479495d5bdd612e308d52666b34a9d920ead0c63f",
+      "sealing": false,
+      "seed": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+      "submitted_transactions": 0,
+      "timestamp": 1796866085,
+      "vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+    },
+    "exit": {
+      "active": 999,
+      "after_exit": "243f44a5ae5dfcda14934b2f7421657b1f3528dcca006065b6248797e9a6c697",
+      "days_elapsed": 35,
+      "deferred_ids": 2,
+      "deployment": false,
+      "dormant": 1,
+      "exit_support": "83175c27f4025a8976e63fbe753dbec35a3c697c8773f929f7dc2d4c5ae8a1e1",
+      "fee_support": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+      "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+      "harness": "be72c83aed056eff4e1b3d78d5082cd099ae99cfef64f71773b359060609cd06",
+      "minted": 1000,
+      "native_received_wei_including_refund": 4502,
+      "observed": {
+        "guard refusals": "6",
+        "original LP ZZZ": "35288147656024881042",
+        "original LP wei": "235268816599632281",
+        "original principal ZZZ": "18780991464505508220777",
+        "original principal wei": "45898218774803917974",
+        "remaining LP ZZZ": "35218588082443719552",
+        "remaining LP wei": "234798021870903658",
+        "remaining royalty wei": "4493",
+        "remaining token units": "5985",
+        "returning claim wei": "3"
+      },
+      "physical_positions": 2,
+      "portfolio_checks": 4000,
+      "principal_pages": 32,
+      "production_approved": false,
+      "receipt": "60630093e76f938e0890fe844a5969e3d88b445ae0236673a5cfd2ff9389527f",
+      "recovered_by_owner": 1,
+      "recovered_by_retry": 1,
+      "refunded_wei": 1,
+      "remaining_principal": [
+        0,
+        0
+      ],
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "royalty_currency_index": 64,
+      "royalty_weight": 1499,
+      "runner": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+      "scope": "One synthetic RC1 bucket. Two NFTs at one rejecting owner. Full principal and four balances per NFT compared, selected actual payouts only. One token reader outage. In-memory Forge. No cold gas estimate, live token or provider proof.",
+      "script": "63c288f5e38e9d714dcedeb1051c8933028868ef88c6534a7607c28afae64ef4",
+      "sealing": false,
+      "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+      "token_received": 5997,
+      "trader_fixture": "b80efe4eca37f0873bebf0381b9f432dbfe0875f9bf87127f96f72c78aabe940"
+    },
+    "keeper": {
+      "awaiting_healthy_read": true,
+      "comparisons": [
+        [
+          "clear",
+          "unknown",
+          0,
+          "intent_recorded"
+        ],
+        [
+          "unknown",
+          "known",
+          0,
+          "hash_recorded"
+        ],
+        [
+          "known",
+          "same",
+          0,
+          "unchanged_journal"
+        ],
+        [
+          "clear",
+          "known",
+          2,
+          "missing_intermediate_intent"
+        ],
+        [
+          "unknown",
+          "tied",
+          2,
+          "ambiguous_capture_order"
+        ],
+        [
+          "known",
+          "unknown",
+          2,
+          "capture_time_reversed"
+        ],
+        [
+          "known",
+          "lost_hash",
+          2,
+          "hash_changed_or_lost"
+        ],
+        [
+          "known",
+          "lost_intent",
+          2,
+          "pending_lost"
+        ],
+        [
+          "known",
+          "hash_swap",
+          2,
+          "hash_changed_or_lost"
+        ],
+        [
+          "known",
+          "amount",
+          2,
+          "pending_payload_changed"
+        ],
+        [
+          "known",
+          "calldata",
+          2,
+          "pending_payload_changed"
+        ],
+        [
+          "known",
+          "fee_review",
+          2,
+          "pending_payload_changed"
+        ],
+        [
+          "known",
+          "anchor",
+          2,
+          "checkpoint_or_schedule_changed"
+        ],
+        [
+          "known",
+          "spent",
+          2,
+          "checkpoint_or_schedule_changed"
+        ],
+        [
+          "known",
+          "harvest",
+          2,
+          "checkpoint_or_schedule_changed"
+        ],
+        [
+          "known",
+          "jitter",
+          2,
+          "checkpoint_or_schedule_changed"
+        ],
+        [
+          "known",
+          "retry",
+          2,
+          "checkpoint_or_schedule_changed"
+        ],
+        [
+          "known",
+          "gap",
+          2,
+          "nonce_change_requires_receipt_review"
+        ],
+        [
+          "known",
+          "paid",
+          2,
+          "nonce_change_requires_receipt_review"
+        ]
+      ],
+      "deployment": false,
+      "final_reorg_preserved": true,
+      "fixture": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+      "keeper_sources": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+      "loader": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "nonce_after": 9,
+      "nonce_before": 8,
+      "once_wei": 3200000,
+      "prior_pending_hash_preserved": true,
+      "production_approved": false,
+      "read_calls": {
+        "eth_getBlockByNumber": 24,
+        "eth_getTransactionByHash": 3,
+        "eth_getTransactionReceipt": 4
+      },
+      "refused": {
+        "after_sha256": "trusted_pin",
+        "before_sha256": "trusted_pin",
+        "capture_floor": "backup_age_or_floor",
+        "config_sha256": "admission",
+        "nonce_floor": "backup_age_or_floor",
+        "policy": "config_identity",
+        "prior_vault": "config_identity",
+        "same_folder": "distinct packages",
+        "sender": "config_identity"
+      },
+      "retained_files": 59,
+      "scope": "Isolated RC1 Windows files and simulated read-only inclusion. No actual chain, latest-backup completeness, independent fencing, host, authority or live signing proof.",
+      "script": "e3abd92192ea17b4cf7e2f9dc321e7b732b3015d7450771c59be9bc41d80ed9c",
+      "sealing": false,
+      "submit_enabled": false,
+      "submitted_transactions": 0,
+      "synthetic_backups": 18
+    },
+    "receipts": {
+      "changed_indexes": [
+        0,
+        31
+      ],
+      "checker": "d937a1d2e5fe0e90a54508fe29e834ff177a5b1a325339f4776f54988e75f11c",
+      "cli": [
+        0,
+        2,
+        1
+      ],
+      "deployment": false,
+      "held": [
+        "outer reverted",
+        "caught failure",
+        "inner owner",
+        "other calldata",
+        "transfer with claim",
+        "router event missing",
+        "fake issuer",
+        "owner topic",
+        "currency topic",
+        "receipt value",
+        "wrong count"
+      ],
+      "invalid": [
+        "orphan log",
+        "foreign tx",
+        "log hole",
+        "malformed token",
+        "non-boolean type",
+        "duplicated operation",
+        "view mismatch",
+        "stale profile",
+        "different draft target",
+        "wrong network",
+        "zero input",
+        "extra row"
+      ],
+      "loader": "75afd5b0c2bd5371207e240a8a9995049a544832f83e248133983fb22e51a737",
+      "matched_sizes": [
+        1,
+        32
+      ],
+      "production_approved": false,
+      "scope": "Constructed transaction draft projections and synthetic receipts. Actual RC1 ABI encoder and result decoder. No wallet, provider, signing or chain proof.",
+      "script": "500a97370806b270520ba468dddf1959c526b0d8aad27106d679d0a3e8330a8a",
+      "sealing": false,
+      "submitted_transactions": 0,
+      "zero_indexes": [
+        0
+      ]
+    }
+  },
+  "scope_limits": [
+    "Local and synthetic only. No operating package, receiver or chain authenticity proof. No live wallet, planner, inclusion, provider, pricing or fee approval.",
+    "The exit rehearsal uses an in-memory helper with a compiler name-shadow warning for due. No protocol source changed."
+  ],
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-offline/rc_afterexit.py": "243f44a5ae5dfcda14934b2f7421657b1f3528dcca006065b6248797e9a6c697",
+    "rehearsal/popl-offline/rc_afterexit.sol.inc": "83175c27f4025a8976e63fbe753dbec35a3c697c8773f929f7dc2d4c5ae8a1e1",
+    "rehearsal/popl-offline/rc_alert_checks.py": "d71e741f45a15707b48f402050082a762139daf1f97f5403eab0bf961dc587d0",
+    "rehearsal/popl-offline/rc_alert_reconcile.py": "c36fe3702997e9b77ae26cad7fafc2204814be8e2569ae13e63df915091df7be",
+    "rehearsal/popl-offline/rc_claim_receipt.py": "d937a1d2e5fe0e90a54508fe29e834ff177a5b1a325339f4776f54988e75f11c",
+    "rehearsal/popl-offline/rc_claim_receipt_checks.py": "500a97370806b270520ba468dddf1959c526b0d8aad27106d679d0a3e8330a8a",
+    "rehearsal/popl-offline/rc_cold_entry.py": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+    "rehearsal/popl-offline/rc_cold_ledger.py": "831551aae50455dcd348502f0483f55e1e0f4cd1f4fe203f55b0d43cced8792e",
+    "rehearsal/popl-offline/rc_exit_rights.py": "63c288f5e38e9d714dcedeb1051c8933028868ef88c6534a7607c28afae64ef4",
+    "rehearsal/popl-offline/rc_fees.sol.inc": "c4002420a7ad022a882882a7b5e9ba20cc37b203990d7642ca79b8d5ea866f2f",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_keeper_continuity.py": "e3abd92192ea17b4cf7e2f9dc321e7b732b3015d7450771c59be9bc41d80ed9c",
+    "rehearsal/popl-offline/rc_kept.py": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+    "rehearsal/popl-offline/rc_mixed_batch.py": "2fc3ad74ac6c22545add60d479495d5bdd612e308d52666b34a9d920ead0c63f",
+    "rehearsal/popl-offline/rc_proof.py": "75afd5b0c2bd5371207e240a8a9995049a544832f83e248133983fb22e51a737",
+    "rehearsal/popl-offline/rc_wallet_move.sol.inc": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "rehearsal/popl-offline/vault_rc_review.py": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-gas/maintenance.py": "cb30cd4c29fb4392696e447ee4aa9779b4d08ccd9c22924b69d28069349c8caf",
+    "rehearsal/v12-guard-gas/measure.py": "a411d2d8cf7684dd735053c857f7c584193194e2f032c9ac8a75a5230ac4882e",
+    "rehearsal/v12-guard-graph/cohort.py": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "release/vault-rc1/graph.json": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+    "release/vault-rc1/popl.json": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670"
+  },
+  "submitted_transactions": 0
+}

@@ -219,6 +219,49 @@ initial royalty window complete. HistoricalV8 and older record shapes are not
 runtime/storage compatibility. Authenticate current hashes/capabilities;
 never relabel a deployed contract or rewrite an old transaction journal.
 
+## RC1 opening recovery
+
+The [cold ledger rehearsal](../rehearsal/popl-offline/rc_cold_ledger.py)
+started from 999 eligible NFTs of total weight 1,499. In separate simulations
+one token or all 64 ERC-20s refused reads from the ledger. The last NFT
+activated in each case. ETH remained readable. The affected pending view,
+direct claim and bulk synchronization refused while the fault persisted.
+
+After recovery, all 65,000 NFT and currency amounts matched the opening
+allocation. Each currency's 2,996 raw units belonged to the original 999.
+The entrant received zero of them. In the sampled currency an incumbent
+claimed two units. A subsequent receipt of 1,500 units allowed the entrant
+to claim one. The remaining 4,493 units matched the unpaid liability.
+The [cold estimates](ROBINHOOD_GAS.md#rc1-contribution-and-maintenance-budgets)
+cover synthetic, reversible reader failures. Permanent freezes, deficits,
+transfer failures and real provider costs require their own checks.
+
+## When two currencies recover at different times
+
+In the [RC1 transfer rehearsal](../evidence/popl-offline-20261231/VAULT_RC_SALE_LIFECYCLE.json),
+the last NFT activated six seconds after the opening cutoff while two
+tokens refused balance reads. Each had 2,996 opening units owed to the
+first 999 NFTs. Three more units arrived in each token after only the
+first token had recovered and synchronized.
+
+| Synthetic registry index | Which NFT received the last of those three units | Total received by end of exercise | Paid | Still owed and backed |
+| --- | --- | ---: | ---: | ---: |
+| 18 | New entrant, already enrolled | 2,999 | 3 | 2,996 |
+| 64 | First incumbent, before entrant enrollment | 4,498 | 4 | 4,494 |
+
+Index 64 subsequently received another 1,499 units. The last entrant
+earned one of those. The example uses raw units and a specific allocation
+cursor. The indexes are fixture labels. Always read the actual asset
+addresses and per-NFT balances.
+
+A mixed claim reached payouts of two and one units in the healthy token
+before the other token refused a balance read. Both transfers reverted.
+The healthy units were paid once in separate successful calls. Across
+four transfers, the former owner's stale batch and direct call both failed.
+All 2,000 final NFT amounts for these two tokens matched the independent
+calculation. [Recover a failed currency](OPERATOR_MANUAL.md#royalty-currency-outage-and-recovery)
+without reallocating existing debts.
+
 ## Qualification boundary
 
 [Current gas/source evidence](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/activation-final-six-20261118/REVIEW.md),

@@ -158,10 +158,27 @@ both indexes and reconstructed all 2,465 files from the two commits.
 The website revision already matched. The release evidence and guide
 updates follow the source commit separately.
 
-This proves assembly with the captured compiler output. Recheck compiler
-generation separately when required. For the original release, use its
+The publication check used the captured compiler output. The subsequent
+[fresh local compilation](../evidence/popl-offline-20261231/VAULT_RC_STRESS.json)
+used the pinned compiler, 249 AAA blobs, 2,179 website blobs and 39
+dependency files. All 2,465 output files matched byte for byte
+(290,799,165 bytes). Use [the offline rebuild procedure](OPERATOR_MANUAL.md#recompile-rc1-without-a-saved-build)
+when the original capsule is unavailable. This check covers the recorded
+commit pair and binary only. It makes no claim about later commits,
+remote branches, a second compiler platform or independent approval.
+
+For the original release, use its
 [baseline verification](#check-a-published-release-pair) and manifest.
 Keep service adoption and release approval separate from both checks.
+
+#### Dual-price service review
+
+The [reader review](OPERATOR_MANUAL.md#check-the-corrected-dual-price-reader)
+consumes a verified Vault RC1 assembly and writes a separate 175-file service
+tree. Its manifest identifies one changed reader file. Verify it independently
+from the original 2,465-file assembly. This check grants no contract, UI,
+journal, service or release adoption. A successful reconstruction of the
+unchanged RC1 assembly alone leaves the original catalogue omission in place.
 
 ### Fixed artwork release candidate
 

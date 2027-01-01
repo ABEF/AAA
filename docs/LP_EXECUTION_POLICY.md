@@ -245,10 +245,78 @@ keeper refreshed the quote before restoring two positions. The old IDs
 were retired and the Vault owned each new position. All 1,000 holder
 records and both funded reward books reconciled.
 
+A [cold simulation](../rehearsal/popl-offline/rc_cold_adjust.py) also
+reconciled all 4,094 LP allocation nodes and the rights of 999 active
+NFTs and one dormant NFT across both replacements. The second adjustment
+harvested 37,634,226,850,419,451,659 raw ZZZ after an intervening trade.
+The [four gas estimates](ROBINHOOD_GAS.md#rc1-allowance-mode-and-claim-recovery)
+separate each governance request from its keeper execution. Fixed waits
+of 87 and 173 seconds are fixture inputs.
+
 These were deliberate geometry changes. They exercise neither the ordinary
 85% market trigger nor the randomness of the keeper delay. The delays
 were simulated. Use [the changeover checks](OPERATOR_MANUAL.md#confirm-a-change-from-two-positions-to-one-and-back)
 and requalify execution with the selected pool.
+
+### Repeated adjustments while trades continue
+
+A mode change is a request to change the next deployment. Each replacement
+creates fresh position IDs. Read the actual ticks for each new ID. A trade
+moves the current price tick while the open position's bounds stay fixed.
+Do not infer the deployed split from the mode flag.
+
+In the [RC1 moving-market rehearsal](../evidence/popl-offline-20261231/VAULT_RC_STRESS.json),
+ten synthetic fills over 304,640 seconds accompanied three cycles from
+two positions to one and back. All six pre-trade quotes changed. Four old
+main-liquidity targets exceeded what the refreshed quotes could deploy.
+The other two would have allowed less LP than the new quote. Requote the
+entire replacement and recheck the floor before signing either way.
+
+The seventh replacement used the ordinary trigger with the main still
+active, at 86% of the distance toward the lower ZZZ-in-ETH price boundary.
+A 301-second observation gap restarted the window. An attempt 480 seconds
+into the new window was refused. Samples at 0, 240, 480 and 600 seconds
+plus a simulated 120-second delay permitted a guarded two-position rebuild.
+The feeds followed the synthetic market. This tests the timing rule and
+accounting without testing price independence or the keeper's random draw.
+
+For the four paired outcomes, the main held 60.0990% to 89.7593% of the
+**deployed** value at each pre-execution price. Reconcile attributed idle
+separately. Every carryover matched the next opening balance. Both idle
+balances ended at zero in this path. The largest single decline in marked
+capital was 0.2633% rounded up, including the newly credited compound share.
+Each step uses its own starting price for both valuations. Do not treat
+their sum as a holding return or assume every future adjustment clears idle.
+
+### Contributions during a pending adjustment
+
+The [joined RC1 rehearsal](../evidence/popl-offline-20261231/VAULT_RC_INTERLEAVED.json)
+kept one continuous history across nine trades and three replacements
+over 130,621 simulated seconds. The 1,000th NFT activated with $125 in
+ZZZ while both positions were open. Its initial LP claims were zero.
+Five increases added $120 more at the fixture prices.
+
+| State at the time of the increase | Input value | Next check |
+| --- | --- | --- |
+| Merge requested, old residual still open | $20 ETH | Replacement quote changed. Two positions became one. |
+| Main only | $35 ETH | Main grew in its existing range. |
+| Residual requested, main still alone | $21 ZZZ | Replacement quote changed. A new pair opened. |
+| Both positions open | $29 ZZZ | Only the main gained liquidity. |
+| Ordinary observation at 240 seconds | $15 ETH | Matching samples reached 600 seconds. The pair was replaced after a simulated 120-second delay. |
+
+All nine attempts with a minimum one liquidity unit too high reverted.
+The six contributions preserved the prior 999 NFT records, current rights,
+mode and adjustment clock. The verified royalty weight increased from
+1,499 to 1,500 on activation and stayed there through growth. The ordinary
+window survived because the sampled identity and side remained valid.
+A changed identity, lost agreement or overdue sample still requires the
+normal recovery procedure.
+
+Padded peaks were 28,073,830 for activation, 12,571,096 for growth
+and 14,637,790 for replacement. These figures retain 20% within 32M
+and 25% within 24M respectively. The two synthetic owners, controlled
+trades and feeds following spot do not establish live ordering, fees,
+price independence or delivery times.
 
 ## Execution venue selection
 

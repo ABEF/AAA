@@ -1,5 +1,183 @@
 # Robinhood gas and RPC qualification
 
+## RC1 moving market and outage checks
+
+[Extended measurements](../evidence/popl-offline-20261231/VAULT_RC_STRESS.json)
+use the same isolated starting graph in two separate simulations. Estimates
+are per call. Padding is rounded up before comparison with the ceiling.
+A simulation trace alone cannot replace a fresh estimate.
+
+| Call | Cold estimate | Padded gas | Ceiling |
+| --- | ---: | ---: | ---: |
+| Exact ZZZ approval | 45,985 | 55,182 | 32M |
+| ZZZ activation after trade and feed recovery | 23,309,479 | 27,971,375 | 32M |
+| ETH growth after reverse trade and recovery | 9,938,849 | 11,926,619 | 32M |
+| Largest paired to main-only replacement in three cycles | 10,517,199 | 13,146,499 | 24M |
+| Largest main-only to paired replacement in three cycles | 9,104,681 | 11,380,852 | 24M |
+| Ordinary paired replacement after missed sample | 12,292,738 | 15,365,923 | 24M |
+
+The entry calls used 20% padding. The maintenance calls used 25%.
+Each of the six deliberate changes had a separate governance request
+(97,844 padded to disable or 197,903 to enable). The seventh adjustment
+used the ordinary market trigger. See [quote recovery](ACTIVATION_PREPARATION.md#trades-during-a-feed-outage)
+and [replacement accounting](LP_EXECUTION_POLICY.md#repeated-adjustments-while-trades-continue).
+These are finite local measurements. Real inclusion, posting cost,
+contract wallets and target provider capacity need separate checks.
+
+## RC1 allowance, mode and claim recovery
+
+The [additional local measurements](../evidence/popl-offline-20261231/VAULT_RC_RECOVERY_GAS.json)
+use the RC1 runtime set and independent synthetic states. No service,
+wallet or provider was adopted. Estimates are cold. Each row has its own
+budget, padded upward by 20% for user actions and 25% for maintenance.
+
+| Direct call in the rehearsal | Estimate | Padded gas | Lab ceiling |
+| --- | ---: | ---: | ---: |
+| Replace a nonzero ZZZ approval | 28,885 | 34,662 | 32M |
+| Activate with ZZZ after ownership returns | 23,285,092 | 27,942,111 | 32M |
+| Grow with ZZZ after ownership returns | 10,722,144 | 12,866,573 | 32M |
+| Revoke the leftover ZZZ allowance | 28,777 | 34,533 | 32M |
+| Governance requests one position | 78,275 | 97,844 | 24M |
+| Keeper replaces two positions with one | 10,065,087 | 12,581,359 | 24M |
+| Governance permits the residual again | 158,322 | 197,903 | 24M |
+| Keeper replaces one position with two | 9,080,763 | 11,350,954 | 24M |
+| Mixed rewards after principal payout, 32 entries | 5,046,242 | 6,055,491 | 12M |
+| Previous owner retains 28 entries | 4,552,505 | 5,463,006 | 12M |
+| New owner receives 4 entries | 740,602 | 888,723 | 12M |
+| Healthy subset during a token fault, 31 entries | 4,835,347 | 5,802,417 | 12M |
+| Recovered token, 1 entry | 271,711 | 326,054 | 12M |
+
+[Nonzero approvals](ACTIVATION_PREPARATION.md#when-an-old-allowance-remains)
+and [mode changes](LP_EXECUTION_POLICY.md#rehearsed-mode-change) require
+separate reviews. The above ceilings belong to these direct simulations.
+The [mixed claims](HOLDER_COLLECTIVE_EXIT.md#rewards-while-principal-distribution-continues)
+start after nine direct principal payouts. Distribution itself used its
+explicit 24M budget. Its 63,690 estimate and 79,613 padded estimate do
+not determine that budget. Other recipients were still awaiting principal.
+
+Use fresh estimates, fee checks and the actual wallet envelope for each
+new selection. These cases do not bound all possible 32-entry claims,
+market conditions or wallet behavior.
+
+## RC1 contribution and maintenance budgets
+
+[Workload evidence](../evidence/popl-offline-20261231/VAULT_RC_WORKLOAD.json)
+extends the [previous cold entry checks](#cold-rc1-entry-and-payout-checks)
+on the same synthetic RC1 graph. Each row is a separate estimate. The
+contribution and claim limits include 20% padding. Maintenance and the
+synchronization rehearsal include 25%. Round up before comparing to the cap.
+
+| Operation | Estimate | Padded gas | Ceiling |
+| --- | ---: | ---: | ---: |
+| Exact ZZZ approval from zero | 45,973 | 55,168 | 32M |
+| Activate with 75.716284952929438535 ZZZ after a trade | 23,284,675 | 27,941,610 | 32M |
+| Grow with 0.0075 ETH after transfer and trade | 9,955,074 | 11,946,089 | 32M |
+| Website review, $100 ETH activation | 22,474,559 | 26,969,471 | 32M |
+| Website review, $5 ZZZ growth after exact approval | 10,248,159 | 12,297,791 | 32M |
+| Harvest at a price that blocks compounding | 796,760 | 995,950 | 24M |
+| Compound after price recovery | 9,195,083 | 11,493,854 | 24M |
+| Harvest new fees inside compound cooldown | 776,860 | 971,075 | 24M |
+| Convert funded LP credits for 3 IDs | 2,526,551 | 3,158,189 | 24M |
+| Convert funded LP credits for 32 IDs | 7,587,917 | 9,484,897 | 24M |
+| Direct LP claim in ZZZ | 753,539 | 904,247 | 12M |
+| Direct LP claim in ETH after conversion | 588,193 | 705,832 | 12M |
+| Activate with ETH, one royalty reader failing | 22,613,009 | 27,135,611 | 32M |
+| Activate with ETH, all 64 token readers failing | 15,779,022 | 18,934,827 | 32M |
+| Synchronize all after one reader recovers | 1,881,731 | 2,352,164 | 24M |
+| Synchronize all after 64 readers recover | 7,905,222 | 9,881,528 | 24M |
+| Synchronize the next single-token receipt | 113,988 | 142,485 | 24M |
+| Direct incumbent royalty claim | 241,030 | 289,236 | 12M |
+| Direct newcomer royalty claim on later funds | 240,991 | 289,190 | 12M |
+
+[Reverse entry](../rehearsal/popl-offline/rc_reverse_entry.py) measures
+activation of NFT 1,000 and growth with an intervening owner change.
+[Website review](ACTIVATION_PREPARATION.md#review-a-minimum-contribution-under-rc1)
+uses a separate price path. Estimate the exact approval independently.
+Both tested zero-to-exact approvals returned the same gas estimate.
+
+[Compounding](../rehearsal/popl-offline/rc_cold_compound.py) increased main
+liquidity by 211,505,155,746,524,280 raw units. Both ranges and residual
+liquidity stayed fixed. The balancing swap produced a new reserve of
+650,786,302,260 raw ZZZ units. Raising the minimum by one liquidity unit
+and immediately repeating the compound both failed. Collection succeeded
+after another trade at the same timestamp. The hourly service schedule
+requires separate verification.
+
+[Conversion](../rehearsal/popl-offline/rc_cold_conversion.py) compares
+two independent selections after a direct ZZZ claim invalidates a four-ID
+minimum. A successful 32-ID simulation here does not supersede the
+[earlier maximum-state refusal or the keeper's cost check](LP_ETH_SETTLEMENT.md#when-a-conversion-fits-the-gas-limit-but-costs-too-much).
+[Royalty recovery](ROYALTY_SETTLEMENT.md#rc1-opening-recovery) measures the
+work deferred during token faults. Estimates do not include live market
+effects, wallet overhead, posting fees or provider acceptance.
+
+### Recheck the recorded conversion costs offline
+
+Use the verified RC1 assembly and a new private scratch directory. From
+the repository root, extract the recorded conversion receipt with Python.
+This step checks the receipt digest before creating the file.
+
+```python
+from hashlib import sha256
+import json
+from pathlib import Path
+
+path = Path("evidence/popl-offline-20261231/VAULT_RC_WORKLOAD.json")
+proof = json.loads(path.read_bytes())
+body = (json.dumps(proof["records"]["conversion"], sort_keys=True, indent=2) + "\n").encode()
+if sha256(body).hexdigest() != proof["receipt_sha256"]["conversion"]:
+    raise ValueError("Receipt mismatch")
+with Path("NEW_PRIVATE_DIR/conversion.json").open("xb") as target:
+    target.write(body)
+```
+
+Run `python -I -B rehearsal/popl-offline/rc_conversion_cost.py --capsule RC1_ASSEMBLY --receipt NEW_PRIVATE_DIR/conversion.json --output NEW_PRIVATE_DIR/cost.json`.
+Replace both path placeholders. Compare the output with `records.keeper_cost`.
+This command checks only the recorded dry decisions. The chain rehearsals
+require the separate synthetic predecessor and their original fixture pins.
+Do not use a running keeper or its journal for either exercise.
+
+## Cold RC1 entry and payout checks
+
+[Recorded local estimates and diagnostics](../evidence/popl-offline-20261231/VAULT_RC_COLD.json)
+use the published RC1 identity and request-local state overrides on isolated
+Anvil. Each simulation starts cold. No transaction was submitted.
+
+| Entry after a trade | RPC estimate | With 20% padding | Margin to 32M | Trace gas |
+| --- | ---: | ---: | ---: | ---: |
+| 0.055 ETH, activation 999 → 1,000 active NFTs | 22,721,557 | 27,265,869 | 4,734,131 | 21,419,700 |
+| 7.571628495292943854 ZZZ, growth after transfer | 10,721,603 | 12,865,924 | 19,134,076 | 9,996,003 |
+
+The [entry rehearsal](../rehearsal/popl-offline/rc_cold_entry.py) matched
+the original 39 contract runtimes and five dependency runtimes to the
+fixture. It used the prior independently computed LP and share results,
+a main and residual position, an intervening transfer, a separate exact
+approval and synthetic gas funding for the new owner. Both exact LP floors
+passed at padded gas. Increasing either floor by one liquidity unit returned
+`Slippage()` with no contract changes. The growth estimate excludes approval.
+These cases do not bound every currency, trade, market or wallet.
+
+| Direct distribution | RPC estimate | With 25% padding | Paid at padded gas | Paid / deferred at 24M | Trace gas at 24M |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 32 ordinary IDs | 75,454 | 94,318 | 0 | 32 / 0 | 3,609,231 |
+| Same IDs after transfers to contracts | 75,454 | 94,318 | 0 | 2 / 30 | 5,855,349 |
+| Remaining 30 incompatible contracts | 74,430 | 93,038 | 0 | 0 / 30 | 5,646,532 |
+
+At the raw and padded estimates each call returned success without a
+single attempt. At the explicit budget, each ID had a paid or deferred
+event. The [payout rehearsal](../rehearsal/popl-offline/rc_cold_payout.py)
+checked both amounts, recipient balance changes and remaining backing.
+The original 180,000 per payment remained unchanged. The
+[management replay](../rehearsal/popl-offline/rc_cold_payout_review.py)
+reused those estimates and counts in a synthetic fee envelope. It flagged
+partial results and refused zero progress. The [wallet draft comparison](OPERATOR_MANUAL.md#compare-the-final-payout-draft)
+checks the final exported fields separately.
+
+These are isolated estimates and simulated outcomes. Qualify actual
+wallet overhead, receiver behavior, provider rules, posting and execution
+fees at the intended deployment. Keep the existing guardrails. Earlier
+measurements below retain their original ordering and state.
+
 ## Populated guarded V12 graph
 
 [Local evidence](../evidence/v12-guard-graph-20261213/INDEX.json) for CF-DEP-01.

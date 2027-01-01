@@ -168,6 +168,16 @@ The reviewer covers V12 with an explicit batched reader and catalogue.
 Raw-only and older archives retain their original verification procedure.
 Neither tool proves RPC completeness, canonical finality or current prices.
 
+### Restoring a reader configured with dual price feeds
+
+Verify the exact [reader and catalogue identity](OPERATOR_MANUAL.md#check-the-corrected-dual-price-reader).
+Check that every reviewed primary and secondary source has its own live code
+comparison, including a source used by several policies. Recovered raw earnings
+alone cannot verify USD valuation. Preserve the original backup with its own
+release. Reviewing the corrected collector requires newly generated source
+pins, catalogue bodies and checkpoint. A changed manifest or checkpoint
+is grounds to stop the recovery, even when the database contents are identical.
+
 ## Interruption and recovery
 
 | Condition | Required action |
@@ -190,6 +200,33 @@ The design follows the official [SQLite backup API](https://www.sqlite.org/backu
 [WAL behavior](https://www.sqlite.org/wal.html) and [Python backup interface](https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup).
 The [source-scoped report](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/history-recovery-20261116/REVIEW.md) separates
 new focused checks from reused semantic code and remaining operating obligations.
+
+## Competing blocks after a restore
+
+In the [RC1 restore rehearsal](../evidence/popl-offline-20261231/VAULT_RC_INTERLEAVED.json)
+the working copy first indexed through block 101. A competing branch
+changed the owner of a Legendary NFT and the royalty amount. The indexer
+rolled back blocks 100 and 101 and their three logs. The process closed
+before the new blocks were indexed. On reopening, replay started at 100.
+After catching up through 102, the reader refused an empty extension
+when confirmation depth fell below 12. It advanced to 103 after recovery.
+
+| Snapshot for the same NFT | ETH royalties over 24h, wei | Lifetime, wei |
+| --- | ---: | ---: |
+| Original 101, one second before cutoff | 42 | 63 |
+| Replacement 102, exactly at cutoff | 6 | 54 |
+| Replacement 103, one second later | 6 | 54 |
+
+The block-43 credit left the 86,400-second window at equality. The
+different lifetime total came from replacing the orphaned credit.
+A window expiry alone cannot alter lifetime earnings. Verify the
+historical amount in raw units separately from current USD availability.
+
+The synthetic check used a 1,000-NFT backup, four wallets, six first-page
+wallet reads and three NFT reads covering all 66 descriptors. It refused
+the stale branch and two incomplete index states. The frozen restore was
+verified again afterward. Independent archive completeness, off-host
+recovery and provider performance remain open.
 
 ## Controlled collection-scale evidence
 

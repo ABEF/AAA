@@ -1,0 +1,718 @@
+{
+  "assembly": {
+    "contracts_source": "a60e11685371a25336233d0fde38b11a4b483a54",
+    "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+    "website_source": "2a2c672c01c304c2a4302edf031c43863b210584"
+  },
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "clean_fixture_sha256": {
+    "tests_python/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "tests_python/fee_intake_fixtures.py": "96c3075fefe1b54da122b7836be309e7386955c33cbc86db65db1ab8ce650a33",
+    "tests_python/residual_physical_fixture.py": "dec35613c8c1f77d2c92a2ca34075f5cdc8166071b074b625a7813d3c1d4c5c4",
+    "tests_python/test_current_activation_profile.py": "270da42852f3413d42d27c07efe7903d9b08fe48cab6ca858db78135266e6670",
+    "tests_python/test_dual_price_integration.py": "4499983a9254a5ea0cf0d64a22d59a7ed2c59d494f4578e82719078362e9e7d1",
+    "tests_python/test_earnings.py": "44351e1864cbad5dc0656947ef4bbb5213309658b16d87d90fd5ac42f1c1fb3f",
+    "tests_python/test_earnings_checkpoint_v2.py": "1c993eb2a1e965f41c71c299b135ce1b2cea40b0378954be69d8246b37c91951",
+    "tests_python/test_earnings_checkpoints.py": "91cfa6ec9af50d64ca6687969285b2c052d9848ad5c8ce1feacd1e298b0e6f10",
+    "tests_python/test_exact_lp_profile7.py": "0d60a942f7f04892f5c16655563d6d4482d6684286091acd4755e013c6212375",
+    "tests_python/test_exact_lp_source_wire.py": "68b626fd7857c8261483b44086e720c0a1ccf679df6eaf5d17c313dcb018c83d",
+    "tests_python/test_frontend_activation.py": "b786987370327064fa927d3cfa3e82a04dd02cc8e1d6d52f9f0ff23e77b750cd",
+    "tests_python/test_frontend_api.py": "a9334c246cb2ab5b073863dc1331a28fcbe3e4dec4e2912303ab1e6e7f8bd01c",
+    "tests_python/test_frontend_history.py": "fc9028d56b41cbc03ea9161c19d775cc1edf1f831bf06dcd571e97ab42db6e20",
+    "tests_python/test_frontend_lineage.py": "8fa4e26de7de8157f6f7e3e479bf5e8860d9393d6043b93e868e6018dbdf0afe",
+    "tests_python/test_frontend_policy_v6.py": "242f356fe8325ccf2ea73b3a8971fd0b028f55eba7e3107f49443a173af26d03",
+    "tests_python/test_frontend_portfolio_v5.py": "51e393510b10b2f15686934129e3ec6ce3797e5b4eb4017b8db4871b72a8dce8",
+    "tests_python/test_frontend_transactions.py": "1ef8a405b74fee67c24eab9ba7929b298c9d5d35e9bf4e5c7cde0ba0609f2fd9",
+    "tests_python/test_holder_exit_profile.py": "1287d5e51374924ee5caf4b1a912224d2d8803d13c48e244154b6dce8b23a3f4",
+    "tests_python/test_keeper.py": "1d974a75679b1b88c46600a85cccde1d9b57bf0fe3fe5da08ff717ed60d19afe",
+    "tests_python/test_keeper_compound_range_policy.py": "5b3518e9843028bdf37b43fe1f500bffba560ec6cae8a2eeab873fb03531b607",
+    "tests_python/test_keeper_native.py": "de3c87393cf62a5b2e2458416e29d50c48a03dc84c3a789fcc3559f87e660e70",
+    "tests_python/test_keeper_operation_review.py": "8dd0126c3d4498b6f808e50fe169a47eb37373827429e7ea6a1f2323c8cb8283",
+    "tests_python/test_keeper_outside_schedule.py": "59b03b41c181c9d8659e0cd59705f702f6803b15dfef7c7076e69d739ab25d09",
+    "tests_python/test_keeper_policy_v6.py": "74962b1a953a18ff31ec4ebd68399b13986ebd2942e7631fbbe2b765b204c455",
+    "tests_python/test_keeper_portfolio_policy.py": "1120202af36e676fe623af5ca4df7e137b9982891b70b0fc38adfb1dfa1ed0da",
+    "tests_python/test_keeper_rebalance_confirmation.py": "127fc750a19bb4767b7bc869aaac71c111654be6dd0dd8c57a4204ffcb985160",
+    "tests_python/test_liquidity_context_policy2.py": "61e149a232c5281e6ea8fe0ec5d8684c951405eda6f248a3128b45445f6617ed",
+    "tests_python/test_local_position_services.py": "2a5543286d3e7e4746c9d2393c857ed7c5dfb531340ffe7a66e115e14ffd5347",
+    "tests_python/test_lp_execution_profile.py": "7abc7f9830ba158e5b1eb40c454d6459fbf0e747e8cee305fc54173d7fd68d11",
+    "tests_python/test_native_backend_boundary.py": "316741f6fccb2972a4e0092d28887ebdc56d9bf531d79942ce1ec9eb9383c05a",
+    "tests_python/test_portfolio_activation_bindings.py": "a17ff977847945b3dd8e34dfbee20b9051708cbfd291d5280526fb9d520dca0b",
+    "tests_python/test_portfolio_price_outage.py": "dcef3c38ebfbbff890350d6e526658143e42b5284c41e0972aef9b6d9110d40e",
+    "tests_python/test_production_observer.py": "d9dcd6eb41375d0b1db64ee646ceb1f34493952ad4f924100bee13e7dbd7312a",
+    "tests_python/test_production_v2.py": "b6f14406ca2651feddc87944edbcc171b04c3f43c87223926b96408ad91df376",
+    "tests_python/test_protocol_policy_v6.py": "12b11f24923bfa85c9f918d584c3e30a0bbfbc48b12f0906fdcfdd60ccdeca9a",
+    "tests_python/test_royalty_reporting.py": "0c5a02eeb0566a65fd39b6a022dcde4f4cdbc47cbc365e2296b565b1aca55ed3",
+    "tests_python/test_typed_v4_activation.py": "09c07a9a237b3c12ca5e82b96c0765af17906b1338bc526a4acac9422dd1dc85",
+    "tests_python/test_wallet_aggregate_v2.py": "9d99e90b5cea63669eeea59d1fa7f72cee0a6fd86803a661a1d920049583756e",
+    "tests_python/test_wallet_summary_all.py": "6a0b8fa27e1758ea41e30d50680ee550fd37572a39aa36482ad029dd2b66dd99",
+    "tests_python/v12_wallet_fixture.py": "2849741abe8e27b537dacf13ca3c2ceec18675c0439b440d89f435cf92a05658"
+  },
+  "cross_checks": [
+    "All 12 retained private claim artifacts matched byte for byte. Simulated effects only. Two failed attempts paid zero. Padded estimates use ceiling rounding at 120 percent.",
+    "All 175 service digests matched the independent package. Four anchor groups each total 20 NFTs. Separate first-page checks covered changed code and recovery. No expiry extension.",
+    "The 35-day exercise stopped with three incidents and a required healthy read. The separate continuation used its final package, retained nonce 14 and verified the three recoveries. Time, health and chain inputs are modeled."
+  ],
+  "deployment": false,
+  "method": "Four final isolated result files. Hash their individual records with sorted ASCII JSON, two spaces and final LF. Clean helper pins refer to the recorded Git fixture commit. The reader has a separate service identity. Historical records retain the original sources and failures.",
+  "package": [
+    "P02",
+    "P06",
+    "P08",
+    "P09",
+    "P17",
+    "P18",
+    "P19",
+    "P20",
+    "P21"
+  ],
+  "prior_attempts": [
+    "Claims. Sandbox TCP ownership check blocked the first startup. Kept the check. The next local process reached the 13,000-read ceiling after six reviews and 128 payments. A fresh process replayed the pinned private prefix and completed the last six. No single-run budget pass.",
+    "Wallet. Windows sandbox refused atomic publication. Retained the refusal and the checkpoint-only pass. The original catalogue omitted dual-source pairs. Retained both the failed price comparison and its diagnosis.",
+    "Wallet. Earlier Node invocation rejected the module option. Used byte-exact mjs input and verified its digest. First passing scratch overlay imported a working-tree test helper. Final accounting evidence uses the verified reader package and independent clean Git fixtures."
+  ],
+  "prior_records_sha256": {
+    "evidence/popl-offline-20261231/VAULT_RC_ALERTS_AND_PAYOUTS.json": "85fb485230d5d562d341b666e2e868c16693e8294cb56de01c1b6db56b612bc0",
+    "evidence/popl-offline-20261231/VAULT_RC_COLD.json": "eeb0072b107dca84a015922410b244b1d86b086c9267c18378d48fdc31ee2e8d",
+    "evidence/popl-offline-20261231/VAULT_RC_INTERLEAVED.json": "3840123d371fc111608b394570cb13e88e594db4860402fc1dff9255a352a7b9",
+    "evidence/popl-offline-20261231/VAULT_RC_RECOVERY_GAS.json": "b7f7479cea21279cdfec9ddddcf30eb5db5729604518ddaafb5ee12ce315d584",
+    "evidence/popl-offline-20261231/VAULT_RC_SALE_LIFECYCLE.json": "fe0205a3eb1990de7edfb441fd982c82c9b71992332e30c3c77e7dc7cf764323",
+    "evidence/popl-offline-20261231/VAULT_RC_STRESS.json": "a60324ddfe8f3113abc9d8fcdb4782b08bc373c1e1af68012deb3abdcacfe3bb",
+    "evidence/popl-offline-20261231/VAULT_RC_WORKLOAD.json": "e6c412fe605c54252b5b5c088edec4d221d1c6c1bb648de27a02d7f421727f63"
+  },
+  "production_approved": false,
+  "reader": {
+    "base_file": "17ef51f6c73fe4229c4ca7a003ead54b7cc33f92a9cb6db18e0286a3a4a01bcc",
+    "mode": "verified",
+    "offline_only": true,
+    "only_changed": "frontend_api/runtime_catalogue.py",
+    "production_approved": false,
+    "reader_manifest_sha256": "dbdfb7d1d3d9cd9fe95848ebec58c89937a9fb97513a3d19ae7807a96ba1fd97",
+    "rejected": [
+      "changed bytes",
+      "original catalogue code",
+      "extra module",
+      "missing module",
+      "modified receipt"
+    ],
+    "replacement_file": "53c1e90545a3e626d1727d7219e895ab3e330ded067a191683ef54611a546119",
+    "service_files": 175,
+    "service_map_sha256": "242fa2e983411a068e6f99233ffc656b209c239ab82abcf8b24c499292081768"
+  },
+  "receipt_sha256": {
+    "claims": "f5e5db19ee9a4cb54c64c88e2698054cefd26bf680c89a1d090a7e1f17568172",
+    "continuation": "9dec938ff856ae41aa1aef7bb205679e445f8ed930e83b9a826e8d512758b646",
+    "keeper": "c8039d6e8faccb009039dcd00547dd06d581233c0f22d8b6392c160444d0d60b",
+    "wallet": "09e9a46fcf994659445a5056db08fb89f5c7c68936d3cf7d6143f5348beb5119"
+  },
+  "records": {
+    "claims": {
+      "active": 1000,
+      "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "bundle": "743bb4006b3ca664f5993475958a9748e64ae37aa92db15666d0a8e3d1ce2400",
+      "claim_cap": 12000000,
+      "claim_padding_percent": 20,
+      "deployment": false,
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "headers": 14,
+      "joined": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+      "js": "4ba685ba114414618d43c2912feabf9a8bd20d7e96669523eb491faa8cb44216",
+      "local_calls": 6579,
+      "positions": 2,
+      "prior": "7c54306113c063756529c24a7db312deb7bce9354a1449e5f6a85f50bceb6537",
+      "production_approved": false,
+      "result": {
+        "balances": 264,
+        "default_selected": 0,
+        "liabilities": 67,
+        "opening": 134,
+        "ordered_paid_sha256": "9834ee7a1ab2e7efdf84468f975fc0e6d165441d41b241f5931558c5c2ed8cc4",
+        "paid_once": 134,
+        "plans": [
+          {
+            "draft_sha256": "f0a5d8e58307357946d993aaae1bdde32e7383571b328dfdbc7b34b652b6b160",
+            "estimate": 5971466,
+            "from_retained_draft": true,
+            "padded": 7165760,
+            "selected": 32
+          },
+          {
+            "draft_sha256": "af15a846fabd7f2de6fc25b92fd6f9315f9cf2a3f4962949dac650d1a8c1b33f",
+            "estimate": 5971466,
+            "from_retained_draft": true,
+            "padded": 7165760,
+            "selected": 32
+          },
+          {
+            "draft_sha256": "c5dd301c3d62f6f11ca4db8105a6fb8d39de2e6e8e10c9bf53dcee5973f95a1e",
+            "estimate": 5222099,
+            "from_retained_draft": true,
+            "padded": 6266519,
+            "selected": 32
+          },
+          {
+            "draft_sha256": "c82cf90e84c795c01f9675a6691f832825a2902feb054e2bddbb1f2fdc36238f",
+            "estimate": 5222099,
+            "from_retained_draft": true,
+            "padded": 6266519,
+            "selected": 32
+          },
+          {
+            "draft_sha256": "7e73b0af29188efa78fd8509590332c5ff155150c09ae75d4854c0e9de2eedd0",
+            "estimate": 6075047,
+            "from_retained_draft": true,
+            "padded": 7290057,
+            "selected": 32
+          },
+          {
+            "draft_sha256": "0681267006e0ba79d1458afb949979f90a57e0d371e77eefc857c7a98215156d",
+            "estimate": 4727561,
+            "from_retained_draft": true,
+            "padded": 5673074,
+            "selected": 32
+          },
+          {
+            "draft_sha256": "12d339288408304283d734c87704526e9e4eeac528ab19cb4fa3ff3e9620204c",
+            "estimate": 917986,
+            "padded": 1101584,
+            "rechecked": 0,
+            "requested": 6,
+            "selected": 6,
+            "unavailable": 0,
+            "unknown": 0
+          }
+        ],
+        "prefix_sha256": "54580a27143e3aa805c566e606333a5f13bd0e6d932fc45e7d3d7c20f8256745",
+        "protected_sha256": "274cd05eff892b7d53f94344f32aeac7fe0af78bd9b653aacd779ec810f0b1a7",
+        "receipts": [
+          {
+            "events": 0,
+            "paid": 0,
+            "requested": 32,
+            "trace_sha256": "88e4eb727c1accb5da05da40efcc00ca046ecebd293ee1b6661f08573d891882",
+            "verified": "outer_not_successful"
+          },
+          {
+            "events": 63,
+            "paid": 32,
+            "requested": 32,
+            "trace_sha256": "fa847eeced65b09f872711cf9ab2addc3cd7d9bbeb16b9805132c3d7d8938368",
+            "verified": "events_match"
+          },
+          {
+            "events": 0,
+            "paid": 0,
+            "requested": 32,
+            "trace_sha256": "c67480c2946961ba4707e162018269c912a3299da0300bfd89d91cee3e546aa9",
+            "verified": "outer_not_successful"
+          },
+          {
+            "events": 65,
+            "paid": 32,
+            "requested": 32,
+            "trace_sha256": "ce974a8de30c50543e16c48617f255926eabf2a0669f9f5a8f367d81dc550149",
+            "verified": "events_match"
+          },
+          {
+            "events": 63,
+            "paid": 32,
+            "requested": 32,
+            "trace_sha256": "986b385bc31dca9a75e99f28e2f7bdd03648160e6883f9e562709416f52619bf",
+            "verified": "events_match"
+          },
+          {
+            "events": 65,
+            "paid": 32,
+            "requested": 32,
+            "trace_sha256": "b8c30a96c6fbb1b74d449f4b95b9d22073808dad6f4a09864ee4f166a60e9508",
+            "verified": "events_match"
+          },
+          {
+            "events": 13,
+            "paid": 6,
+            "requested": 6,
+            "trace_sha256": "da71582c25e56aea9390b629e0d2415850e7e9b7366aa9a54df7297fc4a96f70",
+            "verified": "events_match"
+          }
+        ],
+        "remaining": 0,
+        "replayed_prefix": 6,
+        "stage": "continued",
+        "stale_owner_rejected": 32,
+        "transferred_remaining": 35,
+        "unavailable_index": 13
+      },
+      "review": "d937a1d2e5fe0e90a54508fe29e834ff177a5b1a325339f4776f54988e75f11c",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "runtime_map": "668c6ed8cc22655bbc639d66765da9c0676f8048f7dab45df1c6e75d5fe3d2c5",
+      "scope": "RC1 JavaScript modules in Node and Python planner. Pinned private predecessor. Two synthetic EOA holders. Anvil call traces, empty headers and synthetic receipts. No signature, public network, actual inclusion, fee, browser DOM, wallet extension or live provider proof.",
+      "script": "337034b8c8b7a113c7b2ba74235f945b851d611c9c80091879a7f8a8996d5a2a",
+      "sealing": false,
+      "seed": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "tree": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+      "vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+    },
+    "continuation": {
+      "attempts": 4,
+      "deployment": false,
+      "final_alerts": {
+        "accepted": 3,
+        "active": 0,
+        "exact_retries": 1,
+        "pending": false,
+        "queued": 0,
+        "result": "records_match"
+      },
+      "first_observation_required": true,
+      "foreign_requires_reset": true,
+      "fresh_schedule_seconds": 240,
+      "genesis": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "healthy_empty_read_persisted": true,
+      "keeper_sources": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "new_backup_verified": true,
+      "no_pending": true,
+      "nonce": 14,
+      "outage_preserved": true,
+      "parent": "4ade531f1d12e4634ffcce80ea3d840d8a6405d0846448d5cb94243619b8b5ac",
+      "parent_result": "c8039d6e8faccb009039dcd00547dd06d581233c0f22d8b6392c160444d0d60b",
+      "prior_files_preserved": 86,
+      "production_approved": false,
+      "read_calls": {
+        "eth_call": 149,
+        "eth_getBlockByNumber": 13,
+        "eth_getCode": 21,
+        "range_pending": 3
+      },
+      "restored_byte_exact": true,
+      "retained_journal": "94f554a7c7a3efff0c6a046bd7c655a43d183b06cdd3879f2383951317d112da",
+      "runtime_pins_checked": 7,
+      "scope": "Only the final retained RC1 backup. Synthetic canonical responses with real pinned code. Three prior incidents reconstructed from the pinned model. Three modeled recoveries assume healthy independent monitoring. Local receiver only. No live chain, signer, service, physical restart, host health or authorization proof.",
+      "script": "1fa39f22b1b78b722f6e2ccecde9f6aadaf690fbde3319fce2a6deb6f4fc9ffc",
+      "sealing": false,
+      "spend_unchanged": true,
+      "submitted_transactions": 0,
+      "uncommitted_reply_held": true
+    },
+    "keeper": {
+      "backups": 24,
+      "blocked": {
+        "acknowledgement_uncommitted": 1,
+        "active_incidents": 7,
+        "nonce_change_requires_receipt_review": 6,
+        "reconcile_pending_change": 6
+      },
+      "delivery_attempts": 34,
+      "deployment": false,
+      "distinct_alerts": 33,
+      "exact_restores": 6,
+      "final_active_incidents": 3,
+      "final_healthy_read_required": true,
+      "helpers": {
+        "rc_alert_checks.py": "d71e741f45a15707b48f402050082a762139daf1f97f5403eab0bf961dc587d0",
+        "rc_alert_reconcile.py": "c36fe3702997e9b77ae26cad7fafc2204814be8e2569ae13e63df915091df7be",
+        "rc_keeper_continuity.py": "e3abd92192ea17b4cf7e2f9dc321e7b732b3015d7450771c59be9bc41d80ed9c",
+        "rc_kept.py": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381"
+      },
+      "incident_events": 18,
+      "incoming_spend_wei": 12345,
+      "keeper_instances": 36,
+      "keeper_sources": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+      "loader": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "modeled_days": 35,
+      "operations": [
+        {
+          "action": "harvest",
+          "day": 0,
+          "expired_restore_refused": true,
+          "harvest_clock_advanced": true,
+          "hash_retained": true,
+          "health_after_interruption": "error",
+          "interrupted_by": "rpc",
+          "next_nonce": 9,
+          "nonce": 8,
+          "paid_wei": 3200000,
+          "prior_nonce_refused": true,
+          "success": true,
+          "unchanged_restored_bytes": true,
+          "verified_pending_age": 3644
+        },
+        {
+          "action": "rebalance",
+          "day": 1,
+          "expired_restore_refused": true,
+          "harvest_clock_advanced": true,
+          "hash_retained": true,
+          "health_after_interruption": "awaiting_receipt",
+          "interrupted_by": "depth",
+          "next_nonce": 10,
+          "nonce": 9,
+          "paid_wei": 3280697,
+          "prior_nonce_refused": true,
+          "success": true,
+          "unchanged_restored_bytes": true,
+          "verified_pending_age": 3644
+        },
+        {
+          "action": "compound",
+          "day": 7,
+          "expired_restore_refused": true,
+          "harvest_clock_advanced": true,
+          "hash_retained": true,
+          "health_after_interruption": "error",
+          "interrupted_by": "fork",
+          "next_nonce": 11,
+          "nonce": 10,
+          "paid_wei": 3361428,
+          "prior_nonce_refused": true,
+          "success": true,
+          "unchanged_restored_bytes": true,
+          "verified_pending_age": 3644
+        },
+        {
+          "action": "harvest",
+          "day": 21,
+          "expired_restore_refused": true,
+          "harvest_clock_advanced": false,
+          "hash_retained": true,
+          "health_after_interruption": "error",
+          "interrupted_by": "price",
+          "next_nonce": 12,
+          "nonce": 11,
+          "paid_wei": 3442193,
+          "prior_nonce_refused": true,
+          "success": false,
+          "unchanged_restored_bytes": true,
+          "verified_pending_age": 3644
+        },
+        {
+          "action": "rebalance",
+          "day": 34,
+          "expired_restore_refused": true,
+          "harvest_clock_advanced": false,
+          "hash_retained": true,
+          "health_after_interruption": "error",
+          "interrupted_by": "rpc",
+          "next_nonce": 13,
+          "nonce": 12,
+          "paid_wei": 3522992,
+          "prior_nonce_refused": true,
+          "success": false,
+          "unchanged_restored_bytes": true,
+          "verified_pending_age": 3644
+        },
+        {
+          "action": "rebalance_reset",
+          "day": 35,
+          "expired_restore_refused": true,
+          "harvest_clock_advanced": false,
+          "hash_retained": true,
+          "health_after_interruption": "error",
+          "interrupted_by": "fork",
+          "next_nonce": 14,
+          "nonce": 13,
+          "paid_wei": 3603825,
+          "prior_nonce_refused": true,
+          "success": true,
+          "unchanged_restored_bytes": true,
+          "verified_pending_age": 3644
+        }
+      ],
+      "production_approved": false,
+      "read_calls": {
+        "eth_getBlockByNumber": 160,
+        "eth_getTransactionByHash": 15,
+        "eth_getTransactionReceipt": 30
+      },
+      "retained_files": 79,
+      "scope": "Isolated Windows. Six sampled maintenance interruptions in one synthetic lineage. Real unsigned RC1 journal, recovery and pending-age handling, local loopback alerts. Modeled headers, transactions, UTC clocks, outages, incident queue and five later healthy polls. No provider, signer, POSIX scheduler, actual backup host, gas estimation or live settlement.",
+      "script": "4ade531f1d12e4634ffcce80ea3d840d8a6405d0846448d5cb94243619b8b5ac",
+      "sealing": false,
+      "submission_enabled": false,
+      "submitted_transactions": 0,
+      "total_new_spend_wei": 20411135
+    },
+    "wallet": {
+      "active": 18,
+      "after": "53c1e90545a3e626d1727d7219e895ab3e330ded067a191683ef54611a546119",
+      "asset_count": 6,
+      "base_release": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "before": "17ef51f6c73fe4229c4ca7a003ead54b7cc33f92a9cb6db18e0286a3a4a01bcc",
+      "bridge": "2351ed1142d3a4ce89f6ed66a72435fbd80de07d7abbf81956a1dea7d0175d6e",
+      "catalogue": "0262a226ba8842f93870db1a28bd3aac56f0f374270108d04c707e81db594b30",
+      "checkpoint": "c9f1980a83f3fed49e2331dec09a93b42180ebcb8737f5506e6e9b509b010877",
+      "checkpoint_block": 21,
+      "checks": {
+        "cards": 80,
+        "components": 3336,
+        "known_zero": 267,
+        "pages": 24,
+        "unavailable": 147
+      },
+      "compared_commit": "1d7280d4e00a5b1c0c432de864f2f3fbc25b808f",
+      "controls": [
+        "no feed inventory stable",
+        "identical pin folded",
+        "conflict refused",
+        "null source pin refused",
+        "wrong source digest refused",
+        "live source drift isolated at 94",
+        "fresh first page recovered at 95 without lost earnings"
+      ],
+      "cutoff_block": 92,
+      "day_seconds": 86400,
+      "deployment": false,
+      "fixture_commit": "a60e11685371a25336233d0fde38b11a4b483a54",
+      "heights": 4,
+      "helper_count": 40,
+      "helper_pins_sha256": "1b28d35eb2afe968e5e643d2079197dba652e63f2d1054e0a4df82b265f150ad",
+      "helpers_sha256": "f77adf1ded62c443da09acadf64e99a17a505251e0a8b5dc6dde382b341b8d5b",
+      "history": "e59d0cbbee3fd277f73d263994e6cf8489b71721a7bcdaf4c3d142d6db47e8c7",
+      "new_targets": 46,
+      "nft_count": 20,
+      "node": "c0b01496cf3da5cceca86eb6e1b2ef5d088cd46ad4e97cf502e2c937fa7f56b9",
+      "old_targets": 34,
+      "owners": 3,
+      "patch": "6421e78a019d7d7ae49e5ce1180eeb83018ddda451b5f55c72a50c3d01f38612",
+      "prior_claims": 3,
+      "production_approved": false,
+      "reader": {
+        "expired_ms": 120000,
+        "records": [
+          [
+            90,
+            7,
+            11
+          ],
+          [
+            90,
+            7,
+            11
+          ],
+          [
+            90,
+            6,
+            10
+          ],
+          [
+            91,
+            8,
+            12
+          ],
+          [
+            91,
+            6,
+            10
+          ],
+          [
+            91,
+            6,
+            10
+          ],
+          [
+            92,
+            8,
+            12
+          ],
+          [
+            92,
+            6,
+            10
+          ],
+          [
+            92,
+            6,
+            10
+          ],
+          [
+            93,
+            7,
+            11
+          ],
+          [
+            93,
+            7,
+            11
+          ],
+          [
+            93,
+            6,
+            10
+          ]
+        ],
+        "refused": [
+          "stale page",
+          "invented USD",
+          "wrong owner"
+        ]
+      },
+      "reader_manifest": "dbdfb7d1d3d9cd9fe95848ebec58c89937a9fb97513a3d19ae7807a96ba1fd97",
+      "remaining_principal_wei": [
+        0,
+        1968,
+        1722,
+        1722
+      ],
+      "scope": "Synthetic local headers, events, dual feeds, balances and getter replies. One-source RC1 candidate checkpoint, API projection and JavaScript reader. No live wallet, browser, API listener, market, network or provider timing verification.",
+      "script": "f47e9a6a7d56f3665782304a7c2079c2f69cd227a2cb5ef0bf92c09c19869bbe",
+      "sealing": false,
+      "service_map": "242fa2e983411a068e6f99233ffc656b209c239ab82abcf8b24c499292081768",
+      "source": "65a1480cc28ea6ceb2940f426c0a78c8cd1ceeba7dc125d8ead1f50afcd63e2d",
+      "source_change": "frontend_api/runtime_catalogue.py",
+      "submitted_transactions": 0,
+      "support": {
+        "history.py": "96007f71e6a8e00e59607247c68ad1619bfedb598cf6207a7bf649f0a5bd3c9c",
+        "rpc.py": "c0c788c6055bb1a0dabee5484b80e8acbe0d642b2fbbc1c7a1f0c45768f71316",
+        "run.py": "b4294015b5e8ec2a5e32497f603f91321d5fb72847e10a070747a653ded01e19"
+      },
+      "transfers": 3,
+      "vault_runtime": "0x3f305cff4f29170f691f81b263b44e4e62e2f95b8718a82c91d23ce3c791fb3d",
+      "verifier": "be259ce81858287d58f6199b9e38fa031fef0a637653551f44e7c0571870d602",
+      "views": [
+        {
+          "count": 7,
+          "height": 90,
+          "lp_usd_18": "15000000000000000000000",
+          "native_due": "1344000000000000112",
+          "unavailable_quotes": 0,
+          "wallet": 0
+        },
+        {
+          "count": 7,
+          "height": 90,
+          "lp_usd_18": "15000000000000000000000",
+          "native_due": "1344000000000000144",
+          "unavailable_quotes": 0,
+          "wallet": 1
+        },
+        {
+          "count": 6,
+          "height": 90,
+          "lp_usd_18": "30000000000000000000000",
+          "native_due": "2080000000000000128",
+          "unavailable_quotes": 0,
+          "wallet": 2
+        },
+        {
+          "count": 8,
+          "height": 91,
+          "lp_usd_18": "0",
+          "native_due": "1344000000000000190",
+          "unavailable_quotes": 2,
+          "wallet": 0
+        },
+        {
+          "count": 6,
+          "height": 91,
+          "lp_usd_18": "0",
+          "native_due": "1344000000000000171",
+          "unavailable_quotes": 2,
+          "wallet": 1
+        },
+        {
+          "count": 6,
+          "height": 91,
+          "lp_usd_18": "0",
+          "native_due": "2080000000000000095",
+          "unavailable_quotes": 2,
+          "wallet": 2
+        },
+        {
+          "count": 8,
+          "height": 92,
+          "lp_usd_18": "0",
+          "native_due": "1344000000000000133",
+          "unavailable_quotes": 1,
+          "wallet": 0
+        },
+        {
+          "count": 6,
+          "height": 92,
+          "lp_usd_18": "0",
+          "native_due": "1344000000000000171",
+          "unavailable_quotes": 1,
+          "wallet": 1
+        },
+        {
+          "count": 6,
+          "height": 92,
+          "lp_usd_18": "0",
+          "native_due": "2080000000000000095",
+          "unavailable_quotes": 1,
+          "wallet": 2
+        },
+        {
+          "count": 7,
+          "height": 93,
+          "lp_usd_18": "0",
+          "native_due": "1344000000000000133",
+          "unavailable_quotes": 0,
+          "wallet": 0
+        },
+        {
+          "count": 7,
+          "height": 93,
+          "lp_usd_18": "0",
+          "native_due": "1344000000000000171",
+          "unavailable_quotes": 0,
+          "wallet": 1
+        },
+        {
+          "count": 6,
+          "height": 93,
+          "lp_usd_18": "0",
+          "native_due": "2080000000000000095",
+          "unavailable_quotes": 0,
+          "wallet": 2
+        }
+      ]
+    }
+  },
+  "review_date": "2027-01-01",
+  "scope_limits": [
+    "Local projections, sampled interruptions and loopback delivery. No wallet extension, public inclusion, live provider, host loss, independent signer fencing or actual receiver proof.",
+    "No reader adoption. A new approved catalogue, checkpoint, source and deployment-specific checks remain required."
+  ],
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-complete/clean.py": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+    "rehearsal/popl-complete/rc1.py": "3c64f1fe82d414403eb2ccb2222f16c51203aa93b13cccac84ab0f1053e3778c",
+    "rehearsal/popl-complete/rc1_reader.py": "be259ce81858287d58f6199b9e38fa031fef0a637653551f44e7c0571870d602",
+    "rehearsal/popl-integration/bundle.py": "743bb4006b3ca664f5993475958a9748e64ae37aa92db15666d0a8e3d1ce2400",
+    "rehearsal/popl-integration/joined.py": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+    "rehearsal/popl-offline/rc_alert_checks.py": "d71e741f45a15707b48f402050082a762139daf1f97f5403eab0bf961dc587d0",
+    "rehearsal/popl-offline/rc_alert_reconcile.py": "c36fe3702997e9b77ae26cad7fafc2204814be8e2569ae13e63df915091df7be",
+    "rehearsal/popl-offline/rc_claim_flow.mjs": "4ba685ba114414618d43c2912feabf9a8bd20d7e96669523eb491faa8cb44216",
+    "rehearsal/popl-offline/rc_claim_flow.py": "337034b8c8b7a113c7b2ba74235f945b851d611c9c80091879a7f8a8996d5a2a",
+    "rehearsal/popl-offline/rc_claim_receipt.py": "d937a1d2e5fe0e90a54508fe29e834ff177a5b1a325339f4776f54988e75f11c",
+    "rehearsal/popl-offline/rc_cold_entry.py": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+    "rehearsal/popl-offline/rc_cold_ledger.py": "831551aae50455dcd348502f0483f55e1e0f4cd1f4fe203f55b0d43cced8792e",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_history.py": "e59d0cbbee3fd277f73d263994e6cf8489b71721a7bcdaf4c3d142d6db47e8c7",
+    "rehearsal/popl-offline/rc_keeper_continuity.py": "e3abd92192ea17b4cf7e2f9dc321e7b732b3015d7450771c59be9bc41d80ed9c",
+    "rehearsal/popl-offline/rc_keeper_cycle.py": "4ade531f1d12e4634ffcce80ea3d840d8a6405d0846448d5cb94243619b8b5ac",
+    "rehearsal/popl-offline/rc_keeper_cycle_resume.py": "1fa39f22b1b78b722f6e2ccecde9f6aadaf690fbde3319fce2a6deb6f4fc9ffc",
+    "rehearsal/popl-offline/rc_kept.py": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+    "rehearsal/popl-offline/rc_native.py": "f84f6ae87d5d667e8f35df47f095bacb1eff2acd8fe766a303975ed155ec6046",
+    "rehearsal/popl-offline/rc_proof.py": "75afd5b0c2bd5371207e240a8a9995049a544832f83e248133983fb22e51a737",
+    "rehearsal/popl-offline/rc_wallet_ledger.mjs": "2351ed1142d3a4ce89f6ed66a72435fbd80de07d7abbf81956a1dea7d0175d6e",
+    "rehearsal/popl-offline/rc_wallet_ledger.py": "f47e9a6a7d56f3665782304a7c2079c2f69cd227a2cb5ef0bf92c09c19869bbe",
+    "rehearsal/popl-offline/rc_wallet_ledger_patch.py": "6421e78a019d7d7ae49e5ce1180eeb83018ddda451b5f55c72a50c3d01f38612",
+    "rehearsal/popl-offline/vault_rc_review.py": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+    "rehearsal/v12-backend/history.py": "96007f71e6a8e00e59607247c68ad1619bfedb598cf6207a7bf649f0a5bd3c9c",
+    "rehearsal/v12-backend/rpc.py": "c0c788c6055bb1a0dabee5484b80e8acbe0d642b2fbbc1c7a1f0c45768f71316",
+    "rehearsal/v12-backend/run.py": "b4294015b5e8ec2a5e32497f603f91321d5fb72847e10a070747a653ded01e19",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-gas/maintenance.py": "cb30cd4c29fb4392696e447ee4aa9779b4d08ccd9c22924b69d28069349c8caf",
+    "rehearsal/v12-guard-gas/measure.py": "a411d2d8cf7684dd735053c857f7c584193194e2f032c9ac8a75a5230ac4882e",
+    "rehearsal/v12-guard-graph/cohort.py": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "release/vault-rc1/graph.json": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+    "release/vault-rc1/popl.json": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670"
+  },
+  "submitted_transactions": 0
+}

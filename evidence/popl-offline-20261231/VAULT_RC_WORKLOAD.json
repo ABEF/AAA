@@ -1,0 +1,1382 @@
+{
+  "deployment": false,
+  "diagnostics": [
+    "Reverse entry initially stopped at Windows TCP owner admission before RPC. Actual node ownership checks remained mandatory.",
+    "Compound fixture needed a separate blocked-read check at high spot, projected sender balance handling and independent trader approvals.",
+    "Initial conversion and ledger observations refused anonymous balance reads on fixture tokens configured to reject a zero caller. Rechecked using distinct appropriate readers. Ledger fault enforcement stayed active.",
+    "The initial offline cost fixture attempted argument-free ABI encoding to identify a dynamic selector. Replaced that fixture call with the keeper batch selector."
+  ],
+  "limits": [
+    "Separate repeated estimates for the same numerical gas pair are retained. The unique gas table groups those values. This is not a worst case upper bound.",
+    "No selected venue, operational dependencies, public pricing, finality, recipients, sustained performance or complete fee acceptance.",
+    "The minimum-entry review uses real JS and API functions with synthetic confirmed snapshots on new empty local blocks. It does not exercise browser or HTTP delivery.",
+    "The keeper cost replay only checks fee decisions. Dry scan with mocked accounting admission, synthetic ordinal balances and quote, fake provider and isolated temporary journal. The 100 bps expense fraction is separate from the conversion loss guard.",
+    "Two holder addresses and synthetic ledger-only balance faults. Only the sampled currency had direct claims. No guarantee for permanently frozen or unsafe tokens."
+  ],
+  "package": [
+    "Q03 / MW01",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P19",
+    "P20"
+  ],
+  "previous_cold_sha256": "eeb0072b107dca84a015922410b244b1d86b086c9267c18378d48fdc31ee2e8d",
+  "production_approved": false,
+  "receipt_sha256": {
+    "conversion": "1a239b0cf03cfeef5528c664231a076adb91c1e70b53fb58d0145b16cf3cdc88",
+    "keeper_cost": "c8ee215a33bb3157b4d940418e0fce7044719f45af99e49e5722d3ed10077b93",
+    "ledger": "811b80458a2262259897bce480351789f84f85ce7ac3570de70a6f793b760794",
+    "maintenance": "f36c2589da850aa7a90242941fc648126e35ee2dca0fa582d20ccea814ff7749",
+    "reverse_entry": "70f3b161f344a4773d554b40efb207029ea9f410022875083571df5b80a68e99",
+    "web_preview": "6882f88f476832127bb2f27357b13069ae04819fb37ce664c47c8b3d0ae0d31d"
+  },
+  "records": {
+    "conversion": {
+      "actions": [
+        {
+          "after": "7d0874794228dccfb86434e0497c29ef346253909ed6b2b58f846166376fb446",
+          "before": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "effects_sha256": "d476506f4b3ff3c6622331e02f553a8be01c895b7341df24ade1be1b83c3beb0",
+          "request_sha256": "94bfebf71a65a14ac523773f976645116fe6701d350a8c045ad592f4bbf9ba57",
+          "step": "lab route",
+          "trace_gas": 358189
+        },
+        {
+          "after": "15ac4adb469f78ea0cd72cf0c81ebc03b2ea8f0164813b0174ba71251bad774c",
+          "before": "7d0874794228dccfb86434e0497c29ef346253909ed6b2b58f846166376fb446",
+          "effects_sha256": "4b0c84304312d4e58af4283504d6ab1837ff3ee4a5a5c0bcd90358e6ac9060fb",
+          "request_sha256": "3be54ca5439132af94fc5cd27a9d9bd5fb3adeb1bd3cfac715d19b4eb9517867",
+          "step": "enable"
+        },
+        {
+          "after": "9f83f34b843ec9542cd5b82a59555d3c0f6138dad5c8777acb556b11e5d6ed92",
+          "before": "15ac4adb469f78ea0cd72cf0c81ebc03b2ea8f0164813b0174ba71251bad774c",
+          "effects_sha256": "eb693aa35ba23b6b12bb0f2575dc58dc52192770f870cdf7373625e56abc4aa5",
+          "request_sha256": "58191336a8d9aa11480d64985d4ba199a37791e47debc77858315117acb07613",
+          "step": "trader approval"
+        },
+        {
+          "after": "a16d26e86f1b7df3f7fde7cbfcabb5a319799f887ec815601b37ef895fed90cd",
+          "before": "9f83f34b843ec9542cd5b82a59555d3c0f6138dad5c8777acb556b11e5d6ed92",
+          "effects_sha256": "391b945dd4305579169e3dae8944bcc1001a9c8a49e5182048c3e916d9a6be39",
+          "request_sha256": "09097fb2637f5849b6ea7b3afe5b1f15a23d825f2bda3ed0161d8c3cb5edd767",
+          "step": "adverse trade"
+        },
+        {
+          "after": "a0dcc6902083bce2bed4c138efd0c0d5730d98424d1c7abe6e15e5daeddf70ea",
+          "before": "a16d26e86f1b7df3f7fde7cbfcabb5a319799f887ec815601b37ef895fed90cd",
+          "effects_sha256": "325687df97ba7206da7cef5dbda2c54cca298b04dc377bc5e7315ea886e52ad5",
+          "request_sha256": "d9f9f145238ba36621e9c10045f4257c3ce15847ea1b9f4b15a0aef10b161ea4",
+          "step": "harvest"
+        },
+        {
+          "before": "a0dcc6902083bce2bed4c138efd0c0d5730d98424d1c7abe6e15e5daeddf70ea",
+          "effects_sha256": "b60b01f9a1e499f3688ee0679e84705a85addf599a224945708374c93c7ee6b7",
+          "refused": "Slippage()",
+          "request_sha256": "4782326a91016eadcafb49ae1d70e823491b0acbd381707affab5b8e940fca52",
+          "step": "adverse price"
+        },
+        {
+          "after": "54d6aefd6b369ccd773074607f74a355cf18bf17fccc3bc34c8e3b1b6027f363",
+          "before": "a0dcc6902083bce2bed4c138efd0c0d5730d98424d1c7abe6e15e5daeddf70ea",
+          "effects_sha256": "976ce752444631b760ced7daf7efcd8acde7c76fac02169316e6c976ed8be327",
+          "request_sha256": "902d0c341bd76dab4455439a594944d3501b6f35ccd77773da7b23208b4bdd5b",
+          "step": "return trade"
+        },
+        {
+          "after": "7a42c3e8917cb98373619448a2aed51aed06e9a6155f754efe4074a13a0319fa",
+          "before": "54d6aefd6b369ccd773074607f74a355cf18bf17fccc3bc34c8e3b1b6027f363",
+          "effects_sha256": "381cb8226b3ce40422bac2d4acd6d664bf53702b7b1446943283f53a5207992c",
+          "request_sha256": "a8d9dca7fc18e1692a0cfd5735dfec7b6cd4c09b842bec04a1cb8d97167b7081",
+          "step": "stop route"
+        },
+        {
+          "before": "7a42c3e8917cb98373619448a2aed51aed06e9a6155f754efe4074a13a0319fa",
+          "effects_sha256": "cf2c01eae7395ef47b85d7ba994ba81488238e2b57dc5fc1680fcc8e496b0ec5",
+          "refused": "InvalidConfiguration()",
+          "request_sha256": "4782326a91016eadcafb49ae1d70e823491b0acbd381707affab5b8e940fca52",
+          "step": "disabled route"
+        },
+        {
+          "after": "151a4432cf203d1e8029ddcd73988990e340ed15133ebb03be73a674197398db",
+          "before": "45f4935d70338e9fd7ff0c79cfb939675faed1c9ebadebdb464c8ded01202f61",
+          "effects_sha256": "ff724bebf0ffbc6a874cb97525cc17138762d0ae73ea4eff0a2e5ebee22fab0d",
+          "request_sha256": "28d84eaf6ad39732053b1fad71ea1df3bf3ee238e6d50376323851f9c92c9098",
+          "step": "transfer raw ZZZ"
+        },
+        {
+          "before": "151a4432cf203d1e8029ddcd73988990e340ed15133ebb03be73a674197398db",
+          "effects_sha256": "a9793ae15c73d2cfb6c3906cd8714ddf2961fa6716c19842dad8be8273b0eea5",
+          "refused": "Unauthorized()",
+          "request_sha256": "d877f290046adf4f98213b69c30c741ffa95088aef34374ef67f9fbf259b9f51",
+          "step": "former owner raw ZZZ"
+        },
+        {
+          "after": "d0feaf0f1c1bf6d920e6d120f9edbf13feb258ff3f95151a85bb834b1de9f6a3",
+          "before": "151a4432cf203d1e8029ddcd73988990e340ed15133ebb03be73a674197398db",
+          "cap": 12000000,
+          "effects_sha256": "f5ec61853cd1efd138eccd2065eb39794236b3cb7fced2bf5d86ca166f222825",
+          "estimate": 753539,
+          "margin": 11095753,
+          "padded": 904247,
+          "padding_percent": 20,
+          "request_sha256": "9bc8afbbd3d4ff239c5a592e2a2d7bc9589c10df734e3afdddfbdee87750f960",
+          "step": "claim raw ZZZ",
+          "trace_gas": 729432
+        },
+        {
+          "after": "0e9158b2dd9e00b7139fa660168b20b5f7465027d6b8a4f4c1cac85a75cd4a6a",
+          "before": "d0feaf0f1c1bf6d920e6d120f9edbf13feb258ff3f95151a85bb834b1de9f6a3",
+          "effects_sha256": "03577760c0edd601a5b564933bd2bd8d1610e37170f2f238a07f31a9c95d6c99",
+          "request_sha256": "3888003630247008b99b78c6fd5f47576f113d0a0bdfc9a8073f6b32a886b216",
+          "step": "restore route"
+        },
+        {
+          "before": "0e9158b2dd9e00b7139fa660168b20b5f7465027d6b8a4f4c1cac85a75cd4a6a",
+          "effects_sha256": "6e64dc39cc6b8990d4ab6a5c862fdb889f9ce2f26521bc00fe52b16e62654522",
+          "refused": "Slippage()",
+          "request_sha256": "4782326a91016eadcafb49ae1d70e823491b0acbd381707affab5b8e940fca52",
+          "step": "stale minimum after holder claim"
+        },
+        {
+          "after": "5ab475071642569e00d873d5625fc7c1851a7e8c975387a11437b82b7570fb18",
+          "before": "0e9158b2dd9e00b7139fa660168b20b5f7465027d6b8a4f4c1cac85a75cd4a6a",
+          "cap": 24000000,
+          "effects_sha256": "04b55ad635b0e188ef2dc64de4266f64852197513679d341438be879236cbf6f",
+          "estimate": 2526551,
+          "margin": 20841811,
+          "padded": 3158189,
+          "padding_percent": 25,
+          "request_sha256": "c91c2cbb309bfa5c1d36aeea3748da312fd407d3fafbad727157ce59e454177b",
+          "step": "convert 3",
+          "trace_gas": 2250551
+        },
+        {
+          "before": "5ab475071642569e00d873d5625fc7c1851a7e8c975387a11437b82b7570fb18",
+          "effects_sha256": "f5069593e904cecadfbde2c3585f00dcc9c33127a4093d77c3a7f8d5bd2311b9",
+          "refused": "InvalidAmount()",
+          "request_sha256": "e16e8612c04db830f6fa71511b9d88793e35150e8efe63562ae30bd882011e60",
+          "step": "exhausted rows"
+        },
+        {
+          "after": "5f48f53d272fce355bb5a2ac651ddccc0a98f25b8038a3329ed7973b90984ed0",
+          "before": "5ab475071642569e00d873d5625fc7c1851a7e8c975387a11437b82b7570fb18",
+          "effects_sha256": "78ad857fa6f8212b411d4893ce912b902d455f8b87fa4f3a64455377991b1e49",
+          "request_sha256": "99e433a1be682cb20b6a724dfef81eca9eb9b5894990f5862f0bfc53a55dc012",
+          "step": "transfer ETH after conversion"
+        },
+        {
+          "before": "5f48f53d272fce355bb5a2ac651ddccc0a98f25b8038a3329ed7973b90984ed0",
+          "effects_sha256": "3a50b63ba88d2356ce5c4835ca6ad7145d609d5f84b9fcad24bddc6118e61ad2",
+          "refused": "Unauthorized()",
+          "request_sha256": "fefc0a897274732397348b128ce17736beaa507e39e745353230507b66db8acd",
+          "step": "former owner ETH after conversion"
+        },
+        {
+          "after": "a93f32da19a3408b20c318783060b0f5bb85b8d1b62acadff3df0fa930c7bdaf",
+          "before": "5f48f53d272fce355bb5a2ac651ddccc0a98f25b8038a3329ed7973b90984ed0",
+          "cap": 12000000,
+          "effects_sha256": "4f1019b519e44699765c5f0c0f79e6471c336d658dc51a51223062b101162c39",
+          "estimate": 588193,
+          "margin": 11294168,
+          "padded": 705832,
+          "padding_percent": 20,
+          "request_sha256": "ee03cb782bedc9ad1fca4a4b86b463d29c7168599826243f6026a17357415aae",
+          "step": "claim ETH after conversion",
+          "trace_gas": 564086
+        },
+        {
+          "after": "d850aab5b5c9dee50acabaf9b2cabd17be0700dc5d83b1e693f66f1f845a1450",
+          "before": "0e9158b2dd9e00b7139fa660168b20b5f7465027d6b8a4f4c1cac85a75cd4a6a",
+          "cap": 24000000,
+          "effects_sha256": "f69f78425a4a3437f2eeac0bb711dca3727092d0517098d62f737d18426062a5",
+          "estimate": 7587917,
+          "margin": 14515103,
+          "padded": 9484897,
+          "padding_percent": 25,
+          "request_sha256": "c976a54d4edfe691c9a97d945a070bdd73278d0eb0dc8adc096975f192555b12",
+          "step": "convert 32",
+          "trace_gas": 6459717
+        }
+      ],
+      "anchor": "0x474fe5ffe102ec97a61c464b9123b76db2b15aa7173c94933bc057fafd369603",
+      "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "calls": 929,
+      "deployment": false,
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "marks": "7c54306113c063756529c24a7db312deb7bce9354a1449e5f6a85f50bceb6537",
+      "observed": {
+        "full": {
+          "ids": 32,
+          "minimum": 22085739089910,
+          "output": 22129529825632,
+          "source": 30711664174981053
+        },
+        "paid_wei": 211517671314481,
+        "small": {
+          "ids": 3,
+          "minimum": 3146186032863,
+          "output": 3152424169100,
+          "source": 4374977377027326
+        },
+        "source_paid": 937580789363158,
+        "stale_minimum": 3820430338596
+      },
+      "prior": "dfed064eb20a2be3a6f444da55ee0b810a6dd6dfd4b729a46489611f6296ae98",
+      "production_approved": false,
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "runtime_map": "668c6ed8cc22655bbc639d66765da9c0676f8048f7dab45df1c6e75d5fe3d2c5",
+      "scope": "Cold local Anvil estimates and padded calls. Synthetic two-leg 999-active RC1. Read overrides only, one test ETH holder funding. Independent 3 and 32 ID branches after stale four-ID refusal. Direct holder claims. No live market, provider, keeper gas-to-output economics, wallet wrapper or fee qualification.",
+      "script": "4fc4be6b22fe89bd8b498d15cb85854ecfff4872b10f7f314fc429f79bb0c82e",
+      "sealing": false,
+      "seed": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "timestamp": 1796866085,
+      "vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+    },
+    "keeper_cost": {
+      "assembly": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+      "gas_to_output_bps": 100,
+      "input_sha256": "1a239b0cf03cfeef5528c664231a076adb91c1e70b53fb58d0145b16cf3cdc88",
+      "results": [
+        {
+          "checks": [
+            {
+              "cost_wei": 31458720629,
+              "decision": "within_configured_caps",
+              "price_wei": 9961
+            },
+            {
+              "cost_wei": 31461878818,
+              "decision": "conversion_uneconomic",
+              "price_wei": 9962
+            },
+            {
+              "cost_wei": 3158189000000,
+              "decision": "conversion_uneconomic",
+              "price_wei": 1000000
+            }
+          ],
+          "ids": 3,
+          "maximum_cost_wei": 31461860328
+        },
+        {
+          "checks": [
+            {
+              "cost_wei": 220855826645,
+              "decision": "within_configured_caps",
+              "price_wei": 23285
+            },
+            {
+              "cost_wei": 220865311542,
+              "decision": "conversion_uneconomic",
+              "price_wei": 23286
+            },
+            {
+              "cost_wei": 9484897000000,
+              "decision": "conversion_uneconomic",
+              "price_wei": 1000000
+            }
+          ],
+          "ids": 32,
+          "maximum_cost_wei": 220857390899
+        }
+      ],
+      "simulated_only": true,
+      "submitted_transactions": 0
+    },
+    "ledger": {
+      "activation_cap": 32000000,
+      "activation_padding_percent": 20,
+      "anchor": "0x474fe5ffe102ec97a61c464b9123b76db2b15aa7173c94933bc057fafd369603",
+      "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "calls": 1128,
+      "cases": [
+        {
+          "actions": 9,
+          "actions_sha256": "d15c4d58b03c217d4f51beb2592f14e211a3455c735fdadc9d7d62220ab2c2c5",
+          "activate": {
+            "estimate": 22613009,
+            "exact_L": 4199751694943337999,
+            "excess_floor_error": "0x7dd37f70",
+            "margin": 4864389,
+            "net_usd18": 109576545913567048394,
+            "observed_sha256": "cb00ab825c9f084634da263d3881d6cf76842e48349269ad8d947ea804044348",
+            "padded": 27135611,
+            "shares": 100638028681292005858,
+            "trace_gas": 21320961
+          },
+          "failures": 1,
+          "fault_indices": [
+            18
+          ],
+          "holders": {
+            "active": 1000,
+            "active_by_weight_1_2_3": [
+              600,
+              300,
+              100
+            ],
+            "allocation_nodes": 4094,
+            "deposit_usd": "110000000000000000000000",
+            "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+            "minted": 1000,
+            "owner_count": 2,
+            "rights_sha256": "199db95cf05a88d4f88f75479ede0474ad07bdf083036fa3874361f1639318cb",
+            "royalty_weight": 1500,
+            "shares": "109463023473583878041744"
+          },
+          "new_claim": {
+            "cap": 12000000,
+            "estimate": 240991,
+            "liability_remaining": 4493,
+            "margin": 11710810,
+            "padded": 289190,
+            "padding_percent": 20,
+            "paid": 1,
+            "trace_gas": 184634
+          },
+          "old_claim": {
+            "cap": 12000000,
+            "estimate": 241030,
+            "liability_remaining": 2994,
+            "margin": 11710764,
+            "padded": 289236,
+            "padding_percent": 20,
+            "paid": 2,
+            "trace_gas": 184673
+          },
+          "refusals": {
+            "opening_claim": "0x",
+            "pending": "0x",
+            "sync_all": "0x"
+          },
+          "restored": {
+            "active": 1000,
+            "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+            "currencies": 65,
+            "cutoff": 1796866079,
+            "entrant_opening_units_each": 0,
+            "funded_units_each": 2996,
+            "liabilities_each": 2996,
+            "opening_count": 999,
+            "opening_finalized": true,
+            "opening_pool_each": 0,
+            "opening_weight": 1499,
+            "per_nft_currency_checks": 65000
+          },
+          "sync_all": {
+            "cap": 24000000,
+            "estimate": 1881731,
+            "margin": 21647836,
+            "padded": 2352164,
+            "padding_percent": 25,
+            "trace_gas": 1827668
+          },
+          "sync_one": {
+            "cap": 24000000,
+            "estimate": 113988,
+            "margin": 23857515,
+            "padded": 142485,
+            "padding_percent": 25,
+            "trace_gas": 91775
+          }
+        },
+        {
+          "actions": 135,
+          "actions_sha256": "1f16ddfef92b9f5c40958198c4f5bbb02710c321ae20d427bf99d98a45809b97",
+          "activate": {
+            "estimate": 15779022,
+            "exact_L": 4199751694943337999,
+            "excess_floor_error": "0x7dd37f70",
+            "margin": 13065173,
+            "net_usd18": 109576545913567048394,
+            "observed_sha256": "cb00ab825c9f084634da263d3881d6cf76842e48349269ad8d947ea804044348",
+            "padded": 18934827,
+            "shares": 100638028681292005858,
+            "trace_gas": 15100404
+          },
+          "failures": 64,
+          "fault_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
+          ],
+          "holders": {
+            "active": 1000,
+            "active_by_weight_1_2_3": [
+              600,
+              300,
+              100
+            ],
+            "allocation_nodes": 4094,
+            "deposit_usd": "110000000000000000000000",
+            "incumbent_sha256": "e50d73265c0e8ea30ae1fbd9a58da302c32c9ed631fb967c5552ea28cebf2e2c",
+            "minted": 1000,
+            "owner_count": 2,
+            "rights_sha256": "199db95cf05a88d4f88f75479ede0474ad07bdf083036fa3874361f1639318cb",
+            "royalty_weight": 1500,
+            "shares": "109463023473583878041744"
+          },
+          "new_claim": {
+            "cap": 12000000,
+            "estimate": 240991,
+            "liability_remaining": 4493,
+            "margin": 11710810,
+            "padded": 289190,
+            "padding_percent": 20,
+            "paid": 1,
+            "trace_gas": 184634
+          },
+          "old_claim": {
+            "cap": 12000000,
+            "estimate": 241030,
+            "liability_remaining": 2994,
+            "margin": 11710764,
+            "padded": 289236,
+            "padding_percent": 20,
+            "paid": 2,
+            "trace_gas": 184673
+          },
+          "refusals": {
+            "opening_claim": "0x",
+            "pending": "0x",
+            "sync_all": "0x"
+          },
+          "restored": {
+            "active": 1000,
+            "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+            "currencies": 65,
+            "cutoff": 1796866079,
+            "entrant_opening_units_each": 0,
+            "funded_units_each": 2996,
+            "liabilities_each": 2996,
+            "opening_count": 999,
+            "opening_finalized": true,
+            "opening_pool_each": 0,
+            "opening_weight": 1499,
+            "per_nft_currency_checks": 65000
+          },
+          "sync_all": {
+            "cap": 24000000,
+            "estimate": 7905222,
+            "margin": 14118472,
+            "padded": 9881528,
+            "padding_percent": 25,
+            "trace_gas": 7593063
+          },
+          "sync_one": {
+            "cap": 24000000,
+            "estimate": 113988,
+            "margin": 23857515,
+            "padded": 142485,
+            "padding_percent": 25,
+            "trace_gas": 91775
+          }
+        }
+      ],
+      "cohort": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+      "cold": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+      "deployment": false,
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "opening": {
+        "active": 999,
+        "allocation_sha256": "bf0a2b1280c074f893b29bbf6241651502f0fba53950b5e8b80609183f4007d6",
+        "currencies": 65,
+        "cutoff": 1796866079,
+        "entrant_opening_units_each": 0,
+        "funded_units_each": 2996,
+        "liabilities_each": 0,
+        "opening_count": 999,
+        "opening_finalized": false,
+        "opening_pool_each": 2996,
+        "opening_weight": 1499,
+        "per_nft_currency_checks": 65000
+      },
+      "prior": "7c54306113c063756529c24a7db312deb7bce9354a1449e5f6a85f50bceb6537",
+      "production_approved": false,
+      "rights": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "runtime_map": "668c6ed8cc22655bbc639d66765da9c0676f8048f7dab45df1c6e75d5fe3d2c5",
+      "scope": "Two independent cold local overrides. Synthetic ledger-only faults. Opening rights from complete storage before payouts. Two direct owner token claims per case. No live token, wrapper, provider or fee qualification.",
+      "script": "831551aae50455dcd348502f0483f55e1e0f4cd1f4fe203f55b0d43cced8792e",
+      "sealing": false,
+      "seed": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "timestamp": 1796866085,
+      "vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+    },
+    "maintenance": {
+      "actions": [
+        {
+          "after": "d581d81801bf65b106235b196bc4575e8cfc2cb557b979f1fa64ffcc695425a1",
+          "before": "640050cbf0b65edff7c70831507e22a5cf00e302aacb06cbab5759f63db65197",
+          "effects_sha256": "f18b63f83b8d23671e3af3475abaf7e6a3817997f861c1f7a479ffd074f2555a",
+          "request_sha256": "a05a59644ea85823c215bc69132a6cc7cf54633f4cb3295acf5eedfa1f6f9fb9",
+          "step": "authorize fixture keeper"
+        },
+        {
+          "after": "1ead197a354382c5bccdb61c1171f5ddf6538ac0a7e083fe02154e351cca9ff9",
+          "before": "d581d81801bf65b106235b196bc4575e8cfc2cb557b979f1fa64ffcc695425a1",
+          "effects_sha256": "c0e7a519f1a7a09bd38083811f359d15837ff9b97b9a045a3c85075a96af634c",
+          "request_sha256": "daec959329494fb8fea88ff4ce5ab75a828dc32cf6883de34c92f3af16511b86",
+          "step": "initial trade trader approval"
+        },
+        {
+          "after": "5398c7811b0e7868be5a926efd1d3820a20c0af5d956fec637207ce7245e5c50",
+          "before": "1ead197a354382c5bccdb61c1171f5ddf6538ac0a7e083fe02154e351cca9ff9",
+          "effects_sha256": "8e307f5dd6aab95d08f9a993b2a959e5659d90bb06dd8d8af3610d1ecf6ad61c",
+          "request_sha256": "9f37d1792c368182af179b34565754bc381dcd261992110656de969822fe1d1e",
+          "step": "initial trade"
+        },
+        {
+          "after": "8d89024c346b791604eaeefc8e51d47af3c13ab39483d8060fe32863bf50d253",
+          "before": "5398c7811b0e7868be5a926efd1d3820a20c0af5d956fec637207ce7245e5c50",
+          "effects_sha256": "958885c62249d32ee8176053ad27485d669e11668620a8a94aa24162fde40bb1",
+          "request_sha256": "bf09215fed96d4835ec3cc47f650a015b21850aa05e6cf4c387a0acad941ee8a",
+          "step": "opening harvest"
+        },
+        {
+          "after": "ddc6079896f035c588485649e12ae4847e582b8d49c9fb660bb46a6f85521820",
+          "before": "8d89024c346b791604eaeefc8e51d47af3c13ab39483d8060fe32863bf50d253",
+          "effects_sha256": "566200f00e2328caac53e31a8cdfa46de4416ae56fe5a5219021cc30c6a20de2",
+          "request_sha256": "9a62bca3b70210a6d5e6edfc3a31812d9ba169823505a1438d3d43f1b5b655e0",
+          "step": "reverse trade"
+        },
+        {
+          "after": "c396e2ee32f19629622dc935df2c44943a4de2d3a5b23c184a69798180a25349",
+          "before": "ddc6079896f035c588485649e12ae4847e582b8d49c9fb660bb46a6f85521820",
+          "effects_sha256": "87f1a1f718b4cb2768dd38b93a088bd408ff93526be541c6c9aece4d52095ca0",
+          "request_sha256": "d998d0e1fff415b4aaae79b781e20b37f4f73db3e584bcae9bc740232b5349a1",
+          "step": "transfer active NFT"
+        },
+        {
+          "after": "528b1c2d1a3e0d653c7d5284058939b8db72d1f988e66ba90d7d40f241bc653a",
+          "before": "c396e2ee32f19629622dc935df2c44943a4de2d3a5b23c184a69798180a25349",
+          "effects_sha256": "f8fa052b2f18bd041e9aaefbd35f6d5b55010881cfd66260c53283ade7141e1e",
+          "request_sha256": "9bcc62ca01ce7bb2c5047142f62f92e904874e2b250ef8671a333b90471d8ed9",
+          "step": "compound"
+        },
+        {
+          "after": "242e8276a8a2f7d3c5580d8070a1c1d52782927496efe2b72107bdb0c1adb81e",
+          "before": "528b1c2d1a3e0d653c7d5284058939b8db72d1f988e66ba90d7d40f241bc653a",
+          "effects_sha256": "60b4ab0962525eef31a2beb0fc5e3ca32187aaa8e4f076b86e26a239813e889e",
+          "request_sha256": "daec959329494fb8fea88ff4ce5ab75a828dc32cf6883de34c92f3af16511b86",
+          "step": "post-compound trade trader approval"
+        },
+        {
+          "after": "47b4ce74598c59688f36b83fd082abe58fa2d39f3b3cf856ef7dd2ba576e8150",
+          "before": "242e8276a8a2f7d3c5580d8070a1c1d52782927496efe2b72107bdb0c1adb81e",
+          "effects_sha256": "74e93497a637cee51c6fdbce7a47b0a5cffcc2b10f582ab123dc29a6d9d1fc47",
+          "request_sha256": "9f37d1792c368182af179b34565754bc381dcd261992110656de969822fe1d1e",
+          "step": "post-compound trade"
+        },
+        {
+          "after": "270106800fb70f50a4819fcd3bd515c7f41611043aac7334d496a7a8746d1274",
+          "before": "47b4ce74598c59688f36b83fd082abe58fa2d39f3b3cf856ef7dd2ba576e8150",
+          "effects_sha256": "ecbc1dbadc01a9acf4338f6a6ae7a59f505c39f1c0c77e5e2ae1004aa3cf1f31",
+          "request_sha256": "c8807674beff3bfcff04c8854ed5b7fc83bda0b71d5cbf983bc9f5edc0b0b762",
+          "step": "post-compound harvest"
+        }
+      ],
+      "anchor": "0x474fe5ffe102ec97a61c464b9123b76db2b15aa7173c94933bc057fafd369603",
+      "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "budget": 24000000,
+      "calls": 490,
+      "compound": {
+        "after": {
+          "assets": [
+            {
+              "burn": 13070489811090372,
+              "claim": [
+                209253831903606,
+                26134384789414
+              ],
+              "debt": 235268816599632262,
+              "direct": 0,
+              "dust": 19,
+              "lp": 209127836977451518,
+              "reserve": 0,
+              "shared": 26140979622180744
+            },
+            {
+              "burn": 1960453298343239874,
+              "claim": [
+                30900930034294174,
+                3859316641995991
+              ],
+              "debt": 35288159370178321711,
+              "direct": 0,
+              "dust": 17,
+              "lp": 31367252773491841963,
+              "reserve": 650786302260,
+              "shared": 3920906596686479748
+            }
+          ],
+          "clock": 1796866085,
+          "idle": [
+            184581869,
+            5
+          ],
+          "main": {
+            "pending": [
+              0,
+              0
+            ],
+            "size": 2744372500053803389943,
+            "ticks": [
+              68200,
+              79400
+            ]
+          },
+          "residual": {
+            "pending": [
+              0,
+              0
+            ],
+            "size": 7342984110329039851803,
+            "ticks": [
+              72600,
+              75200
+            ]
+          },
+          "spot": 2939631503439079492264320272953
+        },
+        "before": {
+          "assets": [
+            {
+              "burn": 11709454855075858,
+              "claim": [
+                187436837238170,
+                23409590082678
+              ],
+              "debt": 210770187391371010,
+              "direct": 0,
+              "dust": 4,
+              "lp": 187351277681219294,
+              "reserve": 1354848553251,
+              "shared": 23418909710151716
+            },
+            {
+              "burn": 1960452647556937614,
+              "claim": [
+                30900919602378945,
+                3859315339120511
+              ],
+              "debt": 35288147656024881031,
+              "direct": 0,
+              "dust": 11,
+              "lp": 31367242360911005803,
+              "reserve": 1927728011890695518,
+              "shared": 3920905295113875228
+            }
+          ],
+          "clock": 0,
+          "idle": [
+            0,
+            4
+          ],
+          "main": {
+            "pending": [
+              16114222982942977,
+              0
+            ],
+            "size": 2744160994898056865663,
+            "ticks": [
+              68200,
+              79400
+            ]
+          },
+          "residual": {
+            "pending": [
+              11106476137347318,
+              0
+            ],
+            "size": 7342984110329039851803,
+            "ticks": [
+              72600,
+              75200
+            ]
+          },
+          "spot": 2939631466311460808092743349901
+        },
+        "estimate": 9195083,
+        "margin": 12506146,
+        "padded": 11493854,
+        "trace_gas": 8378364,
+        "values": [
+          [
+            27220699120290295,
+            0
+          ],
+          [
+            0,
+            13015726045206
+          ],
+          [
+            1362389804567765,
+            1927728011890695518
+          ]
+        ]
+      },
+      "deployment": false,
+      "duplicate": "0xbaf3f0f7",
+      "exact_added_L": 211505155746524280,
+      "excessive_floor": "0x7dd37f70",
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "helper": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+      "high_spot_ready_error": "0x7dd37f70",
+      "observations": "7c54306113c063756529c24a7db312deb7bce9354a1449e5f6a85f50bceb6537",
+      "opening": {
+        "after": {
+          "assets": [
+            {
+              "burn": 11709454855075858,
+              "claim": [
+                187436837238170,
+                23409590082678
+              ],
+              "debt": 210770187391371010,
+              "direct": 0,
+              "dust": 4,
+              "lp": 187351277681219294,
+              "reserve": 1354848553251,
+              "shared": 23418909710151716
+            },
+            {
+              "burn": 1960452647556937614,
+              "claim": [
+                30900919602378945,
+                3859315339120511
+              ],
+              "debt": 35288147656024881031,
+              "direct": 0,
+              "dust": 11,
+              "lp": 31367242360911005803,
+              "reserve": 1927728011890695518,
+              "shared": 3920905295113875228
+            }
+          ],
+          "clock": 0,
+          "idle": [
+            0,
+            4
+          ],
+          "main": {
+            "pending": [
+              0,
+              0
+            ],
+            "size": 2744160994898056865663,
+            "ticks": [
+              68200,
+              79400
+            ]
+          },
+          "residual": {
+            "pending": [
+              0,
+              0
+            ],
+            "size": 7342984110329039851803,
+            "ticks": [
+              72600,
+              75200
+            ]
+          },
+          "spot": 3004303358570312945870783703598
+        },
+        "before": {
+          "assets": [
+            {
+              "burn": 11709454855075858,
+              "claim": [
+                187436837238170,
+                23409590082678
+              ],
+              "debt": 210770187391371010,
+              "direct": 0,
+              "dust": 4,
+              "lp": 187351277681219294,
+              "reserve": 1354848553251,
+              "shared": 23418909710151716
+            },
+            {
+              "burn": 32860120521567204,
+              "claim": [
+                2171782842764,
+                271240951601
+              ],
+              "debt": 591482169388213651,
+              "direct": 0,
+              "dust": 15,
+              "lp": 525761928345079243,
+              "reserve": 135484855325108,
+              "shared": 65720241043134408
+            }
+          ],
+          "clock": 0,
+          "idle": [
+            0,
+            4
+          ],
+          "main": {
+            "pending": [
+              0,
+              22671845442787806250
+            ],
+            "size": 2744160994898056865663,
+            "ticks": [
+              68200,
+              79400
+            ]
+          },
+          "residual": {
+            "pending": [
+              0,
+              15880005097919601946
+            ],
+            "size": 7342984110329039851803,
+            "ticks": [
+              72600,
+              75200
+            ]
+          },
+          "spot": 3004303358570312945870783703598
+        },
+        "estimate": 796760,
+        "margin": 23004050,
+        "padded": 995950,
+        "trace_gas": 658410,
+        "values": [
+          [
+            0,
+            38551850540707408196
+          ]
+        ]
+      },
+      "padding_percent": 25,
+      "post_compound": {
+        "after": {
+          "assets": [
+            {
+              "burn": 13070489811090372,
+              "claim": [
+                209253831903606,
+                26134384789414
+              ],
+              "debt": 235268816599632262,
+              "direct": 0,
+              "dust": 19,
+              "lp": 209127836977451518,
+              "reserve": 0,
+              "shared": 26140979622180744
+            },
+            {
+              "burn": 3888132545731564431,
+              "claim": [
+                61801067955876907,
+                7718534354485129
+              ],
+              "debt": 69986385823168163737,
+              "direct": 0,
+              "dust": 17,
+              "lp": 62210120731705034875,
+              "reserve": 1927679898174626817,
+              "shared": 7776265091463128862
+            }
+          ],
+          "clock": 1796866085,
+          "idle": [
+            184581869,
+            5
+          ],
+          "main": {
+            "pending": [
+              0,
+              0
+            ],
+            "size": 2744372500053803389943,
+            "ticks": [
+              68200,
+              79400
+            ]
+          },
+          "residual": {
+            "pending": [
+              0,
+              0
+            ],
+            "size": 7342984110329039851803,
+            "ticks": [
+              72600,
+              75200
+            ]
+          },
+          "spot": 3004303358570312945870783703598
+        },
+        "before": {
+          "assets": [
+            {
+              "burn": 13070489811090372,
+              "claim": [
+                209253831903606,
+                26134384789414
+              ],
+              "debt": 235268816599632262,
+              "direct": 0,
+              "dust": 19,
+              "lp": 209127836977451518,
+              "reserve": 0,
+              "shared": 26140979622180744
+            },
+            {
+              "burn": 1960453298343239874,
+              "claim": [
+                30900930034294174,
+                3859316641995991
+              ],
+              "debt": 35288159370178321711,
+              "direct": 0,
+              "dust": 17,
+              "lp": 31367252773491841963,
+              "reserve": 650786302260,
+              "shared": 3920906596686479748
+            }
+          ],
+          "clock": 1796866085,
+          "idle": [
+            184581869,
+            5
+          ],
+          "main": {
+            "pending": [
+              0,
+              22673579849846889194
+            ],
+            "size": 2744372500053803389943,
+            "ticks": [
+              68200,
+              79400
+            ]
+          },
+          "residual": {
+            "pending": [
+              0,
+              15880005097919601946
+            ],
+            "size": 7342984110329039851803,
+            "ticks": [
+              72600,
+              75200
+            ]
+          },
+          "spot": 3004303358570312945870783703598
+        },
+        "estimate": 776860,
+        "margin": 23028925,
+        "padded": 971075,
+        "trace_gas": 638510,
+        "values": [
+          [
+            0,
+            38553584947766491140
+          ]
+        ]
+      },
+      "prior": "c0fd2c3e5e0377fcfb89005545ac3755ff807277a74a0fa397c92b85e9dbef9c",
+      "production_approved": false,
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "runtime_map": "668c6ed8cc22655bbc639d66765da9c0676f8048f7dab45df1c6e75d5fe3d2c5",
+      "scope": "Cold local Anvil estimates and exact padded eth_call. Synthetic two legs and 999 active NFTs. Request-only keeper funding and authorization. Same timestamp follow-up harvest with new fees during cooldown. No hourly scheduling, public provider, keeper transaction, wallet or fee qualification.",
+      "script": "16fc5f77b9e663fd5b39540f00339d2e2706a01e648c85945f2d5fca8d3475a3",
+      "sealing": false,
+      "seed": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "timestamp": 1796866085,
+      "vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+    },
+    "reverse_entry": {
+      "actions": [
+        {
+          "after": "4d98dd0f8cbde40bf708125063b6f975a80226cc51681d229c50a96b9465e39f",
+          "before": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "effects_sha256": "1e285ad212d800f6b8122258d8a7a6b320a3852d2454d7c3a0c54b7c4a679150",
+          "request_sha256": "47e914f67d6db176b2e077dd41f5e9af1270030dc2bf730dd6d0181b007fd6b0",
+          "step": "transfer dormant"
+        },
+        {
+          "after": "505f9bf2f1fdab0d3dba4f896a2af63d0ff140c2e49fcccdc3b6d2ec84248279",
+          "before": "1b22753c70a5e470d87cb5430cce0ffe5366a2ecb77c548e9f91f9ebb8c75fcf",
+          "effects_sha256": "722e2a817378d705290c803821067d336e368a278ad004117238da7c84d10bee",
+          "request_sha256": "0560eac6c93cc8d28193c53e10896202ddcb26636cf5ecc19baa1f14957aa6fc",
+          "step": "fund ZZZ"
+        },
+        {
+          "after": "63e62f627ae1e5558ad5bdc5ed419f9cf68d8e42f1e6485ce8f3821d8a59c5b2",
+          "before": "505f9bf2f1fdab0d3dba4f896a2af63d0ff140c2e49fcccdc3b6d2ec84248279",
+          "effects_sha256": "5e3f1a83b508c376ea7232d2f9d55f4716a60888aa81d4549722ae24c9ea1ae4",
+          "request_sha256": "6927a89be9c0f6598ce0f3c9d21b4423a391603feb97bddaf9fa98fbc69fee85",
+          "step": "exact approval"
+        },
+        {
+          "after": "66bcdd9731e0bfe2a92cf7ba51d07700d86219d9ba272492c1888dd7875e51c3",
+          "before": "63e62f627ae1e5558ad5bdc5ed419f9cf68d8e42f1e6485ce8f3821d8a59c5b2",
+          "effects_sha256": "58443c788fe7094af44fda92efdc46a8f7f987a61459d435410cf44f0fc9ef33",
+          "request_sha256": "75c1b560a10c1001d771f8325746e0833c283e1495a6b253ad1177249f9469be",
+          "step": "ZZZ activation external trade"
+        },
+        {
+          "after": "79cd432f38d459655df624e4fb802fbcb85880e48dded0a80ffbe1531a311794",
+          "before": "66bcdd9731e0bfe2a92cf7ba51d07700d86219d9ba272492c1888dd7875e51c3",
+          "effects_sha256": "3dd041e8b118997248e1fdb7aaef14c43c21ab20c5edb6573410c3ca521abd6e",
+          "request_sha256": "887b50f894a3232be128d09f07c0a424512c4321b15b1f17bd32c0890352ef0b",
+          "step": "ZZZ activation"
+        },
+        {
+          "after": "6c6e013b4ee42de7aa28552bee33fed4004a7084f3bfda659a612b39ad68d858",
+          "before": "79cd432f38d459655df624e4fb802fbcb85880e48dded0a80ffbe1531a311794",
+          "effects_sha256": "523b6909c21f63400db64ae9f911add44f4bb85419cf9d2e4cbd5c1e7902114b",
+          "request_sha256": "ba605be676745b182241357487258a66b204b3a2979c5b092cca9fef08e44874",
+          "step": "transfer active"
+        },
+        {
+          "after": "aaefdaf2257041e38c7f9d92a9da41ba3857bcad0c10c314657e1ea517a00b35",
+          "before": "f6380ff6eb071d52670c07ecab98a0a0401eaa600643858991b498a22e3767d2",
+          "effects_sha256": "b3655b160f0a30ffb3af2093a630d8b54a1b4e3be2dc8d261586ea98c00ef890",
+          "request_sha256": "2b7c7fe0a7d13b12868bcb574725863935e232a8699a5035e473a9247395e793",
+          "step": "native growth external trade"
+        },
+        {
+          "after": "7451ffe89e3318c8b00da2729a1339361ad0bb61569d701291d89343af1692d6",
+          "before": "aaefdaf2257041e38c7f9d92a9da41ba3857bcad0c10c314657e1ea517a00b35",
+          "effects_sha256": "606903eb85ceac235742b9abd9ec5d0c392e40bbb17d28f0d176c0af2c454551",
+          "request_sha256": "ab2d3f1ef02848f5da95160f7b9c7b94e39028adc9838fc1396e0a4b58861a8a",
+          "step": "native growth"
+        }
+      ],
+      "activate": {
+        "activation_ordinal": 1000,
+        "after": {
+          "amount0": 45931335781015888983,
+          "amount1": 18806841727064548316501,
+          "idle0": 2730541797944,
+          "idle1": 199225154713698,
+          "main L": 2748350736509824204090,
+          "main lower": 955472,
+          "main upper": 966672,
+          "reserve0": 0,
+          "reserve1": 0,
+          "residual L": 7342984110329039851803,
+          "residual lower": 959872,
+          "residual upper": 962472,
+          "shares": 100399123133734128204,
+          "spot": 2939605706406356860472053164718,
+          "supply": 109462784568036320164090
+        },
+        "before": {
+          "amount0": 45897595991340930059,
+          "amount1": 18778045560411624644088,
+          "idle0": 0,
+          "idle1": 4,
+          "main L": 2744160994898056865663,
+          "main lower": 955472,
+          "main upper": 966672,
+          "reserve0": 1354848553251,
+          "reserve1": 135484855325108,
+          "residual L": 7342984110329039851803,
+          "residual lower": 959872,
+          "residual upper": 962472,
+          "shares": 0,
+          "spot": 2939602069996797693484662422468,
+          "supply": 109362385444902586035886
+        },
+        "estimate": 23284675,
+        "exact_L": 4189741611767338427,
+        "excess_floor_error": "0x7dd37f70",
+        "independent": {
+          "deployed": 109314418364388834962,
+          "final_nav": 119185103277625209851766,
+          "incumbent_nav": 119075786856460721518801,
+          "incumbent_rounding_numerator": 106496629057701276418586,
+          "net_added": 109316421164488332965,
+          "pre_swap_principal": 119075783112177865533672,
+          "repriced_principal": 119075783108744548497476,
+          "shares": 100399123133734128204
+        },
+        "margin": 4058390,
+        "observed": {
+          "balancing0": 0,
+          "balancing1": 1274805987771686,
+          "credit": 110000000000000000000,
+          "deployed": 109314418364388834962,
+          "gross": 110000000000000000000,
+          "input": 75716284952929438535,
+          "mark": 2939605706406356860472053164718,
+          "minted": 100399123133734128204,
+          "net": 109316421164488332965,
+          "prior0": 7485863898897,
+          "prior1": 0,
+          "upper": 110000000000000000001,
+          "verified": 109316421164488332965
+        },
+        "padded": 27941610,
+        "trace_gas": 21791311,
+        "weight": 1
+      },
+      "anchor": "0x474fe5ffe102ec97a61c464b9123b76db2b15aa7173c94933bc057fafd369603",
+      "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "approval": {
+        "amount": 75716284952929438535,
+        "estimate": 45973,
+        "margin": 31944832,
+        "no_approval_error": "0xfb8f41b2",
+        "padded": 55168,
+        "trace_gas": 45973
+      },
+      "budget": 32000000,
+      "calls": 318,
+      "cold": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+      "deployment": false,
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "grow": {
+        "activation_ordinal": 1000,
+        "after": {
+          "amount0": 45936708673834944786,
+          "amount1": 18809730013604868290220,
+          "idle0": 3279116815987,
+          "idle1": 199225154713699,
+          "main L": 2748923418320610532802,
+          "main lower": 955472,
+          "main upper": 966672,
+          "reserve0": 0,
+          "reserve1": 0,
+          "residual L": 7342984110329039851803,
+          "residual lower": 959872,
+          "residual upper": 962472,
+          "shares": 114122404906320996422,
+          "spot": 2939576004396416821866784897753,
+          "supply": 109476507849808907032308
+        },
+        "before": {
+          "amount0": 45932076523067836343,
+          "amount1": 18805822005383284305425,
+          "idle0": 2730541797944,
+          "idle1": 199225154713698,
+          "main L": 2748350736509824204090,
+          "main lower": 955472,
+          "main upper": 966672,
+          "reserve0": 0,
+          "reserve1": 0,
+          "residual L": 7342984110329039851803,
+          "residual lower": 959872,
+          "residual upper": 962472,
+          "shares": 100399123133734128204,
+          "spot": 2939576310349292796903448444187,
+          "supply": 109462784568036320164090
+        },
+        "estimate": 9955074,
+        "exact_L": 572681810786328712,
+        "excess_floor_error": "0x7dd37f70",
+        "independent": {
+          "deployed": 14941823360718638705,
+          "final_nav": 119200046239495059834199,
+          "incumbent_nav": 119185104076523491959492,
+          "incumbent_rounding_numerator": 73924985448702402446374,
+          "net_added": 14942162971567874707,
+          "pre_swap_principal": 119185097567887809257309,
+          "repriced_principal": 119185097568468032590164,
+          "shares": 13723281772586868218
+        },
+        "margin": 20053911,
+        "observed": {
+          "balancing0": 78032971871,
+          "balancing1": 0,
+          "credit": 15000000000000000000,
+          "deployed": 14941823360718638705,
+          "gross": 15000000000000000000,
+          "input": 7500000000000000,
+          "mark": 2939576004396416821866784897753,
+          "minted": 13723281772586868218,
+          "net": 14942162971567874707,
+          "prior0": 7497358896657,
+          "prior1": 0,
+          "upper": 15000000000000000000,
+          "verified": 14942162971567874707
+        },
+        "padded": 11946089,
+        "trace_gas": 9433274,
+        "weight": 1
+      },
+      "nav": "906535c89014722cc68798cb77054006a8b4adbf29ef176b545cb427ad6d7475",
+      "padding_percent": 20,
+      "prior": "7c54306113c063756529c24a7db312deb7bce9354a1449e5f6a85f50bceb6537",
+      "production_approved": false,
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "runtime_map": "668c6ed8cc22655bbc639d66765da9c0676f8048f7dab45df1c6e75d5fe3d2c5",
+      "scope": "Cold local Anvil estimates, synthetic market and two LP legs. Read-only deltas for trades, approval, transfers and ZZZ funding. Fresh owners each given one test ETH via request overrides. Exact minima quoted via trace and independently checked against deployed LP. No live market, provider, wallet wrapper or fee qualification.",
+      "script": "c7f0eab06d931a46ff7c10ba0b88380c9d62dd4bb264df1a48072129878af138",
+      "sealing": false,
+      "seed": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "timestamp": 1796866085,
+      "vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+    },
+    "web_preview": {
+      "actions": [
+        {
+          "altered_value_and_calldata_rejected": true,
+          "amount_raw": "50000000000000000",
+          "asset": "ETH",
+          "gas": {
+            "estimate": 22474559,
+            "padded": 26969471
+          },
+          "main_liquidity_added": "3818009920850331832",
+          "marginal_usd18": "99615578337626274684",
+          "minimum_usd": 100,
+          "one_unit_below_rejected": true,
+          "residual_liquidity_unchanged": true,
+          "shares_added": "91489798128801859017",
+          "stage_after": "activated",
+          "stage_before": "dormant"
+        },
+        {
+          "altered_value_and_calldata_rejected": true,
+          "amount_raw": "3441649316042247207",
+          "approval": {
+            "estimate": 45973,
+            "padded": 55168
+          },
+          "asset": "ZZZ",
+          "gas": {
+            "estimate": 10248159,
+            "padded": 12297791
+          },
+          "main_liquidity_added": "190444056716024172",
+          "marginal_usd18": "4968869972580460978",
+          "minimum_usd": 5,
+          "one_unit_below_rejected": true,
+          "residual_liquidity_unchanged": true,
+          "shares_added": "4563548179807432351",
+          "stage_after": "activated",
+          "stage_before": "activated"
+        }
+      ],
+      "budget": 32000000,
+      "deployment": false,
+      "local_calls": 7876,
+      "padding_percent": 20,
+      "production_approved": false,
+      "projection_sha256": "d8fb686f3bb1978dc5c14010d75cfe70e9d6b7cd7da2be7d010ec852eec09dc9",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "runtime_map": "668c6ed8cc22655bbc639d66765da9c0676f8048f7dab45df1c6e75d5fe3d2c5",
+      "scope": "Synthetic state and prices, actual JS review and API logic. No HTTP server, browser DOM, signing, wallet wrapper or public fee proof.",
+      "sealing": false,
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "tree": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba"
+    }
+  },
+  "release_source": "a60e11685371a25336233d0fde38b11a4b483a54",
+  "review_base": "1d7280d4e00a5b1c0c432de864f2f3fbc25b808f",
+  "schema": 1,
+  "scope": "Independent unsigned RC1 rehearsal branches. Controlled prepared predecessor and read overrides. Cold estimates plus padded calls. No public RPC, signing, wallet submission or service adoption.",
+  "sealing": false,
+  "source_sha256": {
+    "frontend_api/activation.py": "53664f9a85b363c6a63cb30ff9934cf9f238c0a784fb8dfc0c0d22367d83a110",
+    "frontend_api/service.py": "e3277a2d482813ab11ce921ab926dbdfc650b621e387c17a6432039695f73b73",
+    "keeper/monitor.py": "14e3c3d7e613b0fbeea0d9c96b38b51d59db44bbd39d762aeeaf1a474f23e0f3",
+    "keeper/royalties.py": "02e04783068eed60db827673c9c27d3a37175edd7dccfa5ddefb8b54c055904c",
+    "rehearsal/popl-complete/clean.py": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+    "rehearsal/popl-complete/rc1.py": "3c64f1fe82d414403eb2ccb2222f16c51203aa93b13cccac84ab0f1053e3778c",
+    "rehearsal/popl-offline/rc_cold_compound.py": "16fc5f77b9e663fd5b39540f00339d2e2706a01e648c85945f2d5fca8d3475a3",
+    "rehearsal/popl-offline/rc_cold_conversion.py": "4fc4be6b22fe89bd8b498d15cb85854ecfff4872b10f7f314fc429f79bb0c82e",
+    "rehearsal/popl-offline/rc_cold_entry.py": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+    "rehearsal/popl-offline/rc_cold_ledger.py": "831551aae50455dcd348502f0483f55e1e0f4cd1f4fe203f55b0d43cced8792e",
+    "rehearsal/popl-offline/rc_conversion_cost.py": "3e36e550985e467761f8705f812d5af8c9cf1fede36ad411d1c047b713d4321c",
+    "rehearsal/popl-offline/rc_entry_preview.py": "e60462e3de078e2100699d9c60e2f536ccbd68df8eea5a4b8c4c8b17f939da74",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_native.py": "f84f6ae87d5d667e8f35df47f095bacb1eff2acd8fe766a303975ed155ec6046",
+    "rehearsal/popl-offline/rc_reverse_entry.py": "c7f0eab06d931a46ff7c10ba0b88380c9d62dd4bb264df1a48072129878af138",
+    "rehearsal/popl-offline/rc_share_nav.py": "906535c89014722cc68798cb77054006a8b4adbf29ef176b545cb427ad6d7475",
+    "rehearsal/popl-readiness/review.mjs": "f36d7335eca3a01bd04f9d4c77c1e6f1723e3436bbe2eece0eca9d88a3c65077",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-gas/maintenance.py": "cb30cd4c29fb4392696e447ee4aa9779b4d08ccd9c22924b69d28069349c8caf",
+    "rehearsal/v12-guard-gas/measure.py": "a411d2d8cf7684dd735053c857f7c584193194e2f032c9ac8a75a5230ac4882e",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/cohort.py": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "tests_python/test_exact_lp_conversion_capacity.py": "a1e884392a051d112147268ca98e82972a2fcd8b5407157c1e69e3539c5cb946",
+    "tests_python/test_royalty_keeper.py": "59c5b9bebf44aa67dc8863bc75536537b32645efd944a7ab6ad4424cbeb78069",
+    "tests_python/test_typed_v4_conversion_keeper.py": "e677005850aa9dac50336870d22321dfca3ded48a5db6269640e49c3bc14461c",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91"
+  },
+  "submitted_transactions": 0,
+  "website_source": "2a2c672c01c304c2a4302edf031c43863b210584"
+}

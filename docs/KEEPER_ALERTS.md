@@ -84,6 +84,30 @@ Configuration, source or observation-policy changes produce an identity-change i
 
 Backup rotation is explicit: supply each new reviewed directory and manifest pin with its matching original configuration. Changing that selection alone does not invalidate the observer scope, erase the outbox or restart the pending clock. The tool never selects the newest folder automatically.
 
+## Receiver evidence for a restore
+
+Use the [offline comparison](OPERATOR_MANUAL.md#compare-alert-delivery-across-a-restore)
+with a private JSON object from the independently retained receiver log. Keep
+each input file within 1 MiB. Verify the raw evidence and its digest separately.
+The acceptance record has exactly these fields.
+
+| Field | Source and format |
+| --- | --- |
+| `schema` | Integer 1 |
+| `v12_identity` | Exact reviewed keeper identity matching both captures |
+| `before_manifest_sha256`, `after_manifest_sha256` | Independently recorded SHA-256 of each sidecar manifest, lowercase hex without a prefix |
+| `accepted_before` | Earlier observer sequence minus the number still queued, checked against the receiver's prior contiguous record |
+| `accepted_through` | Last contiguous distinct sequence accepted, equal to the starting value if none |
+| `deliveries` | Up to 128 accepted deliveries in order, each with the complete original `event` and the receiver's `ack` object containing only `event_id` and `accepted` set to true |
+
+Include the first accepted event even when its reply was lost. An adjacent
+retry must repeat the complete body, including `observed_at`. The ID alone
+does not bind that clock. For example, with sequence 64 and 56 queued, eight
+acceptances have been committed. A ninth receiver acceptance without local
+commit is a hold. Resolve it from durable evidence. Split long histories only
+at retained, independently verified captures. Missing records, scope changes
+and pending-clock changes require review. Never invent missing events.
+
 ## Scheduled observation
 
 Under the [pinned scheduling policy](KEEPER_SCHEDULING.md), automatic backup jobs create distinct generations, verify their exact bytes and publish one explicit `selected.json` path/pin record. Scheduled observation uses only that record; it never scans for the newest folder. This local producer handoff is not independent authentication or an off-host backup. The original CLI still requires its explicit bundle and manifest pin.

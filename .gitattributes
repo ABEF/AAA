@@ -931,3 +931,12 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /zzz_ops/production_v2.py -text whitespace=cr-at-eol
 /zzz_ops/production_v6.py -text whitespace=cr-at-eol
 /zzz_ops/production_v8.py -text whitespace=cr-at-eol
+# Keep the standalone payout verifier reproducible on Windows.
+/scripts/check-principal-draft.py text eol=lf
+/zzz_ops/principal_draft.py text eol=lf
+# Match the local verification pins for the offline authority receipt check.
+/scripts/check-authority-receipts.py text eol=lf
+/zzz_ops/authority_receipts.py text eol=lf
+/tests_python/test_authority_receipts.py text eol=lf
+/scripts/check-authority-continuity.py text eol=lf
+/tests_python/test_authority_continuity.py text eol=lf

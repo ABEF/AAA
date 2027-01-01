@@ -7,6 +7,47 @@ all13 controlled cold cases at the earlier20M/full20% setting. Older launch16
 refusals keep their original source scope. Actual32M provider/execution/fee and
 expanded-workload acceptance remains open; no default or live setting changes.
 
+## Trades during a feed outage
+
+[Two RC1 contribution reviews](../evidence/popl-offline-20261231/VAULT_RC_STRESS.json)
+used overlapping ETH and ZZZ feed failures. Each operation refused when
+the first feed was stale and again after only that feed recovered. An intervening trade
+can change what the same contribution buys, even if the policy is unchanged.
+
+| Operation | Once both feeds recovered | Fresh padded gas |
+| --- | --- | ---: |
+| Activate with about $120 of ZZZ | Original minimum LP too high | 27,971,375 |
+| Grow with 0.006 ETH (about $12) | Original call still executable | 11,926,619 |
+
+The separate exact approval used 55,182 padded gas. Both contributions
+used 20% padding within 32M. Growth with a minimum one raw liquidity unit
+above the new output reverted. All six refusals preserved balances and
+rights. The successful path moved membership from 999 to 1,000 active NFTs.
+Growth issued only the net new shares. No existing NFT lost its entitlement.
+The residual position and rebalance clock stayed unchanged.
+
+Use [the recovery sequence](OPERATOR_MANUAL.md#recover-after-a-price-source-outage).
+This is a fixed-block simulation with synthetic trades, prices and actors.
+It does not establish a safe submission order, real token behavior or fees.
+
+## Review a minimum contribution under RC1
+
+The [unsigned paired review](../rehearsal/popl-offline/rc_entry_preview.py)
+starts with 999 active NFTs and two physical positions. The synthetic $100
+entry used 0.05 ETH. After a transfer, the new owner's $5 growth used
+3.441649316042247207 ZZZ. Both inputs use 18 decimals in this fixture.
+Rounding down by one raw unit failed each value check.
+
+The [review evidence](../evidence/popl-offline-20261231/VAULT_RC_WORKLOAD.json)
+checks the website's decimal parsing, reviewed fields, API estimates and
+projected balances. The separate approval granted exactly the growth amount.
+The fresh review used a new block. Growth consumed the allowance and left
+the artwork at Activated. Only the main gained liquidity. The UI rejected
+a one-wei change to transaction value and an altered calldata digit on
+each draft. This covers the actual JS functions and Python API logic with
+synthetic snapshots. Browser permissions, wallet submission, public fees
+and end-to-end HTTP performance still require separate evidence.
+
 ## V12 entry review
 
 Follow the [contribution recheck](OPERATOR_MANUAL.md#recheck-a-contribution-after-a-change)
@@ -20,6 +61,31 @@ After a price outage, [resolve submitted transactions](OPERATOR_MANUAL.md#recove
 before preparing another activation or increase. `entryFingerprint()` binds
 policy terms. It does not expire a request on every feed update. An unexpired
 request may execute after recovery if all current checks pass.
+
+The [two cold RC1 estimates](ROBINHOOD_GAS.md#cold-rc1-entry-and-payout-checks)
+fit the unchanged 32M candidate with full 20% padding. Re-estimate after
+trades, transfers, approvals and other changes to the execution state.
+Check the [original LP minimum](OPERATOR_MANUAL.md#check-a-cold-rc1-contribution-estimate)
+and allowance before a retry. The local measurements exclude the
+separate ZZZ approval transaction.
+
+### When an old allowance remains
+
+[The nonzero allowance check](../rehearsal/popl-offline/rc_allowance.py)
+required 82.599583585013932948 ZZZ in its synthetic activation. An existing
+approval one raw unit short failed. Replacing it with the exact total
+allowed Entry to spend the reviewed input. A separate growth request for
+6.883298632084494413 ZZZ used a finite prior approval one raw unit larger.
+The owner retained and separately revoked that single raw unit. A failed
+liquidity minimum left the earlier approvals intact.
+
+In both branches the sender lost permission after transferring the NFT.
+The funded buyer could not spend the original owner's allowance. Returning
+the NFT to the seller before expiry made the same Entry calldata executable
+again at unchanged terms and market state. A transfer does not cancel a
+pending operation. Check the original hash, nonce, deadline, balances and
+current owner before resuming. These [gas checks](ROBINHOOD_GAS.md#rc1-allowance-mode-and-claim-recovery)
+do not simulate wallet signing or transaction ordering.
 
 ### Recheck ZZZ spending between reviews
 

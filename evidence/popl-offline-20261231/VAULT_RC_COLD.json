@@ -1,0 +1,349 @@
+{
+  "cold_entry": {
+    "actions": [
+      {
+        "after": "8af825f13a02ca6e768b7706bcd13000fb58fd28a26ae0b0eac01d9fc9f6226a",
+        "before": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "effects_sha256": "39b959c1e144a4eebf69b37d8a056f5c2aa0d519a3a431936b2da62090b60f07",
+        "request_sha256": "75c1b560a10c1001d771f8325746e0833c283e1495a6b253ad1177249f9469be",
+        "step": "activate external trade"
+      },
+      {
+        "after": "750cf3696af719dfbae68d1e950681f17463464bbfccffb2190f5cb75d27a0e6",
+        "before": "8af825f13a02ca6e768b7706bcd13000fb58fd28a26ae0b0eac01d9fc9f6226a",
+        "effects_sha256": "ef840bdfe1f2bfea3653d3267264da0b338a605512d93eb07190e013235df6c7",
+        "request_sha256": "fd4063d2079c4946bd9fb2ea7d5e7358460a9dc2248513d7ab8cb6d9689bf94c",
+        "step": "activate"
+      },
+      {
+        "after": "5b03c1c99274f89e9dde85cd4c542fd04dce02b8bb74ea91dae3796864e58b8e",
+        "before": "750cf3696af719dfbae68d1e950681f17463464bbfccffb2190f5cb75d27a0e6",
+        "effects_sha256": "3ecf653dfaf61b0a2c6a47c3a3af05b9d577a3bdaf95eb81dab189c8eda59ba4",
+        "request_sha256": "7ece80c16635e83d59087b71c9b6f7c1b66529a895350ad4c1f72683d90aff2d",
+        "step": "transfer"
+      },
+      {
+        "after": "27beb0d8d097883762ac8950184fcb33cbba47da56f88e6da36fc8741a53d8a6",
+        "before": "5b03c1c99274f89e9dde85cd4c542fd04dce02b8bb74ea91dae3796864e58b8e",
+        "effects_sha256": "beaf02e4776fa386a51d0f53ad784bb2720777f3ea2d02cbd74d22ad2e5586f0",
+        "request_sha256": "f155bf143d7810ecd565cb94f2edec95c7baf412a55674ae7e242a28cf52da53",
+        "step": "fund ZZZ"
+      },
+      {
+        "after": "bbc0b875bbc6a9fe405b3e657a7aecc37194444cd3532545ef830d22fa435be2",
+        "before": "ff7cc12ba6f3c53b3fbbd5373b14cf3335f3c34134d0cf17a22bf8a9e8ea2ed8",
+        "effects_sha256": "6013e56d914e256aae6a8be18094492da01cf1c61d287b4c6fb262c90c323e8e",
+        "request_sha256": "7dad9a3b9738cd32946ab8d3246f76390b47be3125589c5bcdddbdec617a1f8c",
+        "step": "grow external trade"
+      },
+      {
+        "after": "e51602ae1f2ca6aa2f3da817c2ee80a12ba47d727f308112458bd02716960d99",
+        "before": "bbc0b875bbc6a9fe405b3e657a7aecc37194444cd3532545ef830d22fa435be2",
+        "effects_sha256": "5c6e4b26ffdb02e7dfca9a3193e697e8fdbc11fd6eda46e27f3f0c80186d034e",
+        "request_sha256": "6bca305daa30c01e248ab9bfed46b0f5c4dfac0adbef7c87cdd66a540032eb4e",
+        "step": "exact approval"
+      },
+      {
+        "after": "811efd908919c09865ae77bab127ced8a464efb1a59ddbc82acb79d913efed64",
+        "before": "e51602ae1f2ca6aa2f3da817c2ee80a12ba47d727f308112458bd02716960d99",
+        "effects_sha256": "8e1faef86fe594cc2aa81a96b45c3a20ef8205e21e0a78e4a3706682a1948928",
+        "request_sha256": "9ce8cd077bf87ce7e88b172de4ff81823494f050d04c100f9fe7202716a7f43b",
+        "step": "grow"
+      }
+    ],
+    "activate": {
+      "estimate": 22721557,
+      "exact_L": 4199751694943337999,
+      "excess_floor_error": "0x7dd37f70",
+      "margin": 4734131,
+      "net_usd18": 109576545913567048394,
+      "observed_sha256": "cb00ab825c9f084634da263d3881d6cf76842e48349269ad8d947ea804044348",
+      "padded": 27265869,
+      "shares": 100638028681292005858,
+      "trace_gas": 21419700
+    },
+    "anchor": "0x474fe5ffe102ec97a61c464b9123b76db2b15aa7173c94933bc057fafd369603",
+    "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "budget": 32000000,
+    "calls": 213,
+    "deployment": false,
+    "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+    "grow": {
+      "estimate": 10721603,
+      "exact_L": 418976596346078289,
+      "excess_floor_error": "0x7dd37f70",
+      "margin": 19134076,
+      "net_usd18": 10931792876006948640,
+      "observed_sha256": "6719403645bce460a7f54682aafe639e24bf9b90e5a415620e6544c0de8f8c02",
+      "padded": 12865924,
+      "shares": 10040050709674952941,
+      "trace_gas": 9996003
+    },
+    "padding_percent": 20,
+    "prior": "7c54306113c063756529c24a7db312deb7bce9354a1449e5f6a85f50bceb6537",
+    "production_approved": false,
+    "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+    "runtime_map": "668c6ed8cc22655bbc639d66765da9c0676f8048f7dab45df1c6e75d5fe3d2c5",
+    "scope": "Cold local Anvil estimates, synthetic market and two LP legs. Read-only deltas for trades, approval, transfer and ZZZ funding. New holder given one test ETH for gas via request override. Exact LP minima from the prior independent share fixture. No live market, provider, wallet wrapper or fee qualification.",
+    "script": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+    "sealing": false,
+    "seed": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+    "submitted_transactions": 0,
+    "timestamp": 1796866085,
+    "vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+  },
+  "cold_entry_sha256": "85fcab15688b4b0d565bae332ccdbbb5105d19f9e53c0b85ac8dac0c4f8dd92c",
+  "cold_principal": {
+    "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+    "approval": false,
+    "budget": 24000000,
+    "calls": 1050,
+    "cases": {
+      "all_deferred": {
+        "ids_sha256": "4a9e4b1fff08b2aa0cb13afcdd97f3e02fdc2d62f3b58b76497def22fdefd233",
+        "probes": {
+          "estimate": {
+            "deferred": 0,
+            "deferred_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "gas": 74430,
+            "not_attempted": 30,
+            "paid": 0,
+            "paid_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "trace_gas": 71630
+          },
+          "full": {
+            "deferred": 30,
+            "deferred_sha256": "db09bfc88deee5a8b1a58647fca19c8a08b45d9fec7feb2ab1bc69d9056fac38",
+            "gas": 24000000,
+            "not_attempted": 0,
+            "paid": 0,
+            "paid_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "trace_gas": 5646532
+          },
+          "padded": {
+            "deferred": 0,
+            "deferred_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "gas": 93038,
+            "not_attempted": 30,
+            "paid": 0,
+            "paid_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "trace_gas": 71630
+          }
+        },
+        "receiver_state_sha256": "0b13822bb819749449b71a30169459fab5c9d0b7b482d537e724a0af8b2e4427",
+        "request_sha256": "c33d6c76c355d98388c1f4c19b4b1a0d882206f3e1a8f1977914475a69a0b8a0",
+        "selected": 30
+      },
+      "mixed": {
+        "ids_sha256": "ff389c0818740bf1309fbfd62f3e1247c5d472702144ab2137e15a5fb35ce7d1",
+        "probes": {
+          "estimate": {
+            "deferred": 0,
+            "deferred_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "gas": 75454,
+            "not_attempted": 32,
+            "paid": 0,
+            "paid_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "trace_gas": 72654
+          },
+          "full": {
+            "deferred": 30,
+            "deferred_sha256": "db09bfc88deee5a8b1a58647fca19c8a08b45d9fec7feb2ab1bc69d9056fac38",
+            "gas": 24000000,
+            "not_attempted": 0,
+            "paid": 2,
+            "paid_sha256": "bee6ef2d0688d47929d603c6963cf8dd1cd85678b19b55cbeb1f355bf938d1fe",
+            "trace_gas": 5855349
+          },
+          "padded": {
+            "deferred": 0,
+            "deferred_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "gas": 94318,
+            "not_attempted": 32,
+            "paid": 0,
+            "paid_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "trace_gas": 72654
+          }
+        },
+        "receiver_state_sha256": "0b13822bb819749449b71a30169459fab5c9d0b7b482d537e724a0af8b2e4427",
+        "request_sha256": "c9a2ba22529a1f900e252406e38870f3a3d24488ed82a6051b8e00d507e42691",
+        "selected": 32
+      },
+      "ordinary": {
+        "ids_sha256": "ff389c0818740bf1309fbfd62f3e1247c5d472702144ab2137e15a5fb35ce7d1",
+        "probes": {
+          "estimate": {
+            "deferred": 0,
+            "deferred_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "gas": 75454,
+            "not_attempted": 32,
+            "paid": 0,
+            "paid_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "trace_gas": 72654
+          },
+          "full": {
+            "deferred": 0,
+            "deferred_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "gas": 24000000,
+            "not_attempted": 0,
+            "paid": 32,
+            "paid_sha256": "fee45dd06fb0480dd6b05a130341f65da0115c7c8514232e6fe98ee76a95393b",
+            "trace_gas": 3609231
+          },
+          "padded": {
+            "deferred": 0,
+            "deferred_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "gas": 94318,
+            "not_attempted": 32,
+            "paid": 0,
+            "paid_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "trace_gas": 72654
+          }
+        },
+        "receiver_state_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "request_sha256": "c9a2ba22529a1f900e252406e38870f3a3d24488ed82a6051b8e00d507e42691",
+        "selected": 32
+      }
+    },
+    "deployment": false,
+    "padding_percent": 25,
+    "payout_gas": 180000,
+    "prior": "57f722b0edb5662af7b59bc2c67989ccd230a4b4712fe03cd219f1037d982145",
+    "production_approved": false,
+    "receiver_artifacts": {
+      "Expensive": "764a69dc6ae9b0bf307a61daca07c951f2e2eb6b5ea47d39858d3389e2121dbc",
+      "Lean": "5395577583a483f2e0ecc721f5a95d32c4ff8bfcdf694b1904e5b6b1d6172f01",
+      "ReceiptWallet": "7be0e1a5f04be7e8cbe4cc1c5bc215001ca9002d97bdfa5cbe2cf1c2569f08a7",
+      "Refusing": "d9be3a302a9f2780c1ef1f036306b57ae5f1ffa0f4febb9d5bf231ddc8845fd1"
+    },
+    "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+    "scope": "Pinned synthetic Ready state. Direct governance simulations at one block. Receiver bytecode and projected transfers only in state overrides. No wallet wrapper or live fees.",
+    "script": "519fbc88f38a7ac3c8395b80b7c186aeefca66c5c25c8c320f7b103a0f133099",
+    "sealing": false,
+    "state": "7ba98c436236c4b560cd598b0167b63af6aee27bc79daa406ec7707a44edeb91",
+    "submitted_transactions": 0
+  },
+  "cold_principal_sha256": "607883d8eb71a8fb2640c81ed385c2607fbaa2becad960d3e09ddc4eb6954e08",
+  "deployment": false,
+  "limits": [
+    "Estimates are independent calls against state projections, not public transaction fees or evidence for the selected market.",
+    "No direct recipient guarantee from a successful simulation. Check all IDs and both assets after inclusion.",
+    "The offline comparator requires a separately reviewed plan digest, clock, direct governance draft and nonce. It cannot observe a wallet, chain, replacement, signature or inclusion.",
+    "No cold approval estimate, service adoption, signer changes or actual wallet compatibility proof."
+  ],
+  "management_simulation": {
+    "capture": "607883d8eb71a8fb2640c81ed385c2607fbaa2becad960d3e09ddc4eb6954e08",
+    "deployment": false,
+    "observed": {
+      "changed_output": "simulation_output_changed",
+      "fee_limit": "fee_budget_exceeded",
+      "frozen_limit": "frozen_gas_insufficient",
+      "mixed": {
+        "eligible_count": 32,
+        "inspect_receipt_events_and_principal_ledger": true,
+        "kind": "distribution_count",
+        "paid_count": 2,
+        "partial": true,
+        "per_nft_success_proven": false
+      },
+      "mixed_final": {
+        "eligible_count": 32,
+        "inspect_receipt_events_and_principal_ledger": true,
+        "kind": "distribution_count",
+        "paid_count": 2,
+        "partial": true,
+        "per_nft_success_proven": false
+      },
+      "none": "no_valid_payout_progress",
+      "ordinary": {
+        "eligible_count": 32,
+        "inspect_receipt_events_and_principal_ledger": true,
+        "kind": "distribution_count",
+        "paid_count": 32,
+        "partial": false,
+        "per_nft_success_proven": false
+      },
+      "short_budget": "no_valid_payout_progress",
+      "underfunded": "insufficient_governance_gas"
+    },
+    "production_approved": false,
+    "review": "d9050bf31425d8aeebde39066f279933332d157fe6b118fc6b4d29d42526a8d4",
+    "scope": "Only simulation policy. Synthetic RPC, header, wallet, price and fee limits. Captured batch sizes, estimates and returned payout counts only.",
+    "sealing": false,
+    "source": "0578ebbb71561a82ba7dbd8f619d78d0866d9f108a2279063967b07a5b1e33bd",
+    "submitted_transactions": 0
+  },
+  "management_simulation_sha256": "c6be2ac528b58c566f404b599ca5d21c6c7db96456b7aa8ad6ad8edef5441efd",
+  "package": [
+    "Q03 / MW01",
+    "P06",
+    "P07",
+    "P12"
+  ],
+  "prior_reproduction_sha256": "37b3be44c4e792517fe04f9d4311f1250b24c8c4b573cebf2bbee09822cf3fc1",
+  "production_approved": false,
+  "publication_sha256": "6b8e7695f2846039686d547d3bf089ebda94f0b8c784be1e8e293d3ecbec0461",
+  "release_source": "a60e11685371a25336233d0fde38b11a4b483a54",
+  "retained_attempts": [
+    "Entry and payout setup initially refused on Windows TCP ownership checks.",
+    "Entry fixture setup also encountered nonempty trade output and a Python name collision. All prior attempts retained."
+  ],
+  "review_base": "1d7280d4e00a5b1c0c432de864f2f3fbc25b808f",
+  "scope": "Isolated fixed-artwork RC1 simulations. The draft comparison is a separate offline checkout tool, outside the unchanged release assembly.",
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-complete/clean.py": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+    "rehearsal/popl-complete/rc1.py": "3c64f1fe82d414403eb2ccb2222f16c51203aa93b13cccac84ab0f1053e3778c",
+    "rehearsal/popl-offline/rc_cold_entry.py": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+    "rehearsal/popl-offline/rc_cold_payout.py": "519fbc88f38a7ac3c8395b80b7c186aeefca66c5c25c8c320f7b103a0f133099",
+    "rehearsal/popl-offline/rc_cold_payout_review.py": "0578ebbb71561a82ba7dbd8f619d78d0866d9f108a2279063967b07a5b1e33bd",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_native.py": "f84f6ae87d5d667e8f35df47f095bacb1eff2acd8fe766a303975ed155ec6046",
+    "rehearsal/popl-offline/rc_payout_draft.py": "ffadc2081aafb623eb734162adb15be37719f1c03e136a345197a6f951b4dfaf",
+    "rehearsal/popl-offline/rc_payout_draft_checks.py": "5bcdcd817e6a57c48c7f2ebf444a2d2aefbc54dbe778920d8b9c57bce3c62c6c",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-gas/maintenance.py": "cb30cd4c29fb4392696e447ee4aa9779b4d08ccd9c22924b69d28069349c8caf",
+    "rehearsal/v12-guard-gas/measure.py": "a411d2d8cf7684dd735053c857f7c584193194e2f032c9ac8a75a5230ac4882e",
+    "rehearsal/v12-guard-graph/audit.py": "2a7f949f165afb5a06dbdee806f4cffebffd224d3e83f8470a783c729e2c5f7b",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "scripts/check-principal-draft.py": "9b9d33302e080db8667c7f680ea7cf4c4fcc1ca9c257548d5863562bd226c299",
+    "scripts/plan-principal.py": "16cdaf69075feb1af7045cb051994936fbbd01a779ffb22820000ab03670e347",
+    "tests_python/test_frontend_api.py": "a9334c246cb2ab5b073863dc1331a28fcbe3e4dec4e2912303ab1e6e7f8bd01c",
+    "tests_python/test_management_exit.py": "28a2958116c2c00f18388e2ca66ed5c11d3019efa783011ab156ce54f76a3d83",
+    "tests_python/test_manual_lp_review.py": "cf39311652426bcb324fa0569c74316642a8e961ee570610e3cfd838c283af18",
+    "tests_python/test_v12_management.py": "39935393d5d3efbf5497cb3763324e2d610588a928c01340e9803099a8fb3831",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/management_base.py": "679108a86cabe14620bbd10f42344bd4666f43e2c58a5a33f3a6811dd4521b2b",
+    "zzz_ops/management_custody.py": "7d39f8da134c1ed94b9ae50de7f3e8730506eab37af54fe367f9ac693ca05b1a",
+    "zzz_ops/management_exit.py": "12c7b4183eb274873c97ccec5a4ba977682f36180630db861baafcfcdaa95e17",
+    "zzz_ops/management_review.py": "d9050bf31425d8aeebde39066f279933332d157fe6b118fc6b4d29d42526a8d4",
+    "zzz_ops/manual_lp_review.py": "01f8ff6e972251b6074b60894cbd348141de170a0f8519f9e3d758a4d2dbd287",
+    "zzz_ops/operator_review.py": "d73474b2dbeaf8404072206906ef124f635e25cebcf27fcfa3e39c723baff0c8",
+    "zzz_ops/principal_draft.py": "4b2bf403d6e76bf50903c808bf926349afe098a55a350ddc55170b443c15f66c"
+  },
+  "submitted_transactions": 0,
+  "wallet_draft": {
+    "live_clock_cli": "Expired synthetic plan rejected.",
+    "method_names": [
+      "test_direct_and_dynamic_limits",
+      "test_only_the_planned_subset",
+      "test_wallet_auto_estimates",
+      "test_wallet_shape_and_transaction_binding",
+      "test_original_expiry_binds_both_reads",
+      "test_wallet_cannot_rescue_partial_or_missing_review",
+      "test_mixed_profiles_mutated_ownership_and_fee_controls",
+      "test_files_digest_duplicate_keys_and_clock"
+    ],
+    "methods_passed": 8,
+    "planner_receipt_sha256": "bc10fb04df4276968a1caeb8d8a64e7be40199cc5e9bf93166d8414aef44473a",
+    "ready_for_submission": false,
+    "standalone": true,
+    "synthetic_planner_input_sha256": {
+      "partial": "841a7abc7659e23c49ec02b38eb1a46d5c08598547937f9222af4b6bc988a69b",
+      "whole": "ecafeee7afe40fdc5fbf9c58e457730549c75043b33223c4392a862800c1220c"
+    },
+    "test_receipt_sha256": "734bee8016a25065c10838e02ae9aee968e9a3007cbc8bdcbee8d9f637d97479",
+    "uses_injected_test_clock_only": true
+  }
+}

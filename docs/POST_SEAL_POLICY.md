@@ -57,6 +57,28 @@ full-balance ZZZ conversion at the default 1% ceiling at reference prices. Requi
 a cheaper reviewed route or leave balances backed and report unavailable. Do not
 silently widen policy or use spot to manufacture independent valuation.
 
+## When an entry review expires
+
+Read `ProtocolPolicy.entryPolicy()`, `entryFingerprint()` and the current
+pool terms together. The minimum for each future action is the higher of
+the policy minimum for that action and the pool minimum. Compare integers
+in USD18 before display rounding. Check cumulative capacity separately.
+
+After `setEntryPolicy`, prepare a new `expectedContributionPolicy` from the
+current verified inputs. Restoring the same numbers advances the revision
+again. Recover any pending receipt first. If a ZZZ approval confirmed but
+the contribution failed, read the current allowance to the exact Entry
+spender. Reuse an exact remaining allowance when the refreshed action
+still needs that amount. [Check a changed amount](ACTIVATION_PREPARATION.md#recheck-zzz-spending-between-reviews)
+before approving or submitting anything.
+
+The [RC1 rehearsal](../evidence/popl-offline-20261231/VAULT_RC_SALE_LIFECYCLE.json)
+used two open positions, a ZZZ activation and native ETH growth. Matching
+the new minimum passed in simulation. Raising the minimum by one USD18
+unit blocked each otherwise current call. A separate maintenance idle
+change from 500 to 499 bps and back preserved both existing entry reviews
+at that snapshot. Recheck all dependencies and deadlines during live use.
+
 ## Irreversible exit boundary
 
 Governance can pause and start [collective holder return](HOLDER_COLLECTIVE_EXIT.md).

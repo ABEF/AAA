@@ -371,6 +371,31 @@ Keep real fee terms, publication and checkout evidence separate. This
 case exercises PUBLIC only. TEAM and ALLOWLIST still require their own
 platform evidence.
 
+## When sale terms change
+
+**A matching PUBLIC transaction does not fix the platform fee rate.**
+RC1 accepted the same PUBLIC input after a synthetic change from 250 to
+333 bps at unchanged gross and platform address. For three mints at
+50,000,000,000,000,019 wei each, the platform received 4,995,000,000,000,001 wei.
+Rounding down separately for each mint would miss one wei. Compare the
+fee on the entire batch and the actual creator transfer.
+
+In a separate ALLOWLIST change, a nomination left the original creator
+in place. Acceptance required synchronizing the payout address. The same
+Merkle proof worked after synchronization. Changes to price or rate
+required rebuilding the presale terms and root. A PUBLIC extension by
+173 seconds moved royalty opening by the same amount. An attempted
+late extension failed. [Pause and reconcile pending orders](OPERATOR_MANUAL.md#change-sale-terms-during-minting)
+before making changes.
+
+The [local evidence](../evidence/popl-offline-20261231/VAULT_RC_SALE_LIFECYCLE.json)
+covers six successful checkouts, eight NFTs and six rejected checkouts.
+The [offline checker](OPERATOR_MANUAL.md#reconcile-an-original-rc1-mint)
+matched the Forge events in synthetic envelopes. A separate unsigned
+Anvil simulation checked the direct PUBLIC call tree on a different
+fixture. Its zero quotas cannot qualify the launch sale. Neither run
+establishes live marketplace support or confirms an actual fee rate.
+
 ## Governance calls and recovery
 
 | Call | Required input | Effect |

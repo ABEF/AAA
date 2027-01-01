@@ -217,6 +217,21 @@ initial collection. The second collection left 650,786,302,260 units in
 the compound reserve for the next cycle. Check the [event sequence](OPERATOR_MANUAL.md#explain-a-nonzero-reserve-after-compounding)
 before treating a remaining balance as missing reinvestment.
 
+### Direct prefunds and final dust
+
+Direct ETH or ZZZ transfers to an LP contract can leave more cash than
+the ledger owes. They create no new shares or LP revenue. A PoolManager
+donation affecting fee growth and a payment into the royalty ledger have
+different accounting. Never classify them from a token symbol alone.
+
+At final close, apply the last actual fees plus prior carry in packets
+of 20 raw units. Each packet credits 16 individual, two collective,
+one compound and one buyback unit. Any final remainder goes to the
+individual LP allocation before principal is released. The [RC1 holder
+return](HOLDER_COLLECTIVE_EXIT.md#principal-when-contracts-already-hold-extra-funds)
+credited 19 wei and 17 raw ZZZ units this way. The buyback reserve
+and unpaid rewards remained backed separately.
+
 ### Allocation, reinvestment and claim timing
 
 Pool swaps earn fees while the LP is eligible/in range; they do not run a PoPL

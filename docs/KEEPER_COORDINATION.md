@@ -7,6 +7,15 @@ actual operating/dependency qualification remains open. It does not upgrade inst
 old deployments or journals. Read the
 [operator manual](OPERATOR_MANUAL.md) before changing an operating service.
 
+## Distinguish a skipped operation from a blocked keeper
+
+The [RC1 cold checks](ROBINHOOD_GAS.md#rc1-contribution-and-maintenance-budgets)
+show two independent reasons to wait. Compound readiness can fail at a
+moved price while fee collection succeeds. Conversion can fit the gas
+ceiling while exceeding the [cost fraction](OPERATOR_MANUAL.md#check-whether-an-lp-conversion-pays-for-gas).
+Verify the specific reason, funded amounts and pending intent before
+changing a schedule. Neither case warrants a journal reset or a forced swap.
+
 ## Compounding and rebalancing have different jobs
 
 Compounding adds the bucket's attributed idle and designated 5% compound reserve
@@ -183,6 +192,32 @@ slowly. Failure of that read defers collection instead of sending an old deadlin
 Skipped/not-due harvests add no such head read. A further delay before inclusion
 can still expire the call; recover pending work, never automatically resend it.
 See the [harvesting audit](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/harvesting-audit-20261106/REVIEW.md).
+
+## RC1 interruption and clock checks
+
+The [recovery matrix](../evidence/popl-offline-20261231/VAULT_RC_STRESS.json)
+interrupted each save immediately before and immediately after replacing
+the synthetic journal. Reopening kept the outstanding intent or the
+settled record, respectively. All four stale writers refused a second
+settlement. Each case charged gas once and advanced the nonce once.
+A later change to the recorded block hash stopped the keeper.
+
+| Interruption | After canonical recovery |
+| --- | --- |
+| Prior block changed during a pending rebalance | A paid revert required reset and retry delay. Neither success clock advanced. |
+| Confirmations dropped from 12 to 11 | Waited. A verified successful rebalance and matching collection advanced both clocks. |
+| Conflicting fee information during compounding | Waited. Corrected receipt data proved the compound, but duplicate collection evidence could not advance harvest. |
+| Transaction read unavailable during harvest | Waited. A removed event could not advance harvest. |
+
+A deferred reset request held in memory can disappear on restart. The
+first confirmed observation read independently protects the old window.
+[The separate restart check](../rehearsal/popl-offline/rc_observation_restart.py)
+rejected a mature record, discarded the old timer, recovered a pending
+reset and waited through an unavailable read until the empty state was
+confirmed. Retained jitter history does not authorize execution.
+The earlier reset receipt and a later zero read are separate checks.
+Use [the operator sequence](OPERATOR_MANUAL.md#resume-after-an-interrupted-observation)
+before returning to ordinary maintenance.
 
 ## V12 read-only exception
 

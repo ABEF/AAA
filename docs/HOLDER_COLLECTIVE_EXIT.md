@@ -22,6 +22,16 @@ a costly wallet. Check outstanding pairs, then simulate the exact receiver.
 Any policy change requires a separate governance review. The owner's
 fallback remains available in Ready without waiting for a failed batch.
 
+### Check the wallet's final gas limit
+
+The [cold RC1 comparison](ROBINHOOD_GAS.md#cold-rc1-entry-and-payout-checks)
+tested the same 32 IDs before and after transfer. At 94,318 padded gas
+neither group attempted a payment. At the reviewed 24M limit one paid
+all 32 and the other paid two. If a wallet changes the gas, nonce, fee
+terms or call, stop and [compare the exact draft](OPERATOR_MANUAL.md#compare-the-final-payout-draft).
+An incomplete simulation needs a smaller reviewed group or receiver
+diagnosis. A successful receipt still requires per-ID reconciliation.
+
 ## Settle a mixed receiver batch
 
 In Ready, compare each allocated pair and paid flag with the claimable
@@ -365,6 +375,65 @@ keeper configuration. Existing journals must be recovered in their own profile.
 **Reward claims are separate.** Current owners may still call Rewards/RoyaltyRewards
 or the fixed ClaimRouter to claim their earned balances, before or after LP exit.
 Governance cannot claim another owner's rewards or redirect their principal fallback.
+
+## Principal when contracts already hold extra funds
+
+The [RC1 prefunding check](../evidence/popl-offline-20261231/VAULT_RC_INTERLEAVED.json)
+introduced unrelated ETH and ZZZ on 11 addresses before trading, two-leg
+harvesting and compounding. The LP books matched the clean control.
+A further trade left uncollected fees on both positions at closure.
+Governance's close reverted when either minimum exceeded real principal
+by one raw unit, even with ample surplus. The exact close succeeded.
+
+For each currency reconcile both legs' withdrawn principal, attributed
+idle and the released compound amount, including the final harvest's
+compound share. A direct prefund contributes zero. The [fee rules](ECONOMICS.md#direct-prefunds-and-final-dust)
+explain where the remainder goes.
+
+The example allocated and distributed in 32 batches each. All 999 active
+NFTs received exact shares. One transfer after allocation redirected only
+that NFT's payout to its new owner. The dormant NFT received nothing.
+Replaying the final batch paid nobody. Total principal was
+43,209,025,545,374,273,691 wei and 22,591,549,675,073,798,098,696 raw
+ZZZ units. Both outstanding counters reached zero while the original
+prefunds remained separate. The check used a 24M simulation allowance.
+Do not size live calls from the measured trace or assume every recipient
+will accept payment.
+
+## Rewards while principal distribution continues
+
+[One Ready-state rehearsal](../rehearsal/popl-offline/rc_exit_claims.py)
+paid nine ETH and ZZZ principal pairs through governance. While further
+payouts were pending, one wallet holding eight paid NFTs could settle
+32 distinct reward entries. They included LP ETH, explicit LP ZZZ
+recovery and original-currency royalties. Paying rewards preserved the
+paid principal flags and remaining backing.
+
+Two separate branches reached the same final books. Transferring one NFT
+invalidated the old claim. Its new owner took four entries and the former
+owner took 28. When the last token failed instead, the entire attempted
+batch reverted. The owner could settle 31 healthy entries and recover
+the last one later. The [claim budgets](ROBINHOOD_GAS.md#rc1-allowance-mode-and-claim-recovery)
+apply to these direct calls only. None of these actions repeats a
+principal payment or requires finishing all other payouts.
+
+## Reconcile deferred payouts over time
+
+For each deferred ordinal, keep its original ETH and ZZZ allocation, payment
+flag, recipient at payment and receipt. Resolve uncertain attempts before
+another batch. Re-read the current owner after each transfer. Pay an unpaid
+right only once through governance retry or the authorized owner fallback.
+Check both principal remainders against the sum of still-unpaid allocations.
+
+In the [35-day RC1 rehearsal](../evidence/popl-offline-20261231/VAULT_RC_ALERTS_AND_PAYOUTS.json),
+one wallet rejected two payouts. After a transfer, one NFT's new owner
+received the retry. The other settled through owner fallback. All 999 active
+NFTs received principal and one dormant NFT received none. The 4,000 later
+checks cover LP ETH, LP ZZZ and two royalty currencies per NFT. A week-long
+token outage left its rights backed. A receiver returned one wei from a
+three-wei royalty payment. Count the return as a new receipt once, separate
+from both the gross payment and principal. Check remaining rewards even when
+principal is fully paid.
 
 ## Verify post-exit entitlements
 

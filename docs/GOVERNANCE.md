@@ -122,6 +122,27 @@ if an address is nominated or authorized later. A competing operation at the
 same nonce requires verifying which one executed, including the wallet's inner
 result. Unsupported calls always require separate review.
 
+When an operation disappears, [check the confirmed nonce outcomes](OPERATOR_MANUAL.md#explain-a-disappearing-wallet-operation)
+between the two reviews. Keep both inventories, including retired wallets.
+A competing call that consumed a nonce can have its own effects. Review
+them before reusing a signer. A stored approval or a contract wallet's
+internal authorization needs its own evidence.
+
+### Check consecutive handovers
+
+Keep both retirement lists and independently retain the receipt capture
+digest. The [continuity check](OPERATOR_MANUAL.md#explain-a-disappearing-wallet-operation)
+compares adjacent review periods. It flags a retiring wallet that returns
+as keeper, guardian or nominee, including when it was omitted from the
+later retirement list. A changed grant or repeated acceptance needs
+review even when the final state matches the plan.
+
+The [focused controls](../evidence/popl-offline-20261231/VAULT_RC_INTERLEAVED.json)
+reproduced a reinstated keeper that the two individual reviews missed.
+This is an offline warning. Only an authorized on-chain action can revoke
+a grant. Verify the accepted wallet, all surviving grants and any older
+approvals before resuming the service.
+
 ## What is not a governance timelock
 
 Ordinary rebalance cooldowns, sampled confirmation, transaction expiry, oracle

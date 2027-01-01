@@ -54,6 +54,34 @@ and confirmed balances before another review.
 The [six-plan replay](../TODO.md#browser-and-payment-recovery) compared
 72 separate rights on retained responses. Its final preview is unsigned.
 
+During a collective exit, [check principal and reward state independently](HOLDER_COLLECTIVE_EXIT.md#rewards-while-principal-distribution-continues).
+A paid principal flag does not close the NFT's reward books. After a
+transfer or token refusal, resume from a fresh owner and currency scan.
+The RC1 exercise used direct ClaimRouter calls, including a deliberate
+source-ZZZ recovery. It does not change the website's default selection.
+
+### Two holders and an interrupted selection
+
+The [RC1 exercise](../rehearsal/popl-offline/rc_claim_flow.py) joined the
+JavaScript selection and review modules to Python planning, projected
+Anvil calls and the offline receipt check. With the default filters the
+first NFT's selection was empty. Including both small and unpriced rows
+exposed the funded entries. No entitlement was forfeited.
+
+A currency failed after review. Another review lost its owner after a
+transfer. Both calls rolled back. The previous owner was refused and 35
+unpaid entries followed the NFT. Across both holders, four batches of 32
+and a final six paid all 134 entries exactly once. Peak padded estimate
+was 7,290,057 gas out of 12M. Re-estimate each actual wallet envelope.
+
+The first long attempt reached the local request ceiling after six reviews.
+A fresh process matched all twelve retained drafts and receipt files and
+checked the remaining six entries. The rehearsal replays private simulated
+effects only. Never replay a real signed transaction to recover its state.
+Use the [operator steps](OPERATOR_MANUAL.md#recover-a-partial-claim-all-selection)
+and [scoped results](../evidence/popl-offline-20261231/VAULT_RC_WALLET_AND_RESTART.json).
+Live inclusion and capacity for an uninterrupted journey remain open.
+
 ### Rehearse claims and recovery together
 
 Use the prerequisites below and the [complete assembly](DEPLOYMENT_PREPARATION.md#fixed-artwork-release-candidate).
@@ -129,6 +157,41 @@ the remaining native payments. These were bounded call frames. Obtain a
 new estimate through the actual wallet and preserve the claim planner's
 padding and limits. [Principal distribution](OPERATOR_MANUAL.md#resolve-a-deferred-contract-payment)
 has a different gas policy and retry procedure.
+
+### Compare a saved claim with its receipt
+
+The [offline checker](OPERATOR_MANUAL.md#verify-claims-from-a-contract-wallet)
+covers one direct owner-to-router CALL inside the reviewed transaction.
+Keep the exact saved `next_batch` draft object (at most 1 MiB) and independently
+pin its bytes. Preserve the original transaction hash. Verify the provider,
+canonical block, finality, current ownership, contract identities and full
+receipt and trace provenance independently. Use a private JSON capture of at
+most 2 MiB with exactly these top-level fields.
+
+| Field | Required value |
+| --- | --- |
+| `schema`, `chain_id` | Integers 1 and 4663 |
+| `draft_sha256` | SHA-256 of the saved draft bytes, lowercase hex without a prefix |
+| `transaction_hash`, `block_hash` | Original transaction and confirmed block hashes |
+| `owner`, `router`, `rewards`, `royalties` | Reviewed execution owner, ClaimRouter, LP and royalty ledger addresses |
+| `receipt` | Complete receipt with status, transaction and block identifiers, height, transaction index and ordered logs, at most 1,024. Keep log indexes, addresses, topics, data, removed flags and transaction and block fields. |
+| `router_call` | Actual frame from the same transaction with `type`, `from`, `to`, `input`, `value`, `output` and any error or revert reason. Use null for a missing frame. |
+
+Use canonical lowercase RPC hex quantities. Never reconstruct call output
+from the preview. Check every ordered `Claimed` event and the final router
+`BatchClaimed` event. Extra claims or ambiguous frames require manual review.
+Compare actual transfers and balances, including ETH returned by the receiving
+wallet. These checks cannot authenticate user-supplied evidence.
+
+In the [RC1 contract-wallet rehearsal](../evidence/popl-offline-20261231/VAULT_RC_ALERTS_AND_PAYOUTS.json),
+a failing last currency rolled back 31 transfers while the wrapper reported
+success. After confirming zero payment, a 31-entry healthy batch and one
+recovered claim settled separately. Another selection of 32 exceeded the 12M
+cap. Two freshly estimated batches of 16 fit with 20% padding. Group sizes
+depend on the selection and wrapper. Simulate the real envelope each time.
+After resolving the original attempt, refresh ownership and restart Claim all
+from current balances. Check small and unpriced balances separately when
+filters are enabled. A preview cursor records no payment.
 
 ### Reproduce the isolated V12 checks
 

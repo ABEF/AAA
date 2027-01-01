@@ -32,6 +32,24 @@ conversion loss cap is **1%**, governed up to **10%**, with gas paid separately 
 the keeper. See [execution policy](EXECUTION_LOSS_POLICY.md) and the
 [sole task](../TODO.md#task-lp-eth-settlement).
 
+## When a conversion fits the gas limit but costs too much
+
+[Two RC1 selections](../evidence/popl-offline-20261231/VAULT_RC_WORKLOAD.json)
+fit 24M after 25% padding. Replaying their aggregate numbers in the
+[unsigned keeper check](../rehearsal/popl-offline/rc_conversion_cost.py)
+gives the following limits at 100 bps of minimum output with inclusive fees.
+
+| Funded IDs | Minimum ETH output in wei | Gas budget in wei | Padded gas units | Last affordable wei per gas | First rejected |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3 | 3,146,186,032,863 | 31,461,860,328 | 3,158,189 | 9,961 | 9,962 |
+| 32 | 22,085,739,089,910 | 220,857,390,899 | 9,484,897 | 23,285 | 23,286 |
+
+At a synthetic 1,000,000 wei per gas both defer. The replay uses the
+actual scan and cost logic with synthetic inputs and mocked dependencies.
+No signer ran. These are batch-specific thresholds. The earlier maximum
+workload above still exceeds 24M at 32 IDs. Review the [operator steps](OPERATOR_MANUAL.md#check-whether-an-lp-conversion-pays-for-gas)
+and keep the pending ZZZ separate from ETH claimable now.
+
 ## Accounting and claims
 
 The fixed 80/10/5/5 fee allocation happens first. Only whole units earned in the

@@ -587,6 +587,41 @@ second-host fencing, production adoption or release approval.
 
 An unused signer can explicitly bootstrap using `python -m keeper.monitor --config REVIEWED_CONFIG --initialize-state`. This never signs; it requires reviewed deployment pins, a fresh head and zero latest/pending nonces, and refuses existing state. Legacy state without a nonce checkpoint requires reviewed migration, never deletion or a blind nonce insertion.
 
+### Multiple interruptions on one journal
+
+1. Fence the other writer. Match sender, release, state, last canonical anchor
+   and independent time and nonce floors. Refuse an expired or earlier-nonce
+   backup, even if its manifest verifies. Never edit it in place.
+2. Reconcile the original intent and transaction first. A missing receipt,
+   changed block, insufficient depth or inconsistent fee observation keeps
+   the operation unresolved. Keep its original age and retry history.
+3. Count included fees once on the correct UTC day, including paid reverts.
+   Only authenticated successful harvest events advance collection time.
+   A reset has no harvest effect. Check the post-receipt journal and a fresh
+   backup independently before continuing.
+4. For a required reset, [confirm a healthy empty observation](OPERATOR_MANUAL.md#resume-after-an-interrupted-observation)
+   before starting a new window. Verify each alert recovery with the receiver.
+   An absent pending transaction alone cannot resolve an incident.
+
+The [six interrupted cycles](../rehearsal/popl-offline/rc_keeper_cycle.py)
+and [last-backup continuation](../rehearsal/popl-offline/rc_keeper_cycle_resume.py)
+used sampled Windows runs over 35 simulated days. A 3,644-second pending age
+survived restore. The final three modeled incidents cleared after the healthy
+read and receiver reconciliation. Live host fencing, receiver durability and
+Ubuntu scheduling remain separate checks.
+
+### Compare retained backups
+
+Use the [RC1 continuity check](OPERATOR_MANUAL.md#compare-keeper-backups-before-restoration)
+on consecutive, independently pinned captures from the same configuration.
+For example, at next nonce 8, check empty to recorded intent and then recorded
+intent to that same intent with its hash. Skipping the middle capture requires
+review. A later empty state at nonce 9 requires the original transaction and
+canonical expense evidence. A reorg can reverse apparent inclusion. Keep the
+known hash and verify the final charge exactly once. Require a healthy read
+before ordinary work. An older valid pair cannot establish that it is the
+latest pair. Check independent retention and host fencing before adoption.
+
 ### Different keeper key: recovery boundary
 
 Use the operator's [key-replacement procedure](OPERATOR_MANUAL.md#revoke-and-replace-a-keeper-key).
