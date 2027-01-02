@@ -137,6 +137,36 @@ This command checks only the recorded dry decisions. The chain rehearsals
 require the separate synthetic predecessor and their original fixture pins.
 Do not use a running keeper or its journal for either exercise.
 
+## Safe principal payments
+
+The [RC1 Safe comparison](../evidence/popl-offline-20261231/VAULT_RC_PRINCIPAL_REVIEW.json)
+used the same 32 principal allocations with two sets of recipients.
+The wallet wrappers ran in a local call simulation with two of three
+owners' hash approvals. The unchanged outer budget is 24M with 25%
+estimate padding. The recipient allowance was 180,000 gas.
+
+| Proxy with 1.4.1 singleton | Safe `safeTxGas` | Outer estimate | Padded | Outcome at padded gas |
+| --- | ---: | ---: | ---: | --- |
+| Safe | 0 | 111,911 | 139,889 | Success, no payments attempted |
+| SafeL2 | 0 | 129,498 | 161,873 | Success, no payments attempted |
+| Safe | 7,000,000 | 7,293,017 | 9,116,272 | All 32 attempted |
+| SafeL2 | 7,000,000 | 7,310,631 | 9,138,289 | All 32 attempted |
+
+With `gasPrice=0` inside the Safe call, a positive `safeTxGas` affects
+the minimum gas check. It does not impose an exact forwarding cap.
+[Safe 1.4.1 implementation](https://github.com/safe-global/safe-smart-account/blob/v1.4.1/contracts/Safe.sol).
+At 1.1M outer gas with a zero field, seven ordinary recipients were paid
+or four mixed receivers deferred before stopping. The 7M comparison
+reverted at that outer allowance with `GS010`. At sufficient gas the
+ordinary group received 32 payments and the mixed group received two,
+with 30 still owed. The largest observed trace used 5,908,153 gas.
+
+Treat the 7M value only as a control. Review the exact authority, relayer,
+gas and fee fields and simulate the complete wrapper for each selection.
+Use the [per-ID check](OPERATOR_MANUAL.md#reconcile-a-safe-principal-payment)
+after inclusion. The comparison used simulated approvals and projected
+receipts. No production gas setting or complete fee was qualified.
+
 ## Cold RC1 entry and payout checks
 
 [Recorded local estimates and diagnostics](../evidence/popl-offline-20261231/VAULT_RC_COLD.json)

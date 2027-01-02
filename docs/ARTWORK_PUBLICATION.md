@@ -226,6 +226,11 @@ The separate offline controls used `31cc730d…`. Always recover under the
 original release. The [local harness](../rehearsal/popl-integrity/watcher_restart_lab.py)
 uses the original synthetic 384-paid cut and a fresh PID-checked loopback child.
 
+[Verify indexed display fields](OPERATOR_MANUAL.md#check-indexed-artwork-against-confirmed-metadata)
+after a refresh. Preserve both ordinal lookups and compare the description,
+lifecycle and every trait even when the image stays the same. A local
+filename match cannot qualify a different published root.
+
 ## Publication procedure
 
 Track completion in the [metadata task](../TODO.md#task-metadata-ops). These are procedural instructions, not a second task-status list.

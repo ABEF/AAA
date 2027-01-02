@@ -80,7 +80,14 @@ checked the remaining six entries. The rehearsal replays private simulated
 effects only. Never replay a real signed transaction to recover its state.
 Use the [operator steps](OPERATOR_MANUAL.md#recover-a-partial-claim-all-selection)
 and [scoped results](../evidence/popl-offline-20261231/VAULT_RC_WALLET_AND_RESTART.json).
-Live inclusion and capacity for an uninterrupted journey remain open.
+A [second exercise](../evidence/popl-offline-20261231/VAULT_RC_SERVICE_CONTINUITY.json)
+completed the same journey in one isolated process. The [fixture](../rehearsal/popl-offline/rc_claim_single.py)
+grouped 6,835 static getter results into 61 existing helper calls, with
+481 direct comparisons. Total local calls were 10,616 of 13,000. All
+seven drafts and seven simulated receipts matched the retained files.
+Both failures paid zero. The first six summaries in the earlier run came
+from retained drafts. This time each plan was freshly computed.
+Live wallet, inclusion and provider capacity remain open.
 
 ### Rehearse claims and recovery together
 

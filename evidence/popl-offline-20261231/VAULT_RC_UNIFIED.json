@@ -1,0 +1,363 @@
+{
+  "base_checkout": "08313c1ba9f63feb100dd52e0b3437ffdbcd0510",
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "deployment": false,
+  "existing_journal_compatible": false,
+  "inputs": {
+    "guarded_assembly_sha256": "439dbdc24eddd351650c0b093823007803cf4cdf09ccf9bf45ff3d861ecfaebe",
+    "operator_manifest_sha256": "2d12f292b02f870010370c3e9858b8eef57436b87fbde2d035f0d64481718dea",
+    "reader_manifest_sha256": "dbdfb7d1d3d9cd9fe95848ebec58c89937a9fb97513a3d19ae7807a96ba1fd97"
+  },
+  "limitations": [
+    "No live RPC, operating signer, installed scheduler or transition, provider independence, actual deployment, custody or marketplace acceptance.",
+    "The exact 38 keeper sources match the Ubuntu receipt. This does not qualify running the entire combined candidate on Ubuntu.",
+    "The wallet checks use three synthetic wallets. No inference about 1000-NFT provider capacity or latency.",
+    "Payout controls check the released catalogue, scripted pages and ledger review. No live RPC acquisition, real Safe payment, signer validation, inclusion or retry authority.",
+    "Source review only. The original source pair and service evidence remain distinct. Any adoption requires reviewed configuration, new catalogue and checkpoint, release transition and separate decisions."
+  ],
+  "method": "New isolated assembly and separate reconstruction. New synthetic consumer and rollback checks. Indexed loopback log comparisons. New catalogue, full-day checkpoint, archive, restore and release-bound review. Safe ledger cases replayed from retained synthetic inputs. No reenactment of unchanged Ubuntu, compiler, browser or chain tests.",
+  "nonpass": [
+    {
+      "initial_sha256": "0edf8dfc1ba8074fec8199b457bbe9604044f81d74067ca2c4a91a8ee581fed5",
+      "phase": "reader fixture A",
+      "reason": "Harness serialized the service map differently from the manifest digest format."
+    },
+    {
+      "phase": "reader B and payout A",
+      "reason": "Windows sandbox denied the atomic hard-link step. Used fresh isolated outputs with ordinary filesystem permissions. No weaker write mode."
+    }
+  ],
+  "package": [
+    "P01",
+    "P02",
+    "P12",
+    "P17",
+    "P18",
+    "P20",
+    "P22"
+  ],
+  "previous_evidence": {
+    "evidence/popl-offline-20261231/VAULT_RC_ADJACENT_BLOCKS.json": "595c657e72e24a368559b2efae61fe71196cd904699d550311150ef625a199bc",
+    "evidence/popl-offline-20261231/VAULT_RC_GUARDED_KEEPER_UBUNTU.json": "fa99136c7b85f7c2c58a15795debbf553937ea201191e717581e40377dfd6af2",
+    "evidence/popl-offline-20261231/VAULT_RC_PRINCIPAL_REVIEW.json": "acd59ce801640d75917c811c775b2fc556c35a9a0288f9c03afa774ddbed6f6a",
+    "evidence/popl-offline-20261231/VAULT_RC_SERVICE_CONTINUITY.json": "22dfd0c0b5efebeee61e0df5a1aee89759e07c22187ae6a25e06feffd8f2c3b2",
+    "evidence/popl-offline-20261231/VAULT_RC_WALLET_AND_RESTART.json": "8a6910c57aab46197a6ced898039b5e3d5016d75e66795461791814096f74867"
+  },
+  "production_approved": false,
+  "receipt_encoding": "Normalized UTF-8 sorted keys, indent 2, final LF. Build and restore records summarize CLI results. Other records are original lab result files.",
+  "receipt_sha256": {
+    "admission": "3369d1b3f201e97bb21fe839519290444e86781da3b32a104d50fd5c37eeca94",
+    "build": "da603f507531a06068720de5e06a1ffef708995fe5711d7dba1a13042883e1f0",
+    "history": "be7106acaa2c9c92138f1b6aa320fdb2ad5bc94843212ef9235556a06db0f2eb",
+    "principal": "316d04e987ad8b0aa295c2f9445c27adbf8d7d142058c88189d3f0abf96824f5",
+    "reader": "0a440745d1d04438634dfb1fdb6f11c27b481649f539fc64314641e1defcc909",
+    "restore": "b8e4eee21235ea94b08f0c3a2a1dad7d5323b32d8961ef1ee4ab6b1c22f90fb4"
+  },
+  "records": {
+    "admission": {
+      "builder_sha256": "5b5aa5b71326aeed225b4ef280b9e40cadbcfc93f57af703386b01fe813f0729",
+      "changed": [
+        "POPL.json",
+        "frontend_api/read_batch/WalletPrincipalBatch.json",
+        "frontend_api/read_batch/WalletPrincipalBatch.sol",
+        "frontend_api/runtime_catalogue.py",
+        "release/popl.json",
+        "scripts/check-v12-construction.py",
+        "scripts/reconcile-principal.py",
+        "zzz_ops/principal_page.py"
+      ],
+      "checks_sha256": "1d50e8927bbb381443c02bc87134f2898b05c380a790c47f912a83f07240e742",
+      "cli_refusals": 14,
+      "companion_release_refusals": 2,
+      "companion_service_refusals": [
+        "frontend_api/runtime_catalogue.py",
+        "frontend_api/read_batch/WalletPrincipalBatch.sol",
+        "frontend_api/read_batch/WalletPrincipalBatch.json",
+        "zzz_ops/principal_page.py",
+        "scripts/reconcile-principal.py",
+        "keeper/monitor.py"
+      ],
+      "configuration_adopted": false,
+      "consumer": {
+        "backend_contracts": 26,
+        "build": "guarded-fixed-artwork-vault-rc1",
+        "configuration_adopted": false,
+        "deployment_anchor_verified": false,
+        "deployment_verified": false,
+        "history_verified": false,
+        "immutable_words": 1141,
+        "keeper_contracts": 22,
+        "keeper_identity": "2c18dfbd9458483a8b6ab71237750afeac06ddb472f44a64fd3e636df2a7b7ae",
+        "keeper_sources_sha256": "35f6c7713968126099ba6d1b88ccdeb427b548249137d1b2474073033d609895",
+        "operational_policy_verified": false,
+        "production_approved": false,
+        "projected_contracts": 39,
+        "rpc_performed": false,
+        "schema": 1,
+        "source_capsule_checked": true,
+        "transaction_submitted": false
+      },
+      "exit_codes": {
+        "joined": 0,
+        "keeper_only": 1,
+        "missing_principal": 2,
+        "principal_only": 1,
+        "reader_as_principal": 1,
+        "reader_only": 1,
+        "reproduced": 0,
+        "restored": 0,
+        "substitute_POPL.json": 1,
+        "substitute_frontend_api/read_batch/WalletPrincipalBatch.json": 1,
+        "substitute_frontend_api/read_batch/WalletPrincipalBatch.sol": 1,
+        "substitute_frontend_api/runtime_catalogue.py": 1,
+        "substitute_keeper/monitor.py": 1,
+        "substitute_release/popl.json": 1,
+        "substitute_scripts/check-v12-construction.py": 1,
+        "substitute_scripts/reconcile-principal.py": 1,
+        "substitute_zzz_ops/principal_page.py": 1
+      },
+      "fixture_sha256": {
+        "graph": "496c8f23f0b07b920409358f6e6bc6d702caacd950238ab2742677b0b82ba026",
+        "sale": "7ac78ff1021cac43071bc88776ba6c4d766904356278369f6cc8183304566264"
+      },
+      "guarded_input_sha256": "439dbdc24eddd351650c0b093823007803cf4cdf09ccf9bf45ff3d861ecfaebe",
+      "production_approved": false,
+      "refused_drafts": [
+        "backend_depth",
+        "keeper_depth",
+        "keeper_sender"
+      ],
+      "result": "verified_offline",
+      "scope": "Offline release assembly, companion source admission and guarded consumer projection using pinned synthetic graph and sale. No RPC, operating journal or contract execution.",
+      "service_files": 176,
+      "tree_sha256": "6b5d79a6b7b6b527ee83b713624d579e04e406983cafa9bb0e467a9dfcf9359b",
+      "unchanged": 2458
+    },
+    "build": {
+      "construction_checker_sha256": "53d1312d5022e8c7d6d3cff0cf0504a7da2996bf8b8f27ce476ccae6ea232466",
+      "corrected_reader_included": true,
+      "existing_journal_compatible": false,
+      "files": 2466,
+      "fresh_catalogue_required": true,
+      "fresh_checkpoint_required": true,
+      "keeper_files": 38,
+      "keeper_sha256": "35f6c7713968126099ba6d1b88ccdeb427b548249137d1b2474073033d609895",
+      "manifest_sha256": "742999543bce70d7741dc4c6048afe44b55dbce89b5c0292718e0d6ff8a89f91",
+      "mode": "built",
+      "offline_only": true,
+      "principal_read_profile": "static_page_arbsys_1",
+      "production_approved": false,
+      "receipt_sha256": "9c1804687cdd05bc4bb9d17c78b92abb90abe507dd41bd010fe1da17c8b28893",
+      "service_adoption_authorized": false,
+      "service_files": 176,
+      "service_map_sha256": "14bca9a8f3dc7ea7c7a5b555461b463cf162d0df3bd6d38e7d79509b08a518c4",
+      "signing_authorized": false,
+      "tree_sha256": "6b5d79a6b7b6b527ee83b713624d579e04e406983cafa9bb0e467a9dfcf9359b",
+      "website_files": 2179
+    },
+    "history": {
+      "audit": "74a04ed5cbb47ab0e23794760cd83d75eeb59aa9a76a57453475bef8d6f1c912",
+      "base": "26a159bcb5906522cef1d219397975a28d1d054d7103171a294421cc3ab56cd5",
+      "blocks": 16,
+      "builder": "5b5aa5b71326aeed225b4ef280b9e40cadbcfc93f57af703386b01fe813f0729",
+      "checks": {
+        "changed_input": {
+          "posts": 45,
+          "receipt": false,
+          "status": "unavailable"
+        },
+        "intact": {
+          "posts": 45,
+          "receipt": true,
+          "status": "matched"
+        },
+        "old_guard": {
+          "posts": 0,
+          "receipt": false,
+          "status": "unavailable"
+        },
+        "old_reader": {
+          "posts": 0,
+          "receipt": false,
+          "status": "unavailable"
+        },
+        "omission": {
+          "posts": 45,
+          "receipt": true,
+          "status": "mismatch"
+        }
+      },
+      "command": "2944451afc8588f41e58120314b54b4a037089984fa76e8481440ab494086d60",
+      "fixture": "beb8b406e651ec3e1bd00ec5bb1f74b5a4bb23324fb09f6929e77f35ecb02777",
+      "headers_sha256": "ae5ae22ba14f344c3473f6a2b534bd23fcbac25af4cedf6f1fa1553a75542d12",
+      "logs": 64,
+      "logs_sha256": "3f244f311320dd93d9f86a05926c70ecb8e41d9b86b161edc765b9ba915eeb2e",
+      "manifest": "742999543bce70d7741dc4c6048afe44b55dbce89b5c0292718e0d6ff8a89f91",
+      "methods": {
+        "eth_blockNumber": 6,
+        "eth_chainId": 69,
+        "eth_getBlockByNumber": 57,
+        "eth_getLogs": 3
+      },
+      "omitted": 2,
+      "production_approved": false,
+      "scope": "Fresh joined-source SQLite index and synthetic loopback HTTP. No independent live provider, TLS, checkpoint, catalogue, production approval or full historical coverage.",
+      "service": "14bca9a8f3dc7ea7c7a5b555461b463cf162d0df3bd6d38e7d79509b08a518c4",
+      "submitted_transactions": 0,
+      "test": "690ef889f13092d083d996f18d7269f6267205f5cc93dc0c95acb9099d8ddecd",
+      "tree": "6b5d79a6b7b6b527ee83b713624d579e04e406983cafa9bb0e467a9dfcf9359b"
+    },
+    "principal": {
+      "cases": {
+        "l2-mixed-full": {
+          "counts": {
+            "deferred": 30,
+            "paid": 2
+          },
+          "ordinals_per_block": 1000,
+          "pages": 64,
+          "remaining_unpaid": 998,
+          "result": "reconcile_before_continuing"
+        },
+        "ordinary-full": {
+          "counts": {
+            "paid": 32
+          },
+          "ordinals_per_block": 1000,
+          "pages": 64,
+          "remaining_unpaid": 968,
+          "result": "selection_paid"
+        }
+      },
+      "checks_sha256": "38486ff7de3c18200b99c887a0d2f6de54baa31cb2c4fcefe67928dddc9fae89",
+      "contract_snapshot_sha256": "fa186738369c55696ca2e16d9354090d8b2f72385caa216d9a075c9a9d01fbe5",
+      "fixture_sha256": "7989924b51a3192fe999d072d75e124f34090af294b10e57b1a4c39074d4893e",
+      "production_approved": false,
+      "rejected": [
+        "standalone_package",
+        "wrong_snapshot",
+        "extra_member"
+      ],
+      "release_tree_sha256": "6b5d79a6b7b6b527ee83b713624d579e04e406983cafa9bb0e467a9dfcf9359b",
+      "scope": "Actual release catalogue, rollup helper loading and page decoding. Scripted RPC, held anchors, synthetic projection and Safe records. No live collector, settlement or provider proof.",
+      "source_sha256": "15e84cebd0969465849f347c4cb8d2ef7fae0e60620e41cf2b832e65147fe60b",
+      "submitted_transactions": 0
+    },
+    "reader": {
+      "backup_sha256": "f4f6c2a1594ea81f48d3b3baa92a403109b50849ce771cc7d1733c4d7919dd79",
+      "cards": 40,
+      "catalogue_sha256": "0262a226ba8842f93870db1a28bd3aac56f0f374270108d04c707e81db594b30",
+      "checked_runtime_pins": 46,
+      "checkpoint_block": 43,
+      "checkpoint_sha256": "2dea7758168674bc543380568018f028fb59cede4849574dba74dac95e45ea75",
+      "checkpoint_sources": 41,
+      "comparison_sha256": "21a8129105cd167c3960da46f4d1e92d0c0eff636643ca76130da6f2825b9a7d",
+      "deployment": false,
+      "dual_price_sources": 12,
+      "earlier_frames": "d475d307f2b1f89ff130e6e25f1349b9f293c469327d9b668353ddf70f220101",
+      "earlier_receipt": "09e9a46fcf994659445a5056db08fb89f5c7c68936d3cf7d6143f5348beb5119",
+      "eligibility_seconds": {
+        "accepted": [
+          86400,
+          86401
+        ],
+        "held": 86399
+      },
+      "helper_sha256": "34a472e5fb375e57f14c93d781f9e2cf3e1cfcf4340b36ffcad35a5766611fe5",
+      "manifest_sha256": "742999543bce70d7741dc4c6048afe44b55dbce89b5c0292718e0d6ff8a89f91",
+      "old_checkpoint_refused": "3838c914fbd65ad7cff96aeef0e6dbc8f955ee1da2a3fd453465ed33b845085d",
+      "pages": 12,
+      "preserved_archives": true,
+      "production_approved": false,
+      "responses": 64,
+      "restore_sha256": "fac8d417f2ccd1ca33de776760a119d9893a897ff944340fb8a3997220964047",
+      "restored_database_sha256": "28b993ea2d0c9a5f3fb8f4a3bb06a5e64ff50708ad4f312e86e3900e201acdbf",
+      "scenario": "f47e9a6a7d56f3665782304a7c2079c2f69cd227a2cb5ef0bf92c09c19869bbe",
+      "scope": "Isolated synthetic RPC and fresh checkpoint at a credit block. All restored responses matched the earlier independently pinned block-21 wallet fixture after verified file binding, checkpoint and log count changes. No real provider, HTTP, operating state or finality.",
+      "script": "0327f263f2c07c8355f45238694c5c16b4fcce2ac45c2ea427739805f88127d3",
+      "sealing": false,
+      "service_imports": 77,
+      "service_map_sha256": "14bca9a8f3dc7ea7c7a5b555461b463cf162d0df3bd6d38e7d79509b08a518c4",
+      "source_history": "e59d0cbbee3fd277f73d263994e6cf8489b71721a7bcdaf4c3d142d6db47e8c7",
+      "submitted_transactions": 0,
+      "synthetic_blocks": [
+        91,
+        92,
+        93
+      ],
+      "tree_sha256": "6b5d79a6b7b6b527ee83b713624d579e04e406983cafa9bb0e467a9dfcf9359b",
+      "verifier": "5b5aa5b71326aeed225b4ef280b9e40cadbcfc93f57af703386b01fe813f0729",
+      "wallet_views": 6,
+      "wallets": 3
+    },
+    "restore": {
+      "refused": [
+        "other_restore_receipt",
+        "keeper_only",
+        "reader_only"
+      ],
+      "restore": {
+        "canonical_state_verified": false,
+        "catalogue_sha256": "0262a226ba8842f93870db1a28bd3aac56f0f374270108d04c707e81db594b30",
+        "checkpoint_block": 43,
+        "checkpoint_sha256": "2dea7758168674bc543380568018f028fb59cede4849574dba74dac95e45ea75",
+        "distinct_bodies": 46,
+        "earliest_served_timestamp": 1796138000,
+        "epochs": 1,
+        "files_match": true,
+        "installed": false,
+        "manifest_sha256": "f4f6c2a1594ea81f48d3b3baa92a403109b50849ce771cc7d1733c4d7919dd79",
+        "offline_only": true,
+        "production_approved": false,
+        "ready_for_submission": false,
+        "receipt_sha256": "fac8d417f2ccd1ca33de776760a119d9893a897ff944340fb8a3997220964047",
+        "release_manifest_sha256": "742999543bce70d7741dc4c6048afe44b55dbce89b5c0292718e0d6ff8a89f91",
+        "release_tree_sha256": "6b5d79a6b7b6b527ee83b713624d579e04e406983cafa9bb0e467a9dfcf9359b",
+        "restored_tip": {
+          "hash": "0x0000000000000000000000000000000000000000000000000000000000018702",
+          "number": 98,
+          "timestamp": 1796138006
+        },
+        "reviewer_sha256": "d40dbf10bf38bf21b5e686941503136cf935c93de766929ab6ac2c47392d0b11",
+        "runtime_count": 46,
+        "schema": 1,
+        "service_map_sha256": "14bca9a8f3dc7ea7c7a5b555461b463cf162d0df3bd6d38e7d79509b08a518c4",
+        "vault_code_hash": "0x3f305cff4f29170f691f81b263b44e4e62e2f95b8718a82c91d23ce3c791fb3d",
+        "window_seconds": 86400
+      },
+      "source_sha256": "532c48bf7cff900520e55a87bf2737e159c6e6b5fa6011a4ce3f49930e14a311"
+    }
+  },
+  "review_date": "2027-01-02",
+  "sealing": false,
+  "service_adoption": false,
+  "source_sha256": {
+    "frontend_api/history_audit.py": "74a04ed5cbb47ab0e23794760cd83d75eeb59aa9a76a57453475bef8d6f1c912",
+    "rehearsal/popl-complete/clean.py": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+    "rehearsal/popl-complete/rc1.py": "3c64f1fe82d414403eb2ccb2222f16c51203aa93b13cccac84ab0f1053e3778c",
+    "rehearsal/popl-complete/rc1_guarded_release.py": "a98f3201d3d3dea6125d041901b4a658ed03085520552c375c4c9cc3464d5596",
+    "rehearsal/popl-complete/rc1_principal.py": "b7f19b8359773653558824d38d94491733df39b760aaceead23f04db942c1047",
+    "rehearsal/popl-complete/rc1_reader.py": "be259ce81858287d58f6199b9e38fa031fef0a637653551f44e7c0571870d602",
+    "rehearsal/popl-complete/rc1_unified_release.py": "5b5aa5b71326aeed225b4ef280b9e40cadbcfc93f57af703386b01fe813f0729",
+    "rehearsal/popl-offline/rc_history.py": "e59d0cbbee3fd277f73d263994e6cf8489b71721a7bcdaf4c3d142d6db47e8c7",
+    "rehearsal/popl-offline/rc_history_boundary.py": "beb8b406e651ec3e1bd00ec5bb1f74b5a4bb23324fb09f6929e77f35ecb02777",
+    "rehearsal/popl-offline/rc_history_review.py": "26a159bcb5906522cef1d219397975a28d1d054d7103171a294421cc3ab56cd5",
+    "rehearsal/popl-offline/rc_joined_reader.py": "0327f263f2c07c8355f45238694c5c16b4fcce2ac45c2ea427739805f88127d3",
+    "rehearsal/popl-offline/rc_principal_pair.py": "7f139d8082d4827fbe3fbce910278d8dd8d4ada6f2d09de6f02450e450e1ac0e",
+    "rehearsal/popl-offline/rc_principal_pair_checks.py": "7989924b51a3192fe999d072d75e124f34090af294b10e57b1a4c39074d4893e",
+    "rehearsal/popl-offline/rc_review_pair.py": "979c0172fff5d2db1c913d7c98ddd45f7a1fdac4749a7006d0e74930e02bb148",
+    "rehearsal/popl-offline/rc_safe_settlement.py": "ffa6948a710c2802b7575435ce7cb3da59b94fcae3391d9358f655f3a21cba91",
+    "rehearsal/popl-offline/rc_safe_settlement_checks.py": "60ba2f49397474ee1b78c3b505ee29f4b9c45efa9e0493da191dbcdff067d4ea",
+    "rehearsal/popl-offline/rc_unified_history.py": "2944451afc8588f41e58120314b54b4a037089984fa76e8481440ab494086d60",
+    "rehearsal/popl-offline/rc_unified_history_checks.py": "690ef889f13092d083d996f18d7269f6267205f5cc93dc0c95acb9099d8ddecd",
+    "rehearsal/popl-offline/rc_unified_payout_checks.py": "38486ff7de3c18200b99c887a0d2f6de54baa31cb2c4fcefe67928dddc9fae89",
+    "rehearsal/popl-offline/rc_unified_principal.py": "15e84cebd0969465849f347c4cb8d2ef7fae0e60620e41cf2b832e65147fe60b",
+    "rehearsal/popl-offline/rc_unified_release_checks.py": "1d50e8927bbb381443c02bc87134f2898b05c380a790c47f912a83f07240e742",
+    "rehearsal/popl-offline/rc_unified_restore.py": "532c48bf7cff900520e55a87bf2737e159c6e6b5fa6011a4ce3f49930e14a311",
+    "rehearsal/popl-offline/rc_wallet_ledger.py": "f47e9a6a7d56f3665782304a7c2079c2f69cd227a2cb5ef0bf92c09c19869bbe",
+    "scripts/check-principal-interval.py": "ffd73240dab207a69bb720baf782211a6f225afa9be6c8fcbd63a53e51f30fc7",
+    "scripts/reconcile-principal.py": "007b67a2308266f40c30d34aae48077312397f57f6dc443723ebe39f79a3791a",
+    "zzz_ops/history_restore_review.py": "d40dbf10bf38bf21b5e686941503136cf935c93de766929ab6ac2c47392d0b11"
+  },
+  "submitted_transactions": 0
+}

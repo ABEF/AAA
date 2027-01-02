@@ -66,9 +66,18 @@ exercised Singularity without adding shares. It did not change launch settings.
 | Observation | Interpretation |
 | --- | --- |
 | Dormant, including activation closed | The rarity weight is known. Royalty participation has never started. |
-| Valuation unavailable, with Activated image | A stale feed prevented a mark. The LP value is null. Do not record a zero. |
+| LP parked, with Activated image | Shares and royalty participation persist. Marked value is unavailable. Check the bucket before diagnosing a feed issue. |
+| Operating with valuation unavailable | Check feeds and other valuation dependencies. The LP value is null. Do not record a zero. |
 | LP exit in progress | Read the close and allocation state before interpreting principal. |
 | LP exited, with Activated image | The NFT keeps royalty participation. Check the allocation and payment fields to distinguish unpaid and paid principal. |
+
+The [park and resume exercise](../evidence/popl-offline-20261231/VAULT_RC_SERVICE_CONTINUITY.json)
+decoded every URI twice. All 999 activated holdings reported `LP parked`
+with a null mark while parked. They returned to `Operating` with positive
+marks on resume. The dormant NFT retained its original eligibility.
+Neither action emitted an automatic metadata update. Both explicit scans
+matched all 1,000 token IDs. The in-test call costs include prior reads.
+Measure cold RPC cost separately.
 
 The lifecycle changed when principal was paid even though the image stayed
 the same. [Check on-chain metadata](OPERATOR_MANUAL.md#diagnose-artwork-after-an-lp-change)

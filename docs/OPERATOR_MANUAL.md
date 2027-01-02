@@ -427,6 +427,56 @@ two-of-three test wallet a failed inner acceptance consumed a nonce.
 Discard stale approvals and have the available quorum review the fresh
 transaction. Test your actual wallet separately.
 
+#### Verify wallet cancellation by nonce
+
+**Before a change**, freeze conflicting proposals and preserve both wallet
+queues. At the same confirmed block read the chain ID, wallet and singleton
+code, owners, threshold, nonce, guards, modules and recovery permissions.
+Inventory signed, partially approved and scheduled actions for **every**
+affected nonce, including later keeper grants. Check locally saved approvals
+and relayers as well as the wallet service. A missing queue entry proves
+nothing about an approval held elsewhere.
+
+For Safe 1.4.1 compare `getTransactionHash(to,value,data,operation,safeTxGas,
+baseGas,gasPrice,gasToken,refundReceiver,nonce)` with the reviewed digest on
+the correct proxy. Preserve the exact bytes, operation, fees and addresses.
+Use `approvedHashes(owner,digest)` for on-chain owner approvals and separately
+review any signatures held off chain. Verify the exact implementation and
+execution path first. A module or a different wallet can have other rules.
+[Safe implementation](https://github.com/safe-global/safe-smart-account/blob/v1.4.1/contracts/Safe.sol).
+
+| Confirmed outcome | Operator response |
+| --- | --- |
+| Cancellation wins at nonce N | Confirm the cancellation digest, event and nonce advancement. Review N+1 and all later approvals before releasing the queue. |
+| Original wins | Re-read the actual role, nominee or payment recipient and reconcile intervening use. Follow the reversal procedure above from the **current** authority. |
+| Outer success, inner `ExecutionFailure` | Check the failed digest and the next nonce. Confirm the intended PoPL event and getter separately. Prepare any necessary correction from fresh state. |
+| Whole execution reverts | Verify that the nonce was retained. Treat the original approval as usable if conditions change. |
+| Missing receipt, unexpected call, uncertain ordering or signer | Keep the queue stopped. Resolve finality and reconcile all privileges before retrying or restoring an address. |
+
+A wallet cancellation cannot clear an existing PoPL nomination or revoke a
+granted role. In both [Safe](https://github.com/safe-global/safe-deployments/blob/main/src/assets/v1.4.1/safe.json)
+and [SafeL2](https://github.com/safe-global/safe-deployments/blob/main/src/assets/v1.4.1/safe_l2.json)
+lab proxies, cancelling a competing nomination at nonce 1 left an approved
+keeper grant at nonce 2 usable. A failed acceptance with `gasPrice=0` and
+`safeTxGas=250000` consumed the nonce. With both fields zero, `GS013` reverted
+the entire attempt and the original approval later worked after nomination.
+These are fixture parameters, not fee recommendations. The separate lab
+wallet's delayed-vote behavior must not be assumed for Safe.
+
+To reproduce privately, use the retained two-position RC1 `walletmove23a/cutover`
+fixture, its matching synthetic roles file, pinned offline Forge and solc and
+fresh output directories. Supply the verified `@safe-global/safe-contracts@1.4.1`
+tarball as a file, without installing it. Both runners use in-memory state.
+
+```sh
+python -I -B rehearsal/popl-offline/rc_wallet_cancel.py --fixture "$CUTOVER" --roles "$ROLES" --forge "$FORGE" --solc "$SOLC" --output "$NEW_CONTROL"
+python -I -B rehearsal/popl-offline/rc_safe_cancel.py --fixture "$CUTOVER" --roles "$ROLES" --forge "$FORGE" --solc "$SOLC" --package "$SAFE_TGZ" --output "$NEW_SAFE"
+```
+
+The [results](../evidence/popl-offline-20261231/VAULT_RC_CANCEL_DELIVERY_RECOVERY.json)
+use simulated two-of-three approvals. Confirm actual owner signatures, wallet
+service behavior, queue cancellation and effective grants independently before use.
+
 ### Check the controls that can strand an operation
 
 | Decision | Required evidence and response |
@@ -603,6 +653,150 @@ include the selected pool, actual contract receivers, signers, providers,
 fees and independent review. The [RC1 pool and recipient checks](../evidence/popl-offline-20261231/VAULT_RC_CUTOVER.json)
 used synthetic markets and wallets. See [pool cutover](#move-an-existing-bucket-to-a-different-pool)
 and [deferred payments](#resolve-a-deferred-contract-payment).
+
+### Build and verify unified RC1
+
+Use this **offline candidate** to review the keeper, dual-source valuation
+and Robinhood holder returns together. The original published assembly and
+the intermediate directories keep their own identities. Start from the
+trusted review checkout. Prepare these inputs in private, separate paths.
+
+| Variable | Required input |
+| --- | --- |
+| `RC1` | [Original RC1 assembly](#reproduce-rc1-from-both-repositories) |
+| `GUARDED_RC1` | [Keeper correction and companions](#verify-the-integrated-keeper-candidate) built from `RC1` |
+| `READER` | [Dual-price reader](#check-the-corrected-dual-price-reader) built from the same `RC1` |
+| `OPERATOR` | [Robinhood payout reader](#verify-the-robinhood-principal-reader) built from `READER` |
+| `JOINED` | New sibling directory under an existing private parent |
+
+~~~sh
+python -I -B rehearsal/popl-complete/rc1_unified_release.py --guarded "$GUARDED_RC1" --reader "$READER" --principal "$OPERATOR" --output "$JOINED" || exit 1
+python -I -B rehearsal/popl-complete/rc1_unified_release.py --verify "$JOINED" || exit 1
+~~~
+
+Compare the exact tree, manifest, keeper and service digests to
+[the unified record](../evidence/popl-offline-20261231/VAULT_RC_UNIFIED.json)
+under `records.build`. Expect 2,466 files, including 176 service and
+support files, 38 keeper sources within that set and 2,179 website files.
+The 175-file intermediate packages contain an older keeper. Copying one
+over the joined release would undo the correction. Use the joined tree's
+own construction and consumer checks. Keep configuration, data, logs and
+output files outside it. Run `--verify` again before use.
+
+A failure stops review. Preserve all partial files, inspect the mismatched
+input and rebuild into a new sibling. Roll back offline review by selecting
+the previous intact package **with its original tools and evidence**.
+The keeper matches its isolated Ubuntu source check. That grants no
+permission to attach old journals, change a signer or restart a service.
+An operating transition still needs pending-first reconciliation, fencing,
+independent verification and explicit approval.
+
+#### Reconstruct unified RC1 from clean checkouts
+
+Use two new, independent `main` checkouts from GitHub with line-ending
+conversion disabled (`git clone --config core.autocrlf=false`). Compare
+each `git rev-parse HEAD` with its reviewed full commit and the corresponding
+remote `refs/heads/main`. Record both. Stop on unexpected changes, Git
+alternates, local modifications or missing inputs. Keep deployment settings
+null and browser signing restricted to the reviewed local Anvil chain.
+The website's public config and signer are separate from the 2,179 files
+in the website selection.
+
+In the clean AAA checkout, supply only the 39 exact ignored compiler
+dependencies from the reviewed [RC1 manifest](../release/vault-rc1/popl.json)
+under `node_modules`. Verify every dependency digest and the compiler
+executable against `compiler.compiler_sha256`. Use an existing private
+output parent outside both checkouts. Set `WEBSITE` to the clean website
+root, `SOLC` to the pinned 0.8.26 executable, and `RC1` to a fresh path.
+
+~~~sh
+python -I -B scripts/popl-vault-candidate.py --website "$WEBSITE" --solc "$SOLC" --output "$RC1" || exit 1
+python -I -B rehearsal/popl-complete/rc1.py head --reference "$RC1" --website "$WEBSITE" || exit 1
+~~~
+
+Require `matches=true`, the expected Git commits and the original RC1 tree
+digest. This second command compares the Git selections against the new
+output. It leaves `rebuilt=false` when no second output is requested.
+The separate historical [recompiler](#recompile-rc1-without-a-saved-build)
+checks its original pair of commits only.
+
+From the same clean AAA checkout, follow the [unified assembly steps](#build-and-verify-unified-rc1),
+including the intermediate builds and principal helper compilation. Check
+the full final inventory. Recheck both working trees and remote heads. A
+later evidence commit can identify the tested inputs. Check the exact
+diff and source digests before reusing evidence. Never transfer approval
+to a different source tree or copy a journal into the rebuilt release.
+
+#### Verify unified history and restoration
+
+Use the [catalogue](#optional-reviewed-exact-runtime-catalogue) and
+[checkpoint](#prepare-and-rotate-an-earnings-checkpoint) procedures with
+the scripts inside `JOINED`. Build and verify a fresh catalogue and a new
+checkpoint for this exact configuration. Check both price-source pins
+separately. Maintain the full 86,400-second history. Never edit the
+source list of a previous checkpoint.
+
+For a stopped private copy, follow [backup and restore](HISTORY_RECOVERY.md#verify-and-restore)
+with `tool="$JOINED/scripts/history-recovery.py"`. Verify both the archive
+and restored files. Keep the separately stored catalogue and all body
+files intact. Use the independently retained backup manifest and restore
+receipt SHA-256 digests, in lowercase hex without `0x`. Supply the reviewed
+Vault address and its `0x`-prefixed 32-byte runtime code hash.
+
+~~~sh
+python -I -B rehearsal/popl-offline/rc_unified_restore.py --release "$JOINED" --restored "$NEW_RESTORE" --manifest-sha256 "$BACKUP_SHA" --receipt-sha256 "$RESTORE_SHA" --catalogue "$CATALOGUE" --vault "$VAULT" --vault-code-hash "$VAULT_CODE_HASH"
+~~~
+
+Require exit zero, `files_match=true`, `window_seconds=86400`, the expected
+checkpoint and catalogue digests, and the same release tree. This verifies
+local data only. Keep the archive stopped and use a separate working copy
+for replay. Verify history with a second approved source before admission.
+
+~~~sh
+python -I -B rehearsal/popl-offline/rc_unified_history.py --release "$JOINED" --config "$PRIVATE" --config-sha256 "$PRIVATE_SHA" --audit-rpc-config "$AUDIT" --audit-rpc-config-sha256 "$AUDIT_SHA" --controller "$CONTROLLER" --from-block "$START" --to-block "$END" --output "$NEW_RECEIPT"
+~~~
+
+Use the [same independent provider requirements](#compare-rc1-history-with-an-independent-provider)
+and contiguous intervals of up to 128 blocks. Supply the two private file
+paths and their independent lowercase SHA-256 digests, the controller and
+inclusive decimal heights. Require exit zero, `matched` and the printed
+receipt hash. Keep the original result on any mismatch. An input changed
+during review can leave no receipt. Stop, reconcile the inputs and use a new
+output file. Never fall back to the standalone reader on failure.
+
+#### Verify a Safe payout with unified RC1
+
+Applies only to a separately authorized **already included** governance
+distribution. Follow [the two-block procedure](#capture-the-two-payout-blocks)
+for confirmation depth, transaction slot, independent block evidence,
+expiry and the Safe record. Both readers come from `JOINED`. Use these
+commands in place of the older `--package` and standalone review commands.
+Capture requires a reviewed read-only RPC configuration and manual policy.
+Pin both independently as exact file SHA-256 values without `0x`.
+Supply the outer transaction hash and inclusion block hash in lowercase
+`0x` hex. Use a new private sibling for `NEW_PAIR`.
+
+~~~sh
+python -I -B rehearsal/popl-offline/rc_unified_principal.py capture --release "$JOINED" --read-config "$READ" --read-config-sha256 "$READ_SHA" --policy "$POLICY" --policy-sha256 "$POLICY_SHA" --transaction "$TX_HASH" --inclusion-hash "$BLOCK_HASH" --output "$NEW_PAIR"
+~~~
+
+Require exit zero and compare the printed `pair_sha256` with `PAIR.json`.
+Keep only the three produced files in the new directory. Its
+`principal_package` must be the unified **tree** digest.
+Keep the [independently reviewed Safe capture](#reconcile-a-safe-principal-payment)
+outside that directory. Use its separate file digest as `R_SHA`.
+
+~~~sh
+python -I -B rehearsal/popl-offline/rc_unified_principal.py review --release "$JOINED" --pair "$NEW_PAIR" --pair-sha256 "$PAIR_SHA" --capture "$RECORD" --capture-sha256 "$R_SHA"
+~~~
+
+Exit zero with `selection_paid` covers the selected IDs only. Exit 2
+requires reconciliation of deferred or unpaid NFTs. Exit 1 means evidence
+was refused. Preserve partial files on any error. Check the latest owner,
+unpaid status, original transaction and receiver before any separately
+authorized retry. Never infer payment from the outer receipt alone.
+The same expiry, per-page gas and accounting checks apply. No command
+here signs or sends a transaction.
 
 ### Reproduce RC1 from both repositories
 
@@ -820,6 +1014,90 @@ receipt's UTC day, the next nonce and retained maintenance clocks.
 Require a healthy read before normal work. This offline rehearsal starts
 no service and gives no authorization to restart a signer.
 
+### Verify the reset block before resuming
+
+**Known RC1 gap.** A lagging provider can return an empty observation from
+before a confirmed reset in the same second. The original loop could accept
+that as a healthy read. Until a matching release is separately approved,
+keep automatic observation submissions stopped whenever this evidence is
+uncertain. Use the [recovery sequence](#resume-after-an-interrupted-observation)
+and independently verify these facts before resuming.
+
+1. Reconcile pending work, gas and the sender nonce first. Retain the reset
+   transaction, successful receipt, bucket event and confirming block number,
+   hash and timestamp. Confirm the configured depth on the canonical chain.
+2. Read the actual bucket again. Require the expected empty state, a height
+   at or above the reset, a timestamp no earlier than the reset, and the same
+   hash and time for an equal height. The reviewed read height minus the
+   reset height plus one must meet the configured confirmation count.
+3. Recheck the reset at its number and the current tip. If the tip moved
+   ahead, verify the read block again by number. Hold on a retreat, a
+   different hash, a changed timestamp, lost depth or conflicting providers.
+   Preserve the pending healthy-read requirement and investigate before
+   resampling. Do not send another reset just to clear the alarm.
+4. A new block in the same second adds zero elapsed seconds. Maintain the
+   600-second sampled window, maximum gap of 300 seconds, 240-second target
+   and existing saved random delay. Keep independent harvest checks separate.
+
+Review the [guarded source](../rehearsal/popl-complete/rc1_keeper_guard.py)
+offline from an intact RC1 assembly. Use an empty private parent and a new
+sibling directory outside the assembly. No journal or signer is an input.
+
+~~~sh
+python -I -B rehearsal/popl-complete/rc1_keeper_guard.py --capsule "$RC1" --output "$NEW_KEEPER"
+python -I -B rehearsal/popl-complete/rc1_keeper_guard.py --verify "$NEW_KEEPER"
+~~~
+
+Match the 38 sources and `KEEPER.json` against the
+[guard record](../evidence/popl-offline-20261231/VAULT_RC_ADJACENT_BLOCKS.json).
+Only `keeper/monitor.py` changes. The additional checks apply to ordinary
+observation review and the final estimate recheck. This is a separate
+source review. Do not attach an existing journal, change a binding or
+restart services with these files. Separate approval requires the matched
+release, signer fencing, explicit state transition and provider rehearsal.
+
+### Verify the integrated keeper candidate
+
+Use the [first guard](#verify-the-reset-block-before-resuming) as an
+intermediate build only. From the project root, set `RC1` to the intact
+original assembly, `NEW_KEEPER` to the verified first guard and `GUARDED_RC1`
+to a **new** sibling path in the private work area. No RPC, sender, live
+configuration or journal is needed.
+
+~~~sh
+python -I -B rehearsal/popl-complete/rc1_guarded_release.py --capsule "$RC1" --guard "$NEW_KEEPER" --output "$GUARDED_RC1"
+python -I -B rehearsal/popl-complete/rc1_guarded_release.py --verify "$GUARDED_RC1"
+~~~
+
+Compare `tree_sha256`, `manifest_sha256` and `keeper_sha256` with
+[the integrated record](../evidence/popl-offline-20261231/VAULT_RC_GUARDED_KEEPER_UBUNTU.json)
+under `assembly`. Require 2,466 files and 38 keeper sources. A mismatch
+stops review. Retain the failed output and start with a fresh path. This
+candidate keeps the original RC1 service reader. The [unified build](#build-and-verify-unified-rc1)
+adds the corrected reader and the rollup principal helper.
+
+While the bucket retains a confirmed reset record, verify the reset **and**
+the latest confirmed receipt. Each must still have the configured depth
+at the reviewed block. Check block number, hash and timestamp against
+canonical headers. A later quote or final recheck in the same cycle cannot
+move behind an earlier verified bucket read. For example, with 12 required
+confirmations, a reset at 101 and a newer receipt at 120, block 112 is too
+old. Block 131 is the earliest eligible read if every other check passes.
+
+| Condition during recovery | Operator response |
+| --- | --- |
+| Missing header, loss of depth, changed hash or retreat | Hold the affected action. Reconcile canonical evidence and require a fresh healthy read. Do not send a duplicate reset. |
+| A verified observation appears after the empty check, at quote or final review | Discard the old estimate. Check for another writer, fence it and follow the pending-first reset procedure. Never reuse that observation. |
+| Healthy empty read and matching anchors | Resume ordinary eligibility review. All timing, gas, price and action checks still apply. |
+| Independent harvest is due | Review it separately. A harvest estimate gives no permission to observe or rebalance. |
+
+The [isolated Ubuntu procedure](KEEPER_REHEARSALS.md#verify-the-integrated-reset-guard-on-ubuntu)
+uses synthetic state only. For an operating change, keep the old release
+with its original journal and recovery tools. Fence the sender, reconcile
+pending work, verify actual provider behavior and obtain separate approval
+for an explicit source and state transition. Never edit journal pins, use
+ordinary policy rebind for a release change or start a second writer.
+
 ### Resume after an interrupted observation
 
 1. Fence competing writers. Resolve the saved sender, nonce, hash and
@@ -837,7 +1115,8 @@ no service and gives no authorization to restart a signer.
    [reset and acknowledgment steps](#clear-observations-after-replacing-a-keeper)
    for that bucket. A restart alone does not require changing the keeper key.
 4. Verify the reset receipt, `ObservationReset(bucket,5)` and all-zero
-   observation fields independently. A failed read leaves the check pending.
+   observation fields independently. [Check height and depth](#verify-the-reset-block-before-resuming)
+   before accepting an empty result. A failed read leaves the check pending.
    An unexpected new record before your keeper's next observation requires
    investigation. Start the ordinary 600-second window again, maintain
    samples through the fresh 60–300 second delay, then resimulate.
@@ -1217,14 +1496,13 @@ uint256 NFT ID and a compatible nonzero recipient other than Migration.
 A transfer moves an unpaid right to the new owner. Confirm the two amounts
 and paid flag before preparing another batch. Never raise gas automatically.
 
-**Faster inventory.** Add `--batch-reads` to the same command for a reviewed
-provider that supports a contract creation simulation at an exact canonical
-block hash. The helper exists only inside `eth_call`. Never deploy or sign it.
-Each page reads eight getters per ordinal with 50,000 gas per getter and a
-24M outer read allowance. Check `principal_read_profile=static_page_1`.
-A changed helper, failed getter, malformed page or expired anchor stops the
-entire review. There is no automatic fallback. If the provider cannot simulate
-the helper, start a separate review without the flag. Never splice pages.
+**Robinhood inventory.** The original `static_page_1` helper compares RPC
+height with Solidity `block.number`. These differed in both public observations.
+Use a fresh scalar review without `--batch-reads` where it fits. For the new
+[rollup reader](#verify-the-robinhood-principal-reader), first verify the
+separate operator package. A changed helper, failed getter, malformed page
+or expired anchor stops the entire review. Never splice a partial result into
+a second review or raise limits to complete it.
 
 **Prepare one smaller payout.** After resolving pending transactions and
 checking the inventory, select 1–32 distinct, full on-chain IDs from the
@@ -1283,6 +1561,46 @@ Finish when no positive unpaid ID remains and **both** counters are zero.
 Reward claims and future royalties continue independently.
 [Dense exit and interrupted payout evidence](../evidence/popl-dense-20261230/INDEX.json).
 
+#### Verify the Robinhood principal reader
+
+At [the recorded block](../evidence/popl-offline-20261231/VAULT_RC_PRINCIPAL_REVIEW.json),
+the two public endpoints agreed on height 151,529,973. Solidity returned
+26,761,722. [Arbitrum documents the two height domains](https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/block-numbers-and-time).
+Use RPC height for the block header and `ArbSys(100).arbBlockNumber()` for
+the helper's rollup check. Keep `block.number` for the separate NFT metadata
+witness. Never substitute one number for another to make a check pass.
+
+Build only in a fresh private directory. Use the [corrected dual-price
+reader](#check-the-corrected-dual-price-reader) directory containing `READER.json`,
+the reviewed solc 0.8.26 executable, and the original verified RC1 capsule
+with the matching contract catalogue. The builder checks the whole input
+tree before use and writes a separate operator package. Leave services,
+manifests, checkpoints and all previous inputs intact.
+
+~~~sh
+python -I -B rehearsal/popl-complete/rc1_principal.py --reader "$READER" --solc "$SOLC" --output "$OPERATOR"
+python -I -B rehearsal/popl-complete/rc1_principal.py --reader "$READER" --verify "$OPERATOR"
+~~~
+
+Verify `PRINCIPAL.json` and the 175-file map against the
+[reader record](../evidence/popl-offline-20261231/VAULT_RC_PRINCIPAL_REVIEW.json).
+Only the helper source, artifact, Python pins and profile label change.
+Use the command below **only for a separately reviewed read configuration**.
+The helper exists only during `eth_call`. Never sign or deploy it.
+
+~~~sh
+python -I -B "$OPERATOR/service/scripts/reconcile-principal.py" --fixed-artwork-source "$RC1" --read-config "$READ" --policy "$POLICY" --inventory-only --batch-reads --output "$NEW_INVENTORY"
+~~~
+
+Require `principal_read_profile=static_page_arbsys_1`. Each page still uses
+a canonical block hash, up to 32 ordinals, eight getters per NFT at 50,000
+gas each and the existing 24M total read allowance. The chain 4663 height
+probe accepts exactly 32 bytes from address 100 with a 50,000 gas bound.
+No reply, wrong height, fork, missing getter or expired snapshot means stop.
+Resolve provider capability and repeat from a fresh block. Verify the package
+again before using results. The 1,000-row local comparison used a simulated
+ArbSys reply. The actual PoPL reads on a deployed collection remain open.
+
 #### Compare the final payout draft
 
 Use [check-principal-draft.py](../scripts/check-principal-draft.py) offline
@@ -1340,6 +1658,146 @@ assets before reviewing the next group. Never retry a whole partial batch.
 
 The [RC1 cold payout cases](ROBINHOOD_GAS.md#cold-rc1-entry-and-payout-checks)
 show identical estimates for two very different receiver groups.
+
+#### Check the final direct wallet simulation
+
+For a direct governance account only, first compare the draft above. A
+receiver may behave differently at the wallet's actual gas price. Before
+any separate approval, compare the final fee fields, gas, nonce and payout
+count at all three anchors. Keep the plan and draft unchanged. Obtain an
+independent private capture and pin **each file's original bytes** with a
+lowercase SHA-256 digest. Use the confirmed expected nonce in decimal.
+
+~~~sh
+python -I -S -B rehearsal/popl-offline/rc_final_payout.py --plan "$PLAN" --plan-sha256 "$PLAN_SHA" --draft "$DRAFT" --draft-sha256 "$DRAFT_SHA" --capture "$CAPTURE" --capture-sha256 "$CAPTURE_SHA" --expected-nonce "$NONCE"
+~~~
+
+Capture JSON fields are `schema` = 1, `plan_sha256`, `draft_sha256`,
+`captured_at` (UTC Unix seconds when completed) and `calls`. Use the exact
+[ordered requests](../rehearsal/popl-offline/rc_final_payout.py) with
+`method`, `params` and `result` per row. Keep headers to `number`, `hash`,
+`timestamp`, `gasLimit` and `baseFeePerGas`. Take the third result as the
+newest header. Capture at most 192 rows and 512 KiB. Preserve typed fees,
+the actual sender and nonce. Use canonical hash reads for the original
+confirmed block, reviewed control head and current capture tip.
+
+Require the full expected count at the exact gas limit, estimates with
+25% padding, affordable fees, unchanged authority, current owners, amounts,
+stipend and adequate backing. Compare confirmed and pending sender nonces.
+Exit 1 means stop, resolve earlier submissions and prepare fresh inputs
+before expiry. Exit 0 means the supplied records agree. It cannot reserve a
+nonce, predict inclusion, authenticate the RPC or pay an NFT. Verify actual
+posting fees separately. A contract wallet needs its own review.
+
+#### Capture the two payout blocks
+
+For the [unified release](#verify-a-safe-payout-with-unified-rc1), use its
+paired commands. The following command uses the standalone package. Use the
+[verified Robinhood operator package](#verify-the-robinhood-principal-reader)
+and its matching source capsule, read configuration and manual policy.
+Start as soon as the reviewed outer transaction reaches the required
+confirmation depth. Identify its 32-byte transaction hash and inclusion block
+hash independently. Use lowercase `0x` hex. Two rollup blocks can share a
+timestamp. A tip reading or a time search cannot identify the parent.
+
+~~~sh
+python -I -B rehearsal/popl-offline/rc_principal_pair.py --package "$OPERATOR" --fixed-artwork-source "$RC1" --read-config "$READ" --policy "$POLICY" --transaction "$TX_HASH" --inclusion-hash "$BLOCK_HASH" --output "$NEW_PAIR"
+~~~
+
+The [capture tool](../rehearsal/popl-offline/rc_principal_pair.py) checks
+the contract recipient, receipt status, transaction slot and actual parent
+hash. It reads both Ready inventories at their canonical hashes, checks each
+ordinal and bucket, and requires the second fixed ZZZ read to match the
+verified asset before checking its backing. It repeats receipt and chain
+checks before saving. Keep the earlier expiry for the entire capture, at
+most 120 seconds of snapshot age and the existing 30-second budget per page.
+Both reads must finish in time. Keep provider history and independent logs.
+
+Use a new private sibling directory on a filesystem with atomic hard links.
+Record the printed SHA-256 independently. Accept only `parent.json`,
+`included.json` and the final `PAIR.json` together. A directory without
+a successful command and matching marker is incomplete. Preserve it and
+investigate. If both blocks are still fresh, use new output for a fresh read
+of the same receipt. A stale parent requires separately authenticated historical
+reconstruction. Never backdate a clock or use a later block as a substitute.
+
+Use the [Safe record format](#reconcile-a-safe-principal-payment) below.
+Include the entire unmodified receipt, with all fields, and separate complete
+block logs. Review the record and retain its file digest independently.
+Verify the [pair and settlement](../rehearsal/popl-offline/rc_review_pair.py)
+from the trusted checkout. This offline step can examine preserved evidence
+after expiry. It cannot authorize another transaction.
+
+~~~sh
+python -I -B rehearsal/popl-offline/rc_review_pair.py --pair "$NEW_PAIR" --pair-sha256 "$PAIR_SHA" --capture "$RECORD" --capture-sha256 "$R_SHA"
+~~~
+
+This command also checks the RPC receipt digest, both reader profiles,
+the NFT, Access, mint origin and Safe proxy hash against the record.
+Only exit 0 clears the selected IDs. Exit 2 requires further reconciliation.
+Exit 1 or missing output means the evidence could not be verified. Preserve
+each pending debt and check the exact ordinal before preparing more work.
+The deployment, Safe implementation, signer set, independent logs, finality
+and actual ability to finish within the time budget still need separate proof.
+
+#### Reconcile a Safe principal payment
+
+Safe and SafeL2 1.4.1 on the Ready fixture could consume a nonce and
+emit `ExecutionSuccess` **without paying any ID**. The gas guard can stop
+the loop early. Check the [gas comparison](ROBINHOOD_GAS.md#safe-principal-payments)
+before choosing a group. Keep the keeper separate. The transaction sender
+needs gas even when nobody is paid. Use the actual relayer and refund policy.
+
+Use this offline comparison only for a direct, zero-value `execTransaction`
+CALL to Migration with no refund, no delegated operation, no module and
+one unambiguous distribution in the reviewed block. Check the proxy,
+implementation, threshold, owners, signer approvals, guards and Safe digest
+independently. The [Safe implementation](https://github.com/safe-global/safe-smart-account/blob/v1.4.1/contracts/Safe.sol)
+binds the Safe nonce and gas inputs into that digest. The outer transaction
+hash and sender nonce serve different purposes.
+
+1. Preserve separately pinned schema 2 `--inventory-only` reports at the
+   receipt block and its immediate parent. Require the same policy, confirmed
+   chain, release, Safe and settlement. Archive an exact initial inventory
+   when preparing the operation. If it is older than the immediate parent,
+   use [receipt-pinned capture](#capture-the-two-payout-blocks) while both
+   blocks remain fresh. The ordinary reader selects the current confirmed
+   head. Its two ZZZ reads also need independent agreement. Hold any conflict.
+2. Keep the real transaction and receipt plus independent block logs in a
+   private capture. Verify ancestry, transaction inclusion and finality
+   separately. Unknown earlier transactions, missing parent inventory,
+   simultaneous authority changes or other payouts require manual review.
+3. For a fresh pair, use the linked pair checker above. For separately
+   reviewed historical inputs only, use the three-file comparison below.
+   It leaves ancestry, reader profile, contract identity and evidence
+   completeness to the operator. Never use it to bypass a refused pair.
+   Each input must have its own trusted digest and be at most 1 MiB, without links.
+   Use unedited canonical RPC hex fields, lowercase addresses and decimal
+   strings for full NFT IDs in inventories. Never publish raw wallet data.
+
+~~~sh
+python -I -B rehearsal/popl-offline/rc_safe_settlement.py --before "$PARENT" --before-sha256 "$P_SHA" --after "$END" --after-sha256 "$E_SHA" --capture "$RECORD" --capture-sha256 "$R_SHA"
+~~~
+
+| Capture field | Required input |
+| --- | --- |
+| `schema`, `nft`, `access` | Integer 1 and both reviewed contract addresses |
+| `origin` | Original mint `chain_id` integer 4663 and original `vault` address, including after replacement |
+| `proxy_hash`, `singleton_hash` | Verified 0x-prefixed Keccak runtime hashes from independent code checks |
+| `threshold`, `nonce_before`, `nonce_after` | Positive threshold and two integer Safe nonces from confirmed wallet state |
+| `reviewed_digest`, `parent_hash` | Independently reviewed Safe transaction digest and actual parent block hash |
+| `transaction`, `receipt` | Complete RPC transaction and receipt for the same outer hash, including gas used and ordered logs |
+| `block_logs` | Independently retrieved block logs, sorted and deduplicated by actual log index. Include all Safe, Access and Migration events, NFT Transfer and MetadataUpdate, and ZZZ Transfer to or from Migration. At most 2,048 logs per list. |
+
+Exit 0 requires all selected IDs paid. Reconcile any remaining collection
+debt separately. Exit 2 holds the operation for a failed check, a failed
+inner call, deferred payments, already settled IDs or an untouched suffix.
+Exit 1 means invalid or unsupported evidence. Inspect `selected_by_ordinal`,
+the amounts and both remaining ledgers when a result is available. If a
+receiver moved ownership during the same call, stop for trace review. Use
+the current owner and a fresh simulation before preparing **only unpaid IDs**.
+Neither a Safe event nor an aggregate count is a retry list. The checker
+does not authenticate signatures or reconstruct missing history.
 
 #### Resume an interrupted distribution
 
@@ -3408,6 +3866,48 @@ A missing hash can also occur in a fresh backup. Never infer absence of a
 transaction from age or an empty outbox. Recover the original attempt first.
 See [backup continuity](KEEPER_RECOVERY.md#compare-retained-backups).
 
+### Reconstruct an unsigned keeper on a separate host
+
+**Exercise only.** Use the [isolated RC1 rehearsal](../evidence/popl-offline-20261231/VAULT_RC_CANCEL_DELIVERY_RECOVERY.json)
+to test the journal path without a signer or live RPC. Keep real journals,
+signer recovery material and running services entirely outside the test.
+The sender needs the pinned private synthetic lab fixture and exact RC1
+source bundle. From the repository choose unused output suffixes.
+
+```sh
+LAB=cache-popl-release-pub16/vault-rc1
+python -I -S -B rehearsal/popl-offline/rc_keeper_isolated.py --output "$LAB/kiso42-next"
+python -I -S -B rehearsal/popl-offline/rc_keeper_posix.py --output "$LAB/kpos42-next"
+```
+
+1. The first command is the Windows control. The second prepares a fresh
+   synthetic source and records `input_sha256`, `receiver` and `fence_sha256`
+   in its local `result.json`. Preserve the source receipt separately.
+   Confirm all 38 sources and the release manifest. Transfer only
+   `kit.json` and `rc_keeper_posix_receive.py` through an authenticated channel.
+2. On the isolated Ubuntu receiver, use a temporary unprivileged user with
+   private network and temporary storage. The rehearsal allowed only loopback,
+   256 MiB memory, eight tasks and 180 seconds of unit runtime. Under a private
+   `/tmp/popl-kpos42.XXXXXX` directory (0700), create the two inputs exclusively
+   as 0600. Before execution verify **both** file digests against the sender
+   receipt. Use the independent receipt values as lowercase SHA-256 hex.
+3. Start within 180 seconds of creation. From that directory run
+   `python3 -I -S -B rc_keeper_posix_receive.py --sha256 "$INPUT_SHA256" --fence-sha256 "$FENCE_SHA256"`.
+   Preserve the 600-second overall age and 900-second backup checks. On
+   expiration, stop and prepare a new synthetic run. Never edit clocks.
+4. Require the exact input and receiver digests, lock contention refusal,
+   unchanged lock identity and original files, eight worker phases, intentional
+   exit 73 after saving the hash, wrong-sender, changed-fee and fork refusals,
+   and no submission. Reconcile nonce 8→9 once and spend 12,345 + 3,200,000 =
+   3,212,345 wei. Verify the separate restored postcheck matches the settled
+   journal. Keep only the reviewed receipt outside the disposable environment.
+5. On a discrepancy, retain the original evidence privately, stop recovery
+   and investigate. Do not repair a journal in place. The synthetic stopped-source
+   digest does **not** disable another signer. For a real loss, independently
+   establish old signer exclusion, authenticate the newest complete backup,
+   verify pending state and fees against the canonical chain and obtain separate
+   adoption approval. See [production recovery](KEEPER_RECOVERY.md#restart-and-custody).
+
 ### Recover interrupted maintenance across days
 
 Use the [incident checklist](KEEPER_RECOVERY.md#multiple-interruptions-on-one-journal)
@@ -4595,9 +5095,11 @@ and gas. It adds no withdrawal power or economic-parameter change. See the
 
 For the complete permission map, see [who can call each class of function](ACCESS_PERMISSIONS.md).
 Holder reward claims stay owner-controlled. Fresh custody5 restricts terminal
-principal allocation and direct distribution to your governance wallet, which
-pays each batch's gas. Keep keeper principal_distribution disabled; do not put
-the governance key on its server. Old custody4 jobs/journals remain historical.
+principal allocation and direct distribution to governance. For an EOA it
+pays gas directly. For a contract wallet check the actual outer sender and
+any separately reviewed reimbursement. The recipient needs no gas for an
+automatic payment. Keep keeper `principal_distribution` disabled and keep
+governance keys off that host. Old custody4 jobs/journals remain historical.
 
 ## Pool, positions and pause: what each control means
 
@@ -6813,11 +7315,49 @@ reconciliation. Never postpone revocation while waiting for a receipt.
 
 The [isolated Ubuntu record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/ubuntu-key-rotation-20261124/REVIEW.md)
 verifies the revocation-before-execution branch and separate replacement journal.
-Recovery can clear the original pending hash and book reverted gas, then the same
-cycle can correctly report unauthorized new work. Check durable state and receipt
-logs; do not interpret that final role error as permission to resend. Recovery
-without old encrypted signing files and full supervisor/off-host fencing remain
-separate. Revoking a protocol role does not secure the compromised EOA itself.
+That earlier worker could report unauthorized new work in the cycle that
+settled a receipt. In RC1, settling the saved transaction ends the cycle.
+A later role check may fail. Check the original receipt and journal before
+attributing any error to a submission. Never resend on a role error.
+Revocation cannot secure the old account. Recovery without the original
+signing files and actual host fencing require separate proof.
+
+#### Compare RC1 keeper rotation records
+
+Use the [offline checker](../rehearsal/popl-offline/rc_keeper_rotation.py)
+after immediate containment. It covers one recorded direct Vault rebalance
+or harvest, an old grant revoked before a separate replacement grant and
+an unused replacement sender. It requires the old transaction to precede
+the replacement grant for a match. If it landed later, keep the service
+stopped and reconcile it manually. A protected revert still costs gas.
+An ordinary harvest can succeed after revocation.
+
+1. Independently confirm the old host and its restart paths are fenced.
+   Keep the reviewed record digest separately. Preserve the old journal.
+2. Collect two independent private JSON records using the exact schema in
+   the checker header. Use a common confirmed head and at least 12
+   confirmations or the stronger configured requirement. Verify canonical
+   headers, both grants, complete role history, every bucket, transaction
+   indexes, inclusion timestamp, actual gas and the original fee policy.
+   Include both effective permissions and stored grants, latest and pending
+   nonces, and all observation fields after any required resets.
+3. Independently pin each file and its source. Use unsigned integers in
+   base units, wei, gas, UNIX seconds and lowercase hex addresses and
+   hashes. Supply unprefixed 64-digit SHA-256 pins. Each file is at most
+   1 MiB. This check covers chain 4663, zero-tip type 2 transactions
+   with posting costs included. Review tighter actual limits separately.
+
+~~~sh
+python3 -I -B rehearsal/popl-offline/rc_keeper_rotation.py --capsule "$RC1" --first "$A" --first-sha256 "$A_SHA" --second "$B" --second-sha256 "$B_SHA" --fence-sha256 "$FENCE_SHA"
+~~~
+
+**Exit 0** means the projections agree within that scope. Independently
+check source origins and fencing. Compare the original sender's UTC spend
+day and cost with its journal. The new sender starts with separate state.
+**Exit 2** identifies a hold. **Exit 1** rejects the inputs or release.
+If either check fails or the case falls outside this scope, retain the
+evidence and reconcile it before proceeding. No result authorizes a restart,
+changes a role, writes a journal or replaces the reset procedure above.
 
 
 One human may operate both roles, but reusing the same signing key removes this
@@ -8302,6 +8842,12 @@ Small receipts carry to20raw-unit baskets. The existing share/membership barrier
    by asset and ledger. Check principal and both LP positions independently.
    See the [isolated two-holder check](CLAIM_PLANNING.md#two-holders-and-an-interrupted-selection).
 
+The [single-run follow-up](../rehearsal/popl-offline/rc_claim_single.py)
+grouped static reads in the local fixture only. It paid the same 134
+entries in five successful simulated batches. Never assume a fixed
+batch count or raise the 12M limit to fit a selection. Retain the full
+20% padding and recheck each actual wallet envelope.
+
 ### Verify claims from a contract wallet
 
 For a saved RC1 claim preview use the original `next_batch` draft and
@@ -9079,7 +9625,9 @@ completeness. Actual storage/off-host/host recovery still requires qualification
 
 A backup can pass `history-recovery.py verify` without a restore receipt or
 external code catalogue. Before reconnecting a restored V12 reader, check
-all three together with [the offline reviewer](../scripts/review-history-restore.py)
+all three together. For the corrected RC1 package follow
+[its restore procedure](#restore-the-corrected-rc1-reader) below.
+For the original reader use [the offline reviewer](../scripts/review-history-restore.py)
 in the matching review checkout. This additional check is for exact-accounting
 V12 readers using batched reads, an external catalogue and checkpoint 2 or 3.
 It does not replace backup verification or change a running release.
@@ -9115,6 +9663,42 @@ during the check. Use a separate working copy for later indexing.
   or extend history in a separate reviewed workflow. Keep the full day.
   Never edit the bundle, backdate the tip or reuse a previous runtime pin.
 
+#### Restore the corrected RC1 reader
+
+For [unified RC1](#verify-unified-history-and-restoration), use its own
+restore command. Use this branch only for the [separately verified dual-price reader](#check-the-corrected-dual-price-reader).
+The original checkout reviewer imports its own reader and can refuse a
+valid archive produced by this package. Keep historical packages with their
+original tools. Never repoint an old checkpoint at the corrected reader.
+
+On a private stopped copy, set `READER` to the reviewed package directory
+and `PRIVATE` to its approved read configuration. Use distinct new archive
+and restore directories. Stop on any nonzero exit. Record `BACKUP_SHA`
+from the successful backup and `RESTORE_SHA` from the restore independently.
+Use the separate catalogue, Vault and runtime pins described above.
+
+~~~sh
+python3 -I -B rehearsal/popl-complete/rc1_reader.py --verify "$READER" || exit 1
+tool="$READER/service/scripts/history-recovery.py"
+python3 -I -B "$tool" backup --config "$PRIVATE" --output "$ARCHIVE" || exit 1
+printf 'Enter the independently retained backup digest > '
+read -r BACKUP_SHA || exit 1
+python3 -I -B "$tool" verify --bundle "$ARCHIVE" --manifest-sha256 "$BACKUP_SHA" || exit 1
+python3 -I -B "$tool" restore --bundle "$ARCHIVE" --manifest-sha256 "$BACKUP_SHA" --output "$NEW_RESTORE" || exit 1
+printf 'Enter the independently retained restore receipt digest > '
+read -r RESTORE_SHA || exit 1
+python3 -I -B "$tool" verify --bundle "$NEW_RESTORE" --manifest-sha256 "$BACKUP_SHA" || exit 1
+python3 -I -B rehearsal/popl-offline/rc_wallet_restore_review.py --reader "$READER" --restored "$NEW_RESTORE" --manifest-sha256 "$BACKUP_SHA" --receipt-sha256 "$RESTORE_SHA" --catalogue "$CATALOGUE" --vault "$VAULT" --vault-code-hash "$VAULT_HASH"
+~~~
+
+Check the returned tip, full 86,400-second history, checkpoint and runtime
+inventory against the independent record. Preserve the archive, restore and
+catalogue unchanged. Rebind reviewed file paths only on a separate working
+copy. Compare confirmed ownership, LP, claims, prices and both earnings
+windows at matching blocks. Repeat the final review on the preserved files.
+A refusal requires investigation. Do not retry with a different reader,
+shorten the history or edit a receipt. No service restart is part of this check.
+
 #### Collection-scale history rehearsal
 
 The [controlled 1,000-NFT record](https://github.com/ABEF/AAA/blob/fdd599c7698d0e1c0709a4a8b50130e5557ba508/reports/history-scale-rehearsal-20261116/REVIEW.md) checks
@@ -9142,6 +9726,36 @@ provider, admission work, posts and latency. Keep existing bounds and fail close
 if the workload cannot finish. Review restored paths and canonical coverage before
 separately authorized adoption. Off-host/Unix, maximal currencies/buckets/lineage,
 lifetime history and independent operating approval remain open.
+
+### Compare RC1 history with an independent provider
+
+For [unified RC1](#verify-unified-history-and-restoration), use its matching
+launcher. The standalone RC1 reader omits the separate audit module. Use the
+[pinned audit launcher](../rehearsal/popl-offline/rc_history_review.py)
+from a trusted checkout and the [verified reader](#check-the-corrected-dual-price-reader)
+containing `READER.json`. Keep the operator principal package separate.
+Obtain the SHA-256 of each exact private configuration file at review time.
+Use lowercase hex without `0x`. The [provider file](HISTORY_AUDIT.md#configure-and-run)
+also contains a distinct independence review digest. Choose a public,
+non-sensitive provider label. Never put endpoints or keys on the command line.
+
+~~~sh
+python -I -B rehearsal/popl-offline/rc_history_review.py --reader "$READER" --config "$PRIVATE" --config-sha256 "$PRIVATE_SHA" --audit-rpc-config "$AUDIT" --audit-rpc-config-sha256 "$AUDIT_SHA" --controller "$CONTROLLER" --from-block "$START" --to-block "$END" --output "$NEW_RECEIPT"
+~~~
+
+Supply the configured controller address and inclusive decimal block heights.
+Review contiguous windows of at most 128 blocks per controller. Keep the
+[existing source limits](HISTORY_AUDIT.md#coverage-limits-and-release-use).
+Write a fresh receipt outside the package, database, sidecars and catalogue.
+Require exit 0, `matched` and the printed receipt digest. Verify that digest
+against the saved file. Exit 2, mismatched data or missing evidence requires a
+hold. Resolve the cause and review a new copy. Preserve the originals.
+
+Check each numbered header and every configured emitter, including blocks
+that share a timestamp. An interior one-second change can alter the 86,400-second
+total while lifetime totals agree. A missing pair of events can also replay
+consistently against the local database. Reconcile a conflicting interval
+before serving it or admitting a checkpoint. Do not patch balances by hand.
 
 ### Serve processed earnings and current-price values
 
@@ -9772,6 +10386,92 @@ to distinguish them. Receipt of an ERC-4906 notification does not prove a
 marketplace fetched the new metadata. Never repeat an LP action to refresh
 a picture.
 
+**After parking or resuming**, read `Vault.group(bucket)`, the actual legs
+and deposit flags at the same confirmed block. A parked bucket has no
+open main or residual. Its activated NFTs show `Lifecycle = LP parked`,
+`valuation_available = false` and null USD value. Their weight, shares
+and claims persist. A price outage can also show fallback artwork, so
+check the lifecycle label. Dormant NFTs stay dormant. After a successful
+resume verify the new main, mark, tier and unchanged holder shares. The
+deposit flag can remain disabled. Reopening deposits is a separate decision.
+
+In the [RC1 rehearsal](../evidence/popl-offline-20261231/VAULT_RC_SERVICE_CONTINUITY.json)
+neither operation emitted a metadata notification. Check the optional
+watcher's next confirmed scan. Reconcile any pending refresh first. For
+missing notifications, anyone can separately call
+`NFT.refreshMetadataRange(firstOrdinal,lastOrdinal)` after review, using
+inclusive minted ordinals in groups of at most 50, such as `1,50` then
+`51,100`. Stop at the actual minted count. Match each emitted ID against
+the ordinal mapping and check marketplace pickup separately. Follow
+[direct refresh recovery](#recover-a-direct-metadata-refresh) after an
+interruption. A refresh never reinvests principal or repairs a price feed.
+
+### Check indexed artwork against confirmed metadata
+
+Compare the **description, lifecycle and traits** even when the image is
+identical. A parked position can resume without changing its picture.
+Payment also changes the description of an exited NFT. The [RC1 replay](../evidence/popl-offline-20261231/VAULT_RC_CANCEL_DELIVERY_RECOVERY.json)
+found 999 changed metadata pairs across 1,000 unchanged pictures. Claims
+and principal status still come from the confirmed contracts.
+
+For an independently authorized, deployed candidate, confirm the NFT contract,
+network, fixed order, root and provider first. Preserve the exact bytes of
+one [Get NFT](https://docs.opensea.io/reference/get_nft) response between
+two confirmed reads on the same canonical branch. Record the status and UTC
+observation time. Verify both hashes again after the second read. If a
+replacement is in preparation, resolve the canonical collection first.
+Never save request credentials with the evidence.
+
+Use two separate private UTF-8 JSON files, each at most 1 MiB, with
+independently captured lowercase SHA-256 digests, no links and no duplicate
+keys. Use the original response body and the following exact record fields.
+
+| Record fields | Expected values |
+| --- | --- |
+| `schema`, `chain_id`, `contract` | Integers 2 and 4663, actual NFT address as 0x plus 40 hex digits |
+| `identifier`, `ordinal` | Full positive uint256 decimal **string**, integer 1–1,000 |
+| `path` | `/api/v2/chain/robinhood/contract/<lowercase address>/nfts/<identifier>` |
+| `http_status`, `observed_at` | HTTP status integer and UTC Unix seconds |
+| `before`, `after` | Each contains exactly the seven fields below |
+| `number`, `hash`, `timestamp` | Confirmed RPC height, lowercase 0x block hash, block UTC seconds. Use increasing heights and distinct hashes bracketing the GET. |
+| `evm_number` | Independently observed Solidity `block.number` at that RPC hash as an integer |
+| `token_at_ordinal`, `mint_ordinal_of` | `NFT.tokenAtOrdinal(ordinal)` as a decimal string, `NFT.mintOrdinalOf(identifier)` as an integer at that hash |
+| `token_uri` | Full decoded `NFT.tokenURI(identifier)` string, retaining its data URI prefix and base64 |
+
+Use a verified read-only NUMBER probe at each pinned block for `evm_number`.
+The value may repeat across different RPC blocks. Do not copy it from the
+metadata under review or infer it from RPC height. Stop if the witness is
+unavailable. [Arbitrum block numbering](https://docs.arbitrum.io/arbitrum-essentials/arbitrum-vs-ethereum/block-numbers-and-time).
+The ordinal checks matter because 521, 955 and 1,000 share the same base art.
+
+```sh
+python -I -B rehearsal/popl-offline/rc_market_observation.py --record "$RECORD" --record-sha256 "$R_SHA" --response "$BODY" --response-sha256 "$B_SHA"
+```
+
+The offline tool compares the ERC-721 identity, exact name, description,
+trait names and typed values, lifecycle and original image path. Require
+explicit unrestricted listing flags. An optional `--gateway "$REVIEWED_HOST"`
+allows the exact HTTPS host and `/ipfs/<CID>/<filename>` path. A rewritten
+[image URL](https://docs.opensea.io/changelog/nft-image-url-changes) needs
+independent review. Never edit a stored response to force a match.
+
+- **0** means the compared display fields agree. Prices can change within a
+  tier. This result cannot authenticate the records, verify continuous NAV,
+  prove gateway availability or approve marketplace delivery. Check the image
+  bytes against the reviewed content and inspect the actual indexed page.
+- **2** means hold for review. On a head change, payment in the interval,
+  stale display or RPC disagreement, retain the attempt and capture again
+  after confirmation. A [queued refresh](https://docs.opensea.io/reference/refresh_nft_metadata)
+  still needs a subsequent read. This command never requests one.
+- **1** means stop on invalid files, pins or unsupported data. Resolve the
+  discrepancy at the source. Keep all private captures outside Git.
+
+The lab root differed from the reviewed content root and was correctly
+refused. The browser compared artwork separately by filename and digest.
+The 16 positive comparisons use synthetic CAR-root snapshots. The local
+client received HTTP 403 on anonymous catalogue reads. Live authentication,
+content delivery, indexing and time to refresh remain open.
+
 ### Artwork content and marketplace refresh
 
 The current artwork revision replaces Vertical ribs with **Twin circuit routes**
@@ -9935,6 +10635,48 @@ exported the source, imported the NFT header and two IDs and aborted before
 funding. The corrected branch released the original NFT and paid four
 reward entries to the beneficiary. Funded abort still needs restoration
 of every funded leg before completion.
+
+#### Compare owners and permissions before commit or recovery
+
+A completed holder scan can disagree with an approval scan. Preserve
+ordinary planning pages before freezing and paired ordinary pages after
+freezing. For commit take the frozen ordinary and final permission pages
+at **one confirmed anchor**. For abort, retain the original frozen pages
+and take fresh `--aborting` permission pages for both peers after cancellation.
+Do not start a new ordinary importer scan on a cancelled destination.
+
+~~~sh
+python -I -B rehearsal/popl-offline/rc_holder_check.py --review "$PRIVATE_REVIEW" --review-sha256 "$REVIEW_SHA"
+~~~
+
+The private JSON manifest has these exact fields. Keep its independently
+recorded lowercase SHA-256 digest separate.
+
+| Input | Meaning |
+| --- | --- |
+| `schema`, `operation`, `chain_id` | Integer 1, `commit` or `finishAbort`, integer 4663 or isolated 31337 |
+| `source_creation`, `destination_creation` | Independently verified creation heights of the two NFT contracts, as integers |
+| `planning_snapshot`, `frozen_snapshot`, `final_snapshot` | Three independently reviewed snapshot digests in that order. Use `zzz_ops.holder_preflight.digest` on the entire `page.snapshot` or `page.inventory.snapshot` object. |
+| `planning`, `frozen`, `approvals` | Three arrays of 1–1,000 file references, all pages and all operator parts |
+| `history`, `corroborating_history` | One file reference each for two independent complete histories, direct or joined. Start at the earlier creation height. |
+
+Each file reference has exactly `file` and `sha256`. Example shape
+`{"file":"frozen-01.json","sha256":"<64 lowercase hex digits>"}`.
+Use distinct neighboring regular JSON files, no links or subdirectories.
+Hash file bytes exactly. Snapshot hashes instead use sorted compact JSON,
+UTF-8 without a trailing newline. Limit each file to 2 MiB, the three
+page groups combined to 16 MiB and each history to 3,000 logs. Stop if
+any bound is exceeded. Never shorten the approval period to fit.
+
+Commit needs phases 1/2 and import cursor `minted_count + 1`. Abort
+needs the same attempt, a later observation in phases 6/7 and may follow
+a partial import. Exit 2 holds for review, including a changed owner,
+ID or code, missing history, grants, incomplete import or an unresolved
+contract holder. Resolve the specific discrepancy and rescan at a fresh
+anchor. Exit 1 means invalid input. Exit 0 means the supplied files
+agree. Verify actual escrow release, beneficial ownership, pending transfers,
+canonicality and full backing separately. The tool cannot cancel a grant,
+approve retirement or authorize an abort. See [holder recovery](HOLDER_PREFLIGHT.md#freeze-final-review-and-recovery).
 
 ### Size a paused V12 replacement
 

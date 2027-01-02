@@ -177,9 +177,10 @@ Check the fixed Migration/module/access
 binding, and consistent `Access.lpExitStarted()` / `Migration.exitPhase()`.
 Recovery of an already-saved transaction remains first. Once exit starts, the
 keeper schedules no range change, rebalance, compound or standalone harvest,
-even after ordinary unpause. It may still process previously earned LP/royalty
-conversion and separately configured buyback reserves while ordinary controls
-permit. Governance alone starts exit and closes every funded bucket. On historical custody4 or earlier only, the optional
+even after ordinary unpause. It may still process earned LP conversion
+and separately configured buyback reserves while ordinary controls permit.
+Current royalties stay in each admitted original currency. No royalty swap
+worker is required. Governance alone starts exit and closes every funded bucket. On historical custody4 or earlier only, the optional
 `principal_distribution` worker allocates and directly delivers principal
 in bounded batches, including while paused; it never initiates or closes LP.
 It is disabled by default and is not enabled on any installed service here.
@@ -274,6 +275,11 @@ For the [RC1 identity check](OPERATOR_MANUAL.md#check-the-rc1-keeper-before-reco
 verify the Vault runtime even when every keeper source and contract address
 matches. Keep old packages with their own release. The offline reorg
 exercise used synthetic local state and cannot certify a second host.
+
+[Windows and isolated Ubuntu reconstruction](OPERATOR_MANUAL.md#reconstruct-an-unsigned-keeper-on-a-separate-host)
+covers a synthetic unsigned transfer and interrupted settlement. Its stop
+witness is a test input. Require independent proof that the old signer
+cannot act before any real takeover.
 
 ## Restart and custody
 
@@ -587,6 +593,23 @@ second-host fencing, production adoption or release approval.
 
 An unused signer can explicitly bootstrap using `python -m keeper.monitor --config REVIEWED_CONFIG --initialize-state`. This never signs; it requires reviewed deployment pins, a fresh head and zero latest/pending nonces, and refuses existing state. Legacy state without a nonce checkpoint requires reviewed migration, never deletion or a blind nonce insertion.
 
+### Empty reads after a reset
+
+Follow [the reset block procedure](OPERATOR_MANUAL.md#verify-the-reset-block-before-resuming)
+even if the bucket reads empty. The old loop could acknowledge a read from
+before the reset at the same timestamp. Check number, hash, time, depth and
+the latest tip independently. Preserve pending transactions and never carry
+a journal across the separate source change by editing its identity.
+
+With the [integrated guard](OPERATOR_MANUAL.md#verify-the-integrated-keeper-candidate),
+also check the newest confirmed receipt at the quote and after estimation.
+A provider can prove the reset yet lag a later payment. Preserve the journal
+and wait for a fresh canonical read on missing or conflicting evidence.
+A verified observation appearing after the empty check requires writer
+reconciliation and a new reset review. Check pending work first. The
+[Ubuntu restart evidence](KEEPER_REHEARSALS.md#verify-the-integrated-reset-guard-on-ubuntu)
+uses synthetic receipts only and grants no operating migration approval.
+
 ### Multiple interruptions on one journal
 
 1. Fence the other writer. Match sender, release, state, last canonical anchor
@@ -639,6 +662,14 @@ can succeed after revocation if its own guards permit. Recover the original hash
 and original fee policy; no new transaction is needed to read its result.
 Unknown/hashless submissions remain unresolved work, not permission to delete,
 reset nonce, reinitialize the old journal or repeat the action from a new wallet.
+
+For RC1, [compare independently retained rotation records](OPERATOR_MANUAL.md#compare-rc1-keeper-rotation-records)
+before resuming ordinary work. The original sender pays for its included
+operation even if it reverted. Receipt settlement ends the RC1 cycle.
+Read the saved outcome before interpreting a later role error. Preserve
+both journals, reconcile any later old-key inclusion manually and require
+independent fencing evidence. Agreement between records alone cannot
+authorize restart.
 
 Before restarting, check [the observation window at key replacement](OPERATOR_MANUAL.md#pending-transactions-during-keeper-key-replacement).
 The bucket can retain ready evidence across a role change. A new worker must

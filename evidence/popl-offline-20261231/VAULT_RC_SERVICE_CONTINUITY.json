@@ -1,0 +1,618 @@
+{
+  "assembly": {
+    "contracts_source": "a60e11685371a25336233d0fde38b11a4b483a54",
+    "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+    "website_source": "2a2c672c01c304c2a4302edf031c43863b210584"
+  },
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "cross_checks": [
+    "All seven physical claim drafts and seven synthetic receipts match the retained run byte for byte. Original first six summaries used retained draft markers. Fresh planning includes new discovery counters. All seven estimates, padded ceilings, payouts, recipient totals and liability comparisons match.",
+    "The restored SQLite file matches the archive exactly. Five source versus backup byte differences at offsets 18, 19, 27, 43 and 95 are confined to the header. Schema, row multisets and applicable row IDs match across 248 rows. Both integrity checks pass. Only the independently checked configuration identity changes across the 128 comparable wallet responses.",
+    "Each fee case is independent. A reverted rebalance and a successful public harvest after revocation still cost the previous key gas. The revised CLI also checks two distinct buckets under 30 confirmations with a different charged fee and stops an old transaction ordered after the grant.",
+    "Pinned offline Forge and solc used the same RC1 seed as the earlier three-ordinal lifecycle case. One completed two-position park and same-pool resume, with deposits disabled. Ownership, bucket, shares, contributions, weight and activation ordinal match for each ordinal before parking, during parking and after resume. Full log checked independently against the order CSV. Only explicit range refreshes emitted metadata updates."
+  ],
+  "deployment": false,
+  "initial_metadata_reader": {
+    "code": "0993a6b455f013d4acd05f102791aecd2fea670485868243324935484ec33a81",
+    "log": "772d46175bc2cb9726a4f1bfb8e52c5fafba98e57e92afeb9b4c847a72871f92",
+    "script": "98584281ac671473325d006af53acceea47ef6c7c415cb68ee855be7192207a5"
+  },
+  "logical_database_comparison": {
+    "archive_matches_restore": true,
+    "differences_below_first_100_bytes": true,
+    "differing_byte_count": 5,
+    "rows": 248,
+    "schema_objects": 7,
+    "source_restore_schema_and_row_multisets_match": true,
+    "sqlite_integrity_ok": true,
+    "sqlite_wal_bytes_at_source": 0,
+    "tables": 3
+  },
+  "metadata_negative_checks": {
+    "held": [
+      [
+        "park presented as exit",
+        "Artwork"
+      ],
+      [
+        "resumed with stale parking",
+        "Artwork"
+      ],
+      [
+        "null changed to zero",
+        "Value"
+      ],
+      [
+        "lost royalty eligibility",
+        "Principal"
+      ],
+      [
+        "principal already distributed",
+        "Principal"
+      ],
+      [
+        "incorrect artwork",
+        "Artwork"
+      ],
+      [
+        "duplicate ordinal",
+        "Sequence"
+      ],
+      [
+        "missing final ordinal",
+        "zip() argument 2 is longer than argument 1"
+      ]
+    ],
+    "method": "Private output mutations under recalculated file hashes. No repeat EVM execution."
+  },
+  "method": "Sorted ASCII JSON with two-space indentation and final LF per receipt. Earlier script identities inside rotation stay with that first run. See rotation_checks for later validation changes. Clean wallet fixture pins and original refusals remain in the previous record.",
+  "package": [
+    "P06",
+    "P16",
+    "P17",
+    "P18",
+    "P19",
+    "P20",
+    "P21"
+  ],
+  "previous_evidence": {
+    "evidence/popl-offline-20261231/VAULT_RC_WALLET_AND_RESTART.json": "8a6910c57aab46197a6ced898039b5e3d5016d75e66795461791814096f74867"
+  },
+  "prior_attempts": [
+    "The earlier scalar claim rehearsal hit its local ceiling. This one uses fixture-only helper grouping and retains the original process interruption evidence.",
+    "The first recovery preparation stopped on a copied historical pin. The original reviewer failed history verification on the corrected package. Neither original files nor package pins were changed.",
+    "The keeper comparison needed additional checks on control independence, transaction order, deadlines, minimum liquidity and gas. Preserved the original 20 refusals and three modeled cases. Only the changed checker has the 16 additional comparisons and three follow-up CLI combinations.",
+    "The original metadata postprocessor incorrectly expected Operating while parked. The canonical lens reports LP parked. Corrected the comparison and checked the original successful EVM capture without repeating it."
+  ],
+  "production_approved": false,
+  "receipt_sha256": {
+    "claims": "e7b2965237ecfa70560d717c7a3a8b88380c2bcf9ced77acad8302ac62d4ffa4",
+    "metadata": "5e1db3cb4ce3ab0a763b853a651c6a81407dd68c9a61eb8811eb8465c2ed0313",
+    "rotation": "4488c6b2ec056cb30128ca2857b532a513efbfe7ca88cd9cc693b851cb5b4485",
+    "rotation_checks": "ccfef7fb11411eac21743926259dfa8b9a7d484eb9c8ab245e1f34128a8361d3",
+    "wallet": "9a58ba622d618aff94ac87d1aa55e0b836af8061e0e4672c7033f0352da221be"
+  },
+  "records": {
+    "claims": {
+      "active": 1000,
+      "anvil": "d438383b871c726407ecc5829279bea44ceac63a712be9e010813ca0a15434b6",
+      "bundle": "743bb4006b3ca664f5993475958a9748e64ae37aa92db15666d0a8e3d1ce2400",
+      "claim_cap": 12000000,
+      "claim_padding_percent": 20,
+      "deployment": false,
+      "graph": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+      "headers": 14,
+      "joined": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+      "js": "4ba685ba114414618d43c2912feabf9a8bd20d7e96669523eb491faa8cb44216",
+      "local_call_ceiling": 13000,
+      "local_calls": 10616,
+      "original": "337034b8c8b7a113c7b2ba74235f945b851d611c9c80091879a7f8a8996d5a2a",
+      "positions": 2,
+      "previous": "8a6910c57aab46197a6ced898039b5e3d5016d75e66795461791814096f74867",
+      "prior": "7c54306113c063756529c24a7db312deb7bce9354a1449e5f6a85f50bceb6537",
+      "production_approved": false,
+      "result": {
+        "balances": 264,
+        "default_selected": 0,
+        "draft_and_receipt_sha256": "a257f732f2cd34eb2d4f6a2c11fc80f4cd50a7d8392ef0c573f2eb9e1032190c",
+        "liabilities": 67,
+        "opening": 134,
+        "ordered_paid_sha256": "9834ee7a1ab2e7efdf84468f975fc0e6d165441d41b241f5931558c5c2ed8cc4",
+        "paid_once": 134,
+        "plans": [
+          {
+            "draft_sha256": "f0a5d8e58307357946d993aaae1bdde32e7383571b328dfdbc7b34b652b6b160",
+            "estimate": 5971466,
+            "padded": 7165760,
+            "rechecked": 2,
+            "requested": 32,
+            "selected": 32,
+            "unavailable": 0,
+            "unknown": 0
+          },
+          {
+            "draft_sha256": "af15a846fabd7f2de6fc25b92fd6f9315f9cf2a3f4962949dac650d1a8c1b33f",
+            "estimate": 5971466,
+            "padded": 7165760,
+            "rechecked": 0,
+            "requested": 32,
+            "selected": 32,
+            "unavailable": 0,
+            "unknown": 1
+          },
+          {
+            "draft_sha256": "c5dd301c3d62f6f11ca4db8105a6fb8d39de2e6e8e10c9bf53dcee5973f95a1e",
+            "estimate": 5222099,
+            "padded": 6266519,
+            "rechecked": 0,
+            "requested": 32,
+            "selected": 32,
+            "unavailable": 0,
+            "unknown": 0
+          },
+          {
+            "draft_sha256": "c82cf90e84c795c01f9675a6691f832825a2902feb054e2bddbb1f2fdc36238f",
+            "estimate": 5222099,
+            "padded": 6266519,
+            "rechecked": 0,
+            "requested": 32,
+            "selected": 32,
+            "unavailable": 0,
+            "unknown": 0
+          },
+          {
+            "draft_sha256": "7e73b0af29188efa78fd8509590332c5ff155150c09ae75d4854c0e9de2eedd0",
+            "estimate": 6075047,
+            "padded": 7290057,
+            "rechecked": 0,
+            "requested": 32,
+            "selected": 32,
+            "unavailable": 0,
+            "unknown": 0
+          },
+          {
+            "draft_sha256": "0681267006e0ba79d1458afb949979f90a57e0d371e77eefc857c7a98215156d",
+            "estimate": 4727561,
+            "padded": 5673074,
+            "rechecked": 0,
+            "requested": 32,
+            "selected": 32,
+            "unavailable": 0,
+            "unknown": 0
+          },
+          {
+            "draft_sha256": "12d339288408304283d734c87704526e9e4eeac528ab19cb4fa3ff3e9620204c",
+            "estimate": 917986,
+            "padded": 1101584,
+            "rechecked": 0,
+            "requested": 6,
+            "selected": 6,
+            "unavailable": 0,
+            "unknown": 0
+          }
+        ],
+        "protected_sha256": "274cd05eff892b7d53f94344f32aeac7fe0af78bd9b653aacd779ec810f0b1a7",
+        "receipts": [
+          {
+            "events": 0,
+            "paid": 0,
+            "requested": 32,
+            "trace_sha256": "88e4eb727c1accb5da05da40efcc00ca046ecebd293ee1b6661f08573d891882",
+            "verified": "outer_not_successful"
+          },
+          {
+            "events": 63,
+            "paid": 32,
+            "requested": 32,
+            "trace_sha256": "fa847eeced65b09f872711cf9ab2addc3cd7d9bbeb16b9805132c3d7d8938368",
+            "verified": "events_match"
+          },
+          {
+            "events": 0,
+            "paid": 0,
+            "requested": 32,
+            "trace_sha256": "c67480c2946961ba4707e162018269c912a3299da0300bfd89d91cee3e546aa9",
+            "verified": "outer_not_successful"
+          },
+          {
+            "events": 65,
+            "paid": 32,
+            "requested": 32,
+            "trace_sha256": "ce974a8de30c50543e16c48617f255926eabf2a0669f9f5a8f367d81dc550149",
+            "verified": "events_match"
+          },
+          {
+            "events": 63,
+            "paid": 32,
+            "requested": 32,
+            "trace_sha256": "986b385bc31dca9a75e99f28e2f7bdd03648160e6883f9e562709416f52619bf",
+            "verified": "events_match"
+          },
+          {
+            "events": 65,
+            "paid": 32,
+            "requested": 32,
+            "trace_sha256": "b8c30a96c6fbb1b74d449f4b95b9d22073808dad6f4a09864ee4f166a60e9508",
+            "verified": "events_match"
+          },
+          {
+            "events": 13,
+            "paid": 6,
+            "requested": 6,
+            "trace_sha256": "da71582c25e56aea9390b629e0d2415850e7e9b7366aa9a54df7297fc4a96f70",
+            "verified": "events_match"
+          }
+        ],
+        "remaining": 0,
+        "stage": "single_process",
+        "stale_owner_rejected": 32,
+        "static_proofs": {
+          "answered": 6835,
+          "bindings": 23,
+          "cohorts": 15,
+          "helper_calls": 61,
+          "inventory": 23,
+          "scalar_controls": 481,
+          "static_rows": 6835
+        },
+        "transferred_remaining": 35,
+        "unavailable_index": 13
+      },
+      "review": "d937a1d2e5fe0e90a54508fe29e834ff177a5b1a325339f4776f54988e75f11c",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "runtime_map": "668c6ed8cc22655bbc639d66765da9c0676f8048f7dab45df1c6e75d5fe3d2c5",
+      "scope": "One owned process. Fixture-only grouped RC1 reads. Node JS, Python planner. Two synthetic EOA holders. Anvil call traces, empty headers and synthetic receipts. No signature, public network, actual inclusion, fee, browser DOM, wallet extension or live provider proof.",
+      "script": "c60381bf7f7415ab5a7547fd9da8849d9e121bc885fc2e35387de0681e9cf440",
+      "sealing": false,
+      "seed": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "tree": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+      "vault": "fe3eea8c4aa2245e732498d248d6eee7fa1325a965096a8b89d384cc17157596"
+    },
+    "metadata": {
+      "artwork_source": "ed069ee864701930b2f90aaaf7044258ab51db439f03a3b5594eb857607760d8",
+      "automatic_metadata_events": 0,
+      "capture": "772d46175bc2cb9726a4f1bfb8e52c5fafba98e57e92afeb9b4c847a72871f92",
+      "config": "33badfb982174f3e61e9943132d049e45a7683490e53402d0dac4e9539dce2e8",
+      "deployment": false,
+      "harness": "0993a6b455f013d4acd05f102791aecd2fea670485868243324935484ec33a81",
+      "invalid_ranges_rejected": 4,
+      "order_csv": "39db3d009bcd627c96871194dccf3ccf817cc15987f207add1ddf4d7ab1560cd",
+      "order_hash": "971234fbc413a456b1c55820f805b7e4026206930c37c8bc7ef10a89353f3646",
+      "production_approved": false,
+      "public_transactions": 0,
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "root_sha256": "d178c05a74760f916a49b7607cc10cd19915f9bd310b82696a2ab9d53e705daf",
+      "scope": "Synthetic RC1. In-harness tokenURI call costs only. No cold RPC, content hosting, service or marketplace qualification.",
+      "script": "3bea9016aaac5365ce9a177040c81bb09eecdb2832a13fa5bea737538e5d35b3",
+      "sealing": false,
+      "shared_inventory": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+      "stages": {
+        "parked": {
+          "batches": 20,
+          "evolution": {
+            "Dormant": 1,
+            "Valuation unavailable": 999
+          },
+          "individual_notifications": 1000,
+          "maximum_observed_call_gas": 557666,
+          "rarity": {
+            "Commun": 600,
+            "Legendary": 100,
+            "Rare": 300
+          }
+        },
+        "resumed": {
+          "batches": 20,
+          "evolution": {
+            "Activated": 999,
+            "Dormant": 1
+          },
+          "individual_notifications": 1000,
+          "maximum_observed_call_gas": 939198,
+          "rarity": {
+            "Commun": 600,
+            "Legendary": 100,
+            "Rare": 300
+          }
+        }
+      },
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+      "template": "9fee32db68477ce57ee35bbb90db8ffa727e86f74b73e254b4056eacd5ab0eaf",
+      "unchanged_rights": "db8dee07add8dfee705754a512690bd075ccc0ffbf818726e832a1afbc3d33e4"
+    },
+    "rotation": {
+      "cases": [
+        {
+          "action": "rebalance",
+          "before_revocation": true,
+          "cross_sender_refused": true,
+          "index": 0,
+          "old_sender_charge": 3200000,
+          "paid": true,
+          "prior_failures_unchanged": true,
+          "settled_digest": "05173ede2a7b2d9267c317c0df5ff3b2ea6e002c7deef896282356d1eaaf3128",
+          "unknown_role_after_settlement": true
+        },
+        {
+          "action": "rebalance",
+          "before_revocation": false,
+          "cross_sender_refused": true,
+          "index": 2,
+          "old_sender_charge": 3200000,
+          "paid": false,
+          "prior_failures_unchanged": true,
+          "settled_digest": "07a0ae9efd356bb3af18a298358acd413b3a6310613f486313e55f9f8fe07d86",
+          "unknown_role_after_settlement": true
+        },
+        {
+          "action": "harvest",
+          "before_revocation": false,
+          "cross_sender_refused": true,
+          "index": 2,
+          "old_sender_charge": 3200000,
+          "paid": true,
+          "prior_failures_unchanged": true,
+          "settled_digest": "9ebec48e9f35c2954cb5db79217c75be31fe9da1ced0ce4e5e7b44db4312cfcc",
+          "unknown_role_after_settlement": true
+        }
+      ],
+      "checker": "8e23562509d9564a4d6b6049455b556ef7a44fc33207b68df2a3a6a54be825f7",
+      "cli": [
+        0,
+        2,
+        1
+      ],
+      "deployment": false,
+      "fixture": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+      "loader": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "production_approved": false,
+      "proof_loader": "75afd5b0c2bd5371207e240a8a9995049a544832f83e248133983fb22e51a737",
+      "reads": {
+        "eth_chainId": 3,
+        "eth_getBlockByNumber": 51,
+        "eth_getTransactionByHash": 6,
+        "eth_getTransactionReceipt": 9
+      },
+      "refused": [
+        "provider disagrees on fee",
+        "provider disagrees on order",
+        "same source",
+        "other fence",
+        "paid protected call after revocation",
+        "same block hash differs",
+        "unconfirmed grant",
+        "reused transaction index",
+        "used replacement",
+        "replacement pending",
+        "stale sender pending",
+        "revoked but still mapped",
+        "hidden grant",
+        "unaccounted fees",
+        "different reviewed hash",
+        "foreign sender",
+        "too little depth",
+        "last bucket stale observation",
+        "duplicate bucket",
+        "missing bucket"
+      ],
+      "replacement_nonce": 0,
+      "replacement_reset_persisted": true,
+      "replacement_spend": 0,
+      "scope": "Synthetic Windows RC1 role, read and fee projections. Actual unsigned keeper and source checks. Replacement scheduling given a decoded prior observation. No signer, host fencing, real key change, provider, public activity, new sender initialization or live role proof.",
+      "script": "510bf39fce0f78bcf512b63ebe1d91286ef60eb3d4ef89edf5e2f5fe52e78fd9",
+      "sealing": false,
+      "sources": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+      "submitted_transactions": 0
+    },
+    "rotation_checks": {
+      "checker": "5a935887c3126488b074b5ba7d4541caa3a89e96f5b672386c0019ff73255496",
+      "deployment": false,
+      "held": [
+        "fence reused from first",
+        "fence reused from second",
+        "header used as transaction",
+        "later revert requires reconciliation",
+        "later public success requires reconciliation",
+        "successful zero minimum",
+        "too early for successful harvest",
+        "too early for successful rebalance",
+        "below review gas range",
+        "above review gas range",
+        "maximum fee exceeds uint256"
+      ],
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "original_receipt": "4488c6b2ec056cb30128ca2857b532a513efbfe7ca88cd9cc693b851cb5b4485",
+      "passed": [
+        "paid zero minimum revert",
+        "last valid second",
+        "first valid second",
+        "expired transaction paid gas",
+        "upper gas boundary"
+      ],
+      "prior_checker": "8e23562509d9564a4d6b6049455b556ef7a44fc33207b68df2a3a6a54be825f7",
+      "prior_runner": "510bf39fce0f78bcf512b63ebe1d91286ef60eb3d4ef89edf5e2f5fe52e78fd9",
+      "production_approved": false,
+      "proof_loader": "75afd5b0c2bd5371207e240a8a9995049a544832f83e248133983fb22e51a737",
+      "scope": "Additional offline paired projection controls only. Original execution and CLI checks retained under earlier pins. A held payment can still incur fees and requires independent reconciliation.",
+      "script": "fbcbdac12885258061d098b84d9c2fef66e296a5dc6f98cb7f584d14d180cb45",
+      "sealing": false,
+      "submitted_transactions": 0
+    },
+    "wallet": {
+      "cards": 80,
+      "catalogue": "0262a226ba8842f93870db1a28bd3aac56f0f374270108d04c707e81db594b30",
+      "checker": "d40dbf10bf38bf21b5e686941503136cf935c93de766929ab6ac2c47392d0b11",
+      "checkpoint": "c9f1980a83f3fed49e2331dec09a93b42180ebcb8737f5506e6e9b509b010877",
+      "checkpoint_block": 21,
+      "deployment": false,
+      "heights": [
+        90,
+        91,
+        92,
+        93
+      ],
+      "helper_pins": "1b28d35eb2afe968e5e643d2079197dba652e63f2d1054e0a4df82b265f150ad",
+      "history_database": "be5d2a1104b96033cfd431d8ec4801e4f1445f5d06998a9d29d0b28e2064e55d",
+      "manifest_sha256": "6fef2533e98b1b0caccd06f2cd96562eaaf5cd995bcd411062f41ec4f1b8b58d",
+      "old_reviewer": "362cf2313d03f5fe933a7a8185f566487b3b6253de4f6f34ca589fab2a419130",
+      "pages": 24,
+      "preserved_files": 55,
+      "previous": "09e9a46fcf994659445a5056db08fb89f5c7c68936d3cf7d6143f5348beb5119",
+      "prior_checkpoint_refused": "3838c914fbd65ad7cff96aeef0e6dbc8f955ee1da2a3fd453465ed33b845085d",
+      "prior_frames": "d475d307f2b1f89ff130e6e25f1349b9f293c469327d9b668353ddf70f220101",
+      "prior_index_refused": "2590a17129bff1a01d7b86a1899d95024f8c4d6b80a53971ec73f8c79225e298",
+      "producer": "f47e9a6a7d56f3665782304a7c2079c2f69cd227a2cb5ef0bf92c09c19869bbe",
+      "production_approved": false,
+      "reader_manifest": "dbdfb7d1d3d9cd9fe95848ebec58c89937a9fb97513a3d19ae7807a96ba1fd97",
+      "receipt_sha256": "ebe3f1bdc19b6a719a7e8edfb636ed1c65d89b463d96d4c1d031e2f75092f14d",
+      "recovery_cli": "ed440feac85ff49b8204469d8c3e5778dbe49f486500b00aa81f111680d1743f",
+      "refused": [
+        "original review imports old reader",
+        "unassembled package",
+        "archive has no receipt",
+        "receipt digest",
+        "Vault identity",
+        "prior catalogue",
+        "missing source body",
+        "altered source body",
+        "old checkpoint",
+        "existing restore target",
+        "checkpoint mismatch"
+      ],
+      "response_digest": "4408476cec44458f8a78bc8fe4b876ebfdacbd595fc1b413b93ce6da23005da4",
+      "restored_database": "28b993ea2d0c9a5f3fb8f4a3bb06a5e64ff50708ad4f312e86e3900e201acdbf",
+      "reviewer": "a1d968377f71a03c9f8430a7ad265b65c1b8f5977f73f01db557f71abb7c325e",
+      "runtime_count": 46,
+      "scope": "Offline stationary mixed-owner wallet fixture. Exact every response except verified configuration rebinding. Synthetic getter/header replies. No external service, live RPC, lineage, concurrency, full-scale, host-loss or production qualification.",
+      "script": "cd28821f71cf5981125ba2cca6927c44229e5dceb1f3de71ad3ccda414ab2fbd",
+      "sealing": false,
+      "service_map": "242fa2e983411a068e6f99233ffc656b209c239ab82abcf8b24c499292081768",
+      "submitted_transactions": 0,
+      "successes": [
+        "backup",
+        "verify archive",
+        "restore",
+        "verify restored",
+        "joined corrected review",
+        "post-read corrected review"
+      ],
+      "tip": 98,
+      "verified_responses": 128,
+      "wallet_views": 12,
+      "wallets": 3,
+      "window_seconds": 86400
+    }
+  },
+  "review_date": "2027-01-02",
+  "rotation_cli_followup": {
+    "results": [
+      {
+        "decision": {
+          "action": "rebalance",
+          "fencing_verified": false,
+          "inclusion_before_revoke": false,
+          "offline_only": true,
+          "old_cost_wei": 4420253,
+          "old_spend_day": "2027-01-01",
+          "origins_verified": false,
+          "restart_authorized": false,
+          "result": "projections_match",
+          "success": false
+        },
+        "label": "later failed rebalance"
+      },
+      {
+        "decision": {
+          "action": "harvest",
+          "fencing_verified": false,
+          "inclusion_before_revoke": false,
+          "offline_only": true,
+          "old_cost_wei": 4420253,
+          "old_spend_day": "2027-01-01",
+          "origins_verified": false,
+          "restart_authorized": false,
+          "result": "projections_match",
+          "success": true
+        },
+        "label": "later independent harvest"
+      },
+      {
+        "decision": {
+          "fencing_verified": false,
+          "offline_only": true,
+          "origins_verified": false,
+          "restart_authorized": false,
+          "result": "old_transaction_after_grant"
+        },
+        "label": "conflicting deadline and index"
+      }
+    ],
+    "schema": 1,
+    "script": "5a935887c3126488b074b5ba7d4541caa3a89e96f5b672386c0019ff73255496"
+  },
+  "scope_limits": [
+    "Isolated calls and private synthetic read projections only. No RPC quota, wallet extension, complete browser interaction, marketplace retrieval or real payment proof.",
+    "Token URI measurements are in-test calls after other reads. No independent cold-call gas qualification. No actual watcher operation.",
+    "No cross-host fencing, real identity change, authenticated provider, live chain or backup adoption. No automatic resend. Existing review thresholds and source boundaries apply."
+  ],
+  "sealing": false,
+  "source_sha256": {
+    "evidence/v12-sale-content-20261213/ORDER.csv": "39db3d009bcd627c96871194dccf3ccf817cc15987f207add1ddf4d7ab1560cd",
+    "rehearsal/popl-complete/clean.py": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+    "rehearsal/popl-complete/rc1.py": "3c64f1fe82d414403eb2ccb2222f16c51203aa93b13cccac84ab0f1053e3778c",
+    "rehearsal/popl-complete/rc1_reader.py": "be259ce81858287d58f6199b9e38fa031fef0a637653551f44e7c0571870d602",
+    "rehearsal/popl-integration/bundle.py": "743bb4006b3ca664f5993475958a9748e64ae37aa92db15666d0a8e3d1ce2400",
+    "rehearsal/popl-integration/joined.py": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+    "rehearsal/popl-offline/compile_release.py": "414710f8d1a04b0194ced4975cf72db7cb2851438cc0344fa293796a497ea63c",
+    "rehearsal/popl-offline/rc_alert_checks.py": "d71e741f45a15707b48f402050082a762139daf1f97f5403eab0bf961dc587d0",
+    "rehearsal/popl-offline/rc_alert_reconcile.py": "c36fe3702997e9b77ae26cad7fafc2204814be8e2569ae13e63df915091df7be",
+    "rehearsal/popl-offline/rc_claim_flow.mjs": "4ba685ba114414618d43c2912feabf9a8bd20d7e96669523eb491faa8cb44216",
+    "rehearsal/popl-offline/rc_claim_flow.py": "337034b8c8b7a113c7b2ba74235f945b851d611c9c80091879a7f8a8996d5a2a",
+    "rehearsal/popl-offline/rc_claim_receipt.py": "d937a1d2e5fe0e90a54508fe29e834ff177a5b1a325339f4776f54988e75f11c",
+    "rehearsal/popl-offline/rc_claim_single.py": "c60381bf7f7415ab5a7547fd9da8849d9e121bc885fc2e35387de0681e9cf440",
+    "rehearsal/popl-offline/rc_cold_entry.py": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+    "rehearsal/popl-offline/rc_cold_ledger.py": "831551aae50455dcd348502f0483f55e1e0f4cd1f4fe203f55b0d43cced8792e",
+    "rehearsal/popl-offline/rc_entry.sol.inc": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_history.py": "e59d0cbbee3fd277f73d263994e6cf8489b71721a7bcdaf4c3d142d6db47e8c7",
+    "rehearsal/popl-offline/rc_keeper_continuity.py": "e3abd92192ea17b4cf7e2f9dc321e7b732b3015d7450771c59be9bc41d80ed9c",
+    "rehearsal/popl-offline/rc_keeper_cycle.py": "4ade531f1d12e4634ffcce80ea3d840d8a6405d0846448d5cb94243619b8b5ac",
+    "rehearsal/popl-offline/rc_keeper_cycle_resume.py": "1fa39f22b1b78b722f6e2ccecde9f6aadaf690fbde3319fce2a6deb6f4fc9ffc",
+    "rehearsal/popl-offline/rc_keeper_rotation.py": "5a935887c3126488b074b5ba7d4541caa3a89e96f5b672386c0019ff73255496",
+    "rehearsal/popl-offline/rc_keeper_rotation_checks.py": "fbcbdac12885258061d098b84d9c2fef66e296a5dc6f98cb7f584d14d180cb45",
+    "rehearsal/popl-offline/rc_kept.py": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+    "rehearsal/popl-offline/rc_metadata.py": "3a142819154b298dedd4c27f9b8e867c318d886239420904d8640114f3416d45",
+    "rehearsal/popl-offline/rc_metadata_park.py": "3bea9016aaac5365ce9a177040c81bb09eecdb2832a13fa5bea737538e5d35b3",
+    "rehearsal/popl-offline/rc_metadata_park.sol.inc": "9fee32db68477ce57ee35bbb90db8ffa727e86f74b73e254b4056eacd5ab0eaf",
+    "rehearsal/popl-offline/rc_native.py": "f84f6ae87d5d667e8f35df47f095bacb1eff2acd8fe766a303975ed155ec6046",
+    "rehearsal/popl-offline/rc_proof.py": "75afd5b0c2bd5371207e240a8a9995049a544832f83e248133983fb22e51a737",
+    "rehearsal/popl-offline/rc_wallet_ledger.mjs": "2351ed1142d3a4ce89f6ed66a72435fbd80de07d7abbf81956a1dea7d0175d6e",
+    "rehearsal/popl-offline/rc_wallet_ledger.py": "f47e9a6a7d56f3665782304a7c2079c2f69cd227a2cb5ef0bf92c09c19869bbe",
+    "rehearsal/popl-offline/rc_wallet_ledger_patch.py": "6421e78a019d7d7ae49e5ce1180eeb83018ddda451b5f55c72a50c3d01f38612",
+    "rehearsal/popl-offline/rc_wallet_move.sol.inc": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "rehearsal/popl-offline/rc_wallet_restore.py": "cd28821f71cf5981125ba2cca6927c44229e5dceb1f3de71ad3ccda414ab2fbd",
+    "rehearsal/popl-offline/rc_wallet_restore_review.py": "a1d968377f71a03c9f8430a7ad265b65c1b8f5977f73f01db557f71abb7c325e",
+    "rehearsal/popl-offline/vault_rc_review.py": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+    "rehearsal/popl-offline/vault_runtime.py": "60a22664b9f8072839f4212da0a6681d194406b3d7f383c419f5ac3866e1d80d",
+    "rehearsal/v12-backend/history.py": "96007f71e6a8e00e59607247c68ad1619bfedb598cf6207a7bf649f0a5bd3c9c",
+    "rehearsal/v12-backend/rpc.py": "c0c788c6055bb1a0dabee5484b80e8acbe0d642b2fbbc1c7a1f0c45768f71316",
+    "rehearsal/v12-backend/run.py": "b4294015b5e8ec2a5e32497f603f91321d5fb72847e10a070747a653ded01e19",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-gas/maintenance.py": "cb30cd4c29fb4392696e447ee4aa9779b4d08ccd9c22924b69d28069349c8caf",
+    "rehearsal/v12-guard-gas/measure.py": "a411d2d8cf7684dd735053c857f7c584193194e2f032c9ac8a75a5230ac4882e",
+    "rehearsal/v12-guard-graph/cohort.py": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "release/vault-rc1/graph.json": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+    "release/vault-rc1/popl.json": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "scripts/review-history-restore.py": "362cf2313d03f5fe933a7a8185f566487b3b6253de4f6f34ca589fab2a419130",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/history_restore_review.py": "d40dbf10bf38bf21b5e686941503136cf935c93de766929ab6ac2c47392d0b11"
+  },
+  "submitted_transactions": 0
+}

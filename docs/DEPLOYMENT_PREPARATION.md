@@ -111,6 +111,17 @@ both handoff outcomes, manual recovery and principal payouts. Require
 fresh checks against real addresses, constructor execution, authority
 history, custody, wallet budgets and provider fees before adoption.
 
+### Unified RC1 review
+
+[Build the combined candidate](OPERATOR_MANUAL.md#build-and-verify-unified-rc1)
+from the verified keeper assembly, dual-source reader and operator package.
+Use its own `release/popl.json`, `POPL.json` and construction checker.
+The manifest and companion change together. Compiler inputs and runtime
+outputs are identical to the earlier Vault RC1 build. The separate operator
+read helper is a call-only artifact. Verify all 2,466 files before use.
+The reviewed source is offline only. Publication, adoption, authority
+verification, deployment and sealing are separate decisions.
+
 ### Verify the RC1 Git inputs
 
 The baseline checker covers `release/popl.json`. RC1 separately checks `release/vault-rc1/popl.json` and also

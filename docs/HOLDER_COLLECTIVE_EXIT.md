@@ -4,6 +4,20 @@ The fixed-artwork V12 candidate uses accounting 7 and custody 5.
 Keep the mint2 V10 and earlier V9 peer identities separate. Production is
 **NOT APPROVED**. Existing deployments and evidence keep their original scope.
 
+For Robinhood, verify the [rollup inventory reader](OPERATOR_MANUAL.md#verify-the-robinhood-principal-reader)
+before using the optional batched read. For direct accounts, check the
+[final envelope](OPERATOR_MANUAL.md#check-the-final-direct-wallet-simulation).
+For Safe governance, also [verify the inner settlement](OPERATOR_MANUAL.md#reconcile-a-safe-principal-payment)
+from consecutive inventories and independent block events. These reviews
+preserve the current owner's recovery option for every unpaid pair.
+
+Use the [unified Safe review](OPERATOR_MANUAL.md#verify-a-safe-payout-with-unified-rc1)
+or the [standalone pair tool](OPERATOR_MANUAL.md#capture-the-two-payout-blocks)
+with its original package. Capture both inventories as soon as the Safe receipt reaches the reviewed depth. Two successive blocks
+can share a timestamp. Check the transaction slot and parent hash, both ZZZ
+identities, all ordinals and independent ownership events. If either snapshot
+expires, preserve the debt and obtain verified historical records.
+
 ## Check gas before distribution
 
 For the [RC1 distinct-owner scenario](OPERATOR_MANUAL.md#rc1-recovery-checks),

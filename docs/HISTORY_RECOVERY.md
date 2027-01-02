@@ -164,11 +164,26 @@ including each body's SHA-256 and Ethereum Keccak. Keep the original file
 tree intact and review on a stopped copy. Restore or repair missing
 dependencies independently, without altering recorded pins.
 
+For the [corrected RC1 reader](OPERATOR_MANUAL.md#restore-the-corrected-rc1-reader),
+verify the package before importing any service module. Use its recovery CLI
+and the package-aware reviewer. The checkout launcher loads a different reader.
+The [offline rehearsal](../evidence/popl-offline-20261231/VAULT_RC_SERVICE_CONTINUITY.json)
+recovered the block 21 checkpoint, tip 98, 46 catalogue addresses and the full
+day. It matched 128 responses at blocks 90–93, allowing only the separately
+verified file-path configuration identity. All 248 rows and the schema
+matched. The archive and restored SQLite files were byte-identical.
+The original source had five different header bytes. Never edit headers
+to match a backup or relax manifest, catalogue or receipt verification.
+
 The reviewer covers V12 with an explicit batched reader and catalogue.
 Raw-only and older archives retain their original verification procedure.
 Neither tool proves RPC completeness, canonical finality or current prices.
 
 ### Restoring a reader configured with dual price feeds
+
+For unified RC1, use [the joined restoration check](OPERATOR_MANUAL.md#verify-unified-history-and-restoration)
+with the complete release, a new checkpoint and a separate verified catalogue.
+The standalone reader launcher expects a different directory layout.
 
 Verify the exact [reader and catalogue identity](OPERATOR_MANUAL.md#check-the-corrected-dual-price-reader).
 Check that every reviewed primary and secondary source has its own live code

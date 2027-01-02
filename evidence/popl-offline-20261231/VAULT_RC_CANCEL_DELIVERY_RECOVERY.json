@@ -1,0 +1,503 @@
+{
+  "review_date": "2027-01-02",
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "package": [
+    "P11",
+    "P16",
+    "P20",
+    "P21"
+  ],
+  "assembly": {
+    "contracts_source": "a60e11685371a25336233d0fde38b11a4b483a54",
+    "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+    "website_source": "2a2c672c01c304c2a4302edf031c43863b210584"
+  },
+  "previous_evidence": {
+    "evidence/popl-offline-20261231/VAULT_RC_SERVICE_CONTINUITY.json": "22dfd0c0b5efebeee61e0df5a1aee89759e07c22187ae6a25e06feffd8f2c3b2"
+  },
+  "method": "Each embedded receipt retains original JSON field order, ASCII with two-space indentation and final LF. Delivery uses Node field order. Other receipts use sorted keys. Source pins include the preceding service continuity dependencies.",
+  "source_sha256": {
+    "evidence/v12-delivery-20261216/CAR.json": "fcd205e443869eb4a94670b72a5f2602d5af40427e187d135e93efbcb1a204d1",
+    "evidence/v12-sale-content-20261213/ORDER.csv": "39db3d009bcd627c96871194dccf3ccf817cc15987f207add1ddf4d7ab1560cd",
+    "rehearsal/popl-complete/clean.py": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+    "rehearsal/popl-complete/rc1.py": "3c64f1fe82d414403eb2ccb2222f16c51203aa93b13cccac84ab0f1053e3778c",
+    "rehearsal/popl-complete/rc1_reader.py": "be259ce81858287d58f6199b9e38fa031fef0a637653551f44e7c0571870d602",
+    "rehearsal/popl-integration/bundle.py": "743bb4006b3ca664f5993475958a9748e64ae37aa92db15666d0a8e3d1ce2400",
+    "rehearsal/popl-integration/joined.py": "6e3888d95cc00ceab9a82385a98261ae913e0705f11aface494fd1d084771952",
+    "rehearsal/popl-integrity/turnover.sol.inc": "425fc05ae3426c5ecc19b99e8ef84cd02b0100dc9b63d069ccddfefe685570a4",
+    "rehearsal/popl-offline/compile_release.py": "414710f8d1a04b0194ced4975cf72db7cb2851438cc0344fa293796a497ea63c",
+    "rehearsal/popl-offline/rc_alert_checks.py": "d71e741f45a15707b48f402050082a762139daf1f97f5403eab0bf961dc587d0",
+    "rehearsal/popl-offline/rc_alert_reconcile.py": "c36fe3702997e9b77ae26cad7fafc2204814be8e2569ae13e63df915091df7be",
+    "rehearsal/popl-offline/rc_claim_flow.mjs": "4ba685ba114414618d43c2912feabf9a8bd20d7e96669523eb491faa8cb44216",
+    "rehearsal/popl-offline/rc_claim_flow.py": "337034b8c8b7a113c7b2ba74235f945b851d611c9c80091879a7f8a8996d5a2a",
+    "rehearsal/popl-offline/rc_claim_receipt.py": "d937a1d2e5fe0e90a54508fe29e834ff177a5b1a325339f4776f54988e75f11c",
+    "rehearsal/popl-offline/rc_claim_single.py": "c60381bf7f7415ab5a7547fd9da8849d9e121bc885fc2e35387de0681e9cf440",
+    "rehearsal/popl-offline/rc_cold_entry.py": "02464560289ee9ed2ef112a6e992c64cc147ae64d8ed98086c4c5a5f9712095e",
+    "rehearsal/popl-offline/rc_cold_ledger.py": "831551aae50455dcd348502f0483f55e1e0f4cd1f4fe203f55b0d43cced8792e",
+    "rehearsal/popl-offline/rc_entry.sol.inc": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+    "rehearsal/popl-offline/rc_handoff.py": "4eeb600e3c3537407b423e54ad4eafd9c9f1e522c614f5d4e0fee9058ebc523b",
+    "rehearsal/popl-offline/rc_history.py": "e59d0cbbee3fd277f73d263994e6cf8489b71721a7bcdaf4c3d142d6db47e8c7",
+    "rehearsal/popl-offline/rc_keeper_continuity.py": "e3abd92192ea17b4cf7e2f9dc321e7b732b3015d7450771c59be9bc41d80ed9c",
+    "rehearsal/popl-offline/rc_keeper_cycle.py": "4ade531f1d12e4634ffcce80ea3d840d8a6405d0846448d5cb94243619b8b5ac",
+    "rehearsal/popl-offline/rc_keeper_cycle_resume.py": "1fa39f22b1b78b722f6e2ccecde9f6aadaf690fbde3319fce2a6deb6f4fc9ffc",
+    "rehearsal/popl-offline/rc_keeper_isolated.py": "e64006394438d1784d34ac34abb04fafb7c6144f086b8efd1d4339e0f8ad85ae",
+    "rehearsal/popl-offline/rc_keeper_isolated_worker.py": "43e000be70c71cec0dc9e23508948318226b02e1fc1410714fa3268d80c7199d",
+    "rehearsal/popl-offline/rc_keeper_posix.py": "1c218adf70d8f6836c94f788d0a2ef0cf87f71a4896d2afec2b2bca6350a9626",
+    "rehearsal/popl-offline/rc_keeper_posix_receive.py": "7f10eb3b756d22b2c42397102821b31557a5dad6d65367555c3a4f836f75d6dc",
+    "rehearsal/popl-offline/rc_keeper_rotation.py": "5a935887c3126488b074b5ba7d4541caa3a89e96f5b672386c0019ff73255496",
+    "rehearsal/popl-offline/rc_keeper_rotation_checks.py": "fbcbdac12885258061d098b84d9c2fef66e296a5dc6f98cb7f584d14d180cb45",
+    "rehearsal/popl-offline/rc_kept.py": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+    "rehearsal/popl-offline/rc_market_delivery.mjs": "e1d1ae32d589317248e1f23fd00a82b842b8850c36b7792370e413cf180cdae5",
+    "rehearsal/popl-offline/rc_market_observation.py": "59cbbc723b87b6b835d18377065fc4e8480aa1d7cdc93d7d8a0e1c7f37c01397",
+    "rehearsal/popl-offline/rc_market_observation_checks.py": "c86ff65a1979205d926d031216ecfe33b51b98edfa4d9c138ef68aaab5d65e21",
+    "rehearsal/popl-offline/rc_metadata.py": "3a142819154b298dedd4c27f9b8e867c318d886239420904d8640114f3416d45",
+    "rehearsal/popl-offline/rc_metadata_park.py": "3bea9016aaac5365ce9a177040c81bb09eecdb2832a13fa5bea737538e5d35b3",
+    "rehearsal/popl-offline/rc_metadata_park.sol.inc": "9fee32db68477ce57ee35bbb90db8ffa727e86f74b73e254b4056eacd5ab0eaf",
+    "rehearsal/popl-offline/rc_native.py": "f84f6ae87d5d667e8f35df47f095bacb1eff2acd8fe766a303975ed155ec6046",
+    "rehearsal/popl-offline/rc_proof.py": "75afd5b0c2bd5371207e240a8a9995049a544832f83e248133983fb22e51a737",
+    "rehearsal/popl-offline/rc_safe_cancel.py": "a3d1aac8393f3a03785c1ffdf49298ecf491e2ebd02ee2f45432e89837d2c7bb",
+    "rehearsal/popl-offline/rc_safe_cancel.sol.inc": "8280f7887854807a059a402a9e723fa5cf785c4c106032288fcc9cd82127a8f9",
+    "rehearsal/popl-offline/rc_turnover.py": "c64a60eebc81c2f2c68d5bc41cc2f7bd258754d4989cd853fb5c58e933928f22",
+    "rehearsal/popl-offline/rc_turnover.sol.inc": "40632af503a97985e16b2cf8d65bff3e8539e4d8b7bccea57eaac27dadcd3e80",
+    "rehearsal/popl-offline/rc_wallet_cancel.py": "7f4db8133ade4e27f2cd4f36e8396dbedbc5eb9dde14eed25e946df9b9223636",
+    "rehearsal/popl-offline/rc_wallet_cancel.sol.inc": "77d1f55b6226230fe6c1ca7c05f6a8ec7a5e6300534e89233e2ec807e87cab93",
+    "rehearsal/popl-offline/rc_wallet_ledger.mjs": "2351ed1142d3a4ce89f6ed66a72435fbd80de07d7abbf81956a1dea7d0175d6e",
+    "rehearsal/popl-offline/rc_wallet_ledger.py": "f47e9a6a7d56f3665782304a7c2079c2f69cd227a2cb5ef0bf92c09c19869bbe",
+    "rehearsal/popl-offline/rc_wallet_ledger_patch.py": "6421e78a019d7d7ae49e5ce1180eeb83018ddda451b5f55c72a50c3d01f38612",
+    "rehearsal/popl-offline/rc_wallet_move.sol.inc": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+    "rehearsal/popl-offline/rc_wallet_restore.py": "cd28821f71cf5981125ba2cca6927c44229e5dceb1f3de71ad3ccda414ab2fbd",
+    "rehearsal/popl-offline/rc_wallet_restore_review.py": "a1d968377f71a03c9f8430a7ad265b65c1b8f5977f73f01db557f71abb7c325e",
+    "rehearsal/popl-offline/vault_rc_review.py": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+    "rehearsal/popl-offline/vault_runtime.py": "60a22664b9f8072839f4212da0a6681d194406b3d7f383c419f5ac3866e1d80d",
+    "rehearsal/v12-backend/history.py": "96007f71e6a8e00e59607247c68ad1619bfedb598cf6207a7bf649f0a5bd3c9c",
+    "rehearsal/v12-backend/rpc.py": "c0c788c6055bb1a0dabee5484b80e8acbe0d642b2fbbc1c7a1f0c45768f71316",
+    "rehearsal/v12-backend/run.py": "b4294015b5e8ec2a5e32497f603f91321d5fb72847e10a070747a653ded01e19",
+    "rehearsal/v12-delivery/package-lock.json": "b7528437990780150636fde1693487ae95503aa8443f284b0a2ee1b770d26ed0",
+    "rehearsal/v12-guard-gas/fixture.py": "7cb71866f4f8bbe987aec03c0dcc313e170ed3bccd3c705419fa918e05bf1f70",
+    "rehearsal/v12-guard-gas/maintenance.py": "cb30cd4c29fb4392696e447ee4aa9779b4d08ccd9c22924b69d28069349c8caf",
+    "rehearsal/v12-guard-gas/measure.py": "a411d2d8cf7684dd735053c857f7c584193194e2f032c9ac8a75a5230ac4882e",
+    "rehearsal/v12-guard-graph/cohort.py": "07314e0e63a23ce50dfb104982c070ac9b4cfcf2fe30809f1397dcf7e0c32fb2",
+    "rehearsal/v12-guard-graph/population.py": "ccb408909921ddf34b7bbd2d35d740665885db0e461e73ead75974d8c4561ae3",
+    "rehearsal/v12-guard-graph/rights.py": "2cf424627638f3740915f5a42e2a30d7f6966317d36e3783e85e9efc364b90f1",
+    "rehearsal/v12-lifecycle/session.py": "036562c97638e0213cfa317ba240fef2eea62ac4a079177fb90f9fe1e3159d6f",
+    "release/vault-rc1/graph.json": "fa97b66d160def77bdb517530c30cdf550988f538ab2752956162b4fab0d0286",
+    "release/vault-rc1/popl.json": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "scripts/review-history-restore.py": "362cf2313d03f5fe933a7a8185f566487b3b6253de4f6f34ca589fab2a419130",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/history_restore_review.py": "d40dbf10bf38bf21b5e686941503136cf935c93de766929ab6ac2c47392d0b11"
+  },
+  "receipt_sha256": {
+    "wallet": "f2ed740d3efd0691e3149580e1b5c756192ef5c3c467e6b190723c54a6e63651",
+    "safe": "f529b1d1dc68557317a0df9a9f0db08d319fb86528dcad7d9ed47b6dce8554e7",
+    "market": "fb3c7584c8878045b6664c25f4390f78e00533d41f1133bc05b90a947907e98e",
+    "delivery": "50f09329ce66237ae204119be220003bcc826d684f10a12798da1667da71c048",
+    "isolated": "0449ccf8e450ae3f76d9494120fb870d0d7ed863954a82795545a40fc1d578f3",
+    "sender": "60a20c27c048b58d5778b9291b061eed45148b92c79da3dfcc2a239450f32076",
+    "posix": "19649e9ed73f5e2f8d4bee1616523616d495a51c04fad188a0905b4f363f5294"
+  },
+  "records": {
+    "wallet": {
+      "active": 999,
+      "checked": [
+        "same nonce competitors",
+        "duplicate vote",
+        "different wallet",
+        "inner failure consumes nonce",
+        "old grant on role restoration",
+        "delayed vote joins fresh vote",
+        "same wallet renomination",
+        "nomination survives nonce cancellation",
+        "separate nominee clearances",
+        "revoke then grant with fresh quorum"
+      ],
+      "control": "40632af503a97985e16b2cf8d65bff3e8539e4d8b7bccea57eaac27dadcd3e80",
+      "deployment": false,
+      "entry": "d8a26d29ae29c2661c3e56e911f37c9d4e82b38ac7eabded39c9c6b80dbc086a",
+      "forge": "8500da38f541a1ebd5b97a34c8c5b9b057eba5ad160c657a5224b4e1c8f8e101",
+      "harness": "f7a1cef92fec2ec9f4740815784f4574e9be187fc10dbaf4134cc3cd2463c1b4",
+      "model": "425fc05ae3426c5ecc19b99e8ef84cd02b0100dc9b63d069ccddfefe685570a4",
+      "nfts": 1000,
+      "observed": {
+        "first wallet nonce": "3",
+        "ownership and backing": "0xcebb6f47488cc1406bbd13ad28fa881745138bfce3ba1647e8599ab5b9ba70d7",
+        "second wallet nonce": "8",
+        "wallet runtime": "0x34c669daca7e659f135efa23f012b7e988cc877ef35291c6e227a8938e1ad0f7"
+      },
+      "physical_positions": 2,
+      "production_approved": false,
+      "quorum": 2,
+      "receipt": "d0aefb901d018b9ac17bc69de36fa27e1e62e648c27c0191ab026db782c8fafc",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "rollback_branches": [
+        "revoked guardian",
+        "restored guardian",
+        "late vote",
+        "displaced candidate",
+        "renominated governance",
+        "grant before revocation",
+        "cancel both",
+        "accept recipient"
+      ],
+      "scope": "Pinned synthetic 2-of-3 LabWallet on RC1 in-memory state. No actual signatures, keys, wallet modules, transport, external wallet, provider, finality or gas qualification.",
+      "script": "7f4db8133ade4e27f2cd4f36e8396dbedbc5eb9dde14eed25e946df9b9223636",
+      "sealing": false,
+      "signers": 3,
+      "solc": "537fd8d8d4a0433a971bf456fc06f7b021cdcee27b252f74da49e0d8559aeb67",
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "support": "822e130e3d810f9403031bda52af52461ec4d2947aa994590219def35611334e",
+      "template": "77d1f55b6226230fe6c1ca7c05f6a8ec7a5e6300534e89233e2ec807e87cab93"
+    },
+    "safe": {
+      "archive_sha256": "8803f7cf26e2c58300b8136342faa7b8bce59436e300f52115fa25b095e0bf79",
+      "artifacts": {
+        "Safe": "c36a5e99bc3f25c2d75ac5f7920b679200b3ce617c0d26e674b1321dbc6b0bdf",
+        "SafeL2": "a57d54c0d757ca7fb86693480797de69c880878690b67061f6f9624e11def8bd",
+        "SafeProxy": "b05eaeaf7278097e52a9e9b38410de2a812c23fa3622373473e73eaa19646ecd"
+      },
+      "checked_per_wallet": [
+        "failure_event_consumes_nonce",
+        "zero_refund_zero_gas_revert_preserves_nonce",
+        "nomination_enables_retained_acceptance",
+        "proposal_wins",
+        "cancellation_wins",
+        "later_approval_survives_cancellation"
+      ],
+      "config": "33badfb982174f3e61e9943132d049e45a7683490e53402d0dac4e9539dce2e8",
+      "deployment": false,
+      "harness": "225296c4e19da71af12da3c78a43d0e0b5c8daf8ec2a6250bf22a44b1b7c45cf",
+      "intent_fingerprints": {
+        "safe": "bb98baf6e235189dba3bcbfafb542c2a0e89ba7a7a702d8eb134f40470656f38",
+        "safeL2": "67ef2fd71eb71a8727c84c869f0c659055ef5ebf57108b938d1d7f9734766973"
+      },
+      "owners": 3,
+      "package": "@safe-global/safe-contracts@1.4.1",
+      "production_approved": false,
+      "receipt": "3f90e675522f088026c61a9e6a09c549dd9d60398e82b2036478a25502f49161",
+      "roles": "1ef4ea9dd7c7e468e6b7eae346aca42fe40cb4d42e1dd6cc83561ae35dd8326d",
+      "scope": "Unmodified published Safe and SafeL2 runtimes behind SafeProxy in a synthetic RC1 allocation. In-memory hash approvals. No key, external wallet service, owner signatures, live authority selection, modules, guards, delegated calls, finality or host isolation proof.",
+      "script": "a3d1aac8393f3a03785c1ffdf49298ecf491e2ebd02ee2f45432e89837d2c7bb",
+      "sealing": false,
+      "state": "97b86c679521ca88a28d020366a17902e060ff2c2a2204f3250bac6f5fc0ef03",
+      "submitted_transactions": 0,
+      "synthetic_state": "728d66ac350c5b44f228ad81ac878491c083e4bc73815cba1d3e113008ce5597",
+      "template": "8280f7887854807a059a402a9e723fa5cf785c4c106032288fcc9cd82127a8f9",
+      "threshold": 2
+    },
+    "market": {
+      "capture": "8b6769f1901ab4c66b25e1d93b04303e440f88f0fee63f7c64535d011223e6cc",
+      "car": "fcd205e443869eb4a94670b72a5f2602d5af40427e187d135e93efbcb1a204d1",
+      "cli": [
+        0,
+        2,
+        1
+      ],
+      "deployment": false,
+      "held": [
+        "actual lab root",
+        "payment cached",
+        "unavailable cached",
+        "wrong tier",
+        "sale closed",
+        "payment between reads",
+        "head replacement",
+        "queued",
+        "clock",
+        "repeated artwork",
+        "forward mismatch",
+        "reverse mismatch",
+        "wrong EVM block",
+        "same RPC block",
+        "wrong traits for ordinal",
+        "id rounded",
+        "another collection",
+        "wrong chain",
+        "listing unknown",
+        "listing disabled",
+        "duplicate",
+        "missing",
+        "unreviewed gateway",
+        "rewritten path"
+      ],
+      "order": "39db3d009bcd627c96871194dccf3ccf817cc15987f207add1ddf4d7ab1560cd",
+      "production_approved": false,
+      "review": "59cbbc723b87b6b835d18377065fc4e8480aa1d7cdc93d7d8a0e1c7f37c01397",
+      "scope": "Private synthetic order and GET projections from the 15 earlier RC1 cases. Fixture root refused. Separate hypothetical CAR-root snapshots. No real API capture, address, gateway delivery or live indexing claim.",
+      "script": "c86ff65a1979205d926d031216ecfe33b51b98edfa4d9c138ef68aaab5d65e21",
+      "sealing": false,
+      "submitted_transactions": 0,
+      "synthetic_matches": [
+        "dormant",
+        "rare",
+        "legendary",
+        "closed dormant",
+        "activated",
+        "enhanced",
+        "singularity",
+        "unavailable",
+        "transferred",
+        "paused",
+        "closing",
+        "closed",
+        "allocated",
+        "payable",
+        "paid",
+        "explicit gateway"
+      ]
+    },
+    "delivery": {
+      "script": "e1d1ae32d589317248e1f23fd00a82b842b8850c36b7792370e413cf180cdae5",
+      "roles": {
+        "continuity": "22dfd0c0b5efebeee61e0df5a1aee89759e07c22187ae6a25e06feffd8f2c3b2",
+        "carEvidence": "fcd205e443869eb4a94670b72a5f2602d5af40427e187d135e93efbcb1a204d1",
+        "lock": "b7528437990780150636fde1693487ae95503aa8443f284b0a2ee1b770d26ed0",
+        "indexedReader": "039cb0bc8ba968ea31a93b4104d28ec002f01154bbd050ae2c66cd018d38e66c",
+        "exporter": "6a87bea81441070abb30914c8ac18edbe16960b8354e858c14aa486e44e94115",
+        "node": "c0b01496cf3da5cceca86eb6e1b2ef5d088cd46ad4e97cf502e2c937fa7f56b9",
+        "playwright": "4e98f65f0a9d9bcab8cffc0c5cfdd87fd3f5b0be74fc494ff166a466b204cd44",
+        "browser": "41436563cbf1efa45c408bd5c0abea94b36f32220ac98521426ad190001a0e3c"
+      },
+      "web": {
+        "art.js": "7e38d139084a6ab05af7b9f58925369e795dd0e21436530e02c8807ce64872b5",
+        "catalog.js": "d17c7edd089a270af76b7a4fb1b455b65f2b52239b95cdada6c4d0551621967e",
+        "reader.js": "65a1480cc28ea6ceb2940f426c0a78c8cd1ceeba7dc125d8ead1f50afcd63e2d",
+        "transport.js": "fa05eb56e65d9dd4cbd37347bfb2c5ea8f0c8fd69c6f4fd07d1688ead9fd4cfb",
+        "keccak.js": "9ce5adfab857ebd229c6c5d5db2adb9fc44a28c938d73ee22419cf6cf64424b9"
+      },
+      "assembly": {
+        "contracts_source": "a60e11685371a25336233d0fde38b11a4b483a54",
+        "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+        "tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+        "website_source": "2a2c672c01c304c2a4302edf031c43863b210584"
+      },
+      "metadata_capture": "772d46175bc2cb9726a4f1bfb8e52c5fafba98e57e92afeb9b4c847a72871f92",
+      "order_csv": "39db3d009bcd627c96871194dccf3ccf817cc15987f207add1ddf4d7ab1560cd",
+      "fixture_uri_sha256": "d178c05a74760f916a49b7607cc10cd19915f9bd310b82696a2ab9d53e705daf",
+      "reviewed_uri_sha256": "afc0c7ae0aa7c1dd50cdcaa9ce92fa375565e553d36158725fab054566cd52b8",
+      "same_root": false,
+      "direct_uri_accepted": false,
+      "verified_website_suffixes": 543,
+      "car_sha256": "0583e9213304c14e7c2c1edc4516dcf9cd16acef8995a95beddc8f4eaf5aa2dc",
+      "manifest_sha256": "86a01a5af3197e7009b961eb99e43e1f2ddcce8e4bd13da0fa35bff15a6adb70",
+      "car_blocks_read": 549,
+      "captured_rows": 2000,
+      "metadata_changes": 999,
+      "same_picture_pairs": 1000,
+      "decoded_pictures": 1086,
+      "matrix": {
+        "metadata": 2000,
+        "primary": 1086,
+        "mirror": 543,
+        "unexpected": 0
+      },
+      "controls": [
+        [
+          "fixture-root",
+          "V12 read refused: unreviewed artwork root"
+        ],
+        [
+          "stale",
+          "observation mismatch"
+        ],
+        [
+          "other-token",
+          "observation mismatch"
+        ],
+        [
+          "partial-meta",
+          "observation mismatch"
+        ],
+        [
+          "missing",
+          "V12 read refused: service response"
+        ],
+        [
+          "recovered-meta",
+          "matched"
+        ],
+        [
+          "wrong-cache",
+          "mirror"
+        ],
+        [
+          "partial-cache",
+          "mirror"
+        ],
+        [
+          "range-cache",
+          "mirror"
+        ],
+        [
+          "both-partial",
+          "V12 read refused: image digest"
+        ],
+        [
+          "both-wrong",
+          "V12 read refused: image digest"
+        ],
+        [
+          "outage",
+          "V12 read refused: service response"
+        ],
+        [
+          "healthy",
+          "primary"
+        ]
+      ],
+      "totals": {
+        "metadata": 2005,
+        "primary": 1093,
+        "mirror": 549,
+        "unexpected": 0
+      },
+      "browser": "138.0.7204.23",
+      "scope": "Loopback replay of the two historical RC1 metadata captures. Reviewed CAR and website artwork matched by filename only after direct fixture root refusal. Stale metadata detected by the rehearsal against independently pinned captured bytes. No live chain, external gateway, marketplace or refresh timer evidence. Neither the fixture URI nor these checks qualify published content.",
+      "deployment": false,
+      "submitted_transactions": 0,
+      "sealing": false,
+      "production_approved": false
+    },
+    "isolated": {
+      "charged_wei": 3200000,
+      "child_flags": [
+        "-I",
+        "-S",
+        "-B"
+      ],
+      "completed_worker_reads": {
+        "eth_getBlockByNumber": 21,
+        "eth_getTransactionByHash": 4,
+        "eth_getTransactionReceipt": 2
+      },
+      "crash_exit": 73,
+      "deployment": false,
+      "durable_hash_survived": true,
+      "fixture": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+      "initial_spend": 12345,
+      "keeper_sources": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+      "kit_index": "61d463f0a826f6ca12488ac5676de14eca386c67e1b3dcc610c64894b1dda898",
+      "late_reorg_preserved": true,
+      "loader": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "native_backup_pin": "f78901660066bfb6761f59899dcf3e796e26af66b808a2991b730c65887fb78a",
+      "next_nonce": 9,
+      "original_files_unchanged": true,
+      "post_recovery_backup_separate": true,
+      "prior_sender_and_fee_change_refused": true,
+      "production_approved": false,
+      "reconstructed_files": 45,
+      "refused": [
+        "no-source",
+        "no-journal",
+        "config-drift",
+        "package-drift",
+        "missing-fence",
+        "wrong-fence",
+        "duplicate_local_owner"
+      ],
+      "retained_source_files": 4,
+      "scope": "Windows same-host reconstruction. Real RC1 native backup, restore, fresh subprocesses and exclusive Windows lab lock. Synthetic unsigned journal, RPC, fees and fence. Python audit tripwire only. No POSIX scheduler or lock, physical host loss, independent signer fencing, live network, power-loss, publication or adoption proof.",
+      "script": "e64006394438d1784d34ac34abb04fafb7c6144f086b8efd1d4339e0f8ad85ae",
+      "sealing": false,
+      "settled_backup_verified": true,
+      "settled_spend": 3212345,
+      "source_count": 38,
+      "submitted_transactions": 0,
+      "unpinned_imports": false,
+      "worker": "43e000be70c71cec0dc9e23508948318226b02e1fc1410714fa3268d80c7199d",
+      "worker_phases": [
+        "prepare",
+        "sender",
+        "cap",
+        "fork",
+        "settle",
+        "confirm"
+      ]
+    },
+    "sender": {
+      "created_at": 1798855171,
+      "deployment": false,
+      "fence_sha256": "727e72977944c4cb31be7e2cc0668f22f54759cdbe7592c38fb20e400f8e5e47",
+      "fixture": "2cf7b81cdd9f9ba0c7c86eab3be0520f03fcd80ff76e51fc36aaa33ce5814381",
+      "input_sha256": "2a24e979b7e5739eae4608a2b2dadeb0c8e1fd211f84e72d26deb354dae6004d",
+      "keeper_sources": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+      "kit_bytes": 1069452,
+      "loader": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "negative_controls": [
+        "kit_digest",
+        "synthetic_fence"
+      ],
+      "package_sha256": "054419c64372c66ff48fe108294cfed240b6cedd858632f00ad0f3808eb0bd7b",
+      "producer": "1c218adf70d8f6836c94f788d0a2ef0cf87f71a4896d2afec2b2bca6350a9626",
+      "production_approved": false,
+      "receiver": "7f10eb3b756d22b2c42397102821b31557a5dad6d65367555c3a4f836f75d6dc",
+      "receiver_bytes": 14892,
+      "scope": "synthetic RC1 only",
+      "sealing": false,
+      "source_count": 38,
+      "submitted_transactions": 0,
+      "wire_entries": 42
+    },
+    "posix": {
+      "deployment": false,
+      "fee_change_refused": true,
+      "fee_wei": 3200000,
+      "final_age": 17,
+      "final_spend_wei": 3212345,
+      "initial_age": 16,
+      "input_sha256": "2a24e979b7e5739eae4608a2b2dadeb0c8e1fd211f84e72d26deb354dae6004d",
+      "isolated_network": true,
+      "keeper_sources": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+      "lab": "RC1 synthetic keeper POSIX",
+      "late_reorg_refused": true,
+      "manifest": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "matching_postcheck": true,
+      "next_nonce": 9,
+      "production_approved": false,
+      "python": [
+        3,
+        12,
+        3
+      ],
+      "receiver": "7f10eb3b756d22b2c42397102821b31557a5dad6d65367555c3a4f836f75d6dc",
+      "saved_hash_preserved": true,
+      "schema": 1,
+      "scope": "Synthetic pending journal, RPC, fees and stop witness. Isolated Linux stock lock, worker and backup checks. No independent signer fencing, host-loss, live service or provider qualification.",
+      "sealing": false,
+      "signal_free_exit": 73,
+      "source_count": 38,
+      "stock_lock_exclusion": true,
+      "submission_enabled": false,
+      "submitted_transactions": 0,
+      "temporary_dynamic_user": true,
+      "unchanged_lock_inode": true,
+      "workers": 8,
+      "wrong_sender_refused": true
+    }
+  },
+  "verification": [
+    "Wallet control checks used the existing RC1 in-memory state. The LabWallet compares holder, custody and backing state across 1,000 ordinal records including 999 active. Those comparisons do not extend to every royalty currency.",
+    "Safe and SafeL2 1.4.1 singleton bytecode behind separate SafeProxy instances. Both owners approve each digest in the harness. User operation is CALL. Hash approval for a separate, later nonce remained usable. Approval lookup under a different digest cannot satisfy both required votes. The different nonces, addresses and wallet model matter.",
+    "Chromium replay of 2,000 RC1 token URIs at parking and resumption. Metadata changed for 999 of 1,000 pairs with identical image references. Separately verified 543 distinct artwork filenames against reviewed CAR blocks and local website bytes, then decoded via fallback and restored primary.",
+    "Market schema 2 checks two independent ordinal mappings and distinguishes RPC height from EVM NUMBER. Projections are deliberately synthetic, including different anchor heights and an alternate URI root. No actual user observations, production network secrets, receipt bodies or genuine headers are included.",
+    "Original unsigned keeper inputs retained. Fresh synthetic transfer from Windows to Ubuntu over authenticated transport. The receiver ran under a temporary unprivileged user with only loopback, private temporary storage, a 256 MiB memory limit and a 180-second outer runtime limit. Native lock, interruption and recovery checks used Python 3.12.3. Verified source and receiver identities again against the recovered receipt.",
+    "Two read-only anonymous requests from the local client for the OpenSea chains and Robinhood collection catalogue returned HTTP 403. No production NFT response, checkout, refresh request or indexing measurement."
+  ],
+  "retained_attempts": [
+    "The initial wallet control fixture did not compile until a view declaration was corrected. No production contract change.",
+    "The first local keeper postcheck used a directory beneath the journal parent. The backup guard refused it. A separate destination was used in a fresh run.",
+    "Earlier projection-only checker could confuse duplicate ordinal artwork and equated EVM NUMBER with RPC height. Retained outside the release. The new offline check requires both directional lookups at both anchors, separate heights and explicit listing flags."
+  ],
+  "earlier_market_projection_sha256": "66b64e1ccc466cd3169dfc2cb232ec216139cc329b095158dd78fbb229c895a5",
+  "scope_limits": [
+    "No production wallet chosen. No owner key, transaction service cancellation, owner signature, guard, module, live privilege change or production finality evidence.",
+    "Lab root differs from reviewed content. A match compares display semantics, not continuous valuations, indexing, URI availability, cache invalidation or attribution of any price or payout.",
+    "The synthetic stopped-source marker cannot disable a signer. Windows and Ubuntu ran separate synthetic sessions. No real chain, signer fencing, host destruction, second independent production operator, service adoption or failover proof."
+  ],
+  "deployment": false,
+  "sealing": false,
+  "production_approved": false,
+  "submitted_transactions": 0
+}

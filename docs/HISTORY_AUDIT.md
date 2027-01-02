@@ -53,6 +53,18 @@ hostnames and a supplied hash alone cannot prove independent infrastructure.
 All configured fallback URLs must meet the same review. Keep credentials out of
 Git and reports. Public output contains the provider label and review hash only.
 
+**Unified RC1.** Use the [release-bound history check](OPERATOR_MANUAL.md#verify-unified-history-and-restoration)
+with `--release`. Keep the tree, provider and read-configuration pins with
+the receipt. Missing events or a changed configuration block acceptance.
+
+**Corrected RC1 reader.** Use the [separate verified command](OPERATOR_MANUAL.md#compare-rc1-history-with-an-independent-provider).
+The audit module resides outside that 175-file package. Use both private file
+digests and the pinned module. Comparing lifetime amounts alone can miss a
+one-second movement across the daily boundary.
+
+For a matching checkout with its own packaged audit module, use the following
+command only under that checkout's original release review.
+
 Run from the repository root, replacing the paths, public controller and block
 numbers with reviewed values:
 

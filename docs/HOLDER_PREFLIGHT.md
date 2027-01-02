@@ -202,6 +202,11 @@ change. The scan does not enumerate these permissions. Preserve a new
 block-specific record with the owner, collection, ID, approved address,
 operator checks and demonstrated beneficiary release.
 
+Before commitment, [compare all three inventories](OPERATOR_MANUAL.md#compare-owners-and-permissions-before-commit-or-recovery)
+using independently pinned whole approval histories from the earlier creation
+block. A clean permission summary alone can still describe a partial import
+or disagree with the ordinary owner scan at the same block.
+
 ## Freeze, final review and recovery
 
 1. Run the initial complete inventory while owners can still move their NFTs.
@@ -219,8 +224,10 @@ operator checks and demonstrated beneficiary release.
    Governance starts `abort()`. Reconcile and return only legs already funded,
    including any zero-value acknowledgments. Never complete funding just to
    abort. Once abort starts, switch to [the recovery procedure](OPERATOR_MANUAL.md#size-a-paused-v12-replacement)
-   instead of scanning the cancelled importer. Governance calls `finishAbort()`
-   only after full restoration. Source pause and parking may persist. Verify
+   and stop **ordinary** scans of the cancelled importer. Keep the paired
+   frozen inventory and collect both peers' `--aborting` approval pages.
+   [Compare the holder evidence](OPERATOR_MANUAL.md#compare-owners-and-permissions-before-commit-or-recovery)
+   for the same attempt. Governance calls `finishAbort()` only after full restoration. Source pause and parking may persist. Verify
    transfers are available before the authorized holder withdraws and the review
    restarts. A failing external asset can still block restoration.
 5. After commit, the old source cannot be revived. Verify the new owner can claim

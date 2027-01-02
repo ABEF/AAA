@@ -128,6 +128,11 @@ A competing call that consumed a nonce can have its own effects. Review
 them before reusing a signer. A stored approval or a contract wallet's
 internal authorization needs its own evidence.
 
+[Check cancellation at each wallet nonce](OPERATOR_MANUAL.md#verify-wallet-cancellation-by-nonce)
+before approving a replacement. A successful cancellation can leave
+later approvals usable. A failed inner call can also consume the wallet nonce.
+Require final PoPL role and nominee reads in both cases.
+
 ### Check consecutive handovers
 
 Keep both retirement lists and independently retain the receipt capture

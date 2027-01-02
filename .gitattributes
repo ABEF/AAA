@@ -940,3 +940,9 @@ rehearsal/fixed-artwork-v12/** -text whitespace=cr-at-eol
 /tests_python/test_authority_receipts.py text eol=lf
 /scripts/check-authority-continuity.py text eol=lf
 /tests_python/test_authority_continuity.py text eol=lf
+# Keep SHA-pinned unified RC1 review inputs stable on Windows.
+/frontend_api/history_audit.py text eol=lf
+/rehearsal/v12-backend/history.py text eol=lf
+/rehearsal/v12-backend/rpc.py text eol=lf
+/rehearsal/v12-backend/run.py text eol=lf
+/tests_python/reset_probes.py text eol=lf

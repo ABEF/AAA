@@ -1,0 +1,2060 @@
+{
+  "assembly": {
+    "contracts_source": "a60e11685371a25336233d0fde38b11a4b483a54",
+    "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+    "website_source": "2a2c672c01c304c2a4302edf031c43863b210584"
+  },
+  "build": "guarded-fixed-artwork-vault-rc1",
+  "deployment": false,
+  "findings": [
+    "Same-second blocks 151622602 and 151622603 differ in height and hash. Only headers and the read-only precompile observations are public-chain evidence. No PoPL state exists in this proof on Robinhood.",
+    "The original unsigned keeper acknowledged an empty read below its reset height despite a matching timestamp. The isolated candidate verifies height, depth and both canonical identities. Only the two coherent controls passed. Separate source builder checks all 2465 assembly files and creates a 38-source review copy. No release adoption or existing journal compatibility.",
+    "The 175-file dual-price reader omits the independent audit module. The separate pinned command detected a one-second interior change and omitted events against a second synthetic source. Matching lifetime values alone cannot verify the last 86400 seconds.",
+    "Receipt pairing requires the exact parent, inclusion, receipt, time budget, governance and repeated fixed token identity. Same-height and head-only substitutions are disallowed. Verify the pair marker and independent Safe record together. Existing single-head readers and prior packages are unchanged. Synthetic captures model the three payment outcomes against both 1000-ordinal books. The public block pair had no PoPL payment in this exercise."
+  ],
+  "limitations": [
+    "The source change is offline only. Real provider failover, ordered operating evidence, full keeper lifecycle on Ubuntu and signer transition remain open.",
+    "No production history, checkpoint adoption, real provider logs, actual Safe custody or deployed timings. The package digest and catalogue checks are separate from synthetic RPC and control-plane stubs. The receipt fixtures are not real transactions.",
+    "Original failed keeper comparison retained as keeper_fixture_stop under its own earlier script hash. One synthetic harvest estimate at the shifted timestamp lacked a stub. Its successor changes the harness response. Initial receipt capture hit a sandbox hard-link denial. A separate low-depth fixture stopped at a missing header before the final cases. No prior receipt or journal was rewritten.",
+    "No contracts, existing service configurations, financial terms, budgets, production pool selection, chain or site changed. No public submission, signing, deployment or sealing."
+  ],
+  "method": "SHA-256 of exact file bytes. Recreate records as sorted JSON with two-space indentation, ASCII escapes and final newline. The four keeper_ records use CRLF, all other records and the header observations use LF. Scopes overlap. The original source candidate and the separate keeper correction have distinct hashes.",
+  "observation_method": "Public Robinhood and Pinax. Chain 4663 before and after each sample. Read adjacent headers twice on each endpoint. Public eth_call to ArbSys 100 selector 0xa3b1b31d, 50000 gas, exact canonical hash for each block. Each reply was one 32-byte word equal to that RPC height. First endpoint selected tip minus 64 and its parent. No contract or holder inputs sent. Two observations cannot establish operational independence, quotas, finality or retention.",
+  "observation_sha256": "838a753e09aac6b8786c1bd86d39743e477514509feeccc2db4d72b79d74c404",
+  "package": [
+    "P05",
+    "P11",
+    "P12",
+    "P18",
+    "P20",
+    "P21"
+  ],
+  "previous_evidence": {
+    "evidence/popl-offline-20261231/VAULT_RC_PRINCIPAL_REVIEW.json": "acd59ce801640d75917c811c775b2fc556c35a9a0288f9c03afa774ddbed6f6a"
+  },
+  "prior_controls": {
+    "first_pair_sha256": "a6b992a6a1dc710ab6b44be3665f852236124fe91362a04a329b5224cb083286",
+    "initial_history_sha256": "455f8655195f4a1a4bef2801d87ff919d4c19e5c27b97917a5185d0271265c00",
+    "scope": "The initial history case was subsumed by the independent synthetic replay. The first pair fixture covered the untouched suffix only. Retained separately without adding their counts."
+  },
+  "production_approved": false,
+  "provider_observations": [
+    {
+      "chain_id": 4663,
+      "headers": [
+        {
+          "hash": "0x120924505eea88b41e0c2b7a3846cd69e47c7c4dfa80ada797656669283d51a4",
+          "number": 151622602,
+          "prev": "0x0c2613271e189e1a2fedc3884c74fa4fe74e8d65caf81c3d40852e351ec6606f",
+          "timestamp": 1798871135
+        },
+        {
+          "hash": "0x351213e35202460c5411e8b135525d51d54457a21973cbaf898c2e7db7bee015",
+          "number": 151622603,
+          "prev": "0x120924505eea88b41e0c2b7a3846cd69e47c7c4dfa80ada797656669283d51a4",
+          "timestamp": 1798871135
+        }
+      ],
+      "reads": 9,
+      "source": "robinhood"
+    },
+    {
+      "chain_id": 4663,
+      "headers": [
+        {
+          "hash": "0x120924505eea88b41e0c2b7a3846cd69e47c7c4dfa80ada797656669283d51a4",
+          "number": 151622602,
+          "prev": "0x0c2613271e189e1a2fedc3884c74fa4fe74e8d65caf81c3d40852e351ec6606f",
+          "timestamp": 1798871135
+        },
+        {
+          "hash": "0x351213e35202460c5411e8b135525d51d54457a21973cbaf898c2e7db7bee015",
+          "number": 151622603,
+          "prev": "0x120924505eea88b41e0c2b7a3846cd69e47c7c4dfa80ada797656669283d51a4",
+          "timestamp": 1798871135
+        }
+      ],
+      "reads": 8,
+      "source": "pinax"
+    }
+  ],
+  "receipt_sha256": {
+    "history": "81b39cd293a583a6b3ac8ddbb0d23e8876abfb62f2c79910e9ad49b21c2fafd5",
+    "history_cli": "fe9af5fbd08072116951a5cb477e4f55f5bdb0cb50084db750d4ec12b4138d3d",
+    "keeper_build": "281802302f7c22e693847bf460c0c60ec00e037bab442fb486d5f9906eb515b6",
+    "keeper_fixture_stop": "c14e4abfa19b94b547b9cfbf9888e25d99ce253ee15de272736ca291986fc15e",
+    "keeper_guard": "cec4e49f65db4673ffdefaf98641779c8aad6bbbd8002cb22923ac32d9c38f03",
+    "keeper_reference": "bfc1c3d5b4a48d64585f1e43f167914a4324d9adbe67adae6517af64afb6a3b6",
+    "payout": "ce5a9eae104d680ec89e36a44a6b929c2c0e044b7d2290d974b0c5d1e4329e98"
+  },
+  "records": {
+    "history": {
+      "audit_module_packaged": false,
+      "base": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "blocks": 16,
+      "components": [
+        "lp_individual",
+        "lp_collective",
+        "royalties"
+      ],
+      "confirmations": 12,
+      "currencies": [
+        "ETH",
+        "ZZZ"
+      ],
+      "day_seconds": 86400,
+      "logs": 64,
+      "negative_controls_block23_nft1_eth": {
+        "expected_day": [
+          960,
+          120,
+          8
+        ],
+        "expected_lifetime": [
+          1016,
+          127,
+          15
+        ],
+        "local_replay_only": {
+          "interior_second": {
+            "last_24h": [
+              992,
+              124,
+              11
+            ],
+            "lifetime": [
+              1016,
+              127,
+              15
+            ],
+            "matches_independent_schedule": false
+          },
+          "whole_credit": {
+            "last_24h": [
+              832,
+              104,
+              8
+            ],
+            "lifetime": [
+              888,
+              111,
+              15
+            ],
+            "matches_independent_schedule": false
+          }
+        }
+      },
+      "production_approved": false,
+      "reader": "dbdfb7d1d3d9cd9fe95848ebec58c89937a9fb97513a3d19ae7807a96ba1fd97",
+      "reads": [
+        {
+          "height": 14,
+          "last_24h": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "seconds_from_day": -86800,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 14,
+          "last_24h": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "seconds_from_day": -86800,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 14,
+          "last_24h": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "seconds_from_day": -86800,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 15,
+          "last_24h": [
+            [
+              8,
+              1,
+              3
+            ],
+            [
+              16,
+              2,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              8,
+              1,
+              3
+            ],
+            [
+              16,
+              2,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 15,
+          "last_24h": [
+            [
+              8,
+              1,
+              4
+            ],
+            [
+              16,
+              2,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              8,
+              1,
+              4
+            ],
+            [
+              16,
+              2,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 15,
+          "last_24h": [
+            [
+              16,
+              2,
+              7
+            ],
+            [
+              32,
+              4,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              16,
+              2,
+              7
+            ],
+            [
+              32,
+              4,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 16,
+          "last_24h": [
+            [
+              24,
+              3,
+              4
+            ],
+            [
+              48,
+              6,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              24,
+              3,
+              4
+            ],
+            [
+              48,
+              6,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 16,
+          "last_24h": [
+            [
+              24,
+              3,
+              8
+            ],
+            [
+              48,
+              6,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              24,
+              3,
+              8
+            ],
+            [
+              48,
+              6,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 16,
+          "last_24h": [
+            [
+              48,
+              6,
+              12
+            ],
+            [
+              96,
+              12,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              48,
+              6,
+              12
+            ],
+            [
+              96,
+              12,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 17,
+          "last_24h": [
+            [
+              24,
+              3,
+              4
+            ],
+            [
+              48,
+              6,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              24,
+              3,
+              4
+            ],
+            [
+              48,
+              6,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 17,
+          "last_24h": [
+            [
+              24,
+              3,
+              8
+            ],
+            [
+              48,
+              6,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              24,
+              3,
+              8
+            ],
+            [
+              48,
+              6,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 17,
+          "last_24h": [
+            [
+              48,
+              6,
+              12
+            ],
+            [
+              96,
+              12,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              48,
+              6,
+              12
+            ],
+            [
+              96,
+              12,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 18,
+          "last_24h": [
+            [
+              56,
+              7,
+              7
+            ],
+            [
+              112,
+              14,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              56,
+              7,
+              7
+            ],
+            [
+              112,
+              14,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 18,
+          "last_24h": [
+            [
+              56,
+              7,
+              12
+            ],
+            [
+              112,
+              14,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              56,
+              7,
+              12
+            ],
+            [
+              112,
+              14,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 18,
+          "last_24h": [
+            [
+              112,
+              14,
+              19
+            ],
+            [
+              224,
+              28,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              112,
+              14,
+              19
+            ],
+            [
+              224,
+              28,
+              0
+            ]
+          ],
+          "seconds_from_day": -86400,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 19,
+          "last_24h": [
+            [
+              120,
+              15,
+              9
+            ],
+            [
+              240,
+              30,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              120,
+              15,
+              9
+            ],
+            [
+              240,
+              30,
+              0
+            ]
+          ],
+          "seconds_from_day": -86399,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 19,
+          "last_24h": [
+            [
+              120,
+              15,
+              18
+            ],
+            [
+              240,
+              30,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              120,
+              15,
+              18
+            ],
+            [
+              240,
+              30,
+              0
+            ]
+          ],
+          "seconds_from_day": -86399,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 19,
+          "last_24h": [
+            [
+              240,
+              30,
+              27
+            ],
+            [
+              480,
+              60,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              240,
+              30,
+              27
+            ],
+            [
+              480,
+              60,
+              0
+            ]
+          ],
+          "seconds_from_day": -86399,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 20,
+          "last_24h": [
+            [
+              248,
+              31,
+              10
+            ],
+            [
+              496,
+              62,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              248,
+              31,
+              10
+            ],
+            [
+              496,
+              62,
+              0
+            ]
+          ],
+          "seconds_from_day": -86399,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 20,
+          "last_24h": [
+            [
+              248,
+              31,
+              19
+            ],
+            [
+              496,
+              62,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              248,
+              31,
+              19
+            ],
+            [
+              496,
+              62,
+              0
+            ]
+          ],
+          "seconds_from_day": -86399,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 20,
+          "last_24h": [
+            [
+              496,
+              62,
+              29
+            ],
+            [
+              992,
+              124,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              496,
+              62,
+              29
+            ],
+            [
+              992,
+              124,
+              0
+            ]
+          ],
+          "seconds_from_day": -86399,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 21,
+          "last_24h": [
+            [
+              248,
+              31,
+              9
+            ],
+            [
+              496,
+              62,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              248,
+              31,
+              10
+            ],
+            [
+              496,
+              62,
+              0
+            ]
+          ],
+          "seconds_from_day": -1,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 21,
+          "last_24h": [
+            [
+              248,
+              31,
+              17
+            ],
+            [
+              496,
+              62,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              248,
+              31,
+              19
+            ],
+            [
+              496,
+              62,
+              0
+            ]
+          ],
+          "seconds_from_day": -1,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 21,
+          "last_24h": [
+            [
+              496,
+              62,
+              26
+            ],
+            [
+              992,
+              124,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              496,
+              62,
+              29
+            ],
+            [
+              992,
+              124,
+              0
+            ]
+          ],
+          "seconds_from_day": -1,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 22,
+          "last_24h": [
+            [
+              448,
+              56,
+              4
+            ],
+            [
+              896,
+              112,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              504,
+              63,
+              11
+            ],
+            [
+              1008,
+              126,
+              0
+            ]
+          ],
+          "seconds_from_day": 0,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 22,
+          "last_24h": [
+            [
+              448,
+              56,
+              10
+            ],
+            [
+              896,
+              112,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              504,
+              63,
+              22
+            ],
+            [
+              1008,
+              126,
+              0
+            ]
+          ],
+          "seconds_from_day": 0,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 22,
+          "last_24h": [
+            [
+              896,
+              112,
+              14
+            ],
+            [
+              1792,
+              224,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              1008,
+              126,
+              33
+            ],
+            [
+              2016,
+              252,
+              0
+            ]
+          ],
+          "seconds_from_day": 0,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 23,
+          "last_24h": [
+            [
+              960,
+              120,
+              8
+            ],
+            [
+              1920,
+              240,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              1016,
+              127,
+              15
+            ],
+            [
+              2032,
+              254,
+              0
+            ]
+          ],
+          "seconds_from_day": 0,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 23,
+          "last_24h": [
+            [
+              960,
+              120,
+              16
+            ],
+            [
+              1920,
+              240,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              1016,
+              127,
+              28
+            ],
+            [
+              2032,
+              254,
+              0
+            ]
+          ],
+          "seconds_from_day": 0,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 23,
+          "last_24h": [
+            [
+              1920,
+              240,
+              24
+            ],
+            [
+              3840,
+              480,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              2032,
+              254,
+              43
+            ],
+            [
+              4064,
+              508,
+              0
+            ]
+          ],
+          "seconds_from_day": 0,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 24,
+          "last_24h": [
+            [
+              960,
+              120,
+              8
+            ],
+            [
+              1920,
+              240,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              1016,
+              127,
+              15
+            ],
+            [
+              2032,
+              254,
+              0
+            ]
+          ],
+          "seconds_from_day": 0,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 24,
+          "last_24h": [
+            [
+              960,
+              120,
+              16
+            ],
+            [
+              1920,
+              240,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              1016,
+              127,
+              28
+            ],
+            [
+              2032,
+              254,
+              0
+            ]
+          ],
+          "seconds_from_day": 0,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 24,
+          "last_24h": [
+            [
+              1920,
+              240,
+              24
+            ],
+            [
+              3840,
+              480,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              2032,
+              254,
+              43
+            ],
+            [
+              4064,
+              508,
+              0
+            ]
+          ],
+          "seconds_from_day": 0,
+          "selected": [
+            1,
+            2
+          ]
+        },
+        {
+          "height": 25,
+          "last_24h": [
+            [
+              768,
+              96,
+              5
+            ],
+            [
+              1536,
+              192,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              1016,
+              127,
+              15
+            ],
+            [
+              2032,
+              254,
+              0
+            ]
+          ],
+          "seconds_from_day": 1,
+          "selected": [
+            1
+          ]
+        },
+        {
+          "height": 25,
+          "last_24h": [
+            [
+              768,
+              96,
+              9
+            ],
+            [
+              1536,
+              192,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              1016,
+              127,
+              28
+            ],
+            [
+              2032,
+              254,
+              0
+            ]
+          ],
+          "seconds_from_day": 1,
+          "selected": [
+            2
+          ]
+        },
+        {
+          "height": 25,
+          "last_24h": [
+            [
+              1536,
+              192,
+              14
+            ],
+            [
+              3072,
+              384,
+              0
+            ]
+          ],
+          "lifetime": [
+            [
+              2032,
+              254,
+              43
+            ],
+            [
+              4064,
+              508,
+              0
+            ]
+          ],
+          "seconds_from_day": 1,
+          "selected": [
+            1,
+            2
+          ]
+        }
+      ],
+      "refused": {
+        "gap": "block history has gaps",
+        "misnumbered": "invalid_header",
+        "missing": "header_unavailable",
+        "order": "invalid_transaction_order",
+        "parent": "ancestry or timestamps",
+        "partial": "funded LP reward credit",
+        "regression": "invalid_timestamp",
+        "time": "ancestry or timestamps"
+      },
+      "scope": "Synthetic reversed log responses, seven configured emitters, two NFTs, three selections. Raw SQLite History and ExactReplay only. No live getters, prices, checkpoint, API, archive, independent provider, timing or adoption proof.",
+      "script": "beb8b406e651ec3e1bd00ec5bb1f74b5a4bb23324fb09f6929e77f35ecb02777",
+      "separate_audit": {
+        "headers_sha256": "ae5ae22ba14f344c3473f6a2b534bd23fcbac25af4cedf6f1fa1553a75542d12",
+        "intact": "matched",
+        "interior_second": "header_disagreement",
+        "local_logs": 64,
+        "logs_sha256": "3f244f311320dd93d9f86a05926c70ecb8e41d9b86b161edc765b9ba915eeb2e",
+        "missing": {
+          "count": 2,
+          "examples": [
+            {
+              "block_number": 20,
+              "log_index": 0
+            },
+            {
+              "block_number": 20,
+              "log_index": 1
+            }
+          ]
+        },
+        "omission": "mismatch",
+        "scope": "Separate operator source with verified RC1 imports. HistoryAudit constructor and run over blocks 10 to 25, synthetic raw-only configuration and injected duplicate fixture. No HTTP, CLI or provider independence.",
+        "source_git_blob": "0b06e5d0a8ba077ce35d8894c86a7a3a84f64d9a",
+        "source_sha256": "74a04ed5cbb47ab0e23794760cd83d75eeb59aa9a76a57453475bef8d6f1c912",
+        "template_sha256": "8a5d78fa351a462c3ee717d180b6a0215b07b39a058a5609afb4f79a3f95cd5e"
+      },
+      "service_map_sha256": "242fa2e983411a068e6f99233ffc656b209c239ab82abcf8b24c499292081768",
+      "sources": {
+        "frontend_api/__init__.py": "84dfbbce2ecec1853e266c6c8c35dfaa433ef98918b1e2186d93362d08170ba9",
+        "frontend_api/earnings.py": "a92a2daa5bedba6b25de17c663dc39fdfe68558d728d99d346e39fb95f695caa",
+        "frontend_api/earnings_exact_lp.py": "d83520a04af1718df58f9ed53ba71ceb411de20f62bf8eadcef7f2120b7d087a",
+        "frontend_api/earnings_prices.py": "32921e735f7989dbf83083b0737933584a08364f55ba2d1597b4e387bf51c827",
+        "frontend_api/earnings_replay.py": "d477895164d774b75a83bc24e7faf60fef71daf87c63e2a4c39d5abb2a0c0ef4",
+        "frontend_api/fixed_artwork.py": "2fd2e2b985f663d6e3c3ca6e29f7824bcc673194aa1c966b2847bd1421dc018d",
+        "frontend_api/history.py": "000af63258776ad42cc16c25b2638e1e0877a4217fb254f0d4fe52ba42a280cc",
+        "frontend_api/lifecycle.py": "1ac10191bbc0002e81fd00108512ee4844af9db2e96cef7dc462a1484b7c2235",
+        "frontend_api/lineage.py": "7de1e92a39c9896a5ce876277079f2c6a20cb6bc703110f489fddadde420ca77",
+        "frontend_api/portfolio_v5.py": "e5da08e708ecb7072abf85bd0b3398bc2accdec29c7e44964e42b01e777f98c7",
+        "frontend_api/portfolio_v6.py": "1b92c79d5f19e59c0eeca2a7f193d7eb32d65b822d225d77031445f5f365aca5",
+        "frontend_api/royalty_reporting.py": "78805413641228ce3c7de3a6a5a2e08b9c1820b5cf345da666782bf72e94101e",
+        "frontend_api/runtime_catalogue.py": "53c1e90545a3e626d1727d7219e895ab3e330ded067a191683ef54611a546119",
+        "frontend_api/service.py": "e3277a2d482813ab11ce921ab926dbdfc650b621e387c17a6432039695f73b73",
+        "indexer/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "indexer/events.py": "6ff5288d9606cc1bd03bde6822daa883ef66f2067b1ea7af0e3352d6e0f1b6b6",
+        "indexer/monitor.py": "37a539dc0d502102afb5f8274db5fedf9f8da48296591fa8a2fde365ad7770df",
+        "zzz_ops/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+        "zzz_ops/errors.py": "1dcc2855b45af8f806835f70f7f75200aa5b93ef84ddcf862e1e0f067aba5305",
+        "zzz_ops/exact_lp.py": "397279d87ef7caa85f98f329277cce8da2e10ad7129d5a6e54b5d7b361129259",
+        "zzz_ops/execution_price.py": "1d0ff892d43ec450438e7d2a1c2f783e6d9f9aec66f1fe98e3c35f5b09de47e2",
+        "zzz_ops/log_provenance.py": "9edf223d19c2cc04f4829822c282ea534e24afe489016ccb90103f2ce98bb230",
+        "zzz_ops/position.py": "54075cb2329e6e1defb4942683378d6a3995a74a6ea5e1f239a8fcf611e30d4d",
+        "zzz_ops/price_policy.py": "2f5e41da367c04fd811ac14a09bf0662abf8fe46f7a7619a17efa58295ce2958",
+        "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f",
+        "zzz_ops/state.py": "7d7632f6bf944dba7b2efc15e37a5b0215e135aa680bc702ee2e5b81e11a32ad",
+        "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b"
+      },
+      "transactions_submitted": 0,
+      "verifier": "be259ce81858287d58f6199b9e38fa031fef0a637653551f44e7c0571870d602"
+    },
+    "history_cli": {
+      "audit": "74a04ed5cbb47ab0e23794760cd83d75eeb59aa9a76a57453475bef8d6f1c912",
+      "blocks": 16,
+      "checks": {
+        "altered_reader": {
+          "error": "review_refused",
+          "posts": 0,
+          "status": "unavailable"
+        },
+        "clock": {
+          "error": "header_disagreement",
+          "posts": 23,
+          "status": "unavailable"
+        },
+        "existing": {
+          "error": "review_refused",
+          "posts": 0,
+          "status": "unavailable"
+        },
+        "intact": {
+          "error": null,
+          "posts": 45,
+          "status": "matched"
+        },
+        "omission": {
+          "error": null,
+          "posts": 45,
+          "status": "mismatch"
+        },
+        "oversize": {
+          "error": "block_window_limit",
+          "posts": 0,
+          "status": "unavailable"
+        },
+        "profile_pin": {
+          "error": "review_refused",
+          "posts": 0,
+          "status": "unavailable"
+        },
+        "provider_pin": {
+          "error": "review_refused",
+          "posts": 0,
+          "status": "unavailable"
+        },
+        "reader_output": {
+          "error": "review_refused",
+          "posts": 0,
+          "status": "unavailable"
+        },
+        "same_host": {
+          "error": "review_refused",
+          "posts": 0,
+          "status": "unavailable"
+        },
+        "sidecar": {
+          "error": "review_refused",
+          "posts": 0,
+          "status": "unavailable"
+        }
+      },
+      "command": "26a159bcb5906522cef1d219397975a28d1d054d7103171a294421cc3ab56cd5",
+      "fixture": "beb8b406e651ec3e1bd00ec5bb1f74b5a4bb23324fb09f6929e77f35ecb02777",
+      "headers_sha256": "ae5ae22ba14f344c3473f6a2b534bd23fcbac25af4cedf6f1fa1553a75542d12",
+      "logs": 64,
+      "logs_sha256": "3f244f311320dd93d9f86a05926c70ecb8e41d9b86b161edc765b9ba915eeb2e",
+      "methods": {
+        "eth_blockNumber": 5,
+        "eth_chainId": 58,
+        "eth_getBlockByNumber": 48,
+        "eth_getLogs": 2
+      },
+      "production_approved": false,
+      "reader": "dbdfb7d1d3d9cd9fe95848ebec58c89937a9fb97513a3d19ae7807a96ba1fd97",
+      "scope": "New synthetic SQLite fixture and process-level CLI with ephemeral local HTTP. No public endpoint, independent archive, TLS, checkpoint or live service proof.",
+      "submitted_transactions": 0,
+      "test": "8f9c7f89fbfce5c5c32287632f01e304b59eedf62d285b006017409315cdb504"
+    },
+    "keeper_build": {
+      "build": {
+        "existing_journal_compatible": false,
+        "keeper_sha256": "b2dc47ad0e087fcf2b1f1fd4cddcc8608135264681cf091f2510cd9ba9c5c0e8",
+        "manifest_sha256": "c05d49c1d54845b4e7510af11842775758092628de44b96446a3ba5a229d5210",
+        "mode": "built",
+        "offline_only": true,
+        "production_approved": false,
+        "source_count": 38,
+        "tree_sha256": "edd7e53b772a2565041b8dce506b5390af353b4547cb8ae1acde9dacd5dfc817"
+      },
+      "builder_sha256": "f2bb409e764814cb964e243af5404f42f7440c06928e3ef302df30364af0ab92",
+      "changed": [
+        "keeper/monitor.py"
+      ],
+      "checks_sha256": "e5ece18c1eeda36a4d760fe3c21cb867d52d7031ffc295773487b05b02265f09",
+      "exit_codes": {
+        "changed_manifest": 1,
+        "conflicting_modes": 2,
+        "existing_output": 1,
+        "extra_directory": 1,
+        "extra_source": 1,
+        "final_verification": 0,
+        "incomplete_capsule": 1,
+        "missing_capsule": 2,
+        "missing_file": 1,
+        "missing_manifest": 1,
+        "new_candidate": 0,
+        "old_monitor": 1,
+        "one_byte_change": 1,
+        "verify_candidate": 0,
+        "verify_with_capsule": 2
+      },
+      "parsed_sources": 38,
+      "patch_sha256": "c2ff773665cd14a832a1c8b72b16c223f99ff19ee5d514a95c8a2e632d8cbb8d",
+      "production_approved": false,
+      "refused": 12,
+      "release_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "result": "builder_verified_offline",
+      "scope": "Source tree generation and offline verification only. No executable imports from either tree, journal, signer, service or network."
+    },
+    "keeper_fixture_stop": {
+      "candidate": {
+        "failure_type": "KeyError",
+        "locations": [
+          [
+            "rc_keeper_time_guard.py",
+            232
+          ],
+          [
+            "rc_keeper_time_guard.py",
+            223
+          ],
+          [
+            "rc_keeper_time_guard.py",
+            206
+          ],
+          [
+            "monitor.py",
+            625
+          ],
+          [
+            "monitor.py",
+            3039
+          ],
+          [
+            "monitor.py",
+            2104
+          ],
+          [
+            "rc_keeper_time_guard.py",
+            171
+          ],
+          [
+            "test_keeper_deadline_recovery.py",
+            80
+          ]
+        ]
+      },
+      "original": {
+        "failure_type": "KeyError",
+        "locations": [
+          [
+            "rc_keeper_time_guard.py",
+            232
+          ],
+          [
+            "rc_keeper_time_guard.py",
+            223
+          ],
+          [
+            "rc_keeper_time_guard.py",
+            206
+          ],
+          [
+            "monitor.py",
+            625
+          ],
+          [
+            "monitor.py",
+            3013
+          ],
+          [
+            "monitor.py",
+            2078
+          ],
+          [
+            "rc_keeper_time_guard.py",
+            171
+          ],
+          [
+            "test_keeper_deadline_recovery.py",
+            80
+          ]
+        ]
+      },
+      "prior_result_sha256": "bfc1c3d5b4a48d64585f1e43f167914a4324d9adbe67adae6517af64afb6a3b6",
+      "production_approved": false,
+      "result": "incomplete",
+      "scope": "Independent unsigned RC1 fixture sessions. One reset receipt per generation, ten temporary branches each. Synthetic RPC, clocks and fees. No launch, release admission, operating journal, signer or provider.",
+      "script_sha256": "5114e4fc24c21047a1953780cdff0c3412c11e83cf739bbfc11c010dc53b5dab"
+    },
+    "keeper_guard": {
+      "candidate": {
+        "cases": {
+          "changed_reset_hash": {
+            "acknowledged": false,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "read_height": 112,
+            "scheduled": false
+          },
+          "changed_reset_time": {
+            "acknowledged": false,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "read_height": 112,
+            "scheduled": false
+          },
+          "late_regression": {
+            "acknowledged": false,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "read_height": 112,
+            "scheduled": false
+          },
+          "lost_depth": {
+            "acknowledged": false,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "read_height": 111,
+            "scheduled": false
+          },
+          "lost_read_hash": {
+            "acknowledged": false,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "read_height": 112,
+            "scheduled": false
+          },
+          "moved": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 113,
+            "scheduled": true
+          },
+          "normal": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 112,
+            "scheduled": true
+          },
+          "pre_reset": {
+            "acknowledged": false,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "read_height": 100,
+            "scheduled": false
+          },
+          "same_height_hash": {
+            "acknowledged": false,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "read_height": 101,
+            "scheduled": false
+          },
+          "same_height_time": {
+            "acknowledged": false,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "read_height": 101,
+            "scheduled": false
+          }
+        },
+        "fixture_tree_sha256": "548d07062137087c86f05468f68a2b9f71d05cf10c8b4459c0a4ab8ee9dabcd9",
+        "keeper_sha256": "b2dc47ad0e087fcf2b1f1fd4cddcc8608135264681cf091f2510cd9ba9c5c0e8",
+        "monitor_sha256": "96dce384e1f9b5e52e5c10e5bfa6af97fa8f6e1bce18fd38341d1e058ae7a8ac",
+        "original_release_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+        "source_count": 38
+      },
+      "original": {
+        "cases": {
+          "changed_reset_hash": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 112,
+            "scheduled": true
+          },
+          "changed_reset_time": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "degraded",
+            "read_height": 112,
+            "scheduled": true
+          },
+          "late_regression": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 111,
+            "scheduled": true
+          },
+          "lost_depth": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 111,
+            "scheduled": true
+          },
+          "lost_read_hash": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 113,
+            "scheduled": true
+          },
+          "moved": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 113,
+            "scheduled": true
+          },
+          "normal": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 112,
+            "scheduled": true
+          },
+          "pre_reset": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 100,
+            "scheduled": true
+          },
+          "same_height_hash": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 101,
+            "scheduled": true
+          },
+          "same_height_time": {
+            "acknowledged": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "read_height": 101,
+            "scheduled": true
+          }
+        },
+        "fixture_tree_sha256": "548d07062137087c86f05468f68a2b9f71d05cf10c8b4459c0a4ab8ee9dabcd9",
+        "keeper_sha256": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+        "monitor_sha256": "14e3c3d7e613b0fbeea0d9c96b38b51d59db44bbd39d762aeeaf1a474f23e0f3",
+        "original_release_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+        "source_count": 38
+      },
+      "prior_result_sha256": "bfc1c3d5b4a48d64585f1e43f167914a4324d9adbe67adae6517af64afb6a3b6",
+      "production_approved": false,
+      "result": "guard_verified_offline",
+      "scope": "Independent unsigned RC1 fixture sessions. One reset receipt per generation, ten temporary branches each. Synthetic RPC, clocks and fees. No launch, release admission, operating journal, signer or provider.",
+      "script_sha256": "c2ff773665cd14a832a1c8b72b16c223f99ff19ee5d514a95c8a2e632d8cbb8d"
+    },
+    "keeper_reference": {
+      "control": {
+        "acknowledged": true,
+        "charged_wei": 560000,
+        "read_height": 112,
+        "reset_height": 101
+      },
+      "cycles": [
+        {
+          "case": "post_reset",
+          "end_height": 111,
+          "estimates": [],
+          "health": "awaiting_receipt",
+          "next_poll_seconds": 60,
+          "seconds": 0,
+          "start_height": 111
+        },
+        {
+          "case": "post_reset",
+          "end_height": 112,
+          "estimates": [],
+          "health": "degraded",
+          "next_poll_seconds": 1,
+          "seconds": 0,
+          "start_height": 112
+        },
+        {
+          "case": "post_reset",
+          "end_height": 112,
+          "estimates": [
+            "observe",
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 240,
+          "seconds": 0,
+          "start_height": 112
+        },
+        {
+          "case": "lagging_after_nonce_reads",
+          "end_height": 111,
+          "estimates": [],
+          "health": "awaiting_receipt",
+          "next_poll_seconds": 60,
+          "seconds": 0,
+          "start_height": 111
+        },
+        {
+          "case": "lagging_after_nonce_reads",
+          "end_height": 112,
+          "estimates": [],
+          "health": "degraded",
+          "next_poll_seconds": 1,
+          "seconds": 0,
+          "start_height": 112
+        },
+        {
+          "case": "lagging_after_nonce_reads",
+          "end_height": 100,
+          "estimates": [
+            "observe",
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 240,
+          "seconds": 0,
+          "start_height": 112
+        },
+        {
+          "case": "fast_heads",
+          "end_height": 113,
+          "estimates": [
+            "observe",
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 240,
+          "seconds": 0,
+          "start_height": 112
+        },
+        {
+          "case": "fast_heads",
+          "end_height": 1072,
+          "estimates": [
+            "observe",
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 240,
+          "seconds": 240,
+          "start_height": 1072
+        },
+        {
+          "case": "fast_heads",
+          "end_height": 2032,
+          "estimates": [
+            "observe",
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 120,
+          "seconds": 480,
+          "start_height": 2032
+        },
+        {
+          "case": "fast_heads",
+          "end_height": 2508,
+          "estimates": [
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 1,
+          "seconds": 599,
+          "start_height": 2508
+        },
+        {
+          "case": "fast_heads",
+          "end_height": 2511,
+          "estimates": [
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 1,
+          "seconds": 599,
+          "start_height": 2511
+        },
+        {
+          "case": "fast_heads",
+          "end_height": 2512,
+          "estimates": [
+            "observe",
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 180,
+          "seconds": 600,
+          "start_height": 2512
+        },
+        {
+          "case": "fast_heads",
+          "end_height": 2515,
+          "estimates": [
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 180,
+          "seconds": 600,
+          "start_height": 2515
+        },
+        {
+          "case": "fast_heads",
+          "end_height": 3231,
+          "estimates": [
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 1,
+          "seconds": 779,
+          "start_height": 3231
+        },
+        {
+          "case": "fast_heads",
+          "end_height": 3232,
+          "estimates": [
+            "rebalance",
+            "harvest"
+          ],
+          "health": "dry_run_v2",
+          "next_poll_seconds": 60,
+          "seconds": 780,
+          "start_height": 3232
+        }
+      ],
+      "fixture_tree_sha256": "548d07062137087c86f05468f68a2b9f71d05cf10c8b4459c0a4ab8ee9dabcd9",
+      "keeper_sha256": "56a71ced9f97ad821db0c7d67f72ccc42aeb05ee8950c0c141d964fd0eaefc71",
+      "lagging": {
+        "acknowledged": true,
+        "charged_wei": 560000,
+        "read_height": 100,
+        "reset_height": 101
+      },
+      "loader_sha256": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+      "production_approved": false,
+      "release_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+      "result": "pre_reset_read_acknowledged",
+      "scope": "RC1 unsigned run_cycle. Synthetic headers, calls, receipts, sample updates, clock and 180-second jitter. No provider, contract execution or live delivery.",
+      "script_sha256": "dcaef667e02bc2ec52dc1b4c3d710ab675590c295343797d1462557f317246b5",
+      "signing": false,
+      "source_count": 38
+    },
+    "payout": {
+      "additional_cases": {
+        "l2-mixed-full": {
+          "outcome": {
+            "deferred": 30,
+            "paid": 2
+          },
+          "pages": 64,
+          "remaining": 998,
+          "review_exit": 2
+        },
+        "ordinary-full": {
+          "outcome": {
+            "paid": 32
+          },
+          "pages": 64,
+          "remaining": 968,
+          "review_exit": 0
+        }
+      },
+      "blocks": [
+        151622602,
+        151622603
+      ],
+      "catalog_reference": "15aed7cf2e988f176b247176bcbb1f50956c12c35ee7f3d4662ef4c2ff676d62",
+      "catalog_source": "fa186738369c55696ca2e16d9354090d8b2f72385caa216d9a075c9a9d01fbe5",
+      "confirmations": 12,
+      "controls": "60ba2f49397474ee1b78c3b505ee29f4b9c45efa9e0493da191dbcdff067d4ea",
+      "deployment": false,
+      "elapsed_block_seconds": 0,
+      "headers_sha256": "838a753e09aac6b8786c1bd86d39743e477514509feeccc2db4d72b79d74c404",
+      "holds": {
+        "changed_logs": "receipt_changed",
+        "claim_changed": "claimable_disagreement",
+        "clock_rollback": "Request work limit: snapshot_expired",
+        "duplicated_hash": "receipt_ancestry",
+        "eoa": "contract_governance_required",
+        "failed_receipt": "receipt_disagrees",
+        "low_depth": "Fixed NFT block is not confirmed",
+        "missing_receipt": "receipt_disagrees",
+        "missing_word": "invalid_principal_page",
+        "parent_disagrees": "Fixed NFT anchor is no longer canonical",
+        "reorg": "Canonical chain changed during the projection",
+        "short_backing": "principal_backing_shortfall",
+        "time_regression": "header_disagrees",
+        "token_disagrees": "asset_disagrees",
+        "wall_expired": "Confirmed header timestamp is stale or in the future",
+        "wrong_chain": "Configured RPC chain differs from deployment",
+        "wrong_slot": "receipt_ancestry"
+      },
+      "inventories": 2,
+      "local_refusals": [
+        "existing_directory",
+        "marker_digest",
+        "wrong_access",
+        "receipt_differs",
+        "book_digest",
+        "profile_downgrade"
+      ],
+      "outcome": {
+        "not_attempted": 32
+      },
+      "pages": 64,
+      "production_approved": false,
+      "protected_outputs": 2,
+      "remaining": 1000,
+      "review": "979c0172fff5d2db1c913d7c98ddd45f7a1fdac4749a7006d0e74930e02bb148",
+      "rows_each": 1000,
+      "rows_sha256": "0be0d585b2ccb2fe818223f672563ca5f0ab0c9e19f04dde0cc3d3d758f77235",
+      "samples_sha256": "a8762ece0b54775cacfa98e8aa7ad9674e5b851cdec681ffe26b2a42fdb733bf",
+      "scope": "Synthetic receipts derived from retained Safe simulations. Real adjacent block headers only. Scripted RPC, projection setup, runtime and deployment stubs. Real fixed header checks, management bindings, principal page decoder, all 1,000 ordinal and accounting checks per block, pinned evidence and independent Safe replay. No real payment, independent provider log, wallet, live PoPL, adoption or throughput proof.",
+      "script": "7989924b51a3192fe999d072d75e124f34090af294b10e57b1a4c39074d4893e",
+      "sealing": false,
+      "source_package": "2d12f292b02f870010370c3e9858b8eef57436b87fbde2d035f0d64481718dea",
+      "submitted_transactions": 0,
+      "tool": "7f139d8082d4827fbe3fbce910278d8dd8d4ada6f2d09de6f02450e450e1ac0e"
+    }
+  },
+  "review_date": "2027-01-02",
+  "sealing": false,
+  "source_sha256": {
+    "frontend_api/history_audit.py": "74a04ed5cbb47ab0e23794760cd83d75eeb59aa9a76a57453475bef8d6f1c912",
+    "rehearsal/popl-complete/clean.py": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+    "rehearsal/popl-complete/rc1_keeper_guard.py": "f2bb409e764814cb964e243af5404f42f7440c06928e3ef302df30364af0ab92",
+    "rehearsal/popl-complete/rc1_principal.py": "b7f19b8359773653558824d38d94491733df39b760aaceead23f04db942c1047",
+    "rehearsal/popl-complete/rc1_reader.py": "be259ce81858287d58f6199b9e38fa031fef0a637653551f44e7c0571870d602",
+    "rehearsal/popl-offline/rc_history_boundary.py": "beb8b406e651ec3e1bd00ec5bb1f74b5a4bb23324fb09f6929e77f35ecb02777",
+    "rehearsal/popl-offline/rc_history_review.py": "26a159bcb5906522cef1d219397975a28d1d054d7103171a294421cc3ab56cd5",
+    "rehearsal/popl-offline/rc_history_review_checks.py": "8f9c7f89fbfce5c5c32287632f01e304b59eedf62d285b006017409315cdb504",
+    "rehearsal/popl-offline/rc_keeper_guard_checks.py": "e5ece18c1eeda36a4d760fe3c21cb867d52d7031ffc295773487b05b02265f09",
+    "rehearsal/popl-offline/rc_keeper_time.py": "dcaef667e02bc2ec52dc1b4c3d710ab675590c295343797d1462557f317246b5",
+    "rehearsal/popl-offline/rc_keeper_time_guard.py": "c2ff773665cd14a832a1c8b72b16c223f99ff19ee5d514a95c8a2e632d8cbb8d",
+    "rehearsal/popl-offline/rc_principal_pair.py": "7f139d8082d4827fbe3fbce910278d8dd8d4ada6f2d09de6f02450e450e1ac0e",
+    "rehearsal/popl-offline/rc_principal_pair_checks.py": "7989924b51a3192fe999d072d75e124f34090af294b10e57b1a4c39074d4893e",
+    "rehearsal/popl-offline/rc_review_pair.py": "979c0172fff5d2db1c913d7c98ddd45f7a1fdac4749a7006d0e74930e02bb148",
+    "rehearsal/popl-offline/rc_safe_settlement.py": "ffa6948a710c2802b7575435ce7cb3da59b94fcae3391d9358f655f3a21cba91",
+    "rehearsal/popl-offline/rc_safe_settlement_checks.py": "60ba2f49397474ee1b78c3b505ee29f4b9c45efa9e0493da191dbcdff067d4ea",
+    "rehearsal/popl-offline/vault_rc_review.py": "1affee5f57d773928dc3fac70de60fc034fd1be1d954128ea6045d27f47b791b",
+    "release/vault-rc1/popl.json": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "scripts/check-principal-interval.py": "ffd73240dab207a69bb720baf782211a6f225afa9be6c8fcbd63a53e51f30fc7",
+    "scripts/reconcile-principal.py": "007b67a2308266f40c30d34aae48077312397f57f6dc443723ebe39f79a3791a"
+  },
+  "submitted_transactions": 0
+}

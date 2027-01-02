@@ -12,6 +12,71 @@ them. For a fresh rehearsal follow [operations](OPERATIONS.md) and
 [the recovery runbook](KEEPER_RECOVERY.md).
 
 
+## Verify the integrated reset guard on Ubuntu
+
+First [verify the complete candidate](OPERATOR_MANUAL.md#verify-the-integrated-keeper-candidate).
+Use Python 3.12 and an unmodified AAA checkout at
+`8df90375f0e494550dc2783ab384d3c590815655` as `FIXTURES`. This supplies
+14 pinned input files for synthetic fixtures only. Set `NEW_PACK` to a
+fresh directory name outside both inputs, under a private existing parent.
+
+~~~sh
+python -I -S -B rehearsal/popl-offline/rc_keeper_guard_pack.py --candidate "$GUARDED_RC1" --fixture-root "$FIXTURES" --output "$NEW_PACK"
+~~~
+
+Verify `result.json` locally against the [reviewed source and tool hashes](../evidence/popl-offline-20261231/VAULT_RC_GUARDED_KEEPER_UBUNTU.json).
+Compare the tool names to `records.repack.pins`. The original Ubuntu
+sender used a different local probe name. The rebuilt bundle matched every
+byte except its fresh nonce, including the worker and probe.
+The packer rechecks the full tree. It only includes the 38 keeper sources,
+reduced fixtures, probes and worker. Each pack gets a new run nonce, so
+the input digest changes. Use the freshly verified `source_sha256` for
+`REVIEWED_INPUT_SHA256` and the independently reviewed
+`pins.rc_keeper_guard_ubuntu.py` value for `REVIEWED_WORKER_SHA256`.
+Replace both placeholders in the command before use. Never derive trusted
+hashes from the incoming stream.
+
+Only on a separately authorized Ubuntu lab host, stream the exact
+`source.json` bytes to the following transient command on standard input.
+Use Python 3.12 with assertions enabled. Keep the systemd restrictions.
+If unavailable, stop. Do not copy operating configuration, journals,
+credentials or installed units into the lab.
+
+~~~sh
+systemd-run --quiet --collect --wait --pipe \
+  --property=DynamicUser=yes \
+  --property=PrivateTmp=yes \
+  --property=PrivateNetwork=yes \
+  --property=ProtectSystem=strict \
+  --property=ProtectHome=yes \
+  --property=PrivateDevices=yes \
+  --property=NoNewPrivileges=yes \
+  --property=RuntimeMaxSec=180 \
+  --property=MemoryMax=256M \
+  --property=TasksMax=8 \
+  --property=UMask=0077 \
+  --property=LimitCORE=0 \
+  --property=WorkingDirectory=/tmp \
+  /usr/bin/python3 -I -S -B -c 'import base64,hashlib,json,sys;raw=sys.stdin.buffer.read(2097153);assert len(raw)<=2097152;raw=raw.rstrip(b"\r\n");assert hashlib.sha256(raw).hexdigest()=="REVIEWED_INPUT_SHA256";bundle=json.loads(raw);worker=base64.b64decode(bundle["worker"],validate=True);assert hashlib.sha256(worker).hexdigest()=="REVIEWED_WORKER_SHA256";exec(compile(worker,"rc_keeper_guard_ubuntu.py","exec"))'
+~~~
+
+Require exit zero, one JSON result, the fresh `run_nonce`, the same
+`tree` and keeper `source_sha256` (compare to `release.keeper_sha256`),
+matching fixture, probe and worker hashes, private networking, temporary
+cleanup, no signing and zero submissions. Inspect all 12 cases. Three
+healthy reviews proceed, nine conflicting reads hold the affected action
+and each rejected branch reopens its scratch journal. Only the two
+verified intervening observations require another reset review.
+
+The separate interruption exercise expects child exits 73 after saving
+pending work and 74 after settlement. Check lock continuity, unchanged
+pending bytes at depth 11, settlement at 12, refusal at block 112,
+acknowledgment at 131, final nonce 2 and 1,120,000 simulated wei charged
+once across two receipts. No additional reset is paid. Any mismatch stops
+acceptance. Retain the sanitized failure and use a new pack after correction.
+The first worker setup failure remains recorded. This run measures no
+live provider, signer, installed scheduler or off-host recovery.
+
 ## Unsigned V12 recovery rehearsal
 
 Use [the current 38-file release](../evidence/v12-keeper-wakeup-20261231/INDEX.json)

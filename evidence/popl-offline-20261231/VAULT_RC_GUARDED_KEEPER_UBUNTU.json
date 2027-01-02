@@ -1,0 +1,714 @@
+{
+  "assembly": {
+    "construction_checker_sha256": "1941ebc397c560595ba23e7eee0404312085236c2e4bf9f07736e52aaead093c",
+    "corrected_reader_included": false,
+    "existing_journal_compatible": false,
+    "files": 2466,
+    "first_guard_manifest_sha256": "c05d49c1d54845b4e7510af11842775758092628de44b96446a3ba5a229d5210",
+    "keeper_files": 38,
+    "keeper_index_sha256": "712dc908734fdf00546313d50386ff247043cb6b5d68014fd69f0791ff7f7db0",
+    "keeper_sha256": "35f6c7713968126099ba6d1b88ccdeb427b548249137d1b2474073033d609895",
+    "manifest_sha256": "0d17e3e5f61a680be30169aa823b45aff81d1721a3beb712a2777e467711bd6f",
+    "monitor_sha256": "f1d139c313922e679d37e7b4b91462d38274a62b4783ba16cf00b9ddad65458c",
+    "offline_only": true,
+    "original_tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+    "production_approved": false,
+    "receipt_sha256": "85e522a01e706720f1ca1b43af6480b42597887bbfaa18fdccc635da712f02c0",
+    "second_delta_sha256": "119bf7ac454004d46ee82c5da455c89fe58fba4aeff22eb9d9d4e5c068322e5e",
+    "service_adoption_authorized": false,
+    "service_files": 176,
+    "service_map_sha256": "041f99839d5b20231c1e8fb80e890759b1a086494c9be879718e05862d97789c",
+    "signing_authorized": false,
+    "tree_sha256": "439dbdc24eddd351650c0b093823007803cf4cdf09ccf9bf45ff3d861ecfaebe",
+    "website_files": 2179
+  },
+  "base_assembly": {
+    "contracts_source": "a60e11685371a25336233d0fde38b11a4b483a54",
+    "manifest_sha256": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+    "website_source": "2a2c672c01c304c2a4302edf031c43863b210584"
+  },
+  "build": "guarded-fixed-artwork-vault-rc1-keeper-reset-recovery",
+  "deployment": false,
+  "findings": [
+    "A confirmed reset alone cannot authorize an empty block behind a newer receipt. Authenticate both anchors and the preceding read in the current cycle through the estimate recheck.",
+    "An observation appearing between eligibility and the quote or final recheck requires a new reset. Hold ambiguous evidence for a fresh read without duplicating a paid reset.",
+    "Nine held branches reopened their scratch journals. Separate worker interruptions after pending and settled writes preserved the pending bytes at depth 11 and accounted for two synthetic receipts once each at depth 12."
+  ],
+  "fixture_inputs": {
+    "commit": "8df90375f0e494550dc2783ab384d3c590815655",
+    "git_blob_sha256": {
+      "tests_python/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "tests_python/residual_physical_fixture.py": "dec35613c8c1f77d2c92a2ca34075f5cdc8166071b074b625a7813d3c1d4c5c4",
+      "tests_python/test_exact_lp_profile7.py": "0d60a942f7f04892f5c16655563d6d4482d6684286091acd4755e013c6212375",
+      "tests_python/test_frontend_api.py": "a9334c246cb2ab5b073863dc1331a28fcbe3e4dec4e2912303ab1e6e7f8bd01c",
+      "tests_python/test_keeper.py": "1d974a75679b1b88c46600a85cccde1d9b57bf0fe3fe5da08ff717ed60d19afe",
+      "tests_python/test_keeper_compound_range_policy.py": "5b3518e9843028bdf37b43fe1f500bffba560ec6cae8a2eeab873fb03531b607",
+      "tests_python/test_keeper_deadline_recovery.py": "eebd6eabc5b9de93b7fdf781b7083e36d40a2e52b01e9005da6381b0fc692966",
+      "tests_python/test_keeper_execution_price.py": "b6a1c637a0c9828aa4056633d946e84870c9a563778de40a7fc1b18a369f14bd",
+      "tests_python/test_keeper_operation_review.py": "8dd0126c3d4498b6f808e50fe169a47eb37373827429e7ea6a1f2323c8cb8283",
+      "tests_python/test_keeper_policy_v6.py": "74962b1a953a18ff31ec4ebd68399b13986ebd2942e7631fbbe2b765b204c455",
+      "tests_python/test_keeper_portfolio_policy.py": "1120202af36e676fe623af5ca4df7e137b9982891b70b0fc38adfb1dfa1ed0da",
+      "tests_python/test_keeper_v12_review.py": "f8f152c19135670d054f1d698a14461675f9e265b2e953bdbd2e7b65b8436597",
+      "tests_python/test_keeper_v12_writer.py": "b2bc1fa7ae5a71e5c1d80ae4510c483ff485e0362380c32d35dd18fec9ed2377",
+      "tests_python/test_protocol_policy_v6.py": "12b11f24923bfa85c9f918d584c3e30a0bbfbc48b12f0906fdcfdd60ccdeca9a"
+    }
+  },
+  "initial_nonpass": {
+    "error": {
+      "failure": "TypeError",
+      "frames": [
+        [
+          "rc_keeper_guard_ubuntu.py",
+          233
+        ],
+        [
+          "rc_keeper_guard_ubuntu.py",
+          216
+        ],
+        [
+          "rc_keeper_guard_ubuntu.py",
+          95
+        ]
+      ]
+    },
+    "exit": 1,
+    "reason": "The worker passed the synthetic fixture factory where its class was required. Fixed the worker and its sender pin, then used a new isolated invocation. No passing credit for this attempt.",
+    "source_sha256": "9f63b04cc85fd02528e41e7296751810ccea437fbffe6a8f71980c9f3931f6ae",
+    "worker_sha256": "f200a40b6148392b7fa34036178fd46967f0cb291e9a60443c6b69ae851a0789"
+  },
+  "isolation": {
+    "dynamic_user": true,
+    "memory_mib": 256,
+    "private_network": true,
+    "private_tmp": true,
+    "runtime_seconds": 180,
+    "tasks": 8
+  },
+  "keeper_sources": {
+    "keeper/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "keeper/alerts.py": "71f775e0cbe912eb6e0c5e55bd524826113b43e4418b7436133cf42ae9b25b87",
+    "keeper/cast_process.py": "5856fec6fb15e1abb66750394c2fb7a24314686e964eca0e9363b5007aa5ba3a",
+    "keeper/compound_policy.py": "2f50eda0c433747eea616012bdb9ec3a9fc999bbab1bcec34168318dca612308",
+    "keeper/health.py": "4af0feb426662c0eaeb7d5c00c1517aab021a3a2bd4be86dc890b832e1281791",
+    "keeper/monitor.py": "f1d139c313922e679d37e7b4b91462d38274a62b4783ba16cf00b9ddad65458c",
+    "keeper/operation_review.py": "66dfcbd9a8a14d28405b49288b090834649b8a3294e821b43b61da4eac74a8c3",
+    "keeper/ops.py": "a45b70c4be3003bd78c661941055aa153a37063b0b52a5265db0640244d8cd4b",
+    "keeper/principal.py": "b602340db5c7a52ad281c6b60885e2f74cc2708b731595fac5eeb9e026da6874",
+    "keeper/rebalance_confirmation.py": "20c16651c14065c5676ef308d59c3c7bdaeb9ad0ef350dfba9c55db2ea1bbad0",
+    "keeper/recovery_bundle.py": "7814a5ffc68287227d22606a9208d5c1d216e16434a0b437a11932a6dd8c7dc8",
+    "keeper/royalties.py": "02e04783068eed60db827673c9c27d3a37175edd7dccfa5ddefb8b54c055904c",
+    "keeper/scheduling.py": "84f46af7bad098e78dee87c93d918e3c9e40d4d6bfa1804e6e763cc30a877221",
+    "keeper/sidecar_recovery.py": "a81d176534dc62f0c6cce0d1f0bd6ea2b20f5c4814edf8c8836544b1d21f2cf6",
+    "keeper/v12_profile.py": "39c548dea88a66162f8c05cf26a59ba4d2dd23cf4f026b24ab74bfc9a789bb38",
+    "keeper/watchdog.py": "59b4bb7783453a8f271fd5ab265fd5d2857d55096479be34f10ffe56c8408372",
+    "scripts/keeper-alerts.py": "4f3b6b3efa9401c4039b9dcdc1fa9bf0c4136c2342f02c7286c895bc0ef027c5",
+    "scripts/keeper-recovery.py": "450b87f611b90d2cdb4139bd2bb2cc8f10696821c1ae6b72ccba7613a64ff6cf",
+    "scripts/keeper-schedule.py": "5c07ec965eba5c5a2d94895ba050f17d49b9689923cf67a05f20f2d0bf29c0b4",
+    "scripts/keeper-sidecar-recovery.py": "408858a48eb2eb464d9745e7767603c1142f03aa96ba7b280ae7081f8deeca58",
+    "zzz_ops/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "zzz_ops/abi.py": "c4c755f1a9bf8db70b1ecb81e2b4e6765581961289f6f550502983e375293d91",
+    "zzz_ops/errors.py": "1dcc2855b45af8f806835f70f7f75200aa5b93ef84ddcf862e1e0f067aba5305",
+    "zzz_ops/ethereum_fees.py": "8c832b5e28beb7d7d5c8d90d6df102bb084a680cf251ded850a2f00fe0cb2ffe",
+    "zzz_ops/execution_price.py": "1d0ff892d43ec450438e7d2a1c2f783e6d9f9aec66f1fe98e3c35f5b09de47e2",
+    "zzz_ops/lp_execution.py": "90c985622387a4de8d52dd075856a4cf25e8c2e5bc62f4a3490978fc8cf746b0",
+    "zzz_ops/physical_portfolio.py": "f119b665860cb4aaa9fbebe81aa1f2564906dff8466d1febf96ea4eef46e719b",
+    "zzz_ops/position.py": "54075cb2329e6e1defb4942683378d6a3995a74a6ea5e1f239a8fcf611e30d4d",
+    "zzz_ops/price_policy.py": "2f5e41da367c04fd811ac14a09bf0662abf8fe46f7a7619a17efa58295ce2958",
+    "zzz_ops/production_v2.py": "109531b48b9c8a85166c9585351dc40b4b534ec5eea14c5b81d895c1b2209889",
+    "zzz_ops/production_v4.py": "ffa0e95b06ca1c166e7e56debcba8829764a204a3f7b7e377fa2310499073d5c",
+    "zzz_ops/protocol_policy.py": "54187394da12510a119985f1e868a35ea0fdf2d27019ee7f5ead2cb59c51f1a3",
+    "zzz_ops/range_policy.py": "4d4d8c1772b45417d98e2aa336e100f59674c7bbbe7f4a35efa8d07f87d90171",
+    "zzz_ops/rebalance_confirmation.py": "77a41f2520be5d5c6768505e7bfe75f68db79d37f611062750ecd02f58185331",
+    "zzz_ops/rpc.py": "6b76610b1bc042196198657e069b30ef1009aff3237d71979e8d21495fb6380f",
+    "zzz_ops/state.py": "7d7632f6bf944dba7b2efc15e37a5b0215e135aa680bc702ee2e5b81e11a32ad",
+    "zzz_ops/tick_math.py": "5224a360f3fecbc9c1d42094863e74771cee8036a60d8b81647d9e6d45e0c70a",
+    "zzz_ops/work_budget.py": "d60de944ee02fc8be02cdbdde0210c84fff02dea8bb63b386cc73688061a535b"
+  },
+  "limitations": [
+    "Source candidate only. No operating adoption, source migration, contract or website change, or corrected reader integration.",
+    "Synthetic RPC, receipts and faults. No live submission, chain finality, real provider switch, scheduler latency, off-host recovery or signer fencing qualification."
+  ],
+  "method": "Built and independently verified a separate RC1 source assembly. Rechecked the release before packaging only the keeper, reduced synthetic fixtures, probes and runner. Ubuntu 24.04 ran the verified transport in an ephemeral nonroot systemd unit with a private network and temporary state. No running keeper or existing journal participated.",
+  "package": [
+    "P01",
+    "P02",
+    "P20",
+    "P21"
+  ],
+  "previous_evidence": {
+    "evidence/popl-offline-20261231/VAULT_RC_ADJACENT_BLOCKS.json": "595c657e72e24a368559b2efae61fe71196cd904699d550311150ef625a199bc"
+  },
+  "production_approved": false,
+  "receipt_encoding": "Sorted UTF-8 JSON with final LF. Two-space indent for release and sender. Compact separators for ubuntu.",
+  "receipt_sha256": {
+    "release": "01ba61a9614867b42b25cf63d93ef532ac38a962214caaec121d86076eb1559f",
+    "repack": "9b1db163bbe63cc5a5e76d0aef4ce65095005b104355f601d489c2f89a45729a",
+    "sender": "c93aed894d6f8a5a691f50fff7e769cd2c0e05e09767463585465b6f6ca6eada",
+    "ubuntu": "c535902ac065d8362e098457b439cff3046a803735b361cb5dbc707977227071"
+  },
+  "records": {
+    "release": {
+      "added": [
+        "evidence/v12-keeper-rc1-guard/INDEX.json"
+      ],
+      "admission": {
+        "actual_source_hashes": 38,
+        "construction_loader": true,
+        "consumer_keeper_pin": true,
+        "original_source_admission": true,
+        "rejected_cross_checks": [
+          "old_on_new",
+          "new_on_old",
+          "first_on_new"
+        ]
+      },
+      "build": {
+        "construction_checker_sha256": "1941ebc397c560595ba23e7eee0404312085236c2e4bf9f07736e52aaead093c",
+        "corrected_reader_included": false,
+        "existing_journal_compatible": false,
+        "files": 2466,
+        "first_guard_manifest_sha256": "c05d49c1d54845b4e7510af11842775758092628de44b96446a3ba5a229d5210",
+        "keeper_files": 38,
+        "keeper_index_sha256": "712dc908734fdf00546313d50386ff247043cb6b5d68014fd69f0791ff7f7db0",
+        "keeper_sha256": "35f6c7713968126099ba6d1b88ccdeb427b548249137d1b2474073033d609895",
+        "manifest_sha256": "0d17e3e5f61a680be30169aa823b45aff81d1721a3beb712a2777e467711bd6f",
+        "mode": "built",
+        "monitor_sha256": "f1d139c313922e679d37e7b4b91462d38274a62b4783ba16cf00b9ddad65458c",
+        "offline_only": true,
+        "original_tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+        "production_approved": false,
+        "receipt_sha256": "85e522a01e706720f1ca1b43af6480b42597887bbfaa18fdccc635da712f02c0",
+        "second_delta_sha256": "119bf7ac454004d46ee82c5da455c89fe58fba4aeff22eb9d9d4e5c068322e5e",
+        "service_adoption_authorized": false,
+        "service_files": 176,
+        "service_map_sha256": "041f99839d5b20231c1e8fb80e890759b1a086494c9be879718e05862d97789c",
+        "signing_authorized": false,
+        "tree_sha256": "439dbdc24eddd351650c0b093823007803cf4cdf09ccf9bf45ff3d861ecfaebe",
+        "website_files": 2179
+      },
+      "builder_sha256": "a98f3201d3d3dea6125d041901b4a658ed03085520552c375c4c9cc3464d5596",
+      "candidate_bytes": 290806866,
+      "changed": [
+        "POPL.json",
+        "keeper/monitor.py",
+        "rehearsal/v12-keeper/verify.py",
+        "release/popl.json",
+        "scripts/check-guarded-v12-consumers.py",
+        "scripts/check-v12-construction.py"
+      ],
+      "checks_sha256": "2f43c229b7e08943426fa3f27cacc71433da5f19b3e86ad792b96d93436b98e0",
+      "exit_codes": {
+        "changed_vault": 1,
+        "changed_website": 1,
+        "existing_output": 1,
+        "extra_directory": 1,
+        "extra_module": 1,
+        "final_verification": 0,
+        "first_guard_substitution": 1,
+        "first_monitor": 1,
+        "guard_as_assembly": 1,
+        "guard_with_verify": 2,
+        "independent_verification": 0,
+        "missing_guard": 2,
+        "missing_index": 1,
+        "new_release": 0,
+        "original_as_guarded": 1,
+        "output_inside_guard": 1,
+        "prior_POPL.json": 1,
+        "prior_keeper/monitor.py": 1,
+        "prior_rehearsal/v12-keeper/verify.py": 1,
+        "prior_release/popl.json": 1,
+        "prior_scripts/check-guarded-v12-consumers.py": 1,
+        "prior_scripts/check-v12-construction.py": 1
+      },
+      "original_bytes": 290799165,
+      "production_approved": false,
+      "refused": 19,
+      "result": "integrated_release_verified_offline",
+      "scope": "Offline source integration and companion admission only. Original RC1 reader. No new compilation, operational configuration, journal, signer, service or network.",
+      "unchanged": 2459
+    },
+    "repack": {
+      "deployment": false,
+      "fixture_commit": "8df90375f0e494550dc2783ab384d3c590815655",
+      "fixture_files": 14,
+      "fixture_map_sha256": "af2f5f4845bbee0d9f49b5d97d7c843923bc6267c2da0a14e356dfec69119d4b",
+      "keeper_files": 38,
+      "pins": {
+        "rc1_guarded_release.py": "a98f3201d3d3dea6125d041901b4a658ed03085520552c375c4c9cc3464d5596",
+        "rc_keeper_guard_ubuntu.py": "7478c2cc1101a35790e1cc66f4f452e5519e2ca0abeeab26e0c00bc8ff1febeb",
+        "rc_keeper_time_fixture.py": "012d6442c5cc26972be29f3242dcfe4aad305ce86314fb87ab42347a8b3e6a9c",
+        "reset_probes.py": "390a6b22e1fbb46d3fe687b2f3ea7aa4e453dbcf86781efb9c367a67c9e01e8e"
+      },
+      "production_approved": false,
+      "release": {
+        "construction_checker_sha256": "1941ebc397c560595ba23e7eee0404312085236c2e4bf9f07736e52aaead093c",
+        "corrected_reader_included": false,
+        "existing_journal_compatible": false,
+        "files": 2466,
+        "first_guard_manifest_sha256": "c05d49c1d54845b4e7510af11842775758092628de44b96446a3ba5a229d5210",
+        "keeper_files": 38,
+        "keeper_index_sha256": "712dc908734fdf00546313d50386ff247043cb6b5d68014fd69f0791ff7f7db0",
+        "keeper_sha256": "35f6c7713968126099ba6d1b88ccdeb427b548249137d1b2474073033d609895",
+        "manifest_sha256": "0d17e3e5f61a680be30169aa823b45aff81d1721a3beb712a2777e467711bd6f",
+        "monitor_sha256": "f1d139c313922e679d37e7b4b91462d38274a62b4783ba16cf00b9ddad65458c",
+        "offline_only": true,
+        "original_tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+        "production_approved": false,
+        "receipt_sha256": "85e522a01e706720f1ca1b43af6480b42597887bbfaa18fdccc635da712f02c0",
+        "second_delta_sha256": "119bf7ac454004d46ee82c5da455c89fe58fba4aeff22eb9d9d4e5c068322e5e",
+        "service_adoption_authorized": false,
+        "service_files": 176,
+        "service_map_sha256": "041f99839d5b20231c1e8fb80e890759b1a086494c9be879718e05862d97789c",
+        "signing_authorized": false,
+        "tree_sha256": "439dbdc24eddd351650c0b093823007803cf4cdf09ccf9bf45ff3d861ecfaebe",
+        "website_files": 2179
+      },
+      "run_nonce": "ab35dffda15ae475977f2300ef106282",
+      "sealing": false,
+      "source_bytes": 1077517,
+      "source_sha256": "f207713cc16d654acd6dd06e8c432bfa02b2360405c87e3ea59db54a75ad4cb8",
+      "submitted_transactions": 0
+    },
+    "sender": {
+      "deployment": false,
+      "fixture_commit": "8df90375f0e494550dc2783ab384d3c590815655",
+      "fixture_files": 14,
+      "fixture_map_sha256": "af2f5f4845bbee0d9f49b5d97d7c843923bc6267c2da0a14e356dfec69119d4b",
+      "keeper_files": 38,
+      "pins": {
+        "rc1_guarded_release.py": "a98f3201d3d3dea6125d041901b4a658ed03085520552c375c4c9cc3464d5596",
+        "rc_keeper_guard_probes.py": "390a6b22e1fbb46d3fe687b2f3ea7aa4e453dbcf86781efb9c367a67c9e01e8e",
+        "rc_keeper_guard_ubuntu.py": "7478c2cc1101a35790e1cc66f4f452e5519e2ca0abeeab26e0c00bc8ff1febeb",
+        "rc_keeper_time_fixture.py": "012d6442c5cc26972be29f3242dcfe4aad305ce86314fb87ab42347a8b3e6a9c"
+      },
+      "production_approved": false,
+      "release": {
+        "construction_checker_sha256": "1941ebc397c560595ba23e7eee0404312085236c2e4bf9f07736e52aaead093c",
+        "corrected_reader_included": false,
+        "existing_journal_compatible": false,
+        "files": 2466,
+        "first_guard_manifest_sha256": "c05d49c1d54845b4e7510af11842775758092628de44b96446a3ba5a229d5210",
+        "keeper_files": 38,
+        "keeper_index_sha256": "712dc908734fdf00546313d50386ff247043cb6b5d68014fd69f0791ff7f7db0",
+        "keeper_sha256": "35f6c7713968126099ba6d1b88ccdeb427b548249137d1b2474073033d609895",
+        "manifest_sha256": "0d17e3e5f61a680be30169aa823b45aff81d1721a3beb712a2777e467711bd6f",
+        "monitor_sha256": "f1d139c313922e679d37e7b4b91462d38274a62b4783ba16cf00b9ddad65458c",
+        "offline_only": true,
+        "original_tree_sha256": "52a75211ac5e000f73863beab6af5e73ca55f669f467528273f2ede70e9532ba",
+        "production_approved": false,
+        "receipt_sha256": "85e522a01e706720f1ca1b43af6480b42597887bbfaa18fdccc635da712f02c0",
+        "second_delta_sha256": "119bf7ac454004d46ee82c5da455c89fe58fba4aeff22eb9d9d4e5c068322e5e",
+        "service_adoption_authorized": false,
+        "service_files": 176,
+        "service_map_sha256": "041f99839d5b20231c1e8fb80e890759b1a086494c9be879718e05862d97789c",
+        "signing_authorized": false,
+        "tree_sha256": "439dbdc24eddd351650c0b093823007803cf4cdf09ccf9bf45ff3d861ecfaebe",
+        "website_files": 2179
+      },
+      "run_nonce": "2b3e5953c79cb267d6af5125cfb8f9d5",
+      "sealing": false,
+      "source_bytes": 1077517,
+      "source_sha256": "0add40e8b474da6bf55202b48e36d2e4b7000fced7005f6c4e9a21599fa3c177",
+      "submitted_transactions": 0
+    },
+    "ubuntu": {
+      "checks": {
+        "cases": {
+          "changed_checkpoint": {
+            "awaiting": true,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "observation_failure": null,
+            "read_heights": [
+              131
+            ],
+            "reset": false,
+            "restart": {
+              "awaiting": false,
+              "estimates": [
+                "observe",
+                "harvest"
+              ],
+              "health": "dry_run_v2",
+              "observation_failure": null,
+              "read_heights": [
+                131,
+                131,
+                131
+              ],
+              "reset": false,
+              "scheduled": true
+            },
+            "scheduled": false
+          },
+          "checkpoint_lag": {
+            "awaiting": true,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "observation_failure": null,
+            "read_heights": [
+              112
+            ],
+            "reset": false,
+            "restart": {
+              "awaiting": false,
+              "estimates": [
+                "observe",
+                "harvest"
+              ],
+              "health": "dry_run_v2",
+              "observation_failure": null,
+              "read_heights": [
+                131,
+                131,
+                131
+              ],
+              "reset": false,
+              "scheduled": true
+            },
+            "scheduled": false
+          },
+          "compound_changed_reset": {
+            "awaiting": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "degraded",
+            "observation_failure": null,
+            "read_heights": [
+              131,
+              131,
+              131,
+              132
+            ],
+            "reset": false,
+            "restart": {
+              "awaiting": false,
+              "estimates": [
+                "observe",
+                "harvest"
+              ],
+              "health": "dry_run_v2",
+              "observation_failure": null,
+              "read_heights": [
+                131,
+                131,
+                131,
+                131
+              ],
+              "reset": false,
+              "scheduled": true
+            },
+            "scheduled": false
+          },
+          "compound_normal": {
+            "awaiting": false,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "observation_failure": null,
+            "read_heights": [
+              131,
+              131,
+              131,
+              131
+            ],
+            "reset": false,
+            "scheduled": true
+          },
+          "final_changed_reset": {
+            "awaiting": true,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "degraded",
+            "observation_failure": "observation_recheck_unavailable",
+            "read_heights": [
+              131,
+              131,
+              131
+            ],
+            "reset": false,
+            "restart": {
+              "awaiting": false,
+              "estimates": [
+                "observe",
+                "harvest"
+              ],
+              "health": "dry_run_v2",
+              "observation_failure": null,
+              "read_heights": [
+                131,
+                131,
+                131
+              ],
+              "reset": false,
+              "scheduled": true
+            },
+            "scheduled": false
+          },
+          "foreign_final": {
+            "awaiting": false,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "degraded",
+            "observation_failure": "observation_recheck_unavailable",
+            "read_heights": [
+              131,
+              131,
+              132
+            ],
+            "reset": true,
+            "restart": {
+              "awaiting": false,
+              "estimates": [
+                "reset",
+                "harvest"
+              ],
+              "health": "dry_run_v2",
+              "observation_failure": null,
+              "read_heights": [],
+              "reset": true,
+              "scheduled": false
+            },
+            "scheduled": false
+          },
+          "foreign_quote": {
+            "awaiting": false,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "observation_failure": null,
+            "read_heights": [
+              131,
+              132
+            ],
+            "reset": true,
+            "restart": {
+              "awaiting": false,
+              "estimates": [
+                "reset",
+                "harvest"
+              ],
+              "health": "dry_run_v2",
+              "observation_failure": null,
+              "read_heights": [],
+              "reset": true,
+              "scheduled": false
+            },
+            "scheduled": false
+          },
+          "late_quote_head": {
+            "awaiting": true,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "observation_failure": null,
+            "read_heights": [
+              131,
+              131
+            ],
+            "reset": false,
+            "restart": {
+              "awaiting": false,
+              "estimates": [
+                "observe",
+                "harvest"
+              ],
+              "health": "dry_run_v2",
+              "observation_failure": null,
+              "read_heights": [
+                131,
+                131,
+                131
+              ],
+              "reset": false,
+              "scheduled": true
+            },
+            "scheduled": false
+          },
+          "lost_checkpoint_depth": {
+            "awaiting": true,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "observation_failure": null,
+            "read_heights": [
+              130
+            ],
+            "reset": false,
+            "restart": {
+              "awaiting": false,
+              "estimates": [
+                "observe",
+                "harvest"
+              ],
+              "health": "dry_run_v2",
+              "observation_failure": null,
+              "read_heights": [
+                131,
+                131,
+                131
+              ],
+              "reset": false,
+              "scheduled": true
+            },
+            "scheduled": false
+          },
+          "normal": {
+            "awaiting": false,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "observation_failure": null,
+            "read_heights": [
+              131,
+              131,
+              131
+            ],
+            "reset": false,
+            "scheduled": true
+          },
+          "progress": {
+            "awaiting": false,
+            "estimates": [
+              "observe",
+              "harvest"
+            ],
+            "health": "dry_run_v2",
+            "observation_failure": null,
+            "read_heights": [
+              131,
+              131,
+              132
+            ],
+            "reset": false,
+            "scheduled": true
+          },
+          "quote_lag": {
+            "awaiting": true,
+            "estimates": [
+              "harvest"
+            ],
+            "health": "degraded",
+            "observation_failure": null,
+            "read_heights": [
+              132,
+              131
+            ],
+            "reset": false,
+            "restart": {
+              "awaiting": false,
+              "estimates": [
+                "observe",
+                "harvest"
+              ],
+              "health": "dry_run_v2",
+              "observation_failure": null,
+              "read_heights": [
+                131,
+                131,
+                131
+              ],
+              "reset": false,
+              "scheduled": true
+            },
+            "scheduled": false
+          }
+        },
+        "charged_wei": 1120000,
+        "checkpoint_block": 120,
+        "confirmations": 12,
+        "next_nonce": 2,
+        "reset_block": 101,
+        "scope": "Unsigned V12 run_cycle with synthetic RPC, same-second headers and two synthetic receipts. Restarts reopen each rejected branch in this process. No provider, signer, contract execution or operating journal.",
+        "signer_calls": 0
+      },
+      "fixture_sha256": "af2f5f4845bbee0d9f49b5d97d7c843923bc6267c2da0a14e356dfec69119d4b",
+      "platform": "linux",
+      "private_network": true,
+      "probes_sha256": "390a6b22e1fbb46d3fe687b2f3ea7aa4e453dbcf86781efb9c367a67c9e01e8e",
+      "production_approved": false,
+      "python": [
+        3,
+        12,
+        3
+      ],
+      "recovery": {
+        "additional_resets": 0,
+        "charged_wei": 1120000,
+        "final_nonce": 2,
+        "pending_bytes_unchanged_at_depth_11": true,
+        "phases": {
+          "contended": 0,
+          "healthy": 0,
+          "lag": 0,
+          "pending_stop": 73,
+          "reload": 0,
+          "settled_stop": 74,
+          "wait": 0
+        },
+        "read_acknowledged_at": 131,
+        "read_rejected_at": 112,
+        "same_lock": true,
+        "settlement_depth": 12
+      },
+      "run_nonce": "2b3e5953c79cb267d6af5125cfb8f9d5",
+      "schema": 1,
+      "service_adoption": false,
+      "signing": false,
+      "source_sha256": "35f6c7713968126099ba6d1b88ccdeb427b548249137d1b2474073033d609895",
+      "submitted_transactions": 0,
+      "temporary_removed": true,
+      "tree": "439dbdc24eddd351650c0b093823007803cf4cdf09ccf9bf45ff3d861ecfaebe",
+      "wall_ms": 13629,
+      "worker_sha256": "7478c2cc1101a35790e1cc66f4f452e5519e2ca0abeeab26e0c00bc8ff1febeb"
+    }
+  },
+  "review_date": "2027-01-02",
+  "sealing": false,
+  "source_sha256": {
+    "rehearsal/popl-complete/clean.py": "3cf57a12860d1c9293d2472f6fc2673c5980e960fe34fc06f9114b03b716691d",
+    "rehearsal/popl-complete/rc1.py": "3c64f1fe82d414403eb2ccb2222f16c51203aa93b13cccac84ab0f1053e3778c",
+    "rehearsal/popl-complete/rc1_guarded_release.py": "a98f3201d3d3dea6125d041901b4a658ed03085520552c375c4c9cc3464d5596",
+    "rehearsal/popl-complete/rc1_keeper_guard.py": "f2bb409e764814cb964e243af5404f42f7440c06928e3ef302df30364af0ab92",
+    "rehearsal/popl-offline/rc_guarded_release_checks.py": "2f43c229b7e08943426fa3f27cacc71433da5f19b3e86ad792b96d93436b98e0",
+    "rehearsal/popl-offline/rc_keeper_guard_delta.py": "119bf7ac454004d46ee82c5da455c89fe58fba4aeff22eb9d9d4e5c068322e5e",
+    "rehearsal/popl-offline/rc_keeper_guard_pack.py": "bd6319773ffed5ea8277d09487dda1c1b1711e79ad537e9970b4046d8a9ebbf9",
+    "rehearsal/popl-offline/rc_keeper_guard_ubuntu.py": "7478c2cc1101a35790e1cc66f4f452e5519e2ca0abeeab26e0c00bc8ff1febeb",
+    "rehearsal/popl-offline/rc_keeper_time_fixture.py": "012d6442c5cc26972be29f3242dcfe4aad305ce86314fb87ab42347a8b3e6a9c",
+    "rehearsal/popl-offline/rc_keeper_time_guard.py": "c2ff773665cd14a832a1c8b72b16c223f99ff19ee5d514a95c8a2e632d8cbb8d",
+    "release/vault-rc1/popl.json": "827a15c00977dcdff18c340463ef45a5789e57fca89e852f39017c88191e1670",
+    "tests_python/reset_probes.py": "390a6b22e1fbb46d3fe687b2f3ea7aa4e453dbcf86781efb9c367a67c9e01e8e"
+  },
+  "submitted_transactions": 0,
+  "ubuntu_exit": 0,
+  "verified_repack": {
+    "fixtures": 14,
+    "identical_except_nonce": true,
+    "keeper": 38,
+    "original_packer_sha256": "10a132cde91ac89d8e8a839cad790cc933961efeabba0ebd496591744930cdda",
+    "probes": 1,
+    "revised_packer_sha256": "bd6319773ffed5ea8277d09487dda1c1b1711e79ad537e9970b4046d8a9ebbf9",
+    "scope": "The repository import check identified a probe file packaged at a different path. The probe now lives at the exact extracted path tests_python/reset_probes.py. Its bytes and worker are unchanged. Rebuilt locally and compared every bundle byte except the fresh nonce. Only the original sender receipt is associated with the Ubuntu invocation.",
+    "sent": false,
+    "worker": 1
+  }
+}
