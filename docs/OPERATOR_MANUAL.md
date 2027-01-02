@@ -693,14 +693,36 @@ independent verification and explicit approval.
 
 #### Reconstruct unified RC1 from clean checkouts
 
-Use two new, independent `main` checkouts from GitHub with line-ending
-conversion disabled (`git clone --config core.autocrlf=false`). Compare
-each `git rev-parse HEAD` with its reviewed full commit and the corresponding
-remote `refs/heads/main`. Record both. Stop on unexpected changes, Git
-alternates, local modifications or missing inputs. Keep deployment settings
+The [publication receipt](../evidence/popl-offline-20261231/VAULT_RC_UNIFIED_PUBLICATION.json)
+identifies the exact source pair. The later Todo and evidence commit does
+not replace these build inputs.
+
+| Reviewed input | Expected value |
+| --- | --- |
+| [AAA](https://github.com/ABEF/AAA/commit/2bb3097d0a044f944ae6a79c5905ccd15aec1e55) | `2bb3097d0a044f944ae6a79c5905ccd15aec1e55` |
+| [AAA-website](https://github.com/ABEF/AAA-website/commit/2a2c672c01c304c2a4302edf031c43863b210584) | `2a2c672c01c304c2a4302edf031c43863b210584` |
+| Unified `tree_sha256` | `6b5d79a6b7b6b527ee83b713624d579e04e406983cafa9bb0e467a9dfcf9359b` |
+
+Use two new, independent `main` checkouts from GitHub. On Windows choose
+a short private parent and enable long paths when cloning. A failed
+checkout can leave files missing even after Git downloads all objects.
+
+~~~sh
+git clone --branch main --single-branch --config core.autocrlf=false --config core.longpaths=true https://github.com/ABEF/AAA.git AAA
+git clone --branch main --single-branch --config core.autocrlf=false --config core.longpaths=true https://github.com/ABEF/AAA-website.git AAA-website
+~~~
+
+Compare each `git rev-parse HEAD` with the corresponding remote
+`refs/heads/main` and record both. If main advanced, compare the complete
+diff from the recorded commit, the selected Git objects, review tools and
+candidate digest. An evidence-only change is acceptable for reproduction
+when every build input still matches. Record the actual heads separately.
+Stop on unexpected changes, Git alternates, local modifications or
+missing inputs. Keep deployment settings
 null and browser signing restricted to the reviewed local Anvil chain.
 The website's public config and signer are separate from the 2,179 files
-in the website selection.
+in the website selection. Verify `deployment-config.js`, `integration-config.js`
+and `browser-wallet.js` independently against `publication.extra_web_files`.
 
 In the clean AAA checkout, supply only the 39 exact ignored compiler
 dependencies from the reviewed [RC1 manifest](../release/vault-rc1/popl.json)
